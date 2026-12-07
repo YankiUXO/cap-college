@@ -1,0 +1,1649 @@
+{
+  "prompts": [
+    {
+      "id": "fr_4e_loup_agneau",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Le Loup et l'Agneau — Force et justice",
+      "sourceRef": "f_paragraphe_argumente_202611",
+      "source": {
+        "author": "Jean de La Fontaine",
+        "title": "Le Loup et l'Agneau",
+        "reference": "Livre I, fable 10",
+        "lines": [
+          "La raison du plus fort est toujours la meilleure :",
+          "Nous l'allons montrer tout à l'heure.",
+          "Un Agneau se désaltérait",
+          "Dans le courant d'une onde pure.",
+          "Un Loup survient à jeun qui cherchait aventure,",
+          "Et que la faim en ces lieux attirait.",
+          "Qui te rend si hardi de troubler mon breuvage ?",
+          "Dit cet animal plein de rage :",
+          "Tu seras châtié de ta témérité.",
+          "Sire, répond l'Agneau, que votre Majesté",
+          "Ne se mette pas en colère ;",
+          "Mais plutôt qu'elle considère",
+          "Que je me vas désaltérant",
+          "Dans le courant,",
+          "Plus de vingt pas au-dessous d'Elle,",
+          "Et que par conséquent, en aucune façon,",
+          "Je ne puis troubler sa boisson.",
+          "Tu la troubles, reprit cette bête cruelle,",
+          "Et je sais que de moi tu médis l'an passé.",
+          "Comment l'aurais-je fait si je n'étais pas né ?",
+          "Reprit l'Agneau, je tette encor ma mère.",
+          "Si ce n'est toi, c'est donc ton frère.",
+          "Je n'en ai point.",
+          "C'est donc quelqu'un des tiens :",
+          "Car vous ne m'épargnez guère,",
+          "Vous, vos bergers, et vos chiens.",
+          "On me l'a dit : il faut que je me venge.",
+          "Là-dessus, au fond des forêts",
+          "Le Loup l'emporte, et puis le mange,",
+          "Sans autre forme de procès."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Quel fait l'Agneau oppose-t-il au Loup ?",
+          "o": [
+            "Il boit en aval du Loup.",
+            "Il ne boit pas.",
+            "L'eau était déjà sale.",
+            "Le berger arrive."
+          ],
+          "a": 0,
+          "x": "V. 15 : « Plus de vingt pas au-dessous d'Elle »."
+        },
+        {
+          "q": "Quelle est la tonalité du vers 1 ?",
+          "o": [
+            "Éloge sincère.",
+            "Conseil juridique.",
+            "Ironie contre l'abus de pouvoir.",
+            "Simple constat."
+          ],
+          "a": 2,
+          "x": "La fin « Sans autre forme de procès » révèle l'ironie."
+        }
+      ],
+      "prompt": "La force suffit-elle à rendre une accusation juste ? Rédige un paragraphe argumenté (150-220 mots) avec au moins deux appuis précis du texte.",
+      "minWords": 150,
+      "maxWords": 220,
+      "suggestedConnectorFns": [
+        "intro",
+        "oppose",
+        "cause",
+        "consequence",
+        "conclude"
+      ],
+      "model": "La force ne suffit pas à rendre une accusation juste : dans Le Loup et l'Agneau, elle permet surtout au plus puissant d'imposer une décision injuste. D'abord, le loup accuse l'agneau sans tenir compte des faits. L'agneau explique qu'il boit « plus de vingt pas au-dessous » de lui : il ne peut donc pas troubler l'eau qui se trouve en amont. Cette précision montre que sa défense repose sur un raisonnement concret. Pourtant, le loup ne répond pas à cette objection et change d'accusation. Ensuite, il prétend que l'agneau a médit de lui l'année précédente, alors que celui-ci n'était pas né. Il reporte même la faute sur un frère inexistant, puis sur un groupe entier. Ces changements révèlent qu'il cherche un prétexte plutôt que la vérité. Enfin, il mange l'agneau « sans autre forme de procès » : la violence remplace tout examen des preuves. La formule initiale sur la « raison du plus fort » est donc ironique. Ainsi, le récit distingue nettement la capacité d'imposer sa volonté et la justice, qui exige des faits et une véritable écoute.",
+      "analysis": [
+        "Thèse nette : distinguer force et justice dès le début.",
+        "Appuis : position en aval et accusations contradictoires.",
+        "Bilan sur l'ironie du vers 1 et l'absence de procès."
+      ],
+      "errors": [
+        "Ne pas écrire que La Fontaine approuve le loup.",
+        "Ne pas résumer sans relier les citations à la question."
+      ],
+      "rubric": [
+        {
+          "label": "Réponse au sujet",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: clair."
+        },
+        {
+          "label": "Arguments",
+          "max": 5,
+          "detail": "0: aucun; 2: nommés; 5: nuancés."
+        },
+        {
+          "label": "Preuves du texte",
+          "max": 5,
+          "detail": "0: aucune; 3: 2 appuis; 5: analysés."
+        },
+        {
+          "label": "Cohérence",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue",
+          "max": 3,
+          "detail": "0: confus; 2: clair; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_corbeau_renard",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Le Corbeau et le Renard — Flatterie et vanité",
+      "sourceRef": "f_paragraphe_argumente_202611",
+      "source": {
+        "author": "Jean de La Fontaine",
+        "title": "Le Corbeau et le Renard",
+        "reference": "Livre I, fable 2",
+        "lines": [
+          "Maître Corbeau, sur un arbre perché,",
+          "Tenait en son bec un fromage.",
+          "Maître Renard, par l'odeur alléché,",
+          "Lui tint à peu près ce langage :",
+          "Hé ! bonjour, Monsieur du Corbeau.",
+          "Que vous êtes joli ! que vous me semblez beau !",
+          "Sans mentir, si votre ramage",
+          "Se rapporte à votre plumage,",
+          "Vous êtes le Phénix des hôtes de ces bois.",
+          "À ces mots le Corbeau ne se sent pas de joie ;",
+          "Et pour montrer sa belle voix,",
+          "Il ouvre un large bec, laisse tomber sa proie.",
+          "Le Renard s'en saisit, et dit : Mon bon Monsieur,",
+          "Apprenez que tout flatteur",
+          "Vit aux dépens de celui qui l'écoute :",
+          "Cette leçon vaut bien un fromage, sans doute.",
+          "Le Corbeau, honteux et confus,",
+          "Jura, mais un peu tard, qu'on ne l'y prendrait plus."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Quel détail dévoile l'intérêt du Renard ?",
+          "o": [
+            "Il dit « Monsieur ».",
+            "L'odeur du fromage l'allèche.",
+            "Il cite le Phénix.",
+            "Il écoute le chant."
+          ],
+          "a": 1,
+          "x": "V. 3 : « par l'odeur alléché » révèle son but."
+        },
+        {
+          "q": "Quel défaut perd le Corbeau ?",
+          "o": [
+            "La colère.",
+            "La paresse.",
+            "La peur.",
+            "La vanité."
+          ],
+          "a": 3,
+          "x": "Flatté, il ouvre le bec pour montrer sa « belle voix »."
+        }
+      ],
+      "prompt": "Faut-il se méfier des compliments ? Défends une réponse nuancée (150-220 mots) en analysant la stratégie du renard et la réaction du corbeau.",
+      "minWords": 150,
+      "maxWords": 220,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "oppose",
+        "consequence",
+        "conclude"
+      ],
+      "model": "Il faut se méfier des compliments lorsqu'ils servent un intérêt caché, sans pour autant considérer toute parole aimable comme un mensonge. Dans Le Corbeau et le Renard, le renard est d'abord attiré par l'odeur du fromage. Ce détail révèle son objectif avant même qu'il parle : il veut obtenir ce que possède le corbeau. Ses éloges ne sont donc pas désintéressés. Il insiste sur la beauté de l'oiseau, puis suggère que sa voix pourrait être aussi remarquable que son plumage. Cette flatterie pousse le corbeau à vouloir prouver ses qualités. Ensuite, la réaction de l'oiseau montre le danger d'un jugement dominé par la vanité : il « ne se sent pas de joie » et ouvre son bec sans penser au fromage. Le renard profite immédiatement de cette imprudence. La morale, selon laquelle « tout flatteur vit aux dépens de celui qui l'écoute », souligne le coût de cette manipulation. Toutefois, le récit ne prouve pas que tous les compliments sont faux : il vise surtout ceux qui exploitent le désir d'être admiré. Ainsi, il invite à examiner l'intention de celui qui parle plutôt qu'à refuser systématiquement toute marque de gentillesse.",
+      "analysis": [
+        "Nuance : distinguer compliment sincère et flatterie intéressée.",
+        "Preuves : odeur du fromage et vanité du corbeau.",
+        "Conclusion mesurée sans rejeter toute gentillesse."
+      ],
+      "errors": [
+        "Ne pas réduire la réponse à « ne croire personne ».",
+        "Ne pas raconter sans analyser le rôle de la flatterie."
+      ],
+      "rubric": [
+        {
+          "label": "Réponse au sujet",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: clair."
+        },
+        {
+          "label": "Arguments",
+          "max": 5,
+          "detail": "0: aucun; 2: nommés; 5: nuancés."
+        },
+        {
+          "label": "Preuves du texte",
+          "max": 5,
+          "detail": "0: aucune; 3: 2 appuis; 5: analysés."
+        },
+        {
+          "label": "Cohérence",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue",
+          "max": 3,
+          "detail": "0: confus; 2: clair; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_lion_rat",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Le Lion et le Rat — Entraide et renversement",
+      "sourceRef": "f_paragraphe_argumente_202611",
+      "source": {
+        "author": "Jean de La Fontaine",
+        "title": "Le Lion et le Rat",
+        "reference": "Livre II, fable 11",
+        "lines": [
+          "Il faut, autant qu'on peut, obliger tout le monde :",
+          "On a souvent besoin d'un plus petit que soi.",
+          "De cette vérité deux fables feront foi,",
+          "Tant la chose en preuves abonde.",
+          "Entre les pattes d'un lion",
+          "Un rat sortit de terre assez à l'étourdie.",
+          "Le Roi des animaux, en cette occasion,",
+          "Montra ce qu'il était, et lui donna la vie.",
+          "Ce bienfait ne fut pas perdu.",
+          "Quelqu'un aurait-il jamais cru",
+          "Qu'un Lion d'un Rat eût affaire ?",
+          "Cependant il advint qu'au sortir des forêts",
+          "Ce lion fut pris dans des rets",
+          "Dont ses rugissements ne le purent défaire.",
+          "Sire Rat accourut, et fit tant par ses dents",
+          "Qu'une maille rongée emporta tout l'ouvrage.",
+          "Patience et longueur de temps",
+          "Font plus que force ni que rage."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Que signifie « obliger » au vers 1 ?",
+          "o": [
+            "Contraindre.",
+            "Punir.",
+            "Rendre service.",
+            "Éviter."
+          ],
+          "a": 2,
+          "x": "Au XVIIe siècle, « obliger » signifie rendre service."
+        },
+        {
+          "q": "Comment le Rat libère-t-il le Lion ?",
+          "o": [
+            "Il ronge une maille.",
+            "Il effraie les chasseurs.",
+            "Il appelle de l'aide.",
+            "Il creuse un tunnel."
+          ],
+          "a": 0,
+          "x": "V. 15-16 : sa patience et ses dents défont les rets."
+        }
+      ],
+      "prompt": "Une personne apparemment faible peut-elle apporter une aide décisive ? Réponds (150-220 mots) en analysant le renversement des rôles dans la fable.",
+      "minWords": 150,
+      "maxWords": 220,
+      "suggestedConnectorFns": [
+        "intro",
+        "oppose",
+        "add",
+        "cause",
+        "conclude"
+      ],
+      "model": "Une personne apparemment faible peut apporter une aide décisive, car l'utilité de chacun ne dépend pas seulement de sa puissance. Dans Le Lion et le Rat, le lion semble d'abord dominer totalement la situation : le rat se trouve entre ses pattes et ne doit sa survie qu'à sa décision de l'épargner. Pourtant, le rapport de force se renverse lorsque le lion est pris dans un filet. Ses « rugissements » ne le libèrent pas, ce qui montre que sa force habituelle est devenue inefficace. Ensuite, le rat réussit grâce à une capacité adaptée à l'obstacle : il ronge une maille avec ses dents et défait le piège. Sa petite taille ne l'empêche donc pas de sauver celui qui paraissait supérieur. Le récit valorise aussi la reconnaissance, puisque le rat vient aider l'animal qui lui a laissé la vie. Enfin, la morale « Patience et longueur de temps font plus que force ni que rage » souligne l'importance de la persévérance plutôt que de la brutalité. Ainsi, cette fable invite à respecter les plus modestes et à reconnaître la complémentarité des qualités : chacun peut devenir indispensable dans une situation particulière.",
+      "analysis": [
+        "Réponse nette : l'utilité ne dépend pas de la taille.",
+        "Renversement : lion maître puis impuissant dans le filet.",
+        "Qualités du rat : patience, précision et gratitude."
+      ],
+      "errors": [
+        "Ne pas confondre « obliger » (aider) et contraindre.",
+        "Ne pas dire que le rat devient plus fort que le lion."
+      ],
+      "rubric": [
+        {
+          "label": "Réponse au sujet",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: clair."
+        },
+        {
+          "label": "Arguments",
+          "max": 5,
+          "detail": "0: aucun; 2: nommés; 5: nuancés."
+        },
+        {
+          "label": "Preuves du texte",
+          "max": 5,
+          "detail": "0: aucune; 3: 2 appuis; 5: analysés."
+        },
+        {
+          "label": "Cohérence",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue",
+          "max": 3,
+          "detail": "0: confus; 2: clair; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_nouvelle_fantastique",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Nouvelle fantastique : L'horloge figée",
+      "source": {
+        "author": "Atelier écriture 4e",
+        "title": "L'horloge de la bibliothèque",
+        "reference": "Incipit fantastique",
+        "lines": [
+          "La pluie frappait les vitres de la vieille bibliothèque où je rangeais les dossiers.",
+          "Depuis 1894, la grande horloge murale demeurait figée sur onze heures cinquante-huit.",
+          "Son balancier rouillé ne bougeait plus depuis un siècle, m'avait assuré la conservatrice.",
+          "Soudain, quand j'éteignis la lampe, un grincement métallique traversa la salle déserte.",
+          "La grande aiguille glissa vers minuit, et un souffle glacé effleura mon épaule."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Qu'est-ce qui crée l'effet fantastique ?",
+          "o": [
+            "Un voyage annoncé.",
+            "Des dragons dans la salle.",
+            "Un dialogue comique.",
+            "Un fait étrange dans un cadre réaliste."
+          ],
+          "a": 3,
+          "x": "Le fantastique trouble un décor banal par un détail inexplicable."
+        },
+        {
+          "q": "Quel temps marque la rupture aux lignes 4-5 ?",
+          "o": [
+            "Présent.",
+            "Passé simple.",
+            "Futur.",
+            "Conditionnel."
+          ],
+          "a": 1,
+          "x": "« traversa », « glissa », « effleura » détachent l'action soudaine."
+        }
+      ],
+      "prompt": "Écris la suite à la 1re personne (130-190 mots) à l'imparfait et au passé simple en maintenant l'hésitation entre raison et surnaturel.",
+      "minWords": 130,
+      "maxWords": 190,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "cause",
+        "consequence"
+      ],
+      "model": "Je restai pétrifié au milieu de l'allée, la main crispée sur mes clés. D'abord, je cherchai une cause rationnelle : un courant d'air ou une vibration du plancher pouvait avoir débloqué le mécanisme. Pourtant, toutes les fenêtres étaient verrouillées et la pièce demeurait glaciale. Tandis que les douze coups résonnaient dans l'obscurité, mon souffle se fit court. J'avançai prudemment vers le cadran et braquai la lampe de mon téléphone sur les rouages. En effet, une épaisse poussière recouvrait toujours le cuivre, comme si rien n'avait bougé. Cependant, sur la table derrière moi, un vieux registre que j'avais rangé une heure plus tôt reposait ouvert à l'année 1894. Était-ce la fatigue qui troublait ma mémoire, ou une présence invisible ? Je reculai vers la porte, incapable de trancher, tandis que l'horloge affichait de nouveau onze heures cinquante-huit.",
+      "analysis": [
+        "Narration à la 1re personne mêlant imparfait et passé simple.",
+        "Champ lexical du doute et de l'inquiétude.",
+        "Fin ouverte laissant hésiter entre fatigue et surnaturel."
+      ],
+      "errors": [
+        "Ne pas faire apparaître un fantôme évident (merveilleux).",
+        "Ne pas basculer soudainement au présent sans raison."
+      ],
+      "rubric": [
+        {
+          "label": "Fantastique",
+          "max": 4,
+          "detail": "0: rupture; 2: réaliste; 4: doute tenu."
+        },
+        {
+          "label": "Suspense",
+          "max": 4,
+          "detail": "0: plat; 2: simple; 4: progressif."
+        },
+        {
+          "label": "Temps du récit",
+          "max": 4,
+          "detail": "0: mêlés; 2: inégal; 4: imp./PS justes."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: précis."
+        },
+        {
+          "label": "Orthographe",
+          "max": 4,
+          "detail": "0: fragile; 2: lisible; 4: maîtrisé."
+        }
+      ]
+    },
+    {
+      "id": "fr_3e_reseaux_info",
+      "lang": "fr",
+      "level": "3e",
+      "title": "Brevet : S'informer sur les réseaux sociaux",
+      "source": {
+        "author": "Atelier Brevet 3e",
+        "title": "Réseaux sociaux et information",
+        "reference": "Dossier Éducation aux médias",
+        "lines": [
+          "Plus de la moitié des jeunes suivent l'actualité via de courtes vidéos en ligne.",
+          "Ces plateformes offrent un accès immédiat aux événements et aux témoins directs.",
+          "Toutefois, les algorithmes privilégient la colère ou la surprise pour capter l'attention.",
+          "Une rumeur non vérifiée peut être partagée des milliers de fois en quelques minutes.",
+          "S'informer de façon fiable exige donc de croiser les sources avec esprit critique."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Que privilégient les algorithmes selon le texte ?",
+          "o": [
+            "Les émotions fortes qui retiennent l'attention.",
+            "La vérification journalistique.",
+            "Les articles longs.",
+            "Le débat équilibré."
+          ],
+          "a": 0,
+          "x": "L. 3 : ils mettent en avant « la colère ou la surprise »."
+        },
+        {
+          "q": "Quelle attitude le texte recommande-t-il ?",
+          "o": [
+            "Quitter Internet.",
+            "Suivre les comptes populaires.",
+            "Croiser les sources.",
+            "Lire seulement les titres."
+          ],
+          "a": 2,
+          "x": "L. 5 : « croiser les sources avec esprit critique »."
+        }
+      ],
+      "prompt": "Sujet de réflexion Brevet (150-220 mots) : Les réseaux sociaux sont-ils un bon moyen de s'informer ? Rédige un paragraphe nuancé avec thèse, arguments, exemple précis et bilan.",
+      "minWords": 150,
+      "maxWords": 220,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "illustrate",
+        "conclude"
+      ],
+      "model": "Les réseaux sociaux sont un outil d'information utile à condition de ne jamais les considérer comme une source unique. Tout d'abord, ils permettent de suivre l'actualité en temps réel et de rendre des sujets complexes accessibles aux jeunes. Par exemple, de nombreux journaux sérieux et scientifiques y publient des vidéos claires sur le climat ou la santé. De plus, cette diffusion rapide alerte vite les citoyens lors d'un événement majeur. Cependant, ces plateformes comportent des risques réels. En effet, la course au clic favorise les titres excessifs et les fausses rumeurs, souvent partagées avant vérification. Par ailleurs, les algorithmes enferment chacun dans des contenus semblables à ses goûts, ce qui limite la diversité des points de vue. Ainsi, une image ancienne peut être réutilisée hors contexte pour tromper des milliers d'internautes. En conclusion, les réseaux éveillent utilement la curiosité, mais une information fiable impose toujours de vérifier les faits auprès de médias reconnus.",
+      "analysis": [
+        "Thèse nuancée annoncée dès la première phrase.",
+        "Plan équilibré : atouts illustrés puis limites algorithmiques.",
+        "Connecteurs variés assurant la progression logique."
+      ],
+      "errors": [
+        "Ne pas répondre sans nuance (« tout bon » ou « tout mauvais »).",
+        "Ne pas oublier d'illustrer au moins un argument par un exemple."
+      ],
+      "rubric": [
+        {
+          "label": "Réponse au sujet",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: clair."
+        },
+        {
+          "label": "Arguments",
+          "max": 5,
+          "detail": "0: aucun; 2: nommés; 5: nuancés."
+        },
+        {
+          "label": "Exemples précis",
+          "max": 5,
+          "detail": "0: aucune; 3: 2 appuis; 5: analysés."
+        },
+        {
+          "label": "Cohérence",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue",
+          "max": 3,
+          "detail": "0: confus; 2: clair; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_school_diary",
+      "lang": "en",
+      "level": "4e",
+      "title": "School Diary: Our Science Fair Day",
+      "source": {
+        "author": "Greenfield Bulletin",
+        "title": "Year 9 Science Fair",
+        "reference": "School Newsletter #12",
+        "lines": [
+          "Last Friday, sixty pupils took part in our annual Science Fair in the hall.",
+          "Teams had two hours to present their inventions to teachers and visitors.",
+          "Class 9B built a solar car that crossed the room in eight seconds.",
+          "While the judges were testing it, a wheel came loose, so they fixed it fast.",
+          "Finally, everyone voted for the most creative eco-friendly project."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "What problem happened during the test?",
+          "o": [
+            "The lights went out.",
+            "A wheel came loose.",
+            "The judges arrived late.",
+            "The car was lost."
+          ],
+          "a": 1,
+          "x": "L. 4: \"a wheel came loose, so they fixed it fast.\""
+        },
+        {
+          "q": "Which tenses appear in line 4?",
+          "o": [
+            "Present simple + will.",
+            "Present perfect.",
+            "Imperative.",
+            "Past continuous + past simple."
+          ],
+          "a": 3,
+          "x": "\"were testing\" (background) + \"came loose\" (interruption)."
+        }
+      ],
+      "prompt": "Write a diary entry or email (80-120 words) about a special school day. Use past simple and past continuous, mention one small problem, and describe your feelings.",
+      "minWords": 80,
+      "maxWords": 120,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "cause",
+        "oppose",
+        "conclude"
+      ],
+      "model": "Hi Sam, let me tell you about our Science Fair last Friday! First of all, my team built a tiny solar car for the eco-challenge. When the fair began, we were setting up our stand and lots of pupils came to watch. However, while I was explaining the solar panel, a wire broke and the car stopped! I felt nervous because the judges were waiting. Luckily, my partner fixed the battery in two minutes. In the end, we finished second and felt super proud. All in all, it was a fantastic day!",
+      "analysis": [
+        "Natural email voice with clear timeline and feelings.",
+        "Good mix of past continuous (was explaining) and past simple (stopped).",
+        "Connectors guide the story (First of all, However, because, All in all)."
+      ],
+      "errors": [
+        "Use past simple (not present) for dated past events.",
+        "After did/didn't, keep the base verb (never \"didn't worked*\")."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_anti_bullying",
+      "lang": "en",
+      "level": "4e",
+      "title": "Kill the rumours: Standing up against bullying",
+      "sourceRef": "a_kill_rumours_202611",
+      "source": {
+        "author": "School Campaign",
+        "title": "Stop the Rumour Before It Spreads",
+        "reference": "4e Kill the rumours unit",
+        "lines": [
+          "On Monday, a mean rumour infiltrated the Year 9 group chat before class.",
+          "Several pupils shared the post without checking if it was true.",
+          "Maya felt devastated and avoided the canteen during lunch break.",
+          "Cruel jokes seem contagious, yet silence only helps a bully feel stronger.",
+          "Finally, two bystanders spoke up, called the bully out, and told a reliable teacher."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "What mistake did several pupils make?",
+          "o": [
+            "They missed class.",
+            "They lost their phones.",
+            "They shared a post without checking.",
+            "They told a teacher too early."
+          ],
+          "a": 2,
+          "x": "L. 2: \"shared the post without checking if it was true.\""
+        },
+        {
+          "q": "How did the two bystanders react?",
+          "o": [
+            "They spoke up and informed a teacher.",
+            "They forwarded the joke.",
+            "They stayed silent.",
+            "They left school."
+          ],
+          "a": 0,
+          "x": "L. 5: they \"spoke up, called the bully out, and told a reliable teacher.\""
+        }
+      ],
+      "prompt": "Write an opinion paragraph (80-120 words) on why rumours hurt and what bystanders should do. Reuse at least four \"Kill the rumours\" words and modals (must, should, mustn't).",
+      "minWords": 80,
+      "maxWords": 120,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "oppose",
+        "illustrate",
+        "conclude"
+      ],
+      "model": "First of all, online rumours are dangerous because a single mean message can spread fast and leave a deep scar. Victims often feel devastated and lose trust in classmates. However, bystanders have real power to stop cyberbullying. For example, we must always check facts before we share a post, and we mustn't forward cruel jokes. Moreover, if we notice someone suffering, we should stand up for them and speak up. Calling a bully out and telling a reliable adult protects everyone. To sum up, we must all take a stand to promote respect.",
+      "analysis": [
+        "Clear opinion using modals + base verb (must check, mustn't forward, should stand up).",
+        "Reuses unit lexis naturally (spread, scar, devastated, bystanders, reliable).",
+        "Moves logically from harm to concrete bystander action."
+      ],
+      "errors": [
+        "Never put \"to\" after a modal (\"must to check*\" -> \"must check\").",
+        "Watch false friends: \"sensible\" = raisonnable, not sensible (sensitive)."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "en_3e_tech_environment",
+      "lang": "en",
+      "level": "3e",
+      "title": "Opinion: Can technology protect the planet?",
+      "source": {
+        "author": "Teen Planet Mag",
+        "title": "Green Innovation or E-Waste?",
+        "reference": "3e Environment dossier",
+        "lines": [
+          "Solar panels and wind turbines now supply clean power to millions of homes.",
+          "Satellites and apps also track deforestation and warn cities about floods.",
+          "However, making smartphones requires rare metals and huge energy.",
+          "Every year, tonnes of old devices become e-waste instead of being recycled.",
+          "Experts say innovation only works if consumers also reduce their habits."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Which green use of digital tools is named?",
+          "o": [
+            "Building bigger cars.",
+            "Mining oceans.",
+            "Replacing schools.",
+            "Tracking deforestation and floods."
+          ],
+          "a": 3,
+          "x": "L. 2: \"track deforestation and warn cities about floods.\""
+        },
+        {
+          "q": "What condition do experts mention?",
+          "o": [
+            "Ban solar power.",
+            "Consumers must also reduce habits.",
+            "Throw away old phones.",
+            "Stop science classes."
+          ],
+          "a": 1,
+          "x": "L. 5: \"only works if consumers also reduce their habits.\""
+        }
+      ],
+      "prompt": "Brevet opinion essay (100-140 words): Can modern technology save the planet? Present advantages and limits with examples, then give your personal conclusion.",
+      "minWords": 100,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "illustrate",
+        "conclude"
+      ],
+      "model": "Can modern technology save the planet? To begin with, green innovation helps fight climate change. For instance, renewable energy like solar and wind power reduces carbon emissions compared to fossil fuels. In addition, satellites help scientists protect biodiversity and save water. Nevertheless, technology alone cannot solve the crisis. Making phones and laptops uses huge energy and creates tonnes of electronic waste every year. Furthermore, large data centres consume vast electricity when people stream videos daily. In conclusion, technology is a useful tool, yet we will only protect the environment if we also repair our devices, recycle properly, and consume more responsibly.",
+      "analysis": [
+        "Balanced 3e structure: question, pros, cons, personal conclusion.",
+        "Strong eco-tech vocabulary (renewable energy, biodiversity, e-waste).",
+        "Accurate type-1 conditional (will protect... if we repair)."
+      ],
+      "errors": [
+        "Never use \"will\" after \"if\" (\"if we will repair*\" -> \"if we repair\").",
+        "Avoid \"actually\" for \"actuellement\" (use \"nowadays\" or \"currently\")."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "en_3e_cultural_response",
+      "lang": "en",
+      "level": "3e",
+      "title": "Cultural Blog: Discovering London",
+      "source": {
+        "author": "Clara, Year 10",
+        "title": "Three Days Across London",
+        "reference": "Student Travel Blog",
+        "lines": [
+          "We reached St Pancras by Eurostar and hopped onto a red double-decker bus.",
+          "At Camden Market, stalls sold food from India, Mexico, and Jamaica side by side.",
+          "Next morning, we visited the British Museum, where entry is free for everyone.",
+          "Although sunshine turned to drizzle in ten minutes, nobody complained.",
+          "What struck me most was how politely people queued and thanked the bus driver."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "What surprised Clara most in London?",
+          "o": [
+            "Polite queuing and thanking drivers.",
+            "High museum prices.",
+            "No international food.",
+            "Hot weather all week."
+          ],
+          "a": 0,
+          "x": "L. 5: \"how politely people queued and thanked the bus driver.\""
+        },
+        {
+          "q": "Which detail proves London is multicultural?",
+          "o": [
+            "Red buses.",
+            "Eurostar trains.",
+            "Food from India, Mexico, and Jamaica.",
+            "Brief drizzle."
+          ],
+          "a": 2,
+          "x": "L. 2 highlights stalls from three continents at Camden Market."
+        }
+      ],
+      "prompt": "Write a travel blog post (100-140 words) about a trip to an English-speaking city. Describe two places, compare one habit with France, and say why you recommend it.",
+      "minWords": 100,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "cause",
+        "conclude"
+      ],
+      "model": "Last spring, I spent four unforgettable days in London with my class, and I would love to go back! First, we visited the British Museum, where I saw ancient Egyptian treasures for free. Moreover, we crossed Tower Bridge and explored Camden Market, which was much livelier than I had expected. On the other hand, some daily habits felt different from France. For example, British people queue patiently for buses and eat dinner earlier than we do. Even though it rained twice, every walk was enjoyable because locals were always ready to help us. All in all, London is a vibrant, multicultural city that every teen should discover.",
+      "analysis": [
+        "Lively blog tone combining narrative past and cultural contrast.",
+        "Accurate comparatives (livelier than), relatives (where, which), and Even though.",
+        "Covers every requirement neatly within 100-140 words."
+      ],
+      "errors": [
+        "Never double comparatives (\"more livelier*\" -> \"much livelier\").",
+        "Use \"who\" (not \"which\") for people (\"locals who...\")."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_vacaciones",
+      "lang": "es",
+      "level": "4e",
+      "title": "Relato: Unas vacaciones inolvidables",
+      "source": {
+        "author": "Postal de Lucía",
+        "title": "Saludos desde Granada",
+        "reference": "Taller de pasado (4e)",
+        "lines": [
+          "¡Hola desde Andalucía! El verano pasado viajé a Granada en tren con mi familia.",
+          "Hacía mucho calor, pero los jardines de la Alhambra eran frescos y preciosos.",
+          "Mientras paseábamos por el Albaicín, escuchamos una guitarra flamenca.",
+          "Compramos recuerdos en una tienda y probamos unas tapas riquísimas.",
+          "Fue un viaje genial porque conocimos a gente muy amable."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Cómo viajó Lucía a Granada?",
+          "o": [
+            "En avión.",
+            "En tren.",
+            "En barco.",
+            "En bicicleta."
+          ],
+          "a": 1,
+          "x": "L. 1 : « viajé a Granada en tren »."
+        },
+        {
+          "q": "¿Por qué usa « hacía » y « eran » en la línea 2?",
+          "o": [
+            "Obligación futura.",
+            "Acción única.",
+            "Orden.",
+            "Descripción en el pasado."
+          ],
+          "a": 3,
+          "x": "L'imparfait décrit la météo et le décor au passé."
+        }
+      ],
+      "prompt": "Escribe una postal o relato (70-100 palabras) sobre unas vacaciones pasadas usando indefinido e imperfecto, y di qué te gustó más.",
+      "minWords": 70,
+      "maxWords": 100,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "cause",
+        "conclude"
+      ],
+      "model": "El verano pasado fui a Valencia con mis padres una semana. Primero, visitamos la Ciudad de las Artes, que era moderna e impresionante. Además, íbamos a la playa cada tarde porque hacía sol y el agua estaba tibia. Sin embargo, el jueves llovió mucho, así que fuimos a un museo y comimos una paella deliciosa en el centro. Lo que más me gustó fue pasear en bicicleta por el antiguo río. En conclusión, fueron unas vacaciones inolvidables y quiero volver pronto.",
+      "analysis": [
+        "Alternance juste indefinido (fui, visitamos, llovió) / imperfecto (era, hacía).",
+        "Distinction ser/estar maîtrisée (era moderna / estaba tibia).",
+        "Connecteurs variés structurant le récit et la fin."
+      ],
+      "errors": [
+        "Ne pas confondre ser (qualité) et estar (lieu ou état).",
+        "Penser aux accents de l'indefinido (visitó, comí, llovió)."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_medioambiente",
+      "lang": "es",
+      "level": "4e",
+      "title": "Consejos: Proteger el medioambiente",
+      "source": {
+        "author": "Club Eco-Instituto",
+        "title": "¡Actuemos por el planeta!",
+        "reference": "Cartel escolar (4e)",
+        "lines": [
+          "En nuestro instituto tiramos demasiadas botellas de plástico cada semana.",
+          "Muchas veces las luces de las aulas quedan encendidas en el recreo.",
+          "Para reducir la contaminación, hay que separar los residuos.",
+          "También tenemos que ahorrar agua y apagar los ordenadores.",
+          "Con pequeños gestos diarios, todos podemos proteger el planeta."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué problemas denuncia el cartel?",
+          "o": [
+            "Ruido y retrasos.",
+            "Falta de libros.",
+            "Botellas de plástico y luces encendidas.",
+            "Demasiadas bicicletas."
+          ],
+          "a": 2,
+          "x": "L. 1-2 : « botellas de plástico » y « luces... encendidas »."
+        },
+        {
+          "q": "¿Qué expresa « hay que separar »?",
+          "o": [
+            "Obligación impersonal.",
+            "Acción pasada.",
+            "Duda.",
+            "Comparación."
+          ],
+          "a": 0,
+          "x": "« Hay que + inf. » traduit « il faut » (impersonnel)."
+        }
+      ],
+      "prompt": "Escribe consejos (70-100 palabras) para proteger el medioambiente en el instituto: un problema, tres soluciones con « hay que », « tener que » o « deber », y una conclusión.",
+      "minWords": 70,
+      "maxWords": 100,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "consequence",
+        "illustrate",
+        "conclude"
+      ],
+      "model": "En primer lugar, el planeta sufre porque malgastamos agua y producimos demasiados residuos. Por eso, todos debemos cambiar nuestros hábitos en el instituto. Por ejemplo, hay que reciclar el papel y llevar una botella reutilizable en vez de plástico. También tenemos que venir a pie o en bicicleta para reducir la contaminación. Además, debemos apagar las luces al salir del aula. En resumen, si cada alumno actúa hoy, construiremos un futuro más limpio para todos.",
+      "analysis": [
+        "Trois structures d'obligation justes (debemos, hay que, tenemos que).",
+        "Por eso (conséquence) vs para reducir (but) bien distingués.",
+        "Lexique écologique précis et exemples concrets."
+      ],
+      "errors": [
+        "Jamais « debo que* » : deber + infinitif directement.",
+        "Distinguer « para + inf. » (but) et « por » (cause)."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    },
+    {
+      "id": "es_3e_vida_estudios",
+      "lang": "es",
+      "level": "3e",
+      "title": "Opinión: Pantallas y estudios",
+      "source": {
+        "author": "Revista Juvenil",
+        "title": "¿Demasiado tiempo con el móvil?",
+        "reference": "Encuesta escolar (3e)",
+        "lines": [
+          "Muchos jóvenes pasan más de tres horas al día mirando el móvil.",
+          "Por una parte, las aplicaciones ayudan a buscar datos y repasar idiomas.",
+          "Por otra parte, las notificaciones cortan la concentración en los deberes.",
+          "Usar pantallas antes de dormir provoca cansancio y peores notas.",
+          "Los médicos aconsejan apagar el móvil antes para que el cerebro descanse."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué ventaja menciona el texto?",
+          "o": [
+            "Dormir más.",
+            "Sustituir profesores.",
+            "Menos deberes.",
+            "Buscar datos y repasar idiomas."
+          ],
+          "a": 3,
+          "x": "L. 2 : « ayudan a buscar datos y repasar idiomas »."
+        },
+        {
+          "q": "¿Por qué « descanse » va en subjuntivo?",
+          "o": [
+            "Hecho pasado.",
+            "Tras « para que » (but).",
+            "Indicativo irregular.",
+            "Tras « porque »."
+          ],
+          "a": 1,
+          "x": "« Para que » déclenche toujours le subjonctif."
+        }
+      ],
+      "prompt": "Redacta una opinión (80-120 palabras) sobre el móvil y los estudios: una ventaja, un límite, un consejo con « creo que », « aunque » y subjuntivo (« para que » / « es importante que »).",
+      "minWords": 80,
+      "maxWords": 120,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "consequence",
+        "conclude"
+      ],
+      "model": "Creo que el móvil es muy práctico, aunque puede perjudicar los estudios sin límites. Primero, sirve para comunicarnos y buscar vocabulario en los deberes. Además, existen aplicaciones útiles para repasar antes de un examen. Sin embargo, las redes sociales distraen fácilmente y quitan horas de sueño. Por lo tanto, es importante que los jóvenes fijen horarios claros cada tarde. Por ejemplo, aconsejo dejar el teléfono en otra habitación para que podamos concentrarnos bien. En conclusión, la tecnología ayuda mucho si la usamos con equilibrio.",
+      "analysis": [
+        "Opinion nuancée (« Creo que... aunque... ») de niveau 3e.",
+        "Deux subjonctifs exacts (fijen, podamos) après déclencheurs.",
+        "Structure fluide et connecteurs variés."
+      ],
+      "errors": [
+        "Ne pas mettre l'indicatif après « para que » ou « es importante que ».",
+        "Faux-ami : « la habitación » = la chambre, pas la maison."
+      ],
+      "rubric": [
+        {
+          "label": "Consigne/mots",
+          "max": 4,
+          "detail": "0: hors sujet; 2: partiel; 4: respecté."
+        },
+        {
+          "label": "Idées",
+          "max": 4,
+          "detail": "0: vide; 2: simple; 4: justifié."
+        },
+        {
+          "label": "Connecteurs",
+          "max": 4,
+          "detail": "0: aucun; 2: basiques; 4: variés."
+        },
+        {
+          "label": "Lexique",
+          "max": 4,
+          "detail": "0: pauvre; 2: courant; 4: riche."
+        },
+        {
+          "label": "Grammaire",
+          "max": 4,
+          "detail": "0: bloquant; 2: local; 4: juste."
+        }
+      ]
+    }
+  ],
+  "audioDrills": {
+    "en": [
+      {
+        "id": "audio_en_6e_intro",
+        "lang": "en",
+        "level": "6e",
+        "title": "Meeting a New Classmate",
+        "transcript": "Hello! My name is Leo and I am twelve. I live in Bristol with my parents and my sister Mia. I have got a black dog called Milo, and I love playing basketball after school.",
+        "ipaHint": "/ˈklɑːsmeɪt/ · /ˈbrɪstəl/ · /ˈbæskɪtbɔːl/",
+        "questions": [
+          {
+            "q": "How old is Leo?",
+            "o": [
+              "Twelve",
+              "Eleven",
+              "Thirteen",
+              "Fourteen"
+            ],
+            "a": 0,
+            "x": "\"I am twelve.\""
+          },
+          {
+            "q": "Where does he live?",
+            "o": [
+              "London",
+              "Manchester",
+              "Bristol",
+              "Dublin"
+            ],
+            "a": 2,
+            "x": "\"I live in Bristol.\""
+          },
+          {
+            "q": "Which sport does he love?",
+            "o": [
+              "Football",
+              "Tennis",
+              "Swimming",
+              "Basketball"
+            ],
+            "a": 3,
+            "x": "\"playing basketball after school.\""
+          }
+        ]
+      },
+      {
+        "id": "audio_en_5e_weekend",
+        "lang": "en",
+        "level": "5e",
+        "title": "Weekend Plans in Brighton",
+        "transcript": "This Saturday, we are going to take the nine o'clock train to Brighton. The forecast says it is going to be sunny and warm. We are going to walk on the pier and eat fish and chips.",
+        "ipaHint": "/ˈbraɪtən/ · /ˈweðə/ · /pɪə/",
+        "questions": [
+          {
+            "q": "How will they go to Brighton?",
+            "o": [
+              "By car",
+              "By train",
+              "By bus",
+              "By bike"
+            ],
+            "a": 1,
+            "x": "\"take the nine o'clock train.\""
+          },
+          {
+            "q": "What weather is forecast?",
+            "o": [
+              "Rainy",
+              "Snowy",
+              "Foggy",
+              "Sunny and warm"
+            ],
+            "a": 3,
+            "x": "\"sunny and warm.\""
+          },
+          {
+            "q": "What will they eat?",
+            "o": [
+              "Fish and chips",
+              "Sandwiches",
+              "Pizza",
+              "Burgers"
+            ],
+            "a": 0,
+            "x": "\"eat fish and chips.\""
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_museum",
+        "lang": "en",
+        "level": "4e",
+        "title": "A Trip to the Science Museum",
+        "transcript": "Yesterday, our class visited the Science Museum in London. Although the coach arrived twenty minutes late because of traffic, we tested a solar car and took photos before going home at six.",
+        "ipaHint": "/ˈsaɪəns mjuːˈziːəm/ · /ˈɔːlðəʊ/ · /ˈsəʊlə/",
+        "questions": [
+          {
+            "q": "Why was the coach late?",
+            "o": [
+              "Engine trouble",
+              "Wrong road",
+              "Traffic",
+              "Rain"
+            ],
+            "a": 2,
+            "x": "\"late because of traffic.\""
+          },
+          {
+            "q": "What did they test?",
+            "o": [
+              "A solar car",
+              "A robot",
+              "A telescope",
+              "A rocket"
+            ],
+            "a": 0,
+            "x": "\"we tested a solar car.\""
+          },
+          {
+            "q": "When did they go home?",
+            "o": [
+              "At four",
+              "At six",
+              "At five",
+              "At seven"
+            ],
+            "a": 1,
+            "x": "\"before going home at six.\""
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_rumour",
+        "lang": "en",
+        "level": "4e",
+        "title": "Speaking Up After Class",
+        "transcript": "While pupils were leaving the playground, Noah noticed a mean rumour on the class chat. Instead of staying a silent bystander, he checked the facts and spoke up. The head teacher stopped the rumour before lunch.",
+        "ipaHint": "/ˈruːmə/ · /ˈbaɪstændə/ · /ˈkʌrɪdʒ/",
+        "questions": [
+          {
+            "q": "When did Noah see the rumour?",
+            "o": [
+              "In maths",
+              "At night",
+              "On the bus",
+              "Leaving the playground"
+            ],
+            "a": 3,
+            "x": "\"While pupils were leaving the playground.\""
+          },
+          {
+            "q": "What did Noah do?",
+            "o": [
+              "Forwarded it",
+              "Checked facts and spoke up",
+              "Stayed silent",
+              "Left school"
+            ],
+            "a": 1,
+            "x": "\"he checked the facts and spoke up.\""
+          },
+          {
+            "q": "Who stopped the rumour?",
+            "o": [
+              "A coach",
+              "Noah's parents",
+              "The head teacher",
+              "Another class"
+            ],
+            "a": 2,
+            "x": "\"The head teacher stopped the rumour.\""
+          }
+        ]
+      },
+      {
+        "id": "audio_en_3e_green_city",
+        "lang": "en",
+        "level": "3e",
+        "title": "Green Transport for Teens",
+        "transcript": "Since 2022, our town has built thirty kilometres of cycle lanes near schools. As a result, air pollution has dropped and more teens ride bikes. Next year, the council will add free electric buses.",
+        "ipaHint": "/ɪnˈvaɪrənmənt/ · /ˈsaɪklɪŋ/ · /pəˈluːʃən/",
+        "questions": [
+          {
+            "q": "How many km of cycle lanes were built?",
+            "o": [
+              "Thirty",
+              "Twenty",
+              "Thirteen",
+              "Fifty"
+            ],
+            "a": 0,
+            "x": "\"thirty kilometres of cycle lanes.\""
+          },
+          {
+            "q": "What positive result happened?",
+            "o": [
+              "Free trains",
+              "Shorter days",
+              "Air pollution dropped",
+              "No cars"
+            ],
+            "a": 2,
+            "x": "\"air pollution has dropped.\""
+          },
+          {
+            "q": "What will the council add next year?",
+            "o": [
+              "Metro lines",
+              "Car parks",
+              "An airport",
+              "Free electric buses"
+            ],
+            "a": 3,
+            "x": "\"will add free electric buses.\""
+          }
+        ]
+      },
+      {
+        "id": "audio_en_3e_exchange",
+        "lang": "en",
+        "level": "3e",
+        "title": "School Exchange in Dublin",
+        "transcript": "Remember that you must bring your passport and a waterproof jacket because Irish weather changes fast. If you stay with a host family, you should ask politely about meal times. Our ferry leaves Sunday at eight thirty.",
+        "ipaHint": "/ɪksˈtʃeɪndʒ/ · /ˈdʌblɪn/ · /ˈwɔːtəpruːf/",
+        "questions": [
+          {
+            "q": "Why pack a waterproof jacket?",
+            "o": [
+              "Boat race",
+              "Weather changes fast",
+              "School uniform",
+              "Camping"
+            ],
+            "a": 1,
+            "x": "\"Irish weather changes fast.\""
+          },
+          {
+            "q": "What advice is given for host families?",
+            "o": [
+              "Cook dinner",
+              "Speak French",
+              "Come late",
+              "Ask about meal times"
+            ],
+            "a": 3,
+            "x": "\"ask politely about meal times.\""
+          },
+          {
+            "q": "When does the ferry leave?",
+            "o": [
+              "Sunday 8:30",
+              "Saturday 8:00",
+              "Monday 9:00",
+              "Friday 7:30"
+            ],
+            "a": 0,
+            "x": "\"Sunday at eight thirty.\""
+          }
+        ]
+      }
+    ],
+    "es": [
+      {
+        "id": "audio_es_6e_saludos",
+        "lang": "es",
+        "level": "6e",
+        "title": "¡Hola! Me presento",
+        "transcript": "¡Hola! Me llamo Sofía, tengo once años y vivo en Sevilla con mi hermano. Tengo un perro marrón llamado Coco. Mi color favorito es el azul y me gusta dibujar.",
+        "ipaHint": "/ˈola/ · /ʝaˈmaɾse/ · /ˈpero/",
+        "questions": [
+          {
+            "q": "¿Cuántos años tiene Sofía?",
+            "o": [
+              "Diez",
+              "Doce",
+              "Once",
+              "Trece"
+            ],
+            "a": 2,
+            "x": "« tengo once años »."
+          },
+          {
+            "q": "¿Cómo se llama su perro?",
+            "o": [
+              "Coco",
+              "Max",
+              "Leo",
+              "Sol"
+            ],
+            "a": 0,
+            "x": "« llamado Coco »."
+          },
+          {
+            "q": "¿Qué le gusta hacer?",
+            "o": [
+              "Nadar",
+              "Dibujar",
+              "Cantar",
+              "Cocinar"
+            ],
+            "a": 1,
+            "x": "« me gusta dibujar »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_5e_instituto",
+        "lang": "es",
+        "level": "5e",
+        "title": "Un día en el instituto",
+        "transcript": "De lunes a viernes, las clases empiezan a las ocho y media. Mi asignatura preferida son las ciencias porque hacemos experimentos. En el recreo hablo con amigos y juego al fútbol.",
+        "ipaHint": "/instiˈtuto/ · /ˈθjenθjas/ · /ˈfutbol/",
+        "questions": [
+          {
+            "q": "¿A qué hora empiezan las clases?",
+            "o": [
+              "8:00",
+              "9:15",
+              "9:00",
+              "8:30"
+            ],
+            "a": 3,
+            "x": "« a las ocho y media »."
+          },
+          {
+            "q": "¿Cuál es su asignatura favorita?",
+            "o": [
+              "Historia",
+              "Ciencias",
+              "Inglés",
+              "Música"
+            ],
+            "a": 1,
+            "x": "« son las ciencias »."
+          },
+          {
+            "q": "¿Qué hace en el recreo?",
+            "o": [
+              "Lee",
+              "Come en casa",
+              "Habla y juega al fútbol",
+              "Dibuja"
+            ],
+            "a": 2,
+            "x": "« hablo con amigos y juego al fútbol »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_valencia",
+        "lang": "es",
+        "level": "4e",
+        "title": "Recuerdos de Valencia",
+        "transcript": "En julio pasé diez días en Valencia con mis abuelos. Cada mañana caminábamos por la playa mientras brillaba el sol. El sábado fuimos al acuario, donde vimos delfines y sacamos fotos.",
+        "ipaHint": "/baˈlenθja/ · /ˈplaja/ · /delˈfines/",
+        "questions": [
+          {
+            "q": "¿Con quién fue a Valencia?",
+            "o": [
+              "Con sus abuelos",
+              "Con su clase",
+              "Con primos",
+              "Solo"
+            ],
+            "a": 0,
+            "x": "« con mis abuelos »."
+          },
+          {
+            "q": "¿Qué hacían por la mañana?",
+            "o": [
+              "Dormían",
+              "Iban al cine",
+              "Caminaban por la playa",
+              "Estudiaban"
+            ],
+            "a": 2,
+            "x": "« caminábamos por la playa »."
+          },
+          {
+            "q": "¿Qué vieron en el acuario?",
+            "o": [
+              "Leones",
+              "Tortugas",
+              "Osos",
+              "Delfines"
+            ],
+            "a": 3,
+            "x": "« vimos delfines »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_ecologia",
+        "lang": "es",
+        "level": "4e",
+        "title": "Campaña ecológica escolar",
+        "transcript": "Esta semana celebramos la campaña verde en el instituto. Hay que separar el papel y el plástico en los contenedores del pasillo. El viernes tenemos que venir a pie o en bicicleta para reducir la contaminación.",
+        "ipaHint": "/ekoˈloxiko/ · /reθiˈklaxe/ · /biθiˈkleta/",
+        "questions": [
+          {
+            "q": "¿Dónde están los contenedores?",
+            "o": [
+              "En el gimnasio",
+              "En el pasillo",
+              "En la cocina",
+              "En la plaza"
+            ],
+            "a": 1,
+            "x": "« en los contenedores del pasillo »."
+          },
+          {
+            "q": "¿Qué día hay que venir en bici o a pie?",
+            "o": [
+              "Lunes",
+              "Miércoles",
+              "Sábado",
+              "Viernes"
+            ],
+            "a": 3,
+            "x": "« El viernes »."
+          },
+          {
+            "q": "¿Cuál es el objetivo?",
+            "o": [
+              "Reducir la contaminación",
+              "Ahorrar dinero",
+              "Llegar tarde",
+              "Jugar"
+            ],
+            "a": 0,
+            "x": "« para reducir la contaminación »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_3e_solidario",
+        "lang": "es",
+        "level": "3e",
+        "title": "Un proyecto solidario",
+        "transcript": "El mes próximo, los alumnos organizarán un concierto solidario en el teatro municipal. Venderán entradas a cinco euros y recogerán libros usados. Todo el dinero servirá para comprar material escolar.",
+        "ipaHint": "/pɾoˈʝekto/ · /soliˈðaɾjo/ · /konˈθjeɾto/",
+        "questions": [
+          {
+            "q": "¿Dónde será el concierto?",
+            "o": [
+              "En el patio",
+              "En el estadio",
+              "En el teatro municipal",
+              "En el parque"
+            ],
+            "a": 2,
+            "x": "« en el teatro municipal »."
+          },
+          {
+            "q": "¿Cuánto costará la entrada?",
+            "o": [
+              "Cinco euros",
+              "Tres euros",
+              "Diez euros",
+              "Gratis"
+            ],
+            "a": 0,
+            "x": "« a cinco euros »."
+          },
+          {
+            "q": "¿Para qué servirá el dinero?",
+            "o": [
+              "Un viaje",
+              "Material escolar",
+              "Una fiesta",
+              "Deportes"
+            ],
+            "a": 1,
+            "x": "« comprar material escolar »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_3e_pantallas",
+        "lang": "es",
+        "level": "3e",
+        "title": "Pantallas y deberes",
+        "transcript": "Mirar el móvil mientras estudias provoca errores y cansancio. Los profesores recomiendan que pongas el teléfono en modo avión una hora para concentrarte. Así terminarás antes y dormirás mejor.",
+        "ipaHint": "/panˈtaʎas/ · /deˈβeɾes/ · /desˈkanso/",
+        "questions": [
+          {
+            "q": "¿Qué provoca mirar el móvil al estudiar?",
+            "o": [
+              "Mejor memoria",
+              "Más sueño",
+              "Menos deberes",
+              "Errores y cansancio"
+            ],
+            "a": 3,
+            "x": "« provoca errores y cansancio »."
+          },
+          {
+            "q": "¿Qué recomiendan los profesores?",
+            "o": [
+              "Estudiar de noche",
+              "Modo avión una hora",
+              "Borrar apps",
+              "No usar libros"
+            ],
+            "a": 1,
+            "x": "« en modo avión una hora »."
+          },
+          {
+            "q": "¿Cuál es el beneficio?",
+            "o": [
+              "Menos clases",
+              "Un premio",
+              "Terminar antes y dormir mejor",
+              "Sin exámenes"
+            ],
+            "a": 2,
+            "x": "« terminarás antes y dormirás mejor »."
+          }
+        ]
+      }
+    ]
+  }
+}

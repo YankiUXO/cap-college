@@ -1,0 +1,925 @@
+{
+  "tenses": [
+    {
+      "id": "presente",
+      "label": "Presente de indicativo",
+      "group": "Indicativo",
+      "description": "Action actuelle, habitude ou vérité générale."
+    },
+    {
+      "id": "preterito_perfecto",
+      "label": "Pretérito perfecto",
+      "group": "Indicativo",
+      "description": "Passé récent ou lié au présent (hoy, esta semana, ya, nunca) : haber + participe passé."
+    },
+    {
+      "id": "imperfecto",
+      "label": "Pretérito imperfecto",
+      "group": "Indicativo",
+      "description": "Description, habitude ou arrière-plan dans le passé (3 seuls irréguliers : ser, ir, ver)."
+    },
+    {
+      "id": "indefinido",
+      "label": "Pretérito indefinido",
+      "group": "Indicativo",
+      "description": "Action passée ponctuelle et révolue (ayer, el año pasado, en 2020)."
+    },
+    {
+      "id": "futuro_proximo",
+      "label": "Futuro próximo",
+      "group": "Perífrasis",
+      "description": "Projet proche : ir a + infinitif."
+    },
+    {
+      "id": "futuro",
+      "label": "Futuro simple",
+      "group": "Indicativo",
+      "description": "Avenir, projet ou hypothèse sur le présent (terminaisons uniques sur l'infinitif ou radical irrégulier)."
+    },
+    {
+      "id": "condicional",
+      "label": "Condicional simple",
+      "group": "Indicativo",
+      "description": "Hypothèse, politesse, conseil ou futur dans le passé (même radical que le futur)."
+    },
+    {
+      "id": "imperativo_af",
+      "label": "Imperativo afirmativo",
+      "group": "Imperativo",
+      "description": "Ordre ou conseil positif (5 personnes : tú, usted, nosotros, vosotros, ustedes ; enclise des pronoms)."
+    },
+    {
+      "id": "imperativo_neg",
+      "label": "Imperativo negativo",
+      "group": "Imperativo",
+      "description": "Défense / interdiction (no + subjonctif présent sur les 5 personnes)."
+    },
+    {
+      "id": "subjuntivo",
+      "label": "Presente de subjuntivo",
+      "group": "Subjuntivo",
+      "description": "Souhait, doute, conseil, but (para que, querer que, cuando + futur)."
+    }
+  ],
+  "verbs": [
+    {
+      "id": "hablar",
+      "inf": "hablar",
+      "fr": "parler",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "trabajar",
+      "inf": "trabajar",
+      "fr": "travailler",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "estudiar",
+      "inf": "estudiar",
+      "fr": "étudier",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "mirar",
+      "inf": "mirar",
+      "fr": "regarder",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "escuchar",
+      "inf": "escuchar",
+      "fr": "écouter",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "bailar",
+      "inf": "bailar",
+      "fr": "danser",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "comprar",
+      "inf": "comprar",
+      "fr": "acheter",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "llegar",
+      "inf": "llegar",
+      "fr": "arriver",
+      "group": "ar",
+      "level": "4e",
+      "ortho": "gar"
+    },
+    {
+      "id": "buscar",
+      "inf": "buscar",
+      "fr": "chercher",
+      "group": "ar",
+      "level": "4e",
+      "ortho": "car"
+    },
+    {
+      "id": "comer",
+      "inf": "comer",
+      "fr": "manger",
+      "group": "er",
+      "level": "5e"
+    },
+    {
+      "id": "beber",
+      "inf": "beber",
+      "fr": "boire",
+      "group": "er",
+      "level": "5e"
+    },
+    {
+      "id": "aprender",
+      "inf": "aprender",
+      "fr": "apprendre",
+      "group": "er",
+      "level": "5e"
+    },
+    {
+      "id": "vivir",
+      "inf": "vivir",
+      "fr": "vivre",
+      "group": "ir",
+      "level": "5e"
+    },
+    {
+      "id": "escribir",
+      "inf": "escribir",
+      "fr": "écrire",
+      "group": "ir",
+      "level": "5e",
+      "pp": "escrito"
+    },
+    {
+      "id": "abrir",
+      "inf": "abrir",
+      "fr": "ouvrir",
+      "group": "ir",
+      "level": "5e",
+      "pp": "abierto"
+    },
+    {
+      "id": "ser",
+      "inf": "ser",
+      "fr": "être (essence)",
+      "group": "er",
+      "level": "6e",
+      "pres": [
+        "soy",
+        "eres",
+        "es",
+        "somos",
+        "sois",
+        "son"
+      ],
+      "imperf": [
+        "era",
+        "eras",
+        "era",
+        "éramos",
+        "erais",
+        "eran"
+      ],
+      "pret": [
+        "fui",
+        "fuiste",
+        "fue",
+        "fuimos",
+        "fuisteis",
+        "fueron"
+      ],
+      "impTu": "sé",
+      "subj": [
+        "sea",
+        "seas",
+        "sea",
+        "seamos",
+        "seáis",
+        "sean"
+      ]
+    },
+    {
+      "id": "estar",
+      "inf": "estar",
+      "fr": "être (état, lieu)",
+      "group": "ar",
+      "level": "5e",
+      "pres": [
+        "estoy",
+        "estás",
+        "está",
+        "estamos",
+        "estáis",
+        "están"
+      ],
+      "pretStem": "estuv",
+      "subj": [
+        "esté",
+        "estés",
+        "esté",
+        "estemos",
+        "estéis",
+        "estén"
+      ]
+    },
+    {
+      "id": "ir",
+      "inf": "ir",
+      "fr": "aller",
+      "group": "ir",
+      "level": "5e",
+      "pres": [
+        "voy",
+        "vas",
+        "va",
+        "vamos",
+        "vais",
+        "van"
+      ],
+      "imperf": [
+        "iba",
+        "ibas",
+        "iba",
+        "íbamos",
+        "ibais",
+        "iban"
+      ],
+      "pret": [
+        "fui",
+        "fuiste",
+        "fue",
+        "fuimos",
+        "fuisteis",
+        "fueron"
+      ],
+      "impAf": [
+        "ve",
+        "vaya",
+        "vamos",
+        "id",
+        "vayan"
+      ],
+      "subj": [
+        "vaya",
+        "vayas",
+        "vaya",
+        "vayamos",
+        "vayáis",
+        "vayan"
+      ]
+    },
+    {
+      "id": "tener",
+      "inf": "tener",
+      "fr": "avoir, posséder",
+      "group": "er",
+      "level": "6e",
+      "stemChange": "e>ie",
+      "yo": "tengo",
+      "pretStem": "tuv",
+      "futStem": "tendr",
+      "impTu": "ten"
+    },
+    {
+      "id": "hacer",
+      "inf": "hacer",
+      "fr": "faire",
+      "group": "er",
+      "level": "5e",
+      "yo": "hago",
+      "pp": "hecho",
+      "pretStem": "hic",
+      "pret3s": "hizo",
+      "futStem": "har",
+      "impTu": "haz"
+    },
+    {
+      "id": "poder",
+      "inf": "poder",
+      "fr": "pouvoir",
+      "group": "er",
+      "level": "4e",
+      "stemChange": "o>ue",
+      "pretStem": "pud",
+      "futStem": "podr"
+    },
+    {
+      "id": "querer",
+      "inf": "querer",
+      "fr": "vouloir, aimer",
+      "group": "er",
+      "level": "4e",
+      "stemChange": "e>ie",
+      "pretStem": "quis",
+      "futStem": "querr"
+    },
+    {
+      "id": "venir",
+      "inf": "venir",
+      "fr": "venir",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>ie",
+      "yo": "vengo",
+      "pretStem": "vin",
+      "futStem": "vendr",
+      "impTu": "ven"
+    },
+    {
+      "id": "decir",
+      "inf": "decir",
+      "fr": "dire",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>i",
+      "yo": "digo",
+      "pp": "dicho",
+      "pretStem": "dij",
+      "futStem": "dir",
+      "impTu": "di"
+    },
+    {
+      "id": "poner",
+      "inf": "poner",
+      "fr": "mettre",
+      "group": "er",
+      "level": "4e",
+      "yo": "pongo",
+      "pp": "puesto",
+      "pretStem": "pus",
+      "futStem": "pondr",
+      "impTu": "pon"
+    },
+    {
+      "id": "salir",
+      "inf": "salir",
+      "fr": "sortir",
+      "group": "ir",
+      "level": "4e",
+      "yo": "salgo",
+      "futStem": "saldr",
+      "impTu": "sal"
+    },
+    {
+      "id": "saber",
+      "inf": "saber",
+      "fr": "savoir",
+      "group": "er",
+      "level": "4e",
+      "yo": "sé",
+      "pretStem": "sup",
+      "futStem": "sabr",
+      "subj": [
+        "sepa",
+        "sepas",
+        "sepa",
+        "sepamos",
+        "sepáis",
+        "sepan"
+      ]
+    },
+    {
+      "id": "dar",
+      "inf": "dar",
+      "fr": "donner",
+      "group": "ar",
+      "level": "4e",
+      "pres": [
+        "doy",
+        "das",
+        "da",
+        "damos",
+        "dais",
+        "dan"
+      ],
+      "pret": [
+        "di",
+        "diste",
+        "dio",
+        "dimos",
+        "disteis",
+        "dieron"
+      ],
+      "subj": [
+        "dé",
+        "des",
+        "dé",
+        "demos",
+        "deis",
+        "den"
+      ]
+    },
+    {
+      "id": "ver",
+      "inf": "ver",
+      "fr": "voir",
+      "group": "er",
+      "level": "4e",
+      "pres": [
+        "veo",
+        "ves",
+        "ve",
+        "vemos",
+        "veis",
+        "ven"
+      ],
+      "pp": "visto",
+      "imperf": [
+        "veía",
+        "veías",
+        "veía",
+        "veíamos",
+        "veíais",
+        "veían"
+      ],
+      "pret": [
+        "vi",
+        "viste",
+        "vio",
+        "vimos",
+        "visteis",
+        "vieron"
+      ]
+    },
+    {
+      "id": "pensar",
+      "inf": "pensar",
+      "fr": "penser",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "e>ie"
+    },
+    {
+      "id": "empezar",
+      "inf": "empezar",
+      "fr": "commencer",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "e>ie",
+      "ortho": "zar"
+    },
+    {
+      "id": "jugar",
+      "inf": "jugar",
+      "fr": "jouer",
+      "group": "ar",
+      "level": "5e",
+      "stemChange": "u>ue",
+      "ortho": "gar"
+    },
+    {
+      "id": "dormir",
+      "inf": "dormir",
+      "fr": "dormir",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "volver",
+      "inf": "volver",
+      "fr": "revenir",
+      "group": "er",
+      "level": "4e",
+      "stemChange": "o>ue",
+      "pp": "vuelto"
+    },
+    {
+      "id": "pedir",
+      "inf": "pedir",
+      "fr": "demander",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>i"
+    },
+    {
+      "id": "preferir",
+      "inf": "preferir",
+      "fr": "préférer",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>ie"
+    },
+    {
+      "id": "conocer",
+      "inf": "conocer",
+      "fr": "connaître",
+      "group": "er",
+      "level": "4e",
+      "yo": "conozco"
+    },
+    {
+      "id": "llamarse",
+      "inf": "llamarse",
+      "fr": "s'appeler",
+      "group": "ar",
+      "reflexive": true,
+      "level": "6e",
+      "impAf": [
+        "llámate",
+        "llámese",
+        "llamémonos",
+        "llamaos",
+        "llámense"
+      ]
+    },
+    {
+      "id": "levantarse",
+      "inf": "levantarse",
+      "fr": "se lever",
+      "group": "ar",
+      "reflexive": true,
+      "level": "5e",
+      "impAf": [
+        "levántate",
+        "levántese",
+        "levantémonos",
+        "levantaos",
+        "levántense"
+      ]
+    },
+    {
+      "id": "acostarse",
+      "inf": "acostarse",
+      "fr": "se coucher",
+      "group": "ar",
+      "reflexive": true,
+      "level": "5e",
+      "stemChange": "o>ue",
+      "impAf": [
+        "acuéstate",
+        "acuéstese",
+        "acostémonos",
+        "acostaos",
+        "acuéstense"
+      ]
+    },
+    {
+      "id": "vestirse",
+      "inf": "vestirse",
+      "fr": "s'habiller",
+      "group": "ir",
+      "reflexive": true,
+      "level": "4e",
+      "stemChange": "e>i",
+      "impAf": [
+        "vístete",
+        "vístase",
+        "vistámonos",
+        "vestíos",
+        "vístanse"
+      ]
+    },
+    {
+      "id": "ducharse",
+      "inf": "ducharse",
+      "fr": "se doucher",
+      "group": "ar",
+      "reflexive": true,
+      "level": "5e",
+      "impAf": [
+        "dúchate",
+        "dúchese",
+        "duchémonos",
+        "duchaos",
+        "dúchense"
+      ]
+    },
+    {
+      "id": "sentir",
+      "inf": "sentir",
+      "fr": "ressentir, regretter",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>ie"
+    },
+    {
+      "id": "seguir",
+      "inf": "seguir",
+      "fr": "suivre, continuer",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>i",
+      "ortho": "guir"
+    },
+    {
+      "id": "encontrar",
+      "inf": "encontrar",
+      "fr": "trouver",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "contar",
+      "inf": "contar",
+      "fr": "raconter, compter",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "recordar",
+      "inf": "recordar",
+      "fr": "se souvenir de",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "entender",
+      "inf": "entender",
+      "fr": "comprendre",
+      "group": "er",
+      "level": "4e",
+      "stemChange": "e>ie"
+    },
+    {
+      "id": "cerrar",
+      "inf": "cerrar",
+      "fr": "fermer",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "e>ie"
+    },
+    {
+      "id": "costar",
+      "inf": "costar",
+      "fr": "coûter",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "pagar",
+      "inf": "pagar",
+      "fr": "payer",
+      "group": "ar",
+      "level": "4e",
+      "ortho": "gar"
+    },
+    {
+      "id": "tocar",
+      "inf": "tocar",
+      "fr": "jouer (instrument), toucher",
+      "group": "ar",
+      "level": "4e",
+      "ortho": "car"
+    },
+    {
+      "id": "sacar",
+      "inf": "sacar",
+      "fr": "sortir, obtenir",
+      "group": "ar",
+      "level": "4e",
+      "ortho": "car"
+    },
+    {
+      "id": "traer",
+      "inf": "traer",
+      "fr": "apporter",
+      "group": "er",
+      "level": "3e",
+      "yo": "traigo",
+      "pp": "traído",
+      "pretStem": "traj"
+    },
+    {
+      "id": "oir",
+      "inf": "oír",
+      "fr": "entendre",
+      "group": "ir",
+      "level": "3e",
+      "pres": [
+        "oigo",
+        "oyes",
+        "oye",
+        "oímos",
+        "oís",
+        "oyen"
+      ],
+      "pp": "oído",
+      "pret": [
+        "oí",
+        "oíste",
+        "oyó",
+        "oímos",
+        "oísteis",
+        "oyeron"
+      ],
+      "futStem": "oir"
+    },
+    {
+      "id": "caer",
+      "inf": "caer",
+      "fr": "tomber",
+      "group": "er",
+      "level": "3e",
+      "yo": "caigo",
+      "pp": "caído",
+      "pret": [
+        "caí",
+        "caíste",
+        "cayó",
+        "caímos",
+        "caísteis",
+        "cayeron"
+      ]
+    },
+    {
+      "id": "leer",
+      "inf": "leer",
+      "fr": "lire",
+      "group": "er",
+      "level": "5e",
+      "pp": "leído",
+      "pret": [
+        "leí",
+        "leíste",
+        "leyó",
+        "leímos",
+        "leísteis",
+        "leyeron"
+      ]
+    },
+    {
+      "id": "construir",
+      "inf": "construir",
+      "fr": "construire",
+      "group": "ir",
+      "level": "3e",
+      "ortho": "uir",
+      "pret": [
+        "construí",
+        "construiste",
+        "construyó",
+        "construimos",
+        "construisteis",
+        "construyeron"
+      ]
+    },
+    {
+      "id": "haber",
+      "inf": "haber",
+      "fr": "avoir (auxiliaire)",
+      "group": "er",
+      "level": "4e",
+      "pres": [
+        "he",
+        "has",
+        "ha",
+        "hemos",
+        "habéis",
+        "han"
+      ],
+      "pretStem": "hub",
+      "futStem": "habr",
+      "subj": [
+        "haya",
+        "hayas",
+        "haya",
+        "hayamos",
+        "hayáis",
+        "hayan"
+      ],
+      "impAf": null
+    },
+    {
+      "id": "morir",
+      "inf": "morir",
+      "fr": "mourir",
+      "group": "ir",
+      "level": "3e",
+      "stemChange": "o>ue",
+      "pp": "muerto"
+    },
+    {
+      "id": "romper",
+      "inf": "romper",
+      "fr": "casser",
+      "group": "er",
+      "level": "4e",
+      "pp": "roto"
+    },
+    {
+      "id": "descubrir",
+      "inf": "descubrir",
+      "fr": "découvrir",
+      "group": "ir",
+      "level": "4e",
+      "pp": "descubierto"
+    },
+    {
+      "id": "elegir",
+      "inf": "elegir",
+      "fr": "choisir",
+      "group": "ir",
+      "level": "3e",
+      "stemChange": "e>i",
+      "ortho": "gir"
+    },
+    {
+      "id": "almorzar",
+      "inf": "almorzar",
+      "fr": "déjeuner",
+      "group": "ar",
+      "level": "5e",
+      "stemChange": "o>ue",
+      "ortho": "zar"
+    },
+    {
+      "id": "servir",
+      "inf": "servir",
+      "fr": "servir",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>i"
+    },
+    {
+      "id": "repetir",
+      "inf": "repetir",
+      "fr": "répéter",
+      "group": "ir",
+      "level": "4e",
+      "stemChange": "e>i"
+    },
+    {
+      "id": "creer",
+      "inf": "creer",
+      "fr": "croire",
+      "group": "er",
+      "level": "4e",
+      "pp": "creído",
+      "pret": [
+        "creí",
+        "creíste",
+        "creyó",
+        "creímos",
+        "creísteis",
+        "creyeron"
+      ]
+    },
+    {
+      "id": "viajar",
+      "inf": "viajar",
+      "fr": "voyager",
+      "group": "ar",
+      "level": "5e"
+    }
+  ],
+  "memos": [
+    {
+      "id": "es_memo_ser_estar",
+      "title": "Ser ou estar ?",
+      "content": "<table class=\"t\"><tr><th>SER</th><th>ESTAR</th></tr><tr><td>Identité, nationalité, profession, caractère, matière, heure, date : <i>Soy francés. Es simpática. Son las tres.</i></td><td>État passager, localisation, résultat, gérondif : <i>Estoy cansado. Madrid está en España. Estoy comiendo.</i></td></tr></table><p>Attention : <i>es aburrido</i> (il est ennuyeux) ≠ <i>está aburrido</i> (il s’ennuie).</p>"
+    },
+    {
+      "id": "es_memo_gustar",
+      "title": "Gustar et les verbes affectifs",
+      "content": "<p><b>me / te / le / nos / os / les</b> + gusta (+ nom singulier ou infinitif) / gustan (+ nom pluriel).</p><p><i>Me gusta el fútbol. Me gustan los videojuegos. A mi hermano le encanta leer.</i></p>"
+    },
+    {
+      "id": "es_memo_diphtongues",
+      "title": "Les diphtongues au présent",
+      "content": "<p>Le radical change quand l’accent tombe dessus (je, tu, il, ils), <b>jamais avec nosotros et vosotros</b> :</p><ul><li>e → ie : pensar → pienso, pensamos</li><li>o → ue : poder → puedo, podemos</li><li>u → ue : jugar → juego</li><li>e → i : pedir → pido</li></ul>"
+    },
+    {
+      "id": "es_memo_indefinido",
+      "title": "Pretérito indefinido",
+      "content": "<table class=\"t\"><tr><th>-AR (hablar)</th><th>-ER / -IR (comer, vivir)</th></tr><tr><td>hablé, hablaste, habló, hablamos, hablasteis, hablaron</td><td>comí, comiste, comió, comimos, comisteis, comieron</td></tr></table><p>Irréguliers à connaître : ser/ir (fui), estar (estuve), tener (tuve), hacer (hice, hizo), poder (pude), poner (puse), venir (vine), decir (dije). Marqueurs : ayer, el año pasado, en 2010, hace dos días.</p>"
+    },
+    {
+      "id": "es_memo_obligation",
+      "title": "L’obligation et le futur proche",
+      "content": "<ul><li><b>tener que</b> + infinitif : obligation personnelle (<i>Tengo que estudiar</i>).</li><li><b>hay que</b> + infinitif : obligation générale (<i>Hay que respetar</i>).</li><li><b>ir a</b> + infinitif : futur proche (<i>Voy a viajar</i>).</li></ul>"
+    },
+    {
+      "id": "es_memo_imperfecto_perfecto",
+      "title": "Imperfecto, pretérito perfecto et participes irréguliers",
+      "content": "<ul><li><b>Imperfecto</b> : <i>-aba, -abas, -aba, -ábamos, -abais, -aban</i> (-AR) ; <i>-ía, -ías, -ía, -íamos, -íais, -ían</i> (-ER/-IR). 3 seuls irréguliers : <b>ser</b> (<i>era</i>), <b>ir</b> (<i>iba</i>), <b>ver</b> (<i>veía</i>).</li><li><b>Pretérito perfecto</b> : <i>he, has, ha, hemos, habéis, han</i> + participe passé <b>invariable</b> (-ado / -ido).</li><li><b>Participes irréguliers clés</b> : <i>hecho, dicho, puesto, visto, escrito, abierto, vuelto, muerto, roto, descubierto</i> (+ accent sur <i>leído, oído, traído, caído, creído</i>).</li></ul>"
+    },
+    {
+      "id": "es_memo_futuro_condicional",
+      "title": "Futuro simple et condicional",
+      "content": "<ul><li>Terminaisons ajoutées directement à l’infinitif complet : <b>futur</b> (<i>-é, -ás, -á, -emos, -éis, -án</i>) et <b>conditionnel</b> (<i>-ía, -ías, -ía, -íamos, -íais, -ían</i>).</li><li><b>10 radicaux irréguliers communs</b> : <i>habr-</i> (haber), <i>tendr-</i> (tener), <i>pondr-</i> (poner), <i>saldr-</i> (salir), <i>vendr-</i> (venir), <i>har-</i> (hacer), <i>dir-</i> (decir), <i>podr-</i> (poder), <i>querr-</i> (querer), <i>sabr-</i> (saber).</li><li>Attention : <b>oír</b> perd son accent au futur et au conditionnel (<i>oiré, oiría</i>).</li></ul>"
+    },
+    {
+      "id": "es_memo_imperativo_subjuntivo",
+      "title": "Imperativo (afirmativo/negativo) et presente de subjuntivo",
+      "content": "<ul><li><b>Subjuntivo</b> : radical de <i>yo</i> au présent + voyelle inversée (<i>-e</i> pour -AR, <i>-a</i> pour -ER/-IR). 6 irréguliers : <b>ser</b> (<i>sea</i>), <b>ir</b> (<i>vaya</i>), <b>haber</b> (<i>haya</i>), <b>saber</b> (<i>sepa</i>), <b>dar</b> (<i>dé</i>), <b>estar</b> (<i>esté</i>).</li><li><b>Imperativo afirmativo</b> : 8 formes irrégulières à <i>tú</i> (<i>ven, di, sal, haz, ten, ve, pon, sé</i>) ; pronom collé après le verbe (enclise : <i>¡levántate!, ¡acuéstate!, ¡vestíos!</i>).</li><li><b>Imperativo negativo</b> : toujours <b>no + subjuntivo</b> (<i>no hagas, no te levantes, no vayas</i>).</li></ul>"
+    }
+  ]
+}

@@ -1,0 +1,3656 @@
+[
+  {
+    "id": "en.4.comp_sup",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_comp",
+    "label": "Comparatifs (supériorité, égalité as…as) et superlatifs (réguliers et irréguliers)",
+    "prereqs": [
+      "en.5.comp_quant"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.fut_forms",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a4_fut_rel",
+    "label": "Exprimer le futur : will, be going to et present continuous (planning)",
+    "prereqs": [
+      "en.5.fut_base",
+      "en.4.pres_choice_stat"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.modals",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_comp",
+    "label": "Modaux : obligation, interdiction, absence d'obligation et conseil (must/mustn't/don't have to/should)",
+    "prereqs": [
+      "en.6.cap_mod"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.pass_init",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a4_fut_rel",
+    "label": "Initiation à la voix passive en anglais (be + participe passé)",
+    "prereqs": [
+      "en.4.pres_perf",
+      "en.4.past_simple"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.past_cont",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_past",
+    "label": "Contraste past simple / past continuous (while/when) et used to",
+    "prereqs": [
+      "en.4.past_simple",
+      "en.6.base_be",
+      "en.6.pres_cont"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.past_simple",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_past",
+    "label": "Past simple : réguliers (-ed, prononciation), irréguliers, négation et questions",
+    "prereqs": [
+      "en.5.past_base",
+      "en.5.past_neg_q"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.perf_vs_past",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_perf",
+    "label": "Distinction present perfect vs past simple (actions datées, ago)",
+    "prereqs": [
+      "en.4.pres_perf",
+      "en.4.past_cont"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.pres_choice_stat",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_pres",
+    "label": "Choix present simple vs continuous, vérités générales et verbes d'état",
+    "prereqs": [
+      "en.4.pres_forms"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.pres_forms",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_pres",
+    "label": "Present simple et present continuous : formation, orthographe et négations",
+    "prereqs": [
+      "en.5.pres_contrast",
+      "en.5.pres_quest"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.pres_perf",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_perf",
+    "label": "Present perfect : formation (have/has + PP), expériences (ever/just/yet) et for/since",
+    "prereqs": [
+      "en.4.past_simple",
+      "en.5.past_base"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.rappel_be_have",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_5e",
+    "label": "Rappels 5e : be, have got, there is/are, possessifs et génitif saxon",
+    "prereqs": [
+      "en.6.base_be",
+      "en.6.base_nom",
+      "en.6.cap_lieu"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.rappel_can_wh",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_5e",
+    "label": "Rappels 5e : can, impératif et mots interrogatifs",
+    "prereqs": [
+      "en.6.cap_mod",
+      "en.5.pres_quest"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.rel_pron",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a4_fut_rel",
+    "label": "Pronoms relatifs (who, which, that, where) et propositions relatives",
+    "prereqs": [
+      "en.4.pres_forms"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.rumours_past",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_kill_rumours_202611",
+    "label": "Récit au passé en contexte (past simple / past continuous) et texte à trous",
+    "prereqs": [
+      "en.4.past_cont",
+      "en.4.rumours_vocab"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.rumours_vocab",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_kill_rumours_202611",
+    "label": "Vocabulaire thématique « Kill the rumours » : adjectifs, noms, verbes, phrasal verbs et expressions",
+    "prereqs": [
+      "en.5.story_cult"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.vocab_env",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_perf",
+    "label": "Vocabulaire de l'environnement et de l'écologie",
+    "prereqs": [
+      "en.6.cult_comp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.vocab_hobbies",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_pres",
+    "label": "Vocabulaire et expressions idiomatiques : hobbies et temps libre",
+    "prereqs": [
+      "en.6.cult_comp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.vocab_holidays",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_past",
+    "label": "Vocabulaire des vacances, souvenirs et faux amis (souvenir/memory)",
+    "prereqs": [
+      "en.5.story_cult"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.4.vocab_shopping",
+    "subjectId": "en",
+    "level": "4e",
+    "chapterId": "a_comp",
+    "label": "Vocabulaire : alimentation, achats et prix (how much)",
+    "prereqs": [
+      "en.5.comp_quant"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "en.5.comp_quant",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_comp",
+    "label": "Comparatifs de supériorité et quantifieurs (some, any, much, many)",
+    "prereqs": [
+      "en.6.base_nom"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.fut_base",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_comp",
+    "label": "Exprimer le futur : be going to (intention) et will (prédiction)",
+    "prereqs": [
+      "en.6.base_be",
+      "en.6.cap_mod"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.past_base",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_past",
+    "label": "Past simple de be (was/were), verbes réguliers (-ed) et irréguliers fréquents",
+    "prereqs": [
+      "en.6.base_be",
+      "en.5.pres_quest"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.past_neg_q",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_past",
+    "label": "Past simple à la forme négative et interrogative (did / didn't + BV)",
+    "prereqs": [
+      "en.5.past_base"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.pres_contrast",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_pres",
+    "label": "Contraste present simple / present continuous et adverbes de fréquence",
+    "prereqs": [
+      "en.6.pres_simple",
+      "en.6.pres_cont"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.pres_quest",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_pres",
+    "label": "Questions en Wh-, auxiliaire do/does et réponses courtes",
+    "prereqs": [
+      "en.6.pres_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.5.story_cult",
+    "subjectId": "en",
+    "level": "5e",
+    "chapterId": "a5_story",
+    "label": "Voyages, patrimoine anglophone et lexique du récit (A1+)",
+    "prereqs": [
+      "en.6.cult_uk_us"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.base_be",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_base",
+    "label": "Auxiliaires be et have got (affirmation, négation, questions)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.base_nom",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_base",
+    "label": "Se présenter, articles (a/an/the), pluriels, nombres et possessifs",
+    "prereqs": [
+      "en.6.base_be"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.cap_lieu",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_cap",
+    "label": "There is / there are, prépositions de lieu et vie quotidienne",
+    "prereqs": [
+      "en.6.base_nom"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.cap_mod",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_cap",
+    "label": "Modaux can / must et impératif (consignes, capacité, interdiction)",
+    "prereqs": [
+      "en.6.base_be"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.cult_comp",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_cult",
+    "label": "Compréhension de textes courts et dialogues du quotidien (A1)",
+    "prereqs": [
+      "en.6.base_nom",
+      "en.6.pres_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.cult_uk_us",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_cult",
+    "label": "Repères culturels du monde anglophone (Royaume-Uni, États-Unis)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.pres_cont",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_pres",
+    "label": "Bases du present continuous (be + V-ing) pour une action en cours",
+    "prereqs": [
+      "en.6.base_be"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "en.6.pres_simple",
+    "subjectId": "en",
+    "level": "6e",
+    "chapterId": "a6_pres",
+    "label": "Present simple : habitudes, goûts et -s à la 3e personne du singulier",
+    "prereqs": [
+      "en.6.base_be"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.4.comp_sup",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e4_imp_por",
+    "label": "Comparatifs (más/menos… que, tan… como) et superlatifs",
+    "prereqs": [
+      "es.5.ser_descr"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.gustar_doler",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_ser",
+    "label": "Verbes à tournure affective (gustar, encantar, doler) et accord du sujet",
+    "prereqs": [
+      "es.5.gust_aff"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.imp_tu",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_obl",
+    "label": "Impératif affirmatif (tú) régulier, irrégulier (ven, haz, di) et enclise",
+    "prereqs": [
+      "es.4.pres_reg_pron",
+      "es.4.pres_dipt_irr"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.indef_imp",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e4_imp_por",
+    "label": "Pretérito imperfecto et opposition indefinido / imperfecto dans le récit",
+    "prereqs": [
+      "es.4.pret_reg",
+      "es.4.pret_irr",
+      "es.5.ser_estar"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.obl_fut",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_obl",
+    "label": "Exprimer l'obligation (hay que / tener que) et le futur proche (ir a + infinitif)",
+    "prereqs": [
+      "es.4.pres_dipt_irr",
+      "es.5.ser_estar"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.por_para",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e4_imp_por",
+    "label": "Distinction por / para (cause, but, lieu, durée, destinataire)",
+    "prereqs": [
+      "es.5.pres_art_plur"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.pres_dipt_irr",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pres",
+    "label": "Présent des verbes à diphtongue (e→ie, o→ue, u→ue) et irréguliers courants",
+    "prereqs": [
+      "es.5.pres_reg",
+      "es.5.gust_aff"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.pres_reg_pron",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pres",
+    "label": "Présent des verbes réguliers, réfléchis et pronoms sujets (tú/vosotros/usted)",
+    "prereqs": [
+      "es.5.pres_reg"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.pret_irr",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pret",
+    "label": "Pretérito indefinido des irréguliers forts (ir/ser, hacer, tener, decir) et orthographe",
+    "prereqs": [
+      "es.4.pret_reg",
+      "es.4.pres_dipt_irr"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.pret_reg",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pret",
+    "label": "Pretérito indefinido des verbes réguliers (-ar, -er/-ir) et accents",
+    "prereqs": [
+      "es.5.pres_reg",
+      "es.4.pres_reg_pron"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.rappel_art_quest",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_5e",
+    "label": "Rappels 5e : articles, contractions (al/del), pluriels et mots interrogatifs",
+    "prereqs": [
+      "es.5.pres_art_plur",
+      "es.5.gust_heure"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.rappel_heure_lex",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_5e",
+    "label": "Rappels 5e : nombres, heure et vocabulaire des vêtements/achats",
+    "prereqs": [
+      "es.6.base_lex",
+      "es.5.gust_heure"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.ser_estar_hay",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_ser",
+    "label": "Emplois de ser, estar et hay (localisation, profession, état, heure)",
+    "prereqs": [
+      "es.5.ser_estar"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.vocab_casa",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pres",
+    "label": "Vocabulaire thématique de la maison et des tâches ménagères",
+    "prereqs": [
+      "es.5.cult_comp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.vocab_cuerpo",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_ser",
+    "label": "Vocabulaire du corps humain et de la santé",
+    "prereqs": [
+      "es.5.cult_comp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.vocab_env",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_obl",
+    "label": "Vocabulaire de la ville, de l'environnement et faux amis (contaminación)",
+    "prereqs": [
+      "es.5.cult_comp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.4.vocab_vac",
+    "subjectId": "es",
+    "level": "4e",
+    "chapterId": "e_pret",
+    "label": "Vocabulaire des vacances et du récit au passé",
+    "prereqs": [
+      "es.5.cult_hisp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "es.5.cult_comp",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_cult",
+    "label": "Compréhension simple et échanges quotidiens en espagnol (A1)",
+    "prereqs": [
+      "es.5.ser_descr",
+      "es.5.gust_heure"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.cult_hisp",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_cult",
+    "label": "Repères géographiques et culturels d'Espagne et d'Amérique latine",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.gust_aff",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_gust",
+    "label": "Construction de gustar / encantar et verbes à diphtongue courants",
+    "prereqs": [
+      "es.5.pres_reg"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.gust_heure",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_gust",
+    "label": "Dire l'heure, raconter sa routine quotidienne et poser des questions",
+    "prereqs": [
+      "es.6.base_lex",
+      "es.5.pres_reg"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.pres_art_plur",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_pres",
+    "label": "Articles définis/indéfinis, contractions (al/del), genre et pluriel",
+    "prereqs": [
+      "es.6.base_lex"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.pres_reg",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_pres",
+    "label": "Présent de l'indicatif des verbes réguliers (-ar, -er, -ir) et pronoms sujets",
+    "prereqs": [
+      "es.6.base_verbes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.ser_descr",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_ser",
+    "label": "Décrire sa famille, son caractère et son collège (tener, possessifs)",
+    "prereqs": [
+      "es.5.ser_estar",
+      "es.5.pres_art_plur"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.5.ser_estar",
+    "subjectId": "es",
+    "level": "5e",
+    "chapterId": "e5_ser",
+    "label": "Distinction ser / estar / hay (identité, lieu, état, existence)",
+    "prereqs": [
+      "es.6.base_verbes",
+      "es.5.pres_reg"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.6.base_lex",
+    "subjectId": "es",
+    "level": "6e",
+    "chapterId": "e6_base",
+    "label": "Nombres, couleurs, jours, mois et vocabulaire de la classe",
+    "prereqs": [
+      "es.6.init_phono"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.6.base_verbes",
+    "subjectId": "es",
+    "level": "6e",
+    "chapterId": "e6_base",
+    "label": "Premiers verbes essentiels au présent : ser, llamarse et tener",
+    "prereqs": [
+      "es.6.init_salut"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.6.init_phono",
+    "subjectId": "es",
+    "level": "6e",
+    "chapterId": "e6_init",
+    "label": "Alphabet espagnol, prononciation (ñ, j, ll, rr) et accents toniques",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "es.6.init_salut",
+    "subjectId": "es",
+    "level": "6e",
+    "chapterId": "e6_init",
+    "label": "Salutations, formules de politesse et se présenter (llamarse, edad)",
+    "prereqs": [
+      "es.6.init_phono"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.4.accord_pp",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_conj",
+    "label": "Accord du participe passé (être, avoir avec COD antéposé) et terminaisons",
+    "prereqs": [
+      "f.5.conj_pp_base",
+      "f.5.gram_fonct",
+      "f.6.ortho_gn"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.arg_preuve_analyse",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_paragraphe_argumente_202611",
+    "label": "Citer un texte avec précision et distinguer analyse et résumé",
+    "prereqs": [
+      "f.4.arg_struct"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.arg_struct",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_paragraphe_argumente_202611",
+    "label": "Structurer un paragraphe argumenté (réponse, argument, connecteurs, bilan)",
+    "prereqs": [
+      "f.5.arg_avis",
+      "f.6.poe_fable_mythe"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.conj_modes",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_conj",
+    "label": "Modes et valeurs : futur, conditionnel et subjonctif présent",
+    "prereqs": [
+      "f.5.conj_ind"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.conj_recit",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_conj",
+    "label": "Temps du récit au passé (passé simple, imparfait, plus-que-parfait)",
+    "prereqs": [
+      "f.5.conj_ind",
+      "f.5.conj_imp",
+      "f.6.conj_bases"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.gram_classes",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_gram",
+    "label": "Classes grammaticales et mots de liaison (nature)",
+    "prereqs": [
+      "f.6.gram_classes"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.gram_fonctions",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_gram",
+    "label": "Fonctions dans la phrase et le GN (COD, COI, attribut, CC, CDN)",
+    "prereqs": [
+      "f.5.gram_fonct",
+      "f.5.gram_cc_gn"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.gram_propositions",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_gram",
+    "label": "Phrase complexe : comptage des propositions et subordonnées",
+    "prereqs": [
+      "f.5.gram_cplx_base",
+      "f.5.gram_fonct"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.info_esprit_critique",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_info",
+    "label": "Fait vs opinion, modalisateurs de subjectivité et vérification de l'information",
+    "prereqs": [
+      "f.4.info_presse",
+      "f.5.arg_avis"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.info_presse",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_info",
+    "label": "Structure de l'article de presse, règle des 5 W et sources",
+    "prereqs": [],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.phrase_disc_ind",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f4_phrase",
+    "label": "Paroles rapportées : discours direct, indirect et indirect libre",
+    "prereqs": [
+      "f.4.phrase_sub",
+      "f.4.conj_recit"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.phrase_sub",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f4_phrase",
+    "label": "Propositions subordonnées relatives, complétives et circonstancielles",
+    "prereqs": [
+      "f.4.gram_propositions",
+      "f.5.gram_fonct",
+      "f.6.gram_classes"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.phrase_voix",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f4_phrase",
+    "label": "Voix active et voix passive : transformations et complément d'agent",
+    "prereqs": [
+      "f.4.gram_fonctions",
+      "f.4.accord_pp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.poe_figures",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_poe",
+    "label": "Figures de style (comparaison, métaphore, hyperbole, antithèse, personnification)",
+    "prereqs": [
+      "f.6.poe_vers_init"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.poe_theatre",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_poe",
+    "label": "Le théâtre classique, didascalies, monologue et auteurs clés",
+    "prereqs": [
+      "f.5.thea_codes",
+      "f.5.thea_comique"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.poe_versif",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_poe",
+    "label": "Versification : mètres, décompte des syllabes, rimes et sonnet",
+    "prereqs": [
+      "f.6.poe_vers_init"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.rappel_conj_recit",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_5e",
+    "label": "Rappels 5e : temps du récit (imparfait, passé simple) et récits médiévaux",
+    "prereqs": [
+      "f.5.conj_imp",
+      "f.5.recit_heros"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.rappel_phrase_gn",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_5e",
+    "label": "Rappels 5e : types/formes de phrases, expansions du GN et accords",
+    "prereqs": [
+      "f.6.gram_types_formes",
+      "f.5.gram_cc_gn",
+      "f.6.ortho_sv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.recit_fant",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_recit",
+    "label": "Le récit fantastique : hésitation, modalisateurs et fin ouverte",
+    "prereqs": [
+      "f.4.recit_narr",
+      "f.6.recit_monstre_lex"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.recit_narr",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_recit",
+    "label": "Schéma narratif, narrateur et points de vue",
+    "prereqs": [
+      "f.6.recit_schema",
+      "f.5.recit_voyage"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.4.recit_real",
+    "subjectId": "fr",
+    "level": "4e",
+    "chapterId": "f_recit",
+    "label": "La nouvelle réaliste : visée, chute et œuvres clés",
+    "prereqs": [
+      "f.4.recit_narr"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "f.5.arg_avis",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_arg",
+    "label": "Formuler et justifier un avis simple avec des connecteurs",
+    "prereqs": [
+      "f.5.gram_cplx_base"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.conj_imp",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_conj",
+    "label": "Impératif présent et temps du récit (imparfait / passé simple)",
+    "prereqs": [
+      "f.6.conj_bases",
+      "f.6.conj_passes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.conj_ind",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_conj",
+    "label": "Temps simples et composés de l'indicatif (plus-que-parfait, futur antérieur)",
+    "prereqs": [
+      "f.6.conj_bases",
+      "f.6.conj_passes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.conj_pp_base",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_conj",
+    "label": "Accord du participe passé (bases avec être et avoir)",
+    "prereqs": [
+      "f.6.ortho_gn",
+      "f.6.conj_passes",
+      "f.5.gram_fonct"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.gram_cc_gn",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_gram",
+    "label": "Compléments circonstanciels et expansions du nom",
+    "prereqs": [
+      "f.6.gram_phrase_simple",
+      "f.6.ortho_gn"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.gram_cplx_base",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_gram",
+    "label": "Phrase complexe : juxtaposition et coordination",
+    "prereqs": [
+      "f.6.gram_phrase_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.gram_fonct",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_gram",
+    "label": "Fonctions essentielles : COD, COI et attribut du sujet",
+    "prereqs": [
+      "f.6.gram_phrase_simple",
+      "f.6.gram_classes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.recit_heros",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_recit",
+    "label": "Le héros chevaleresque et les récits d'aventures médiévaux",
+    "prereqs": [
+      "f.6.recit_schema"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.recit_voyage",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_recit",
+    "label": "Récits de voyage, découverte d'autrui et point de vue",
+    "prereqs": [
+      "f.6.recit_schema",
+      "f.6.recit_monstre_lex"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.thea_codes",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_thea",
+    "label": "Codes du texte théâtral (actes, scènes, répliques, didascalies)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.5.thea_comique",
+    "subjectId": "fr",
+    "level": "5e",
+    "chapterId": "f5_thea",
+    "label": "Procédés du comique et comédie de Molière (quiproquo, satire)",
+    "prereqs": [
+      "f.5.thea_codes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.conj_bases",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_conj",
+    "label": "Présent, imparfait et futur de l'indicatif (3 groupes)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.conj_passes",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_conj",
+    "label": "Passé composé et initiation au passé simple",
+    "prereqs": [
+      "f.6.conj_bases"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.gram_classes",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_gram",
+    "label": "Classes grammaticales (nom, verbe, adjectif, déterminant, pronom, adverbe)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.gram_phrase_simple",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_gram",
+    "label": "Constituants de la phrase simple (sujet, verbe, compléments)",
+    "prereqs": [
+      "f.6.gram_classes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.gram_types_formes",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_gram",
+    "label": "Types et formes de phrases (déclarative, interrogative, injonctive, négative)",
+    "prereqs": [
+      "f.6.gram_phrase_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.ortho_gn",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_ortho",
+    "label": "Accords en genre et en nombre dans le groupe nominal",
+    "prereqs": [
+      "f.6.gram_classes"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.ortho_sv",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_ortho",
+    "label": "Accord sujet-verbe (sujet inversé, éloigné ou multiple)",
+    "prereqs": [
+      "f.6.gram_phrase_simple",
+      "f.6.conj_bases"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.poe_fable_mythe",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_poe",
+    "label": "Récits de création, mythes et structure de la fable",
+    "prereqs": [
+      "f.6.recit_schema"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.poe_vers_init",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_poe",
+    "label": "Initiation à la poésie : vers, strophes, rimes et comparaisons",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.recit_monstre_lex",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_recit",
+    "label": "Vocabulaire du récit, du monstre et de la métamorphose",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "f.6.recit_schema",
+    "subjectId": "fr",
+    "level": "6e",
+    "chapterId": "f6_recit",
+    "label": "Schéma narratif du conte et du récit d'aventures",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.4.col_conq",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_col",
+    "label": "Conquêtes coloniales, partage de l'Afrique (Berlin) et résistances",
+    "prereqs": [
+      "hg.4.ind_tech"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.col_soc_debats",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_col",
+    "label": "Abolition de 1848, sociétés coloniales (indigénat) et débats en métropole",
+    "prereqs": [
+      "hg.4.col_conq",
+      "hg.4.xviii_traite"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.emc_just_min",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "emc4_just",
+    "label": "Justice des mineurs, responsabilité pénale et protection de l'enfance",
+    "prereqs": [
+      "hg.4.emc_just_org",
+      "hg.6.emc_droits_enfant"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.emc_just_org",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "emc4_just",
+    "label": "Principes et organisation de la justice en France (civile, pénale, présomption d'innocence)",
+    "prereqs": [
+      "hg.5.emc_egal",
+      "hg.6.emc_regles"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.emc_lib",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "emc4_lib",
+    "label": "Libertés individuelles et collectives, laïcité et cadre légal",
+    "prereqs": [
+      "hg.5.emc_egal",
+      "hg.4.rev_1789",
+      "hg.4.rep_lois"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.emc_medias",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "emc4_lib",
+    "label": "Liberté d'expression, pluralisme des médias et esprit critique face à l'information",
+    "prereqs": [
+      "hg.4.emc_lib"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_mer_enjeux",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_mer",
+    "label": "ZEE, ressources maritimes, câbles sous-marins et menaces environnementales",
+    "prereqs": [
+      "hg.4.geo_mer_routes",
+      "hg.5.geo_res"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_mer_routes",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_mer",
+    "label": "Maritimisation, routes commerciales, façades portuaires et passages stratégiques",
+    "prereqs": [
+      "hg.6.geo_reperes",
+      "hg.6.geo_espaces"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_mob_mig",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_mob",
+    "label": "Migrations internationales : causes, types (réfugiés), flux et remises",
+    "prereqs": [
+      "hg.5.geo_pop",
+      "hg.5.geo_dev"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_mob_tour",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_mob",
+    "label": "Tourisme international : destinations majeures et effets territoriaux",
+    "prereqs": [
+      "hg.6.geo_espaces",
+      "hg.5.geo_res"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_urb_durable",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_urb",
+    "label": "Villes mondiales, inégalités socio-spatiales, étalement urbain et ville durable",
+    "prereqs": [
+      "hg.4.geo_urb_metro",
+      "hg.5.geo_dev"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.geo_urb_metro",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_urb",
+    "label": "Croissance urbaine mondiale, métropolisation et mégapoles",
+    "prereqs": [
+      "hg.6.geo_hab",
+      "hg.5.geo_pop"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.ind_idees",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_ind",
+    "label": "Idéologies (libéralisme, socialisme), syndicats et premières lois sociales",
+    "prereqs": [
+      "hg.4.ind_soc",
+      "hg.5.emc_egal"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.ind_soc",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_ind",
+    "label": "Transformations sociales : exode rural, bourgeoisie et condition ouvrière",
+    "prereqs": [
+      "hg.4.ind_tech"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.ind_tech",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_ind",
+    "label": "Âges industriels, charbon, vapeur, rail et essor économique européen",
+    "prereqs": [
+      "hg.4.xviii_traite"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rappel_absolutisme",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_5e",
+    "label": "Rappels 5e : monarchie absolue de droit divin et prémices des Lumières",
+    "prereqs": [
+      "hg.5.mod_abs"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rappel_geo_dev",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_5e",
+    "label": "Rappels 5e : IDH, développement durable et gestion des ressources",
+    "prereqs": [
+      "hg.5.geo_dev",
+      "hg.5.geo_res"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rappel_geo_pop",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "g_5e",
+    "label": "Rappels 5e : croissance démographique mondiale et foyers de peuplement",
+    "prereqs": [
+      "hg.5.geo_pop",
+      "hg.6.geo_foyers"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rappel_med_ren",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_5e",
+    "label": "Rappels 5e : société féodale, Renaissance, Réformes et grandes découvertes",
+    "prereqs": [
+      "hg.5.med_feod",
+      "hg.5.mod_ren_dec"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rep_crises",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rep",
+    "label": "Crises de la République (affaire Dreyfus), institutions et limites démocratiques",
+    "prereqs": [
+      "hg.4.rep_lois",
+      "hg.5.emc_egal"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rep_lois",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rep",
+    "label": "Enracinement républicain : symboles, lois Ferry et laïcité (1905)",
+    "prereqs": [
+      "hg.4.rep_naiss",
+      "hg.4.rev_1789"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rep_naiss",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rep",
+    "label": "Naissance de la IIIe République (1870) et Commune de Paris (1871)",
+    "prereqs": [
+      "hg.4.rev_empire",
+      "hg.4.ind_soc"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rev_1789",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rev",
+    "label": "1789 : rupture avec l'Ancien Régime, DDHC et droits des femmes",
+    "prereqs": [
+      "hg.4.xviii_lumieres",
+      "hg.5.mod_abs",
+      "hg.5.emc_egal"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rev_empire",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rev",
+    "label": "Consulat, Empire napoléonien, Code civil et bilan (1799–1815)",
+    "prereqs": [
+      "hg.4.rev_rep_terreur"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.rev_rep_terreur",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_rev",
+    "label": "De la monarchie constitutionnelle à la Ire République et à la Terreur",
+    "prereqs": [
+      "hg.4.rev_1789"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.xviii_lumieres",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_xviii",
+    "label": "L'Europe des Lumières : philosophes, Encyclopédie et critique de l'absolutisme",
+    "prereqs": [
+      "hg.5.mod_abs",
+      "hg.5.mod_ren_dec"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.xviii_rev_am",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_xviii",
+    "label": "Société d'ordres et naissance des États-Unis (Révolution américaine)",
+    "prereqs": [
+      "hg.4.xviii_lumieres"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.4.xviii_traite",
+    "subjectId": "hg",
+    "level": "4e",
+    "chapterId": "h_xviii",
+    "label": "Bourgeoisies marchandes, commerce triangulaire, traites négrières et Saint-Domingue",
+    "prereqs": [
+      "hg.5.mod_ren_dec"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "hg.5.emc_egal",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "emc5_egal",
+    "label": "Égalité des droits et lutte contre les discriminations et préjugés",
+    "prereqs": [
+      "hg.6.emc_regles",
+      "hg.6.emc_droits_enfant"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.geo_dev",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "g5_pop",
+    "label": "Inégalités de richesses, pauvreté, IDH et développement durable",
+    "prereqs": [
+      "hg.5.geo_pop"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.geo_pop",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "g5_pop",
+    "label": "Croissance démographique mondiale et défis du peuplement",
+    "prereqs": [
+      "hg.6.geo_foyers"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.geo_res",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "g5_res",
+    "label": "Gérer les ressources en eau, énergie et alimentation",
+    "prereqs": [
+      "hg.5.geo_dev",
+      "hg.6.geo_espaces"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.med_chret_islam",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "h5_med",
+    "label": "Byzance, Europe carolingienne et naissance/expansion de l'Islam",
+    "prereqs": [
+      "hg.6.ant_rome"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.med_feod",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "h5_med",
+    "label": "Société féodale, seigneuries, essor urbain et affirmation royale",
+    "prereqs": [
+      "hg.5.med_chret_islam"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.mod_abs",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "h5_mod",
+    "label": "Affirmation de l'État monarchique et monarchie absolue (Louis XIV)",
+    "prereqs": [
+      "hg.5.mod_ren_dec"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.5.mod_ren_dec",
+    "subjectId": "hg",
+    "level": "5e",
+    "chapterId": "h5_mod",
+    "label": "Humanisme, Renaissance, Réformes religieuses et grandes découvertes",
+    "prereqs": [
+      "hg.5.med_feod"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.ant_orient_grece",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "h6_ant",
+    "label": "Premiers États, naissance de l'écriture et cités grecques",
+    "prereqs": [
+      "hg.6.preh_neo"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.ant_rome",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "h6_ant",
+    "label": "Rome : du mythe à l'Empire, romanisation et naissance du christianisme",
+    "prereqs": [
+      "hg.6.ant_orient_grece"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.emc_droits_enfant",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "emc6_coll",
+    "label": "Droits de l'enfant (CIDE) et engagement dans la vie scolaire",
+    "prereqs": [
+      "hg.6.emc_regles"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.emc_regles",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "emc6_coll",
+    "label": "Le collégien, le règlement intérieur et le respect d'autrui",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.geo_espaces",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "g6_hab",
+    "label": "Habiter les espaces de faible densité et les littoraux",
+    "prereqs": [
+      "hg.6.geo_hab"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.geo_foyers",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "g6_monde",
+    "label": "Foyers de peuplement, déserts humains et notion de densité",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.geo_hab",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "g6_hab",
+    "label": "Habiter une métropole (centres, périphéries, mobilités quotidiennes)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.geo_reperes",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "g6_monde",
+    "label": "Grands repères géographiques (continents, océans, climats)",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.preh_evol",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "h6_preh",
+    "label": "Débuts de l'humanité, migrations et mode de vie paléolithique",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "hg.6.preh_neo",
+    "subjectId": "hg",
+    "level": "6e",
+    "chapterId": "h6_preh",
+    "label": "La révolution néolithique : agriculture, élevage et sédentarisation",
+    "prereqs": [
+      "hg.6.preh_evol"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.4.algo_boucle",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_algo",
+    "label": "Boucles, conditions et tracés Scratch",
+    "prereqs": [
+      "m.4.algo_var",
+      "m.6.geo_angles"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.algo_trace",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_algo",
+    "label": "Lire et déboguer un script Scratch",
+    "prereqs": [
+      "m.4.algo_boucle"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.algo_var",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_algo",
+    "label": "Variables et calculs en Scratch",
+    "prereqs": [
+      "m.5.lit_subst"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.annales_dst_geo",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_annales_dst",
+    "label": "Synthèse DST 4e : géométrie",
+    "prereqs": [
+      "m.4.pyth_hyp",
+      "m.4.thales_tri",
+      "m.4.cos_long"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.annales_dst_num",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_annales_dst",
+    "label": "Synthèse DST 4e : calculs et grandeurs",
+    "prereqs": [
+      "m.4.rel_prio",
+      "m.4.lit_eq",
+      "m.4.prop_4e"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.annales_ie_calc",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_annales_ie",
+    "label": "IE 4e : relatifs, puissances, équations",
+    "prereqs": [
+      "m.4.rel_prio",
+      "m.4.pow_sci",
+      "m.4.lit_eq"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.annales_ie_geo",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_annales_ie",
+    "label": "IE 4e : Pythagore, cosinus et espace",
+    "prereqs": [
+      "m.4.pyth_rec",
+      "m.4.cos_angle",
+      "m.4.esp_vol"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.cos_angle",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_cosinus",
+    "label": "Calculer un angle avec arccos",
+    "prereqs": [
+      "m.4.cos_def"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.cos_def",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_cosinus",
+    "label": "Définition du cosinus d'un angle aigu",
+    "prereqs": [
+      "m.6.fig_tri_rect"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.cos_long",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_cosinus",
+    "label": "Calculer une longueur avec le cosinus",
+    "prereqs": [
+      "m.4.cos_def",
+      "m.4.prop_4e"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.esp_patron",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_espace",
+    "label": "Génératrice et patron d'un cône",
+    "prereqs": [
+      "m.4.esp_vol",
+      "m.4.pyth_hyp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.esp_rep",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_espace",
+    "label": "Repérage : pavé droit et sphère",
+    "prereqs": [
+      "m.6.esp_pave",
+      "m.5.rel_rep"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.esp_vol",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_espace",
+    "label": "Volumes : pyramide et cône",
+    "prereqs": [
+      "m.5.stat_aires",
+      "m.4.geo_vol_conv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.frac_ops",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_rel",
+    "label": "Opérations, inverse et quotients de fractions",
+    "prereqs": [
+      "m.5.frac_add",
+      "m.4.rel_mul_div"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.geo_agrand",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_geo",
+    "label": "Agrandissement, réduction (aires, volumes)",
+    "prereqs": [
+      "m.5.prop_ech",
+      "m.5.stat_aires"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.geo_vol_conv",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_geo",
+    "label": "Volumes et conversions dm³, m³, litres",
+    "prereqs": [
+      "m.6.esp_conv",
+      "m.5.stat_aires"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.grand_comp",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_grandeurs",
+    "label": "Grandeurs quotients et produits",
+    "prereqs": [
+      "m.4.prop_vit",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.grand_ech",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_grandeurs",
+    "label": "Échelles et distances réelles",
+    "prereqs": [
+      "m.5.prop_ech"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.grand_evol",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_grandeurs",
+    "label": "Évolutions, coefficients et prix initial",
+    "prereqs": [
+      "m.4.prop_pct"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.lit_eq",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_lit",
+    "label": "Équations du premier degré",
+    "prereqs": [
+      "m.5.lit_test",
+      "m.4.lit_red_dev"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.lit_fact",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_lit",
+    "label": "Factoriser par facteur commun",
+    "prereqs": [
+      "m.4.lit_red_dev"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.lit_prob",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_lit",
+    "label": "Substitution et mise en équation",
+    "prereqs": [
+      "m.5.lit_subst",
+      "m.4.lit_eq"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.lit_red_dev",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_lit",
+    "label": "Réduire, développer et double distributivité",
+    "prereqs": [
+      "m.5.lit_expr",
+      "m.5.prio_dist",
+      "m.4.rel_mul_div"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pow_10",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pow",
+    "label": "Puissances de 10 et règles de calcul",
+    "prereqs": [
+      "m.6.dec_pow10",
+      "m.5.rel_add_sub",
+      "m.4.pow_def"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pow_def",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pow",
+    "label": "Puissances de relatifs et signes",
+    "prereqs": [
+      "m.4.rel_mul_div"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pow_sci",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pow",
+    "label": "Notation scientifique, préfixes et ordres",
+    "prereqs": [
+      "m.4.pow_10"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.proba_base",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_stat",
+    "label": "Probabilités simples et événement contraire",
+    "prereqs": [
+      "m.5.frac_cmp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.prop_4e",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_prop",
+    "label": "Quatrième proportionnelle et graphique",
+    "prereqs": [
+      "m.5.prop_tab"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.prop_dur",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_prop",
+    "label": "Conversions et calculs de durées",
+    "prereqs": [
+      "m.6.prop_unit"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.prop_pct",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_prop",
+    "label": "Pourcentages et évolutions simples",
+    "prereqs": [
+      "m.5.prop_pct"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.prop_vit",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_prop",
+    "label": "Vitesse moyenne et km/h ↔ m/s",
+    "prereqs": [
+      "m.4.prop_4e",
+      "m.4.prop_dur",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pyth_hyp",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pyth",
+    "label": "Pythagore : calcul de l'hypoténuse",
+    "prereqs": [
+      "m.6.fig_tri_rect",
+      "m.4.pyth_sqrt"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pyth_rec",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pyth",
+    "label": "Réciproque et contraposée de Pythagore",
+    "prereqs": [
+      "m.4.pyth_hyp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pyth_side",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pyth",
+    "label": "Pythagore : calcul d'un côté",
+    "prereqs": [
+      "m.4.pyth_hyp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.pyth_sqrt",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_pyth",
+    "label": "Racine carrée et encadrement",
+    "prereqs": [
+      "m.4.pow_def"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.quadri_demo",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_quadri",
+    "label": "Démonstrations sur les quadrilatères",
+    "prereqs": [
+      "m.4.quadri_part"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.quadri_parall",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_quadri",
+    "label": "Parallélogramme : caractérisations et propriétés",
+    "prereqs": [
+      "m.5.sym_parall"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.quadri_part",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_quadri",
+    "label": "Rectangle, losange et carré",
+    "prereqs": [
+      "m.4.quadri_parall"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rappel5e_aires",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_5e",
+    "label": "Périmètres et aires usuelles",
+    "prereqs": [
+      "m.6.fig_perim",
+      "m.5.stat_aires"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rappel5e_arith",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_5e",
+    "label": "Divisibilité, nombres premiers et fractions",
+    "prereqs": [
+      "m.6.frac_eq",
+      "m.5.frac_cmp"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rappel5e_geo",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_5e",
+    "label": "Angles, parallélisme et symétrie centrale",
+    "prereqs": [
+      "m.5.sym_angles",
+      "m.5.sym_centrale"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rel_add_sub",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_rel",
+    "label": "Sommes et différences de relatifs",
+    "prereqs": [
+      "m.5.rel_add_sub",
+      "m.5.rel_dist"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rel_mul_div",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_rel",
+    "label": "Produits, quotients et signes de relatifs",
+    "prereqs": [
+      "m.4.rel_add_sub"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.rel_prio",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_rel",
+    "label": "Priorités opératoires avec relatifs",
+    "prereqs": [
+      "m.4.rel_mul_div",
+      "m.5.prio_op"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.stat_ind",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_stat",
+    "label": "Moyenne pondérée, fréquences et étendue",
+    "prereqs": [
+      "m.5.stat_moy",
+      "m.5.rel_add_sub"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.stat_med",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_stat",
+    "label": "Médiane et interprétation statistique",
+    "prereqs": [
+      "m.4.stat_ind"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.thales_tri",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m_geo",
+    "label": "Théorème de Thalès dans le triangle",
+    "prereqs": [
+      "m.4.prop_4e",
+      "m.6.geo_droites"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.trans_def",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_transfo",
+    "label": "Translation et propriétés conservées",
+    "prereqs": [
+      "m.5.sym_parall"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.tri_egaux",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_transfo",
+    "label": "Triangles égaux et cas d'égalité",
+    "prereqs": [
+      "m.5.sym_angles"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.4.tri_semb",
+    "subjectId": "maths",
+    "level": "4e",
+    "chapterId": "m4_transfo",
+    "label": "Triangles semblables et proportionnalité",
+    "prereqs": [
+      "m.4.tri_egaux",
+      "m.4.prop_4e"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "m.5.frac_add",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_frac",
+    "label": "Addition et soustraction de fractions",
+    "prereqs": [
+      "m.5.frac_cmp"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.frac_cmp",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_frac",
+    "label": "Comparaison et simplification de fractions",
+    "prereqs": [
+      "m.6.frac_eq"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.lit_expr",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_lit",
+    "label": "Produire une expression littérale",
+    "prereqs": [
+      "m.5.prio_dist"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.lit_subst",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_lit",
+    "label": "Substitution dans une expression",
+    "prereqs": [
+      "m.5.lit_expr",
+      "m.5.prio_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.lit_test",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_lit",
+    "label": "Tester une égalité",
+    "prereqs": [
+      "m.5.lit_subst"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.prio_dist",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_prio",
+    "label": "Distributivité simple",
+    "prereqs": [
+      "m.5.prio_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.prio_op",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_prio",
+    "label": "Enchaînements d'opérations et priorités",
+    "prereqs": [
+      "m.6.dec_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.prop_ech",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_prop",
+    "label": "Échelles sur cartes et plans",
+    "prereqs": [
+      "m.5.prop_tab",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.prop_pct",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_prop",
+    "label": "Pourcentages et proportions",
+    "prereqs": [
+      "m.6.prop_pct",
+      "m.5.prop_tab"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.prop_tab",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_prop",
+    "label": "Tableaux de proportionnalité et ratios",
+    "prereqs": [
+      "m.6.prop_unit"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.rel_add_sub",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_rel",
+    "label": "Addition et soustraction de relatifs",
+    "prereqs": [
+      "m.5.rel_rep"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.rel_dist",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_rel",
+    "label": "Distance graduée et sommes algébriques",
+    "prereqs": [
+      "m.5.rel_add_sub"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.rel_rep",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_rel",
+    "label": "Relatifs : repérage et comparaison",
+    "prereqs": [
+      "m.6.dec_num"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.stat_aires",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_stat",
+    "label": "Aires, prismes droits et cylindres",
+    "prereqs": [
+      "m.6.fig_aire",
+      "m.6.esp_pave"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.stat_moy",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_stat",
+    "label": "Effectifs, fréquences et moyenne",
+    "prereqs": [
+      "m.6.dec_op",
+      "m.6.prop_pct"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.sym_angles",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_sym",
+    "label": "Angles alternes-internes et triangle",
+    "prereqs": [
+      "m.6.geo_angles",
+      "m.6.geo_droites"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.sym_centrale",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_sym",
+    "label": "Symétrie centrale et propriétés",
+    "prereqs": [
+      "m.6.geo_sym"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.5.sym_parall",
+    "subjectId": "maths",
+    "level": "5e",
+    "chapterId": "m5_sym",
+    "label": "Parallélogramme : définition et propriétés",
+    "prereqs": [
+      "m.5.sym_centrale",
+      "m.6.fig_tri_rect"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.dec_num",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_dec",
+    "label": "Décimaux : comparaison et ordre de grandeur",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.dec_op",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_dec",
+    "label": "Opérations sur les décimaux et priorités",
+    "prereqs": [
+      "m.6.dec_num"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.dec_pow10",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_dec",
+    "label": "Multiplier et diviser par 10, 100, 1 000",
+    "prereqs": [
+      "m.6.dec_num"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.esp_conv",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_esp",
+    "label": "Conversions : longueur, masse, volume",
+    "prereqs": [
+      "m.6.dec_pow10"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.esp_pave",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_esp",
+    "label": "Pavé droit et calcul de volume",
+    "prereqs": [
+      "m.6.fig_aire"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.fig_aire",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_fig",
+    "label": "Aires : rectangle, triangle, disque",
+    "prereqs": [
+      "m.6.fig_tri_rect",
+      "m.6.dec_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.fig_perim",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_fig",
+    "label": "Périmètres et longueur du cercle",
+    "prereqs": [
+      "m.6.fig_tri_rect",
+      "m.6.dec_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.fig_tri_rect",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_fig",
+    "label": "Triangles et quadrilatères usuels",
+    "prereqs": [
+      "m.6.geo_droites",
+      "m.6.geo_angles"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.frac_eq",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_frac",
+    "label": "Fractions : partage, repérage et égalité",
+    "prereqs": [
+      "m.6.dec_num"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.frac_quant",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_frac",
+    "label": "Fraction d'une quantité",
+    "prereqs": [
+      "m.6.frac_eq",
+      "m.6.dec_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.geo_angles",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_geo",
+    "label": "Mesure et nature des angles",
+    "prereqs": [
+      "m.6.geo_droites"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.geo_droites",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_geo",
+    "label": "Droites parallèles et perpendiculaires",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.geo_sym",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_geo",
+    "label": "Symétrie axiale et médiatrice",
+    "prereqs": [
+      "m.6.geo_droites"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.prop_pct",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_prop",
+    "label": "Pourcentages simples",
+    "prereqs": [
+      "m.6.prop_unit",
+      "m.6.frac_quant"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "m.6.prop_unit",
+    "subjectId": "maths",
+    "level": "6e",
+    "chapterId": "m6_prop",
+    "label": "Proportionnalité et passage à l'unité",
+    "prereqs": [
+      "m.6.dec_op"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.4.int_circ",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_int",
+    "label": "Circuits, conducteurs et énergie",
+    "prereqs": [
+      "p.5.elec_serie_deriv",
+      "p.5.elec_sens",
+      "p.5.mvt_ener"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.int_lois",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_int",
+    "label": "Lois d'intensité : unicité et additivité",
+    "prereqs": [
+      "p.4.int_mes",
+      "p.5.elec_serie_deriv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.int_mes",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_int",
+    "label": "Ampèremètre, calibres et conversions A/mA",
+    "prereqs": [
+      "p.4.int_circ",
+      "m.6.dec_pow10",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.int_nom",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_int",
+    "label": "Intensité nominale et ordres de grandeur",
+    "prereqs": [
+      "p.4.int_lois"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mat_atome",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_mat",
+    "label": "Atomes, molécules et formules",
+    "prereqs": [
+      "p.5.etats_mat"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mat_comb",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_mat",
+    "label": "Combustions complète et incomplète",
+    "prereqs": [
+      "p.4.mat_transf"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mat_rho",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_mat",
+    "label": "Masse volumique ρ = m/V et flottabilité",
+    "prereqs": [
+      "p.5.etats_mv",
+      "m.5.prop_tab"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mat_transf",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_mat",
+    "label": "Transformations chimiques et masse",
+    "prereqs": [
+      "p.4.mat_atome",
+      "p.5.mel_conserv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mvt_force",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p4_mvt",
+    "label": "Modélisation d'une force",
+    "prereqs": [
+      "p.4.mvt_inter"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mvt_inter",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p4_mvt",
+    "label": "Interactions et diagramme objet-interaction",
+    "prereqs": [
+      "p.4.mvt_vit"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.mvt_vit",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p4_mvt",
+    "label": "Référentiel et variations de vitesse",
+    "prereqs": [
+      "p.5.mvt_vit",
+      "m.4.prop_vit"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.rappel5e_etats",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_5e",
+    "label": "États, changements d'état et masse",
+    "prereqs": [
+      "p.5.etats_mat",
+      "p.5.etats_mv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.rappel5e_mel",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_5e",
+    "label": "Mélanges, dissolution et distillation",
+    "prereqs": [
+      "p.5.mel_hom",
+      "p.5.mel_conserv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.sig_calc",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_sig",
+    "label": "Distances et durées de signaux (d = v×t)",
+    "prereqs": [
+      "p.4.sig_lum",
+      "p.4.sig_son",
+      "m.4.prop_vit",
+      "m.4.pow_sci"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.sig_lum",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_sig",
+    "label": "Lumière, célérité et année-lumière",
+    "prereqs": [
+      "p.5.lum_src"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.sig_son",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_sig",
+    "label": "Son, fréquence, ultrasons et audition",
+    "prereqs": [
+      "p.6.sig_lum_son"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.tens_lois",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_tens",
+    "label": "Lois des tensions (série, dérivation)",
+    "prereqs": [
+      "p.4.tens_mes"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.tens_mes",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_tens",
+    "label": "Tension, voltmètre et tension nominale",
+    "prereqs": [
+      "p.5.elec_serie_deriv"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.4.tens_ohm",
+    "subjectId": "phys",
+    "level": "4e",
+    "chapterId": "p_tens",
+    "label": "Résistance et loi d'Ohm U = R × I",
+    "prereqs": [
+      "p.4.int_lois",
+      "p.4.tens_lois",
+      "m.5.prop_tab",
+      "m.4.lit_eq"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "p.5.elec_sens",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_elec",
+    "label": "Sens du courant et court-circuit",
+    "prereqs": [
+      "p.5.elec_serie_deriv",
+      "p.6.elec_cond"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.elec_serie_deriv",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_elec",
+    "label": "Circuits en série et en dérivation",
+    "prereqs": [
+      "p.6.elec_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.etats_mat",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_etats",
+    "label": "États et changements d'état",
+    "prereqs": [
+      "p.6.mat_div"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.etats_mv",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_etats",
+    "label": "Masse, volume et conservation",
+    "prereqs": [
+      "p.5.etats_mat",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.lum_src",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_lum",
+    "label": "Sources et propagation de la lumière",
+    "prereqs": [
+      "p.6.sig_lum_son"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.mel_conserv",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_mel",
+    "label": "Conservation de la masse et séparation",
+    "prereqs": [
+      "p.5.mel_hom",
+      "p.5.etats_mv"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.mel_hom",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_mel",
+    "label": "Mélanges homogènes et dissolution",
+    "prereqs": [
+      "p.6.mat_mel"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.mvt_ener",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_mvt",
+    "label": "Conversions et chaînes d'énergie",
+    "prereqs": [
+      "p.6.ener_form"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.5.mvt_vit",
+    "subjectId": "phys",
+    "level": "5e",
+    "chapterId": "p5_mvt",
+    "label": "Mouvement et vitesse moyenne v = d/t",
+    "prereqs": [
+      "p.6.mvt_traj",
+      "m.6.prop_unit",
+      "m.6.esp_conv"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.elec_cond",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_elec",
+    "label": "Conducteurs, isolants et sécurité",
+    "prereqs": [
+      "p.6.elec_simple"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.elec_simple",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_elec",
+    "label": "Circuit électrique simple et schémas",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.ener_form",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_mvt",
+    "label": "Sources et formes d'énergie",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.mat_div",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_mat",
+    "label": "Diversité et propriétés de la matière",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.mat_mel",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_mat",
+    "label": "Mélanges et techniques de séparation",
+    "prereqs": [
+      "p.6.mat_div"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.mvt_traj",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_mvt",
+    "label": "Trajectoire et description du mouvement",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "p.6.sig_lum_son",
+    "subjectId": "phys",
+    "level": "6e",
+    "chapterId": "p6_sig",
+    "label": "Signaux lumineux et sonores",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.4.geo_plaques",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_geo",
+    "label": "Structure du globe et plaques",
+    "prereqs": [
+      "s.6.terre_phen"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.geo_seisme",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_geo",
+    "label": "Séismes : foyer, magnitude, ondes",
+    "prereqs": [
+      "s.4.geo_plaques"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.geo_volc_risq",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_geo",
+    "label": "Volcanisme, aléa et prévention",
+    "prereqs": [
+      "s.4.geo_plaques",
+      "s.5.meteo_res"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.imm_aide",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_imm",
+    "label": "Vaccins et antibiotiques",
+    "prereqs": [
+      "s.4.imm_def"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.imm_def",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_imm",
+    "label": "Phagocytose, anticorps et mémoire",
+    "prereqs": [
+      "s.4.imm_micro"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.imm_micro",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_imm",
+    "label": "Microbes, barrières et asepsie",
+    "prereqs": [
+      "s.6.viv_cellule",
+      "s.6.alim_micro"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.nerf_hyg",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_nerf",
+    "label": "Sommeil et perturbations nerveuses",
+    "prereqs": [
+      "s.4.nerf_syn"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.nerf_syn",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_nerf",
+    "label": "Neurones, synapses et message",
+    "prereqs": [
+      "s.4.nerf_trajet",
+      "s.6.viv_cellule"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.nerf_trajet",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_nerf",
+    "label": "Commande nerveuse du mouvement",
+    "prereqs": [
+      "s.5.corps_circ"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.rappel5e_dig",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_5e",
+    "label": "Digestion, enzymes et nutriments",
+    "prereqs": [
+      "s.5.corps_dig"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.rappel5e_resp_circ",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_5e",
+    "label": "Respiration, circulation et effort",
+    "prereqs": [
+      "s.5.corps_resp",
+      "s.5.corps_circ"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.rep_cycle",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_rep",
+    "label": "Cycle féminin, ovulation et règles",
+    "prereqs": [
+      "s.4.rep_pub"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.rep_fecond",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_rep",
+    "label": "Fécondation, grossesse et IST",
+    "prereqs": [
+      "s.4.rep_cycle"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.rep_pub",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s_rep",
+    "label": "Puberté, hormones et appareils",
+    "prereqs": [
+      "s.5.repro_sex",
+      "s.5.corps_circ"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.risq_biodiv",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s4_risques",
+    "label": "Enjeux planétaires et biodiversité",
+    "prereqs": [
+      "s.6.eco_chaine",
+      "s.5.meteo_res",
+      "s.5.veg_photo"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.risq_clim",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s4_risques",
+    "label": "Risques climatiques et météo",
+    "prereqs": [
+      "s.5.meteo_clim",
+      "s.5.meteo_res"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.4.risq_geo",
+    "subjectId": "svt",
+    "level": "4e",
+    "chapterId": "s4_risques",
+    "label": "Prévention des risques géologiques",
+    "prereqs": [
+      "s.4.geo_seisme",
+      "s.4.geo_volc_risq"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "s.5.corps_circ",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_corps",
+    "label": "Circulation sanguine et effort",
+    "prereqs": [
+      "s.5.corps_resp",
+      "s.5.corps_dig"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.corps_dig",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_corps",
+    "label": "Digestion et absorption intestinale",
+    "prereqs": [
+      "s.6.alim_besoins"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.corps_resp",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_corps",
+    "label": "Respiration et échanges gazeux",
+    "prereqs": [
+      "s.6.viv_cellule"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.meteo_clim",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_meteo",
+    "label": "Météorologie et zones climatiques",
+    "prereqs": [
+      "s.6.terre_phen"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.meteo_res",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_meteo",
+    "label": "Risques naturels et ressources",
+    "prereqs": [
+      "s.5.meteo_clim"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.repro_sex",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_repro",
+    "label": "Reproduction sexuée et asexuée",
+    "prereqs": [
+      "s.6.viv_cellule"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.5.veg_photo",
+    "subjectId": "svt",
+    "level": "5e",
+    "chapterId": "s5_veg",
+    "label": "Photosynthèse des végétaux",
+    "prereqs": [
+      "s.6.viv_cellule",
+      "s.6.eco_chaine"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.alim_besoins",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_alim",
+    "label": "Besoins alimentaires et équilibre",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.alim_micro",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_alim",
+    "label": "Aliments et micro-organismes utiles",
+    "prereqs": [
+      "s.6.viv_cellule",
+      "s.6.alim_besoins"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.eco_chaine",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_eco",
+    "label": "Chaînes alimentaires et décomposeurs",
+    "prereqs": [
+      "s.6.eco_milieu"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.eco_milieu",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_eco",
+    "label": "Peuplement des milieux et saisons",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.terre_phen",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_terre",
+    "label": "Phénomènes géologiques et météo",
+    "prereqs": [
+      "s.6.terre_sol"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.terre_sol",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_terre",
+    "label": "La Terre dans le système solaire",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "s.6.viv_cellule",
+    "subjectId": "svt",
+    "level": "6e",
+    "chapterId": "s6_viv",
+    "label": "La cellule, unité du vivant",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.4.chaine_cdc",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_chaine",
+    "label": "Cahier des charges et éco-conception",
+    "prereqs": [
+      "t.5.fonct_cdc",
+      "t.6.mat_recycl"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.chaine_ener",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_chaine",
+    "label": "Chaîne d'énergie : convertir, transmettre",
+    "prereqs": [
+      "t.5.ener_base"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.chaine_info",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_chaine",
+    "label": "Chaîne d'information : acquérir, traiter",
+    "prereqs": [
+      "t.5.algo_capt"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.prog_cond",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_prog",
+    "label": "Conditions, événements et débogage",
+    "prereqs": [
+      "t.5.algo_cond"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.prog_geom",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_prog",
+    "label": "Tracés géométriques en Scratch",
+    "prereqs": [
+      "t.4.prog_var_bcl"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.prog_var_bcl",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_prog",
+    "label": "Variables, boucles et traces",
+    "prereqs": [
+      "t.6.algo_seq",
+      "t.5.algo_cond"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.rappel5e_besoin",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_5e",
+    "label": "Besoin, fonction d'usage et CAO",
+    "prereqs": [
+      "t.6.obj_besoin",
+      "t.5.fonct_cdc",
+      "t.5.ener_cao"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.rappel5e_mat",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_5e",
+    "label": "Matériaux, propriétés et recyclage",
+    "prereqs": [
+      "t.6.mat_fam",
+      "t.6.mat_recycl"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.res_cyber",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_res",
+    "label": "Cybersécurité et sobriété numérique",
+    "prereqs": [
+      "t.4.res_proto"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.res_proto",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_res",
+    "label": "Internet, Web, IP, DNS et HTTPS",
+    "prereqs": [
+      "t.4.res_topo"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.4.res_topo",
+    "subjectId": "tech",
+    "level": "4e",
+    "chapterId": "t_res",
+    "label": "Réseau local : switch, routeur, serveur",
+    "prereqs": [
+      "t.6.algo_poste"
+    ],
+    "isPrereqRef": false
+  },
+  {
+    "id": "t.5.algo_capt",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_algo",
+    "label": "Capteurs, actionneurs et signaux",
+    "prereqs": [
+      "t.5.algo_cond"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.5.algo_cond",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_algo",
+    "label": "Conditions si... alors... sinon",
+    "prereqs": [
+      "t.6.algo_seq"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.5.ener_base",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_ener",
+    "label": "Chaîne d'énergie et mouvements",
+    "prereqs": [
+      "t.6.obj_besoin"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.5.ener_cao",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_ener",
+    "label": "Croquis, vues et initiation CAO",
+    "prereqs": [
+      "t.5.fonct_sol"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.5.fonct_cdc",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_fonct",
+    "label": "Cahier des charges et fonctions",
+    "prereqs": [
+      "t.6.obj_besoin"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.5.fonct_sol",
+    "subjectId": "tech",
+    "level": "5e",
+    "chapterId": "t5_fonct",
+    "label": "Solutions techniques et contraintes",
+    "prereqs": [
+      "t.5.fonct_cdc",
+      "t.6.mat_fam"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.6.algo_poste",
+    "subjectId": "tech",
+    "level": "6e",
+    "chapterId": "t6_algo",
+    "label": "Poste informatique et fichiers",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.6.algo_seq",
+    "subjectId": "tech",
+    "level": "6e",
+    "chapterId": "t6_algo",
+    "label": "Algorithme : séquences et boucles",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.6.mat_fam",
+    "subjectId": "tech",
+    "level": "6e",
+    "chapterId": "t6_mat",
+    "label": "Familles et propriétés des matériaux",
+    "prereqs": [],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.6.mat_recycl",
+    "subjectId": "tech",
+    "level": "6e",
+    "chapterId": "t6_mat",
+    "label": "Recyclage et cycle de vie",
+    "prereqs": [
+      "t.6.mat_fam"
+    ],
+    "isPrereqRef": true
+  },
+  {
+    "id": "t.6.obj_besoin",
+    "subjectId": "tech",
+    "level": "6e",
+    "chapterId": "t6_obj",
+    "label": "Besoin, fonction d'usage et d'estime",
+    "prereqs": [],
+    "isPrereqRef": true
+  }
+]

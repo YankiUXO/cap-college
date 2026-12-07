@@ -1,0 +1,846 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { gradeQuestion, normalizeText, parseNumericInput } from '../../core/grading';
+import { plainTitle } from '../../core/sanitize';
+import { speakText } from '../../core/speech';
+import type { ConfidenceLevel } from '../../core/types';
+import {
+  PHASE_LABELS,
+  canSkipToDirectTest,
+  requiresConfidenceCalibration,
+} from '../../engines/card-flow';
+import type { AtomicSessionCard } from '../../engines/session-orchestrator';
+import { RichText } from '../components/RichText';
+import { SvgFigure } from '../components/SvgFigure';
+import { useApp } from '../state/AppContext';
+import { QuestionInput } from './QuestionInput';
+
+interface FeedbackState {
+  correct: boolean;
+  explanation: string;
+  diagnostic?: string;
+  overconfident?: boolean;
+  luckyGuess?: boolean;
+}
+
+export const SessionPlayer: React.FC = () => {
+  const {
+    activeSession,
+    db,
+    contentIndex,
+    recordCardCompletion,
+    advanceSessionCard,
+    replaceCurrentCardWithDirectTest,
+    launchRound2,
+    quitSession,
+    navigate,
+  } = useApp();
+
+  const card: AtomicSessionCard | undefined = activeSession?.built.cards[activeSession.currentIndex];
+  const cardKey = card?.id ?? 'none';
+
+  const [answer, setAnswer] = useState<unknown>(null);
+  const [fadingInputs, setFadingInputs] = useState<Record<string, string>>({});
+  const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
+
+  // Paper-pencil states
+  const [paperRevealed, setPaperRevealed] = useState(false);
+  const [selfChecks, setSelfChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
+
+  // Flashcard states
+  const [flashFlipped, setFlashFlipped] = useState(false);
+
+  const cardStartRef = useRef<number>(Date.now());
+
+  // Reset per-card interaction state whenever cardKey changes
+  useEffect(() => {
+    setAnswer(null);
+    setFadingInputs({});
+    setConfidence(null);
+    setFeedback(null);
+    setPaperRevealed(false);
+    setSelfChecks([false, false, false]);
+    setFlashFlipped(false);
+    cardStartRef.current = Date.now();
+  }, [cardKey]);
+
+  const elapsedSec = () => Math.max(5, Math.round((Date.now() - cardStartRef.current) / 1000));
+
+  const solidifiedLabels = useMemo(() => {
+    if (!activeSession) return [];
+    const ids = [
+      ...new Set(
+        activeSession.completedCards
+          .filter((c) => c.correct !== false)
+          .map((c) => c.methodId || c.notionId),
+      ),
+    ];
+    return ids.map((id) => {
+      const m = contentIndex.getMethod(id);
+      const n = contentIndex.getNotion(id);
+      return plainTitle(m?.ifAsked || n?.label || id);
+    });
+  }, [activeSession, contentIndex]);
+
+  if (!activeSession) {
+    return (
+      <div data-testid="session-player" className="max-w-xl mx-auto cap-card p-8 text-center">
+        <p className="text-sm text-[var(--muted)]">Préparation de ta séance...</p>
+      </div>
+    );
+  }
+
+  // ---- SESSION RECAP (Zero /20, concrete achievements + Round 2 CTA) ----
+  if (activeSession.finished || !card) {
+    const completedCount = activeSession.completedCards.length;
+    const isRound1 = activeSession.built.round === 1;
+
+    return (
+      <div data-testid="session-player" className="max-w-xl mx-auto cap-fade-in">
+        <section
+          data-testid="session-recap"
+          className="cap-card-elevated p-6 sm:p-8 text-center space-y-5"
+        >
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[var(--emerald-soft)] text-[var(--emerald)]">
+            ✓ {isRound1 ? 'Sprint terminé !' : 'Round 2 bouclé !'}
+          </div>
+
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold m-0">
+              Bien joué, tu as tenu le rythme !
+            </h1>
+            <p className="text-sm text-[var(--muted)] m-0 mt-1.5">
+              {completedCount} carte{completedCount > 1 ? 's' : ''} travaillée
+              {completedCount > 1 ? 's' : ''} · Série douce : {db.streak.current} jour
+              {db.streak.current > 1 ? 's' : ''}
+            </p>
+          </div>
+
+          <div
+            data-testid="session-recap-methods"
+            className="text-left rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 space-y-2"
+          >
+            <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+              Méthodes travaillées aujourd&apos;hui
+            </div>
+            {solidifiedLabels.length > 0 ? (
+              <ul className="list-none p-0 m-0 space-y-1.5 text-sm">
+                {solidifiedLabels.slice(0, 6).map((lbl, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <span className="text-[var(--emerald)] font-bold">✓</span>
+                    <span>{lbl}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-[var(--ink-soft)] m-0">
+                Tes repères de séance sont enregistrés pour tes prochains rappels FSRS.
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2.5 pt-1">
+            {isRound1 && (
+              <button
+                type="button"
+                data-testid="session-round2-btn"
+                onClick={launchRound2}
+                className="cap-btn-primary w-full py-3.5 px-6 text-base"
+              >
+                Encore un round (~6 min · découverte &amp; défi) →
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="session-finish-btn"
+              onClick={() => {
+                quitSession();
+                navigate('#/');
+              }}
+              className={`${isRound1 ? 'cap-btn-soft' : 'cap-btn-primary'} w-full py-3 px-6 text-sm`}
+            >
+              Terminer et revenir à l&apos;accueil
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const totalCards = activeSession.built.cards.length;
+  const currentNum = activeSession.currentIndex + 1;
+  const needsConfidence = requiresConfidenceCalibration(card.phase);
+  const showSkipBtn = canSkipToDirectTest(card.phase) && !feedback;
+
+  const hasAnswerInput = (): boolean => {
+    if (card.phase === 'fading' && card.fadingCard) {
+      const keys = Object.keys(card.fadingCard.blanks);
+      return keys.every((k) => (fadingInputs[k] ?? '').trim().length > 0);
+    }
+    if (!card.question) return true;
+    const t = card.question.type;
+    if (t === 'qcm' || t === 'tf') return typeof answer === 'number' && answer >= 0;
+    if (t === 'multi') return Array.isArray(answer) && answer.length > 0;
+    if (t === 'order') return Array.isArray(answer) && answer.length > 0;
+    if (t === 'match') {
+      const m = answer as Record<number, string> | null;
+      return Boolean(m && Object.values(m).some((v) => v && v.trim().length > 0));
+    }
+    if (t === 'cloze') {
+      const m = answer as Record<string, string> | null;
+      return Boolean(m && Object.values(m).some((v) => v && v.trim().length > 0));
+    }
+    return typeof answer === 'string' && answer.trim().length > 0;
+  };
+
+  // Submit handler for amorce / autonomy / fading
+  const handleSubmit = () => {
+    if (feedback) return;
+
+    // 1. Fading guided fill-in-the-blank card
+    if (card.phase === 'fading' && card.fadingCard) {
+      const fc = card.fadingCard;
+      const blankKeys = Object.keys(fc.blanks);
+      let allCorrect = true;
+      const diagnostics: string[] = [];
+
+      for (const k of blankKeys) {
+        const spec = fc.blanks[k]!;
+        const userVal = (fadingInputs[k] ?? '').trim();
+        const expectedList = Array.isArray(spec.expected) ? spec.expected : [spec.expected];
+        let matched = false;
+
+        if (spec.numeric) {
+          const parsedUser = parseNumericInput(userVal);
+          for (const exp of expectedList) {
+            const parsedExp = parseNumericInput(String(exp));
+            if (
+              parsedUser &&
+              parsedExp &&
+              Math.abs(parsedUser.value - parsedExp.value) <= (spec.tolerance ?? 0.02)
+            ) {
+              matched = true;
+              break;
+            }
+          }
+        }
+        if (!matched) {
+          const normUser = normalizeText(userVal);
+          matched = expectedList.some((e) => normalizeText(String(e)) === normUser);
+        }
+
+        if (!matched) {
+          allCorrect = false;
+          diagnostics.push(
+            `Trou (${k}) : attendu « ${expectedList[0]} ». ${spec.explanation || spec.hint}`,
+          );
+        }
+      }
+
+      recordCardCompletion({
+        card,
+        correct: allCorrect,
+        durationSec: elapsedSec(),
+      });
+      setFeedback({
+        correct: allCorrect,
+        explanation: allCorrect
+          ? 'Super ! Tu as bien complété les étapes clés de la méthode.'
+          : fc.workedExampleSummary,
+        diagnostic: allCorrect
+          ? undefined
+          : `${diagnostics.join(' ')} ${fc.trapReminder ? `Piège : ${fc.trapReminder}` : ''}`.trim(),
+      });
+      return;
+    }
+
+    // 2. Amorce or Autonomy question card
+    if (card.question) {
+      let gradedInput: unknown = answer;
+      if (card.question.type === 'match' && answer && typeof answer === 'object') {
+        const pairs = (card.question.items ?? []) as [string, string][];
+        const rec = answer as Record<number, string>;
+        gradedInput = pairs.map((_p, idx) => rec[idx] ?? '');
+      }
+      if (card.question.type === 'order' && Array.isArray(answer)) {
+        const items = (card.question.items ?? []) as string[];
+        gradedInput = (answer as number[]).map((i) => items[i] ?? '');
+      }
+
+      const res = gradeQuestion(card.question, gradedInput);
+      const isCorrect = res.correct;
+      const chosenConf = needsConfidence ? (confidence ?? 'hesitant') : undefined;
+      const overconfident = chosenConf === 'sure' && !isCorrect;
+      const luckyGuess = chosenConf === 'guess' && isCorrect;
+
+      let diagnosticMsg: string | undefined;
+      if (!isCorrect) {
+        diagnosticMsg =
+          res.diagnostic ||
+          res.diagnosticDetail?.message ||
+          res.note ||
+          card.question.explanation ||
+          'Regarde bien la méthode ci-dessus pour repérer où le raisonnement a bifurqué.';
+      }
+
+      recordCardCompletion({
+        card,
+        correct: isCorrect,
+        confidence: chosenConf,
+        durationSec: elapsedSec(),
+      });
+
+      setFeedback({
+        correct: isCorrect,
+        explanation:
+          card.question.explanation ||
+          (isCorrect ? 'Bonne réponse !' : 'Voici le point clé à retenir.'),
+        diagnostic: diagnosticMsg,
+        overconfident,
+        luckyGuess,
+      });
+    }
+  };
+
+  // Worked example quick advance
+  const handleWorkedExampleContinue = () => {
+    recordCardCompletion({ card, correct: true, durationSec: elapsedSec() });
+    advanceSessionCard();
+  };
+
+  // Paper-pencil complete handler
+  const handlePaperComplete = () => {
+    const passed = selfChecks.filter(Boolean).length;
+    recordCardCompletion({
+      card,
+      correct: passed >= 2,
+      selfCheckPassedCount: passed,
+      durationSec: elapsedSec(),
+    });
+    advanceSessionCard();
+  };
+
+  // Flashcard rate handler
+  const handleFlashRate = (rating: 'good' | 'again') => {
+    const isGood = rating === 'good';
+    recordCardCompletion({
+      card,
+      correct: isGood,
+      confidence: confidence ?? 'hesitant',
+      durationSec: elapsedSec(),
+    });
+    advanceSessionCard();
+  };
+
+  const canSubmitQuestion =
+    hasAnswerInput() && (!needsConfidence || confidence !== null);
+
+  return (
+    <div data-testid="session-player" className="max-w-2xl mx-auto space-y-4 cap-fade-in">
+      {/* Slim Focus Progress Bar */}
+      <div className="flex items-center justify-between gap-3">
+        <div
+          data-testid="session-progress-indicator"
+          role="progressbar"
+          aria-valuenow={currentNum}
+          aria-valuemin={1}
+          aria-valuemax={totalCards}
+          className="flex-1 space-y-1.5"
+        >
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--muted)]">
+            <span>
+              Carte {currentNum} / {totalCards}
+            </span>
+            <span>~{Math.max(1, Math.round(((totalCards - currentNum + 1) * 70) / 60))} min restantes</span>
+          </div>
+          <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${totalCards}, 1fr)` }}>
+            {activeSession.built.cards.map((c, idx) => (
+              <div
+                key={c.id}
+                className={`h-1.5 rounded-full transition-colors ${
+                  idx < activeSession.currentIndex
+                    ? 'bg-[var(--emerald)]'
+                    : idx === activeSession.currentIndex
+                      ? 'bg-[var(--accent)]'
+                      : 'bg-[var(--surface-3)]'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-testid="card-quit-btn"
+          onClick={quitSession}
+          className="cap-btn-soft px-3 py-1.5 text-xs shrink-0"
+        >
+          Pause
+        </button>
+      </div>
+
+      {/* Atomic Action Card */}
+      <article
+        data-testid="session-card"
+        className="cap-card-elevated p-5 sm:p-7 space-y-5"
+      >
+        {/* Card Header: Subject + Phase + Discreet Skip-to-Test on guided phases */}
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              data-testid="card-subject-badge"
+              className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--accent-soft)] text-[var(--accent)]"
+            >
+              {card.subjectName}
+            </span>
+            <span
+              data-testid="card-phase-badge"
+              data-phase={card.phase}
+              className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]"
+            >
+              {PHASE_LABELS[card.phase]}
+            </span>
+          </div>
+
+          {showSkipBtn && (
+            <button
+              type="button"
+              data-testid="card-skip-to-test-btn"
+              onClick={() => replaceCurrentCardWithDirectTest(card)}
+              className="text-xs font-semibold text-[var(--accent)] bg-transparent border-0 cursor-pointer hover:underline"
+            >
+              Je maîtrise déjà → tester direct
+            </button>
+          )}
+        </div>
+
+        <div className="text-xs text-[var(--muted)] font-medium -mt-2">
+          {card.chapterTitle}
+          {card.reasonTag ? ` · ${card.reasonTag}` : ''}
+        </div>
+
+        {/* === PHASE A: WORKED EXAMPLE (1 compact screen, NEVER a wall of text) === */}
+        {card.phase === 'worked_example' && card.workedExample && (
+          <div className="space-y-4">
+            <h2 data-testid="card-question-prompt" className="text-lg sm:text-xl font-extrabold m-0">
+              {card.workedExample.ifAsked}
+            </h2>
+
+            <div className="rounded-2xl bg-[var(--accent-soft)]/60 border border-[var(--accent)]/25 p-4 space-y-1">
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
+                La méthode en 1 coup d&apos;œil
+              </div>
+              <p className="text-sm sm:text-base font-medium text-[var(--ink)] m-0">
+                {card.workedExample.methodSteps}
+              </p>
+            </div>
+
+            {card.workedExample.fig && <SvgFigure fig={card.workedExample.fig} />}
+
+            <div className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4">
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--emerald)] mb-1.5">
+                Exemple résolu pas à pas
+              </div>
+              <RichText html={card.workedExample.exampleHtml} className="text-sm" />
+            </div>
+
+            <div className="rounded-xl bg-[var(--amber-soft)] text-[var(--amber)] px-3.5 py-2.5 text-xs sm:text-sm">
+              <strong>Piège classique :</strong> {card.workedExample.trap}
+            </div>
+
+            <button
+              type="button"
+              data-testid="card-next-btn"
+              onClick={handleWorkedExampleContinue}
+              className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+            >
+              J&apos;ai compris, étape suivante →
+            </button>
+          </div>
+        )}
+
+        {/* === PHASE B: FADING (Guided fill-in-the-step) === */}
+        {card.phase === 'fading' && card.fadingCard && (
+          <div className="space-y-4">
+            <div>
+              <h2 data-testid="card-question-prompt" className="text-lg font-extrabold m-0">
+                {card.fadingCard.title}
+              </h2>
+              <p className="text-sm text-[var(--ink-soft)] m-0 mt-1">
+                {card.fadingCard.problemStatement}
+              </p>
+            </div>
+
+            <div data-testid="card-input-area" className="space-y-3">
+              {card.fadingCard.steps.map((step, sIdx) => {
+                if (step.mode === 'shown') {
+                  return (
+                    <div
+                      key={sIdx}
+                      className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 text-sm"
+                    >
+                      <span className="text-xs font-bold uppercase text-[var(--emerald)] block mb-0.5">
+                        {step.label} (guidé)
+                      </span>
+                      <span>{step.content}</span>
+                    </div>
+                  );
+                }
+
+                const segments = step.content.split(/(\{\{\d+\}\})/g);
+                return (
+                  <div
+                    key={sIdx}
+                    className="rounded-xl bg-[var(--accent-soft)]/50 border-2 border-[var(--accent)]/40 p-3.5 text-sm space-y-2"
+                  >
+                    <span className="text-xs font-bold uppercase text-[var(--accent)] block">
+                      {step.label} (à toi de compléter)
+                    </span>
+                    <div className="leading-relaxed">
+                      {segments.map((seg, i) => {
+                        const match = /^\{\{(\d+)\}\}$/.exec(seg);
+                        if (!match) return <span key={i}>{seg}</span>;
+                        const blankKey = match[1]!;
+                        const blankSpec = card.fadingCard?.blanks[blankKey];
+                        return (
+                          <input
+                            key={i}
+                            type="text"
+                            inputMode={blankSpec?.numeric ? 'decimal' : 'text'}
+                            disabled={Boolean(feedback)}
+                            value={fadingInputs[blankKey] ?? ''}
+                            aria-label={`Étape à compléter ${blankKey}`}
+                            placeholder={blankSpec?.hint?.slice(0, 24) || 'Complète...'}
+                            onChange={(e) =>
+                              setFadingInputs((prev) => ({ ...prev, [blankKey]: e.target.value }))
+                            }
+                            className="inline-block min-w-28 max-w-48 mx-1 px-2.5 py-1 rounded-lg border-2 border-[var(--accent)] bg-[var(--surface)] text-[var(--ink)] text-sm font-semibold"
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {!feedback ? (
+              <button
+                type="button"
+                data-testid="card-submit-btn"
+                disabled={!hasAnswerInput()}
+                onClick={handleSubmit}
+                className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+              >
+                Vérifier mon étape
+              </button>
+            ) : (
+              <FeedbackSection feedback={feedback} onNext={advanceSessionCard} />
+            )}
+          </div>
+        )}
+
+        {/* === PHASE C: PAPER-PENCIL COMPANION (3-point metacognitive rubric, ZERO confidence bar) === */}
+        {card.phase === 'paper_pencil' && card.paperPencilCard && (
+          <div data-testid="paper-pencil-card" className="space-y-4">
+            <div className="rounded-xl bg-[var(--emerald-soft)] text-[var(--emerald)] px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5">
+              📓 {card.paperPencilCard.materialsHint} (~{card.paperPencilCard.estimatedMinutes} min)
+            </div>
+
+            <h2 data-testid="card-question-prompt" className="text-lg font-extrabold m-0">
+              {card.paperPencilCard.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--ink-soft)] m-0 leading-relaxed">
+              {card.paperPencilCard.prompt}
+            </p>
+
+            {!paperRevealed ? (
+              <button
+                type="button"
+                data-testid="paper-reveal-btn"
+                onClick={() => setPaperRevealed(true)}
+                className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+              >
+                J&apos;ai rédigé sur mon cahier → voir le corrigé
+              </button>
+            ) : (
+              <div className="space-y-4 cap-fade-in">
+                <div
+                  data-testid="paper-model-solution"
+                  className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 space-y-2"
+                >
+                  <div className="text-xs font-bold uppercase tracking-wide text-[var(--emerald)]">
+                    Corrigé modèle
+                  </div>
+                  <ol className="m-0 pl-5 space-y-1.5 text-sm text-[var(--ink)]">
+                    {card.paperPencilCard.modelSolution.map((step, i) => (
+                      <li key={i}>{step}</li>
+                    ))}
+                  </ol>
+                  <div className="text-xs text-[var(--amber)] pt-1">
+                    <strong>Piège à vérifier :</strong> {card.paperPencilCard.commonTrap}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                    Auto-vérification en 3 points (coche ce que tu as réussi sur ton cahier) :
+                  </div>
+                  {card.paperPencilCard.rubric.map((item, idx) => {
+                    const checked = selfChecks[idx] ?? false;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        data-testid={`selfcheck-item-${idx}`}
+                        aria-pressed={checked}
+                        onClick={() =>
+                          setSelfChecks((prev) => {
+                            const next: [boolean, boolean, boolean] = [...prev];
+                            next[idx] = !next[idx];
+                            return next;
+                          })
+                        }
+                        className={`w-full text-left p-3 rounded-xl border-2 transition-all cursor-pointer flex items-start gap-3 ${
+                          checked
+                            ? 'border-[var(--emerald)] bg-[var(--emerald-soft)]/60 text-[var(--ink)]'
+                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)]'
+                        }`}
+                      >
+                        <span
+                          className={`w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                            checked
+                              ? 'bg-[var(--emerald)] border-[var(--emerald)] text-white'
+                              : 'border-[var(--border-strong)] text-transparent'
+                          }`}
+                        >
+                          ✓
+                        </span>
+                        <span className="text-sm">
+                          <strong className="block">{item.label}</strong>
+                          <span className="text-xs text-[var(--muted)]">{item.checkHint}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  data-testid="paper-complete-btn"
+                  onClick={handlePaperComplete}
+                  className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+                >
+                  Valider mon auto-vérification →
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* === PHASE D: FLASHCARD RECALL (ONLY on already-seen notions, WITH confidence calibration) === */}
+        {card.phase === 'flashcard_recall' && card.flashcard && (
+          <div className="space-y-4">
+            <div data-testid="card-question-prompt" className="text-lg font-extrabold">
+              <RichText html={card.flashcard.front} />
+            </div>
+
+            {/* Confidence calibration BEFORE or right with reveal */}
+            <ConfidenceBar value={confidence} onChange={setConfidence} />
+
+            {!flashFlipped ? (
+              <button
+                type="button"
+                data-testid="flashcard-flip-btn"
+                onClick={() => setFlashFlipped(true)}
+                className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+              >
+                Retourner la carte
+              </button>
+            ) : (
+              <div className="space-y-4 cap-fade-in">
+                <div
+                  data-testid="flashcard-back"
+                  className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 text-sm sm:text-base"
+                >
+                  <RichText html={card.flashcard.back} />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-testid="flashcard-rate-again"
+                    onClick={() => handleFlashRate('again')}
+                    className="cap-btn-soft py-3 text-sm text-[var(--rose)] border-[var(--rose)]/30"
+                  >
+                    À revoir vite
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="flashcard-rate-good"
+                    onClick={() => handleFlashRate('good')}
+                    className="cap-btn-primary py-3 text-sm"
+                  >
+                    Je l&apos;avais ! ✓
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* === PHASE E: AMORCE (guided, NO confidence) OR AUTONOMY (WITH confidence calibration) === */}
+        {(card.phase === 'amorce' || card.phase === 'autonomy') && card.question && (
+          <div className="space-y-4">
+            <div data-testid="card-question-prompt" className="text-base sm:text-lg font-bold leading-snug">
+              <RichText html={card.question.prompt} inlineFigs={card.question.inlineFigs} />
+            </div>
+
+            {card.question.audio && (
+              <button
+                type="button"
+                data-testid="audio-play-btn"
+                onClick={() =>
+                  speakText(card.question!.audio!.text, card.question!.audio!.lang, {
+                    rate: db.settings.speechRate,
+                  })
+                }
+                className="cap-btn-soft px-3.5 py-2 text-xs"
+              >
+                🔊 Écouter l&apos;audio
+              </button>
+            )}
+
+            {card.question.fig && <SvgFigure fig={card.question.fig} />}
+
+            <QuestionInput
+              question={card.question}
+              value={answer}
+              onChange={setAnswer}
+              disabled={Boolean(feedback)}
+            />
+
+            {/* HARD INVARIANT: Confidence calibration rendered ONLY on autonomy & flashcard_recall */}
+            {needsConfidence && !feedback && (
+              <ConfidenceBar value={confidence} onChange={setConfidence} />
+            )}
+
+            {!feedback ? (
+              <button
+                type="button"
+                data-testid="card-submit-btn"
+                disabled={!canSubmitQuestion}
+                onClick={handleSubmit}
+                className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+              >
+                {card.phase === 'amorce' ? 'Tester mon intuition' : 'Valider ma réponse'}
+              </button>
+            ) : (
+              <FeedbackSection feedback={feedback} onNext={advanceSessionCard} />
+            )}
+          </div>
+        )}
+      </article>
+    </div>
+  );
+};
+
+const ConfidenceBar: React.FC<{
+  value: ConfidenceLevel | null;
+  onChange: (c: ConfidenceLevel) => void;
+}> = ({ value, onChange }) => {
+  const opts: { id: ConfidenceLevel; label: string; emoji: string }[] = [
+    { id: 'sure', label: 'Sûr', emoji: '💪' },
+    { id: 'hesitant', label: 'Hésitant', emoji: '🤔' },
+    { id: 'guess', label: 'Au hasard', emoji: '🎲' },
+  ];
+
+  return (
+    <div
+      data-testid="card-confidence-group"
+      role="group"
+      aria-label="Ton niveau de confiance avant correction"
+      className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 space-y-2"
+    >
+      <div className="text-xs font-bold text-[var(--muted)]">
+        Avant de voir la correction, tu es plutôt...
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {opts.map((opt) => {
+          const active = value === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              data-testid={`confidence-${opt.id}`}
+              aria-pressed={active}
+              onClick={() => onChange(opt.id)}
+              className={`py-2 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                active
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--border-strong)]'
+              }`}
+            >
+              {opt.emoji} {opt.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const FeedbackSection: React.FC<{
+  feedback: FeedbackState;
+  onNext: () => void;
+}> = ({ feedback, onNext }) => {
+  return (
+    <div className="space-y-3 cap-fade-in">
+      <div
+        data-testid="card-feedback"
+        className={`rounded-2xl border p-4 space-y-2 ${
+          feedback.correct
+            ? 'bg-[var(--emerald-soft)]/70 border-[var(--emerald)]/40 text-[var(--ink)]'
+            : 'bg-[var(--rose-soft)]/70 border-[var(--rose)]/40 text-[var(--ink)]'
+        }`}
+      >
+        <div className="font-extrabold text-sm flex items-center gap-2">
+          <span>{feedback.correct ? '✓ Bien joué !' : '✗ Pas tout à fait — regardons pourquoi'}</span>
+          {feedback.overconfident && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]">
+              Piège repéré
+            </span>
+          )}
+          {feedback.luckyGuess && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              À revoir vite pour ancrer
+            </span>
+          )}
+        </div>
+
+        {!feedback.correct && feedback.diagnostic && (
+          <div
+            data-testid="card-diagnostic"
+            className="text-sm rounded-xl bg-[var(--surface)]/85 border border-[var(--border)] p-3 text-[var(--ink)]"
+          >
+            <strong className="block text-xs uppercase tracking-wide text-[var(--amber)] mb-0.5">
+              Diagnostic ciblé
+            </strong>
+            <RichText html={feedback.diagnostic} />
+          </div>
+        )}
+
+        <RichText html={feedback.explanation} className="text-sm text-[var(--ink-soft)]" />
+      </div>
+
+      <button
+        type="button"
+        data-testid="card-next-btn"
+        onClick={onNext}
+        className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+      >
+        Carte suivante →
+      </button>
+    </div>
+  );
+};

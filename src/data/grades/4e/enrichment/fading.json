@@ -1,0 +1,1080 @@
+[
+  {
+    "id": "fade:maths:pyth-hyp",
+    "subjectId": "maths",
+    "chapterId": "m_pyth",
+    "notionId": "m.4.pyth_hyp",
+    "methodId": "m_pyth:m0",
+    "title": "Calculer l'hypoténuse avec Pythagore",
+    "tier": 2,
+    "problemStatement": "Le triangle ABC est rectangle en A avec AB = 6 cm et AC = 8 cm. Calcule la longueur de l'hypoténuse BC.",
+    "workedExampleSummary": "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux côtés de l'angle droit, puis on prend la racine carrée à la dernière étape.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Vérifier et citer le théorème",
+        "content": "Le triangle ABC est rectangle en A, donc son hypoténuse est [BC]. D'après le théorème de Pythagore : BC² = AB² + AC²."
+      },
+      {
+        "mode": "shown",
+        "label": "Étape 2 — Remplacer par les valeurs connues",
+        "content": "BC² = 6² + 8² = 36 + 64."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Calculer le carré de l'hypoténuse",
+        "content": "En additionnant les deux carrés, on obtient BC² = {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 4 — Passer à la racine carrée",
+        "content": "Comme une longueur est positive, on prend la racine carrée du résultat précédent : BC = √(BC²) = {{2}} cm."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "100",
+        "hint": "Additionne 36 et 64.",
+        "explanation": "6² + 8² = 36 + 64 = 100.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "10",
+        "hint": "Quel nombre positif multiplié par lui-même vaut le carré trouvé à l'étape 3 ?",
+        "explanation": "10 × 10 = 100, donc √100 = 10 cm.",
+        "unit": "cm",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne t'arrête jamais à BC² ! Il faut toujours prendre la racine carrée pour obtenir la longueur BC."
+  },
+  {
+    "id": "fade:maths:lit-dev",
+    "subjectId": "maths",
+    "chapterId": "m_lit",
+    "notionId": "m.4.lit_red_dev",
+    "methodId": "m_lit:m0",
+    "title": "Développer et réduire avec un signe moins",
+    "tier": 2,
+    "problemStatement": "Développe et réduis l'expression A = 5x − 3(2x − 4).",
+    "workedExampleSummary": "On distribue le facteur avec son signe devant la parenthèse (−3), puis on regroupe les termes de même nature.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier le facteur à distribuer",
+        "content": "On distribue −3 sur chaque terme de (2x − 4) : A = 5x + (−3) × 2x + (−3) × (−4)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Calculer les deux produits",
+        "content": "(−3) × 2x = {{1}} et (−3) × (−4) = {{2}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Réduire les termes en x",
+        "content": "En regroupant les termes en x et la constante obtenus à l'étape 2, on réduit : A = {{3}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["-6x", "−6x"],
+        "hint": "Un négatif multiplié par un positif donne un négatif.",
+        "explanation": "(−3) × 2x = −6x."
+      },
+      "2": {
+        "expected": ["12", "+12"],
+        "hint": "Attention à la règle des signes : négatif × négatif = positif !",
+        "explanation": "(−3) × (−4) = +12 (deux signes moins donnent un plus).",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "3": {
+        "expected": ["-x + 12", "-x+12", "−x + 12", "−x+12", "12 - x", "12-x", "12 − x", "12−x", "-1x + 12", "-1x+12"],
+        "hint": "Regroupe 5x avec le terme en x trouvé à l'étape 2, puis conserve la constante.",
+        "explanation": "5x − 6x = −x, donc A = −x + 12."
+      }
+    },
+    "trapReminder": "Piège classique : oublier que le signe « − » devant 3 porte sur TOUTE la parenthèse (un négatif multiplié par un négatif donne un positif)."
+  },
+  {
+    "id": "fade:maths:cos-adj",
+    "subjectId": "maths",
+    "chapterId": "m4_cosinus",
+    "notionId": "m.4.cos_long",
+    "methodId": "m4_cosinus:m0",
+    "title": "Calculer un côté adjacent avec le cosinus",
+    "tier": 2,
+    "problemStatement": "Le triangle OAB est rectangle en O. On donne AB = 10 cm et l'angle OÂB = 60° (cos 60° = 0,5). Calcule la longueur du côté [OA].",
+    "workedExampleSummary": "Dans un triangle rectangle, le cosinus d'un angle aigu est le rapport entre le côté qui le touche (hors hypoténuse) et l'hypoténuse. On isole ensuite la longueur cherchée par produit en croix.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer l'hypoténuse",
+        "content": "Le triangle OAB est rectangle en O : le côté opposé à l'angle droit est l'hypoténuse [AB] = 10 cm."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Écrire la formule du cosinus",
+        "content": "Dans ce triangle rectangle, cos(OÂB) = côté {{1}} / hypoténuse."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Isoler et calculer la longueur cherchée",
+        "content": "Par produit en croix, la longueur cherchée vaut AB × cos(60°) = 10 × 0,5 = {{2}} cm."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["adjacent"],
+        "hint": "Dans cos(angle), quel côté qui touche l'angle aigu (autre que l'hypoténuse) place-t-on au numérateur ?",
+        "explanation": "Dans un triangle rectangle, cos(OÂB) = côté adjacent / hypoténuse = OA / AB."
+      },
+      "2": {
+        "expected": "5",
+        "hint": "Multiplie 10 par 0,5.",
+        "explanation": "OA = 10 × 0,5 = 5 cm (bien inférieur à l'hypoténuse AB = 10 cm).",
+        "unit": "cm",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Vérifie toujours que le côté trouvé est strictement plus court que l'hypoténuse et que ta calculatrice est en mode Degrés (DEG)."
+  },
+  {
+    "id": "fade:fr:accord-pp",
+    "subjectId": "fr",
+    "chapterId": "f_conj",
+    "notionId": "f.4.accord_pp",
+    "methodId": "f_conj:m0",
+    "title": "Accorder le participe passé avec « avoir »",
+    "tier": 2,
+    "problemStatement": "Accorde correctement le participe passé dans la phrase : « Les lettres qu'ils ont (écrire) sont arrivées ce matin. »",
+    "workedExampleSummary": "Avec « avoir », le participe passé ne s'accorde jamais avec le sujet : il s'accorde uniquement avec le COD si celui-ci est placé AVANT le verbe.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Poser la question du COD",
+        "content": "« Ils ont écrit quoi ? » → « qu' », pronom relatif qui remplace « Les lettres »."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Vérifier la place et le genre/nombre du COD",
+        "content": "Le COD « qu' » (= les lettres) est placé {{1}} le verbe ; il est au féminin {{2}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Accorder le participe passé",
+        "content": "On écrit donc : « Les lettres qu'ils ont {{3}} »."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["avant", "devant"],
+        "hint": "Regarde si « qu' » est situé avant ou après « ont écrit ».",
+        "explanation": "Le pronom relatif « qu' » est placé avant le verbe « ont écrit »."
+      },
+      "2": {
+        "expected": ["pluriel"],
+        "hint": "« Les lettres » : singulier ou pluriel ?",
+        "explanation": "« Les lettres » est féminin pluriel, ce qui impose la marque -es."
+      },
+      "3": {
+        "expected": ["écrites"],
+        "hint": "Participe passé de « écrire » au féminin pluriel.",
+        "explanation": "Le participe passé s'accorde avec le COD antéposé « les lettres » → écrites."
+      }
+    },
+    "trapReminder": "Ne te laisse jamais tromper par le sujet « ils » (masculin pluriel) : avec « avoir », seul le COD placé avant déclenche l'accord."
+  },
+  {
+    "id": "fade:fr:cod-attribut",
+    "subjectId": "fr",
+    "chapterId": "f_gram",
+    "notionId": "f.4.gram_fonctions",
+    "methodId": "f_gram:m0",
+    "title": "Distinguer COD et attribut du sujet",
+    "tier": 1,
+    "problemStatement": "Compare les deux phrases : (1) « Ce roman semble passionnant. » — (2) « Léa lit un roman. » Donne la fonction de « passionnant » et de « un roman ».",
+    "workedExampleSummary": "Un attribut du sujet suit un verbe attributif (être, sembler, paraître, devenir, rester...) et désigne le sujet lui-même ; un COD suit un verbe d'action et désigne un être ou un objet distinct.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Examiner le verbe de chaque phrase",
+        "content": "Dans (1), « semble » est un verbe attributif (on peut le remplacer par « est »). Dans (2), « lit » est un verbe d'action."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Identifier la fonction dans la phrase (1)",
+        "content": "« passionnant » qualifie le sujet « Ce roman » via un verbe attributif : c'est un {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Identifier la fonction dans la phrase (2)",
+        "content": "« un roman » répond à « Léa lit quoi ? » et peut être remplacé par « le » : c'est un {{2}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["attribut du sujet", "attribut"],
+        "hint": "Fonction d'un adjectif ou GN relié au sujet par « être / sembler / devenir ».",
+        "explanation": "Après le verbe attributif « semble », « passionnant » est attribut du sujet « Ce roman »."
+      },
+      "2": {
+        "expected": ["COD", "complément d'objet direct"],
+        "hint": "Complément essentiel direct d'un verbe d'action.",
+        "explanation": "« un roman » est COD du verbe « lit » (« Léa le lit »)."
+      }
+    },
+    "trapReminder": "Si le verbe peut être remplacé par « être » sans changer le sens grammatical, le groupe qui suit n'est PAS un COD mais un attribut du sujet."
+  },
+  {
+    "id": "fade:fr:voix-passive",
+    "subjectId": "fr",
+    "chapterId": "f4_phrase",
+    "notionId": "f.4.phrase_voix",
+    "methodId": "f4_phrase:m1",
+    "title": "Passer de la voix active à la voix passive",
+    "tier": 2,
+    "problemStatement": "Transpose à la voix passive : « Le journaliste publia l'enquête. »",
+    "workedExampleSummary": "Le COD devient sujet, le sujet devient complément d'agent (par...), et l'auxiliaire « être » se conjugue exactement au même temps que le verbe actif.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer le temps du verbe actif et inverser sujet/COD",
+        "content": "« publia » est au passé simple. Le COD « l'enquête » devient le nouveau sujet."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer l'auxiliaire « être » au même temps",
+        "content": "Au passé simple, à la 3e personne du singulier, l'auxiliaire « être » donne : « L'enquête {{1}} ... »"
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Accorder le participe passé et ajouter le complément d'agent",
+        "content": "Puis on accorde le participe passé avec le sujet « l'enquête » : « L'enquête ... {{2}} par le journaliste. »"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["fut"],
+        "hint": "Passé simple du verbe « être » avec « elle » (l'enquête).",
+        "explanation": "« publia » est au passé simple, donc on conjugue « être » au passé simple : fut."
+      },
+      "2": {
+        "expected": ["publiée"],
+        "hint": "Avec « être », le participe passé s'accorde avec le sujet « l'enquête » (féminin singulier).",
+        "explanation": "« L'enquête » est féminin singulier, donc le participe passé prend -e : publiée."
+      }
+    },
+    "trapReminder": "Erreur fréquente : changer de temps lors du passage au passif (utiliser le présent au lieu de conserver exactement le passé simple du verbe actif)."
+  },
+  {
+    "id": "fade:phys:ohm-conv",
+    "subjectId": "phys",
+    "chapterId": "p_tens",
+    "notionId": "p.4.tens_ohm",
+    "methodId": "p_tens:m1",
+    "title": "Appliquer la loi d'Ohm avec conversion mA → A",
+    "tier": 2,
+    "problemStatement": "Une résistance R = 220 Ω est traversée par un courant d'intensité I = 50 mA. Calcule la tension U à ses bornes.",
+    "workedExampleSummary": "La loi d'Ohm U = R × I exige les unités du Système International : U en volts (V), R en ohms (Ω) et I en ampères (A).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Vérifier les unités",
+        "content": "R = 220 Ω est déjà en ohms, mais I = 50 mA est en milliampères : il faut convertir I en ampères avant tout calcul."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Convertir I en ampères",
+        "content": "1 A = 1 000 mA, donc I = 50 ÷ 1 000 = {{1}} A."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Calculer U = R × I",
+        "content": "En appliquant U = R × I avec la valeur de I convertie en ampères à l'étape 2 : U = {{2}} V."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["0.05", "0,05"],
+        "hint": "Divise 50 par 1 000 (décale la virgule de 3 rangs vers la gauche).",
+        "explanation": "50 mA = 50 / 1000 A = 0,05 A.",
+        "unit": "A",
+        "numeric": true,
+        "tolerance": 0.0001
+      },
+      "2": {
+        "expected": "11",
+        "hint": "Multiplie R = 220 Ω par l'intensité I en ampères trouvée à l'étape 2.",
+        "explanation": "U = 220 × 0,05 = 11 V.",
+        "unit": "V",
+        "numeric": true,
+        "tolerance": 0.01
+      }
+    },
+    "trapReminder": "Si tu oublies de convertir les milliampères en ampères avant d'appliquer U = R × I, ton résultat est faux d'un facteur 1 000 !"
+  },
+  {
+    "id": "fade:phys:int-deriv",
+    "subjectId": "phys",
+    "chapterId": "p_int",
+    "notionId": "p.4.int_lois",
+    "methodId": "p_int:m1",
+    "title": "Loi d'additivité des intensités en dérivation",
+    "tier": 1,
+    "problemStatement": "Dans un circuit en dérivation à deux branches, l'intensité dans la branche principale vaut I = 450 mA et celle dans la première lampe vaut I₁ = 180 mA. Calcule I₂.",
+    "workedExampleSummary": "Dans un circuit en dérivation, l'intensité dans la branche principale est égale à la somme des intensités dans les branches dérivées : I = I₁ + I₂.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Écrire la loi d'additivité",
+        "content": "Les deux lampes sont branchées en dérivation, donc I = I₁ + I₂."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Isoler I₂ et calculer en mA",
+        "content": "I₂ = I − I₁ = 450 − 180 = {{1}} mA."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Exprimer aussi I₂ en ampères",
+        "content": "En divisant par 1 000, I₂ = {{2}} A."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "270",
+        "hint": "Soustrais 180 à 450.",
+        "explanation": "450 − 180 = 270 mA.",
+        "unit": "mA",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": ["0.27", "0,27"],
+        "hint": "Décale la virgule de 3 rangs vers la gauche.",
+        "explanation": "270 mA = 0,27 A.",
+        "unit": "A",
+        "numeric": true,
+        "tolerance": 0.001
+      }
+    },
+    "trapReminder": "En dérivation, les intensités s'additionnent ; ne confonds pas avec le circuit en série où l'intensité est la même partout."
+  },
+  {
+    "id": "fade:phys:comb-methane",
+    "subjectId": "phys",
+    "chapterId": "p_mat",
+    "notionId": "p.4.mat_comb",
+    "methodId": "p_mat:m0",
+    "title": "Ajuster l'équation de combustion du méthane",
+    "tier": 2,
+    "problemStatement": "Ajuste les nombres stœchiométriques de la combustion complète du méthane : CH₄ + ... O₂ → CO₂ + ... H₂O.",
+    "workedExampleSummary": "Lors d'une transformation chimique, les atomes se conservent en nature et en nombre : on ajuste uniquement les coefficients devant les formules, jamais les indices.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Vérifier le carbone (C)",
+        "content": "1 atome de C dans CH₄ et 1 atome de C dans CO₂ : le carbone est déjà équilibré."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Équilibrer l'hydrogène (H)",
+        "content": "CH₄ contient 4 atomes de H et chaque molécule d'eau H₂O apporte une paire d'atomes d'hydrogène : il faut donc {{1}} molécules d'eau H₂O dans les produits."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Équilibrer l'oxygène (O)",
+        "content": "Avec les molécules d'eau ajustées à l'étape précédente, les produits comptent 4 atomes de O (en cumulant CO₂ et l'eau), il faut donc {{2}} molécules de dioxygène O₂ dans les réactifs."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "2",
+        "hint": "Chaque H₂O contient 2 atomes de H : combien en faut-il pour avoir 4 atomes de H ?",
+        "explanation": "2 H₂O apportent 2 × 2 = 4 atomes d'hydrogène.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "2",
+        "hint": "Combien de molécules O₂ (2 atomes de O chacune) donnent 4 atomes d'oxygène ?",
+        "explanation": "2 O₂ apportent 4 atomes d'oxygène : CH₄ + 2 O₂ → CO₂ + 2 H₂O.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne modifie JAMAIS les petits indices dans une formule (ne transforme pas H₂O en H₄O) : ajuste uniquement les nombres devant les molécules."
+  },
+  {
+    "id": "fade:svt:plaque-vitesse",
+    "subjectId": "svt",
+    "chapterId": "s_geo",
+    "notionId": "s.4.geo_plaques",
+    "methodId": "s_geo:m0",
+    "title": "Calculer le déplacement d'une plaque tectonique",
+    "tier": 2,
+    "problemStatement": "Deux plaques s'écartent à la vitesse v = 4 cm/an. De quelle distance en kilomètres s'éloignent-elles en 5 millions d'années (5 Ma) ?",
+    "workedExampleSummary": "On utilise le repère de conversion 1 cm/an = 10 km/Ma, puis on multiplie par la durée en millions d'années (d = v × t).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Rappeler le repère d'unité géologique",
+        "content": "1 cm/an correspond à 1 000 000 cm en 1 Ma, soit 10 000 m = 10 km/Ma."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Convertir 4 cm/an en km/Ma",
+        "content": "À 4 cm/an, les plaques s'éloignent de {{1}} km par million d'années."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Multiplier par la durée de 5 Ma",
+        "content": "En appliquant d = v × t sur 5 Ma avec la vitesse en km/Ma trouvée à l'étape 2 : d = {{2}} km."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "40",
+        "hint": "Multiplie 4 par 10 km/Ma.",
+        "explanation": "4 cm/an = 4 × 10 = 40 km/Ma.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "200",
+        "hint": "Multiplie la vitesse en km/Ma trouvée à l'étape 2 par 5 Ma.",
+        "explanation": "d = 40 × 5 = 200 km en 5 millions d'années.",
+        "unit": "km",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Retiens l'équivalence clé 1 cm/an = 10 km/Ma pour éviter de perdre un zéro dans les conversions cm → m → km."
+  },
+  {
+    "id": "fade:svt:bacteries-mult",
+    "subjectId": "svt",
+    "chapterId": "s_imm",
+    "notionId": "s.4.imm_micro",
+    "methodId": "s_imm:m0",
+    "title": "Calculer une multiplication bactérienne",
+    "tier": 2,
+    "problemStatement": "Une plaie contient N₀ = 100 bactéries qui se divisent en deux toutes les 20 minutes. Combien y aura-t-il de bactéries au bout de 2 heures ?",
+    "workedExampleSummary": "On détermine d'abord le nombre n de divisions, puis on applique N = N₀ × 2ⁿ (croissance exponentielle).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Convertir la durée en minutes",
+        "content": "2 heures = 120 minutes."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Calculer le nombre de divisions n",
+        "content": "Avec 1 division toutes les 20 minutes, en 120 minutes il y a n = 120 ÷ 20 = {{1}} divisions."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Appliquer N = N₀ × 2ⁿ",
+        "content": "En remplaçant n par le nombre de divisions trouvé à l'étape 2 dans N = 100 × 2ⁿ, on obtient N = {{2}} bactéries."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "6",
+        "hint": "Combien de tranches de 20 minutes dans 120 minutes ?",
+        "explanation": "120 ÷ 20 = 6 divisions cellulaires.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "6400",
+        "hint": "Calcule 100 × 2ⁿ avec la valeur de n trouvée à l'étape 2 (attention : la population double à chaque division).",
+        "explanation": "100 × 2⁶ = 100 × 64 = 6 400 bactéries.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne confonds jamais la puissance 2ⁿ avec le produit 2 × n : à chaque division, toute la population double !"
+  },
+  {
+    "id": "fade:svt:trajet-nerf",
+    "subjectId": "svt",
+    "chapterId": "s_nerf",
+    "notionId": "s.4.nerf_trajet",
+    "methodId": "s_nerf:m3",
+    "title": "Ordonner le trajet du message nerveux",
+    "tier": 1,
+    "problemStatement": "Un gardien de but voit le ballon arriver et plonge pour l'arrêter. Complète la chaîne du mouvement volontaire.",
+    "workedExampleSummary": "Un mouvement volontaire suit toujours l'ordre : organe récepteur → nerf sensitif → centre nerveux (cerveau + moelle épinière) → nerf moteur → muscle effecteur.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Réception du stimulus",
+        "content": "L'œil (organe sensoriel récepteur) capte l'image du ballon et génère un message nerveux transmis vers les centres nerveux."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Transmission et traitement central",
+        "content": "Ce message quitte l'œil par un nerf {{1}} jusqu'au {{2}}, qui commande la réponse."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Commande jusqu'à l'effecteur",
+        "content": "Le message moteur descend par la moelle épinière puis emprunte un nerf {{3}} jusqu'aux muscles qui se contractent."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["sensitif", "optique"],
+        "hint": "Type de nerf qui transporte l'information d'un organe des sens vers le cerveau.",
+        "explanation": "Le nerf sensitif conduit le message de l'organe sensoriel au centre nerveux."
+      },
+      "2": {
+        "expected": ["cerveau", "encéphale"],
+        "hint": "Centre nerveux qui analyse les sensations et déclenche un mouvement volontaire.",
+        "explanation": "Le cerveau analyse l'information visuelle et élabore la commande motrice."
+      },
+      "3": {
+        "expected": ["moteur"],
+        "hint": "Type de nerf qui transmet l'ordre vers le muscle effecteur.",
+        "explanation": "Le nerf moteur relie le centre nerveux aux muscles effecteurs."
+      }
+    },
+    "trapReminder": "Un nerf conduit toujours un message électrique (et non du sang !) dans un sens précis : de l'organe des sens vers les centres nerveux, puis vers le muscle."
+  },
+  {
+    "id": "fade:hg:ddhc-1789",
+    "subjectId": "hg",
+    "chapterId": "h_rev",
+    "notionId": "hg.4.rev_1789",
+    "methodId": "h_rev:m1",
+    "title": "Analyser un article de la DDHC (1789)",
+    "tier": 2,
+    "problemStatement": "Montre en trois étapes comment l'article 1er de la DDHC (« Les hommes naissent et demeurent libres et égaux en droits ») rompt avec l'Ancien Régime.",
+    "workedExampleSummary": "Un commentaire de document historique suit trois temps : dater et situer, expliquer l'idée clé avec une citation, et la relier à la rupture historique.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Situer le document dans l'été 1789",
+        "content": "La Déclaration des droits de l'homme et du citoyen est votée par l'Assemblée nationale constituante le 26 août 1789, trois semaines après la nuit du 4 août."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Identifier l'inspiration philosophique",
+        "content": "Le principe d'égalité en droits s'inspire directement des philosophes des {{1}} du XVIIIe siècle."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Opposer à la société d'Ancien Régime",
+        "content": "Cet article met fin à la société divisée en trois {{2}} (clergé, noblesse, tiers état) fondée sur les {{3}} de naissance."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["Lumières", "lumières"],
+        "hint": "Mouvement intellectuel du XVIIIe siècle (Voltaire, Montesquieu, Rousseau).",
+        "explanation": "Les Lumières défendent la liberté, l'égalité devant la loi et la souveraineté nationale."
+      },
+      "2": {
+        "expected": ["ordres"],
+        "hint": "Nom donné aux trois groupes sociaux hiérarchisés sous l'Ancien Régime.",
+        "explanation": "Sous l'Ancien Régime, la société était divisée en trois ordres inégaux."
+      },
+      "3": {
+        "expected": ["privilèges", "privileges"],
+        "hint": "Avantages réservés à la noblesse et au clergé (abolis le 4 août 1789).",
+        "explanation": "La DDHC remplace les privilèges de naissance par l'égalité devant la loi et l'impôt."
+      }
+    },
+    "trapReminder": "En histoire, ne te contente jamais de recopier la citation : explique toujours ce qu'elle change concrètement par rapport à l'époque précédente."
+  },
+  {
+    "id": "fade:hg:suez-passage",
+    "subjectId": "hg",
+    "chapterId": "g_mer",
+    "notionId": "hg.4.geo_mer_routes",
+    "methodId": "g_mer:m0",
+    "title": "Expliquer un passage maritime stratégique",
+    "tier": 2,
+    "problemStatement": "Explique pourquoi le canal de Suez est un passage stratégique majeur du commerce mondial.",
+    "workedExampleSummary": "Pour justifier le caractère stratégique d'un détroit ou d'un canal, on précise les deux mers reliées, le gain de trajet et la vulnérabilité en cas de blocage.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Localiser le canal",
+        "content": "Long de 193 km en Égypte, le canal de Suez relie la mer Méditerranée à la mer Rouge."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer le détour évité",
+        "content": "Il permet aux navires marchands venant d'Asie vers l'Europe d'éviter de contourner toute l'Afrique par le cap de {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Nommer le type de navire et l'enjeu",
+        "content": "Environ 12 % du commerce mondial y transite, surtout par {{2}} ; tout blocage ralentit instantanément les échanges mondiaux."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["Bonne-Espérance", "Bonne Espérance"],
+        "hint": "Grand cap situé à la pointe sud de l'Afrique.",
+        "explanation": "Le canal évite le détour par le cap de Bonne-Espérance, économisant près de 10 jours de navigation."
+      },
+      "2": {
+        "expected": ["porte-conteneurs", "porte conteneurs", "conteneurs"],
+        "hint": "Navires géants transportant des boîtes métalliques standardisées.",
+        "explanation": "La conteneurisation (porte-conteneurs) est le moteur de la maritimisation des échanges."
+      }
+    },
+    "trapReminder": "Cite toujours des repères géographiques précis (mers reliées, façades, détour évité) plutôt que de dire vaguement « beaucoup de bateaux passent par là »."
+  },
+  {
+    "id": "fade:hg:triangle-xviii",
+    "subjectId": "hg",
+    "chapterId": "h_xviii",
+    "notionId": "hg.4.xviii_traite",
+    "methodId": "h_xviii:m0",
+    "title": "Les trois étapes du commerce triangulaire",
+    "tier": 1,
+    "problemStatement": "Complète l'enchaînement des trois traversées du commerce triangulaire atlantique au XVIIIe siècle.",
+    "workedExampleSummary": "Le commerce triangulaire relie l'Europe, les côtes d'Afrique et les colonies d'Amérique autour de la traite négrière et de l'économie de plantation.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Départ des grands ports européens",
+        "content": "Les navires négriers quittent Nantes, Bordeaux ou Liverpool chargés de textiles, d'armes et d'objets manufacturés."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — La traite sur les côtes africaines",
+        "content": "Sur les côtes d'{{1}}, ces marchandises sont échangées contre des captifs réduits en esclavage, déportés ensuite vers les colonies d'Amérique."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Le retour vers l'Europe avec les denrées coloniales",
+        "content": "Aux Antilles, les navires repartent chargés de produits des plantations comme le {{2}}, le café ou le coton."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["Afrique", "l'Afrique"],
+        "hint": "Deuxième sommet du triangle atlantique.",
+        "explanation": "Les captifs étaient embarqués dans les comptoirs des côtes d'Afrique de l'Ouest."
+      },
+      "2": {
+        "expected": ["sucre", "tabac", "cacao"],
+        "hint": "Denrée phare cultivée dans les plantations des Antilles (canne à ...).",
+        "explanation": "Le sucre de canne (avec le café, le coton et le tabac) enrichissait les grands ports européens."
+      }
+    },
+    "trapReminder": "N'oublie pas l'ordre exact des 3 sommets : Europe → Afrique → Amériques/Antilles → retour Europe."
+  },
+  {
+    "id": "fade:en:while-when",
+    "subjectId": "en",
+    "chapterId": "a_past",
+    "notionId": "en.4.past_cont",
+    "methodId": "a_past:m1",
+    "title": "Combiner While (Past continuous) et When (Past simple)",
+    "tier": 2,
+    "problemStatement": "Complète la phrase : « While we ___ (visit) the castle, a tourist ___ (drop) his camera. »",
+    "workedExampleSummary": "L'action en cours (arrière-plan après while) se met au Past continuous (was/were + V-ing) ; l'action brève qui interrompt se met au Past simple.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer l'action longue et l'action brève",
+        "content": "« visit the castle » est l'action longue en cours (introduite par while) ; « drop his camera » est l'événement soudain qui l'interrompt."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer au Past continuous avec « we »",
+        "content": "While we {{1}} the castle..."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Conjuguer « drop » au Past simple",
+        "content": "... a tourist {{2}} his camera."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["were visiting"],
+        "hint": "Auxiliaire be au prétérit avec « we » + visit-ing.",
+        "explanation": "Avec « we », on utilise « were » + V-ing : were visiting."
+      },
+      "2": {
+        "expected": ["dropped"],
+        "hint": "Verbe régulier court consonne-voyelle-consonne : on double la consonne finale avant -ed.",
+        "explanation": "drop → dropped (redoublement du p final devant -ed)."
+      }
+    },
+    "trapReminder": "Avec « we / you / they », utilise toujours « were » (jamais « was ») et n'oublie pas l'auxiliaire devant V-ing !"
+  },
+  {
+    "id": "fade:en:for-since-perf",
+    "subjectId": "en",
+    "chapterId": "a_perf",
+    "notionId": "en.4.pres_perf",
+    "methodId": "a_perf:m0",
+    "title": "Choisir For ou Since avec le Present perfect",
+    "tier": 2,
+    "problemStatement": "Complète : « She ___ (live) in Bristol ___ 2021, and she has worked there ___ five years. »",
+    "workedExampleSummary": "Une action commencée dans le passé qui dure encore se traduit par le Present perfect (have/has + participe passé), avec « since » devant un point de départ et « for » devant une durée.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier le temps anglais adapté à « depuis »",
+        "content": "En français on dit « elle habite depuis... » au présent, mais en anglais il faut le Present perfect."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Former le Present perfect avec « She » et choisir le marqueur devant 2021",
+        "content": "She {{1}} in Bristol {{2}} 2021..."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Choisir le marqueur devant la durée « five years »",
+        "content": "... and she has worked there {{3}} five years."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["has lived", "'s lived"],
+        "hint": "3e personne du singulier : has + participe passé régulier de live.",
+        "explanation": "Avec « she », on emploie « has » + lived : has lived."
+      },
+      "2": {
+        "expected": ["since"],
+        "hint": "2021 est un point de départ précis dans le temps.",
+        "explanation": "Devant une date ou un point de départ (2021), on utilise « since »."
+      },
+      "3": {
+        "expected": ["for"],
+        "hint": "« five years » est une durée mesurée.",
+        "explanation": "Devant une durée (five years), on utilise « for »."
+      }
+    },
+    "trapReminder": "Ne calque jamais le présent simple français (« She lives since 2021 » est faux !) : « depuis » + action encore vraie = Present perfect."
+  },
+  {
+    "id": "fade:en:mustnt-dont-have-to",
+    "subjectId": "en",
+    "chapterId": "a_comp",
+    "notionId": "en.4.modals",
+    "methodId": "a_comp:m1",
+    "title": "Arbitrer entre Mustn't et Don't have to",
+    "tier": 2,
+    "problemStatement": "Complète deux règles de lycée : (1) « You ___ use your phone during an exam. » (interdit) — (2) « You ___ wear a uniform on Fridays. » (pas obligatoire).",
+    "workedExampleSummary": "« mustn't » exprime une interdiction stricte (tu ne dois pas) ; « don't / doesn't have to » exprime une absence d'obligation (tu n'es pas obligé de).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Analyser le sens de chaque phrase",
+        "content": "Phrase (1) = interdiction absolue ; Phrase (2) = liberté de choix (pas obligé)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter l'interdiction (1)",
+        "content": "You {{1}} use your phone during an exam."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Compléter l'absence d'obligation (2)",
+        "content": "You {{2}} wear a uniform on Fridays."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["mustn't", "must not"],
+        "hint": "Modal négatif qui signifie « il est interdit de ».",
+        "explanation": "mustn't exprime une interdiction stricte."
+      },
+      "2": {
+        "expected": ["don't have to", "do not have to"],
+        "hint": "Forme signifiant « tu n'es pas obligé de ».",
+        "explanation": "don't have to exprime l'absence d'obligation (tu peux si tu veux, mais ce n'est pas obligatoire)."
+      }
+    },
+    "trapReminder": "Faux ami grammatical fréquent : « You mustn't » ne veut JAMAIS dire « tu n'es pas obligé », il veut dire « c'est interdit »."
+  },
+  {
+    "id": "fade:es:ser-estar-hay",
+    "subjectId": "es",
+    "chapterId": "e_ser",
+    "notionId": "es.4.ser_estar_hay",
+    "methodId": "e_ser:m0",
+    "title": "Arbitrer entre Ser, Estar et Hay",
+    "tier": 2,
+    "problemStatement": "Complète : « Guadalajara ___ en México y ___ muchas plazas. Mi prima Sofía ___ estudiante, pero hoy ___ enferma. »",
+    "workedExampleSummary": "« estar » situe un lieu précis et décrit un état passager ; « hay » indique l'existence indéterminée (il y a) ; « ser » définit l'identité ou la profession.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Localisation précise vs existence indéterminée",
+        "content": "Guadalajara est un lieu géographique nommé (localisation précise), tandis que « muchas plazas » exprime une existence indéterminée (« il y a »)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter la localisation et l'existence",
+        "content": "Guadalajara {{1}} en México y {{2}} muchas plazas."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Opposer profession et état de santé passager",
+        "content": "Mi prima Sofía {{3}} estudiante, pero hoy {{4}} enferma."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["está"],
+        "hint": "Localisation géographique : toujours « estar » (avec accent sur le á).",
+        "explanation": "On situe une ville avec « estar » : Guadalajara está en México."
+      },
+      "2": {
+        "expected": ["hay"],
+        "hint": "Traduction invariable de « il y a » devant un nom indéfini.",
+        "explanation": "Devant « muchas plazas » (indéfini), on utilise « hay »."
+      },
+      "3": {
+        "expected": ["es"],
+        "hint": "Profession / statut identitaire : verbe « ser » à la 3e personne.",
+        "explanation": "La profession s'exprime avec « ser » : es estudiante."
+      },
+      "4": {
+        "expected": ["está"],
+        "hint": "État passager (« hoy » = aujourd'hui) : verbe « estar ».",
+        "explanation": "Être malade aujourd'hui est un état passager → está enferma."
+      }
+    },
+    "trapReminder": "Même si une ville ne bouge pas, sa localisation en espagnol emploie TOUJOURS « estar » (et jamais « ser ») !"
+  },
+  {
+    "id": "fade:es:pret-fort",
+    "subjectId": "es",
+    "chapterId": "e_pret",
+    "notionId": "es.4.pret_irr",
+    "methodId": "e_pret:m1",
+    "title": "Conjuguer les prétérits forts irréguliers",
+    "tier": 2,
+    "problemStatement": "Transpose au pretérito indefinido : « Ayer yo (hacer) los deberes, (tener) una buena idea y mis amigos (decir) la verdad. »",
+    "workedExampleSummary": "Les prétérits forts (hacer → hic-, tener → tuv-, decir → dij-) prennent des terminaisons atones sans aucun accent écrit : -e, -iste, -o, -imos, -isteis, -ieron (-eron après j).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Retrouver les radicaux irréguliers",
+        "content": "hacer → hic- ; tener → tuv- ; decir → dij-. Aucune forme ne porte d'accent écrit."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer « hacer » et « tener » à la 1re personne (yo)",
+        "content": "Ayer yo {{1}} los deberes y {{2}} una buena idea..."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Conjuguer « decir » à la 3e personne du pluriel (ellos)",
+        "content": "... y mis amigos {{3}} la verdad."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["hice"],
+        "hint": "Radical hic- + terminaison atone -e (sans accent).",
+        "explanation": "hacer (yo) au pretérito indefinido → hice."
+      },
+      "2": {
+        "expected": ["tuve"],
+        "hint": "Radical tuv- + terminaison atone -e (sans accent).",
+        "explanation": "tener (yo) au pretérito indefinido → tuve."
+      },
+      "3": {
+        "expected": ["dijeron"],
+        "hint": "Après le j du radical dij-, on écrit -eron (sans le i !).",
+        "explanation": "decir (ellos) → dijeron (le j absorbe le i de -ieron)."
+      }
+    },
+    "trapReminder": "Pièges classiques : ne mets jamais d'accent sur hice/tuve, et écris « dijeron » (jamais « dijieron »)."
+  },
+  {
+    "id": "fade:es:por-para",
+    "subjectId": "es",
+    "chapterId": "e4_imp_por",
+    "notionId": "es.4.por_para",
+    "methodId": "e4_imp_por:m1",
+    "title": "Choisir entre Por et Para",
+    "tier": 2,
+    "problemStatement": "Complète : « Estudio ___ aprobar el examen (but), este regalo es ___ ti (destinataire) y paseamos ___ el parque (lieu de passage). »",
+    "workedExampleSummary": "« para » regarde vers l'avant (but, destinataire, destination, date limite) ; « por » regarde vers la cause, le moyen ou le lieu de passage.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer le sens de chaque complément",
+        "content": "« aprobar el examen » = objectif/but ; « ti » = destinataire ; « el parque » = lieu que l'on traverse."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter le but et le destinataire",
+        "content": "Estudio {{1}} aprobar el examen y este regalo es {{2}} ti."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Compléter le lieu de passage",
+        "content": "Paseamos {{3}} el parque."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["para"],
+        "hint": "Un but / objectif (« afin de ») s'introduit toujours par...",
+        "explanation": "Le but devant un infinitif s'introduit avec « para » : para aprobar."
+      },
+      "2": {
+        "expected": ["para"],
+        "hint": "Le destinataire d'un cadeau s'introduit par...",
+        "explanation": "Le destinataire s'exprime avec « para » : para ti."
+      },
+      "3": {
+        "expected": ["por"],
+        "hint": "Se promener « dans / à travers » un lieu de passage.",
+        "explanation": "Le lieu de passage ou de promenade s'introduit avec « por » : por el parque."
+      }
+    },
+    "trapReminder": "Astuce : « para » vise la cible (but, destinataire, délai), « por » indique la cause, l'échange ou le trajet."
+  },
+  {
+    "id": "fade:tech:chaine-store",
+    "subjectId": "tech",
+    "chapterId": "t_chaine",
+    "notionId": "t.4.chaine_info",
+    "methodId": "t_chaine:m0",
+    "title": "Compléter les chaînes d'info et d'énergie d'un store",
+    "tier": 1,
+    "problemStatement": "Un store banne automatique se replie dès que le vent dépasse 40 km/h grâce à un anémomètre, un microcontrôleur, un relais et un moteur électrique.",
+    "workedExampleSummary": "La chaîne d'information (Acquérir → Traiter → Communiquer) pilote la chaîne d'énergie (Alimenter → Distribuer → Convertir → Transmettre).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier la chaîne d'information",
+        "content": "L'anémomètre assure la fonction ACQUÉRIR la vitesse du vent ; le microcontrôleur assure la fonction TRAITER le programme."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter le passage vers la chaîne d'énergie",
+        "content": "Le microcontrôleur envoie un ordre au relais qui assure la fonction {{1}} l'énergie électrique."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Identifier la conversion énergétique",
+        "content": "Le moteur électrique assure la fonction {{2}} : il transforme l'énergie électrique en énergie {{3}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": ["distribuer", "Distribuer"],
+        "hint": "Fonction d'un relais ou interrupteur commandé qui laisse passer ou coupe l'énergie.",
+        "explanation": "Le relais (préactionneur) assure la fonction DISTRIBUER."
+      },
+      "2": {
+        "expected": ["convertir", "Convertir"],
+        "hint": "Fonction d'un moteur ou d'une lampe (actionneur).",
+        "explanation": "Le moteur (actionneur) assure la fonction CONVERTIR."
+      },
+      "3": {
+        "expected": ["mécanique", "mecanique"],
+        "hint": "Forme d'énergie liée au mouvement de rotation du store.",
+        "explanation": "Un moteur électrique convertit l'énergie électrique en énergie mécanique."
+      }
+    },
+    "trapReminder": "Ne place jamais un capteur (anémomètre) dans la chaîne d'énergie, ni un moteur dans la chaîne d'information."
+  },
+  {
+    "id": "fade:tech:binaire-octet",
+    "subjectId": "tech",
+    "chapterId": "t_res",
+    "notionId": "t.4.res_proto",
+    "methodId": "t_res:m1",
+    "title": "Convertir un octet binaire en décimal",
+    "tier": 2,
+    "problemStatement": "Convertis l'octet binaire 01001011₂ en nombre décimal (base 10).",
+    "workedExampleSummary": "Dans un octet (8 bits), les poids de gauche à droite sont 128, 64, 32, 16, 8, 4, 2, 1. On additionne uniquement les poids où le bit vaut 1.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer les rangs des bits à 1",
+        "content": "En numérotant les bits de droite à gauche (rang 0 à rang 7), l'octet 01001011₂ a des bits à 1 aux rangs 6, 3, 1 et 0."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Associer le poids manquant",
+        "content": "Les rangs 3, 1 et 0 valent 8, 2 et 1 ; le bit au rang 6 (2⁶) vaut {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Additionner les poids actifs",
+        "content": "En additionnant les quatre poids actifs, on obtient 01001011₂ = {{2}} en base 10."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "64",
+        "hint": "C'est le deuxième poids en partant de la gauche (2⁶).",
+        "explanation": "Le 2e bit en partant de la gauche vaut 2⁶ = 64.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "75",
+        "hint": "Additionne le poids trouvé à l'étape 2 avec 8, 2 et 1.",
+        "explanation": "64 + 8 + 2 + 1 = 75.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Commence toujours par le bit le plus à droite avec le poids 1 (= 2⁰), jamais 2 !"
+  },
+  {
+    "id": "fade:tech:scratch-polygone",
+    "subjectId": "tech",
+    "chapterId": "t_prog",
+    "notionId": "t.4.prog_geom",
+    "methodId": "t_prog:m1",
+    "title": "Calculer l'angle de rotation d'un polygone Scratch",
+    "tier": 2,
+    "problemStatement": "Tu veux programmer Scratch pour tracer un hexagone régulier avec une boucle « répéter (...) fois : avancer de 80 ; tourner de (...) degrés ».",
+    "workedExampleSummary": "Pour fermer un polygone régulier de n côtés, le lutin effectue un tour complet de 360° réparti également : angle de rotation = 360° ÷ n.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier le tour complet",
+        "content": "Pour fermer un polygone régulier et revenir à son orientation initiale, le lutin effectue un tour complet de 360°."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Calculer le nombre de côtés et l'angle de rotation extérieur",
+        "content": "Un hexagone possède {{1}} côtés égaux : à chaque sommet, le lutin tourne de 360° divisé par ce nombre, soit {{2}} degrés."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "6",
+        "hint": "Nombre de côtés d'un hexagone régulier.",
+        "explanation": "Un hexagone a 6 côtés, donc la boucle répète 6 rotations identiques.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "60",
+        "hint": "Divise 360° par le nombre de côtés trouvé juste avant.",
+        "explanation": "360 ÷ 6 = 60° (l'angle intérieur vaut 120°, mais Scratch tourne de l'angle extérieur 60°).",
+        "unit": "°",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Attention : Scratch tourne toujours de l'angle EXTÉRIEUR (360 ÷ n), pas de l'angle intérieur du polygone !"
+  }
+]

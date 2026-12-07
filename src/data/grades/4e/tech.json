@@ -1,0 +1,2416 @@
+{
+  "grade": "4e",
+  "subject": {
+    "id": "tech",
+    "name": "Technologie",
+    "shortName": "Techno",
+    "color": "#0891b2",
+    "desc": "Design et objets techniques, informatique et programmation, réseaux.",
+    "chapterCount": 4
+  },
+  "chapters": [
+    {
+      "id": "t_5e",
+      "subjectId": "tech",
+      "level": "4e",
+      "title": "Rappels de 5e : matériaux, besoin et représentation",
+      "theme": "Design, innovation et créativité — bases de 5e",
+      "notions": [
+        "t.4.rappel5e_besoin",
+        "t.4.rappel5e_mat"
+      ],
+      "defaultNotion": "t.4.rappel5e_mat",
+      "tagToNotion": {
+        "Vocabulaire du chapitre": "t.4.rappel5e_besoin"
+      },
+      "lesson": [
+        {
+          "heading": "1. Analyse fonctionnelle externe : du besoin au Cahier des Charges (CdCF)",
+          "html": "<p>Pour concevoir au FabLab l’<b>abri ventilé d’une station météo de cour</b> ou un <b>gobelet isotherme</b>, on exprime d’abord le <b>besoin</b> avec la <b>« bête à cornes »</b> : <i>À qui l’objet rend-il service ? Sur quoi agit-il ? Dans quel but ?</i></p><p>La <b>fonction d’usage</b> (ou fonction principale <code>FP</code>) répond objectivement à <i>« À quoi sert l’objet ? »</i> par un <b>verbe à l’infinitif</b> (ex. <i>« Permettre de boire sans se brûler »</i>). La <b>fonction d’estime</b> touche aux goûts (forme, couleur), tandis que les <b>fonctions contraintes</b> (<code>FC</code>) du <b>Cahier des Charges Fonctionnel (CdCF)</b> associent un <b>critère</b> mesurable et un <b>niveau</b> chiffré avec tolérance (ex. <code>masse ≤ 800 g</code>, <code>indice IP23</code>, <code>coût ≤ 18 €</code>).</p><div class=\"law\"><b>Analyse descendante (FAST) :</b> <b>Besoin</b> → <b>Fonction de service</b> (<i>Quoi ?</i> verbe à l’infinitif) → <b>Fonctions techniques</b> internes (<i>Comment ?</i> ex. <i>isoler thermiquement</i>) → <b>Solutions techniques</b> (<i>Avec quel composant/matériau ?</i> ex. <i>double paroi inox</i> ou <i>persiennes à 45°</i>).</div>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              700,
+              220,
+              [
+                [
+                  "B",
+                  100,
+                  110,
+                  "Besoin utilisateur (bête à cornes)",
+                  "#2563eb"
+                ],
+                [
+                  "FP",
+                  295,
+                  60,
+                  "Fonction d’usage et CdCF (critères)",
+                  "#16a34a"
+                ],
+                [
+                  "FT",
+                  495,
+                  60,
+                  "Fonctions techniques (FAST)",
+                  "#ca8a04"
+                ],
+                [
+                  "ST",
+                  605,
+                  165,
+                  "Solutions techniques et matériaux",
+                  "#dc2626"
+                ],
+                [
+                  "PR",
+                  310,
+                  165,
+                  "Modélisation CAO 3D et prototype",
+                  "#0891b2"
+                ]
+              ],
+              [
+                [
+                  "B",
+                  "FP"
+                ],
+                [
+                  "FP",
+                  "FT"
+                ],
+                [
+                  "FT",
+                  "ST"
+                ],
+                [
+                  "ST",
+                  "PR"
+                ],
+                [
+                  "PR",
+                  "FP",
+                  "validation"
+                ]
+              ],
+              {
+                "bw": 165,
+                "bh": 56
+              }
+            ]
+          }
+        },
+        {
+          "heading": "2. Classification et origine des grandes familles de matériaux",
+          "html": "<p>Chaque pièce d’un objet technique emploie un matériau choisi parmi les familles normalisées selon son origine et ses propriétés :</p><table class=\"t\"><thead><tr><th>Famille</th><th>Origine et exemples</th><th>Propriétés clés</th></tr></thead><tbody><tr><td><b>Métaux et alliages</b></td><td>Minerais rocheux (bauxite → alu, fer) ; acier (fer + carbone), inox, cuivre, laiton.</td><td><b>Seule famille usuelle conductrice de l’électricité</b> et de la chaleur ; tenaces, recyclables.</td></tr><tr><td><b>Plastiques (organiques synthétiques)</b></td><td>Fabriqués surtout à partir du <b>pétrole</b> (PET, PVC, ABS, PMMA) ou d’amidon (PLA biosourcé).</td><td>Légers, <b>isolants électriques et thermiques</b>, moulables/imprimables, sensibles à la chaleur.</td></tr><tr><td><b>Bois et fibres (organiques naturels)</b></td><td>Origine végétale ou animale renouvelable (pin, chêne, carton, liège, coton).</td><td>Isolants, renouvelables en forêt gérée, sensibles à l’humidité.</td></tr><tr><td><b>Céramiques et verres (minéraux)</b></td><td>Cuisson de sable siliceux ou d’argiles (verre, porcelaine, brique, béton seul).</td><td>Durs, réfractaires et isolants, mais <b>fragiles</b> aux chocs et lourds.</td></tr><tr><td><b>Composites</b></td><td><b>Matrice</b> liante + <b>renfort</b> fibreux : <b>fibre de carbone + résine époxy</b>, béton armé.</td><td>Très rigides et légers (drone, vélo de course), mais recyclage complexe.</td></tr></tbody></table>"
+        },
+        {
+          "heading": "3. Propriétés physico-mécaniques et compromis multicritère",
+          "html": "<p>Choisir un matériau repose sur un <b>compromis multicritère</b>. Un câble électrique associe une âme en <b>cuivre</b> (excellente <b>conductivité électrique</b>) et une gaine en <b>PVC</b> (<b>isolant électrique</b> souple). Un mug anti-brûlure recherche une faible <b>conductivité thermique</b>, à l’inverse d’un radiateur en aluminium.</p><p>La légèreté dépend de la <b>masse volumique</b> <code>ρ = m ÷ V</code> (en <code>g/cm³</code>), soit <code>m = ρ × V</code> : l’aluminium (<code>2,7 g/cm³</code>) est presque trois fois plus léger que l’acier (<code>7,8 g/cm³</code>). Pour un mât extérieur de station météo, on contrôle aussi la <b>rigidité</b> au vent, la <b>dureté</b> et la <b>résistance à la corrosion et aux UV</b> (l’acier nu rouille, contrairement à l’aluminium ou à l’inox).</p>",
+          "fig": {
+            "$fig": "BARS",
+            "args": [
+              [
+                [
+                  "PVC",
+                  1.4
+                ],
+                [
+                  "Verre",
+                  2.5
+                ],
+                [
+                  "Alu",
+                  2.7
+                ],
+                [
+                  "Acier",
+                  7.8
+                ],
+                [
+                  "Cuivre",
+                  8.9
+                ]
+              ],
+              {
+                "u": "g/cm³",
+                "t": "Masse volumique comparée de cinq matériaux usuels"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "4. Analyse du Cycle de Vie (ACV), recyclage et éco-conception",
+          "html": "<p>L’<b>Analyse du Cycle de Vie (ACV)</b> évalue les impacts écologiques d’un produit sur <b>5 étapes</b> : <b>1. Extraction</b> des matières premières, <b>2. Fabrication</b>, <b>3. Transport</b> et distribution, <b>4. Utilisation</b>, et <b>5. Fin de vie</b> (réemploi, recyclage, valorisation).</p><p>L’<b>aluminium</b> et le verre peuvent être <b>recyclés de très nombreuses fois</b> par refonte sans perte de propriétés (recycler l’aluminium économise environ <b>95 % d’énergie</b> par rapport à l’extraction de la bauxite). En revanche, les composites carbone-époxy thermodurcissables ne se refondent pas. L’<b>éco-conception</b> privilégie donc peu de matériaux distincts et des assemblages par <b>vis ou clips démontables</b> plutôt que par colle.</p>"
+        },
+        {
+          "heading": "5. Du croquis à la modélisation CAO 3D et au prototypage rapide",
+          "html": "<p>On représente un objet par un <b>croquis</b> à main levée (idée rapide), un <b>schéma</b> normalisé (principe fonctionnel), puis un <b>dessin technique</b> en vues projetées coté en <b>millimètres (<code>mm</code>)</b> selon une <b>échelle</b> (<code>Cote dessinée ÷ Cote réelle</code> : <code>1:2</code> divise par 2 sur le papier).</p><p>Un logiciel de <b>CAO (Conception Assistée par Ordinateur)</b> permet de <b>modéliser une pièce en 3D</b> (esquisse cotée, extrusion, perçage), de vérifier le <b>jeu fonctionnel</b> (<code>0,2</code> à <code>0,4 mm</code>) et de <b>simuler</b> sa tenue mécanique. On exporte ensuite un maillage <b><code>.stl</code></b> vers une <b>imprimante 3D</b> (ou un fichier <b><code>.svg/.dxf</code></b> en découpe laser) pour fabriquer le <b>prototype</b> d’essai.</p>"
+        },
+        {
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Mât et abri de la station météo) :</b><br><i>Données :</i> CdCF : <code>FP1</code> « Protéger les sondes de la pluie en laissant circuler l’air » ; <code>FC1</code> masse du mât (<code>V = 250 cm³</code>) <code>≤ 800 g</code> ; <code>FC2</code> résister à la pluie/UV et être recyclable. Matériaux : acier nu (<code>7,8 g/cm³</code>), PVC non traité UV (<code>1,4 g/cm³</code>), aluminium recyclé (<code>2,7 g/cm³</code>). Platine de <code>160 mm</code> dessinée à l’échelle <code>1:2</code>.<br><b>1. Fonction vs solution :</b> <code>FP1</code> (verbe à l’infinitif) est une <b>fonction de service</b> ; les <i>persiennes à 45°</i> sont la <b>solution technique</b>.<br><b>2. Choix du matériau :</b> Par <code>m = ρ × V</code>, l’acier pèse <code>7,8 × 250 = 1 950 g &gt; 800 g</code> et rouille (rejeté). Le PVC pèse <code>350 g</code> mais casse sous les UV (<code>FC2</code> non validée). L’aluminium pèse <code>2,7 × 250 = 675 g ≤ 800 g</code>, résiste à l’oxydation et se recycle : <b>on retient l’aluminium</b>.<br><b>3. Plan et CAO :</b> À l’échelle <code>1:2</code>, on trace <code>160 ÷ 2 = 80 mm</code> en inscrivant la cote réelle <code>160</code>, et on exporte les persiennes en <b><code>.stl</code></b> depuis la <b>CAO 3D</b>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Formulation :</b> Une fonction commence toujours par un <b>verbe à l’infinitif</b> ; un composant ou matériau est une solution technique.</li><li><b>Familles :</b> Les plastiques courants sont des matériaux organiques synthétiques issus surtout du <b>pétrole</b> ; la <b>fibre de carbone</b> (fibres + résine) est un <b>composite</b> et non un métal.</li><li><b>Cotation :</b> En dessin technique et CAO, les dimensions s’expriment en <b>millimètres (<code>mm</code>)</b> et indiquent toujours la taille réelle.</li></ul></div>"
+        }
+      ],
+      "keys": [
+        "La <b>bête à cornes</b> définit le besoin ; la <b>fonction d’usage</b> s’écrit avec un <b>verbe à l’infinitif</b> (« À quoi sert l’objet ? ») et se décline en <b>fonctions techniques</b> puis en <b>solutions techniques</b> matérielles.",
+        "Le <b>Cahier des Charges Fonctionnel (CdCF)</b> associe à chaque fonction et contrainte un <b>critère mesurable</b> et un <b>niveau chiffré</b> (avec sa tolérance <code>±</code>).",
+        "Les <b>métaux et alliages</b> (cuivre, aluminium, acier) conduisent l’électricité et la chaleur, tandis que les <b>plastiques</b> (issus majoritairement du <b>pétrole</b>), le bois et le verre sont des isolants.",
+        "Un <b>matériau composite</b> (fibre de carbone + résine époxy, béton armé) associe un <b>renfort</b> et une <b>matrice</b> complémentaires mais reste souvent complexe à recycler.",
+        "L’<b>aluminium</b> (<code>2,7 g/cm³</code>, presque 3 fois plus léger que l’acier à <code>7,8 g/cm³</code>) et le verre se <b>recyclent de très nombreuses fois</b> avec une forte économie d’énergie.",
+        "Un logiciel de <b>CAO</b> modélise et simule une pièce en <b>3D</b> (cotée en <b>mm</b>) avant d’exporter un fichier <b><code>.stl</code></b> pour fabriquer un <b>prototype</b> par impression 3D.",
+        "L’<b>éco-conception</b> agit sur les <b>5 étapes du cycle de vie</b> (extraction, fabrication, transport, utilisation, fin de vie) en favorisant des pièces démontables et recyclables."
+      ],
+      "workedExamples": [
+        {
+          "id": "t_5e:ok0",
+          "kind": "worked_example",
+          "chapterId": "t_5e",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Exemple résolu — Rédaction attendue au DST (Mât et abri de la station météo) :</b><br><i>Données :</i> CdCF : <code>FP1</code> « Protéger les sondes de la pluie en laissant circuler l’air » ; <code>FC1</code> masse du mât (<code>V = 250 cm³</code>) <code>≤ 800 g</code> ; <code>FC2</code> résister à la pluie/UV et être recyclable. Matériaux : acier nu (<code>7,8 g/cm³</code>), PVC non traité UV (<code>1,4 g/cm³</code>), aluminium recyclé (<code>2,7 g/cm³</code>). Platine de <code>160 mm</code> dessinée à l’échelle <code>1:2</code>.<br><b>1. Fonction vs solution :</b> <code>FP1</code> (verbe à l’infinitif) est une <b>fonction de service</b> ; les <i>persiennes à 45°</i> sont la <b>solution technique</b>.<br><b>2. Choix du matériau :</b> Par <code>m = ρ × V</code>, l’acier pèse <code>7,8 × 250 = 1 950 g &gt; 800 g</code> et rouille (rejeté). Le PVC pèse <code>350 g</code> mais casse sous les UV (<code>FC2</code> non validée). L’aluminium pèse <code>2,7 × 250 = 675 g ≤ 800 g</code>, résiste à l’oxydation et se recycle : <b>on retient l’aluminium</b>.<br><b>3. Plan et CAO :</b> À l’échelle <code>1:2</code>, on trace <code>160 ÷ 2 = 80 mm</code> en inscrivant la cote réelle <code>160</code>, et on exporte les persiennes en <b><code>.stl</code></b> depuis la <b>CAO 3D</b>."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "t_5e:warn0",
+          "kind": "pitfall",
+          "chapterId": "t_5e",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Formulation :</b> Une fonction commence toujours par un <b>verbe à l’infinitif</b> ; un composant ou matériau est une solution technique.</li><li><b>Familles :</b> Les plastiques courants sont des matériaux organiques synthétiques issus surtout du <b>pétrole</b> ; la <b>fibre de carbone</b> (fibres + résine) est un <b>composite</b> et non un métal.</li><li><b>Cotation :</b> En dessin technique et CAO, les dimensions s’expriment en <b>millimètres (<code>mm</code>)</b> et indiquent toujours la taille réelle.</li></ul>"
+        }
+      ],
+      "laws": [
+        {
+          "id": "t_5e:law0",
+          "kind": "law",
+          "chapterId": "t_5e",
+          "lessonIndex": 0,
+          "heading": "1. Analyse fonctionnelle externe : du besoin au Cahier des Charges (CdCF)",
+          "html": "<b>Analyse descendante (FAST) :</b> <b>Besoin</b> → <b>Fonction de service</b> (<i>Quoi ?</i> verbe à l’infinitif) → <b>Fonctions techniques</b> internes (<i>Comment ?</i> ex. <i>isoler thermiquement</i>) → <b>Solutions techniques</b> (<i>Avec quel composant/matériau ?</i> ex. <i>double paroi inox</i> ou <i>persiennes à 45°</i>).",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [],
+      "flashcards": [
+        [
+          "Quelles sont les trois questions de l’outil « bête à cornes » permettant d’exprimer le besoin ?",
+          "1. À qui l’objet rend-il service ? 2. Sur quoi agit-il ? 3. Dans quel but ?"
+        ],
+        [
+          "Que décrit l’énoncé « Permettre de boire une boisson chaude sans se brûler », et comment le reconnaît-on ?",
+          "Il décrit une <b>fonction d’usage (ou de service)</b> : il commence par un verbe à l’infinitif et exprime ce à quoi sert l’objet sans imposer de composant."
+        ],
+        [
+          "Quelle est la différence entre une fonction technique et une solution technique ?",
+          "La <b>fonction technique</b> exprime l’action interne à assurer (verbe à l’infinitif, ex. <i>isoler thermiquement</i>) ; la <b>solution technique</b> désigne le constituant réel choisi (ex. <i>double paroi sous vide</i>)."
+        ],
+        [
+          "Quelle grande famille de matériaux conduit à la fois le courant électrique et la chaleur ?",
+          "La famille des <b>métaux et alliages métalliques</b> (cuivre, aluminium, acier, laiton)."
+        ],
+        [
+          "À partir de quelle ressource première principale sont fabriquées la majorité des matières plastiques courantes (PET, PVC, ABS) ?",
+          "À partir du <b>pétrole</b> (hydrocarbures fossiles ; ce sont des matériaux organiques synthétiques)."
+        ],
+        [
+          "À quelle famille appartient la fibre de carbone utilisée dans l’aéronautique ou le sport, et quels sont ses deux constituants ?",
+          "C’est un <b>matériau composite</b> associant un <b>renfort</b> (fibres de carbone très rigides) et une <b>matrice</b> (résine polymère qui lie les fibres)."
+        ],
+        [
+          "Quel est l’avantage écologique majeur de l’aluminium en fin de vie par rapport à un composite carbone-époxy ?",
+          "L’<b>aluminium se recycle un très grand nombre de fois</b> par refonte en économisant environ 95 % d’énergie, alors que le composite carbone-époxy est très difficile à séparer et recycler."
+        ],
+        [
+          "Un profilé tubulaire a un volume de 250 cm³. Quelle est sa masse en acier (ρ = 7,8 g/cm³) puis en aluminium (ρ = 2,7 g/cm³) ?",
+          "En acier : <code>7,8 × 250 = 1 950 g</code>. En aluminium : <code>2,7 × 250 = 675 g</code> (soit 1 275 g d’allègement)."
+        ],
+        [
+          "À quoi sert un logiciel de CAO en Technologie avant de lancer la fabrication d’une pièce ?",
+          "À <b>modéliser la pièce en 3D</b> (cotée en millimètres) et à <b>simuler</b> son assemblage ou sa résistance mécanique sans gaspiller de matière."
+        ],
+        [
+          "Quelle est la différence d’usage entre un croquis, un schéma et un dessin technique coté ?",
+          "Le <b>croquis</b> (à main levée) explore une idée ; le <b>schéma</b> explique un principe avec des symboles normalisés ; le <b>dessin technique</b> fixe les dimensions exactes en millimètres à une échelle donnée."
+        ],
+        [
+          "Quel format de fichier exporte-t-on depuis la CAO 3D pour imprimer un prototype en 3D, et quel format utilise-t-on en découpe laser 2D ?",
+          "Le format maillé <b><code>.stl</code></b> (tranché ensuite en <code>.gcode</code>) pour l’impression 3D, et un format vectoriel 2D (<b><code>.svg</code></b> ou <b><code>.dxf</code></b>) pour la découpe laser."
+        ],
+        [
+          "Sur un plan dessiné à l’échelle 1:2, quelle longueur trace-t-on sur la feuille pour représenter une platine mesurant 160 mm en réalité ?",
+          "<code>160 ÷ 2 = 80 mm</code> (soit 8 cm), tout en inscrivant la cote réelle <code>160</code> sur la ligne de cote."
+        ],
+        [
+          "Citez dans l’ordre les cinq étapes de l’Analyse du Cycle de Vie (ACV) d’un produit industriel.",
+          "1. Extraction des matières premières → 2. Fabrication → 3. Transport et distribution → 4. Utilisation → 5. Fin de vie (tri, réemploi, recyclage)."
+        ]
+      ],
+      "glossary": [
+        [
+          "Besoin",
+          "Nécessité ou désir ressenti par un usager qui justifie la création d’un produit technique (analysé avec l’outil bête à cornes)."
+        ],
+        [
+          "Fonction d’usage",
+          "Service objectif rendu par un produit technique à son utilisateur ; elle répond à la question « À quoi sert-il ? » par un verbe à l’infinitif."
+        ],
+        [
+          "Cahier des charges",
+          "Document contractuel (CdCF) fixant les fonctions de service, les contraintes, les critères d’appréciation et les niveaux chiffrés à respecter."
+        ],
+        [
+          "Solution technique",
+          "Constituant matériel, agencement constructif ou matériau retenu par le concepteur pour assurer concrètement une action interne."
+        ],
+        [
+          "Alliage métallique",
+          "Matériau obtenu par fusion homogène d’un métal principal avec d’autres éléments chimiques pour améliorer sa dureté ou sa tenue (ex. acier = fer + carbone)."
+        ],
+        [
+          "Matériau composite",
+          "Assemblage hétérogène d’un renfort fibreux et d’une matrice liante cumulant leurs qualités mécaniques sans se mélanger (ex. fibres de carbone + résine)."
+        ],
+        [
+          "Masse volumique",
+          "Grandeur physique (ρ = m ÷ V, en g/cm³ ou kg/m³) mesurant la masse d’un échantillon rapportée à une unité de volume (2,7 g/cm³ pour l’alu contre 7,8 pour l’acier)."
+        ],
+        [
+          "CAO",
+          "Modélisation géométrique numérique en trois dimensions sur ordinateur permettant de dessiner, coter en millimètres et simuler une pièce avant de l’usiner."
+        ],
+        [
+          "Prototype",
+          "Premier exemplaire fonctionnel fabriqué à l’atelier (par impression 3D ou découpe laser) pour mener les essais réels et valider les exigences du projet."
+        ],
+        [
+          "Cycle de vie",
+          "Succession des cinq phases de l’existence d’un produit : extraction des ressources, fabrication, transport, utilisation et traitement des déchets finaux."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "structure",
+            "title": "Du besoin à la solution technique (FAST)",
+            "body": "<b>Besoin</b> (bête à cornes) → <b>Fonction d’usage / de service</b> (<i>À quoi sert l’objet ?</i> verbe à l’infinitif + CdCF chiffré) → <b>Fonctions techniques</b> (<i>Comment ?</i>) → <b>Solutions techniques</b> (composants et matériaux réels)."
+          },
+          {
+            "kind": "repere",
+            "title": "Grandes familles de matériaux et origines",
+            "body": "<b>Métalliques</b> (acier, alu, cuivre : conducteurs électriques et thermiques, recyclables) · <b>Organiques</b> (naturels : bois, coton ; synthétiques issus du <b>pétrole</b> : PET, PVC, ABS ; biosourcés : PLA) · <b>Minéraux / céramiques et verres</b> (durs, réfractaires, fragiles) · <b>Composites</b> (renfort + matrice : fibre de carbone-résine, béton armé)."
+          },
+          {
+            "kind": "formula",
+            "title": "Masse volumique et échelle de représentation",
+            "body": "<b>Masse d’une pièce :</b> <code>m = ρ × V</code> (avec <code>ρ</code> en g/cm³, <code>V</code> en cm³, <code>m</code> en g ; alu ≈ 2,7 g/cm³ contre acier ≈ 7,8 g/cm³).<br><b>Échelle :</b> <code>Échelle = Cote dessinée ÷ Cote réelle</code> (cotes normalisées en <b>mm</b>)."
+          },
+          {
+            "kind": "rule",
+            "title": "Chaîne numérique CAO → Prototype et ACV",
+            "body": "Croquis → Schéma → Modèle <b>CAO 3D</b> (extrusion, perçage, simulation) → Export <b><code>.stl</code></b> (impression 3D couche par couche) ou <b><code>.svg/.dxf</code></b> (découpe laser) → <b>Prototype</b> testé selon le CdCF et éco-conçu sur les 5 étapes de son cycle de vie."
+          }
+        ],
+        "methods": [
+          {
+            "id": "t_5e:m0",
+            "chapterId": "t_5e",
+            "subjectId": "tech",
+            "ifAsked": "Distinguer fonction d’usage, fonction technique et solution technique",
+            "method": "Vérifier la formulation : un <b>verbe à l’infinitif</b> tourné vers l’utilisateur désigne la <b>fonction d’usage</b> (ex. <i>boire sans se brûler</i>) ; un verbe d’action interne désigne une <b>fonction technique</b> ; un nom d’organe concret désigne la <b>solution technique</b>.",
+            "trap": "Répondre par un nom de pièce (« une double paroi ») quand l’énoncé demande une fonction."
+          },
+          {
+            "id": "t_5e:m1",
+            "chapterId": "t_5e",
+            "subjectId": "tech",
+            "ifAsked": "Choisir et justifier un matériau à partir d’un tableau de propriétés",
+            "method": "Confronter <b>chaque contrainte</b> du CdCF (conductivité, masse maximale via <code>m = ρ × V</code>, résistance à la corrosion/UV, recyclabilité, coût) aux données du tableau et éliminer tout matériau qui échoue à un seul critère.",
+            "trap": "Classer la fibre de carbone dans les métaux ou oublier que les plastiques courants proviennent du pétrole."
+          },
+          {
+            "id": "t_5e:m2",
+            "chapterId": "t_5e",
+            "subjectId": "tech",
+            "ifAsked": "Identifier l’outil de représentation ou le fichier de fabrication",
+            "method": "Idée rapide à main levée → <b>croquis</b> ; principe normalisé → <b>schéma</b> ; volume numérique 3D → logiciel de <b>CAO</b> ; impression 3D → fichier maillé <b><code>.stl</code></b> ; découpe laser 2D → fichier vectoriel <b><code>.svg</code></b> ou <b><code>.dxf</code></b>.",
+            "trap": "Confondre un logiciel de CAO 3D avec un traitement de texte ou oublier que les cotes d’esquisse sont en millimètres."
+          },
+          {
+            "id": "t_5e:m3",
+            "chapterId": "t_5e",
+            "subjectId": "tech",
+            "ifAsked": "Évaluer l’impact environnemental d’un objet (ACV)",
+            "method": "Analyser les <b>5 étapes du cycle de vie</b> (extraction, fabrication, transport, usage, fin de vie) et privilégier les matériaux recyclables (aluminium, acier, verre) et les assemblages vissés démontables.",
+            "trap": "Réduire l’impact environnemental au seul bac de tri sans compter l’extraction des ressources ni l’énergie d’utilisation."
+          }
+        ],
+        "fig": {
+          "$fig": "CHAIN",
+          "args": [
+            [
+              "1. Besoin et CdCF",
+              "2. Croquis et schéma",
+              "3. Modèle CAO 3D (.stl)",
+              "4. Prototype et essais"
+            ],
+            {
+              "bw": 155,
+              "h": 88
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "t_5e:q0",
+          "type": "qcm",
+          "prompt": "Quelle famille de matériaux conduit l’électricité ?",
+          "answer": 0,
+          "explanation": "Cuivre des câbles électriques.",
+          "tier": 1,
+          "notionId": "t.4.rappel5e_mat",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "Les métaux",
+            "Les plastiques",
+            "Le bois",
+            "Le verre"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_5e:q1",
+          "type": "qcm",
+          "prompt": "La fibre de carbone est un matériau…",
+          "answer": 0,
+          "explanation": "Fibres + résine.",
+          "tier": 3,
+          "notionId": "t.4.rappel5e_mat",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "composite",
+            "métallique",
+            "céramique",
+            "naturel"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_5e:q2",
+          "type": "qcm",
+          "prompt": "Un logiciel qui permet de modéliser un objet en 3D est un logiciel de…",
+          "answer": 0,
+          "explanation": "Conception assistée par ordinateur.",
+          "tier": 1,
+          "notionId": "t.4.rappel5e_besoin",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "CAO",
+            "traitement de texte",
+            "tableur",
+            "montage vidéo"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_5e:q3",
+          "type": "qcm",
+          "prompt": "« Permettre de boire sans se brûler » décrit…",
+          "answer": 0,
+          "explanation": "Ce à quoi sert l’objet.",
+          "tier": 2,
+          "notionId": "t.4.rappel5e_besoin",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "une fonction d’usage ou de service",
+            "une solution technique",
+            "un matériau",
+            "un prototype"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_5e:q4",
+          "type": "tf",
+          "prompt": "L’aluminium peut être recyclé de nombreuses fois.",
+          "answer": 0,
+          "explanation": "Recyclage très efficace.",
+          "tier": 2,
+          "notionId": "t.4.rappel5e_mat",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_5e:q5",
+          "type": "qcm",
+          "prompt": "Les matières plastiques sont surtout fabriquées à partir…",
+          "answer": 0,
+          "explanation": "Matière première fossile.",
+          "tier": 2,
+          "notionId": "t.4.rappel5e_mat",
+          "chapterId": "t_5e",
+          "subjectId": "tech",
+          "opts": [
+            "du pétrole",
+            "du bois",
+            "du sable",
+            "du minerai de fer"
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
+        "tech_chaine",
+        "gloss",
+        "gldef"
+      ],
+      "ngen": 3
+    },
+    {
+      "id": "t_chaine",
+      "subjectId": "tech",
+      "level": "4e",
+      "title": "Chaîne d’information et chaîne d’énergie",
+      "theme": "Objets et systèmes techniques",
+      "notions": [
+        "t.4.chaine_info",
+        "t.4.chaine_ener",
+        "t.4.chaine_cdc"
+      ],
+      "defaultNotion": "t.4.chaine_info",
+      "tagToNotion": {
+        "Vocabulaire du chapitre": "t.4.chaine_info"
+      },
+      "lesson": [
+        {
+          "heading": "1. Architecture globale d’un système automatisé et matière d’œuvre",
+          "html": "<p>Un <b>système automatisé</b> — comme le <b>store banne bioclimatique</b> d’une salle de classe orientée Sud, le <b>portail coulissant motorisé</b> du collège ou un <b>aspirateur robot</b> — exécute seul des tâches de confort ou de sécurité en réagissant aux consignes de l’usager et aux variations de son environnement.</p><p>L’élément extérieur sur lequel agit le système s’appelle la <b>matière d’œuvre</b> : le système fait passer cette matière d’œuvre d’un <i>état initial</i> (toile de store enroulée, portail fermé) à un <i>état final</i> (toile déployée protégeant du soleil, portail ouvert) en lui apportant une <b>valeur ajoutée</b>.</p><div class=\"law\"><b>Principe des deux chaînes fonctionnelles :</b> Tout système automatisé associe une <b>chaîne d’information</b> qui <i>décide</i> (<b>1. Acquérir → 2. Traiter → 3. Communiquer</b>) et une <b>chaîne d’énergie</b> qui <i>agit</i> (<b>1. Alimenter → 2. Distribuer → 3. Convertir → 4. Transmettre</b>). Le couplage s’effectue par les <b>ordres de commande</b> envoyés du bloc <i>Traiter / Communiquer</i> vers le bloc <i>Distribuer</i>.</div>",
+          "fig": {
+            "$fig": "CHAINE_IE",
+            "args": [
+              {
+                "acq": "Capteur infrarouge",
+                "trt": "Microcontrôleur",
+                "com": "Ordre ouverture",
+                "ali": "Secteur 230 V",
+                "dis": "Relais",
+                "con": "Moteur électrique",
+                "tra": "Crémaillère",
+                "act": "Ouvrir portail",
+                "cap": "Chaîne d’information & Chaîne d’énergie normalisées"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "2. La chaîne d’information : Acquérir, Traiter, Communiquer et signaux",
+          "html": "<p>La chaîne d’information manipule des signaux électriques de très faible puissance à travers trois blocs ordonnés : <b>Acquérir</b> prélève les grandeurs physiques grâce aux <b>capteurs</b> (détecteur de présence infrarouge <b>PIR</b> d’un couloir, <b>cellule photoélectrique</b> détectant un obstacle devant le portail, <b>photorésistance LDR</b> d’ensoleillement, <b>thermistance</b> mesurant la température, contact de <b>fin de course</b>) et recueille les demandes humaines via l’<b>IHM</b> (bouton-poussoir, télécommande). <b>Traiter</b> est assuré par la <b>carte programmable à microcontrôleur</b> qui exécute l’algorithme. Enfin, <b>Communiquer</b> avertit l’utilisateur (<b>LED de signalement</b> en façade, feu clignotant du portail, <b>bip sonore</b> d’un four à micro-ondes en fin de cuisson) et transmet les ordres vers la chaîne d’énergie.</p><p>On distingue trois natures d’informations : l’<b>information logique (Tout Ou Rien — TOR)</b> qui ne prend que deux valeurs <code>0</code> ou <code>1</code> (bouton appuyé/relâché, obstacle présent/absent), l’<b>information analogique</b> qui varie continûment (température lue par une thermistance, éclairement en lux), et l’<b>information numérique</b> codée en mots binaires.</p>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              760,
+              250,
+              [
+                [
+                  "a",
+                  95,
+                  62,
+                  "Acquérir : capteurs et IHM",
+                  "#2563eb"
+                ],
+                [
+                  "t",
+                  295,
+                  62,
+                  "Traiter : microcontrôleur",
+                  "#2563eb"
+                ],
+                [
+                  "c",
+                  505,
+                  62,
+                  "Communiquer : voyants, écran",
+                  "#2563eb"
+                ],
+                [
+                  "al",
+                  95,
+                  188,
+                  "Alimenter : secteur, batterie",
+                  "#dc2626"
+                ],
+                [
+                  "d",
+                  295,
+                  188,
+                  "Distribuer : relais, variateur",
+                  "#dc2626"
+                ],
+                [
+                  "cv",
+                  485,
+                  188,
+                  "Convertir : moteur, vérin",
+                  "#dc2626"
+                ],
+                [
+                  "tr",
+                  670,
+                  188,
+                  "Transmettre : pignon, courroie",
+                  "#dc2626"
+                ]
+              ],
+              [
+                [
+                  "a",
+                  "t"
+                ],
+                [
+                  "t",
+                  "c"
+                ],
+                [
+                  "al",
+                  "d"
+                ],
+                [
+                  "d",
+                  "cv"
+                ],
+                [
+                  "cv",
+                  "tr"
+                ],
+                [
+                  "t",
+                  "d",
+                  "ordres"
+                ]
+              ],
+              {
+                "bw": 160,
+                "bh": 56
+              }
+            ]
+          }
+        },
+        {
+          "heading": "3. La chaîne d’énergie : Alimenter, Distribuer, Convertir, Transmettre",
+          "html": "<p>La chaîne d’énergie achemine et transforme la puissance nécessaire à l’action finale selon quatre fonctions successives où <b>Distribuer précède toujours Convertir</b> : <b>Alimenter</b> fournit l’énergie (secteur <code>230 V</code>, <b>batterie</b> d’un vélo électrique ou d’un robot, panneau photovoltaïque) ; <b>Distribuer</b> laisse passer ou coupe cette forte puissance sur ordre du microcontrôleur grâce à un <b>préactionneur</b> (relais, contacteur, variateur, transistor) ; <b>Convertir</b> change la nature de l’énergie via un <b>actionneur</b> ; <b>Transmettre</b> adapte le mouvement mécanique jusqu’à la charge :</p><table class=\"t\"><thead><tr><th>Constituant technique</th><th>Bloc fonctionnel</th><th>Rôle précis ou conversion réalisée</th></tr></thead><tbody><tr><td><b>Thermistance / Cellule photoélectrique</b></td><td><b>Acquérir</b> (info)</td><td>Capteurs : transforment température ou coupure de faisceau en signal électrique.</td></tr><tr><td><b>Voyant LED d’état / Buzzer de four</b></td><td><b>Communiquer</b> (info)</td><td>Restituent une alerte lumineuse ou sonore à l’usager.</td></tr><tr><td><b>Batterie Li-ion / Réseau 230 V</b></td><td><b>Alimenter</b> (énergie)</td><td>Stocke ou fournit l’énergie électrique d’entrée.</td></tr><tr><td><b>Relais / Contacteur / Variateur</b></td><td><b>Distribuer</b> (énergie)</td><td>Préactionneur commandé par la carte programmable pour aiguiller la puissance.</td></tr><tr><td><b>Moteur électrique / Résistance</b></td><td><b>Convertir</b> (énergie)</td><td>Actionneurs : électrique → mécanique (roues, store) ou électrique → thermique.</td></tr><tr><td><b>Engrenages / Pignon-crémaillère</b></td><td><b>Transmettre</b> (énergie)</td><td>Adaptent la vitesse de rotation ou transforment la rotation en translation.</td></tr></tbody></table>"
+        },
+        {
+          "heading": "4. Bilan énergétique, puissance électrique et rendement",
+          "html": "<p>Dans la chaîne d’énergie, un actionneur électrique alimenté sous une tension <code>U</code> (en volts <code>V</code>) et traversé par un courant <code>I</code> (en ampères <code>A</code>) appelle une puissance électrique <code>P = U × I</code> (en watts <code>W</code>) et consomme pendant une durée <code>t</code> l’énergie <code>E = P × t</code> (en wattheures <code>Wh</code> ou joules <code>J</code>).</p><p>Aucune conversion ni transmission n’est parfaite : l’échauffement des bobinages par effet Joule et les frottements mécaniques des engrenages dissipent une partie de l’énergie sous forme de <b>pertes thermiques (chaleur)</b>. On caractérise l’efficacité globale par le <b>rendement énergétique</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub> = E<sub>utile</sub> ÷ E<sub>absorbée</sub></code> (nombre sans unité compris entre <code>0</code> et <code>1</code>, soit <code>0 %</code> à <code>100 %</code>, avec <code>P<sub>absorbée</sub> = P<sub>utile</sub> + P<sub>perdue</sub></code>).</p>"
+        },
+        {
+          "heading": "5. Cahier des charges de sécurité, cycle de vie et éco-conception",
+          "html": "<p>Le <b>Cahier des Charges Fonctionnel (CdCF)</b> d’un automatisme impose des contraintes strictes de <b>sécurité</b> : sur un portail motorisé, la coupure du faisceau de la cellule photoélectrique doit stopper et rouvrir le vantail en moins de <code>0,5 s</code> tandis qu’un feu orange prévient du mouvement ; sur le store banne scolaire, l’anémomètre impose le repli automatique dès que les rafales dépassent <code>45 km/h</code>, même en plein soleil.</p><p>Sur l’ensemble des 5 étapes du cycle de vie, le <b>recyclage</b> des cartes électroniques, moteurs et accumulateurs intervient lors de la <b>fin de vie</b> au sein de la filière spécialisée des <b>DEEE</b> (<i>Déchets d’Équipements Électriques et Électroniques</i>). L’<b>éco-conception</b> réduit la consommation de veille (<code>≤ 0,5 W</code>) et prévoit des modules remplaçables séparément (relais ou batterie sur connecteur) pour prolonger la durée d’usage.</p>",
+          "fig": {
+            "$fig": "CYC",
+            "args": [
+              [
+                "1. Extraction des ressources",
+                "2. Fabrication et assemblage",
+                "3. Transport et distribution",
+                "4. Utilisation et maintenance",
+                "5. Fin de vie : tri DEEE"
+              ],
+              {
+                "r": 152,
+                "center": "Cycle de vie (ACV)"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Store banne bioclimatique de la salle B12) :</b><br><i>Données :</i> Le store se déroule au soleil (capteur LDR), se replie si le vent souffle fort (anémomètre) et s’arrête sur ses contacts de fin de course. Une carte à microcontrôleur allume une LED verte en façade et pilote un relais 230 V alimentant un moteur tubulaire (<code>230 V</code>, <code>0,5 A</code>, puissance mécanique utile <code>92 W</code>) accouplé à un réducteur à engrenages.<br><b>1. Classement fonctionnel :</b> <i>Acquérir</i> = capteur LDR (signal analogique), anémomètre et fins de course (signal logique TOR) ; <i>Traiter</i> = carte à microcontrôleur ; <i>Communiquer</i> = LED verte de signalement + fil d’ordre ; <i>Alimenter</i> = secteur <code>230 V</code> ; <i>Distribuer</i> = relais ; <i>Convertir</i> = moteur tubulaire (électrique → mécanique) ; <i>Transmettre</i> = réducteur à engrenages + tube d’enroulement.<br><b>2. Calcul de puissance et rendement :</b> Puissance absorbée <code>P<sub>abs</sub> = U × I = 230 × 0,5 = 115 W</code>. Rendement <code>η = 92 ÷ 115 = 0,80</code> soit <b>80 %</b> ; les <code>115 − 92 = 23 W</code> manquants sont dissipés en chaleur.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Capteur vs Actionneur :</b> Une <b>thermistance</b>, une <b>LDR</b>, un détecteur <b>PIR</b> ou une <b>cellule photoélectrique</b> mesurent sans agir : ce sont des <b>capteurs</b> (<i>Acquérir</i>), jamais des actionneurs !</li><li><b>Voyant LED et bip sonore :</b> Une LED témoin ou le bip d’un micro-ondes informe l’humain → bloc <b>Communiquer</b> (contrairement au moteur des roues d’un robot qui va dans <b>Convertir</b>).</li><li><b>Ordre de la chaîne d’énergie :</b> Ne jamais oublier le bloc <b>Distribuer</b> (relais, variateur) juste avant <b>Convertir</b> : la carte programmable (5 V) ne peut pas alimenter directement un moteur de puissance.</li></ul></div>"
+        }
+      ],
+      "keys": [
+        "La <b>chaîne d’information</b> suit l’ordre immuable : <b>1. Acquérir → 2. Traiter → 3. Communiquer</b>.",
+        "La <b>chaîne d’énergie</b> suit l’ordre immuable : <b>1. Alimenter → 2. Distribuer → 3. Convertir → 4. Transmettre</b>.",
+        "Un <b>capteur</b> (PIR, cellule photoélectrique, LDR, thermistance, fin de course) acquiert une grandeur physique ; un <b>actionneur</b> (moteur, vérin, résistance) convertit l’énergie en action.",
+        "La <b>carte programmable (microcontrôleur)</b> assure la fonction <b>Traiter</b> et envoie ses <b>ordres</b> au préactionneur du bloc <b>Distribuer</b> (relais, variateur, transistor).",
+        "Un signal <b>logique (TOR)</b> ne prend que deux états (<code>0</code> ou <code>1</code>, ex. bouton-poussoir), tandis qu’un signal <b>analogique</b> varie de manière continue (température, éclairement).",
+        "Un voyant LED d’état ou le bip sonore d’un appareil assure la fonction <b>Communiquer</b> vers l’utilisateur ; un engrenage ou pignon-crémaillère assure la fonction <b>Transmettre</b>.",
+        "L’<b>éco-conception</b> réduit les pertes thermiques (rendement <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub></code>) et prépare le recyclage des <b>DEEE</b> lors de la <b>fin de vie</b>."
+      ],
+      "workedExamples": [
+        {
+          "id": "t_chaine:ok0",
+          "kind": "worked_example",
+          "chapterId": "t_chaine",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Exemple résolu — Rédaction attendue au DST (Store banne bioclimatique de la salle B12) :</b><br><i>Données :</i> Le store se déroule au soleil (capteur LDR), se replie si le vent souffle fort (anémomètre) et s’arrête sur ses contacts de fin de course. Une carte à microcontrôleur allume une LED verte en façade et pilote un relais 230 V alimentant un moteur tubulaire (<code>230 V</code>, <code>0,5 A</code>, puissance mécanique utile <code>92 W</code>) accouplé à un réducteur à engrenages.<br><b>1. Classement fonctionnel :</b> <i>Acquérir</i> = capteur LDR (signal analogique), anémomètre et fins de course (signal logique TOR) ; <i>Traiter</i> = carte à microcontrôleur ; <i>Communiquer</i> = LED verte de signalement + fil d’ordre ; <i>Alimenter</i> = secteur <code>230 V</code> ; <i>Distribuer</i> = relais ; <i>Convertir</i> = moteur tubulaire (électrique → mécanique) ; <i>Transmettre</i> = réducteur à engrenages + tube d’enroulement.<br><b>2. Calcul de puissance et rendement :</b> Puissance absorbée <code>P<sub>abs</sub> = U × I = 230 × 0,5 = 115 W</code>. Rendement <code>η = 92 ÷ 115 = 0,80</code> soit <b>80 %</b> ; les <code>115 − 92 = 23 W</code> manquants sont dissipés en chaleur."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "t_chaine:warn0",
+          "kind": "pitfall",
+          "chapterId": "t_chaine",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Capteur vs Actionneur :</b> Une <b>thermistance</b>, une <b>LDR</b>, un détecteur <b>PIR</b> ou une <b>cellule photoélectrique</b> mesurent sans agir : ce sont des <b>capteurs</b> (<i>Acquérir</i>), jamais des actionneurs !</li><li><b>Voyant LED et bip sonore :</b> Une LED témoin ou le bip d’un micro-ondes informe l’humain → bloc <b>Communiquer</b> (contrairement au moteur des roues d’un robot qui va dans <b>Convertir</b>).</li><li><b>Ordre de la chaîne d’énergie :</b> Ne jamais oublier le bloc <b>Distribuer</b> (relais, variateur) juste avant <b>Convertir</b> : la carte programmable (5 V) ne peut pas alimenter directement un moteur de puissance.</li></ul>"
+        }
+      ],
+      "laws": [
+        {
+          "id": "t_chaine:law0",
+          "kind": "law",
+          "chapterId": "t_chaine",
+          "lessonIndex": 0,
+          "heading": "1. Architecture globale d’un système automatisé et matière d’œuvre",
+          "html": "<b>Principe des deux chaînes fonctionnelles :</b> Tout système automatisé associe une <b>chaîne d’information</b> qui <i>décide</i> (<b>1. Acquérir → 2. Traiter → 3. Communiquer</b>) et une <b>chaîne d’énergie</b> qui <i>agit</i> (<b>1. Alimenter → 2. Distribuer → 3. Convertir → 4. Transmettre</b>). Le couplage s’effectue par les <b>ordres de commande</b> envoyés du bloc <i>Traiter / Communiquer</i> vers le bloc <i>Distribuer</i>.",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [],
+      "flashcards": [
+        [
+          "Citez dans l’ordre exact les trois fonctions de la chaîne d’information et les quatre fonctions de la chaîne d’énergie.",
+          "<b>Information :</b> Acquérir → Traiter → Communiquer.<br><b>Énergie :</b> Alimenter → Distribuer → Convertir → Transmettre."
+        ],
+        [
+          "Vers quel bloc précis de la chaîne d’énergie la carte programmable (bloc Traiter) envoie-t-elle ses ordres de commande ?",
+          "Vers le bloc <b>Distribuer</b> (composé d’un préactionneur : relais, contacteur, transistor ou variateur)."
+        ],
+        [
+          "Pourquoi un microcontrôleur ne peut-il pas alimenter directement le moteur 230 V d’un portail automatique ?",
+          "Ses broches ne délivrent qu’une très faible puissance (5 V, quelques mA) : il faut un <b>relais ou contacteur</b> (bloc <i>Distribuer</i>) pour commuter le secteur 230 V."
+        ],
+        [
+          "Une thermistance et une cellule photoélectrique de portail sont-elles des capteurs ou des actionneurs ?",
+          "Ce sont toutes les deux des <b>capteurs</b> (bloc <i>Acquérir</i>) : la thermistance mesure la température et la cellule photoélectrique détecte un obstacle."
+        ],
+        [
+          "Quelle conversion d’énergie réalise le moteur électrique des roues d’un aspirateur robot, et dans quel bloc se situe-t-il ?",
+          "Il convertit l’<b>énergie électrique en énergie mécanique de rotation</b> dans le bloc <b>Convertir</b>."
+        ],
+        [
+          "Quelle est la différence entre une information logique (TOR) et une information analogique ? Donnez un exemple de chaque.",
+          "L’information <b>logique</b> n’a que 2 valeurs (<code>0</code> ou <code>1</code>, ex. bouton-poussoir) ; l’information <b>analogique</b> varie continûment (ex. température mesurée par une thermistance)."
+        ],
+        [
+          "Quelle fonction de la chaîne d’information réalisent une LED de signalisation en façade et le bip sonore d’un four à micro-ondes ?",
+          "La fonction <b>Communiquer</b> (transmission d’un signal lumineux ou sonore vers l’utilisateur)."
+        ],
+        [
+          "Quel est le rôle d’un engrenage ou d’un système pignon-crémaillère, et à quel bloc appartient-il ?",
+          "Il appartient au bloc <b>Transmettre</b> : l’engrenage adapte la vitesse de rotation ; le pignon-crémaillère transforme la rotation du moteur en translation du portail."
+        ],
+        [
+          "Quelle fonction assure la batterie lithium-ion d’un vélo à assistance électrique ou d’un aspirateur autonome ?",
+          "La fonction <b>Alimenter</b> (stocker et fournir l’énergie électrique en entrée de la chaîne d’énergie)."
+        ],
+        [
+          "Quelle conversion d’énergie réalisent respectivement une résistance chauffante et un panneau photovoltaïque ?",
+          "<b>Résistance chauffante :</b> énergie électrique → énergie thermique.<br><b>Panneau photovoltaïque :</b> énergie lumineuse (solaire) → énergie électrique."
+        ],
+        [
+          "Un moteur de volet roulant absorbe 120 W électriques et fournit 96 W mécaniques utiles. Quel est son rendement et où passent les 24 W restants ?",
+          "Rendement <code>η = 96 ÷ 120 = 0,80</code> (soit <b>80 %</b>). Les <code>24 W</code> restants sont dissipés en <b>pertes thermiques (chaleur)</b> par effet Joule et frottements."
+        ],
+        [
+          "À quelle étape du cycle de vie d’un système automatisé intervient le recyclage de ses cartes électroniques et batteries (filière DEEE) ?",
+          "Lors de la <b>fin de vie</b> (collecte sélective, dépollution et récupération des métaux)."
+        ],
+        [
+          "Sur un store banne automatisé doté d’un anémomètre, pourquoi l’alerte vent est-elle prioritaire sur le capteur solaire dans le CdCF ?",
+          "Par <b>contrainte de sécurité</b> : par grand vent, le store doit impérativement se replier même au soleil afin d’éviter la déchirure ou l’arrachement."
+        ]
+      ],
+      "glossary": [
+        [
+          "Capteur",
+          "Composant du bloc Acquérir qui prélève une grandeur physique (lumière, température, présence, contact) et la traduit en signal électrique."
+        ],
+        [
+          "Actionneur",
+          "Organe du bloc Convertir (moteur électrique, vérin, résistance chauffante) qui transforme l’énergie reçue en phénomène physique utile."
+        ],
+        [
+          "Préactionneur",
+          "Composant d’interface du bloc Distribuer (relais, contacteur, transistor, variateur) qui aiguille la forte puissance sur ordre de la commande."
+        ],
+        [
+          "Microcontrôleur",
+          "Circuit intégré programmable placé dans le bloc Traiter qui exécute l’algorithme pour analyser les entrées et piloter l’installation."
+        ],
+        [
+          "Information logique",
+          "Signal binaire dit Tout Ou Rien (TOR) ne pouvant prendre que deux états distincts : 0 (faux, repos) ou 1 (vrai, activé)."
+        ],
+        [
+          "Signal analogique",
+          "Grandeur électrique variant de façon continue dans un intervalle, à l’image d’une mesure physique réelle comme la température ou l’éclairement."
+        ],
+        [
+          "Thermistance",
+          "Composant électronique sensible à la chaleur dont la résistance électrique varie continûment avec la température ambiante."
+        ],
+        [
+          "Transmetteur mécanique",
+          "Mécanisme du bloc Transmettre (engrenages, poulies-courroie, pignon-crémaillère) qui achemine, adapte ou transforme un mouvement sans changer la forme d’énergie."
+        ],
+        [
+          "Rendement énergétique",
+          "Rapport sans unité (η = P_utile ÷ P_absorbée, compris entre 0 et 1) mesurant l’efficacité d’une conversion compte tenu des pertes en chaleur."
+        ],
+        [
+          "Éco-conception",
+          "Démarche d’ingénierie visant à réduire les impacts écologiques d’un système sur toutes les étapes de son existence jusqu’à sa dépollution finale."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "structure",
+            "title": "Chaîne d’information (3 blocs dans l’ordre)",
+            "body": "<b>1. Acquérir</b> (capteurs : PIR, LDR, thermistance, ultrasons, photocellule, fin de course ; IHM : bouton, télécommande) → <b>2. Traiter</b> (carte à microcontrôleur) → <b>3. Communiquer</b> (voyant LED, écran, bip buzzer + <b>ordres</b> vers Distribuer)."
+          },
+          {
+            "kind": "structure",
+            "title": "Chaîne d’énergie (4 blocs dans l’ordre)",
+            "body": "<b>1. Alimenter</b> (secteur 230 V, batterie, cellule solaire) → <b>2. Distribuer</b> (préactionneurs : relais, contacteur, variateur, transistor) → <b>3. Convertir</b> (actionneurs : moteur, vérin, résistance chauffante) → <b>4. Transmettre</b> (engrenages, pignon-crémaillère, courroie)."
+          },
+          {
+            "kind": "repere",
+            "title": "Trois natures de signaux et conversions clés",
+            "body": "<b>Logique (TOR) :</b> 2 états <code>0</code> ou <code>1</code> (bouton, fin de course). <b>Analogique :</b> valeur continue (thermistance, LDR). <b>Numérique :</b> mots binaires.<br><b>Conversions :</b> Moteur (élec → méca), Résistance (élec → thermique), Panneau solaire (lumineuse → élec)."
+          },
+          {
+            "kind": "formula",
+            "title": "Rendement énergétique et fin de vie DEEE",
+            "body": "<code>P = U × I</code> (en W) · <code>E = P × t</code> (en Wh ou J) · <b>Rendement :</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub></code> (pertes dissipées en chaleur). En <b>fin de vie</b>, cartes, moteurs et batteries rejoignent la filière de recyclage <b>DEEE</b>."
+          }
+        ],
+        "methods": [
+          {
+            "id": "t_chaine:m0",
+            "chapterId": "t_chaine",
+            "subjectId": "tech",
+            "ifAsked": "Placer un constituant dans le bon bloc des chaînes fonctionnelles",
+            "method": "Se demander s’il traite une <b>information</b> (mesurer = <i>Acquérir</i>, décider = <i>Traiter</i>, avertir/ordonner = <i>Communiquer</i>) ou de la <b>puissance énergétique</b> (fournir = <i>Alimenter</i>, aiguiller = <i>Distribuer</i>, changer la forme d’énergie = <i>Convertir</i>, adapter le mouvement = <i>Transmettre</i>).",
+            "trap": "Prendre une thermistance ou une cellule photoélectrique pour un actionneur, ou oublier le bloc Distribuer avant Convertir."
+          },
+          {
+            "id": "t_chaine:m1",
+            "chapterId": "t_chaine",
+            "subjectId": "tech",
+            "ifAsked": "Déterminer si un capteur délivre un signal logique ou analogique",
+            "method": "Compter les états possibles : s’il ne répond que par <b>Vrai/Faux (1/0)</b> (appui, butée, présence), le signal est <b>logique (TOR)</b> ; s’il mesure une grandeur variant continûment (température, luminosité), il est <b>analogique</b>.",
+            "trap": "Croire qu’un bouton-poussoir fournit un signal analogique."
+          },
+          {
+            "id": "t_chaine:m2",
+            "chapterId": "t_chaine",
+            "subjectId": "tech",
+            "ifAsked": "Identifier le rôle d’un voyant LED ou d’un buzzer sur un appareil",
+            "method": "Vérifier sa finalité : s’il signale un état à l’usager (fin de cuisson du micro-ondes, clignotant d’ouverture de portail, témoin de marche), le classer dans <b>Communiquer</b>.",
+            "trap": "Classer systématiquement tout composant lumineux ou sonore dans Convertir sans lire son rôle dans le système."
+          },
+          {
+            "id": "t_chaine:m3",
+            "chapterId": "t_chaine",
+            "subjectId": "tech",
+            "ifAsked": "Calculer le rendement ou justifier l’éco-conception d’un automatisme",
+            "method": "Diviser la puissance utile par la puissance absorbée (<code>η = P<sub>utile</sub> ÷ P<sub>abs</sub></code>, toujours inférieur à 1) et vérifier la démontabilité des modules pour le tri en <b>fin de vie (DEEE)</b>.",
+            "trap": "Inverser numérateur et dénominateur et annoncer un rendement supérieur à 100 %."
+          }
+        ],
+        "fig": {
+          "$fig": "CHAIN",
+          "args": [
+            [
+              "Alimenter (batterie, 230 V)",
+              "Distribuer (relais, transistor)",
+              "Convertir (moteur, résistance)",
+              "Transmettre (engrenages, vis)"
+            ],
+            {
+              "bw": 160,
+              "h": 90
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "t_chaine:q0",
+          "type": "qcm",
+          "prompt": "Un détecteur de présence est…",
+          "answer": 0,
+          "explanation": "Acquérir.",
+          "tier": 1,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "un capteur",
+            "un actionneur",
+            "une alimentation",
+            "un transmetteur"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q1",
+          "type": "qcm",
+          "prompt": "Quel composant convertit l’énergie électrique en énergie mécanique ?",
+          "answer": 0,
+          "explanation": "Convertir.",
+          "tier": 1,
+          "notionId": "t.4.chaine_ener",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "Le moteur",
+            "La LED",
+            "Le capteur de lumière",
+            "La carte Arduino"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q2",
+          "type": "qcm",
+          "prompt": "La fonction « traiter » est assurée par…",
+          "answer": 0,
+          "explanation": "Microcontrôleur.",
+          "tier": 2,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "une carte programmable",
+            "une pile",
+            "un moteur",
+            "un engrenage"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q3",
+          "type": "tf",
+          "prompt": "Un bouton poussoir donne une information logique.",
+          "answer": 0,
+          "explanation": "Appuyé (1) ou non (0).",
+          "tier": 2,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q4",
+          "type": "qcm",
+          "prompt": "Dans la chaîne d’énergie, quelle fonction vient avant « convertir » ?",
+          "answer": 0,
+          "explanation": "Alimenter → distribuer → convertir → transmettre.",
+          "tier": 3,
+          "notionId": "t.4.chaine_ener",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "Distribuer",
+            "Transmettre",
+            "Acquérir",
+            "Communiquer"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q5",
+          "type": "qcm",
+          "prompt": "Un engrenage sert à…",
+          "answer": 0,
+          "explanation": "Transmettre.",
+          "tier": 2,
+          "notionId": "t.4.chaine_ener",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "transmettre et adapter un mouvement",
+            "capter la lumière",
+            "stocker l’énergie",
+            "afficher une information"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q6",
+          "type": "qcm",
+          "prompt": "Une LED de signalement réalise la fonction…",
+          "answer": 0,
+          "explanation": "Information vers l’utilisateur.",
+          "tier": 2,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "communiquer",
+            "acquérir",
+            "alimenter",
+            "distribuer"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q7",
+          "type": "qcm",
+          "prompt": "Quelle étape du cycle de vie concerne le recyclage ?",
+          "answer": 0,
+          "explanation": "Fin de vie.",
+          "tier": 1,
+          "notionId": "t.4.chaine_cdc",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "La fin de vie",
+            "La fabrication",
+            "Le transport",
+            "L’extraction"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q8",
+          "type": "tf",
+          "prompt": "Une thermistance est un actionneur.",
+          "answer": 1,
+          "explanation": "Capteur de température.",
+          "tier": 4,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q9",
+          "type": "qcm",
+          "prompt": "Dans un portail automatique, la cellule photoélectrique qui détecte un obstacle est…",
+          "answer": 0,
+          "explanation": "Elle acquiert une information.",
+          "tier": 2,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "un capteur",
+            "un actionneur",
+            "une source d’énergie",
+            "un engrenage"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q10",
+          "type": "qcm",
+          "prompt": "Dans un aspirateur robot, le moteur des roues réalise la fonction…",
+          "answer": 0,
+          "explanation": "Énergie électrique → mécanique.",
+          "tier": 2,
+          "notionId": "t.4.chaine_ener",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "convertir",
+            "acquérir",
+            "communiquer",
+            "traiter"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q11",
+          "type": "qcm",
+          "prompt": "Le bip d’un four à micro-ondes qui signale la fin de cuisson réalise la fonction…",
+          "answer": 0,
+          "explanation": "Information vers l’utilisateur.",
+          "tier": 2,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "communiquer",
+            "acquérir",
+            "alimenter",
+            "transmettre"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q12",
+          "type": "tf",
+          "prompt": "La batterie d’un vélo électrique réalise la fonction « alimenter ».",
+          "answer": 0,
+          "explanation": "Elle fournit l’énergie.",
+          "tier": 1,
+          "notionId": "t.4.chaine_ener",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_chaine:q13",
+          "type": "qcm",
+          "prompt": "Sur cette chaîne fonctionnelle, quel bloc appartient à la chaîne d’INFORMATION ?",
+          "answer": 0,
+          "explanation": "La chaîne d’information regroupe Acquérir, Traiter et Communiquer.",
+          "tier": 1,
+          "notionId": "t.4.chaine_info",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "fig": {
+            "$fig": "CHAINE_IE",
+            "args": [
+              {
+                "quiz": true
+              }
+            ]
+          },
+          "opts": [
+            "ACQUÉRIR (capteur)",
+            "ALIMENTER (batterie)",
+            "CONVERTIR (moteur)",
+            "TRANSMETTRE (engrenages)"
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
+        "tech_chaine",
+        "gloss",
+        "gldef"
+      ],
+      "ngen": 4,
+      "ndst": 4
+    },
+    {
+      "id": "t_prog",
+      "subjectId": "tech",
+      "level": "4e",
+      "title": "Algorithmique et programmation",
+      "theme": "Informatique et programmation",
+      "notions": [
+        "t.4.prog_var_bcl",
+        "t.4.prog_cond",
+        "t.4.prog_geom"
+      ],
+      "defaultNotion": "t.4.prog_var_bcl",
+      "tagToNotion": {
+        "Vocabulaire du chapitre": "t.4.prog_var_bcl"
+      },
+      "lesson": [
+        {
+          "heading": "1. De l’algorithme au programme événementiel et à l’organigramme",
+          "html": "<p>Pour piloter automatiquement la <b>lucarne motorisée d’une serre pédagogique</b> ou animer un lutin traceur, on rédige d’abord un <b>algorithme</b> : une suite finie, ordonnée et sans ambiguïté d’instructions logiques décrite en langage naturel ou sous forme d’<b>organigramme normalisé</b> (ovales <i>Début/Fin</i>, rectangles d’<i>action</i>, losanges de <i>décision Oui/Non</i>).</p><p>Le <b>programme</b> en est la traduction exécutable dans un langage informatique (blocs <b>Scratch</b>, <b>Python</b>, code <b>Arduino / Micro:bit</b>). Aucun script ne démarre tout seul : il exige toujours un <b>événement déclencheur</b> (clic sur le drapeau vert, touche pressée, réception d’un message ou mise sous tension de la carte), puis s’exécute en <b>séquence</b> de haut en bas.</p>"
+        },
+        {
+          "heading": "2. Variables informatiques, affectation et table de trace pas-à-pas",
+          "html": "<p>Une <b>variable</b> est un espace mémoire nommé (ex. <code>score</code>, <code>vies</code>, <code>places</code>, <code>x</code>) qui conserve une valeur modifiable au cours du programme. Pour suivre son évolution sans erreur, on dresse une <b>table de trace</b> notant la valeur des variables à chaque tour.</p><div class=\"law\"><b>Les trois opérations clés sur une variable :</b><br>1. <b>Affectation directe :</b> <code>mettre [x] à 10</code> écrase l’ancienne valeur et place <code>10</code> dans <code>x</code>.<br>2. <b>Modification additive :</b> <code>ajouter 3 à [score]</code> calcule <code>score + 3</code> (répété 5 fois depuis <code>0</code>, cela donne <code>15</code>) ; <code>enlever 2 à [x]</code> retranche <code>2</code> (répété 4 fois depuis <code>10</code>, cela donne <code>10 − 8 = 2</code>).<br>3. <b>Réaffectation calculée :</b> <code>x prend la valeur x × 2</code> lit d’abord l’ancienne valeur de <code>x</code> puis la double : en partant de <code>x = 2</code>, répéter 3 fois donne successivement <code>2 → 4 → 8 → 16</code> (et jamais <code>2 × 3 = 6</code> !).</div>"
+        },
+        {
+          "heading": "3. Structures conditionnelles imbriquées et logique booléenne (ET, OU, NON)",
+          "html": "<p>Une <b>structure conditionnelle</b> permet au système de choisir une action selon une mesure : test simple (<code>Si température &lt; 19 °C Alors chauffer</code>, ou <code>Si température &gt; 25 °C Alors ventiler</code>), alternative <code>Si … Alors … Sinon …</code>, ou <b>conditions imbriquées</b> <code>Si niveau &lt; 20 % Alors Rouge Sinon si niveau ≤ 50 % Alors Orange Sinon Vert</code> où seule la première branche vraie est exécutée.</p><table class=\"t\"><thead><tr><th>Opérateur booléen</th><th>Condition de vérité</th><th>Exemple sur la serre pédagogique</th></tr></thead><tbody><tr><td><b><code>ET</code></b></td><td>Vrai uniquement si les <b>deux</b> tests sont vrais simultanément.</td><td><code>T ≥ 26 °C ET Pluie = 0</code> : aérer s’il fait chaud et sec.</td></tr><tr><td><b><code>OU</code></b></td><td>Vrai dès qu’<b>au moins un</b> des deux tests est vrai.</td><td><code>Gel = 1 OU Vent_Fort = 1</code> : fermer immédiatement la lucarne.</td></tr><tr><td><b><code>NON</code></b></td><td>Inverse la valeur logique (Vrai ↔ Faux).</td><td><code>NON Pluie</code> est vrai lorsqu’il ne pleut pas.</td></tr></tbody></table>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              680,
+              285,
+              [
+                [
+                  "E",
+                  340,
+                  38,
+                  "Événement : mise sous tension",
+                  "#2563eb"
+                ],
+                [
+                  "M",
+                  340,
+                  112,
+                  "Lire T (°C) et Pluie (0 ou 1)",
+                  "#0891b2"
+                ],
+                [
+                  "C",
+                  340,
+                  186,
+                  "T ≥ 26 °C ET Pluie = 0 ?",
+                  "#ca8a04"
+                ],
+                [
+                  "O",
+                  135,
+                  250,
+                  "Alors : ouvrir lucarne",
+                  "#16a34a"
+                ],
+                [
+                  "N",
+                  545,
+                  250,
+                  "Sinon : fermer lucarne",
+                  "#dc2626"
+                ]
+              ],
+              [
+                [
+                  "E",
+                  "M"
+                ],
+                [
+                  "M",
+                  "C"
+                ],
+                [
+                  "C",
+                  "O",
+                  "oui"
+                ],
+                [
+                  "C",
+                  "N",
+                  "non"
+                ]
+              ],
+              {
+                "bw": 190,
+                "bh": 48
+              }
+            ]
+          },
+          "fig2": {
+            "$fig": "ALGO_SYN",
+            "args": [
+              {
+                "start": "Début",
+                "init": "Lire capteur luminosité",
+                "cond": "Luminosité < 40 lux ?",
+                "yes": "Allumer l’éclairage",
+                "no": "Éteindre l’éclairage",
+                "end": "Boucle infinie",
+                "cap": "Schéma synoptique normalisé d’un algorithme conditionnel"
+              }
+            ]
+          },
+          "widget": {
+            "id": "labo_synoptique",
+            "scenario": "eclairage"
+          }
+        },
+        {
+          "heading": "4. Les trois familles de boucles et le calcul des boucles imbriquées",
+          "html": "<p>On distingue trois structures répétitives selon la condition d’arrêt : la <b>boucle bornée</b> (<code>répéter N fois</code>) quand le nombre exact <code>N</code> de tours est connu d’avance ; la <b>boucle conditionnelle</b> (<code>répéter jusqu’à ce que &lt;condition&gt;</code> en Scratch, ou <code>tant que</code>) quand l’arrêt dépend d’un capteur ou d’un seuil ; et la <b>boucle infinie</b> (<code>répéter indéfiniment</code>) qui surveille en continu les capteurs d’un automate et <b>ne s’arrête jamais d’elle-même</b> sans coupure ou action externe.</p><p>Dans des <b>boucles imbriquées</b> où une boucle interne <code>répéter B fois</code> est placée à l’intérieur d’une boucle externe <code>répéter A fois</code>, l’instruction interne est exécutée <b><code>A × B</code> fois</b> au total : ainsi <code>répéter 4 fois : [ répéter 3 fois : avancer ]</code> fait avancer le lutin <code>4 × 3 = 12</code> fois.</p>"
+        },
+        {
+          "heading": "5. Tracés géométriques en Scratch (polygones réguliers) et débogage",
+          "html": "<p>Après l’initialisation du tracé (<code>effacer tout</code>, <code>aller à x:0 y:0</code>, <code>stylo en position d’écriture</code>), fermer un <b>polygone régulier à <code>N</code> côtés</b> de longueur <code>L</code> pas impose au lutin d’effectuer un tour complet de <b><code>360°</code></b> pour retrouver son orientation initiale. À chaque sommet, il tourne donc de l’<b>angle extérieur de déviation <code>α = 360° ÷ N</code></b> (et parcourt un périmètre <code>P = N × L</code>) : <b>carré</b> (<code>N = 4</code> → <code>90°</code>), <b>triangle équilatéral</b> (<code>N = 3</code> → <code>360° ÷ 3 = 120°</code>, et non l’angle intérieur <code>60°</code> !), <b>pentagone</b> (<code>N = 5</code> → <code>72°</code>), <b>hexagone régulier</b> (<code>N = 6</code> → <code>360° ÷ 6 = 60°</code>).</p><p>Un <b>bug</b> est une erreur de conception ou d’écriture (oubli d’initialiser une variable avant la boucle, confusion entre <code>&lt;</code> et <code>≤</code> sur la valeur limite, oubli de la branche <code>Sinon</code>). Le <b>débogage</b> consiste à tester les cas limites avec une table de trace pour corriger le script.</p>",
+          "fig": {
+            "$fig": "CHAIN",
+            "args": [
+              [
+                "Initialiser (x:0, y:0, 90°)",
+                "Poser le stylo (écriture)",
+                "Répéter N fois la boucle",
+                "Avancer L pas puis tourner 360°÷N"
+              ],
+              {
+                "bw": 160,
+                "h": 92
+              }
+            ]
+          }
+        },
+        {
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Serre connectée et frise Scratch) :</b><br><i>Partie A :</i> La serre part avec <code>arrosages = 0</code> et exécute pour <code>T = 28 °C</code>, <code>Pluie = 1</code> : <code>Si (T &gt; 25 ET NON Pluie) Alors [ Ouvrir ; ajouter 1 à arrosages ] Sinon [ Fermer ]</code>.<br><b>Résolution A :</b> Ici <code>T &gt; 25</code> est Vrai (<code>28 &gt; 25</code>), mais comme <code>Pluie = 1</code>, <code>NON Pluie</code> est Faux. Avec l’opérateur <b><code>ET</code></b>, Vrai ET Faux donne <b>Faux</b> : le programme exécute la branche <b><code>Sinon</code></b> (fermer la lucarne) et <code>arrosages</code> reste égal à <code>0</code>.<br><i>Partie B :</i> On exécute <code>répéter 4 fois : [ répéter 6 fois : [ avancer de 30 pas ; tourner de 60 degrés ] ; avancer de 50 pas ]</code>.<br><b>Résolution B :</b> La boucle interne répète 6 fois une rotation de <code>60°</code> (<code>6 × 60° = 360°</code>) : elle trace un <b>hexagone régulier</b> de périmètre <code>6 × 30 = 180 pas</code>. Les deux boucles imbriquées tracent au total <code>4 × 6 = 24</code> côtés d’hexagone pour former une frise de 4 motifs.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Triangle équilatéral en Scratch :</b> Ne répondez <b>jamais <code>60°</code></b> ! Le lutin tourne de l’angle extérieur <code>360° ÷ 3 = 120°</code> pour fermer le triangle.</li><li><b>Boucles imbriquées et doublements :</b> On <b>multiplie</b> les nombres de tours (<code>4 × 3 = 12</code>, pas <code>7</code>) ; tripler <code>x ← x × 2</code> depuis <code>2</code> donne <code>2 → 4 → 8 → 16</code>.</li><li><b>Affectation vs ajout :</b> <code>mettre x à 5</code> écrase <code>x</code> par <code>5</code>, alors que <code>ajouter 5 à x</code> additionne <code>5</code> à la valeur existante.</li></ul></div>"
+        }
+      ],
+      "keys": [
+        "Un <b>algorithme</b> décrit la suite logique d’instructions ; un <b>programme</b> le traduit dans un langage (Scratch, Python) et démarre toujours par un <b>événement déclencheur</b>.",
+        "Une <b>variable</b> mémorise une valeur modifiable : <code>mettre [x] à a</code> remplace sa valeur, tandis que <code>ajouter k à [x]</code> l’incrémente (ou la décrémente si <code>k</code> est négatif).",
+        "Deux <b>boucles imbriquées</b> de <code>A</code> et <code>B</code> répétitions exécutent l’instruction centrale <b><code>A × B</code> fois</b> ; une boucle <code>répéter indéfiniment</code> ne s’arrête jamais seule.",
+        "Une <b>structure conditionnelle</b> (<code>Si … Alors … Sinon</code>) oriente le programme selon un test pouvant combiner les opérateurs booléens <b><code>ET</code></b>, <b><code>OU</code></b> et <b><code>NON</code></b>.",
+        "Pour tracer un <b>polygone régulier à <code>N</code> côtés</b> en Scratch, le lutin tourne à chaque sommet de l’angle extérieur <b><code>α = 360° ÷ N</code></b> (<b>120°</b> pour un triangle équilatéral, <b>90°</b> pour un carré, <b>60°</b> pour un hexagone).",
+        "Un <b>organigramme</b> représente les actions dans des <b>rectangles</b> et les tests conditionnels dans des <b>losanges</b> à deux sorties (<i>Oui</i> / <i>Non</i>).",
+        "Un <b>bug</b> est une erreur du programme que l’on corrige (<b>débogage</b>) en dressant une <b>table de trace</b> pas-à-pas et en testant les valeurs seuils."
+      ],
+      "workedExamples": [
+        {
+          "id": "t_prog:ok0",
+          "kind": "worked_example",
+          "chapterId": "t_prog",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Exemple résolu — Rédaction attendue au DST (Serre connectée et frise Scratch) :</b><br><i>Partie A :</i> La serre part avec <code>arrosages = 0</code> et exécute pour <code>T = 28 °C</code>, <code>Pluie = 1</code> : <code>Si (T &gt; 25 ET NON Pluie) Alors [ Ouvrir ; ajouter 1 à arrosages ] Sinon [ Fermer ]</code>.<br><b>Résolution A :</b> Ici <code>T &gt; 25</code> est Vrai (<code>28 &gt; 25</code>), mais comme <code>Pluie = 1</code>, <code>NON Pluie</code> est Faux. Avec l’opérateur <b><code>ET</code></b>, Vrai ET Faux donne <b>Faux</b> : le programme exécute la branche <b><code>Sinon</code></b> (fermer la lucarne) et <code>arrosages</code> reste égal à <code>0</code>.<br><i>Partie B :</i> On exécute <code>répéter 4 fois : [ répéter 6 fois : [ avancer de 30 pas ; tourner de 60 degrés ] ; avancer de 50 pas ]</code>.<br><b>Résolution B :</b> La boucle interne répète 6 fois une rotation de <code>60°</code> (<code>6 × 60° = 360°</code>) : elle trace un <b>hexagone régulier</b> de périmètre <code>6 × 30 = 180 pas</code>. Les deux boucles imbriquées tracent au total <code>4 × 6 = 24</code> côtés d’hexagone pour former une frise de 4 motifs."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "t_prog:warn0",
+          "kind": "pitfall",
+          "chapterId": "t_prog",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Triangle équilatéral en Scratch :</b> Ne répondez <b>jamais <code>60°</code></b> ! Le lutin tourne de l’angle extérieur <code>360° ÷ 3 = 120°</code> pour fermer le triangle.</li><li><b>Boucles imbriquées et doublements :</b> On <b>multiplie</b> les nombres de tours (<code>4 × 3 = 12</code>, pas <code>7</code>) ; tripler <code>x ← x × 2</code> depuis <code>2</code> donne <code>2 → 4 → 8 → 16</code>.</li><li><b>Affectation vs ajout :</b> <code>mettre x à 5</code> écrase <code>x</code> par <code>5</code>, alors que <code>ajouter 5 à x</code> additionne <code>5</code> à la valeur existante.</li></ul>"
+        }
+      ],
+      "laws": [
+        {
+          "id": "t_prog:law0",
+          "kind": "law",
+          "chapterId": "t_prog",
+          "lessonIndex": 1,
+          "heading": "2. Variables informatiques, affectation et table de trace pas-à-pas",
+          "html": "<b>Les trois opérations clés sur une variable :</b><br>1. <b>Affectation directe :</b> <code>mettre [x] à 10</code> écrase l’ancienne valeur et place <code>10</code> dans <code>x</code>.<br>2. <b>Modification additive :</b> <code>ajouter 3 à [score]</code> calcule <code>score + 3</code> (répété 5 fois depuis <code>0</code>, cela donne <code>15</code>) ; <code>enlever 2 à [x]</code> retranche <code>2</code> (répété 4 fois depuis <code>10</code>, cela donne <code>10 − 8 = 2</code>).<br>3. <b>Réaffectation calculée :</b> <code>x prend la valeur x × 2</code> lit d’abord l’ancienne valeur de <code>x</code> puis la double : en partant de <code>x = 2</code>, répéter 3 fois donne successivement <code>2 → 4 → 8 → 16</code> (et jamais <code>2 × 3 = 6</code> !).",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [],
+      "flashcards": [
+        [
+          "Quelle est la différence entre un algorithme et un programme, et qu’est-ce qui déclenche un programme ?",
+          "L’<b>algorithme</b> est la suite logique d’instructions indépendante du langage ; le <b>programme</b> en est le codage (Scratch, Python) et nécessite toujours un <b>événement déclencheur</b> (drapeau vert, touche, mise sous tension)."
+        ],
+        [
+          "Quelle est la différence entre « mettre [score] à 5 » et « ajouter 5 à [score] » si score vaut déjà 12 ?",
+          "<code>mettre [score] à 5</code> écrase 12 et donne <b>5</b> ; <code>ajouter 5 à [score]</code> additionne 5 à 12 et donne <b>17</b>."
+        ],
+        [
+          "On exécute : « mettre x à 2 ; répéter 3 fois : [ x prend la valeur x × 2 ] ». Quelle est la valeur finale de x ?",
+          "<b>16</b> (trace tour par tour : départ <code>2</code> → tour 1 : <code>4</code> → tour 2 : <code>8</code> → tour 3 : <code>16</code>)."
+        ],
+        [
+          "On exécute : « mettre x à 10 ; répéter 4 fois : [ enlever 2 à x ] ». Quelle est la valeur finale de x ?",
+          "<b>2</b> (car <code>10 − 4 × 2 = 10 − 8 = 2</code>)."
+        ],
+        [
+          "Combien de fois le lutin avance-t-il dans « répéter 4 fois : [ répéter 3 fois : avancer de 10 pas ] », et quelle distance totale parcourt-il ?",
+          "Il avance <b>12 fois</b> (boucles imbriquées : <code>4 × 3 = 12</code>) et parcourt <code>12 × 10 =</code> <b>120 pas</b>."
+        ],
+        [
+          "Une boucle « répéter indéfiniment » peut-elle s’arrêter toute seule ? Pourquoi l’utilise-t-on dans un système automatisé ?",
+          "<b>Non</b>, elle ne s’arrête que par une action extérieure (bouton Stop, coupure secteur). Elle permet de <b>surveiller les capteurs en continu</b> tant que l’appareil fonctionne."
+        ],
+        [
+          "Quelle formule donne l’angle de rotation du lutin Scratch à chaque sommet pour fermer un polygone régulier à N côtés ?",
+          "On divise un tour complet de 360° par le nombre de côtés : <b><code>α = 360° ÷ N</code></b> (angle extérieur de déviation)."
+        ],
+        [
+          "De combien de degrés le lutin Scratch doit-il tourner à chaque sommet pour tracer un triangle équilatéral fermé, puis un hexagone régulier ?",
+          "<b>120°</b> pour le triangle équilatéral (<code>360° ÷ 3 = 120°</code>, et surtout pas 60° !) et <b>60°</b> pour l’hexagone régulier (<code>360° ÷ 6 = 60°</code>)."
+        ],
+        [
+          "Quelle est la condition exacte pour que l’expression « (Température &gt; 25 °C) ET (NON Pluie) » soit vraie ?",
+          "Il faut que <code>Température &gt; 25 °C</code> soit vraie <b>et</b> que <code>Pluie</code> soit fausse simultanément (temps chaud et sec)."
+        ],
+        [
+          "Dans la jauge « Si niveau &lt; 20 % Alors Rouge Sinon si niveau ≤ 50 % Alors Orange Sinon Vert », quelle couleur s’affiche pour niveau = 20 % ?",
+          "<b>Orange</b> : car <code>20 &lt; 20</code> est faux, on passe au <code>Sinon si</code> où <code>20 ≤ 50</code> est vrai."
+        ],
+        [
+          "Quelle est la différence entre une boucle « répéter 10 fois » et une boucle « répéter jusqu’à ce que distance &lt; 15 cm » ?",
+          "<code>répéter 10 fois</code> est une <b>boucle bornée</b> (10 tours connus d’avance) ; <code>répéter jusqu’à</code> est une <b>boucle conditionnelle</b> dont l’arrêt dépend de la mesure du capteur."
+        ],
+        [
+          "Un programme demande x, calcule (x + 4) × 3 − 2 et affiche 25. Quel nombre x avait été saisi au départ ?",
+          "On remonte les opérations à l’envers : <code>(25 + 2) ÷ 3 − 4 = 27 ÷ 3 − 4 = 9 − 4 =</code> <b>5</b>."
+        ],
+        [
+          "Qu’appelle-t-on un « bug » en informatique et quel outil papier permet de le localiser dans une boucle ?",
+          "Un <b>bug</b> est une erreur dans le programme ; on le localise en dressant une <b>table de trace</b> qui suit les valeurs des variables et des tests tour par tour."
+        ]
+      ],
+      "glossary": [
+        [
+          "Algorithme",
+          "Suite finie, ordonnée et non ambiguë d’instructions permettant de résoudre un problème ou de piloter un système."
+        ],
+        [
+          "Programme",
+          "Traduction d’une méthode de résolution dans un langage informatique exécutable par une machine ou un microcontrôleur (Scratch, Python)."
+        ],
+        [
+          "Événement",
+          "Fait déclencheur (clic sur le drapeau vert, touche pressée, mise sous tension) qui lance l’exécution d’un script."
+        ],
+        [
+          "Variable",
+          "Espace nommé de la mémoire vive permettant de stocker et de modifier une donnée (score, compteur, mesure) pendant l’exécution."
+        ],
+        [
+          "Affectation",
+          "Opération informatique (« mettre x à … ») consistant à attribuer ou remplacer la valeur stockée dans une case mémoire nommée."
+        ],
+        [
+          "Boucle bornée",
+          "Structure répétitive (« répéter N fois ») dont le nombre exact de tours est fixé d’avance avant son démarrage."
+        ],
+        [
+          "Structure conditionnelle",
+          "Bloc décisionnel (« Si … Alors … Sinon ») qui choisit quelles instructions exécuter selon qu’un test logique est vrai ou faux."
+        ],
+        [
+          "Opérateur booléen",
+          "Connecteur logique (ET, OU, NON) combinant ou inversant des tests vrais ou faux pour former une règle de décision composée."
+        ],
+        [
+          "Table de trace",
+          "Tableau de suivi ligne par ligne notant l’évolution des données tour après tour afin de prédire le résultat d’un script."
+        ],
+        [
+          "Bug",
+          "Défaut de conception ou d’écriture dans un code source provoquant un résultat inexact ou un blocage inattendu."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "structure",
+            "title": "Les 4 piliers d’un programme événementiel",
+            "body": "Déclenché par un <b>événement</b> (drapeau vert, touche, mise sous tension), un programme combine <b>séquence</b> (ordre haut → bas), <b>variables</b> (<code>mettre</code> vs <code>ajouter</code>), <b>boucles</b> et <b>conditions</b>."
+          },
+          {
+            "kind": "rule",
+            "title": "Boucles bornées, conditionnelles, infinies et imbriquées",
+            "body": "<code>répéter N fois</code> (bornée) · <code>répéter jusqu’à &lt;cond&gt;</code> (arrêt dès que <i>cond</i> est vraie) · <code>répéter indéfiniment</code> (veille capteur continue, sans arrêt autonome).<br><b>Boucles imbriquées :</b> <code>A</code> tours externes × <code>B</code> tours internes = <b><code>A × B</code> exécutions</b>."
+          },
+          {
+            "kind": "rule",
+            "title": "Conditions imbriquées et logique booléenne (ET, OU, NON)",
+            "body": "<b><code>ET</code> :</b> vrai seulement si les 2 tests sont vrais. <b><code>OU</code> :</b> vrai dès qu’au moins 1 test est vrai. <b><code>NON</code> :</b> inverse Vrai ↔ Faux.<br>Dans <code>Si … Sinon si … Sinon</code>, seule la <b>première branche vraie</b> est exécutée."
+          },
+          {
+            "kind": "formula",
+            "title": "Polygones réguliers fermés avec le stylo Scratch",
+            "body": "Pour tracer un polygone régulier à <b><code>N</code> côtés</b> de longueur <code>L</code> :<br><code>répéter N fois : [avancer de L pas ; tourner de (360 ÷ N) degrés]</code>.<br>Carré : <b>90°</b> · Triangle équilatéral : <b>120°</b> · Pentagone : <b>72°</b> · Hexagone : <b>60°</b> · Périmètre = <code>N × L</code>."
+          }
+        ],
+        "methods": [
+          {
+            "id": "t_prog:m0",
+            "chapterId": "t_prog",
+            "subjectId": "tech",
+            "ifAsked": "Calculer la valeur finale d’une variable après une boucle",
+            "method": "Dresser une <b>table de trace</b> ligne par ligne (Initialisation, Tour 1, Tour 2, …, Tour N) en distinguant bien <code>ajouter k à x</code> (<code>x + k</code>) et <code>mettre x à x * k</code> (multiplication répétée).",
+            "trap": "Faire 2 × 3 = 6 au lieu de 2 → 4 → 8 → 16 quand on répète 3 fois « x prend la valeur x × 2 »."
+          },
+          {
+            "id": "t_prog:m1",
+            "chapterId": "t_prog",
+            "subjectId": "tech",
+            "ifAsked": "Trouver l’angle de rotation Scratch d’un polygone régulier",
+            "method": "Diviser systématiquement le tour complet <b><code>360°</code> par le nombre de côtés <code>N</code></b> : <code>α = 360° ÷ N</code>, et vérifier le périmètre avec <code>N × L</code>.",
+            "trap": "Écrire 60° (angle intérieur) au lieu de 120° (angle extérieur de déviation) pour un triangle équilatéral."
+          },
+          {
+            "id": "t_prog:m2",
+            "chapterId": "t_prog",
+            "subjectId": "tech",
+            "ifAsked": "Déterminer l’action d’un automatisme avec conditions et ET / OU / NON",
+            "method": "Remplacer chaque capteur par son état réel (Vrai/Faux ou valeur numérique), évaluer d’abord les parenthèses et le <code>NON</code>, puis l’opérateur <code>ET</code> / <code>OU</code>, et tester les seuils dans l’ordre.",
+            "trap": "Confondre « strictement inférieur (&lt;) » et « inférieur ou égal (≤) » lorsque la mesure tombe pile sur le seuil."
+          },
+          {
+            "id": "t_prog:m3",
+            "chapterId": "t_prog",
+            "subjectId": "tech",
+            "ifAsked": "Repérer et corriger un bug dans un programme",
+            "method": "Vérifier successivement : 1) la présence d’un <b>événement déclencheur</b>, 2) l’<b>initialisation</b> des variables avant la boucle, 3) la présence d’une branche <b><code>Sinon</code></b> pour éteindre l’actionneur, 4) les valeurs limites.",
+            "trap": "Oublier d’initialiser le score à 0 au départ, ce qui cumule les points d’une partie à l’autre."
+          }
+        ],
+        "fig": {
+          "$fig": "FLOW",
+          "args": [
+            640,
+            240,
+            [
+              [
+                "I",
+                115,
+                60,
+                "Initialiser les variables",
+                "#2563eb"
+              ],
+              [
+                "B",
+                330,
+                60,
+                "Boucle : répéter / tant que",
+                "#7c3aed"
+              ],
+              [
+                "T",
+                330,
+                175,
+                "Test : Si condition Alors / Sinon",
+                "#ca8a04"
+              ],
+              [
+                "A",
+                540,
+                175,
+                "Actionneur ou mise à jour",
+                "#16a34a"
+              ]
+            ],
+            [
+              [
+                "I",
+                "B"
+              ],
+              [
+                "B",
+                "T"
+              ],
+              [
+                "T",
+                "A"
+              ],
+              [
+                "A",
+                "B",
+                "tour suivant"
+              ]
+            ],
+            {
+              "bw": 165,
+              "bh": 54
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "t_prog:q0",
+          "type": "num",
+          "prompt": "Score = 0. On répète 5 fois « ajouter 3 à score ». Valeur finale ?",
+          "answer": 15,
+          "explanation": "5 × 3 = <b>15</b>.",
+          "tier": 1,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "points": 1
+        },
+        {
+          "id": "t_prog:q1",
+          "type": "qcm",
+          "prompt": "Pour faire tracer un carré à un lutin, on utilise…",
+          "answer": 0,
+          "explanation": "4 côtés, angles de 90°.",
+          "tier": 1,
+          "notionId": "t.4.prog_geom",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "répéter 4 fois : avancer, tourner de 90°",
+            "répéter 3 fois : tourner de 120°",
+            "si… alors",
+            "une variable seule"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q2",
+          "type": "qcm",
+          "prompt": "« Si température &gt; 25 alors allumer le ventilateur » est…",
+          "answer": 0,
+          "explanation": "Condition.",
+          "tier": 1,
+          "notionId": "t.4.prog_cond",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "une structure conditionnelle",
+            "une boucle",
+            "une variable",
+            "un événement"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q3",
+          "type": "num",
+          "prompt": "x = 2. Répéter 3 fois : x prend la valeur x × 2. Valeur finale de x ?",
+          "answer": 16,
+          "explanation": "2 → 4 → 8 → 16.",
+          "tier": 3,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "points": 1
+        },
+        {
+          "id": "t_prog:q4",
+          "type": "qcm",
+          "prompt": "Pour tracer un triangle équilatéral, le lutin tourne à chaque fois de…",
+          "answer": 0,
+          "explanation": "Angle extérieur : 360 ÷ 3.",
+          "tier": 3,
+          "notionId": "t.4.prog_geom",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "120°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q5",
+          "type": "tf",
+          "prompt": "Un programme peut s’exécuter sans événement déclencheur.",
+          "answer": 1,
+          "explanation": "Il faut un événement (drapeau, touche, mise sous tension).",
+          "tier": 2,
+          "notionId": "t.4.prog_cond",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q6",
+          "type": "qcm",
+          "prompt": "Quel bloc permet de mémoriser le nombre de vies d’un jeu ?",
+          "answer": 0,
+          "explanation": "Variable.",
+          "tier": 1,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "Une variable",
+            "Une boucle",
+            "Un capteur",
+            "Un costume"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q7",
+          "type": "num",
+          "prompt": "Répéter 4 fois : (répéter 3 fois : avancer). Combien de fois le lutin avance-t-il ?",
+          "answer": 12,
+          "explanation": "Boucles imbriquées : 4 × 3.",
+          "tier": 4,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "points": 1
+        },
+        {
+          "id": "t_prog:q8",
+          "type": "qcm",
+          "prompt": "Un « bug » est…",
+          "answer": 0,
+          "explanation": "Erreur.",
+          "tier": 1,
+          "notionId": "t.4.prog_cond",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "opts": [
+            "une erreur dans le programme",
+            "un capteur",
+            "une boucle infinie volontaire",
+            "un type de variable"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q9",
+          "type": "num",
+          "prompt": "Un programme : « mettre x à 10 ; répéter 4 fois : enlever 2 à x ». Valeur finale de x ?",
+          "answer": 2,
+          "explanation": "10 − 4 × 2 = <b>2</b>.",
+          "tier": 2,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q10",
+          "type": "qcm",
+          "prompt": "Un thermostat qui allume le chauffage sous 19 °C utilise…",
+          "answer": 0,
+          "explanation": "Si température &lt; 19 alors chauffer.",
+          "tier": 2,
+          "notionId": "t.4.prog_cond",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "une condition (si… alors)",
+            "uniquement une boucle",
+            "une variable sans test",
+            "aucun algorithme"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q11",
+          "type": "num",
+          "prompt": "Pour tracer un hexagone régulier, de combien de degrés le lutin tourne-t-il à chaque sommet ?",
+          "answer": 60,
+          "explanation": "360 ÷ 6 = <b>60°</b>.",
+          "tier": 4,
+          "notionId": "t.4.prog_geom",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "unit": "°",
+          "dstIndices": [
+            4
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q12",
+          "type": "tf",
+          "prompt": "Une boucle « répéter indéfiniment » ne s’arrête jamais d’elle-même.",
+          "answer": 0,
+          "explanation": "Il faut un arrêt extérieur (drapeau rouge, mise hors tension).",
+          "tier": 2,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_prog:q13",
+          "type": "qcm",
+          "prompt": "Dans cet organigramme normalisé, que représente le losange ?",
+          "answer": 0,
+          "explanation": "En algorithmique normalisée, le losange représente toujours un test conditionnel à deux sorties (OUI / NON).",
+          "tier": 1,
+          "notionId": "t.4.prog_var_bcl",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "fig": {
+            "$fig": "ALGO_SYN",
+            "args": [
+              {
+                "cond": "Température < 19 °C ?",
+                "yes": "Allumer chauffage",
+                "no": "Couper chauffage"
+              }
+            ]
+          },
+          "opts": [
+            "Une condition / décision (Oui ou Non)",
+            "Une action simple",
+            "Le début du programme",
+            "Un câble d’alimentation"
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
+        "tech_algo",
+        "scratch_trace",
+        "gloss",
+        "gldef"
+      ],
+      "ngen": 4,
+      "ndst": 4
+    },
+    {
+      "id": "t_res",
+      "subjectId": "tech",
+      "level": "4e",
+      "title": "Réseaux informatiques et Internet",
+      "theme": "Informatique et programmation",
+      "notions": [
+        "t.4.res_topo",
+        "t.4.res_proto",
+        "t.4.res_cyber"
+      ],
+      "defaultNotion": "t.4.res_topo",
+      "tagToNotion": {
+        "Vocabulaire du chapitre": "t.4.res_topo"
+      },
+      "lesson": [
+        {
+          "heading": "1. Architecture matérielle d’un réseau local (LAN) et connexion à Internet (WAN)",
+          "html": "<p>Dans la salle de Technologie du collège, quinze ordinateurs, une imprimante partagée, des tablettes et un serveur pédagogique échangent des fichiers et accèdent à l’ENT grâce à un <b>réseau informatique</b>. On distingue le <b>réseau local (LAN)</b> limité à une salle ou un bâtiment et le <b>réseau étendu mondial Internet (WAN)</b> :</p><table class=\"t\"><thead><tr><th>Équipement réseau</th><th>Échelle et support usuel</th><th>Rôle technique exact</th></tr></thead><tbody><tr><td><b>Switch (commutateur)</b></td><td>Réseau local (LAN) — câbles cuivre RJ45</td><td><b>Relie entre eux les appareils d’un même réseau local</b> et dirige les trames vers le bon poste.</td></tr><tr><td><b>Borne Wi-Fi</b></td><td>Réseau local sans fil — ondes radio</td><td>Connecte les terminaux mobiles (tablettes, portables) au switch du LAN.</td></tr><tr><td><b>Routeur (ou box)</b></td><td>Frontière LAN ↔ Internet — fibre optique</td><td><b>Relie le réseau local à d’autres réseaux comme Internet</b> et achemine les paquets IP.</td></tr><tr><td><b>Serveur</b></td><td>Local ou en <b>data center</b> (24 h/24)</td><td>Fournit des ressources partagées aux clients (pages Web, fichiers, annuaire DNS).</td></tr></tbody></table>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              740,
+              250,
+              [
+                [
+                  "p1",
+                  95,
+                  58,
+                  "Poste élève 192.168.1.10",
+                  "#2563eb"
+                ],
+                [
+                  "p2",
+                  95,
+                  192,
+                  "Imprimante 192.168.1.20",
+                  "#2563eb"
+                ],
+                [
+                  "sw",
+                  295,
+                  125,
+                  "Switch (réseau local LAN)",
+                  "#0891b2"
+                ],
+                [
+                  "rt",
+                  480,
+                  125,
+                  "Routeur / Box (192.168.1.254)",
+                  "#9333ea"
+                ],
+                [
+                  "dn",
+                  650,
+                  58,
+                  "Serveur DNS (nom → IP)",
+                  "#ca8a04"
+                ],
+                [
+                  "wb",
+                  650,
+                  192,
+                  "Serveur Web HTTPS",
+                  "#16a34a"
+                ]
+              ],
+              [
+                [
+                  "p1",
+                  "sw"
+                ],
+                [
+                  "p2",
+                  "sw"
+                ],
+                [
+                  "sw",
+                  "rt"
+                ],
+                [
+                  "rt",
+                  "dn"
+                ],
+                [
+                  "rt",
+                  "wb"
+                ]
+              ],
+              {
+                "bw": 156,
+                "bh": 54
+              }
+            ]
+          },
+          "fig2": {
+            "$fig": "RESEAU",
+            "args": [
+              {
+                "cap": "Architecture réseau : LAN, Switch, Routeur, DNS et Serveur HTTPS"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "2. Codage binaire (bits et octets), adressage IPv4 et calcul de débit",
+          "html": "<p>Sur un réseau, toute donnée circule sous forme de <b>bits</b> (<code>0</code> ou <code>1</code>). Un <b>octet</b> regroupe <b><code>8 bits</code></b> et code <code>2<sup>8</sup> = 256</code> valeurs entières (de <code>0</code> à <code>255</code>) selon les poids de gauche à droite <b><code>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code></b> : par exemple <code>00101101</code><sub>2</sub> vaut <code>32 + 8 + 4 + 1 = 45</code>.</p><div class=\"law\"><b>Règles de l’adresse IPv4 et durée de téléchargement :</b><br>• <b>Adresse IPv4 :</b> identifiant <b>unique sur un même réseau</b> composé de <b>4 octets décimaux compris entre <code>0</code> et <code>255</code></b> séparés par des points (ex. <code>192.168.1.12</code> ; <code>192.168.1.278</code> est invalide car <code>278 &gt; 255</code>). Deux machines d’un même LAN ne peuvent jamais porter la même adresse IP.<br>• <b>Stockage et transfert :</b> <code>1 Go = 1 000 Mo</code> et <code>1 octet = 8 bits</code>, d’où <code>Durée (s) = (Taille en Mo × 8) ÷ Débit (Mbit/s)</code>.</div>",
+          "widget": {
+            "id": "labo_binaire"
+          }
+        },
+        {
+          "heading": "3. Internet vs Web, modèle client-serveur et protocoles DNS / HTTPS",
+          "html": "<p><b>Internet et le Web ne sont pas synonymes :</b> <b>Internet</b> désigne l’infrastructure physique mondiale de réseaux interconnectés (câbles sous-marins en fibre optique, routeurs, protocole TCP/IP), tandis que le <b>Web</b> n’est qu’<b>un service applicatif parmi d’autres</b> circulant sur Internet (pages hypertextes), à côté du courrier électronique, des jeux en ligne ou du streaming.</p><p>Le Web repose sur le modèle <b>client-serveur</b> : votre <b>navigateur Web joue le rôle de client</b> qui interroge un serveur distant. Lorsqu’on saisit <code>https://ent-college.fr</code>, le <b>DNS</b> (annuaire d’Internet) <b>traduit ce nom de domaine en adresse IP</b> numérique pour permettre le routage, puis le <b>« S » de HTTPS</b> établit une <b>connexion chiffrée</b> garantissant la confidentialité des mots de passe transmis.</p>",
+          "fig": {
+            "$fig": "CHAIN",
+            "args": [
+              [
+                "1. Saisie URL dans le navigateur",
+                "2. Requête DNS : nom → adresse IP",
+                "3. Routage des paquets IP (fibre)",
+                "4. Réponse chiffrée HTTPS du serveur"
+              ],
+              {
+                "bw": 162,
+                "h": 92
+              }
+            ]
+          }
+        },
+        {
+          "heading": "4. Cybersécurité, protection des comptes et identité numérique",
+          "html": "<p>Protéger un compte en ligne exige un <b>mot de passe robuste</b> (au moins 12 caractères variés : majuscules, minuscules, chiffres et symboles comme <code>T7#pLm!29qZ</code>, unique par site) complété par la <b>double authentification (2FA)</b>. Il faut se méfier de l’<b>hameçonnage (<i>phishing</i>)</b>, faux courriel ou SMS usurpant l’identité d’une banque ou de l’ENT avec un lien piégé destiné à dérober des identifiants.</p><p>Par ailleurs, une photo ou un commentaire publié sur un réseau social laisse une <b>trace numérique persistante</b> même après suppression (captures d’écran, copies sur serveurs, partages) : la loi impose le respect du <b>droit à l’image</b> (accord préalable des personnes photographiées) et la protection des données personnelles (<b>RGPD</b>).</p>"
+        },
+        {
+          "heading": "5. Matérialité du « cloud », data centers et sobriété numérique",
+          "html": "<p>Les fichiers enregistrés <i>« dans le cloud »</i> ne flottent pas dans un nuage immatériel : ils sont physiquement stockés sur des milliers de disques au sein de <b>data centers</b> (centres de données industriels) alimentés et climatisés 24 h/24.</p><p>Le visionnage massif de <b>vidéos en streaming</b> consomme énormément d’électricité, principalement <b>dans les data centers et les équipements réseaux</b> (routeurs, antennes 4G/5G). La <b>sobriété numérique</b> consiste à conserver ses appareils le plus longtemps possible, privilégier le Wi-Fi/fibre à la 4G, adapter la définition vidéo à la taille de l’écran et nettoyer régulièrement ses stockages distants.</p>"
+        },
+        {
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Réseau de la salle de Technologie) :</b><br><i>Données :</i> Le poste P1 a l’IP <code>192.168.1.10</code> et le routeur <code>192.168.1.254</code>. On connecte une imprimante réseau et P1 télécharge sur <code>https://sciences-college.fr</code> une vidéo de TP de <code>25 Mo</code> à un débit stable de <code>20 Mbit/s</code>.<br><b>1. Choix de l’IP et conversion binaire :</b> On rejette <code>192.168.1.10</code> (déjà prise : conflit d’IP) et <code>192.168.1.280</code> (invalide car <code>280 &gt; 255</code>). On choisit <code>192.168.1.45</code> ; en binaire sur 8 bits, <code>45 = 32 + 8 + 4 + 1 = 00101101</code><sub>2</sub>.<br><b>2. Protocoles mobilisés :</b> Le navigateur (<b>client</b>) passe par le <b>switch</b> puis le <b>routeur</b>, interroge le serveur <b>DNS</b> qui traduit <code>sciences-college.fr</code> en IP, et reçoit la ressource via un tunnel chiffré <b>HTTPS</b>.<br><b>3. Durée de téléchargement :</b> Taille en mégabits = <code>25 × 8 = 200 Mbit</code> ; durée <code>t = 200 ÷ 20 = 10 s</code>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Switch vs Routeur :</b> Le <b>switch</b> relie les machines d’un <b>même LAN</b> ; le <b>routeur (box)</b> relie le LAN à <b>Internet</b>.</li><li><b>Cadenas HTTPS :</b> Il prouve que l’échange est <b>chiffré</b>, mais ne garantit pas l’honnêteté du site (un faux site de <i>phishing</i> peut afficher HTTPS : vérifiez toujours le nom de domaine !).</li><li><b>Calcul de transfert :</b> N’oubliez jamais de multiplier les <code>Mo</code> par <b><code>8</code></b> (<code>1 octet = 8 bits</code>) avant de diviser par des <code>Mbit/s</code>.</li></ul></div>"
+        }
+      ],
+      "keys": [
+        "Le <b>switch (commutateur)</b> relie les machines d’un <b>même réseau local (LAN)</b> ; le <b>routeur (box)</b> relie le réseau local à <b>Internet (WAN)</b>.",
+        "Chaque machine d’un réseau possède une <b>adresse IPv4 unique</b> composée de <b>4 octets</b> compris entre <code>0</code> et <code>255</code> (ex. <code>192.168.1.12</code> ; rappel : <code>1 octet = 8 bits</code>).",
+        "<b>Internet</b> est le réseau physique mondial, tandis que le <b>Web</b> n’est qu’un de ses services (basé sur le modèle <b>client-serveur</b> : le navigateur est le <b>client</b>).",
+        "Le serveur <b>DNS</b> est l’annuaire qui <b>traduit un nom de domaine en adresse IP</b> ; le <b>« S » de HTTPS</b> garantit une connexion <b>chiffrée</b>.",
+        "Pour calculer une durée de téléchargement, on convertit la taille en bits : <code>Durée (s) = (Taille en Mo × 8) ÷ Débit (Mbit/s)</code>.",
+        "Un compte se protège par un <b>mot de passe long, complexe et unique</b> associé à la <b>double authentification (2FA)</b>, et par la méfiance face à l’<b>hameçonnage (phishing)</b>.",
+        "Le « <b>cloud</b> » et le <b>streaming vidéo</b> reposent sur des <b>data centers</b> et des réseaux très énergivores ; toute publication en ligne laisse une <b>trace numérique</b> durable."
+      ],
+      "workedExamples": [
+        {
+          "id": "t_res:ok0",
+          "kind": "worked_example",
+          "chapterId": "t_res",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Exemple résolu — Rédaction attendue au DST (Réseau de la salle de Technologie) :</b><br><i>Données :</i> Le poste P1 a l’IP <code>192.168.1.10</code> et le routeur <code>192.168.1.254</code>. On connecte une imprimante réseau et P1 télécharge sur <code>https://sciences-college.fr</code> une vidéo de TP de <code>25 Mo</code> à un débit stable de <code>20 Mbit/s</code>.<br><b>1. Choix de l’IP et conversion binaire :</b> On rejette <code>192.168.1.10</code> (déjà prise : conflit d’IP) et <code>192.168.1.280</code> (invalide car <code>280 &gt; 255</code>). On choisit <code>192.168.1.45</code> ; en binaire sur 8 bits, <code>45 = 32 + 8 + 4 + 1 = 00101101</code><sub>2</sub>.<br><b>2. Protocoles mobilisés :</b> Le navigateur (<b>client</b>) passe par le <b>switch</b> puis le <b>routeur</b>, interroge le serveur <b>DNS</b> qui traduit <code>sciences-college.fr</code> en IP, et reçoit la ressource via un tunnel chiffré <b>HTTPS</b>.<br><b>3. Durée de téléchargement :</b> Taille en mégabits = <code>25 × 8 = 200 Mbit</code> ; durée <code>t = 200 ÷ 20 = 10 s</code>."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "t_res:warn0",
+          "kind": "pitfall",
+          "chapterId": "t_res",
+          "lessonIndex": 5,
+          "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
+          "html": "<b>Méthode &amp; Pièges classiques au DST :</b><ul><li><b>Switch vs Routeur :</b> Le <b>switch</b> relie les machines d’un <b>même LAN</b> ; le <b>routeur (box)</b> relie le LAN à <b>Internet</b>.</li><li><b>Cadenas HTTPS :</b> Il prouve que l’échange est <b>chiffré</b>, mais ne garantit pas l’honnêteté du site (un faux site de <i>phishing</i> peut afficher HTTPS : vérifiez toujours le nom de domaine !).</li><li><b>Calcul de transfert :</b> N’oubliez jamais de multiplier les <code>Mo</code> par <b><code>8</code></b> (<code>1 octet = 8 bits</code>) avant de diviser par des <code>Mbit/s</code>.</li></ul>"
+        }
+      ],
+      "laws": [
+        {
+          "id": "t_res:law0",
+          "kind": "law",
+          "chapterId": "t_res",
+          "lessonIndex": 1,
+          "heading": "2. Codage binaire (bits et octets), adressage IPv4 et calcul de débit",
+          "html": "<b>Règles de l’adresse IPv4 et durée de téléchargement :</b><br>• <b>Adresse IPv4 :</b> identifiant <b>unique sur un même réseau</b> composé de <b>4 octets décimaux compris entre <code>0</code> et <code>255</code></b> séparés par des points (ex. <code>192.168.1.12</code> ; <code>192.168.1.278</code> est invalide car <code>278 &gt; 255</code>). Deux machines d’un même LAN ne peuvent jamais porter la même adresse IP.<br>• <b>Stockage et transfert :</b> <code>1 Go = 1 000 Mo</code> et <code>1 octet = 8 bits</code>, d’où <code>Durée (s) = (Taille en Mo × 8) ÷ Débit (Mbit/s)</code>.",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [],
+      "flashcards": [
+        [
+          "Quelle est la différence fondamentale de rôle entre un switch (commutateur) et un routeur (box) ?",
+          "Le <b>switch</b> relie entre eux les équipements d’un <b>même réseau local (LAN)</b> ; le <b>routeur</b> relie <b>plusieurs réseaux différents</b> (notamment le LAN à Internet)."
+        ],
+        [
+          "Internet et le Web désignent-ils la même chose ? Justifiez.",
+          "<b>Non :</b> <b>Internet</b> est l’infrastructure mondiale de réseaux interconnectés, tandis que le <b>Web</b> n’est qu’un service particulier d’Internet (pages hypertextes), à côté du mail ou du streaming."
+        ],
+        [
+          "Dans le modèle client-serveur, quel rôle joue le navigateur Web installé sur votre ordinateur ou smartphone ?",
+          "Il joue le rôle de <b>client</b> : il envoie une requête au serveur Web distant pour demander et afficher la page."
+        ],
+        [
+          "À quoi sert exactement le service DNS lorsqu’on saisit une adresse comme « sciences-college.fr » ?",
+          "C’est l’annuaire d’Internet : il <b>traduit le nom de domaine</b> lisible en l’<b>adresse IP</b> numérique du serveur."
+        ],
+        [
+          "Deux ordinateurs connectés à un même réseau local peuvent-ils posséder la même adresse IP ? Quelle est la structure d’une adresse IPv4 valide ?",
+          "<b>Non</b>, chaque adresse IP doit être <b>unique</b> sur un même réseau. Une IPv4 valide comporte <b>4 octets compris entre 0 et 255</b> séparés par des points (ex. <code>192.168.1.12</code>)."
+        ],
+        [
+          "Combien de bits contient 1 octet, et quelle est la valeur décimale de l’octet binaire 00101101 ?",
+          "<code>1 octet = 8 bits</code>. En utilisant les poids <code>128, 64, 32, 16, 8, 4, 2, 1</code> : <code>00101101</code><sub>2</sub> = <code>32 + 8 + 4 + 1 =</code> <b>45</b>."
+        ],
+        [
+          "Convertissez l’entier décimal 75 en écriture binaire sur un octet (8 bits).",
+          "<code>75 = 64 + 8 + 2 + 1</code>, soit <b><code>01001011</code></b> sur 8 bits."
+        ],
+        [
+          "Combien de temps faut-il pour télécharger un fichier de 25 Mo sur une connexion de débit constant 20 Mbit/s ?",
+          "Taille en mégabits : <code>25 × 8 = 200 Mbit</code>. Durée : <code>200 ÷ 20 =</code> <b>10 secondes</b>."
+        ],
+        [
+          "Que garantit le « S » du protocole HTTPS (cadenas), et que ne garantit-il PAS ?",
+          "Il garantit que les échanges entre le navigateur et le serveur sont <b>chiffrés</b> (confidentialité), mais il <b>ne garantit pas</b> que l’auteur du site est honnête (un site de phishing peut être en HTTPS)."
+        ],
+        [
+          "Quelles sont les deux mesures complémentaires qui protègent le mieux un compte numérique contre le piratage ?",
+          "Un <b>mot de passe long (≥ 12 caractères), varié et unique</b> par site, associé à la <b>double authentification (2FA)</b>."
+        ],
+        [
+          "En quoi consiste une attaque par hameçonnage (phishing) et quel réflexe adopter ?",
+          "C’est un <b>faux message (mail, SMS)</b> usurpant l’identité d’un service officiel pour voler des identifiants. Il ne faut jamais cliquer sur le lien suspect ni communiquer son mot de passe."
+        ],
+        [
+          "Où sont réellement stockées les données placées « dans le cloud », et où le streaming vidéo consomme-t-il le plus d’énergie ?",
+          "Dans des <b>data centers</b> (centres de données remplis de serveurs refroidis 24 h/24). Le streaming consomme surtout de l’énergie <b>dans les data centers et les équipements réseaux</b>."
+        ],
+        [
+          "Pourquoi dit-on qu’une photo publiée sur un réseau social laisse une trace numérique persistante même après sa suppression ?",
+          "Parce qu’elle a pu être copiée, partagée, indexée par des serveurs ou enregistrée par capture d’écran dès sa mise en ligne."
+        ]
+      ],
+      "glossary": [
+        [
+          "Commutateur",
+          "Équipement d’interconnexion (switch) qui relie par câbles RJ45 les ordinateurs et imprimantes appartenant à un même groupe local (LAN)."
+        ],
+        [
+          "Routeur",
+          "Appareil passerelle (comme la box d’un foyer) qui interconnecte plusieurs réseaux distincts et dirige les paquets de données vers Internet."
+        ],
+        [
+          "Adresse IP",
+          "Identifiant numérique unique sur un réseau attribué à chaque machine (formé en version 4 de quatre octets compris entre 0 et 255 séparés par des points)."
+        ],
+        [
+          "Octet",
+          "Unité informatique composée de 8 bits (0 ou 1) permettant de coder 256 valeurs entières (de 0 à 255) et de mesurer le poids des fichiers."
+        ],
+        [
+          "Serveur",
+          "Ordinateur connecté en permanence qui héberge des ressources et répond aux requêtes envoyées par les logiciels clients (pages Web, fichiers, courriels)."
+        ],
+        [
+          "DNS",
+          "Annuaire automatique d’Internet qui traduit un nom de domaine lisible par l’humain (ex. ent-college.fr) en son identifiant numérique réseau."
+        ],
+        [
+          "Protocole",
+          "Ensemble normalisé de règles et de formats permettant à des machines différentes de dialoguer et de se comprendre sur un réseau (ex. TCP, IP, HTTP)."
+        ],
+        [
+          "HTTPS",
+          "Version sécurisée de l’échange de pages Web qui chiffre les données transmises entre le navigateur et le site distant afin d’en garantir la confidentialité."
+        ],
+        [
+          "Hameçonnage",
+          "Technique de fraude en ligne (phishing) utilisant un faux message imitant un organisme connu pour dérober des mots de passe ou numéros bancaires."
+        ],
+        [
+          "Data center",
+          "Bâtiment industriel sécurisé regroupant des milliers de machines de stockage et de calcul refroidies en continu qui hébergent réellement le cloud."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "structure",
+            "title": "Équipements réseau : Switch (LAN) vs Routeur (WAN)",
+            "body": "<b>Switch (commutateur) :</b> relie les machines d’un <b>même réseau local (LAN)</b>. <b>Routeur (box) :</b> interconnecte <b>plusieurs réseaux différents</b> (LAN ↔ Internet). <b>Serveur / Data center :</b> héberge physiquement les données et services (y compris le « cloud »)."
+          },
+          {
+            "kind": "formula",
+            "title": "Octet binaire, adresse IPv4 et durée de téléchargement",
+            "body": "<code>1 octet = 8 bits</code> (poids <code>128, 64, 32, 16, 8, 4, 2, 1</code> → valeurs de <code>0</code> à <code>255</code>).<br><b>Adresse IPv4 :</b> 4 octets <code>0..255</code> séparés par des points (ex. <code>192.168.1.12</code>), <b>unique</b> sur un réseau.<br><b>Téléchargement :</b> <code>t (s) = (Taille en Mo × 8) ÷ Débit (Mbit/s)</code>."
+          },
+          {
+            "kind": "rule",
+            "title": "Internet ≠ Web et protocoles Client / DNS / HTTPS",
+            "body": "<b>Internet</b> = infrastructure mondiale ; <b>Web</b> = service des pages hypertextes (navigateur = <b>client</b>, hébergeur = <b>serveur</b>).<br><b>DNS :</b> traduit le nom de domaine en adresse IP. <b>HTTPS :</b> chiffre les échanges (confidentialité)."
+          },
+          {
+            "kind": "repere",
+            "title": "Cybersécurité et sobriété numérique",
+            "body": "Mot de passe <b>long (≥ 12 car.), varié et unique</b> + <b>double authentification (2FA)</b> ; vigilance face au <b>phishing</b> ; persistance des <b>traces numériques</b> ; réduction de l’empreinte énergétique des <b>data centers</b> et réseaux (streaming vidéo, durée de vie des terminaux)."
+          }
+        ],
+        "methods": [
+          {
+            "id": "t_res:m0",
+            "chapterId": "t_res",
+            "subjectId": "tech",
+            "ifAsked": "Vérifier si une adresse IPv4 est valide et sans conflit",
+            "method": "Contrôler qu’elle comporte exactement <b>4 nombres entiers séparés par 3 points</b>, que chacun vérifie <code>0 ≤ octet ≤ 255</code>, et qu’aucune autre machine du même réseau local ne la possède déjà.",
+            "trap": "Valider une adresse contenant un nombre supérieur à 255 (comme 192.168.1.278) ou donner la même IP à deux postes."
+          },
+          {
+            "id": "t_res:m1",
+            "chapterId": "t_res",
+            "subjectId": "tech",
+            "ifAsked": "Convertir un octet entre binaire (8 bits) et décimal",
+            "method": "Aligner les 8 bits sous le tableau des puissances de 2 (<code>128, 64, 32, 16, 8, 4, 2, 1</code>) et additionner uniquement les poids où figure un <code>1</code> (ou décomposer de gauche à droite pour l’inverse).",
+            "trap": "Oublier le poids 1 tout à droite ou confondre la position des bits avec une multiplication par 2."
+          },
+          {
+            "id": "t_res:m2",
+            "chapterId": "t_res",
+            "subjectId": "tech",
+            "ifAsked": "Expliquer ce qui se passe quand on tape l’URL d’un site Web",
+            "method": "Citer dans l’ordre : 1) le <b>navigateur client</b> interroge le <b>serveur DNS</b> pour obtenir l’<b>adresse IP</b> du nom de domaine, 2) le <b>routeur</b> achemine les paquets IP sur Internet, 3) le <b>serveur Web</b> répond via une connexion chiffrée <b>HTTPS</b>.",
+            "trap": "Croire que le DNS bloque les virus ou que le switch connecte directement à Internet sans routeur."
+          },
+          {
+            "id": "t_res:m3",
+            "chapterId": "t_res",
+            "subjectId": "tech",
+            "ifAsked": "Calculer un temps de téléchargement ou une capacité de stockage",
+            "method": "Pour le stockage, convertir dans la même unité (<code>1 Go = 1 000 Mo</code>) puis diviser. Pour un téléchargement, convertir d’abord les mégaoctets en mégabits (<b><code>× 8</code></b>) avant de diviser par le débit en <code>Mbit/s</code>.",
+            "trap": "Diviser directement des Mo par des Mbit/s sans multiplier par 8 bits par octet."
+          }
+        ],
+        "fig": {
+          "$fig": "BARS",
+          "args": [
+            [
+              [
+                "128",
+                128
+              ],
+              [
+                "64",
+                64
+              ],
+              [
+                "32",
+                32
+              ],
+              [
+                "16",
+                16
+              ],
+              [
+                "8",
+                8
+              ],
+              [
+                "4",
+                4
+              ],
+              [
+                "2",
+                2
+              ],
+              [
+                "1",
+                1
+              ]
+            ],
+            {
+              "t": "Poids des 8 bits d’un octet IPv4 (somme max = 255)"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "t_res:q0",
+          "type": "qcm",
+          "prompt": "Quel appareil relie un réseau local à Internet ?",
+          "answer": 0,
+          "explanation": "Routeur.",
+          "tier": 1,
+          "notionId": "t.4.res_topo",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "Le routeur (box)",
+            "Le switch",
+            "L’imprimante",
+            "Le câble HDMI"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q1",
+          "type": "tf",
+          "prompt": "Internet et le Web sont la même chose.",
+          "answer": 1,
+          "explanation": "Le Web est un service d’Internet.",
+          "tier": 2,
+          "notionId": "t.4.res_proto",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q2",
+          "type": "qcm",
+          "prompt": "Le DNS sert à…",
+          "answer": 0,
+          "explanation": "Annuaire d’Internet.",
+          "tier": 2,
+          "notionId": "t.4.res_proto",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "traduire un nom de domaine en adresse IP",
+            "protéger contre les virus",
+            "accélérer le Wi-Fi",
+            "stocker les vidéos"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q3",
+          "type": "qcm",
+          "prompt": "Le navigateur web joue le rôle de…",
+          "answer": 0,
+          "explanation": "Client.",
+          "tier": 2,
+          "notionId": "t.4.res_proto",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "client",
+            "serveur",
+            "routeur",
+            "switch"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q4",
+          "type": "qcm",
+          "prompt": "Que garantit le « S » de HTTPS ?",
+          "answer": 0,
+          "explanation": "Sécurisé.",
+          "tier": 2,
+          "notionId": "t.4.res_proto",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "Une connexion chiffrée",
+            "Un site plus rapide",
+            "Un site gratuit",
+            "Un site sans publicité"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q5",
+          "type": "qcm",
+          "prompt": "Quel mot de passe est le plus robuste ?",
+          "answer": 0,
+          "explanation": "Long, varié, imprévisible.",
+          "tier": 1,
+          "notionId": "t.4.res_cyber",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "T7#pLm!29qZ",
+            "123456",
+            "motdepasse",
+            "prenom2012"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q6",
+          "type": "tf",
+          "prompt": "Deux machines d’un même réseau peuvent avoir la même adresse IP.",
+          "answer": 1,
+          "explanation": "Adresse unique.",
+          "tier": 3,
+          "notionId": "t.4.res_proto",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q7",
+          "type": "qcm",
+          "prompt": "Un switch permet de…",
+          "answer": 0,
+          "explanation": "Réseau local.",
+          "tier": 2,
+          "notionId": "t.4.res_topo",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "relier les ordinateurs d’un même réseau local",
+            "relier deux réseaux différents",
+            "traduire les noms de domaine",
+            "héberger un site"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q8",
+          "type": "qcm",
+          "prompt": "Où sont stockées les données « dans le cloud » ?",
+          "answer": 0,
+          "explanation": "Serveurs bien réels, consommateurs d’énergie.",
+          "tier": 1,
+          "notionId": "t.4.res_topo",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "opts": [
+            "Dans des data centers",
+            "Dans les nuages",
+            "Dans la box uniquement",
+            "Nulle part"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q9",
+          "type": "qcm",
+          "prompt": "Que signifie « hameçonnage » (phishing) ?",
+          "answer": 0,
+          "explanation": "Ne jamais donner son mot de passe par email.",
+          "tier": 1,
+          "notionId": "t.4.res_cyber",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Un faux message qui cherche à voler des identifiants",
+            "Un virus qui détruit le disque",
+            "Une panne de réseau",
+            "Un réseau de pêcheurs"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q10",
+          "type": "qcm",
+          "prompt": "Quelle pratique protège le mieux un compte ?",
+          "answer": 0,
+          "explanation": "Unicité + double facteur.",
+          "tier": 2,
+          "notionId": "t.4.res_cyber",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Un mot de passe long et unique + la double authentification",
+            "Le même mot de passe partout",
+            "Son prénom et sa date de naissance",
+            "Noter le mot de passe sur le bureau"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q11",
+          "type": "qcm",
+          "prompt": "Visionner des vidéos en streaming consomme de l’énergie surtout…",
+          "answer": 0,
+          "explanation": "Le numérique a une empreinte environnementale.",
+          "tier": 4,
+          "notionId": "t.4.res_cyber",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "dans les data centers et les réseaux",
+            "seulement dans la box",
+            "nulle part",
+            "dans les satellites uniquement"
+          ],
+          "points": 1
+        },
+        {
+          "id": "t_res:q12",
+          "type": "tf",
+          "prompt": "Une photo publiée sur un réseau social peut rester en ligne même après sa suppression.",
+          "answer": 0,
+          "explanation": "Captures, copies, archives : la trace numérique persiste.",
+          "tier": 2,
+          "notionId": "t.4.res_cyber",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
+        "tech_bin",
+        "gloss",
+        "gldef"
+      ],
+      "ngen": 4,
+      "ndst": 4
+    }
+  ]
+}

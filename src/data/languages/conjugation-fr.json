@@ -1,0 +1,1823 @@
+{
+  "tenses": [
+    {
+      "id": "present",
+      "label": "Présent de l'indicatif",
+      "group": "Indicatif (simple)",
+      "description": "Action actuelle, vérité générale, habitude ou narration vive."
+    },
+    {
+      "id": "imparfait",
+      "label": "Imparfait",
+      "group": "Indicatif (simple)",
+      "description": "Description, habitude ou arrière-plan d'un récit au passé."
+    },
+    {
+      "id": "futur",
+      "label": "Futur simple",
+      "group": "Indicatif (simple)",
+      "description": "Action à venir, prévision ou ordre atténué."
+    },
+    {
+      "id": "passe_compose",
+      "label": "Passé composé",
+      "group": "Indicatif (composé)",
+      "description": "Action passée achevée ou antérieure au présent."
+    },
+    {
+      "id": "plus_que_parfait",
+      "label": "Plus-que-parfait",
+      "group": "Indicatif (composé)",
+      "description": "Action antérieure à une autre action passée."
+    },
+    {
+      "id": "passe_simple",
+      "label": "Passé simple",
+      "group": "Indicatif (simple)",
+      "description": "Action ponctuelle, soudaine ou de premier plan dans le récit littéraire."
+    },
+    {
+      "id": "futur_anterieur",
+      "label": "Futur antérieur",
+      "group": "Indicatif (composé)",
+      "description": "Action future achevée avant une autre action future."
+    },
+    {
+      "id": "conditionnel",
+      "label": "Conditionnel présent",
+      "group": "Conditionnel",
+      "description": "Hypothèse, politesse/atténuation ou futur dans le passé."
+    },
+    {
+      "id": "conditionnel_passe",
+      "label": "Conditionnel passé",
+      "group": "Conditionnel",
+      "description": "Regret, reproche, fait incertain ou irréel du passé."
+    },
+    {
+      "id": "subjonctif",
+      "label": "Subjonctif présent",
+      "group": "Subjonctif",
+      "description": "Souhait, doute, obligation, sentiment ou but (après que)."
+    },
+    {
+      "id": "imperatif",
+      "label": "Impératif présent",
+      "group": "Impératif",
+      "description": "Ordre, conseil ou défense (3 personnes : tu, nous, vous, sans pronom sujet)."
+    }
+  ],
+  "verbs": [
+    {
+      "id": "parler",
+      "inf": "parler",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "parlé"
+    },
+    {
+      "id": "aimer",
+      "inf": "aimer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "aimé"
+    },
+    {
+      "id": "chanter",
+      "inf": "chanter",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "chanté"
+    },
+    {
+      "id": "jouer",
+      "inf": "jouer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "joué"
+    },
+    {
+      "id": "regarder",
+      "inf": "regarder",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "regardé"
+    },
+    {
+      "id": "travailler",
+      "inf": "travailler",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "travaillé"
+    },
+    {
+      "id": "manger",
+      "inf": "manger",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "stemRule": "ger",
+      "pp": "mangé"
+    },
+    {
+      "id": "commencer",
+      "inf": "commencer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "stemRule": "cer",
+      "pp": "commencé"
+    },
+    {
+      "id": "marcher",
+      "inf": "marcher",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "marché"
+    },
+    {
+      "id": "ecouter",
+      "inf": "écouter",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "écouté"
+    },
+    {
+      "id": "arriver",
+      "inf": "arriver",
+      "group": 1,
+      "aux": "être",
+      "level": "6e",
+      "pp": "arrivé"
+    },
+    {
+      "id": "entrer",
+      "inf": "entrer",
+      "group": 1,
+      "aux": "être",
+      "level": "6e",
+      "pp": "entré"
+    },
+    {
+      "id": "tomber",
+      "inf": "tomber",
+      "group": 1,
+      "aux": "être",
+      "level": "6e",
+      "pp": "tombé"
+    },
+    {
+      "id": "rester",
+      "inf": "rester",
+      "group": 1,
+      "aux": "être",
+      "level": "6e",
+      "pp": "resté"
+    },
+    {
+      "id": "donner",
+      "inf": "donner",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "donné"
+    },
+    {
+      "id": "penser",
+      "inf": "penser",
+      "group": 1,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "pensé"
+    },
+    {
+      "id": "finir",
+      "inf": "finir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "fini"
+    },
+    {
+      "id": "choisir",
+      "inf": "choisir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "choisi"
+    },
+    {
+      "id": "reussir",
+      "inf": "réussir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "réussi"
+    },
+    {
+      "id": "grandir",
+      "inf": "grandir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "grandi"
+    },
+    {
+      "id": "reflechir",
+      "inf": "réfléchir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "réfléchi"
+    },
+    {
+      "id": "obeir",
+      "inf": "obéir",
+      "group": 2,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "obéi"
+    },
+    {
+      "id": "etre",
+      "inf": "être",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "été",
+      "pres": [
+        "suis",
+        "es",
+        "est",
+        "sommes",
+        "êtes",
+        "sont"
+      ],
+      "impStem": "ét",
+      "futStem": "ser",
+      "ps": [
+        "f",
+        "u"
+      ],
+      "subj": [
+        "sois",
+        "sois",
+        "soit",
+        "soyons",
+        "soyez",
+        "soient"
+      ],
+      "imper": [
+        "sois",
+        "soyons",
+        "soyez"
+      ]
+    },
+    {
+      "id": "avoir",
+      "inf": "avoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "eu",
+      "pres": [
+        "ai",
+        "as",
+        "a",
+        "avons",
+        "avez",
+        "ont"
+      ],
+      "futStem": "aur",
+      "ps": [
+        "e",
+        "u"
+      ],
+      "subj": [
+        "aie",
+        "aies",
+        "ait",
+        "ayons",
+        "ayez",
+        "aient"
+      ],
+      "imper": [
+        "aie",
+        "ayons",
+        "ayez"
+      ]
+    },
+    {
+      "id": "aller",
+      "inf": "aller",
+      "group": 3,
+      "aux": "être",
+      "level": "6e",
+      "pp": "allé",
+      "pres": [
+        "vais",
+        "vas",
+        "va",
+        "allons",
+        "allez",
+        "vont"
+      ],
+      "futStem": "ir",
+      "ps": [
+        "all",
+        "a"
+      ],
+      "subj": [
+        "aille",
+        "ailles",
+        "aille",
+        "allions",
+        "alliez",
+        "aillent"
+      ],
+      "imper": [
+        "va",
+        "allons",
+        "allez"
+      ]
+    },
+    {
+      "id": "faire",
+      "inf": "faire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "fait",
+      "pres": [
+        "fais",
+        "fais",
+        "fait",
+        "faisons",
+        "faites",
+        "font"
+      ],
+      "futStem": "fer",
+      "ps": [
+        "f",
+        "i"
+      ],
+      "subj": [
+        "fasse",
+        "fasses",
+        "fasse",
+        "fassions",
+        "fassiez",
+        "fassent"
+      ],
+      "imper": [
+        "fais",
+        "faisons",
+        "faites"
+      ]
+    },
+    {
+      "id": "dire",
+      "inf": "dire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "dit",
+      "pres": [
+        "dis",
+        "dis",
+        "dit",
+        "disons",
+        "dites",
+        "disent"
+      ],
+      "futStem": "dir",
+      "ps": [
+        "d",
+        "i"
+      ],
+      "imper": [
+        "dis",
+        "disons",
+        "dites"
+      ]
+    },
+    {
+      "id": "venir",
+      "inf": "venir",
+      "group": 3,
+      "aux": "être",
+      "level": "6e",
+      "pp": "venu",
+      "pres": [
+        "viens",
+        "viens",
+        "vient",
+        "venons",
+        "venez",
+        "viennent"
+      ],
+      "futStem": "viendr",
+      "ps": [
+        "v",
+        "in"
+      ]
+    },
+    {
+      "id": "pouvoir",
+      "inf": "pouvoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "pu",
+      "pres": [
+        "peux",
+        "peux",
+        "peut",
+        "pouvons",
+        "pouvez",
+        "peuvent"
+      ],
+      "futStem": "pourr",
+      "ps": [
+        "p",
+        "u"
+      ],
+      "subj": [
+        "puisse",
+        "puisses",
+        "puisse",
+        "puissions",
+        "puissiez",
+        "puissent"
+      ],
+      "imper": null
+    },
+    {
+      "id": "vouloir",
+      "inf": "vouloir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "voulu",
+      "pres": [
+        "veux",
+        "veux",
+        "veut",
+        "voulons",
+        "voulez",
+        "veulent"
+      ],
+      "futStem": "voudr",
+      "ps": [
+        "voul",
+        "u"
+      ],
+      "subj": [
+        "veuille",
+        "veuilles",
+        "veuille",
+        "voulions",
+        "vouliez",
+        "veuillent"
+      ],
+      "imper": [
+        "veuille",
+        "veuillons",
+        "veuillez"
+      ]
+    },
+    {
+      "id": "prendre",
+      "inf": "prendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "pris",
+      "pres": [
+        "prends",
+        "prends",
+        "prend",
+        "prenons",
+        "prenez",
+        "prennent"
+      ],
+      "futStem": "prendr",
+      "ps": [
+        "pr",
+        "i"
+      ]
+    },
+    {
+      "id": "voir",
+      "inf": "voir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "vu",
+      "pres": [
+        "vois",
+        "vois",
+        "voit",
+        "voyons",
+        "voyez",
+        "voient"
+      ],
+      "futStem": "verr",
+      "ps": [
+        "v",
+        "i"
+      ]
+    },
+    {
+      "id": "savoir",
+      "inf": "savoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "su",
+      "pres": [
+        "sais",
+        "sais",
+        "sait",
+        "savons",
+        "savez",
+        "savent"
+      ],
+      "futStem": "saur",
+      "ps": [
+        "s",
+        "u"
+      ],
+      "subj": [
+        "sache",
+        "saches",
+        "sache",
+        "sachions",
+        "sachiez",
+        "sachent"
+      ],
+      "imper": [
+        "sache",
+        "sachons",
+        "sachez"
+      ]
+    },
+    {
+      "id": "devoir",
+      "inf": "devoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "dû",
+      "pres": [
+        "dois",
+        "dois",
+        "doit",
+        "devons",
+        "devez",
+        "doivent"
+      ],
+      "futStem": "devr",
+      "ps": [
+        "d",
+        "u"
+      ]
+    },
+    {
+      "id": "mettre",
+      "inf": "mettre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "mis",
+      "pres": [
+        "mets",
+        "mets",
+        "met",
+        "mettons",
+        "mettez",
+        "mettent"
+      ],
+      "futStem": "mettr",
+      "ps": [
+        "m",
+        "i"
+      ]
+    },
+    {
+      "id": "partir",
+      "inf": "partir",
+      "group": 3,
+      "aux": "être",
+      "level": "5e",
+      "pp": "parti",
+      "pres": [
+        "pars",
+        "pars",
+        "part",
+        "partons",
+        "partez",
+        "partent"
+      ],
+      "futStem": "partir",
+      "ps": [
+        "part",
+        "i"
+      ]
+    },
+    {
+      "id": "appeler",
+      "inf": "appeler",
+      "group": 1,
+      "aux": "avoir",
+      "level": "5e",
+      "stemRule": "eler_double",
+      "pp": "appelé",
+      "pres": [
+        "appelle",
+        "appelles",
+        "appelle",
+        "appelons",
+        "appelez",
+        "appellent"
+      ],
+      "futStem": "appeller"
+    },
+    {
+      "id": "jeter",
+      "inf": "jeter",
+      "group": 1,
+      "aux": "avoir",
+      "level": "5e",
+      "stemRule": "eter_double",
+      "pp": "jeté",
+      "pres": [
+        "jette",
+        "jettes",
+        "jette",
+        "jetons",
+        "jetez",
+        "jettent"
+      ],
+      "futStem": "jetter"
+    },
+    {
+      "id": "envoyer",
+      "inf": "envoyer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "4e",
+      "stemRule": "oyer",
+      "pp": "envoyé",
+      "pres": [
+        "envoie",
+        "envoies",
+        "envoie",
+        "envoyons",
+        "envoyez",
+        "envoient"
+      ],
+      "futStem": "enverr"
+    },
+    {
+      "id": "payer",
+      "inf": "payer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "4e",
+      "stemRule": "ayer",
+      "pp": "payé",
+      "pres": [
+        "paie",
+        "paies",
+        "paie",
+        "payons",
+        "payez",
+        "paient"
+      ],
+      "futStem": "paier"
+    },
+    {
+      "id": "preferer",
+      "inf": "préférer",
+      "group": 1,
+      "aux": "avoir",
+      "level": "5e",
+      "stemRule": "e_acute_grave",
+      "pp": "préféré",
+      "pres": [
+        "préfère",
+        "préfères",
+        "préfère",
+        "préférons",
+        "préférez",
+        "préfèrent"
+      ],
+      "futStem": "préférer"
+    },
+    {
+      "id": "se_lever",
+      "inf": "se lever",
+      "group": 1,
+      "aux": "être",
+      "pronominal": true,
+      "level": "5e",
+      "stemRule": "e_grave",
+      "pp": "levé",
+      "pres": [
+        "lève",
+        "lèves",
+        "lève",
+        "levons",
+        "levez",
+        "lèvent"
+      ],
+      "futStem": "lèver"
+    },
+    {
+      "id": "hurler",
+      "inf": "hurler",
+      "group": 1,
+      "aux": "avoir",
+      "aspiratedH": true,
+      "level": "5e",
+      "pp": "hurlé"
+    },
+    {
+      "id": "hair",
+      "inf": "haïr",
+      "group": 2,
+      "aux": "avoir",
+      "aspiratedH": true,
+      "level": "4e",
+      "stemRule": "hair_trema",
+      "pp": "haï",
+      "pres": [
+        "hais",
+        "hais",
+        "hait",
+        "haïssons",
+        "haïssez",
+        "haïssent"
+      ],
+      "ps": [
+        "haïs",
+        "haïs",
+        "haït",
+        "haïmes",
+        "haïtes",
+        "haïrent"
+      ]
+    },
+    {
+      "id": "courir",
+      "inf": "courir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "couru",
+      "pres": [
+        "cours",
+        "cours",
+        "court",
+        "courons",
+        "courez",
+        "courent"
+      ],
+      "futStem": "courr",
+      "ps": [
+        "cour",
+        "u"
+      ]
+    },
+    {
+      "id": "mourir",
+      "inf": "mourir",
+      "group": 3,
+      "aux": "être",
+      "level": "4e",
+      "pp": "mort",
+      "pres": [
+        "meurs",
+        "meurs",
+        "meurt",
+        "mourons",
+        "mourez",
+        "meurent"
+      ],
+      "futStem": "mourr",
+      "ps": [
+        "mour",
+        "u"
+      ]
+    },
+    {
+      "id": "ouvrir",
+      "inf": "ouvrir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "ouvert",
+      "pres": [
+        "ouvre",
+        "ouvres",
+        "ouvre",
+        "ouvrons",
+        "ouvrez",
+        "ouvrent"
+      ],
+      "futStem": "ouvrir",
+      "ps": [
+        "ouvr",
+        "i"
+      ],
+      "imper": [
+        "ouvre",
+        "ouvrons",
+        "ouvrez"
+      ]
+    },
+    {
+      "id": "tenir",
+      "inf": "tenir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "tenu",
+      "pres": [
+        "tiens",
+        "tiens",
+        "tient",
+        "tenons",
+        "tenez",
+        "tiennent"
+      ],
+      "futStem": "tiendr",
+      "ps": [
+        "t",
+        "in"
+      ]
+    },
+    {
+      "id": "recevoir",
+      "inf": "recevoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "reçu",
+      "pres": [
+        "reçois",
+        "reçois",
+        "reçoit",
+        "recevons",
+        "recevez",
+        "reçoivent"
+      ],
+      "futStem": "recevr",
+      "ps": [
+        "reç",
+        "u"
+      ]
+    },
+    {
+      "id": "boire",
+      "inf": "boire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "bu",
+      "pres": [
+        "bois",
+        "bois",
+        "boit",
+        "buvons",
+        "buvez",
+        "boivent"
+      ],
+      "futStem": "boir",
+      "ps": [
+        "b",
+        "u"
+      ]
+    },
+    {
+      "id": "croire",
+      "inf": "croire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "cru",
+      "pres": [
+        "crois",
+        "crois",
+        "croit",
+        "croyons",
+        "croyez",
+        "croient"
+      ],
+      "futStem": "croir",
+      "ps": [
+        "cr",
+        "u"
+      ]
+    },
+    {
+      "id": "lire",
+      "inf": "lire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "lu",
+      "pres": [
+        "lis",
+        "lis",
+        "lit",
+        "lisons",
+        "lisez",
+        "lisent"
+      ],
+      "futStem": "lir",
+      "ps": [
+        "l",
+        "u"
+      ]
+    },
+    {
+      "id": "ecrire",
+      "inf": "écrire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "écrit",
+      "pres": [
+        "écris",
+        "écris",
+        "écrit",
+        "écrivons",
+        "écrivez",
+        "écrivent"
+      ],
+      "futStem": "écrir",
+      "ps": [
+        "écriv",
+        "i"
+      ]
+    },
+    {
+      "id": "connaitre",
+      "inf": "connaître",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "connu",
+      "pres": [
+        "connais",
+        "connais",
+        "connaît",
+        "connaissons",
+        "connaissez",
+        "connaissent"
+      ],
+      "futStem": "connaîtr",
+      "ps": [
+        "conn",
+        "u"
+      ]
+    },
+    {
+      "id": "suivre",
+      "inf": "suivre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "suivi",
+      "pres": [
+        "suis",
+        "suis",
+        "suit",
+        "suivons",
+        "suivez",
+        "suivent"
+      ],
+      "futStem": "suivr",
+      "ps": [
+        "suiv",
+        "i"
+      ]
+    },
+    {
+      "id": "vivre",
+      "inf": "vivre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "vécu",
+      "pres": [
+        "vis",
+        "vis",
+        "vit",
+        "vivons",
+        "vivez",
+        "vivent"
+      ],
+      "futStem": "vivr",
+      "ps": [
+        "véc",
+        "u"
+      ]
+    },
+    {
+      "id": "craindre",
+      "inf": "craindre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "3e",
+      "pp": "craint",
+      "pres": [
+        "crains",
+        "crains",
+        "craint",
+        "craignons",
+        "craignez",
+        "craignent"
+      ],
+      "futStem": "craindr",
+      "ps": [
+        "craign",
+        "i"
+      ]
+    },
+    {
+      "id": "peindre",
+      "inf": "peindre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "3e",
+      "pp": "peint",
+      "pres": [
+        "peins",
+        "peins",
+        "peint",
+        "peignons",
+        "peignez",
+        "peignent"
+      ],
+      "futStem": "peindr",
+      "ps": [
+        "peign",
+        "i"
+      ]
+    },
+    {
+      "id": "resoudre",
+      "inf": "résoudre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "3e",
+      "pp": "résolu",
+      "pres": [
+        "résous",
+        "résous",
+        "résout",
+        "résolvons",
+        "résolvez",
+        "résolvent"
+      ],
+      "futStem": "résoudr",
+      "ps": [
+        "résol",
+        "u"
+      ]
+    },
+    {
+      "id": "s_asseoir",
+      "inf": "s'asseoir",
+      "group": 3,
+      "aux": "être",
+      "pronominal": true,
+      "level": "3e",
+      "pp": "assis",
+      "pres": [
+        "assieds",
+        "assieds",
+        "assied",
+        "asseyons",
+        "asseyez",
+        "asseyent"
+      ],
+      "impStem": "assey",
+      "futStem": "assiér",
+      "ps": [
+        "ass",
+        "i"
+      ],
+      "imper": [
+        "assieds-toi",
+        "asseyons-nous",
+        "asseyez-vous"
+      ]
+    }
+  ],
+  "memos": [
+    {
+      "id": "fr_memo_groupes",
+      "title": "Les trois groupes de verbes",
+      "content": "<table class=\"t\"><tr><th>Groupe</th><th>Reconnaître</th><th>Exemples</th></tr><tr><td>1<sup>er</sup></td><td>infinitif en <b>-er</b> (sauf aller)</td><td>chanter, manger</td></tr><tr><td>2<sup>e</sup></td><td>infinitif en <b>-ir</b> et <b>-issons</b> au présent avec nous</td><td>finir → nous finissons</td></tr><tr><td>3<sup>e</sup></td><td>tous les autres</td><td>aller, faire, prendre, partir (nous partons)</td></tr></table>"
+    },
+    {
+      "id": "fr_memo_valeurs",
+      "title": "Valeurs des temps du récit",
+      "content": "<ul><li><b>Passé simple</b> : actions de premier plan, ponctuelles, qui font avancer le récit.</li><li><b>Imparfait</b> : arrière-plan (description, habitude, action en cours).</li><li><b>Plus-que-parfait</b> : action antérieure à une autre action passée.</li><li><b>Présent</b> : d’énonciation, de vérité générale, de narration (récit plus vivant).</li></ul>"
+    },
+    {
+      "id": "fr_memo_pp",
+      "title": "Accord du participe passé",
+      "content": "<ul><li>Avec <b>être</b> : accord avec le sujet. <i>Elles sont parties.</i></li><li>Avec <b>avoir</b> : pas d’accord avec le sujet ; accord avec le COD <b>s’il est placé avant</b> le verbe. <i>Les fleurs que j’ai cueillies.</i></li><li>Astuce : remplace par un verbe du 3<sup>e</sup> groupe (prendre → pris) pour choisir entre <b>-é</b> et <b>-er</b>.</li></ul>"
+    },
+    {
+      "id": "fr_memo_homophones",
+      "title": "Homophones grammaticaux",
+      "content": "<table class=\"t\"><tr><th>Homophones</th><th>Astuce</th></tr><tr><td>a / à</td><td>a = avait</td></tr><tr><td>et / est</td><td>est = était</td></tr><tr><td>son / sont</td><td>sont = étaient</td></tr><tr><td>on / ont</td><td>ont = avaient ; on = il</td></tr><tr><td>ces / ses / c’est / s’est</td><td>ses = les siens ; ces = ceux-là ; c’est = cela est</td></tr><tr><td>ou / où</td><td>ou = ou bien ; où = lieu ou temps</td></tr><tr><td>leur / leurs</td><td>devant un verbe : leur (invariable)</td></tr></table>"
+    },
+    {
+      "id": "fr_memo_imperatif",
+      "title": "L'impératif présent et la suppression du -s",
+      "content": "<ul><li>L’impératif ne se conjugue qu’à <b>3 personnes</b> (<i>tu, nous, vous</i>), sans pronom sujet.</li><li>À la 2<sup>e</sup> personne du singulier, les verbes du <b>1<sup>er</sup> groupe</b>, <b>aller</b> et <b>ouvrir</b> ne prennent pas de <b>-s</b> : <i>chante, mange, appelle, va, ouvre</i> (sauf devant <i>en/y</i> : <i>vas-y, manges-en</i>).</li><li>4 irréguliers à retenir : <b>être</b> (<i>sois, soyons, soyez</i>), <b>avoir</b> (<i>aie, ayons, ayez</i>), <b>savoir</b> (<i>sache, sachons, sachez</i>), <b>vouloir</b> (<i>veuille, veuillons, veuillez</i>).</li><li>Verbes pronominaux : le pronom passe après avec trait d’union (<i>lève-toi, assieds-toi, levons-nous</i>).</li></ul>"
+    },
+    {
+      "id": "fr_memo_modes",
+      "title": "Subjonctif, conditionnel et temps composés",
+      "content": "<ul><li><b>Subjonctif présent</b> : radical de <i>ils</i> au présent + <i>-e, -es, -e, -ent</i> et radical de <i>nous</i> + <i>-ions, -iez</i> (sauf 7 irréguliers : <i>être, avoir, aller, faire, pouvoir, vouloir, savoir</i>).</li><li><b>Futur antérieur &amp; conditionnel passé</b> : auxiliaire au futur simple ou au conditionnel présent + participe passé (<i>j’aurai fini, nous serions venus</i>).</li><li><b>H aspiré vs H muet</b> : pas d’élision devant un h aspiré aux temps simples (<i>je hurle, je hais</i>), mais élision normale devant l’auxiliaire (<i>j’ai hurlé, j’avais haï</i>).</li></ul>"
+    }
+  ],
+  "valeursDesTemps": [
+    {
+      "id": "val_01",
+      "level": "5e",
+      "tense": "present",
+      "value": "énonciation",
+      "q": "Dans « Je termine mon schéma de physique en ce moment même », quelle est la valeur du présent ?",
+      "o": [
+        "Présent d'énonciation",
+        "Présent de vérité générale",
+        "Présent de narration",
+        "Présent d'habitude"
+      ],
+      "a": 0,
+      "x": "L'action se déroule exactement au moment où le locuteur parle (« en ce moment même ») : c'est un présent d'énonciation (ou d'actualité)."
+    },
+    {
+      "id": "val_02",
+      "level": "5e",
+      "tense": "present",
+      "value": "énonciation",
+      "q": "Dans la réplique « Regarde, la cloche sonne et les élèves sortent dans la cour », pourquoi emploie-t-on le présent ?",
+      "o": [
+        "Pour exprimer une règle scientifique",
+        "Pour désigner ce qui se passe au moment où l'on parle",
+        "Pour raconter un fait historique du XIXe siècle",
+        "Pour exprimer une action antérieure au passé"
+      ],
+      "a": 1,
+      "x": "L'impératif « Regarde » ancre la phrase dans la situation d'énonciation immédiate : les verbes décrivent ce qui arrive sous les yeux des interlocuteurs."
+    },
+    {
+      "id": "val_03",
+      "level": "5e",
+      "tense": "present",
+      "value": "vérité générale",
+      "q": "Dans « La Terre accomplit une révolution autour du Soleil en 365 jours environ », quelle est la valeur du présent ?",
+      "o": [
+        "Présent de narration",
+        "Présent d'énonciation",
+        "Présent de vérité générale",
+        "Présent de futur proche"
+      ],
+      "a": 2,
+      "x": "Une loi scientifique ou un proverbe valable en tout temps relève du présent de vérité générale."
+    },
+    {
+      "id": "val_04",
+      "level": "5e",
+      "tense": "present",
+      "value": "habitude",
+      "q": "Dans « Chaque mercredi après-midi, Clara retrouve son club d'escrime au gymnase », quelle valeur a le verbe « retrouve » ?",
+      "o": [
+        "Présent d'énonciation",
+        "Présent de narration",
+        "Présent d'ordre",
+        "Présent d'habitude"
+      ],
+      "a": 3,
+      "x": "L'indicateur « Chaque mercredi après-midi » marque une répétition régulière : c'est le présent d'habitude (ou d'itération)."
+    },
+    {
+      "id": "val_05",
+      "level": "4e",
+      "tense": "present",
+      "value": "narration",
+      "q": "Dans « Le voyageur marchait dans le brouillard ; soudain, une lanterne apparaît au détour du sentier », quelle est la valeur de « apparaît » ?",
+      "o": [
+        "Présent de narration",
+        "Présent de vérité générale",
+        "Présent d'habitude",
+        "Présent d'énonciation"
+      ],
+      "a": 0,
+      "x": "Inséré au milieu d'un récit au passé (« marchait »), le présent de narration (« apparaît ») rend l'événement soudain plus vif et proche du lecteur."
+    },
+    {
+      "id": "val_06",
+      "level": "3e",
+      "tense": "present",
+      "value": "narration",
+      "q": "Dans « Le 14 juillet 1789, le peuple de Paris s'empare de la Bastille », quelle est la valeur du présent ?",
+      "o": [
+        "Présent d'énonciation",
+        "Présent de narration (historique)",
+        "Présent d'habitude",
+        "Présent de vérité générale"
+      ],
+      "a": 1,
+      "x": "Utilisé pour relater un événement passé daté (« 14 juillet 1789 »), ce présent actualise la scène historique : c'est un présent de narration."
+    },
+    {
+      "id": "val_07",
+      "level": "5e",
+      "tense": "imparfait",
+      "value": "description",
+      "q": "Dans « Le château dominait la vallée ; ses tours grises se découpaient sur un ciel d'orage », quelle est la valeur de l'imparfait ?",
+      "o": [
+        "Action ponctuelle de premier plan",
+        "Habitude répétée",
+        "Description dans le passé",
+        "Antériorité par rapport au passé"
+      ],
+      "a": 2,
+      "x": "L'imparfait sert ici à brosser le décor immobile d'une scène passée : c'est l'imparfait de description."
+    },
+    {
+      "id": "val_08",
+      "level": "4e",
+      "tense": "imparfait",
+      "value": "description",
+      "q": "Dans « Le vieux capitaine portait un manteau usé et avait le regard perçant », pourquoi l'auteur emploie-t-il l'imparfait ?",
+      "o": [
+        "Pour marquer une rupture brutale",
+        "Pour exprimer une hypothèse",
+        "Pour indiquer un ordre atténué",
+        "Pour dresser un portrait descriptif"
+      ],
+      "a": 3,
+      "x": "L'imparfait est le temps privilégié du portrait physique et moral dans un récit au passé."
+    },
+    {
+      "id": "val_09",
+      "level": "5e",
+      "tense": "imparfait",
+      "value": "habitude",
+      "q": "Dans « Tous les étés, nos grands-parents cueillaient des mirabelles dans le verger », quelle valeur a l'imparfait ?",
+      "o": [
+        "Imparfait d'habitude",
+        "Imparfait d'action soudaine",
+        "Imparfait de politesse",
+        "Imparfait d'irréel"
+      ],
+      "a": 0,
+      "x": "L'expression « Tous les étés » indique une action qui se répétait régulièrement dans le passé : c'est un imparfait d'habitude."
+    },
+    {
+      "id": "val_10",
+      "level": "4e",
+      "tense": "imparfait",
+      "value": "arrière-plan",
+      "q": "Dans « Nous révisions calmement au CDI quand l'alarme incendie retentit », quelle est la valeur de « révisions » ?",
+      "o": [
+        "Action ponctuelle qui clôt la scène",
+        "Action en cours formant l'arrière-plan",
+        "Antériorité achevée avant le passé simple",
+        "Vérité générale"
+      ],
+      "a": 1,
+      "x": "« Révisions » présente une action en train de se dérouler, interrompue par le passé simple « retentit » : c'est l'imparfait d'arrière-plan."
+    },
+    {
+      "id": "val_11",
+      "level": "4e",
+      "tense": "imparfait",
+      "value": "arrière-plan",
+      "q": "Dans « La pluie tombait sans relâche lorsque le messager frappa à la porte », quel rôle joue « tombait » par rapport à « frappa » ?",
+      "o": [
+        "Il exprime une conséquence immédiate",
+        "Il marque une action achevée avant l'arrivée",
+        "Il pose le cadre durable d'arrière-plan",
+        "Il exprime un souhait du narrateur"
+      ],
+      "a": 2,
+      "x": "L'imparfait « tombait » installe une circonstance durable non bornée en arrière-plan, tandis que le passé simple « frappa » fait avancer l'action."
+    },
+    {
+      "id": "val_12",
+      "level": "5e",
+      "tense": "passe_simple",
+      "value": "premier plan",
+      "q": "Dans « La nuit enveloppait le village ; le chevalier traversa le pont-levis », quelle est la valeur de « traversa » ?",
+      "o": [
+        "Action d'arrière-plan",
+        "Habitude passée",
+        "Description du paysage",
+        "Action de premier plan qui fait progresser le récit"
+      ],
+      "a": 3,
+      "x": "Face à l'imparfait descriptif « enveloppait », le passé simple « traversa » détache l'événement essentiel au premier plan."
+    },
+    {
+      "id": "val_13",
+      "level": "4e",
+      "tense": "passe_simple",
+      "value": "premier plan",
+      "q": "Dans « Tandis que la foule patientait sur le quai, le navire apparut à l'horizon », pourquoi « apparut » est-il au passé simple ?",
+      "o": [
+        "Il exprime l'événement principal et délimité du récit",
+        "Il traduit une répétition quotidienne",
+        "Il indique une antériorité par rapport à « patientait »",
+        "Il atténue une demande polie"
+      ],
+      "a": 0,
+      "x": "Le passé simple présente un fait achevé, borné dans le temps et placé au premier plan de la narration."
+    },
+    {
+      "id": "val_14",
+      "level": "5e",
+      "tense": "passe_simple",
+      "value": "action soudaine",
+      "q": "Dans « Les explorateurs observaient la carte quand un éclair déchira le ciel », quelle valeur précise a « déchira » ?",
+      "o": [
+        "Habitude",
+        "Action soudaine qui interrompt le cadre",
+        "Description",
+        "Supposition"
+      ],
+      "a": 1,
+      "x": "Le passé simple « déchira » surgit brusquement au milieu de l'action en cours (« observaient ») : c'est une action soudaine."
+    },
+    {
+      "id": "val_15",
+      "level": "4e",
+      "tense": "passe_simple",
+      "value": "action soudaine",
+      "q": "Dans « Tout à coup, la branche craqua sous le poids de la neige », que souligne l'emploi du passé simple ?",
+      "o": [
+        "Une action qui dure longtemps",
+        "Un regret dans le passé",
+        "La brusquerie d'un fait ponctuel",
+        "Une vérité scientifique"
+      ],
+      "a": 2,
+      "x": "Associé à « Tout à coup », le passé simple « craqua » exprime la soudaineté d'une action brève et imprévue."
+    },
+    {
+      "id": "val_16",
+      "level": "3e",
+      "tense": "passe_simple",
+      "value": "actions successives",
+      "q": "Dans « Elle ouvrit l'enveloppe, lut les trois lignes et sourit aussitôt », quelle est la valeur de cette suite de passés simples ?",
+      "o": [
+        "Des actions simultanées d'arrière-plan",
+        "Des habitudes d'enfance",
+        "Des hypothèses incertaines",
+        "Des actions successives qui s'enchaînent"
+      ],
+      "a": 3,
+      "x": "L'enchaînement de plusieurs verbes au passé simple montre une chronologie rapide d'actions successives au premier plan."
+    },
+    {
+      "id": "val_17",
+      "level": "5e",
+      "tense": "passe_compose",
+      "value": "accompli",
+      "q": "Dans « J'ai terminé mon exposé : je peux maintenant m'entraîner à l'oral », quelle valeur a le passé composé « ai terminé » ?",
+      "o": [
+        "Action accomplie ayant un résultat visible au présent",
+        "Action d'arrière-plan dans un conte",
+        "Hypothèse sur l'avenir",
+        "Ordre adressé à un interlocuteur"
+      ],
+      "a": 0,
+      "x": "Le passé composé exprime ici un fait achevé dont la conséquence compte directement au moment présent (« je peux maintenant... »)."
+    },
+    {
+      "id": "val_18",
+      "level": "4e",
+      "tense": "passe_compose",
+      "value": "accompli",
+      "q": "Dans « Cette année, notre classe a déjà visité deux musées scientifiques », que marque le passé composé ?",
+      "o": [
+        "Une action antérieure à un imparfait",
+        "Un bilan accompli en lien avec le présent",
+        "Une action purement imaginaire",
+        "Un fait futur certain"
+      ],
+      "a": 1,
+      "x": "Accompagné de « Cette année » et « déjà », le passé composé dresse le bilan accompli jusqu'au moment présent."
+    },
+    {
+      "id": "val_19",
+      "level": "5e",
+      "tense": "passe_compose",
+      "value": "antériorité",
+      "q": "Dans « Dès qu'il a fini ses devoirs, Léo range son bureau », quelle relation le passé composé établit-il avec « range » ?",
+      "o": [
+        "La simultanéité exacte",
+        "La postériorité",
+        "L'antériorité par rapport au présent",
+        "La description"
+      ],
+      "a": 2,
+      "x": "Dans une phrase au présent, le passé composé « a fini » exprime une action accomplie avant l'action au présent (« range ») : c'est sa valeur d'antériorité."
+    },
+    {
+      "id": "val_20",
+      "level": "4e",
+      "tense": "passe_compose",
+      "value": "antériorité",
+      "q": "Dans « Quand nous avons vérifié nos calculs, nous rédigeons la phrase de conclusion », pourquoi emploie-t-on le passé composé ?",
+      "o": [
+        "Pour indiquer une habitude révolue",
+        "Pour nuancer un ordre",
+        "Pour situer un événement au Moyen Âge",
+        "Pour marquer une action antérieure au présent d'habitude"
+      ],
+      "a": 3,
+      "x": "La vérification précède nécessairement la rédaction : le passé composé traduit l'antériorité par rapport au présent « rédigeons »."
+    },
+    {
+      "id": "val_21",
+      "level": "4e",
+      "tense": "plus_que_parfait",
+      "value": "antériorité dans le passé",
+      "q": "Dans « L'inspecteur remarqua que le voleur avait laissé une empreinte sur la vitre », quelle est la valeur de « avait laissé » ?",
+      "o": [
+        "Antériorité par rapport à une autre action passée",
+        "Simultanéité avec le passé simple",
+        "Habitude dans le présent",
+        "Futur dans le passé"
+      ],
+      "a": 0,
+      "x": "Le voleur a laissé son empreinte avant que l'inspecteur ne la remarque : le plus-que-parfait marque l'antériorité dans le passé."
+    },
+    {
+      "id": "val_22",
+      "level": "4e",
+      "tense": "plus_que_parfait",
+      "value": "antériorité dans le passé",
+      "q": "Dans « Comme il avait neigé toute la nuit, les routes étaient glissantes le matin », pourquoi le premier verbe est-il au plus-que-parfait ?",
+      "o": [
+        "Il exprime un ordre atténué",
+        "Il situe une action achevée avant l'imparfait « étaient »",
+        "Il remplace un futur antérieur",
+        "Il traduit un souhait"
+      ],
+      "a": 1,
+      "x": "La chute de neige a eu lieu avant le constat du matin (« étaient ») : le plus-que-parfait exprime cette antériorité."
+    },
+    {
+      "id": "val_23",
+      "level": "4e",
+      "tense": "plus_que_parfait",
+      "value": "antériorité dans le passé",
+      "q": "Dans « Sarah retrouva enfin la clé qu'elle avait égarée la veille », quelle valeur porte « avait égarée » ?",
+      "o": [
+        "Action de premier plan",
+        "Vérité générale",
+        "Antériorité par rapport au passé simple « retrouva »",
+        "Politesse"
+      ],
+      "a": 2,
+      "x": "La perte de la clé (« la veille ») précède le moment où Sarah la retrouve : c'est la valeur temporelle d'antériorité du plus-que-parfait."
+    },
+    {
+      "id": "val_24",
+      "level": "3e",
+      "tense": "plus_que_parfait",
+      "value": "hypothèse irréelle",
+      "q": "Dans « Si tu avais pris ton parapluie, tu ne serais pas trempé », quelle est la valeur modale du plus-que-parfait après « si » ?",
+      "o": [
+        "Une habitude passée",
+        "Une description littéraire",
+        "Une certitude future",
+        "Une hypothèse non réalisée dans le passé (irréel du passé)"
+      ],
+      "a": 3,
+      "x": "Dans une subordonnée introduite par « si » suivie du conditionnel, le plus-que-parfait exprime une condition irréelle dans le passé."
+    },
+    {
+      "id": "val_25",
+      "level": "5e",
+      "tense": "futur",
+      "value": "avenir",
+      "q": "Dans « Demain matin, les élèves présenteront leurs maquettes au jury », quelle est la valeur du futur simple ?",
+      "o": [
+        "Action à venir située dans le futur",
+        "Vérité scientifique éternelle",
+        "Regret sur le passé",
+        "Antériorité dans le passé"
+      ],
+      "a": 0,
+      "x": "L'indicateur « Demain matin » situe clairement l'action dans l'avenir : c'est la valeur temporelle première du futur simple."
+    },
+    {
+      "id": "val_26",
+      "level": "5e",
+      "tense": "futur",
+      "value": "prévision",
+      "q": "Dans « Selon la météo, le vent faiblira en fin d'après-midi », quelle nuance exprime le futur simple ?",
+      "o": [
+        "Un ordre strict",
+        "Une prévision sur l'avenir",
+        "Une habitude passée",
+        "Un doute au subjonctif"
+      ],
+      "a": 1,
+      "x": "Introduit par « Selon la météo », le futur simple formule une prévision concernant un événement à venir."
+    },
+    {
+      "id": "val_27",
+      "level": "4e",
+      "tense": "futur",
+      "value": "ordre atténué",
+      "q": "Dans « Vous relirez attentivement la consigne avant de rendre votre copie », quelle valeur modale prend le futur simple ?",
+      "o": [
+        "Une simple hypothèse",
+        "Une action passée",
+        "Un ordre ou une consigne atténuée",
+        "Un souhait incertain"
+      ],
+      "a": 2,
+      "x": "À la 2e personne, le futur simple peut remplacer l'impératif pour formuler un ordre ou une consigne de manière plus posée (futur d'injonction)."
+    },
+    {
+      "id": "val_28",
+      "level": "4e",
+      "tense": "futur",
+      "value": "promesse",
+      "q": "Dans « Sois tranquille, je ne répéterai ce secret à personne », quelle valeur particulière a le futur simple ?",
+      "o": [
+        "Un reproche",
+        "Une description",
+        "Une vérité générale",
+        "Une promesse / un engagement"
+      ],
+      "a": 3,
+      "x": "À la 1re personne, le futur simple sert souvent à prendre un engagement solennel ou faire une promesse."
+    },
+    {
+      "id": "val_29",
+      "level": "4e",
+      "tense": "futur_anterieur",
+      "value": "antériorité dans le futur",
+      "q": "Dans « Quand vous aurez relu vos fiches, vous réussirez facilement ce DST », quelle est la valeur de « aurez relu » ?",
+      "o": [
+        "Antériorité par rapport à une autre action future",
+        "Antériorité par rapport au passé simple",
+        "Regret d'une erreur passée",
+        "Description d'un décor"
+      ],
+      "a": 0,
+      "x": "Le futur antérieur exprime une action future qui sera déjà accomplie avant celle exprimée au futur simple (« réussirez »)."
+    },
+    {
+      "id": "val_30",
+      "level": "3e",
+      "tense": "futur_anterieur",
+      "value": "antériorité dans le futur",
+      "q": "Dans « Dès que le train sera arrivé en gare, je t'enverrai un message », quel rapport exprime « sera arrivé » ?",
+      "o": [
+        "Une simultanéité dans le passé",
+        "Une action future achevée avant l'envoi du message",
+        "Une hypothèse impossible",
+        "Une défense"
+      ],
+      "a": 1,
+      "x": "Introduit par « Dès que », le futur antérieur marque l'accomplissement préalable d'un fait futur avant un autre fait futur."
+    },
+    {
+      "id": "val_31",
+      "level": "3e",
+      "tense": "futur_anterieur",
+      "value": "supposition",
+      "q": "Dans « Martin n'est pas encore là ; il aura sans doute manqué son bus », quelle valeur modale a le futur antérieur ?",
+      "o": [
+        "Une promesse",
+        "Un ordre atténué",
+        "Une supposition sur un fait passé",
+        "Une vérité générale"
+      ],
+      "a": 2,
+      "x": "Employé seul avec « sans doute », le futur antérieur permet de formuler une hypothèse probable sur un événement déjà passé."
+    },
+    {
+      "id": "val_32",
+      "level": "4e",
+      "tense": "conditionnel",
+      "value": "hypothèse",
+      "q": "Dans « Si nous partions une heure plus tôt, nous éviterions les embouteillages », quelle est la valeur de « éviterions » ?",
+      "o": [
+        "Futur dans le passé",
+        "Atténuation polie",
+        "Regret dans le passé",
+        "Fait soumis à une condition (hypothèse / potentiel)"
+      ],
+      "a": 3,
+      "x": "Associé à « Si + imparfait », le conditionnel présent exprime la conséquence hypothétique d'une condition."
+    },
+    {
+      "id": "val_33",
+      "level": "3e",
+      "tense": "conditionnel",
+      "value": "fait incertain",
+      "q": "Dans « Selon certaines rumeurs, un nouveau film sortirait dès cet automne », pourquoi le journaliste utilise-t-il le conditionnel présent ?",
+      "o": [
+        "Pour présenter une information incertaine et non confirmée",
+        "Pour exprimer un ordre ferme",
+        "Pour situer une habitude ancienne",
+        "Pour marquer l'antériorité"
+      ],
+      "a": 0,
+      "x": "Le conditionnel journalistique marque la prudence et indique que le fait rapporté n'est pas encore vérifié."
+    },
+    {
+      "id": "val_34",
+      "level": "4e",
+      "tense": "conditionnel",
+      "value": "atténuation",
+      "q": "Dans « Pourriez-vous m'indiquer la salle de technologie, s'il vous plaît ? », quelle est la valeur du conditionnel ?",
+      "o": [
+        "Hypothèse irréelle",
+        "Politesse / demande atténuée",
+        "Futur dans le passé",
+        "Reproche"
+      ],
+      "a": 1,
+      "x": "Le conditionnel d'atténuation adoucit une demande ou un souhait afin de rester poli."
+    },
+    {
+      "id": "val_35",
+      "level": "3e",
+      "tense": "conditionnel",
+      "value": "futur dans le passé",
+      "q": "Dans « Le professeur a annoncé que les copies seraient corrigées lundi », quelle est la valeur temporelle de « seraient » ?",
+      "o": [
+        "Irréel du présent",
+        "Politesse",
+        "Futur dans le passé",
+        "Habitude passée"
+      ],
+      "a": 2,
+      "x": "Dans un discours indirect introduit par un verbe au passé (« a annoncé »), le conditionnel présent remplace le futur simple : c'est le futur dans le passé."
+    },
+    {
+      "id": "val_36",
+      "level": "3e",
+      "tense": "conditionnel_passe",
+      "value": "regret",
+      "q": "Dans « J'aurais tellement aimé assister au lancement de la fusée ! », quelle valeur exprime le conditionnel passé ?",
+      "o": [
+        "Une certitude future",
+        "Une habitude",
+        "Une prévision météo",
+        "Un regret portant sur le passé"
+      ],
+      "a": 3,
+      "x": "Le conditionnel passé exprime ici un souhait qui ne s'est pas réalisé dans le passé : c'est la valeur de regret."
+    },
+    {
+      "id": "val_37",
+      "level": "3e",
+      "tense": "conditionnel_passe",
+      "value": "reproche",
+      "q": "Dans « Tu aurais dû vérifier tes sources avant de partager cet article », quelle nuance traduit « aurais dû » ?",
+      "o": [
+        "Un reproche",
+        "Un futur dans le passé",
+        "Une vérité générale",
+        "Une description"
+      ],
+      "a": 0,
+      "x": "Avec le verbe « devoir » à la 2e personne, le conditionnel passé sert fréquemment à formuler un reproche sur une action manquée."
+    },
+    {
+      "id": "val_38",
+      "level": "3e",
+      "tense": "conditionnel_passe",
+      "value": "irréel du passé",
+      "q": "Dans « Sans ton aide précieuse, je n'aurais jamais réussi à réparer ce circuit », quelle est la valeur de « aurais réussi » ?",
+      "o": [
+        "Politesse",
+        "Irréel du passé",
+        "Action soudaine",
+        "Ordre"
+      ],
+      "a": 1,
+      "x": "Le locuteur envisage une conséquence passée qui ne s'est pas produite grâce à l'aide reçue : c'est l'irréel du passé."
+    },
+    {
+      "id": "val_39",
+      "level": "4e",
+      "tense": "subjonctif",
+      "value": "souhait",
+      "q": "Dans « Je souhaite que notre équipe atteigne la finale du tournoi », quelle valeur justifie le subjonctif « atteigne » ?",
+      "o": [
+        "La certitude scientifique",
+        "La description passée",
+        "Le souhait (fait envisagé et désiré)",
+        "L'antériorité achevée"
+      ],
+      "a": 2,
+      "x": "Après un verbe de volonté ou de désir (« souhaite que »), le subjonctif exprime un fait souhaité mais non encore réalisé."
+    },
+    {
+      "id": "val_40",
+      "level": "3e",
+      "tense": "subjonctif",
+      "value": "doute",
+      "q": "Dans « Je doute qu'il puisse finir cette maquette avant midi », pourquoi « puisse » est-il au subjonctif ?",
+      "o": [
+        "Il rapporte un fait certain",
+        "Il exprime un ordre direct",
+        "Il raconte une action habituelle",
+        "Il traduit le doute et l'incertitude"
+      ],
+      "a": 3,
+      "x": "Le mode subjonctif est le mode de l'incertitude : il s'impose après les verbes exprimant le doute (« je doute que »)."
+    },
+    {
+      "id": "val_41",
+      "level": "4e",
+      "tense": "subjonctif",
+      "value": "obligation",
+      "q": "Dans « Il faut que vous sachiez vos formules avant le brevet blanc », quelle valeur entraîne le subjonctif « sachiez » ?",
+      "o": [
+        "L'obligation / la nécessité",
+        "La narration historique",
+        "L'habitude passée",
+        "Le regret"
+      ],
+      "a": 0,
+      "x": "La tournure impersonnelle « Il faut que » exprime une obligation ou une nécessité, toujours suivie du subjonctif."
+    },
+    {
+      "id": "val_42",
+      "level": "5e",
+      "tense": "imperatif",
+      "value": "ordre",
+      "q": "Dans « Rangez vos cahiers et ouvrez votre manuel page 42 », quelle valeur a l'impératif ?",
+      "o": [
+        "Un doute",
+        "Un ordre / une consigne directe",
+        "Un regret",
+        "Une description"
+      ],
+      "a": 1,
+      "x": "L'impératif est le mode privilégié de l'injonction : il sert ici à donner un ordre ou une consigne directe."
+    },
+    {
+      "id": "val_43",
+      "level": "5e",
+      "tense": "imperatif",
+      "value": "conseil",
+      "q": "Dans « Relis tes réponses calmement : tu éviteras les fautes d'inattention », quelle nuance exprime « Relis » ?",
+      "o": [
+        "Une interdiction stricte",
+        "Une supposition sur le passé",
+        "Un conseil bienveillant",
+        "Un fait passé"
+      ],
+      "a": 2,
+      "x": "Accompagné d'un bénéfice pour l'interlocuteur, l'impératif exprime ici un conseil plutôt qu'un ordre sec."
+    },
+    {
+      "id": "val_44",
+      "level": "4e",
+      "tense": "imperatif",
+      "value": "défense",
+      "q": "Dans « Ne partage jamais une rumeur sans vérifier les faits », quelle valeur prend cet impératif à la forme négative ?",
+      "o": [
+        "Une promesse",
+        "Un souhait",
+        "Une hypothèse",
+        "Une défense / interdiction"
+      ],
+      "a": 3,
+      "x": "À la forme négative (« Ne... jamais »), l'impératif exprime une défense ou une interdiction."
+    }
+  ]
+}

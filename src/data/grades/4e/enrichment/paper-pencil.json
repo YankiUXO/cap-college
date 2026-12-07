@@ -1,0 +1,641 @@
+[
+  {
+    "id": "paper:maths:pyth-redaction",
+    "subjectId": "maths",
+    "chapterId": "m_pyth",
+    "notionId": "m.4.pyth_side",
+    "methodId": "m_pyth:m1",
+    "title": "Rédiger un calcul de côté de l'angle droit (Pythagore)",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, stylo, calculatrice.",
+    "prompt": "Sur ton cahier, trace un schéma à main levée codé du triangle DEF rectangle en E tel que DF = 13 cm et DE = 5 cm, puis rédige entièrement le calcul de la longueur EF.",
+    "modelSolution": [
+      "1. Schéma à main levée : triangle DEF avec le codage de l'angle droit au sommet E, hypoténuse [DF] = 13 cm et côté [DE] = 5 cm.",
+      "2. Rédaction : Le triangle DEF est rectangle en E, son hypoténuse est [DF]. D'après le théorème de Pythagore : DF² = DE² + EF².",
+      "3. Calcul : 13² = 5² + EF², soit 169 = 25 + EF², donc EF² = 169 − 25 = 144.",
+      "4. Conclusion : Comme EF est une longueur positive, EF = √144 = 12 cm."
+    ],
+    "commonTrap": "Additionner 169 + 25 au lieu de soustraire quand on cherche un côté de l'angle droit (et obtenir un côté plus grand que l'hypoténuse !).",
+    "rubric": [
+      {
+        "id": "pyth-hyp-quote",
+        "label": "Condition et théorème cités",
+        "checkHint": "J'ai bien précisé que le triangle DEF est rectangle en E et cité le théorème de Pythagore."
+      },
+      {
+        "id": "pyth-sub-eq",
+        "label": "Égalité littérale puis soustraction juste",
+        "checkHint": "J'ai écrit DF² = DE² + EF² puis isolé EF² = 169 − 25 = 144 sans erreur de signe."
+      },
+      {
+        "id": "pyth-sqrt-unit",
+        "label": "Racine carrée et unité présentes",
+        "checkHint": "Je suis bien passé à √144 = 12 et j'ai écrit l'unité (cm) dans ma phrase réponse."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:eq-probleme",
+    "subjectId": "maths",
+    "chapterId": "m_lit",
+    "notionId": "m.4.lit_eq",
+    "methodId": "m_lit:m2",
+    "title": "Résoudre et vérifier une équation du 1er degré",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Résous étape par étape sur ton cahier l'équation 3x + 7 = 5x − 9 en écrivant une ligne par transformation, puis vérifie ta solution par substitution.",
+    "modelSolution": [
+      "1. On regroupe les termes en x d'un côté : 3x − 5x + 7 = −9, soit −2x + 7 = −9.",
+      "2. On isole le terme en x : −2x = −9 − 7, soit −2x = −16.",
+      "3. On divise par −2 : x = (−16) ÷ (−2) = 8.",
+      "4. Vérification : membre de gauche 3 × 8 + 7 = 31 ; membre de droite 5 × 8 − 9 = 31. Les deux membres sont égaux, donc la solution est 8."
+    ],
+    "commonTrap": "Diviser −16 par +2 au lieu de −2, ou oublier de changer le signe en passant +7 dans l'autre membre.",
+    "rubric": [
+      {
+        "id": "eq-align",
+        "label": "Un seul signe « = » par ligne",
+        "checkHint": "Chaque ligne de mon cahier présente une équation équivalente proprement alignée."
+      },
+      {
+        "id": "eq-sign",
+        "label": "Règle des signes respectée",
+        "checkHint": "J'ai correctement calculé −9 − 7 = −16 puis (−16) ÷ (−2) = +8."
+      },
+      {
+        "id": "eq-check",
+        "label": "Vérification finale effectuée",
+        "checkHint": "J'ai remplacé x par 8 dans les deux membres pour vérifier que 31 = 31."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:cos-schema",
+    "subjectId": "maths",
+    "chapterId": "m4_cosinus",
+    "notionId": "m.4.cos_angle",
+    "methodId": "m4_cosinus:m2",
+    "title": "Calculer un angle aigu avec le cosinus (arccos)",
+    "tier": 3,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, stylo, calculatrice en mode DEG.",
+    "prompt": "Dans un triangle RST rectangle en R, on donne RS = 4,5 cm et ST = 9 cm. Trace la figure à main levée sur ton cahier puis calcule la mesure de l'angle RŜT.",
+    "modelSolution": [
+      "1. Le triangle RST est rectangle en R : l'hypoténuse est [ST] = 9 cm et le côté adjacent à l'angle RŜT est [RS] = 4,5 cm.",
+      "2. Formule : cos(RŜT) = RS / ST = 4,5 / 9 = 0,5.",
+      "3. Utilisation de arccos (ou cos⁻¹) en mode degrés : RŜT = arccos(0,5) = 60°.",
+      "4. Conclusion : L'angle RŜT mesure 60°."
+    ],
+    "commonTrap": "Inverser la fraction (écrire ST / RS = 2, ce qui est impossible car un cosinus est toujours compris entre 0 et 1).",
+    "rubric": [
+      {
+        "id": "cos-sides",
+        "label": "Hypoténuse et côté adjacent identifiés",
+        "checkHint": "J'ai codé l'angle droit en R et vérifié que [RS] touche bien l'angle RŜT et que [ST] est l'hypoténuse."
+      },
+      {
+        "id": "cos-ratio",
+        "label": "Rapport cosinus inférieur à 1",
+        "checkHint": "J'ai écrit cos(RŜT) = RS / ST = 4,5 / 9 = 0,5 (bien compris entre 0 et 1)."
+      },
+      {
+        "id": "cos-arccos",
+        "label": "Usage de arccos et unité degré",
+        "checkHint": "J'ai utilisé arccos (et non cos) avec la calculatrice en DEG pour trouver 60°."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:ohm-protection",
+    "subjectId": "phys",
+    "chapterId": "p_tens",
+    "notionId": "p.4.tens_ohm",
+    "methodId": "p_tens:m3",
+    "title": "Dimensionner une résistance de protection (DEL)",
+    "tier": 3,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo, calculatrice.",
+    "prompt": "Une pile de 9 V alimente en série une DEL (tension nominale U_DEL = 2 V) et une résistance de protection R. L'intensité maximale supportée par la DEL est I = 20 mA. Rédige sur ton cahier le calcul de la résistance minimale R.",
+    "modelSolution": [
+      "1. Loi d'additivité des tensions en série : U_pile = U_DEL + U_R, donc U_R = 9 − 2 = 7 V.",
+      "2. Conversion en unité SI : I = 20 mA = 20 ÷ 1 000 = 0,02 A.",
+      "3. Loi d'Ohm : U_R = R × I, donc R = U_R / I = 7 / 0,02 = 350 Ω.",
+      "4. Conclusion : Il faut choisir une résistance d'au moins 350 Ω pour protéger la DEL."
+    ],
+    "commonTrap": "Utiliser directement U_pile = 9 V dans la loi d'Ohm au lieu de la tension U_R = 7 V aux bornes de la résistance seule.",
+    "rubric": [
+      {
+        "id": "ohm-ur",
+        "label": "Tension aux bornes de R calculée d'abord",
+        "checkHint": "J'ai bien soustrait U_DEL à U_pile pour obtenir U_R = 7 V avant d'appliquer la loi d'Ohm."
+      },
+      {
+        "id": "ohm-si",
+        "label": "Conversion mA → A explicite",
+        "checkHint": "J'ai converti 20 mA en 0,02 A avant de diviser."
+      },
+      {
+        "id": "ohm-formula",
+        "label": "Formule littérale et unité Ω présentes",
+        "checkHint": "J'ai écrit R = U_R / I puis donné 350 Ω avec le symbole Ω."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:circuit-schema",
+    "subjectId": "phys",
+    "chapterId": "p_int",
+    "notionId": "p.4.int_circ",
+    "methodId": "p_int:m0",
+    "title": "Schématiser un circuit en dérivation avec ampèremètre",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, crayon à papier, règle.",
+    "prompt": "Trace au crayon et à la règle le schéma normalisé d'un circuit comportant une pile, un interrupteur fermé et deux lampes L₁ et L₂ en dérivation, avec un ampèremètre mesurant l'intensité principale I (indique les bornes A et COM et le sens du courant).",
+    "modelSolution": [
+      "1. Rectangle propre tracé à la règle avec deux boucles rectangulaires en dérivation pour L₁ et L₂.",
+      "2. Symboles normalisés respectés : pile (+ grande barre / − petite barre), interrupteur fermé, deux cercles barrés d'une croix (L₁, L₂) et cercle contenant A.",
+      "3. Ampèremètre placé en SÉRIE dans la branche principale (entre la pile et le premier nœud), courant entrant par la borne A et sortant par la borne COM vers le pôle −.",
+      "4. Flèche du sens conventionnel du courant du pôle + vers le pôle − de la pile."
+    ],
+    "commonTrap": "Brancher l'ampèremètre en dérivation aux bornes de la pile (court-circuit !) ou inverser les bornes A et COM.",
+    "rubric": [
+      {
+        "id": "circ-ruler",
+        "label": "Tracé rectangulaire à la règle et symboles normalisés",
+        "checkHint": "Tous les fils sont droits à angle droit et aucun dipôle n'est dessiné dans un coin."
+      },
+      {
+        "id": "circ-ammeter",
+        "label": "Ampèremètre en série dans la branche principale",
+        "checkHint": "L'ampèremètre est bien dans la branche de la pile (avant les nœuds) et jamais en dérivation."
+      },
+      {
+        "id": "circ-poles",
+        "label": "Sens du courant et bornes A / COM justes",
+        "checkHint": "Le courant part du pôle + de la pile, entre par la borne A et ressort par la borne COM."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:poids-force",
+    "subjectId": "phys",
+    "chapterId": "p4_mvt",
+    "notionId": "p.4.mvt_force",
+    "methodId": "p4_mvt:m2",
+    "title": "Calculer et tracer le vecteur poids d'un objet",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, règle graduée, crayon, calculatrice.",
+    "prompt": "Une pomme posée sur une table a une masse m = 400 g (on prend g = 10 N/kg). Calcule la valeur de son poids P puis trace sur ton cahier le segment fléché du poids à l'échelle 1 cm ↔ 1 N.",
+    "modelSolution": [
+      "1. Conversion de la masse en kilogrammes : m = 400 g = 0,4 kg.",
+      "2. Calcul du poids : P = m × g = 0,4 × 10 = 4 N.",
+      "3. Caractéristiques : point d'application = centre de gravité G de la pomme ; direction = verticale ; sens = vers le bas ; valeur = 4 N.",
+      "4. Représentation : flèche verticale dirigée vers le bas partant du centre G, de longueur exacte 4,0 cm, nommée P→."
+    ],
+    "commonTrap": "Oublier de convertir 400 g en kg et trouver un poids absurde de 4 000 N (le poids d'un gros scooter pour une pomme !).",
+    "rubric": [
+      {
+        "id": "poids-kg",
+        "label": "Conversion g → kg et formule P = m × g",
+        "checkHint": "J'ai converti 400 g en 0,4 kg avant d'obtenir P = 4 N."
+      },
+      {
+        "id": "poids-dir",
+        "label": "Point d'application G, verticale et sens vers le bas",
+        "checkHint": "Ma flèche part du centre de l'objet (action à distance) et pointe verticalement vers le bas."
+      },
+      {
+        "id": "poids-scale",
+        "label": "Longueur exacte à la règle selon l'échelle",
+        "checkHint": "J'ai mesuré exactement 4 cm à la règle (pour 4 N à 1 cm ↔ 1 N) et noté l'échelle."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:reecriture-passe",
+    "subjectId": "fr",
+    "chapterId": "f_conj",
+    "notionId": "f.4.accord_pp",
+    "methodId": "f_conj:m0",
+    "title": "Réécriture au passé avec accords du participe passé",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Réécris le passage suivant sur ton cahier en remplaçant « Le voyageur » par « Les voyageuses » : « Le voyageur avait ouvert la vieille malle qu'il avait trouvée dans le grenier. Étonné, il prit les cartes jaunies et les rangea dans son sac. »",
+    "modelSolution": [
+      "« Les voyageuses avaient ouvert la vieille malle qu'elles avaient trouvée dans le grenier.",
+      "Étonnées, elles prirent les cartes jaunies et les rangèrent dans leur sac. »",
+      "Points de vigilance : « ouvert » reste invariable (COD « la vieille malle » placé APRÈS) ; « trouvée » reste au féminin singulier (COD « qu' » = la vieille malle) ; « Étonnées » s'accorde avec « elles » ; « prirent / rangèrent » au passé simple 3e pers. du pluriel ; « leur sac »."
+    ],
+    "commonTrap": "Accorder « ouvert » avec le nouveau sujet féminin pluriel (« avaient ouvertes » est FAUX avec l'auxiliaire avoir !).",
+    "rubric": [
+      {
+        "id": "reecr-temps",
+        "label": "Verbes conjugués au pluriel sans changer de temps",
+        "checkHint": "J'ai bien écrit avaient (plus-que-parfait), prirent et rangèrent (passé simple)."
+      },
+      {
+        "id": "reecr-pp",
+        "label": "Accords des participes passés maîtrisés",
+        "checkHint": "J'ai laissé « ouvert » invariable, gardé « trouvée » au féminin singulier et accordé « Étonnées »."
+      },
+      {
+        "id": "reecr-pron",
+        "label": "Pronoms et déterminants cohérents",
+        "checkHint": "J'ai remplacé « il » par « elles » et « son sac » par « leur sac » (ou « leurs sacs »)."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:paragraphe-fable",
+    "subjectId": "fr",
+    "chapterId": "f_paragraphe_argumente_202611",
+    "notionId": "f.4.arg_struct",
+    "methodId": "f_paragraphe_argumente_202611:m1",
+    "title": "Rédiger un paragraphe argumenté littéraire",
+    "tier": 3,
+    "estimatedMinutes": 6,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un paragraphe argumenté (8 à 10 lignes) répondant à la question : « Comment la ruse permet-elle au faible de l'emporter sur le puissant dans une fable de La Fontaine (ex. Le Corbeau et le Renard) ? »",
+    "modelSolution": [
+      "Idée directrice : Dans Le Corbeau et le Renard, La Fontaine montre que l'intelligence verbale l'emporte sur la vanité du plus fort.",
+      "Preuve et citation intégrée : Plutôt que d'user de la force, le Renard flatte l'orgueil du Corbeau en le qualifiant de « Phénix des hôtes de ces bois ».",
+      "Analyse du procédé : Cette hyperbole mythologique et l'usage du vouvoiement flattent le Corbeau, qui ouvre le bec et laisse tomber son fromage.",
+      "Conclusion / lien à la morale : Par cette chute ironique (« tout flatteur vit aux dépens de celui qui l'écoute »), la fable prouve que la parole rusée est une arme plus efficace que la force brute."
+    ],
+    "commonTrap": "Se contenter de raconter l'histoire (résumé) sans citer le texte ni analyser un procédé précis.",
+    "rubric": [
+      {
+        "id": "arg-idea",
+        "label": "Idée directrice claire dès la 1re phrase",
+        "checkHint": "Ma première phrase répond directement à la question posée sans raconter toute l'histoire."
+      },
+      {
+        "id": "arg-quote",
+        "label": "Citation courte intégrée entre guillemets",
+        "checkHint": "J'ai inséré au moins une citation précise entre guillemets dans ma propre phrase."
+      },
+      {
+        "id": "arg-analysis",
+        "label": "Procédé analysé et relié à la morale",
+        "checkHint": "J'ai expliqué COMMENT le procédé (flatterie, hyperbole, ironie...) produit son effet au lieu de paraphraser."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:discours-indirect",
+    "subjectId": "fr",
+    "chapterId": "f4_phrase",
+    "notionId": "f.4.phrase_disc_ind",
+    "methodId": "f4_phrase:m2",
+    "title": "Transposer au discours indirect au passé",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Transpose au discours indirect sur ton cahier en commençant par « Clara expliqua... » : Clara dit à son frère : « Je partirai demain matin et je te rendrai ton livre ici. »",
+    "modelSolution": [
+      "Clara expliqua à son frère qu'elle partirait le lendemain matin et qu'elle lui rendrait son livre là-bas.",
+      "Transformations : suppression des guillemets et deux-points ; ajout de la conjonction « que » ; pronoms je → elle, te → lui, ton → son ; futur simple → conditionnel présent (partirait, rendrait) ; repères demain → le lendemain, ici → là-bas."
+    ],
+    "commonTrap": "Laisser le futur simple (« qu'elle partira ») ou l'adverbe « demain » alors que le verbe introducteur (« expliqua ») est au passé.",
+    "rubric": [
+      {
+        "id": "di-sub",
+        "label": "Guillemets supprimés et subordonnée en « que »",
+        "checkHint": "J'ai enlevé les deux-points/guillemets et introduit les propositions par « qu' »."
+      },
+      {
+        "id": "di-tense",
+        "label": "Concordance des temps (futur → conditionnel)",
+        "checkHint": "Comme « expliqua » est au passé, j'ai bien transformé « partirai / rendrai » en « partirait / rendrait »."
+      },
+      {
+        "id": "di-deixis",
+        "label": "Pronoms et repères temps/lieu adaptés",
+        "checkHint": "J'ai changé je → elle, te → lui, ton → son, demain → le lendemain et ici → là-bas."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:ddhc-commentaire",
+    "subjectId": "hg",
+    "chapterId": "h_rev",
+    "notionId": "hg.4.rev_1789",
+    "methodId": "h_rev:m1",
+    "title": "Commenter la DDHC du 26 août 1789",
+    "tier": 2,
+    "estimatedMinutes": 6,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un paragraphe structuré (8 à 10 lignes) montrant comment la Déclaration des droits de l'homme et du citoyen (26 août 1789) détruit les principes de la monarchie absolue et de la société d'ordres.",
+    "modelSolution": [
+      "Contexte : Adoptée par l'Assemblée nationale constituante le 26 août 1789 après la prise de la Bastille (14 juillet) et l'abolition des privilèges (4 août), la DDHC fonde un nouvel ordre politique inspiré des Lumières.",
+      "Fin de la société d'ordres : L'article 1er proclame que « les hommes naissent et demeurent libres et égaux en droits », supprimant les privilèges de naissance de la noblesse et du clergé.",
+      "Fin de la monarchie absolue : L'article 3 affirme que « le principe de toute souveraineté réside essentiellement dans la Nation » (et non plus dans le roi de droit divin), tandis que l'article 16 impose la séparation des pouvoirs chère à Montesquieu.",
+      "Bilan : Les sujets du roi deviennent des citoyens titulaires de libertés fondamentales (expression, opinion, propriété)."
+    ],
+    "commonTrap": "Confondre la date de la DDHC (26 août 1789) avec celle de la proclamation de la République (21 septembre 1792).",
+    "rubric": [
+      {
+        "id": "ddhc-date",
+        "label": "Repères chronologiques exacts",
+        "checkHint": "J'ai cité le 26 août 1789 et relié le texte à l'été 1789 (4 août / Assemblée constituante)."
+      },
+      {
+        "id": "ddhc-articles",
+        "label": "Au moins deux principes précis cités",
+        "checkHint": "J'ai expliqué l'égalité en droits (art. 1) ET la souveraineté nationale / séparation des pouvoirs (art. 3 ou 16)."
+      },
+      {
+        "id": "ddhc-rupture",
+        "label": "Opposition explicite à l'Ancien Régime",
+        "checkHint": "J'ai clairement opposé privilèges/absolutisme de droit divin aux nouveaux droits du citoyen."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:developpement-mers",
+    "subjectId": "hg",
+    "chapterId": "g_mer",
+    "notionId": "hg.4.geo_mer_enjeux",
+    "methodId": "g_mer:m3",
+    "title": "Développement construit : mers et océans mondialisés",
+    "tier": 3,
+    "estimatedMinutes": 7,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Rédige sur ton cahier un développement construit en deux parties montrant : (1) le rôle majeur des océans dans les échanges mondiaux, puis (2) les ressources et tensions géopolitiques liées aux espaces maritimes.",
+    "modelSolution": [
+      "Introduction : Recouvrant plus de 70 % de la Terre, les mers et océans sont devenus des espaces majeurs de la mondialisation.",
+      "Partie 1 — Des routes essentielles : Plus de 80 % des marchandises en volume transitent par mer, portées par la conteneurisation (porte-conteneurs géants) reliant les grandes façades maritimes (Asie orientale, Northern Range européen) via des détroits et canaux stratégiques (Malacca, Suez, Panama), ainsi que 98 % des câbles Internet sous-marins.",
+      "Partie 2 — Ressources et tensions : Les océans fournissent pêche, hydrocarbures offshore et énergies marines. Les États revendiquent des ZEE (200 milles nautiques), ce qui provoque des tensions (mer de Chine méridionale, Arctique) et des menaces environnementales (surpêche, marées noires, plastique)."
+    ],
+    "commonTrap": "Oublier les exemples localisés (façades maritimes, détroits, ZEE) ou ne pas faire de paragraphes distincts.",
+    "rubric": [
+      {
+        "id": "mer-plan",
+        "label": "Structure claire (intro + 2 paragraphes distincts)",
+        "checkHint": "Mon texte distingue visuellement les échanges maritimes puis les ressources/enjeux."
+      },
+      {
+        "id": "mer-vocab",
+        "label": "Vocabulaire géographique précis",
+        "checkHint": "J'ai utilisé au moins trois notions clés : maritimisation, conteneurisation, façade maritime, détroit stratégique, ZEE."
+      },
+      {
+        "id": "mer-exemples",
+        "label": "Exemples nommés et localisés",
+        "checkHint": "J'ai cité des lieux réels précis (ex. canal de Suez, détroit de Malacca, Northern Range, mer de Chine)."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:dreyfus-rep",
+    "subjectId": "hg",
+    "chapterId": "h_rep",
+    "notionId": "hg.4.rep_crises",
+    "methodId": "h_rep:m2",
+    "title": "Présenter l'affaire Dreyfus et la IIIe République",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Explique sur ton cahier en un paragraphe pourquoi l'affaire Dreyfus (1894–1906) est une crise politique majeure qui divise la France mais finit par renforcer la République.",
+    "modelSolution": [
+      "Faits : En 1894, le capitaine Alfred Dreyfus, officier français de confession juive, est condamné à tort pour espionnage sur la base d'un dossier truqué dans un climat d'antisémitisme.",
+      "Division de l'opinion : En janvier 1898, Émile Zola publie « J'accuse… ! » dans le journal L'Aurore. La France se scinde entre dreyfusards (défenseurs des droits de l'homme et de la vérité judiciaire) et antidreyfusards (nationalistes défendant l'honneur de l'armée).",
+      "Conséquences : Réhabilité en 1906, Dreyfus voit son innocence reconnue. La victoire du camp républicain débouche sur le renforcement du régime et la loi de séparation des Églises et de l'État (1905)."
+    ],
+    "commonTrap": "Présenter l'affaire uniquement comme un fait divers judiciaire sans mentionner l'antisémitisme, la presse (« J'accuse ») ni les conséquences politiques.",
+    "rubric": [
+      {
+        "id": "dreyfus-facts",
+        "label": "Origine et contexte antisémite rappelés",
+        "checkHint": "J'ai mentionné la condamnation injuste de 1894 et le rôle de l'antisémitisme."
+      },
+      {
+        "id": "dreyfus-camps",
+        "label": "Rôle de Zola et clivage des deux camps",
+        "checkHint": "J'ai cité « J'accuse… ! » (1898) et opposé dreyfusards et antidreyfusards."
+      },
+      {
+        "id": "dreyfus-issue",
+        "label": "Issue (1906) et renforcement républicain",
+        "checkHint": "J'ai conclu sur la réhabilitation de 1906 et la consolidation des valeurs républicaines."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:sismogrammes",
+    "subjectId": "svt",
+    "chapterId": "s_geo",
+    "notionId": "s.4.geo_seisme",
+    "methodId": "s_geo:m1",
+    "title": "Exploiter deux sismogrammes pour localiser l'épicentre",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Lors d'un séisme, la station A enregistre les premières ondes à 14 h 02 min 05 s avec une amplitude maximale de 18 mm ; la station B les enregistre à 14 h 02 min 30 s avec une amplitude de 4 mm. Rédige sur ton cahier la démarche permettant d'identifier la station la plus proche de l'épicentre.",
+    "modelSolution": [
+      "1. Je relève les données : à la station A, les ondes arrivent à 14 h 02 min 05 s (amplitude 18 mm) ; à la station B, elles arrivent à 14 h 02 min 30 s, soit 25 s plus tard, avec une amplitude plus faible (4 mm).",
+      "2. Je mobilise mes connaissances : les ondes sismiques se propagent depuis le foyer dans toutes les directions ; plus on s'éloigne de l'épicentre, plus elles arrivent tard et plus leur énergie (donc leur amplitude) diminue.",
+      "3. Je conclus : la station A est nettement plus proche de l'épicentre que la station B."
+    ],
+    "commonTrap": "Répondre « station A » sans citer les deux critères chiffrés (heure d'arrivée ET amplitude) ni expliquer le lien avec la propagation des ondes.",
+    "rubric": [
+      {
+        "id": "sismo-data",
+        "label": "Données chiffrées relevées avec unités",
+        "checkHint": "J'ai cité les heures exactes (écart de 25 s) et les amplitudes (18 mm vs 4 mm)."
+      },
+      {
+        "id": "sismo-link",
+        "label": "Lien propagation ↔ retard et atténuation expliqué",
+        "checkHint": "J'ai expliqué que les ondes mettent plus de temps et perdent de l'amplitude avec la distance."
+      },
+      {
+        "id": "sismo-concl",
+        "label": "Conclusion claire sur l'épicentre",
+        "checkHint": "Ma phrase finale répond explicitement à la question en nommant la station A."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:antibiogramme",
+    "subjectId": "svt",
+    "chapterId": "s_imm",
+    "notionId": "s.4.imm_aide",
+    "methodId": "s_imm:m1",
+    "title": "Interpréter un antibiogramme en démarche scientifique",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur une boîte de Petri contenant une culture bactérienne, on mesure les diamètres d'auréole sans bactéries : disque témoin T = 0 mm ; antibiotique A = 2 mm ; antibiotique B = 24 mm ; antibiotique C = 11 mm. Rédige ton raisonnement sur cahier pour choisir le traitement.",
+    "modelSolution": [
+      "1. Observation : autour du disque témoin T (0 mm), les bactéries poussent normalement, ce qui valide le milieu de culture. L'antibiotique B crée la plus large auréole d'inhibition (24 mm), contre 11 mm pour C et seulement 2 mm pour A.",
+      "2. Interprétation : plus le diamètre de la zone sans bactéries est grand, plus l'antibiotique détruit efficacement cette souche bactérienne (elle est résistante à A et très sensible à B).",
+      "3. Conclusion : le médecin doit prescrire l'antibiotique B. Rappel : un antibiotique n'agit que sur les bactéries, jamais sur les virus."
+    ],
+    "commonTrap": "Oublier de mentionner le rôle du disque témoin ou croire qu'un antibiotique soigne aussi une infection virale (grippe, rhume).",
+    "rubric": [
+      {
+        "id": "abio-temoin",
+        "label": "Rôle du témoin T (0 mm) exploité",
+        "checkHint": "J'ai comparé les résultats au témoin pour montrer que les bactéries poussaient normalement sans antibiotique."
+      },
+      {
+        "id": "abio-vals",
+        "label": "Diamètres comparés avec précision",
+        "checkHint": "J'ai cité 24 mm (B), 11 mm (C) et 2 mm (A) pour justifier l'efficacité."
+      },
+      {
+        "id": "abio-spec",
+        "label": "Prescription argumentée et spécificité bactérienne",
+        "checkHint": "J'ai conclu sur l'antibiotique B et rappelé que les antibiotiques ne ciblent que les bactéries."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:reflexe-schema",
+    "subjectId": "svt",
+    "chapterId": "s_nerf",
+    "notionId": "s.4.nerf_trajet",
+    "methodId": "s_nerf:m0",
+    "title": "Schéma fonctionnel du système nerveux et lésion",
+    "tier": 3,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo, deux couleurs (bleu = sensitif, rouge = moteur).",
+    "prompt": "Dessine sur ton cahier le schéma fonctionnel d'un mouvement volontaire (œil → cerveau → moelle épinière → muscle du bras) en distinguant par deux couleurs le trajet sensitif et le trajet moteur, puis explique la conséquence d'une section du nerf moteur du bras.",
+    "modelSolution": [
+      "1. Schéma en boîtes fléchées : [Œil (récepteur)] —(nerf sensitif, bleu)→ [Cerveau (centre nerveux)] —(moelle épinière + nerf moteur, rouge)→ [Muscle du bras (effecteur)].",
+      "2. Légende explicite précisant la nature électrique du message nerveux et le sens des flèches.",
+      "3. Conséquence d'une section du nerf moteur : le message sensitif arrive toujours au cerveau (la personne voit normalement et ressent son bras), mais l'ordre moteur ne parvient plus au muscle → paralysie du bras."
+    ],
+    "commonTrap": "Inverser le sens des flèches ou conclure à une perte de la vue alors que seul le nerf moteur est sectionné.",
+    "rubric": [
+      {
+        "id": "nerf-boxes",
+        "label": "Tous les organes présents dans le bon ordre",
+        "checkHint": "Mon schéma comporte récepteur, nerf sensitif, cerveau, moelle épinière, nerf moteur et muscle effecteur."
+      },
+      {
+        "id": "nerf-arrows",
+        "label": "Flèches orientées et légende de couleurs",
+        "checkHint": "Chaque flèche indique le bon sens de circulation du message nerveux et distingue sensitif vs moteur."
+      },
+      {
+        "id": "nerf-lesion",
+        "label": "Conséquence de la lésion déduite avec rigueur",
+        "checkHint": "J'ai distingué ce qui reste intact (perception visuelle) de ce qui est perdu (commande motrice → paralysie)."
+      }
+    ]
+  },
+  {
+    "id": "paper:tech:chaines-velos",
+    "subjectId": "tech",
+    "chapterId": "t_chaine",
+    "notionId": "t.4.chaine_ener",
+    "methodId": "t_chaine:m0",
+    "title": "Tracer les chaînes fonctionnelles d'un portail motorisé",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, règle, crayon.",
+    "prompt": "Sur ton cahier, dessine la chaîne d'information et la chaîne d'énergie d'un portail coulissant motorisé (télécommande/récepteur + cellules photoélectriques, carte électronique, voyant clignotant, secteur 230 V, relais, moteur électrique, pignon-crémaillère).",
+    "modelSolution": [
+      "1. Chaîne d'information (haut) : ACQUÉRIR (récepteur radio + cellules photoélectriques) → TRAITER (carte électronique) → COMMUNIQUER (voyant clignotant + ordre vers le relais).",
+      "2. Chaîne d'énergie (bas) : ALIMENTER (secteur 230 V) → DISTRIBUER (relais commandé par la carte) → CONVERTIR (moteur électrique) → TRANSMETTRE (pignon-crémaillère) → Action : ouvrir/fermer le portail.",
+      "3. Flèche de commande verticale reliant le bloc TRAITER/COMMUNIQUER au bloc DISTRIBUER."
+    ],
+    "commonTrap": "Placer le pignon-crémaillère dans CONVERTIR (il ne change pas la forme d'énergie, il la transmet !) ou oublier la flèche d'ordre vers DISTRIBUER.",
+    "rubric": [
+      {
+        "id": "tech-sep",
+        "label": "Séparation nette Info / Énergie + flèche d'ordre",
+        "checkHint": "Les deux chaînes sont parallèles et reliées par une flèche d'ordre vers le bloc DISTRIBUER."
+      },
+      {
+        "id": "tech-order",
+        "label": "Les 7 blocs dans l'ordre exact",
+        "checkHint": "Acquérir → Traiter → Communiquer (info) et Alimenter → Distribuer → Convertir → Transmettre (énergie)."
+      },
+      {
+        "id": "tech-comp",
+        "label": "Constituants réels placés dans le bon bloc",
+        "checkHint": "Chaque constituant de l'énoncé (cellules, carte, relais, moteur, pignon-crémaillère) est bien affecté."
+      }
+    ]
+  },
+  {
+    "id": "paper:tech:table-trace-algo",
+    "subjectId": "tech",
+    "chapterId": "t_prog",
+    "notionId": "t.4.prog_var_bcl",
+    "methodId": "t_prog:m0",
+    "title": "Construire la table de trace d'un algorithme à boucle",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo, règle.",
+    "prompt": "Sur ton cahier, dresse le tableau de trace (colonne Tour, variable score, condition) de l'algorithme suivant et donne la valeur finale de score : mettre score à 2 ; répéter 4 fois : [ si score < 10 alors mettre score à score × 2 sinon ajouter −3 à score ].",
+    "modelSolution": [
+      "Initialisation : score = 2.",
+      "Tour 1 : 2 < 10 (Vrai) → score = 2 × 2 = 4.",
+      "Tour 2 : 4 < 10 (Vrai) → score = 4 × 2 = 8.",
+      "Tour 3 : 8 < 10 (Vrai) → score = 8 × 2 = 16.",
+      "Tour 4 : 16 < 10 (Faux) → branche sinon → score = 16 − 3 = 13. Valeur finale affichée : 13."
+    ],
+    "commonTrap": "Tester la condition sur la valeur initiale une seule fois au lieu de la réévaluer à chaque tour de boucle.",
+    "rubric": [
+      {
+        "id": "trace-init",
+        "label": "Ligne d'initialisation et 4 tours numérotés",
+        "checkHint": "Mon tableau montre bien l'état initial (score = 2) suivi exactement des tours 1, 2, 3 et 4."
+      },
+      {
+        "id": "trace-cond",
+        "label": "Condition réévaluée à chaque tour",
+        "checkHint": "J'ai vérifié score < 10 à chaque tour (Vrai aux tours 1–3, Faux au tour 4)."
+      },
+      {
+        "id": "trace-final",
+        "label": "Valeur finale exacte obtenue (13)",
+        "checkHint": "La suite des valeurs est bien 2 → 4 → 8 → 16 → 13."
+      }
+    ]
+  },
+  {
+    "id": "paper:tech:plan-ip-salle",
+    "subjectId": "tech",
+    "chapterId": "t_res",
+    "notionId": "t.4.res_topo",
+    "methodId": "t_res:m0",
+    "title": "Plan d'adressage IPv4 d'un réseau local de classe",
+    "tier": 2,
+    "estimatedMinutes": 5,
+    "materialsHint": "Cahier, stylo, règle.",
+    "prompt": "Dessine le schéma en étoile du réseau local d'une salle de Technologie comprenant un switch, un routeur (passerelle 192.168.1.254), trois PC et une imprimante réseau. Attribue une adresse IPv4 valide sans conflit à chaque machine (masque 255.255.255.0) et explique le rôle du DNS lors de l'accès à un site web.",
+    "modelSolution": [
+      "1. Topologie en étoile : les 3 PC, l'imprimante et le routeur (192.168.1.254) sont tous reliés au switch central.",
+      "2. Plan d'adressage dans le même sous-réseau 192.168.1.x (x entre 1 et 253, tous distincts) : ex. PC1 = 192.168.1.10, PC2 = 192.168.1.11, PC3 = 192.168.1.12, Imprimante = 192.168.1.50.",
+      "3. Rôle du DNS : lorsque l'élève saisit un nom de domaine, le serveur DNS traduit ce nom lisible en adresse IP du serveur web pour permettre l'acheminement des paquets via le routeur."
+    ],
+    "commonTrap": "Attribuer un octet supérieur à 255 (ex. 192.168.1.300), utiliser l'adresse réseau .0 ou broadcast .255, ou donner deux fois la même IP.",
+    "rubric": [
+      {
+        "id": "ip-topo",
+        "label": "Schéma en étoile autour du switch",
+        "checkHint": "Tous les postes et le routeur sont bien reliés au switch central (et non en chaîne)."
+      },
+      {
+        "id": "ip-valid",
+        "label": "Adresses IPv4 valides, même sous-réseau et sans conflit",
+        "checkHint": "Toutes mes adresses commencent par 192.168.1., ont un dernier octet unique entre 1 et 253, différent de 254."
+      },
+      {
+        "id": "ip-dns",
+        "label": "Rôle du DNS expliqué clairement",
+        "checkHint": "J'ai expliqué que le DNS traduit le nom de domaine en adresse IP."
+      }
+    ]
+  }
+]

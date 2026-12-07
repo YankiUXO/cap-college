@@ -1,0 +1,1894 @@
+{
+  "families": [
+    {
+      "id": "F1_aaa",
+      "label": "Invariables (A-A-A)",
+      "pattern": "base = prétérit = PP",
+      "tip": "Les 3 formes s'écrivent pareil ! Seul piège sonore : read se prononce /riːd/ au présent mais /red/ au passé."
+    },
+    {
+      "id": "F2_ought",
+      "label": "Terminaison en -ought / -aught",
+      "pattern": "A-B-B en /ɔːt/",
+      "tip": "Prétérit et participe passé identiques et prononcés /ɔːt/. Astuce : catch et teach prennent un a (caught, taught), les autres un o."
+    },
+    {
+      "id": "F3_iau",
+      "label": "Alternance vocalique i → a → u",
+      "pattern": "i → a → u (A-B-C)",
+      "tip": "La voyelle descend régulièrement : i (base) → a (prétérit) → u (PP), comme sing / sang / sung. Cousin proche : run / ran / run."
+    },
+    {
+      "id": "F4_o_en",
+      "label": "Prétérit en -o- / PP en -en (-orn)",
+      "pattern": "prétérit en -o- / PP en -en ou -orn",
+      "tip": "Retiens le son -o- au prétérit (spoke, broke, wore), puis ajoute -n ou -en au participe passé (spoken, broken, worn)."
+    },
+    {
+      "id": "F5_i_o_en",
+      "label": "Alternance i → o / i → i-en",
+      "pattern": "i → o (ou i court) → i-en",
+      "tip": "Trois sous-groupes simples : drive/ride/rise/write (-o- / -i-en), bite/hide (voyelle courte + double consonne), give/forgive (-ave / -iven)."
+    },
+    {
+      "id": "F6_ew_own",
+      "label": "Terminaison en -ew / -own (-awn)",
+      "pattern": "prétérit en -ew / PP en -own",
+      "tip": "Tous prennent -ew (son /uː/) au prétérit et -own (ou -awn pour draw) au participe passé."
+    },
+    {
+      "id": "F7_d_t",
+      "label": "Prétérit = Participe passé (A-B-B)",
+      "pattern": "A-B-B (-t, -d, -ept, -elt, voyelle)",
+      "tip": "La plus grande famille : une fois le prétérit appris, le participe passé est strictement identique ! Regroupe-les par rimes (keep/sleep/sweep, send/spend/lend, dig/stick/sting/swing)."
+    },
+    {
+      "id": "F8_core_mix",
+      "label": "Verbes piliers & formes atypiques",
+      "pattern": "A-B-C / A-B-A / A-A-B",
+      "tip": "Les indispensables du quotidien (be, do, go, see, eat, take) et les verbes en A-B-A (come, become, overcome) à connaître par cœur dès le collège."
+    }
+  ],
+  "verbs": [
+    {
+      "id": "bet",
+      "base": "bet",
+      "pret": "bet",
+      "pp": "bet",
+      "fr": "parier",
+      "family": "F1_aaa",
+      "ipa": [
+        "/bet/",
+        "/bet/",
+        "/bet/"
+      ],
+      "level": "3e",
+      "ctxPret": "Before the final match, Leo ___ his brother that France would score first.",
+      "ctxPP": "She has never ___ money on a race, only friendly dares."
+    },
+    {
+      "id": "burst",
+      "base": "burst",
+      "pret": "burst",
+      "pp": "burst",
+      "fr": "éclater",
+      "family": "F1_aaa",
+      "ipa": [
+        "/bɜːst/",
+        "/bɜːst/",
+        "/bɜːst/"
+      ],
+      "level": "3e",
+      "ctxPret": "A water pipe ___ in the basement during the winter frost.",
+      "ctxPP": "The whole room had ___ into applause before the singer finished."
+    },
+    {
+      "id": "cost",
+      "base": "cost",
+      "pret": "cost",
+      "pp": "cost",
+      "fr": "coûter",
+      "family": "F1_aaa",
+      "ipa": [
+        "/kɒst/",
+        "/kɒst/",
+        "/kɒst/"
+      ],
+      "level": "5e",
+      "ctxPret": "Those concert tickets ___ forty euros each last summer.",
+      "ctxPP": "Repairing the old bicycle has ___ far less than buying a new one."
+    },
+    {
+      "id": "cut",
+      "base": "cut",
+      "pret": "cut",
+      "pp": "cut",
+      "fr": "couper",
+      "family": "F1_aaa",
+      "ipa": [
+        "/kʌt/",
+        "/kʌt/",
+        "/kʌt/"
+      ],
+      "level": "5e",
+      "ctxPret": "Sam ___ the cardboard into four equal squares for the art project.",
+      "ctxPP": "The chef has already ___ the onions and carrots for the soup."
+    },
+    {
+      "id": "hit",
+      "base": "hit",
+      "pret": "hit",
+      "pp": "hit",
+      "fr": "frapper, heurter",
+      "family": "F1_aaa",
+      "ipa": [
+        "/hɪt/",
+        "/hɪt/",
+        "/hɪt/"
+      ],
+      "level": "5e",
+      "ctxPret": "The tennis ball ___ the net and bounced back onto our side.",
+      "ctxPP": "Heavy storms have ___ the Atlantic coast twice this autumn."
+    },
+    {
+      "id": "hurt",
+      "base": "hurt",
+      "pret": "hurt",
+      "pp": "hurt",
+      "fr": "blesser",
+      "family": "F1_aaa",
+      "ipa": [
+        "/hɜːt/",
+        "/hɜːt/",
+        "/hɜːt/"
+      ],
+      "level": "4e",
+      "ctxPret": "Those cruel messages online really ___ Maya's feelings.",
+      "ctxPP": "He has just ___ his ankle on the wet field and cannot finish the match."
+    },
+    {
+      "id": "let",
+      "base": "let",
+      "pret": "let",
+      "pp": "let",
+      "fr": "laisser",
+      "family": "F1_aaa",
+      "ipa": [
+        "/let/",
+        "/let/",
+        "/let/"
+      ],
+      "level": "5e",
+      "ctxPret": "Last year, my parents ___ me stay up late on New Year's Eve.",
+      "ctxPP": "The teacher has ___ the group use the science lab during lunch break."
+    },
+    {
+      "id": "put",
+      "base": "put",
+      "pret": "put",
+      "pp": "put",
+      "fr": "mettre",
+      "family": "F1_aaa",
+      "ipa": [
+        "/pʊt/",
+        "/pʊt/",
+        "/pʊt/"
+      ],
+      "level": "6e",
+      "ctxPret": "Ines ___ her lab coat in her locker after chemistry class.",
+      "ctxPP": "We have ___ all the recycling bins near the courtyard entrance."
+    },
+    {
+      "id": "quit",
+      "base": "quit",
+      "pret": "quit",
+      "pp": "quit",
+      "fr": "quitter, arrêter",
+      "family": "F1_aaa",
+      "ipa": [
+        "/kwɪt/",
+        "/kwɪt/",
+        "/kwɪt/"
+      ],
+      "level": "4e",
+      "ctxPret": "After three stressful months, Arthur ___ that toxic group chat.",
+      "ctxPP": "Two players have ___ the basketball club because of their schedule."
+    },
+    {
+      "id": "read",
+      "base": "read",
+      "pret": "read",
+      "pp": "read",
+      "fr": "lire",
+      "family": "F1_aaa",
+      "ipa": [
+        "/riːd/",
+        "/red/",
+        "/red/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last night, Nora ___ two chapters of her detective novel before midnight.",
+      "ctxPP": "Our class has already ___ three short stories in English this term."
+    },
+    {
+      "id": "set",
+      "base": "set",
+      "pret": "set",
+      "pp": "set",
+      "fr": "poser, fixer, régler",
+      "family": "F1_aaa",
+      "ipa": [
+        "/set/",
+        "/set/",
+        "/set/"
+      ],
+      "level": "4e",
+      "ctxPret": "I ___ my alarm for 6:30 a.m. so I would not miss the school bus.",
+      "ctxPP": "The athletics club has ___ a new regional record in the relay."
+    },
+    {
+      "id": "shut",
+      "base": "shut",
+      "pret": "shut",
+      "pp": "shut",
+      "fr": "fermer",
+      "family": "F1_aaa",
+      "ipa": [
+        "/ʃʌt/",
+        "/ʃʌt/",
+        "/ʃʌt/"
+      ],
+      "level": "4e",
+      "ctxPret": "A sudden gust of wind ___ the classroom door with a loud bang.",
+      "ctxPP": "The librarian has already ___ all the windows before locking up."
+    },
+    {
+      "id": "split",
+      "base": "split",
+      "pret": "split",
+      "pp": "split",
+      "fr": "diviser, partager",
+      "family": "F1_aaa",
+      "ipa": [
+        "/splɪt/",
+        "/splɪt/",
+        "/splɪt/"
+      ],
+      "level": "3e",
+      "ctxPret": "Yesterday, the four friends ___ the cost of the birthday gift equally.",
+      "ctxPP": "The guide has ___ the visitors into two smaller groups for the tour."
+    },
+    {
+      "id": "spread",
+      "base": "spread",
+      "pret": "spread",
+      "pp": "spread",
+      "fr": "répandre, diffuser",
+      "family": "F1_aaa",
+      "ipa": [
+        "/spred/",
+        "/spred/",
+        "/spred/"
+      ],
+      "level": "4e",
+      "ctxPret": "A false rumour ___ across the entire school in less than an hour.",
+      "ctxPP": "Unverified screenshots have ___ quickly on social media."
+    },
+    {
+      "id": "bring",
+      "base": "bring",
+      "pret": "brought",
+      "pp": "brought",
+      "fr": "apporter",
+      "family": "F2_ought",
+      "ipa": [
+        "/brɪŋ/",
+        "/brɔːt/",
+        "/brɔːt/"
+      ],
+      "level": "5e",
+      "ctxPret": "Hugo ___ homemade apple muffins for the end-of-term picnic.",
+      "ctxPP": "Everyone has ___ a reusable bottle for the mountain hike."
+    },
+    {
+      "id": "buy",
+      "base": "buy",
+      "pret": "bought",
+      "pp": "bought",
+      "fr": "acheter",
+      "family": "F2_ought",
+      "ipa": [
+        "/baɪ/",
+        "/bɔːt/",
+        "/bɔːt/"
+      ],
+      "level": "5e",
+      "ctxPret": "On Saturday morning, Clara ___ a second-hand guitar at the flea market.",
+      "ctxPP": "My aunt has just ___ train tickets to visit Edinburgh next month."
+    },
+    {
+      "id": "catch",
+      "base": "catch",
+      "pret": "caught",
+      "pp": "caught",
+      "fr": "attraper",
+      "family": "F2_ought",
+      "ipa": [
+        "/kætʃ/",
+        "/kɔːt/",
+        "/kɔːt/"
+      ],
+      "level": "5e",
+      "ctxPret": "The goalkeeper dived to the left and ___ the ball with one hand.",
+      "ctxPP": "Several students have ___ a bad cold since the weather turned rainy."
+    },
+    {
+      "id": "fight",
+      "base": "fight",
+      "pret": "fought",
+      "pp": "fought",
+      "fr": "se battre",
+      "family": "F2_ought",
+      "ipa": [
+        "/faɪt/",
+        "/fɔːt/",
+        "/fɔːt/"
+      ],
+      "level": "4e",
+      "ctxPret": "Suffragettes ___ bravely for women's voting rights in Britain.",
+      "ctxPP": "Firefighters have ___ the forest blaze for over twelve hours."
+    },
+    {
+      "id": "seek",
+      "base": "seek",
+      "pret": "sought",
+      "pp": "sought",
+      "fr": "chercher, rechercher",
+      "family": "F2_ought",
+      "ipa": [
+        "/siːk/",
+        "/sɔːt/",
+        "/sɔːt/"
+      ],
+      "level": "3e",
+      "ctxPret": "When the cyberbullying began, the student ___ advice from the school nurse.",
+      "ctxPP": "Explorers have long ___ a safe northern passage through the Arctic ice."
+    },
+    {
+      "id": "teach",
+      "base": "teach",
+      "pret": "taught",
+      "pp": "taught",
+      "fr": "enseigner",
+      "family": "F2_ought",
+      "ipa": [
+        "/tiːtʃ/",
+        "/tɔːt/",
+        "/tɔːt/"
+      ],
+      "level": "4e",
+      "ctxPret": "Mrs Taylor ___ us how to spot fake news in media class.",
+      "ctxPP": "My grandfather has ___ me how to play chess and read a compass."
+    },
+    {
+      "id": "think",
+      "base": "think",
+      "pret": "thought",
+      "pp": "thought",
+      "fr": "penser",
+      "family": "F2_ought",
+      "ipa": [
+        "/θɪŋk/",
+        "/θɔːt/",
+        "/θɔːt/"
+      ],
+      "level": "5e",
+      "ctxPret": "At first, we ___ the maths problem was impossible to solve.",
+      "ctxPP": "Have you ___ about which high school options you want to pick?"
+    },
+    {
+      "id": "begin",
+      "base": "begin",
+      "pret": "began",
+      "pp": "begun",
+      "fr": "commencer",
+      "family": "F3_iau",
+      "ipa": [
+        "/bɪˈɡɪn/",
+        "/bɪˈɡæn/",
+        "/bɪˈɡʌn/"
+      ],
+      "level": "5e",
+      "ctxPret": "The documentary ___ with rare footage of London in 1920.",
+      "ctxPP": "The cherry trees in the park have already ___ to blossom."
+    },
+    {
+      "id": "drink",
+      "base": "drink",
+      "pret": "drank",
+      "pp": "drunk",
+      "fr": "boire",
+      "family": "F3_iau",
+      "ipa": [
+        "/drɪŋk/",
+        "/dræŋk/",
+        "/drʌŋk/"
+      ],
+      "level": "6e",
+      "ctxPret": "After the cross-country race, every runner ___ a full glass of water.",
+      "ctxPP": "Who has ___ all the orange juice in the fridge?"
+    },
+    {
+      "id": "ring",
+      "base": "ring",
+      "pret": "rang",
+      "pp": "rung",
+      "fr": "sonner",
+      "family": "F3_iau",
+      "ipa": [
+        "/rɪŋ/",
+        "/ræŋ/",
+        "/rʌŋ/"
+      ],
+      "level": "5e",
+      "ctxPret": "The school bell ___ just as I wrote the last sentence of my essay.",
+      "ctxPP": "The church bells have ___ every Sunday morning for centuries."
+    },
+    {
+      "id": "run",
+      "base": "run",
+      "pret": "ran",
+      "pp": "run",
+      "fr": "courir",
+      "family": "F3_iau",
+      "ipa": [
+        "/rʌn/",
+        "/ræn/",
+        "/rʌn/"
+      ],
+      "level": "6e",
+      "ctxPret": "Liam ___ three laps around the stadium without stopping once.",
+      "ctxPP": "Our robotics team has ___ out of spare batteries before the contest."
+    },
+    {
+      "id": "sing",
+      "base": "sing",
+      "pret": "sang",
+      "pp": "sung",
+      "fr": "chanter",
+      "family": "F3_iau",
+      "ipa": [
+        "/sɪŋ/",
+        "/sæŋ/",
+        "/sʌŋ/"
+      ],
+      "level": "6e",
+      "ctxPret": "The choir ___ a traditional Irish ballad at the winter concert.",
+      "ctxPP": "She has ___ on stage with her sister since she was nine."
+    },
+    {
+      "id": "sink",
+      "base": "sink",
+      "pret": "sank",
+      "pp": "sunk",
+      "fr": "couler, sombrer",
+      "family": "F3_iau",
+      "ipa": [
+        "/sɪŋk/",
+        "/sæŋk/",
+        "/sʌŋk/"
+      ],
+      "level": "3e",
+      "ctxPret": "The Titanic struck an iceberg and ___ in the North Atlantic in 1912.",
+      "ctxPP": "Our handmade paper boat has ___ to the bottom of the pond."
+    },
+    {
+      "id": "swim",
+      "base": "swim",
+      "pret": "swam",
+      "pp": "swum",
+      "fr": "nager",
+      "family": "F3_iau",
+      "ipa": [
+        "/swɪm/",
+        "/swæm/",
+        "/swʌm/"
+      ],
+      "level": "5e",
+      "ctxPret": "During our holiday in Brittany last August, we ___ in the cold ocean every morning.",
+      "ctxPP": "Jade has ___ five hundred metres in PE class without taking a break."
+    },
+    {
+      "id": "break",
+      "base": "break",
+      "pret": "broke",
+      "pp": "broken",
+      "fr": "casser",
+      "family": "F4_o_en",
+      "ipa": [
+        "/breɪk/",
+        "/brəʊk/",
+        "/ˈbrəʊkən/"
+      ],
+      "level": "5e",
+      "ctxPret": "Tom accidentally ___ a glass beaker during the physics experiment.",
+      "ctxPP": "Oh no, someone has ___ the zipper on my backpack!"
+    },
+    {
+      "id": "choose",
+      "base": "choose",
+      "pret": "chose",
+      "pp": "chosen",
+      "fr": "choisir",
+      "family": "F4_o_en",
+      "ipa": [
+        "/tʃuːz/",
+        "/tʃəʊz/",
+        "/ˈtʃəʊzən/"
+      ],
+      "level": "5e",
+      "ctxPret": "Our group ___ renewable energy as the topic for the science poster.",
+      "ctxPP": "The jury has ___ three finalists for the short-film festival."
+    },
+    {
+      "id": "forget",
+      "base": "forget",
+      "pret": "forgot",
+      "pp": "forgotten",
+      "fr": "oublier",
+      "family": "F4_o_en",
+      "ipa": [
+        "/fəˈɡet/",
+        "/fəˈɡɒt/",
+        "/fəˈɡɒtən/"
+      ],
+      "level": "5e",
+      "ctxPret": "Noah ___ his gym shoes at home and had to borrow a pair.",
+      "ctxPP": "I have completely ___ the password to my old tablet."
+    },
+    {
+      "id": "freeze",
+      "base": "freeze",
+      "pret": "froze",
+      "pp": "frozen",
+      "fr": "geler",
+      "family": "F4_o_en",
+      "ipa": [
+        "/friːz/",
+        "/frəʊz/",
+        "/ˈfrəʊzən/"
+      ],
+      "level": "4e",
+      "ctxPret": "The lake ___ overnight when temperatures dropped below minus ten.",
+      "ctxPP": "The screen on the classroom computer has ___ again."
+    },
+    {
+      "id": "speak",
+      "base": "speak",
+      "pret": "spoke",
+      "pp": "spoken",
+      "fr": "parler",
+      "family": "F4_o_en",
+      "ipa": [
+        "/spiːk/",
+        "/spəʊk/",
+        "/ˈspəʊkən/"
+      ],
+      "level": "5e",
+      "ctxPret": "A courageous witness ___ up to defend the new pupil in the hallway.",
+      "ctxPP": "English is ___ as an official language on every inhabited continent."
+    },
+    {
+      "id": "steal",
+      "base": "steal",
+      "pret": "stole",
+      "pp": "stolen",
+      "fr": "voler (dérober)",
+      "family": "F4_o_en",
+      "ipa": [
+        "/stiːl/",
+        "/stəʊl/",
+        "/ˈstəʊlən/"
+      ],
+      "level": "4e",
+      "ctxPret": "In the mystery story, a masked thief ___ the diamond necklace at midnight.",
+      "ctxPP": "Two locked bikes were ___ outside the train station last week."
+    },
+    {
+      "id": "swear",
+      "base": "swear",
+      "pret": "swore",
+      "pp": "sworn",
+      "fr": "jurer",
+      "family": "F4_o_en",
+      "ipa": [
+        "/sweə/",
+        "/swɔː/",
+        "/swɔːn/"
+      ],
+      "level": "3e",
+      "ctxPret": "Yesterday, the two friends ___ to keep the surprise party a secret until Friday.",
+      "ctxPP": "Every witness in the courtroom has ___ to tell the truth."
+    },
+    {
+      "id": "tear",
+      "base": "tear",
+      "pret": "tore",
+      "pp": "torn",
+      "fr": "déchirer",
+      "family": "F4_o_en",
+      "ipa": [
+        "/teə/",
+        "/tɔː/",
+        "/tɔːn/"
+      ],
+      "level": "3e",
+      "ctxPret": "Yesterday morning, I ___ the sleeve of my jacket on a rusty nail in the garden.",
+      "ctxPP": "Someone had ___ two pages out of the vintage atlas."
+    },
+    {
+      "id": "wake",
+      "base": "wake",
+      "pret": "woke",
+      "pp": "woken",
+      "fr": "(se) réveiller",
+      "family": "F4_o_en",
+      "ipa": [
+        "/weɪk/",
+        "/wəʊk/",
+        "/ˈwəʊkən/"
+      ],
+      "level": "5e",
+      "ctxPret": "A loud clap of thunder ___ the whole neighbourhood at three in the morning.",
+      "ctxPP": "The baby has finally ___ up after a two-hour nap."
+    },
+    {
+      "id": "wear",
+      "base": "wear",
+      "pret": "wore",
+      "pp": "worn",
+      "fr": "porter (vêtement)",
+      "family": "F4_o_en",
+      "ipa": [
+        "/weə/",
+        "/wɔː/",
+        "/wɔːn/"
+      ],
+      "level": "5e",
+      "ctxPret": "During our exchange visit last year, students in London ___ dark blue blazers and striped ties.",
+      "ctxPP": "These hiking boots have been ___ on dozens of mountain trails."
+    },
+    {
+      "id": "bite",
+      "base": "bite",
+      "pret": "bit",
+      "pp": "bitten",
+      "fr": "mordre",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/baɪt/",
+        "/bɪt/",
+        "/ˈbɪtən/"
+      ],
+      "level": "4e",
+      "ctxPret": "A mosquito ___ my arm while we were watching the stars by the river.",
+      "ctxPP": "Have you ever been ___ by a stray dog or a crab at the beach?"
+    },
+    {
+      "id": "drive",
+      "base": "drive",
+      "pret": "drove",
+      "pp": "driven",
+      "fr": "conduire",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/draɪv/",
+        "/drəʊv/",
+        "/ˈdrɪvən/"
+      ],
+      "level": "5e",
+      "ctxPret": "Uncle Paul ___ us all the way to the ferry port in Calais.",
+      "ctxPP": "My older sister has already ___ more than two thousand kilometres this year."
+    },
+    {
+      "id": "forgive",
+      "base": "forgive",
+      "pret": "forgave",
+      "pp": "forgiven",
+      "fr": "pardonner",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/fəˈɡɪv/",
+        "/fəˈɡeɪv/",
+        "/fəˈɡɪvən/"
+      ],
+      "level": "3e",
+      "ctxPret": "Once Lucas sincerely apologised, Chloe ___ him for his careless remark.",
+      "ctxPP": "She has ___ her teammate for missing the penalty kick."
+    },
+    {
+      "id": "give",
+      "base": "give",
+      "pret": "gave",
+      "pp": "given",
+      "fr": "donner",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/ɡɪv/",
+        "/ɡeɪv/",
+        "/ˈɡɪvən/"
+      ],
+      "level": "6e",
+      "ctxPret": "Our history teacher ___ a fascinating presentation on the Industrial Revolution.",
+      "ctxPP": "The school library has been ___ fifty brand-new graphic novels."
+    },
+    {
+      "id": "hide",
+      "base": "hide",
+      "pret": "hid",
+      "pp": "hidden",
+      "fr": "cacher",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/haɪd/",
+        "/hɪd/",
+        "/ˈhɪdən/"
+      ],
+      "level": "4e",
+      "ctxPret": "The frightened cat ___ under the sofa during the fireworks.",
+      "ctxPP": "Clues to the treasure hunt were ___ behind the old oak tree."
+    },
+    {
+      "id": "ride",
+      "base": "ride",
+      "pret": "rode",
+      "pp": "ridden",
+      "fr": "monter (vélo, cheval)",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/raɪd/",
+        "/rəʊd/",
+        "/ˈrɪdən/"
+      ],
+      "level": "5e",
+      "ctxPret": "Yesterday afternoon, we ___ our mountain bikes along the canal path.",
+      "ctxPP": "Has Enzo ever ___ a horse at the riding centre?"
+    },
+    {
+      "id": "rise",
+      "base": "rise",
+      "pret": "rose",
+      "pp": "risen",
+      "fr": "s’élever, se lever",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/raɪz/",
+        "/rəʊz/",
+        "/ˈrɪzən/"
+      ],
+      "level": "3e",
+      "ctxPret": "Thick white steam ___ from the hot springs in Iceland.",
+      "ctxPP": "Average global temperatures have ___ noticeably over the past century."
+    },
+    {
+      "id": "write",
+      "base": "write",
+      "pret": "wrote",
+      "pp": "written",
+      "fr": "écrire",
+      "family": "F5_i_o_en",
+      "ipa": [
+        "/raɪt/",
+        "/rəʊt/",
+        "/ˈrɪtən/"
+      ],
+      "level": "6e",
+      "ctxPret": "Mary Shelley ___ Frankenstein when she was only eighteen years old.",
+      "ctxPP": "Have you ___ a reply to our Scottish pen pals yet?"
+    },
+    {
+      "id": "blow",
+      "base": "blow",
+      "pret": "blew",
+      "pp": "blown",
+      "fr": "souffler",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/bləʊ/",
+        "/bluː/",
+        "/bləʊn/"
+      ],
+      "level": "4e",
+      "ctxPret": "The referee ___ his whistle to end the thrilling handball match.",
+      "ctxPP": "Strong gusts have ___ several branches onto the cycle lane."
+    },
+    {
+      "id": "draw",
+      "base": "draw",
+      "pret": "drew",
+      "pp": "drawn",
+      "fr": "dessiner",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/drɔː/",
+        "/druː/",
+        "/drɔːn/"
+      ],
+      "level": "5e",
+      "ctxPret": "Amine ___ a detailed map of the solar system in his notebook.",
+      "ctxPP": "This comic strip was ___ entirely with black ink and watercolours."
+    },
+    {
+      "id": "fly",
+      "base": "fly",
+      "pret": "flew",
+      "pp": "flown",
+      "fr": "voler (avion)",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/flaɪ/",
+        "/fluː/",
+        "/fləʊn/"
+      ],
+      "level": "5e",
+      "ctxPret": "In 1932, Amelia Earhart ___ solo across the Atlantic Ocean.",
+      "ctxPP": "Hundreds of migrating storks have ___ south for the winter."
+    },
+    {
+      "id": "grow",
+      "base": "grow",
+      "pret": "grew",
+      "pp": "grown",
+      "fr": "grandir, cultiver",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/ɡrəʊ/",
+        "/ɡruː/",
+        "/ɡrəʊn/"
+      ],
+      "level": "4e",
+      "ctxPret": "Our class ___ cherry tomatoes and basil in the eco-garden last spring.",
+      "ctxPP": "My little cousin has ___ ten centimetres since last summer!"
+    },
+    {
+      "id": "know",
+      "base": "know",
+      "pret": "knew",
+      "pp": "known",
+      "fr": "savoir, connaître",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/nəʊ/",
+        "/njuː/",
+        "/nəʊn/"
+      ],
+      "level": "5e",
+      "ctxPret": "Even without a dictionary, Zoe ___ every word in the reading test.",
+      "ctxPP": "Marie Curie is ___ worldwide for her discoveries in radioactivity."
+    },
+    {
+      "id": "throw",
+      "base": "throw",
+      "pret": "threw",
+      "pp": "thrown",
+      "fr": "lancer",
+      "family": "F6_ew_own",
+      "ipa": [
+        "/θrəʊ/",
+        "/θruː/",
+        "/θrəʊn/"
+      ],
+      "level": "4e",
+      "ctxPret": "The dog barked excitedly when Maya ___ the wooden stick into the park.",
+      "ctxPP": "Please check whether anyone has ___ away the lab instructions."
+    },
+    {
+      "id": "bend",
+      "base": "bend",
+      "pret": "bent",
+      "pp": "bent",
+      "fr": "plier, se pencher",
+      "family": "F7_d_t",
+      "ipa": [
+        "/bend/",
+        "/bent/",
+        "/bent/"
+      ],
+      "level": "3e",
+      "ctxPret": "He ___ down carefully to tie his shoelaces before the race.",
+      "ctxPP": "The metal wire has been ___ into the shape of a bridge arch."
+    },
+    {
+      "id": "bleed",
+      "base": "bleed",
+      "pret": "bled",
+      "pp": "bled",
+      "fr": "saigner",
+      "family": "F7_d_t",
+      "ipa": [
+        "/bliːd/",
+        "/bled/",
+        "/bled/"
+      ],
+      "level": "3e",
+      "ctxPret": "My knee ___ a little after I slipped on the gravel courtyard.",
+      "ctxPP": "His scraped elbow has finally stopped hurting, though it had ___ earlier."
+    },
+    {
+      "id": "build",
+      "base": "build",
+      "pret": "built",
+      "pp": "built",
+      "fr": "construire",
+      "family": "F7_d_t",
+      "ipa": [
+        "/bɪld/",
+        "/bɪlt/",
+        "/bɪlt/"
+      ],
+      "level": "4e",
+      "ctxPret": "The Romans ___ aqueducts that still stand across southern France.",
+      "ctxPP": "Our technology class has ___ a solar-powered miniature car."
+    },
+    {
+      "id": "burn",
+      "base": "burn",
+      "pret": "burnt/burned",
+      "pp": "burnt/burned",
+      "fr": "brûler",
+      "family": "F7_d_t",
+      "ipa": [
+        "/bɜːn/",
+        "/bɜːnt/",
+        "/bɜːnt/"
+      ],
+      "level": "4e",
+      "ctxPret": "The Great Fire of London ___ thousands of wooden houses in 1666.",
+      "ctxPP": "I forgot the timer and have ___ the toast again."
+    },
+    {
+      "id": "dig",
+      "base": "dig",
+      "pret": "dug",
+      "pp": "dug",
+      "fr": "creuser",
+      "family": "F7_d_t",
+      "ipa": [
+        "/dɪɡ/",
+        "/dʌɡ/",
+        "/dʌɡ/"
+      ],
+      "level": "3e",
+      "ctxPret": "Last summer, archaeologists ___ carefully around the ancient stone foundations.",
+      "ctxPP": "The neighbour's puppy has ___ three deep holes in the flowerbed."
+    },
+    {
+      "id": "dream",
+      "base": "dream",
+      "pret": "dreamt/dreamed",
+      "pp": "dreamt/dreamed",
+      "fr": "rêver",
+      "family": "F7_d_t",
+      "ipa": [
+        "/driːm/",
+        "/dremt/",
+        "/dremt/"
+      ],
+      "level": "4e",
+      "ctxPret": "As a child, Thomas Pesquet ___ of floating aboard a space station.",
+      "ctxPP": "I have always ___ of visiting the Scottish Highlands in autumn."
+    },
+    {
+      "id": "feed",
+      "base": "feed",
+      "pret": "fed",
+      "pp": "fed",
+      "fr": "nourrir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/fiːd/",
+        "/fed/",
+        "/fed/"
+      ],
+      "level": "4e",
+      "ctxPret": "Every morning at the farm, we ___ the goats and collected fresh eggs.",
+      "ctxPP": "Have you ___ the goldfish before leaving for school?"
+    },
+    {
+      "id": "feel",
+      "base": "feel",
+      "pret": "felt",
+      "pp": "felt",
+      "fr": "ressentir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/fiːl/",
+        "/felt/",
+        "/felt/"
+      ],
+      "level": "5e",
+      "ctxPret": "Everyone ___ proud when the class play received a standing ovation.",
+      "ctxPP": "Lina has ___ much more confident speaking English since the trip to York."
+    },
+    {
+      "id": "find",
+      "base": "find",
+      "pret": "found",
+      "pp": "found",
+      "fr": "trouver",
+      "family": "F7_d_t",
+      "ipa": [
+        "/faɪnd/",
+        "/faʊnd/",
+        "/faʊnd/"
+      ],
+      "level": "5e",
+      "ctxPret": "While cleaning the attic, Dad ___ a box of old black-and-white photos.",
+      "ctxPP": "Scientists have ___ signs of liquid water beneath the icy crust of Europa."
+    },
+    {
+      "id": "flee",
+      "base": "flee",
+      "pret": "fled",
+      "pp": "fled",
+      "fr": "fuir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/fliː/",
+        "/fled/",
+        "/fled/"
+      ],
+      "level": "3e",
+      "ctxPret": "Many inhabitants ___ Pompeii when Mount Vesuvius erupted in 79 AD.",
+      "ctxPP": "The startled deer had ___ into the mist before I could take a picture."
+    },
+    {
+      "id": "get",
+      "base": "get",
+      "pret": "got",
+      "pp": "got",
+      "fr": "obtenir, devenir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/ɡet/",
+        "/ɡɒt/",
+        "/ɡɒt/"
+      ],
+      "level": "6e",
+      "ctxPret": "Sami ___ eighteen out of twenty on his geometry test yesterday.",
+      "ctxPP": "The days have ___ much shorter since the end of October."
+    },
+    {
+      "id": "hang",
+      "base": "hang",
+      "pret": "hung",
+      "pp": "hung",
+      "fr": "accrocher, pendre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/hæŋ/",
+        "/hʌŋ/",
+        "/hʌŋ/"
+      ],
+      "level": "4e",
+      "ctxPret": "Yesterday, we ___ out at the skatepark for an hour after finishing our homework.",
+      "ctxPP": "The art teacher has ___ our watercolour landscapes along the corridor."
+    },
+    {
+      "id": "have",
+      "base": "have",
+      "pret": "had",
+      "pp": "had",
+      "fr": "avoir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/hæv/",
+        "/hæd/",
+        "/hæd/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last Tuesday, we ___ an intense debate about screen time during civic education.",
+      "ctxPP": "They have ___ the same reliable chemistry teacher for two years."
+    },
+    {
+      "id": "hear",
+      "base": "hear",
+      "pret": "heard",
+      "pp": "heard",
+      "fr": "entendre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/hɪə/",
+        "/hɜːd/",
+        "/hɜːd/"
+      ],
+      "level": "5e",
+      "ctxPret": "Last night outside the tent, we ___ an owl hooting in the pine trees.",
+      "ctxPP": "Have you ___ the latest podcast episode on renewable oceans?"
+    },
+    {
+      "id": "hold",
+      "base": "hold",
+      "pret": "held",
+      "pp": "held",
+      "fr": "tenir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/həʊld/",
+        "/held/",
+        "/held/"
+      ],
+      "level": "4e",
+      "ctxPret": "Paris ___ the Summer Olympic Games in 2024.",
+      "ctxPP": "The student council has ___ three meetings to organise the charity run."
+    },
+    {
+      "id": "keep",
+      "base": "keep",
+      "pret": "kept",
+      "pp": "kept",
+      "fr": "garder",
+      "family": "F7_d_t",
+      "ipa": [
+        "/kiːp/",
+        "/kept/",
+        "/kept/"
+      ],
+      "level": "5e",
+      "ctxPret": "She ___ a travel journal throughout her exchange week in Dublin.",
+      "ctxPP": "My parents have ___ every drawing I made in primary school."
+    },
+    {
+      "id": "lay",
+      "base": "lay",
+      "pret": "laid",
+      "pp": "laid",
+      "fr": "poser, pondre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/leɪ/",
+        "/leɪd/",
+        "/leɪd/"
+      ],
+      "level": "3e",
+      "ctxPret": "Before dinner, Mathis ___ the table with plates, forks and napkins.",
+      "ctxPP": "Sea turtles have ___ hundreds of eggs along this protected beach."
+    },
+    {
+      "id": "lead",
+      "base": "lead",
+      "pret": "led",
+      "pp": "led",
+      "fr": "mener, guider",
+      "family": "F7_d_t",
+      "ipa": [
+        "/liːd/",
+        "/led/",
+        "/led/"
+      ],
+      "level": "4e",
+      "ctxPret": "Martin Luther King Jr. ___ peaceful marches for civil rights in the 1960s.",
+      "ctxPP": "Careful teamwork has ___ our choir to win the regional prize."
+    },
+    {
+      "id": "learn",
+      "base": "learn",
+      "pret": "learnt/learned",
+      "pp": "learnt/learned",
+      "fr": "apprendre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/lɜːn/",
+        "/lɜːnt/",
+        "/lɜːnt/"
+      ],
+      "level": "5e",
+      "ctxPret": "Last week, we ___ how to measure electric current with an ammeter.",
+      "ctxPP": "I have ___ forty irregular verbs by grouping them into sound families."
+    },
+    {
+      "id": "leave",
+      "base": "leave",
+      "pret": "left",
+      "pp": "left",
+      "fr": "quitter, partir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/liːv/",
+        "/left/",
+        "/left/"
+      ],
+      "level": "5e",
+      "ctxPret": "The Eurostar ___ Gare du Nord on time and reached London in two hours.",
+      "ctxPP": "Someone has ___ a blue umbrella under the bench in room 204."
+    },
+    {
+      "id": "lend",
+      "base": "lend",
+      "pret": "lent",
+      "pp": "lent",
+      "fr": "prêter",
+      "family": "F7_d_t",
+      "ipa": [
+        "/lend/",
+        "/lent/",
+        "/lent/"
+      ],
+      "level": "4e",
+      "ctxPret": "When my pen ran out of ink, Sofia kindly ___ me hers.",
+      "ctxPP": "The museum has ___ two rare paintings to an exhibition in Tokyo."
+    },
+    {
+      "id": "light",
+      "base": "light",
+      "pret": "lit",
+      "pp": "lit",
+      "fr": "allumer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/laɪt/",
+        "/lɪt/",
+        "/lɪt/"
+      ],
+      "level": "4e",
+      "ctxPret": "Last night, we ___ the birthday candles right before bringing the cake into the room.",
+      "ctxPP": "Solar lanterns have ___ up the footpath all night long."
+    },
+    {
+      "id": "lose",
+      "base": "lose",
+      "pret": "lost",
+      "pp": "lost",
+      "fr": "perdre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/luːz/",
+        "/lɒst/",
+        "/lɒst/"
+      ],
+      "level": "5e",
+      "ctxPret": "Our school team ___ the semi-final by a single point in overtime.",
+      "ctxPP": "Have you ever ___ your bus pass on the way to school?"
+    },
+    {
+      "id": "make",
+      "base": "make",
+      "pret": "made",
+      "pp": "made",
+      "fr": "fabriquer, faire",
+      "family": "F7_d_t",
+      "ipa": [
+        "/meɪk/",
+        "/meɪd/",
+        "/meɪd/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last week, the students ___ posters against cyberbullying for the main hall.",
+      "ctxPP": "This violin was ___ by hand in a workshop in Mirecourt."
+    },
+    {
+      "id": "mean",
+      "base": "mean",
+      "pret": "meant",
+      "pp": "meant",
+      "fr": "signifier, vouloir dire",
+      "family": "F7_d_t",
+      "ipa": [
+        "/miːn/",
+        "/ment/",
+        "/ment/"
+      ],
+      "level": "4e",
+      "ctxPret": "She explained that she never ___ to embarrass anyone with her joke.",
+      "ctxPP": "That old Latin proverb has always ___ a great deal to my family."
+    },
+    {
+      "id": "meet",
+      "base": "meet",
+      "pret": "met",
+      "pp": "met",
+      "fr": "rencontrer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/miːt/",
+        "/met/",
+        "/met/"
+      ],
+      "level": "5e",
+      "ctxPret": "At the book fair, we ___ an illustrator who signed our novels.",
+      "ctxPP": "Have you ___ the new exchange student from Vancouver yet?"
+    },
+    {
+      "id": "pay",
+      "base": "pay",
+      "pret": "paid",
+      "pp": "paid",
+      "fr": "payer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/peɪ/",
+        "/peɪd/",
+        "/peɪd/"
+      ],
+      "level": "5e",
+      "ctxPret": "Everyone ___ close attention during the lab safety demonstration.",
+      "ctxPP": "My dad has already ___ for the museum entrance online."
+    },
+    {
+      "id": "say",
+      "base": "say",
+      "pret": "said",
+      "pp": "said",
+      "fr": "dire",
+      "family": "F7_d_t",
+      "ipa": [
+        "/seɪ/",
+        "/sed/",
+        "/sed/"
+      ],
+      "level": "6e",
+      "ctxPret": "The headteacher ___ that the science fair would open at nine o'clock.",
+      "ctxPP": "Nothing could undo the unkind words that had been ___ in anger."
+    },
+    {
+      "id": "sell",
+      "base": "sell",
+      "pret": "sold",
+      "pp": "sold",
+      "fr": "vendre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/sel/",
+        "/səʊld/",
+        "/səʊld/"
+      ],
+      "level": "5e",
+      "ctxPret": "Last Friday, the 4e classes ___ cakes and lemonade to fund their trip to Wales.",
+      "ctxPP": "All the copies of the school newspaper have been ___ out."
+    },
+    {
+      "id": "send",
+      "base": "send",
+      "pret": "sent",
+      "pp": "sent",
+      "fr": "envoyer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/send/",
+        "/sent/",
+        "/sent/"
+      ],
+      "level": "5e",
+      "ctxPret": "Before forwarding the message, Eva paused and never ___ it.",
+      "ctxPP": "NASA has ___ robotic rovers to analyse Martian rocks."
+    },
+    {
+      "id": "shine",
+      "base": "shine",
+      "pret": "shone",
+      "pp": "shone",
+      "fr": "briller",
+      "family": "F7_d_t",
+      "ipa": [
+        "/ʃaɪn/",
+        "/ʃɒn/",
+        "/ʃɒn/"
+      ],
+      "level": "4e",
+      "ctxPret": "The winter sun ___ brightly on the freshly fallen snow.",
+      "ctxPP": "That lighthouse beacon has ___ over the rocky bay since 1885."
+    },
+    {
+      "id": "shoot",
+      "base": "shoot",
+      "pret": "shot",
+      "pp": "shot",
+      "fr": "tirer, filmer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/ʃuːt/",
+        "/ʃɒt/",
+        "/ʃɒt/"
+      ],
+      "level": "4e",
+      "ctxPret": "The cinema club ___ a five-minute thriller in the school library.",
+      "ctxPP": "This wildlife documentary was ___ in New Zealand over two winters."
+    },
+    {
+      "id": "sit",
+      "base": "sit",
+      "pret": "sat",
+      "pp": "sat",
+      "fr": "être assis",
+      "family": "F7_d_t",
+      "ipa": [
+        "/sɪt/",
+        "/sæt/",
+        "/sæt/"
+      ],
+      "level": "6e",
+      "ctxPret": "We ___ in the front row so we could see every experiment clearly.",
+      "ctxPP": "The elderly musician has ___ on that same park bench every afternoon."
+    },
+    {
+      "id": "sleep",
+      "base": "sleep",
+      "pret": "slept",
+      "pp": "slept",
+      "fr": "dormir",
+      "family": "F7_d_t",
+      "ipa": [
+        "/sliːp/",
+        "/slept/",
+        "/slept/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last Sunday, after hiking twelve kilometres, I ___ for ten straight hours.",
+      "ctxPP": "You look exhausted—have you ___ well this week?"
+    },
+    {
+      "id": "smell",
+      "base": "smell",
+      "pret": "smelt/smelled",
+      "pp": "smelt/smelled",
+      "fr": "sentir (odeur)",
+      "family": "F7_d_t",
+      "ipa": [
+        "/smel/",
+        "/smelt/",
+        "/smelt/"
+      ],
+      "level": "4e",
+      "ctxPret": "The bakery on the corner ___ of warm croissants and cinnamon.",
+      "ctxPP": "Have you ever ___ fresh lavender right after a summer thunderstorm?"
+    },
+    {
+      "id": "spell",
+      "base": "spell",
+      "pret": "spelt/spelled",
+      "pp": "spelt/spelled",
+      "fr": "épeler",
+      "family": "F7_d_t",
+      "ipa": [
+        "/spel/",
+        "/spelt/",
+        "/spelt/"
+      ],
+      "level": "5e",
+      "ctxPret": "The winner of the spelling bee ___ \"archaeology\" without hesitating.",
+      "ctxPP": "Check your essay carefully: \"environment\" is often ___ incorrectly."
+    },
+    {
+      "id": "spend",
+      "base": "spend",
+      "pret": "spent",
+      "pp": "spent",
+      "fr": "dépenser, passer (temps)",
+      "family": "F7_d_t",
+      "ipa": [
+        "/spend/",
+        "/spent/",
+        "/spent/"
+      ],
+      "level": "5e",
+      "ctxPret": "Last July, my cousins ___ ten days sailing off the coast of Cornwall.",
+      "ctxPP": "We have ___ three hours rehearsing our dialogue for the oral test."
+    },
+    {
+      "id": "spill",
+      "base": "spill",
+      "pret": "spilt/spilled",
+      "pp": "spilt/spilled",
+      "fr": "renverser (liquide)",
+      "family": "F7_d_t",
+      "ipa": [
+        "/spɪl/",
+        "/spɪlt/",
+        "/spɪlt/"
+      ],
+      "level": "3e",
+      "ctxPret": "Oops, I ___ cold water across my geography worksheet!",
+      "ctxPP": "Someone has ___ black ink near the classroom sink."
+    },
+    {
+      "id": "spoil",
+      "base": "spoil",
+      "pret": "spoilt/spoiled",
+      "pp": "spoilt/spoiled",
+      "fr": "gâcher, gâter",
+      "family": "F7_d_t",
+      "ipa": [
+        "/spɔɪl/",
+        "/spɔɪlt/",
+        "/spɔɪlt/"
+      ],
+      "level": "4e",
+      "ctxPret": "A nasty gossip post ___ the peaceful atmosphere of the school trip.",
+      "ctxPP": "Don't tell me the ending—my brother has already ___ two films for me!"
+    },
+    {
+      "id": "stand",
+      "base": "stand",
+      "pret": "stood",
+      "pp": "stood",
+      "fr": "être debout",
+      "family": "F7_d_t",
+      "ipa": [
+        "/stænd/",
+        "/stʊd/",
+        "/stʊd/"
+      ],
+      "level": "5e",
+      "ctxPret": "During the incident yesterday, bystanders ___ up for their classmate instead of laughing along.",
+      "ctxPP": "Stonehenge has ___ on Salisbury Plain for over four thousand years."
+    },
+    {
+      "id": "stick",
+      "base": "stick",
+      "pret": "stuck",
+      "pp": "stuck",
+      "fr": "coller, coincer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/stɪk/",
+        "/stʌk/",
+        "/stʌk/"
+      ],
+      "level": "3e",
+      "ctxPret": "Maya ___ colourful notes onto her revision board to review dates.",
+      "ctxPP": "The commuter train has been ___ outside the tunnel for twenty minutes."
+    },
+    {
+      "id": "sting",
+      "base": "sting",
+      "pret": "stung",
+      "pp": "stung",
+      "fr": "piquer (insecte)",
+      "family": "F7_d_t",
+      "ipa": [
+        "/stɪŋ/",
+        "/stʌŋ/",
+        "/stʌŋ/"
+      ],
+      "level": "3e",
+      "ctxPret": "A wasp ___ Adam on the hand while he was picking ripe plums.",
+      "ctxPP": "Have you ever been ___ by a jellyfish while swimming in the sea?"
+    },
+    {
+      "id": "strike",
+      "base": "strike",
+      "pret": "struck",
+      "pp": "struck",
+      "fr": "frapper, faire grève",
+      "family": "F7_d_t",
+      "ipa": [
+        "/straɪk/",
+        "/strʌk/",
+        "/strʌk/"
+      ],
+      "level": "3e",
+      "ctxPret": "Lightning ___ the tall pine tree at the edge of the meadow.",
+      "ctxPP": "A clever solution has just ___ me for the final physics exercise."
+    },
+    {
+      "id": "sweep",
+      "base": "sweep",
+      "pret": "swept",
+      "pp": "swept",
+      "fr": "balayer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/swiːp/",
+        "/swept/",
+        "/swept/"
+      ],
+      "level": "3e",
+      "ctxPret": "Yesterday after the art workshop, two volunteers ___ the sawdust off the floor.",
+      "ctxPP": "Strong Atlantic winds have ___ dry leaves across the whole square."
+    },
+    {
+      "id": "swing",
+      "base": "swing",
+      "pret": "swung",
+      "pp": "swung",
+      "fr": "se balancer",
+      "family": "F7_d_t",
+      "ipa": [
+        "/swɪŋ/",
+        "/swʌŋ/",
+        "/swʌŋ/"
+      ],
+      "level": "3e",
+      "ctxPret": "The gymnast ___ gracefully from the high bar before landing cleanly.",
+      "ctxPP": "The rusty garden gate has ___ back and forth in the wind all afternoon."
+    },
+    {
+      "id": "tell",
+      "base": "tell",
+      "pret": "told",
+      "pp": "told",
+      "fr": "raconter, dire",
+      "family": "F7_d_t",
+      "ipa": [
+        "/tel/",
+        "/təʊld/",
+        "/təʊld/"
+      ],
+      "level": "5e",
+      "ctxPret": "Grandma ___ us thrilling stories about growing up near the harbour.",
+      "ctxPP": "Have you ___ a trusted adult about the rumour going around?"
+    },
+    {
+      "id": "understand",
+      "base": "understand",
+      "pret": "understood",
+      "pp": "understood",
+      "fr": "comprendre",
+      "family": "F7_d_t",
+      "ipa": [
+        "/ˌʌndəˈstænd/",
+        "/ˌʌndəˈstʊd/",
+        "/ˌʌndəˈstʊd/"
+      ],
+      "level": "5e",
+      "ctxPret": "Once the teacher drew the diagram, everyone ___ Pythagoras' theorem.",
+      "ctxPP": "I have finally ___ the difference between past simple and present perfect."
+    },
+    {
+      "id": "win",
+      "base": "win",
+      "pret": "won",
+      "pp": "won",
+      "fr": "gagner",
+      "family": "F7_d_t",
+      "ipa": [
+        "/wɪn/",
+        "/wʌn/",
+        "/wʌn/"
+      ],
+      "level": "5e",
+      "ctxPret": "Our 4e coding club ___ first prize at the regional robotics challenge.",
+      "ctxPP": "How many gold medals has she ___ at international championships?"
+    },
+    {
+      "id": "be",
+      "base": "be",
+      "pret": "was/were",
+      "pp": "been",
+      "fr": "être",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/biː/",
+        "/wɒz/ · /wɜː/",
+        "/biːn/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last Saturday, the science museum ___ packed with curious visitors.",
+      "ctxPP": "Have you ever ___ to London or Dublin with your family?"
+    },
+    {
+      "id": "beat",
+      "base": "beat",
+      "pret": "beat",
+      "pp": "beaten",
+      "fr": "battre",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/biːt/",
+        "/biːt/",
+        "/ˈbiːtən/"
+      ],
+      "level": "4e",
+      "ctxPret": "Our volleyball team ___ the defending champions in three straight sets.",
+      "ctxPP": "That chess computer has never been ___ by anyone in our club."
+    },
+    {
+      "id": "become",
+      "base": "become",
+      "pret": "became",
+      "pp": "become",
+      "fr": "devenir",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/bɪˈkʌm/",
+        "/bɪˈkeɪm/",
+        "/bɪˈkʌm/"
+      ],
+      "level": "4e",
+      "ctxPret": "In 1903, Marie Curie ___ the first woman to win a Nobel Prize.",
+      "ctxPP": "Checking your sources has ___ an essential reflex online."
+    },
+    {
+      "id": "come",
+      "base": "come",
+      "pret": "came",
+      "pp": "come",
+      "fr": "venir",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/kʌm/",
+        "/keɪm/",
+        "/kʌm/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last Thursday, two Australian musicians ___ to our school for an acoustic workshop.",
+      "ctxPP": "Spring has ___ early this year, and the parks are already green."
+    },
+    {
+      "id": "do",
+      "base": "do",
+      "pret": "did",
+      "pp": "done",
+      "fr": "faire",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/duː/",
+        "/dɪd/",
+        "/dʌn/"
+      ],
+      "level": "6e",
+      "ctxPret": "Yesterday evening, I ___ all my Spanish conjugation exercises before dinner.",
+      "ctxPP": "Have you ___ enough research for your oral presentation on climate?"
+    },
+    {
+      "id": "eat",
+      "base": "eat",
+      "pret": "ate",
+      "pp": "eaten",
+      "fr": "manger",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/iːt/",
+        "/et/",
+        "/ˈiːtən/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last summer in Brighton, we ___ fish and chips while watching the seagulls on the pier.",
+      "ctxPP": "Have you ever ___ traditional Welsh cakes warm from the griddle?"
+    },
+    {
+      "id": "fall",
+      "base": "fall",
+      "pret": "fell",
+      "pp": "fallen",
+      "fr": "tomber",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/fɔːl/",
+        "/fel/",
+        "/ˈfɔːlən/"
+      ],
+      "level": "5e",
+      "ctxPret": "An apple supposedly ___ near Isaac Newton and sparked his curiosity.",
+      "ctxPP": "A thick layer of autumn leaves has ___ across the forest trail."
+    },
+    {
+      "id": "forbid",
+      "base": "forbid",
+      "pret": "forbade",
+      "pp": "forbidden",
+      "fr": "interdire",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/fəˈbɪd/",
+        "/fəˈbeɪd/",
+        "/fəˈbɪdən/"
+      ],
+      "level": "3e",
+      "ctxPret": "The park ranger ___ visitors from lighting campfires during the drought.",
+      "ctxPP": "Using mobile phones during exams is strictly ___ in every school."
+    },
+    {
+      "id": "go",
+      "base": "go",
+      "pret": "went",
+      "pp": "gone",
+      "fr": "aller",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/ɡəʊ/",
+        "/went/",
+        "/ɡɒn/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last month, our 4e class ___ to the planetarium for an astronomy show.",
+      "ctxPP": "Where has Mateo ___? His backpack is still next to his desk."
+    },
+    {
+      "id": "lie",
+      "base": "lie",
+      "pret": "lay",
+      "pp": "lain",
+      "fr": "être allongé (≠ mentir)",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/laɪ/",
+        "/leɪ/",
+        "/leɪn/"
+      ],
+      "level": "4e",
+      "ctxPret": "Yesterday afternoon, after the long hike, we ___ on the warm grass looking up at the clouds.",
+      "ctxPP": "The sunken wooden shipwreck has ___ untouched on the seabed for centuries."
+    },
+    {
+      "id": "overcome",
+      "base": "overcome",
+      "pret": "overcame",
+      "pp": "overcome",
+      "fr": "surmonter, vaincre",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/ˌəʊvəˈkʌm/",
+        "/ˌəʊvəˈkeɪm/",
+        "/ˌəʊvəˈkʌm/"
+      ],
+      "level": "3e",
+      "ctxPret": "With steady practice, Yasmine ___ her fear of speaking in public.",
+      "ctxPP": "The engineering team has ___ every obstacle to launch the satellite."
+    },
+    {
+      "id": "see",
+      "base": "see",
+      "pret": "saw",
+      "pp": "seen",
+      "fr": "voir",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/siː/",
+        "/sɔː/",
+        "/siːn/"
+      ],
+      "level": "6e",
+      "ctxPret": "Last night, through the telescope, we ___ the bright rings of Saturn clearly.",
+      "ctxPP": "Have you ___ the new wildlife exhibition at the natural history museum?"
+    },
+    {
+      "id": "shake",
+      "base": "shake",
+      "pret": "shook",
+      "pp": "shaken",
+      "fr": "secouer, trembler",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/ʃeɪk/",
+        "/ʃʊk/",
+        "/ˈʃeɪkən/"
+      ],
+      "level": "4e",
+      "ctxPret": "At last Saturday's final, both team captains ___ hands warmly before the kickoff.",
+      "ctxPP": "A mild tremor has ___ several coastal villages overnight."
+    },
+    {
+      "id": "show",
+      "base": "show",
+      "pret": "showed",
+      "pp": "shown",
+      "fr": "montrer",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/ʃəʊ/",
+        "/ʃəʊd/",
+        "/ʃəʊn/"
+      ],
+      "level": "4e",
+      "ctxPret": "The witness ___ the principal the edited photo to clear up the rumour.",
+      "ctxPP": "Recent surveys have ___ that daily reading improves memory."
+    },
+    {
+      "id": "take",
+      "base": "take",
+      "pret": "took",
+      "pp": "taken",
+      "fr": "prendre",
+      "family": "F8_core_mix",
+      "ipa": [
+        "/teɪk/",
+        "/tʊk/",
+        "/ˈteɪkən/"
+      ],
+      "level": "6e",
+      "ctxPret": "Before leaving the botanical garden, Clara ___ three photos of the orchids.",
+      "ctxPP": "Our class has ___ part in the national clean-up day every spring."
+    }
+  ]
+}
