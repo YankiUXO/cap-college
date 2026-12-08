@@ -23,8 +23,12 @@ import {
 import type { AtomicSessionCard, BuiltSession } from '../../engines/session-orchestrator';
 import {
   createEmptyDatabase,
+  createEmptyLangSRS,
+  createEmptyLangStats,
   dbToSyncPayload,
   loadDatabase,
+  normalizeLangSRS,
+  normalizeLangStats,
   saveDatabase,
 } from '../../storage/db';
 import type { AppDatabase, ControleBlancResult } from '../../storage/db';
@@ -113,6 +117,7 @@ interface AppContextValue {
   updateSettings: (patch: Partial<UserSettings>) => void;
   toggleNotebook: () => void;
   recordControleBlanc: (res: Omit<ControleBlancResult, 'id' | 'updatedAt'>) => void;
+  mutateLangDb: (mutator: (draft: AppDatabase) => void) => void;
   applyRemoteSync: (remote: SyncPayload) => void;
   importLegacyJson: (raw: unknown) => LegacyImportResult;
   importPackJson: (raw: unknown) => PackImportResult;
@@ -120,6 +125,19 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
+
+function scrollWindowToTop(): void {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  try {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  } catch {
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // jsdom or restricted environment
+    }
+  }
+}
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [ready, setReady] = useState(false);
@@ -184,6 +202,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (next !== '#/parent') {
         setParentUnlocked(false);
       }
+      scrollWindowToTop();
     };
     const onOnline = () => setIsOffline(false);
     const onOffline = () => setIsOffline(true);
@@ -215,6 +234,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (normalized !== '#/parent') {
       setParentUnlocked(false);
     }
+    scrollWindowToTop();
   }, []);
 
   const previewSession = useMemo(() => {
@@ -566,6 +586,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [persistDb],
   );
 
+  const mutateLangDb = useCallback(
+    (mutator: (draft: AppDatabase) => void) => {
+      persistDb((prev) => {
+        const next = structuredClone(prev);
+        if (!next.langSRS) next.langSRS = createEmptyLangSRS();
+        if (!next.langStats) next.langStats = createEmptyLangStats();
+        mutator(next);
+        next.langSRS = normalizeLangSRS(next.langSRS);
+        next.langStats = normalizeLangStats(next.langStats);
+        return next;
+      });
+    },
+    [persistDb],
+  );
+
   const applyRemoteSync = useCallback(
     (remote: SyncPayload) => {
       persistDb((prev) => applySyncPayloadToDb(prev, remote));
@@ -626,6 +661,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateSettings,
       toggleNotebook,
       recordControleBlanc,
+      mutateLangDb,
       applyRemoteSync,
       importLegacyJson,
       importPackJson,
@@ -652,6 +688,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateSettings,
       toggleNotebook,
       recordControleBlanc,
+      mutateLangDb,
       applyRemoteSync,
       importLegacyJson,
       importPackJson,

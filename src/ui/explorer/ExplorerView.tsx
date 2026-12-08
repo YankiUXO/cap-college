@@ -1,34 +1,161 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { plainTitle } from '../../core/sanitize';
-import type { Chapter, SubjectId } from '../../core/types';
+import type {
+  Chapter,
+  MethodItem,
+  SubjectId,
+  SvgAstNode,
+  SynthesisRule,
+} from '../../core/types';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
 import { useApp } from '../state/AppContext';
 import { InteractiveLabWidget } from '../widgets/InteractiveLabWidget';
 
+type ExplorerTab = 'methods' | 'cours' | 'examples' | 'glossary';
+
+const TAB_ORDER: readonly ExplorerTab[] = ['methods', 'cours', 'examples', 'glossary'];
+
+const RULE_KIND_META: Record<
+  SynthesisRule['kind'],
+  { label: string; badgeClass: string }
+> = {
+  rule: { label: 'Règle', badgeClass: 'cap-rule-badge--rule' },
+  structure: { label: 'Structure', badgeClass: 'cap-rule-badge--structure' },
+  formula: { label: 'Formule', badgeClass: 'cap-rule-badge--formula' },
+  repere: { label: 'Repère', badgeClass: 'cap-rule-badge--repere' },
+};
+
+function normalizeFold(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function findMatchingGlossaryTerms(
+  method: MethodItem,
+  glossary: readonly [string, string][],
+): [string, string][] {
+  if (!glossary.length) return [];
+  const haystack = normalizeFold(
+    plainTitle(`${method.ifAsked} ${method.method} ${method.trap}`),
+  );
+  if (!haystack) return [];
+
+  const matched: [string, string][] = [];
+  const seen = new Set<string>();
+
+  for (const entry of glossary) {
+    const rawTerm = typeof entry[0] === 'string' ? entry[0].trim() : '';
+    const rawDef = typeof entry[1] === 'string' ? entry[1].trim() : '';
+    if (!rawTerm || !rawDef) continue;
+
+    const fullNorm = normalizeFold(rawTerm);
+    if (fullNorm.length < 2 || seen.has(fullNorm)) continue;
+
+    const candidates: string[] = [fullNorm];
+    const parenIdx = rawTerm.indexOf('(');
+    if (parenIdx > 0) {
+      const baseNorm = normalizeFold(rawTerm.slice(0, parenIdx).trim());
+      if (baseNorm.length >= 3 && baseNorm !== fullNorm) {
+        candidates.push(baseNorm);
+      }
+    }
+
+    const isMatch = candidates.some((cand) => {
+      const pluralSuffix = cand.length >= 4 && !cand.includes(' ') ? 's?' : '';
+      const pattern = new RegExp(
+        `(^|[^a-z0-9])${escapeRegex(cand)}${pluralSuffix}(?=$|[^a-z0-9])`,
+        'i',
+      );
+      return pattern.test(haystack);
+    });
+
+    if (isMatch) {
+      seen.add(fullNorm);
+      matched.push([rawTerm, rawDef]);
+    }
+  }
+
+  return matched;
+}
+
+function scrollPageToTop(): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.scrollTop = 0;
+    if (document.body) {
+      document.body.scrollTop = 0;
+    }
+  }
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.scrollTo === 'function' &&
+    !(typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent))
+  ) {
+    try {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
 export const ExplorerView: React.FC = () => {
   const { contentIndex, navigate, launchDailySession } = useApp();
   const subjects = useMemo(() => contentIndex.getSubjects(), [contentIndex]);
+
+  const dstCount = useMemo(
+    () =>
+      contentIndex
+        .getChapters({ level: '4e' })
+        .reduce((sum, c) => sum + (Array.isArray(c.dsts) ? c.dsts.length : 0), 0),
+    [contentIndex],
+  );
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectId | null>(null);
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
 
+  // Chapter detail exploratory states
+  const [activeTab, setActiveTab] = useState<ExplorerTab>('methods');
+  const [openLessonIndices, setOpenLessonIndices] = useState<Set<number>>(() => new Set([0]));
+  const [openGlossaryKey, setOpenGlossaryKey] = useState<string | null>(null);
+  const [glossaryQuery, setGlossaryQuery] = useState('');
+  const [flippedFlashcards, setFlippedFlashcards] = useState<Set<number>>(() => new Set());
+  const [expandedMethodExamples, setExpandedMethodExamples] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [highlightedExampleId, setHighlightedExampleId] = useState<string | null>(null);
+
+  const tabButtonRefs = useRef<Partial<Record<ExplorerTab, HTMLButtonElement | null>>>({});
+
+  // Reset all chapter-local exploratory states when switching chapters
+  useEffect(() => {
+    setActiveTab('methods');
+    setOpenLessonIndices(new Set([0]));
+    setOpenGlossaryKey(null);
+    setGlossaryQuery('');
+    setFlippedFlashcards(new Set());
+    setExpandedMethodExamples(new Set());
+    setHighlightedExampleId(null);
+    if (selectedChapterId) {
+      scrollPageToTop();
+    }
+  }, [selectedChapterId]);
+
   const chapters = useMemo(() => {
     const list = contentIndex.getChapters(
       selectedSubject ? { subjectId: selectedSubject, level: '4e' } : { level: '4e' },
     );
-    const q = search
-      .trim()
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+    const q = normalizeFold(search.trim());
     if (!q) return list;
     return list.filter((c) => {
-      const hay = `${plainTitle(c.title)} ${c.theme} ${c.id}`
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+      const hay = normalizeFold(`${plainTitle(c.title)} ${c.theme} ${c.id}`);
       return hay.includes(q);
     });
   }, [contentIndex, selectedSubject, search]);
@@ -37,12 +164,205 @@ export const ExplorerView: React.FC = () => {
     ? (contentIndex.getChapter(selectedChapterId) ?? undefined)
     : undefined;
 
+  const lessonList = useMemo(
+    () => (Array.isArray(selectedChapter?.lesson) ? selectedChapter.lesson : []),
+    [selectedChapter],
+  );
+
+  const labBlocks = useMemo(
+    () => lessonList.filter((b) => Boolean(b.widget)),
+    [lessonList],
+  );
+
+  // Exclude empty widget-only blocks (e.g. p_int.lesson[7]) since labs live above the tabs
+  const courseLessonBlocks = useMemo(
+    () =>
+      lessonList.filter(
+        (b) => Boolean(b.html && b.html.trim().length > 0) || Boolean(b.fig) || Boolean(b.fig2),
+      ),
+    [lessonList],
+  );
+
+  const methods = useMemo(
+    () =>
+      Array.isArray(selectedChapter?.synth?.methods) ? selectedChapter.synth.methods : [],
+    [selectedChapter],
+  );
+
+  const rules = useMemo(
+    () => (Array.isArray(selectedChapter?.synth?.rules) ? selectedChapter.synth.rules : []),
+    [selectedChapter],
+  );
+
+  const workedExamples = useMemo(
+    () =>
+      Array.isArray(selectedChapter?.workedExamples) ? selectedChapter.workedExamples : [],
+    [selectedChapter],
+  );
+
+  const glossary = useMemo(
+    () => (Array.isArray(selectedChapter?.glossary) ? selectedChapter.glossary : []),
+    [selectedChapter],
+  );
+
+  const flashcards = useMemo(
+    () => (Array.isArray(selectedChapter?.flashcards) ? selectedChapter.flashcards : []),
+    [selectedChapter],
+  );
+
+  const timeline = useMemo(
+    () => (Array.isArray(selectedChapter?.timeline) ? selectedChapter.timeline : []),
+    [selectedChapter],
+  );
+
+  const bands = useMemo(
+    () => (Array.isArray(selectedChapter?.bands) ? selectedChapter.bands : []),
+    [selectedChapter],
+  );
+
+  const methodGlossaryMap = useMemo(() => {
+    const map = new Map<string, [string, string][]>();
+    for (const m of methods) {
+      map.set(m.id, findMatchingGlossaryTerms(m, glossary));
+    }
+    return map;
+  }, [methods, glossary]);
+
+  const filteredGlossary = useMemo(() => {
+    const q = normalizeFold(glossaryQuery.trim());
+    if (!q) return glossary;
+    return glossary.filter(([term, def]) => {
+      return normalizeFold(`${term} ${def}`).includes(q);
+    });
+  }, [glossary, glossaryQuery]);
+
+  const allLessonsOpen =
+    courseLessonBlocks.length > 0 && openLessonIndices.size >= courseLessonBlocks.length;
+
+  const allFlashcardsFlipped =
+    flashcards.length > 0 && flippedFlashcards.size >= flashcards.length;
+
+  const toggleLessonBlock = (idx: number) => {
+    setOpenLessonIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) {
+        next.delete(idx);
+      } else {
+        next.add(idx);
+      }
+      return next;
+    });
+  };
+
+  const toggleAllLessonBlocks = () => {
+    if (allLessonsOpen) {
+      setOpenLessonIndices(new Set());
+    } else {
+      setOpenLessonIndices(new Set(courseLessonBlocks.map((_, idx) => idx)));
+    }
+  };
+
+  const toggleMethodExamplePreview = (methodId: string) => {
+    setExpandedMethodExamples((prev) => {
+      const next = new Set(prev);
+      if (next.has(methodId)) {
+        next.delete(methodId);
+      } else {
+        next.add(methodId);
+      }
+      return next;
+    });
+  };
+
+  const jumpToWorkedExample = (exampleId: string) => {
+    setHighlightedExampleId(exampleId);
+    setActiveTab('examples');
+  };
+
+  const toggleFlashcard = (idx: number) => {
+    setFlippedFlashcards((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) {
+        next.delete(idx);
+      } else {
+        next.add(idx);
+      }
+      return next;
+    });
+  };
+
+  const toggleAllFlashcards = () => {
+    if (allFlashcardsFlipped) {
+      setFlippedFlashcards(new Set());
+    } else {
+      setFlippedFlashcards(new Set(flashcards.map((_, idx) => idx)));
+    }
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, tab: ExplorerTab) => {
+    const idx = TAB_ORDER.indexOf(tab);
+    if (idx < 0) return;
+
+    let targetTab: ExplorerTab | null = null;
+    if (e.key === 'ArrowRight') {
+      targetTab = TAB_ORDER[(idx + 1) % TAB_ORDER.length] ?? null;
+    } else if (e.key === 'ArrowLeft') {
+      targetTab = TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length] ?? null;
+    } else if (e.key === 'Home') {
+      targetTab = TAB_ORDER[0] ?? null;
+    } else if (e.key === 'End') {
+      targetTab = TAB_ORDER[TAB_ORDER.length - 1] ?? null;
+    }
+
+    if (targetTab) {
+      e.preventDefault();
+      setActiveTab(targetTab);
+      tabButtonRefs.current[targetTab]?.focus();
+    }
+  };
+
+  const tabItems: { id: ExplorerTab; label: string; count: number; testId: string }[] = [
+    {
+      id: 'methods',
+      label: 'Méthodes pas à pas',
+      count: methods.length,
+      testId: 'explorer-tab-methods',
+    },
+    {
+      id: 'cours',
+      label: 'Comprendre le cours',
+      count: courseLessonBlocks.length,
+      testId: 'explorer-tab-cours',
+    },
+    {
+      id: 'examples',
+      label: 'Exemples résolus',
+      count: workedExamples.length,
+      testId: 'explorer-tab-examples',
+    },
+    {
+      id: 'glossary',
+      label: 'Glossaire & Repères',
+      count: glossary.length + flashcards.length + timeline.length,
+      testId: 'explorer-tab-glossary',
+    },
+  ];
+
+  const getTimelineDotColor = (idx: number): string | undefined => {
+    for (const [startIdx, endIdx, , color] of bands) {
+      if (idx >= startIdx && idx <= endIdx && typeof color === 'string' && color.trim()) {
+        return color;
+      }
+    }
+    return undefined;
+  };
+
   return (
     <div data-testid="explorer-view" className="space-y-5 cap-fade-in">
       <div className="space-y-1">
         <h1 className="text-2xl font-extrabold m-0">Explorer la 4e</h1>
         <p className="text-sm text-[var(--muted)] m-0">
-          8 matières, méthodes pas à pas, labos interactifs, ateliers langues audio et contrôles blancs volontaires.
+          8 matières, cours complets, méthodes pas à pas, labos interactifs, ateliers langues audio et contrôles blancs volontaires.
         </p>
       </div>
 
@@ -81,7 +401,7 @@ export const ExplorerView: React.FC = () => {
             <div>
               <div className="font-bold text-sm text-[var(--ink)]">Contrôle blanc volontaire</div>
               <div className="text-xs text-[var(--muted)]">
-                33 vrais DST &amp; IE de 4e pour se tester en conditions réelles
+                {dstCount} sujets types DST de 4e pour se tester en conditions réelles
               </div>
             </div>
           </div>
@@ -132,7 +452,9 @@ export const ExplorerView: React.FC = () => {
                 }`}
               >
                 <div className="font-bold text-sm text-[var(--ink)]">{sub.name}</div>
-                <div className="text-xs text-[var(--muted)] mt-0.5">{sub.chapterCount} chapitres</div>
+                <div className="text-xs text-[var(--muted)] mt-0.5">
+                  {sub.chapterCount} chapitres
+                </div>
               </button>
             );
           })}
@@ -141,18 +463,40 @@ export const ExplorerView: React.FC = () => {
 
       {/* Selected Chapter Detail OR Chapter Cards Grid */}
       {selectedChapter ? (
-        <section data-testid="explorer-chapter-detail" className="cap-card-elevated p-5 sm:p-6 space-y-5 cap-fade-in">
+        <section
+          data-testid="explorer-chapter-detail"
+          className="cap-card-elevated p-5 sm:p-6 space-y-5 cap-fade-in"
+        >
+          {/* Always-visible header: Back button MUST remain the very first button inside explorer-chapter-detail */}
           <div className="flex items-start justify-between gap-3 flex-wrap">
-            <div>
+            <div className="min-w-0 space-y-1">
               <button
                 type="button"
+                data-testid="explorer-back-btn"
+                aria-label="Retour à tous les chapitres"
                 onClick={() => setSelectedChapterId(null)}
                 className="text-xs font-bold text-[var(--accent)] bg-transparent border-0 p-0 mb-1 cursor-pointer hover:underline"
               >
                 ← Tous les chapitres
               </button>
               <h2 className="text-xl font-extrabold m-0">{plainTitle(selectedChapter.title)}</h2>
-              <p className="text-xs text-[var(--muted)] m-0 mt-0.5">{selectedChapter.theme}</p>
+              <p className="text-xs text-[var(--muted)] m-0">{selectedChapter.theme}</p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
+                  {methods.length} méth.
+                </span>
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
+                  {courseLessonBlocks.length} parties de cours
+                </span>
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
+                  {workedExamples.length} exemples
+                </span>
+                {glossary.length > 0 && (
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
+                    {glossary.length} termes
+                  </span>
+                )}
+              </div>
             </div>
 
             <button
@@ -165,82 +509,594 @@ export const ExplorerView: React.FC = () => {
             </button>
           </div>
 
-          {selectedChapter.synth.fig && (
+          {/* Always-visible chapter diagram */}
+          {selectedChapter.synth?.fig && (
             <SvgFigure fig={selectedChapter.synth.fig} testId="card-svg-figure" />
           )}
 
-          {/* Interactive Lab Widgets present in chapter */}
-          {selectedChapter.lesson.some((b) => b.widget) && (
+          {/* Always-visible Interactive Lab Widgets */}
+          {labBlocks.length > 0 && (
             <div data-testid="explorer-lab-container" className="space-y-3">
               <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
                 Labos interactifs du chapitre
               </h3>
-              {selectedChapter.lesson
-                .filter((b) => Boolean(b.widget))
-                .map((b, i) => (
-                  <InteractiveLabWidget key={i} descriptor={b.widget!} />
-                ))}
-            </div>
-          )}
-
-          {/* Compact Methods List (Si on te demande / Méthode / Piège — never a wall of text) */}
-          <div className="space-y-2.5">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
-              Méthodes clés ({selectedChapter.synth.methods.length})
-            </h3>
-            {selectedChapter.synth.methods.map((m) => (
-              <div
-                key={m.id}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2"
-              >
-                <div className="font-bold text-sm text-[var(--ink)]">{plainTitle(m.ifAsked)}</div>
-                <p className="text-sm text-[var(--ink-soft)] m-0">{plainTitle(m.method)}</p>
-                {m.trap && (
-                  <p className="text-xs text-[var(--amber)] m-0">
-                    <strong>Piège :</strong> {plainTitle(m.trap)}
-                  </p>
-                )}
-                <button
-                  type="button"
-                  data-testid="explorer-method-practice-btn"
-                  onClick={() =>
-                    launchDailySession({
-                      scopeChapterId: selectedChapter.id,
-                      scopeMethodId: m.id,
-                    })
-                  }
-                  className="cap-btn-soft px-3.5 py-1.5 text-xs"
-                >
-                  Pratiquer cette méthode →
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {/* Worked examples collapsible */}
-          {selectedChapter.workedExamples.length > 0 && (
-            <div className="space-y-2">
-              <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
-                Exemples résolus ({selectedChapter.workedExamples.length})
-              </h3>
-              {selectedChapter.workedExamples.slice(0, 3).map((ex) => (
-                <details
-                  key={ex.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm"
-                >
-                  <summary className="cursor-pointer font-semibold">{ex.heading}</summary>
-                  <div className="mt-2">
-                    <RichText html={ex.html} inlineFigs={ex.inlineFigs} />
-                  </div>
-                </details>
+              {labBlocks.map((b, i) => (
+                <InteractiveLabWidget
+                  key={`${selectedChapter.id}-${b.widget!.id}-${i}`}
+                  descriptor={b.widget!}
+                />
               ))}
             </div>
           )}
+
+          {/* Accessible 4-Tab Exploratory Navigation Bar */}
+          <div
+            role="tablist"
+            aria-label="Sections du chapitre"
+            data-testid="explorer-chapter-tabs"
+            className="cap-explorer-tabs"
+          >
+            {tabItems.map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    tabButtonRefs.current[tab.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`explorer-tab-${tab.id}`}
+                  data-testid={tab.testId}
+                  aria-selected={isSelected}
+                  aria-controls={`explorer-panel-${tab.id}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
+                  className="cap-explorer-tab"
+                >
+                  <span className="truncate">{tab.label}</span>
+                  <span className="cap-explorer-tab-count">{tab.count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Tab Panel */}
+          <div
+            role="tabpanel"
+            id={`explorer-panel-${activeTab}`}
+            aria-labelledby={`explorer-tab-${activeTab}`}
+            data-testid="explorer-tab-panel"
+            className="space-y-4 min-w-0"
+          >
+            {/* TAB 1: MÉTHODES PAS À PAS (DEFAULT) */}
+            {activeTab === 'methods' && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                  Méthodes pas à pas ({methods.length})
+                </h3>
+
+                {methods.length === 0 ? (
+                  <p className="text-sm text-[var(--muted)] m-0">
+                    Aucune méthode répertoriée pour ce chapitre.
+                  </p>
+                ) : (
+                  methods.map((m) => {
+                    const matchedTerms = methodGlossaryMap.get(m.id) ?? [];
+                    const matchedExample = m.workedExampleId
+                      ? workedExamples.find((w) => w.id === m.workedExampleId)
+                      : undefined;
+                    const isExamplePreviewOpen = expandedMethodExamples.has(m.id);
+
+                    const activeTermEntry = matchedTerms.find(
+                      ([term]) => openGlossaryKey === `${m.id}::${term}`,
+                    );
+
+                    return (
+                      <article
+                        key={m.id}
+                        data-testid="explorer-method-card"
+                        className="cap-method-card"
+                      >
+                        <div className="font-bold text-sm text-[var(--ink)]">
+                          <RichText as="span" html={m.ifAsked} />
+                        </div>
+
+                        <RichText html={m.method} className="text-sm text-[var(--ink-soft)]" />
+
+                        {m.trap && (
+                          <div className="cap-method-trap">
+                            <strong>Piège :</strong> <RichText as="span" html={m.trap} />
+                          </div>
+                        )}
+
+                        {/* Interactive inline glossary term chips */}
+                        {matchedTerms.length > 0 && (
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[11px] font-semibold text-[var(--muted)]">
+                                Termes clés :
+                              </span>
+                              {matchedTerms.map(([term]) => {
+                                const chipKey = `${m.id}::${term}`;
+                                const isOpen = openGlossaryKey === chipKey;
+                                return (
+                                  <button
+                                    key={term}
+                                    type="button"
+                                    data-testid="explorer-method-glossary-btn"
+                                    aria-expanded={isOpen}
+                                    onClick={() =>
+                                      setOpenGlossaryKey(isOpen ? null : chipKey)
+                                    }
+                                    className="cap-glossary-chip"
+                                  >
+                                    <span aria-hidden="true">?</span>
+                                    <span>{term}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            {activeTermEntry && (
+                              <div
+                                data-testid="explorer-method-glossary-popover"
+                                role="note"
+                                className="cap-glossary-popover"
+                              >
+                                <strong className="text-[var(--ink)]">
+                                  {activeTermEntry[0]} :
+                                </strong>{' '}
+                                {activeTermEntry[1]}
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Linked worked example preview when workedExampleId matches */}
+                        {matchedExample && (
+                          <div className="space-y-2">
+                            <button
+                              type="button"
+                              data-testid="explorer-method-example-toggle"
+                              aria-expanded={isExamplePreviewOpen}
+                              onClick={() => toggleMethodExamplePreview(m.id)}
+                              className="text-xs font-bold text-[var(--indigo)] bg-transparent border-0 p-0 cursor-pointer hover:underline"
+                            >
+                              {isExamplePreviewOpen
+                                ? "Masquer l'exemple lié"
+                                : "Voir l'exemple lié"}
+                            </button>
+
+                            {isExamplePreviewOpen && (
+                              <div
+                                data-testid="explorer-method-worked-example-preview"
+                                className="cap-method-example-preview space-y-2"
+                              >
+                                <div className="font-bold text-xs text-[var(--ink)]">
+                                  {matchedExample.heading}
+                                </div>
+                                <RichText
+                                  html={matchedExample.html}
+                                  inlineFigs={matchedExample.inlineFigs}
+                                  className="text-xs sm:text-sm"
+                                />
+                                <button
+                                  type="button"
+                                  data-testid="explorer-method-open-example-btn"
+                                  onClick={() => jumpToWorkedExample(matchedExample.id)}
+                                  className="text-xs font-bold text-[var(--accent)] bg-transparent border-0 p-0 cursor-pointer hover:underline"
+                                >
+                                  Ouvrir dans Exemples résolus →
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="pt-0.5">
+                          <button
+                            type="button"
+                            data-testid="explorer-method-practice-btn"
+                            onClick={() =>
+                              launchDailySession({
+                                scopeChapterId: selectedChapter.id,
+                                scopeMethodId: m.id,
+                              })
+                            }
+                            className="cap-btn-soft px-3.5 py-1.5 text-xs"
+                          >
+                            Pratiquer cette méthode →
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
+            {/* TAB 2: COMPRENDRE LE COURS */}
+            {activeTab === 'cours' && (
+              <div className="space-y-6">
+                {/* Section A: Synthesis Rules */}
+                {rules.length > 0 && (
+                  <div data-testid="explorer-synth-rules" className="space-y-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                      L&apos;essentiel à retenir ({rules.length})
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {rules.map((r, idx) => {
+                        const meta = RULE_KIND_META[r.kind] ?? RULE_KIND_META.rule;
+                        return (
+                          <article
+                            key={`${selectedChapter.id}-rule-${idx}`}
+                            data-testid="explorer-synth-rule"
+                            data-rule-kind={r.kind}
+                            className="cap-rule-card"
+                          >
+                            <span className={`cap-rule-badge ${meta.badgeClass}`}>
+                              {meta.label}
+                            </span>
+                            <div className="font-bold text-sm text-[var(--ink)]">{r.title}</div>
+                            <RichText html={r.body} className="text-sm text-[var(--ink-soft)]" />
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Section B: Full Collapsible Lesson Blocks */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                      Cours détaillé ({courseLessonBlocks.length})
+                    </h3>
+                    {courseLessonBlocks.length > 1 && (
+                      <button
+                        type="button"
+                        data-testid="explorer-lesson-toggle-all"
+                        onClick={toggleAllLessonBlocks}
+                        className="cap-btn-soft px-3 py-1 text-xs"
+                      >
+                        {allLessonsOpen ? 'Tout replier' : 'Tout déplier'}
+                      </button>
+                    )}
+                  </div>
+
+                  {courseLessonBlocks.length === 0 ? (
+                    <p className="text-sm text-[var(--muted)] m-0">
+                      Aucun bloc de cours détaillé disponible pour ce chapitre.
+                    </p>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {courseLessonBlocks.map((b, idx) => {
+                        const isOpen = openLessonIndices.has(idx);
+                        const hasBothFigs = Boolean(b.fig && b.fig2);
+                        return (
+                          <div
+                            key={`${selectedChapter.id}-lesson-${idx}`}
+                            data-testid="explorer-lesson-block"
+                            className={`cap-accordion ${isOpen ? 'is-open' : ''}`}
+                          >
+                            <button
+                              type="button"
+                              className="cap-accordion-trigger"
+                              aria-expanded={isOpen}
+                              aria-controls={`explorer-lesson-body-${idx}`}
+                              onClick={() => toggleLessonBlock(idx)}
+                            >
+                              <span>
+                                {idx + 1}. {b.heading}
+                              </span>
+                              <span className="cap-accordion-chevron" aria-hidden="true">
+                                ▾
+                              </span>
+                            </button>
+
+                            {isOpen && (
+                              <div
+                                id={`explorer-lesson-body-${idx}`}
+                                className="cap-accordion-body space-y-3"
+                              >
+                                {b.html && b.html.trim().length > 0 && (
+                                  <RichText
+                                    html={b.html}
+                                    inlineFigs={b.inlineFigs}
+                                    className="text-sm"
+                                  />
+                                )}
+                                {hasBothFigs ? (
+                                  <div className="cap-fig-pair">
+                                    <SvgFigure
+                                      fig={b.fig}
+                                      testId={`explorer-lesson-fig-${idx}`}
+                                    />
+                                    <SvgFigure
+                                      fig={b.fig2}
+                                      testId={`explorer-lesson-fig2-${idx}`}
+                                    />
+                                  </div>
+                                ) : (
+                                  <>
+                                    {b.fig && (
+                                      <SvgFigure
+                                        fig={b.fig}
+                                        testId={`explorer-lesson-fig-${idx}`}
+                                      />
+                                    )}
+                                    {b.fig2 && (
+                                      <SvgFigure
+                                        fig={b.fig2}
+                                        testId={`explorer-lesson-fig2-${idx}`}
+                                      />
+                                    )}
+                                  </>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: EXEMPLES RÉSOLUS (ALL EXAMPLES — NO .slice(0, 3)) */}
+            {activeTab === 'examples' && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                  Exemples résolus ({workedExamples.length})
+                </h3>
+
+                {workedExamples.length === 0 ? (
+                  <div
+                    data-testid="explorer-examples-empty"
+                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm text-[var(--muted)]"
+                  >
+                    Aucun exemple résolu rédigé pour ce chapitre pour le moment. Consulte les méthodes pas à pas ou lance une mini-séance d&apos;entraînement.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {workedExamples.map((ex, idx) => {
+                      const isHighlighted = highlightedExampleId === ex.id;
+                      const optionalFig = (ex as { fig?: SvgAstNode }).fig;
+                      return (
+                        <article
+                          key={ex.id}
+                          data-testid="explorer-worked-example"
+                          data-example-id={ex.id}
+                          className={`rounded-2xl border p-4 space-y-2.5 bg-[var(--surface)] ${
+                            isHighlighted
+                              ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
+                              : 'border-[var(--border)]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--emerald-soft)] text-[var(--emerald)] shrink-0">
+                                Exemple {idx + 1}
+                              </span>
+                              <h4 className="text-sm font-bold text-[var(--ink)] m-0">
+                                {ex.heading}
+                              </h4>
+                            </div>
+                            {isHighlighted && (
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                                Exemple lié
+                              </span>
+                            )}
+                          </div>
+                          <RichText
+                            html={ex.html}
+                            inlineFigs={ex.inlineFigs}
+                            className="text-sm"
+                          />
+                          {optionalFig && (
+                            <SvgFigure
+                              fig={optionalFig}
+                              testId={`explorer-example-fig-${idx}`}
+                            />
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 4: GLOSSAIRE & REPÈRES (TIMELINE, SEARCHABLE GLOSSARY, INTERACTIVE FLASHCARDS) */}
+            {activeTab === 'glossary' && (
+              <div className="space-y-6">
+                {/* Chronological Timeline (when present, e.g. HG/EMC) */}
+                {timeline.length > 0 && (
+                  <div data-testid="explorer-timeline-section" className="cap-timeline">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                      Repères chronologiques ({timeline.length})
+                    </h3>
+
+                    {bands.length > 0 && (
+                      <div
+                        data-testid="explorer-timeline-bands"
+                        className="cap-timeline-bands"
+                      >
+                        {bands.map(([startIdx, endIdx, label, color], idx) => {
+                          const startDate = timeline[startIdx]?.[0];
+                          const endDate = timeline[endIdx]?.[0];
+                          return (
+                            <span key={`${label}-${idx}`} className="cap-timeline-band">
+                              <span
+                                aria-hidden="true"
+                                className="w-2.5 h-2.5 rounded-full shrink-0"
+                                style={{ backgroundColor: color || 'var(--accent)' }}
+                              />
+                              <span>{label}</span>
+                              {startDate && endDate && (
+                                <span className="text-[var(--muted)] font-normal">
+                                  ({startDate} – {endDate})
+                                </span>
+                              )}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <ol className="cap-timeline-list">
+                      {timeline.map(([date, event], idx) => {
+                        const dotColor = getTimelineDotColor(idx);
+                        return (
+                          <li
+                            key={`${date}-${idx}`}
+                            data-testid="explorer-timeline-item"
+                            className="cap-timeline-item"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="cap-timeline-dot"
+                              style={dotColor ? { backgroundColor: dotColor } : undefined}
+                            />
+                            <span className="cap-timeline-date">{date}</span>
+                            <span className="cap-timeline-event">{event}</span>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </div>
+                )}
+
+                {/* Searchable Glossary */}
+                <div data-testid="explorer-glossary-section" className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                      Glossaire ({filteredGlossary.length}
+                      {glossaryQuery.trim() ? `/${glossary.length}` : ''})
+                    </h3>
+                  </div>
+
+                  {glossary.length > 0 && (
+                    <input
+                      type="search"
+                      data-testid="explorer-glossary-search"
+                      aria-label="Filtrer le glossaire"
+                      value={glossaryQuery}
+                      onChange={(e) => setGlossaryQuery(e.target.value)}
+                      placeholder="Filtrer un terme ou une définition..."
+                      className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3.5 py-2 text-sm"
+                    />
+                  )}
+
+                  {filteredGlossary.length === 0 ? (
+                    <div
+                      data-testid="explorer-glossary-empty"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 text-sm text-[var(--muted)]"
+                    >
+                      {glossaryQuery.trim()
+                        ? `Aucun terme ne correspond à « ${glossaryQuery.trim()} ».`
+                        : 'Aucun terme de glossaire pour ce chapitre.'}
+                    </div>
+                  ) : (
+                    <div className="cap-glossary-grid">
+                      {filteredGlossary.map(([term, definition], idx) => (
+                        <div
+                          key={`${term}-${idx}`}
+                          data-testid="explorer-glossary-item"
+                          className="cap-glossary-card"
+                        >
+                          <strong className="text-sm text-[var(--ink)]">{term}</strong>
+                          <p className="text-xs sm:text-sm text-[var(--ink-soft)] m-0">
+                            {definition}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Interactive Flip Flashcards */}
+                {flashcards.length > 0 && (
+                  <div data-testid="explorer-flashcards-section" className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)] m-0">
+                        Cartes mémo ({flashcards.length})
+                      </h3>
+                      <button
+                        type="button"
+                        data-testid="explorer-flashcards-toggle-all"
+                        onClick={toggleAllFlashcards}
+                        className="cap-btn-soft px-3 py-1 text-xs"
+                      >
+                        {allFlashcardsFlipped ? 'Tout masquer' : 'Tout révéler'}
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {flashcards.map(([front, back], idx) => {
+                        const isFlipped = flippedFlashcards.has(idx);
+                        return (
+                          <button
+                            key={`${selectedChapter.id}-flash-${idx}`}
+                            type="button"
+                            data-testid="explorer-flashcard-item"
+                            data-flipped={isFlipped ? 'true' : 'false'}
+                            aria-pressed={isFlipped}
+                            onClick={() => toggleFlashcard(idx)}
+                            className={`cap-flashcard ${
+                              isFlipped ? 'cap-flashcard--flipped' : ''
+                            }`}
+                          >
+                            <div className="cap-flashcard-inner">
+                              <div
+                                className="cap-flashcard-face cap-flashcard-front"
+                                aria-hidden={isFlipped}
+                              >
+                                <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--accent)]">
+                                  Question {idx + 1}
+                                </span>
+                                <RichText
+                                  html={front}
+                                  className="text-sm font-semibold text-[var(--ink)]"
+                                />
+                                <span className="text-xs font-semibold text-[var(--muted)]">
+                                  Voir la réponse
+                                </span>
+                              </div>
+
+                              <div
+                                className="cap-flashcard-face cap-flashcard-back"
+                                aria-hidden={!isFlipped}
+                              >
+                                <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--emerald)]">
+                                  Réponse
+                                </span>
+                                <RichText
+                                  html={back}
+                                  className="text-sm text-[var(--ink)]"
+                                />
+                                <span className="text-xs font-semibold text-[var(--muted)]">
+                                  Masquer la réponse
+                                </span>
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </section>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {chapters.map((ch) => {
-            const hasLab = ch.lesson.some((b) => Boolean(b.widget));
+            const hasLab = Array.isArray(ch.lesson) && ch.lesson.some((b) => Boolean(b.widget));
+            const methodCount = Array.isArray(ch.synth?.methods) ? ch.synth.methods.length : 0;
             return (
               <button
                 key={ch.id}
@@ -261,7 +1117,7 @@ export const ExplorerView: React.FC = () => {
                       </span>
                     )}
                     <span className="text-[11px] text-[var(--muted)]">
-                      {ch.synth.methods.length} méth.
+                      {methodCount} méth.
                     </span>
                   </div>
                 </div>

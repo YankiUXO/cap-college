@@ -637,5 +637,1645 @@
         "checkHint": "J'ai expliqué que le DNS traduit le nom de domaine en adresse IP."
       }
     ]
+  },
+  {
+    "id": "paper:maths:m_5e",
+    "subjectId": "maths",
+    "chapterId": "m_5e",
+    "notionId": "m.4.rappel5e_arith",
+    "methodId": "m_5e:m0",
+    "title": "Calculer l’aire d’une figure composée et un angle manquant",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, dessine à main levée un rectangle ABCD (8 cm × 5 cm) surmonté sur [CD] d’un triangle rectangle CDE de hauteur 3 cm, puis calcule l’aire totale de la figure en détaillant chaque étape.",
+    "modelSolution": [
+      "1. Aire du rectangle ABCD : A₁ = 8 × 5 = 40 cm².",
+      "2. Aire du triangle CDE (base 8 cm, hauteur 3 cm) : A₂ = (8 × 3) ÷ 2 = 12 cm².",
+      "3. Aire totale : A = A₁ + A₂ = 40 + 12 = 52 cm²."
+    ],
+    "commonTrap": "Oublier de diviser par 2 pour l’aire du triangle ou oublier l’unité cm².",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Schéma codé avec toutes les dimensions",
+        "checkHint": "Les longueurs 8 cm, 5 cm et 3 cm sont reportées proprement."
+      },
+      {
+        "id": "r1",
+        "label": "Deux aires calculées séparément avec formules",
+        "checkHint": "A₁ = L × l = 40 cm² et A₂ = (b × h) ÷ 2 = 12 cm²."
+      },
+      {
+        "id": "r2",
+        "label": "Addition finale et phrase réponse avec unité",
+        "checkHint": "Aire totale = 52 cm²."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m_rel",
+    "subjectId": "maths",
+    "chapterId": "m_rel",
+    "notionId": "m.4.rel_mul_div",
+    "methodId": "m_rel:m0",
+    "title": "Calculer un enchaînement de fractions avec division",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, calcule en détaillant chaque ligne et en simplifiant au maximum : A = 3/4 − (2/3) ÷ (8/9).",
+    "modelSolution": [
+      "1. Priorité à la division : (2/3) ÷ (8/9) = (2/3) × (9/8) = 18/24 = 3/4.",
+      "2. Soustraction finale : A = 3/4 − 3/4 = 0.",
+      "3. Vérification : 2/3 × 9/8 se simplifie directement par 2 et par 3 → (1 × 3)/(1 × 4) = 3/4."
+    ],
+    "commonTrap": "Inverser la première fraction au lieu de la seconde, ou soustraire avant de diviser.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Priorité respectée (division avant soustraction)",
+        "checkHint": "La division est traitée en premier sans toucher au 3/4."
+      },
+      {
+        "id": "r1",
+        "label": "Transformation en multiplication par l’inverse",
+        "checkHint": "(2/3) × (9/8) correctement posé et simplifié en 3/4."
+      },
+      {
+        "id": "r2",
+        "label": "Résultat final simplifié exact",
+        "checkHint": "A = 0 clairement mis en évidence."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m_pow",
+    "subjectId": "maths",
+    "chapterId": "m_pow",
+    "notionId": "m.4.pow_def",
+    "methodId": "m_pow:m0",
+    "title": "Simplifier une fraction de puissances de 10 en notation scientifique",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, calcule et donne l’écriture scientifique de B = (6 × 10⁵ × 4 × 10⁻²) ÷ (8 × 10⁴).",
+    "modelSolution": [
+      "1. Regrouper nombres et puissances de 10 : B = ((6 × 4) ÷ 8) × (10⁵ × 10⁻² ÷ 10⁴).",
+      "2. Calculer chaque bloc : 24 ÷ 8 = 3 ; 10⁵⁻²⁻⁴ = 10⁻¹.",
+      "3. Conclure en notation scientifique : B = 3 × 10⁻¹ (car 1 ≤ 3 < 10)."
+    ],
+    "commonTrap": "Additionner l’exposant du dénominateur au lieu de le soustraire (5 − 2 − 4 = −1).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Séparation claire nombres / puissances de 10",
+        "checkHint": "Les facteurs décimaux et les puissances de 10 sont regroupés."
+      },
+      {
+        "id": "r1",
+        "label": "Règles sur les exposants exactes",
+        "checkHint": "5 + (−2) − 4 = −1 sans erreur de signe."
+      },
+      {
+        "id": "r2",
+        "label": "Forme finale bien en notation scientifique",
+        "checkHint": "B = 3 × 10⁻¹ (avec 1 ≤ a < 10)."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m_prop",
+    "subjectId": "maths",
+    "chapterId": "m_prop",
+    "notionId": "m.4.prop_4e",
+    "methodId": "m_prop:m0",
+    "title": "Résoudre un problème de vitesse et de conversion de durée",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, résous ce problème : une cycliste parcourt 45 km en 1 h 48 min. Convertis la durée en heures décimales puis calcule sa vitesse moyenne en km/h.",
+    "modelSolution": [
+      "1. Conversion : 48 min = 48 ÷ 60 = 0,8 h, donc t = 1 + 0,8 = 1,8 h.",
+      "2. Formule de la vitesse : v = d ÷ t = 45 ÷ 1,8 = 25 km/h.",
+      "3. Phrase réponse : la vitesse moyenne de la cycliste est de 25 km/h."
+    ],
+    "commonTrap": "Écrire 1,48 h au lieu de 1,8 h (les minutes sont en base 60, pas en base 100 !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Conversion 48 min → 0,8 h justifiée",
+        "checkHint": "Division par 60 écrite clairement → t = 1,8 h."
+      },
+      {
+        "id": "r1",
+        "label": "Formule v = d ÷ t posée correctement",
+        "checkHint": "v = 45 ÷ 1,8 = 25."
+      },
+      {
+        "id": "r2",
+        "label": "Phrase réponse avec unité km/h",
+        "checkHint": "Résultat cohérent pour un vélo (25 km/h)."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m_stat",
+    "subjectId": "maths",
+    "chapterId": "m_stat",
+    "notionId": "m.4.stat_ind",
+    "methodId": "m_stat:m0",
+    "title": "Déterminer moyenne, médiane et étendue d’une série",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, étudie la série de notes suivante : 14 ; 8 ; 17 ; 11 ; 10 ; 12 ; 19. Range-la dans l’ordre croissant, puis calcule la moyenne, la médiane et l’étendue.",
+    "modelSolution": [
+      "1. Ordre croissant : 8 ; 10 ; 11 ; 12 ; 14 ; 17 ; 19 (effectif N = 7).",
+      "2. Moyenne : (8 + 10 + 11 + 12 + 14 + 17 + 19) ÷ 7 = 91 ÷ 7 = 13.",
+      "3. Médiane : 4e valeur = 12. Étendue : 19 − 8 = 11."
+    ],
+    "commonTrap": "Chercher la médiane sans avoir trié la série au préalable !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Série triée dans l’ordre croissant",
+        "checkHint": "8 ; 10 ; 11 ; 12 ; 14 ; 17 ; 19."
+      },
+      {
+        "id": "r1",
+        "label": "Moyenne calculée sans erreur",
+        "checkHint": "91 ÷ 7 = 13."
+      },
+      {
+        "id": "r2",
+        "label": "Médiane (12) et étendue (11) justifiées",
+        "checkHint": "Rang central identifié et écart max − min exact."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m_geo",
+    "subjectId": "maths",
+    "chapterId": "m_geo",
+    "notionId": "m.4.thales_tri",
+    "methodId": "m_geo:m0",
+    "title": "Rédiger une démonstration complète du théorème de Thalès",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, trace un triangle ABC avec M ∈ [AB], N ∈ [AC], (MN) ∥ (BC), AM = 4 cm, MB = 6 cm et BC = 15 cm. Rédige le calcul complet de MN.",
+    "modelSolution": [
+      "1. Calculer le grand côté : AB = AM + MB = 4 + 6 = 10 cm.",
+      "2. Citer les hypothèses et le théorème de Thalès : M ∈ [AB], N ∈ [AC] et (MN) ∥ (BC), donc AM/AB = AN/AC = MN/BC.",
+      "3. Remplacer et calculer : 4/10 = MN/15 ⇒ MN = (4 × 15) ÷ 10 = 6 cm."
+    ],
+    "commonTrap": "Utiliser MB = 6 cm au dénominateur au lieu du côté entier AB = 10 cm !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Grand côté AB = 10 cm calculé avant la formule",
+        "checkHint": "Piège du segment partiel MB évité."
+      },
+      {
+        "id": "r1",
+        "label": "Hypothèses (alignement + parallélisme) citées",
+        "checkHint": "Condition (MN) ∥ (BC) écrite avant l’égalité des rapports."
+      },
+      {
+        "id": "r2",
+        "label": "Produit en croix et conclusion exacts",
+        "checkHint": "MN = 6 cm avec unité."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_quadri",
+    "subjectId": "maths",
+    "chapterId": "m4_quadri",
+    "notionId": "m.4.quadri_parall",
+    "methodId": "m4_quadri:m0",
+    "title": "Démontrer qu’un quadrilatère est un losange puis un carré",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige la démonstration : ABCD est un parallélogramme tel que AB = BC = 6 cm et AC = BD. Prouve que ABCD est un carré en deux étapes.",
+    "modelSolution": [
+      "1. ABCD est un parallélogramme ayant deux côtés consécutifs égaux (AB = BC) → donc ABCD est un losange.",
+      "2. De plus, ABCD est un parallélogramme dont les diagonales ont la même longueur (AC = BD) → donc ABCD est aussi un rectangle.",
+      "3. Un quadrilatère qui est à la fois un losange et un rectangle est un carré."
+    ],
+    "commonTrap": "Conclure directement « carré » sans prouver séparément les propriétés du losange ET du rectangle.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Étape losange justifiée",
+        "checkHint": "Parallélogramme + AB = BC ⇒ losange."
+      },
+      {
+        "id": "r1",
+        "label": "Étape rectangle justifiée",
+        "checkHint": "Parallélogramme + AC = BD ⇒ rectangle."
+      },
+      {
+        "id": "r2",
+        "label": "Conclusion rigoureuse",
+        "checkHint": "Losange + rectangle ⇒ carré."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_transfo",
+    "subjectId": "maths",
+    "chapterId": "m4_transfo",
+    "notionId": "m.4.trans_def",
+    "methodId": "m4_transfo:m0",
+    "title": "Prouver que deux triangles sont semblables et calculer un côté",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, résous : ABC a pour angles Â = 45° et B̂ = 75° ; DEF a pour angles D̂ = 45° et F̂ = 60°. Montre que ABC et DEF sont semblables, puis trouve EF si BC = 8 cm, AB = 6 cm et DE = 9 cm.",
+    "modelSolution": [
+      "1. Somme des angles dans ABC : Ĉ = 180° − (45° + 75°) = 60°.",
+      "2. Les deux triangles ont deux angles égaux deux à deux (45° et 60°) → ils sont donc semblables.",
+      "3. Rapport de similitude k = DE ÷ AB = 9 ÷ 6 = 1,5, donc EF = BC × 1,5 = 8 × 1,5 = 12 cm."
+    ],
+    "commonTrap": "Associer des côtés non homologues sans vérifier les angles correspondants.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Calcul du 3e angle Ĉ = 60° rédigé",
+        "checkHint": "Somme des angles = 180° utilisée."
+      },
+      {
+        "id": "r1",
+        "label": "Propriété des triangles semblables citée",
+        "checkHint": "Deux paires d’angles égaux suffisent."
+      },
+      {
+        "id": "r2",
+        "label": "Rapport k = 1,5 et longueur EF = 12 cm exacts",
+        "checkHint": "Côtés homologues correctement appariés."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_espace",
+    "subjectId": "maths",
+    "chapterId": "m4_espace",
+    "notionId": "m.4.esp_vol",
+    "methodId": "m4_espace:m0",
+    "title": "Calculer le volume d’un cône et comparer en litres",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, calcule le volume exact (en fonction de π) puis arrondi au cm³ d’un cône de diamètre 12 cm et de hauteur 10 cm. Peut-il contenir 0,5 L d’eau ?",
+    "modelSolution": [
+      "1. Rayon : r = 12 ÷ 2 = 6 cm.",
+      "2. Volume : V = (π × r² × h) ÷ 3 = (π × 36 × 10) ÷ 3 = 120π cm³ ≈ 377 cm³.",
+      "3. Conversion : 0,5 L = 500 cm³. Comme 377 cm³ < 500 cm³, le cône ne peut pas contenir 0,5 L."
+    ],
+    "commonTrap": "Utiliser le diamètre (12 cm) au lieu du rayon (6 cm) dans π × r² !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Rayon r = 6 cm calculé à partir du diamètre",
+        "checkHint": "Piège diamètre/rayon évité."
+      },
+      {
+        "id": "r1",
+        "label": "Valeur exacte 120π et arrondi 377 cm³ justes",
+        "checkHint": "Division par 3 bien appliquée."
+      },
+      {
+        "id": "r2",
+        "label": "Conversion 0,5 L = 500 cm³ et conclusion",
+        "checkHint": "Réponse argumentée : non, ça déborde."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_grandeurs",
+    "subjectId": "maths",
+    "chapterId": "m4_grandeurs",
+    "notionId": "m.4.grand_comp",
+    "methodId": "m4_grandeurs:m0",
+    "title": "Calculer une évolution en pourcentage et une facture d’énergie",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier : 1) Un vélo passe de 240 € à 276 €. Calcule le pourcentage d’augmentation. 2) Un radiateur de 1 500 W fonctionne pendant 4 h. Calcule l’énergie consommée en kWh.",
+    "modelSolution": [
+      "1. Taux d’évolution : (276 − 240) ÷ 240 = 36 ÷ 240 = 0,15 = +15 %.",
+      "2. Conversion de puissance : 1 500 W = 1,5 kW.",
+      "3. Énergie : E = P × t = 1,5 kW × 4 h = 6 kWh."
+    ],
+    "commonTrap": "Diviser par le prix final (276) au lieu du prix initial (240), ou oublier de convertir W en kW.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Formule du taux appliquée sur la valeur initiale",
+        "checkHint": "(276 − 240) ÷ 240 = +15 %."
+      },
+      {
+        "id": "r1",
+        "label": "Conversion 1 500 W = 1,5 kW écrite",
+        "checkHint": "Unités cohérentes pour obtenir des kWh."
+      },
+      {
+        "id": "r2",
+        "label": "Calcul E = P × t = 6 kWh exact",
+        "checkHint": "Unités finales correctes (% et kWh)."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_annales_dst",
+    "subjectId": "maths",
+    "chapterId": "m4_annales_dst",
+    "notionId": "m.4.pyth_hyp",
+    "methodId": "m4_annales_dst:m0",
+    "title": "Mettre un problème tarifaire en équation et vérifier",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, résous ce problème type contrôle : une piscine propose le tarif A (18 € d’abonnement + 3 € l’entrée) ou le tarif B (6 € l’entrée). Pour combien d’entrées x les deux tarifs sont-ils égaux ?",
+    "modelSolution": [
+      "1. Choix de l’inconnue : soit x le nombre d’entrées. Tarif A = 18 + 3x ; Tarif B = 6x.",
+      "2. Mise en équation et résolution : 18 + 3x = 6x ⇒ 18 = 3x ⇒ x = 6.",
+      "3. Vérification et conclusion : pour 6 entrées, A = 18 + 18 = 36 € et B = 6 × 6 = 36 €. Les tarifs sont égaux pour 6 entrées."
+    ],
+    "commonTrap": "Oublier de définir l’inconnue x ou oublier la phrase de vérification.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Inconnue x définie et deux expressions écrites",
+        "checkHint": "18 + 3x et 6x posés proprement."
+      },
+      {
+        "id": "r1",
+        "label": "Résolution ligne par ligne sans erreur",
+        "checkHint": "x = 6 obtenu proprement."
+      },
+      {
+        "id": "r2",
+        "label": "Vérification chiffrée (36 €) et phrase réponse",
+        "checkHint": "Les deux tarifs sont vérifiés égaux."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_annales_ie",
+    "subjectId": "maths",
+    "chapterId": "m4_annales_ie",
+    "notionId": "m.4.frac_ops",
+    "methodId": "m4_annales_ie:m0",
+    "title": "Résoudre deux équations rapides du 1er degré",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, résous étape par étape : 1) 5x − 9 = 2x + 12 ; 2) 3(x − 4) = x + 6. Vérifie chaque solution.",
+    "modelSolution": [
+      "1. 5x − 2x = 12 + 9 ⇒ 3x = 21 ⇒ x = 7 (vérif. : 35 − 9 = 26 et 14 + 12 = 26).",
+      "2. Développement : 3x − 12 = x + 6 ⇒ 2x = 18 ⇒ x = 9 (vérif. : 3 × 5 = 15 et 9 + 6 = 15)."
+    ],
+    "commonTrap": "Oublier de distribuer le 3 sur −4 (3 × (−4) = −12) ou se tromper de signe en passant un terme de l’autre côté.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Équation 1 résolue proprement",
+        "checkHint": "x = 7 avec étapes alignées."
+      },
+      {
+        "id": "r1",
+        "label": "Distributivité exacte dans l’équation 2",
+        "checkHint": "3x − 12 = x + 6 ⇒ x = 9."
+      },
+      {
+        "id": "r2",
+        "label": "Double vérification écrite",
+        "checkHint": "Remplacement effectué dans les deux membres."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:m4_algo",
+    "subjectId": "maths",
+    "chapterId": "m4_algo",
+    "notionId": "m.4.algo_var",
+    "methodId": "m4_algo:m0",
+    "title": "Tracer à main levée la figure d’un script Scratch",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, trace le polygone obtenu par : « répéter 6 fois : avancer de 40 ; tourner droite de 60° », calcule son périmètre et explique pourquoi la somme des rotations vaut 360°.",
+    "modelSolution": [
+      "1. 6 côtés égaux et 6 rotations extérieures de 60° (6 × 60° = 360°) → c’est un hexagone régulier.",
+      "2. Tracé propre de 6 segments égaux formant un hexagone fermé.",
+      "3. Périmètre = 6 × 40 = 240 pas (ou pixels)."
+    ],
+    "commonTrap": "Confondre l’angle de rotation extérieur (60°) avec l’angle intérieur du polygone (120°).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Nom du polygone identifié (hexagone régulier)",
+        "checkHint": "Lien 360° ÷ 6 = 60° expliqué."
+      },
+      {
+        "id": "r1",
+        "label": "Tracé fermé à 6 côtés égaux",
+        "checkHint": "Figure cohérente à main levée."
+      },
+      {
+        "id": "r2",
+        "label": "Périmètre exact calculé (240)",
+        "checkHint": "6 × 40 = 240 indiqué."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:f_5e",
+    "subjectId": "fr",
+    "chapterId": "f_5e",
+    "notionId": "f.4.rappel_phrase_gn",
+    "methodId": "f_5e:m0",
+    "title": "Transformer une phrase active en phrase passive",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, passe les deux phrases suivantes à la voix passive en respectant le temps des verbes : 1) « Les journalistes vérifient cette rumeur. » 2) « La tempête arracha les vieux chênes. »",
+    "modelSolution": [
+      "1. Présent → « Cette rumeur est vérifiée par les journalistes. » (accord féminin singulier).",
+      "2. Passé simple → « Les vieux chênes furent arrachés par la tempête. » (auxiliaire être au passé simple + accord masculin pluriel)."
+    ],
+    "commonTrap": "Changer le temps du verbe (ex. mettre du passé composé au lieu du présent ou du passé simple) ou oublier l’accord du participe passé.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "COD devenu sujet et complément d’agent introduit par « par »",
+        "checkHint": "Structure passive correcte sur les deux phrases."
+      },
+      {
+        "id": "r1",
+        "label": "Temps conservés (présent → est ; passé simple → furent)",
+        "checkHint": "Aucun glissement de temps."
+      },
+      {
+        "id": "r2",
+        "label": "Accords des participes passés exacts",
+        "checkHint": "« vérifiée » (-ée) et « arrachés » (-és)."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:f_recit",
+    "subjectId": "fr",
+    "chapterId": "f_recit",
+    "notionId": "f.4.recit_narr",
+    "methodId": "f_recit:m0",
+    "title": "Rédiger un paragraphe fantastique créant le doute",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un court paragraphe (6 à 8 lignes) racontant un soir banal dans ta chambre où survient un détail étrange permettant deux explications (rationnelle et surnaturelle).",
+    "modelSolution": [
+      "1. Cadre réaliste à l’imparfait (lieu précis, heure, activité quotidienne).",
+      "2. Intrusion d’un phénomène troublant au passé simple (bruit, ombre, objet déplacé) avec des modalisateurs du doute (« il me sembla », « peut-être », « comme si »).",
+      "3. Fin ouverte maintenant l’hésitation entre fatigue/vent et présence inexplicable."
+    ],
+    "commonTrap": "Basculer dans le merveilleux évident (dragon, magie) au lieu de maintenir l’hésitation propre au fantastique.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Décor réaliste ancré à l’imparfait",
+        "checkHint": "Le début paraît parfaitement crédible et ordinaire."
+      },
+      {
+        "id": "r1",
+        "label": "Lexique du doute et de la peur présent",
+        "checkHint": "Au moins deux modalisateurs (« sembla », « peut-être »…)."
+      },
+      {
+        "id": "r2",
+        "label": "Double interprétation maintenue",
+        "checkHint": "Le lecteur hésite entre cause rationnelle et surnaturelle."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:f_gram",
+    "subjectId": "fr",
+    "chapterId": "f_gram",
+    "notionId": "f.4.gram_fonctions",
+    "methodId": "f_gram:m0",
+    "title": "Analyser nature et fonction dans une phrase",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, recopie la phrase « Chaque matin, la jeune sportive court vers le stade et semble sereine » puis donne la nature et la fonction de : 1) « Chaque matin », 2) « jeune », 3) « sereine ».",
+    "modelSolution": [
+      "1. « Chaque matin » : groupe nominal — complément circonstanciel de temps (déplaçable et supprimable).",
+      "2. « jeune » : adjectif qualificatif — épithète liée du nom « sportive ».",
+      "3. « sereine » : adjectif qualificatif — attribut du sujet « la jeune sportive » (verbe d’état « semble »)."
+    ],
+    "commonTrap": "Confondre nature (classe grammaticale) et fonction (rôle dans la phrase), ou appeler « sereine » un COD.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Distinction claire entre nature et fonction",
+        "checkHint": "Deux informations distinctes pour chaque groupe."
+      },
+      {
+        "id": "r1",
+        "label": "CC de temps et épithète correctement identifiés",
+        "checkHint": "Tests de déplacement/suppression vérifiés."
+      },
+      {
+        "id": "r2",
+        "label": "Attribut du sujet repéré après « semble »",
+        "checkHint": "Verbe d’état identifié (pas COD)."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:f_poe",
+    "subjectId": "fr",
+    "chapterId": "f_poe",
+    "notionId": "f.4.poe_versif",
+    "methodId": "f_poe:m0",
+    "title": "Commenter une strophe poétique (rimes, vers, figures)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, invente un quatrain en alexandrins ou octosyllabes à rimes croisées (ABAB) évoquant l’automne, en y glissant une métaphore ou une personnification, puis souligne ta figure de style.",
+    "modelSolution": [
+      "1. Quatre vers de même mètre (ex. 8 syllabes) avec rimes alternées A / B / A / B.",
+      "2. Présence d’une figure clairement identifiée (ex. « Le vent murmure dans les branches » = personnification).",
+      "3. Nom de la figure écrit sous le quatrain avec une courte justification."
+    ],
+    "commonTrap": "Oublier le comptage des « e » muets devant consonne ou confondre rimes croisées (ABAB) et embrassées (ABBA).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Schéma de rimes croisées (ABAB) respecté",
+        "checkHint": "Les vers 1-3 et 2-4 riment entre eux."
+      },
+      {
+        "id": "r1",
+        "label": "Figure de style authentique et soulignée",
+        "checkHint": "Métaphore ou personnification clairement identifiable."
+      },
+      {
+        "id": "r2",
+        "label": "Orthographe et ponctuation soignées",
+        "checkHint": "Quatrain relu et cohérent."
+      }
+    ]
+  },
+  {
+    "id": "paper:fr:f_info",
+    "subjectId": "fr",
+    "chapterId": "f_info",
+    "notionId": "f.4.info_esprit_critique",
+    "methodId": "f_info:m0",
+    "title": "Rédiger un court billet critique sur une source d’information",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige en 5–6 lignes une checklist en 4 critères permettant à un collégien de distinguer un article de presse fiable d’une infox (fake news) sur les réseaux sociaux.",
+    "modelSolution": [
+      "1. Vérifier l’auteur et le média (journaliste identifié, mention légale, réputation).",
+      "2. Contrôler la date et l’origine des images (attention aux anciennes photos recyclées).",
+      "3. Recouper l’information sur au moins deux autres sources indépendantes.",
+      "4. Analyser le ton (méfiance face aux titres sensationnalistes ou qui jouent sur la colère)."
+    ],
+    "commonTrap": "Se limiter à un seul critère vague (« regarder si c’est vrai ») sans méthode concrète de vérification.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "4 critères distincts et concrets listés",
+        "checkHint": "Source, date/image, recoupement, ton."
+      },
+      {
+        "id": "r1",
+        "label": "Formulation claire et structurée",
+        "checkHint": "Phrases complètes avec verbes d’action."
+      },
+      {
+        "id": "r2",
+        "label": "Vocabulaire des médias employé",
+        "checkHint": "Termes précis : source, recoupement, infox."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:p_5e",
+    "subjectId": "phys",
+    "chapterId": "p_5e",
+    "notionId": "p.4.rappel5e_etats",
+    "methodId": "p_5e:m0",
+    "title": "Rédiger un protocole de séparation d’un mélange eau + sable + sel",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, schématise et rédige en 2 étapes le protocole expérimental permettant de récupérer séparément le sable, puis le sel dissous dans l’eau.",
+    "modelSolution": [
+      "1. Étape 1 (mélange hétérogène) : décantation puis filtration sur papier filtre → le sable solide reste dans le filtre ; l’eau salée (filtrat homogène) passe dans le bécher.",
+      "2. Étape 2 (mélange homogène) : vaporisation (chauffage doux ou évaporation) de l’eau salée → l’eau s’évapore et le sel solide reste au fond du récipient."
+    ],
+    "commonTrap": "Croire que le filtre retient aussi le sel dissous (le sel traverse le papier filtre !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Étape 1 : filtration nommée et schématisée",
+        "checkHint": "Le sable est retenu dans le filtre."
+      },
+      {
+        "id": "r1",
+        "label": "Étape 2 : vaporisation / évaporation nommée",
+        "checkHint": "Permet de récupérer le sel dissous."
+      },
+      {
+        "id": "r2",
+        "label": "Vocabulaire exact (hétérogène, homogène, filtrat)",
+        "checkHint": "Rédaction claire et ordonnée."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:p_mat",
+    "subjectId": "phys",
+    "chapterId": "p_mat",
+    "notionId": "p.4.mat_atome",
+    "methodId": "p_mat:m0",
+    "title": "Équilibrer une équation chimique et vérifier la masse",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, équilibre l’équation de combustion du méthane : CH₄ + ___ O₂ → CO₂ + ___ H₂O, fais le tableau de bilan des atomes, puis calcule la masse totale des produits si on consomme 16 g de CH₄ et 64 g de O₂.",
+    "modelSolution": [
+      "1. Équation équilibrée : CH₄ + 2 O₂ → CO₂ + 2 H₂O.",
+      "2. Bilan des atomes : Réactifs = 1 C, 4 H, 4 O ; Produits = 1 C, 4 H, 4 O (conservation vérifiée).",
+      "3. Conservation de la masse (Lavoisier) : m_produits = 16 + 64 = 80 g."
+    ],
+    "commonTrap": "Modifier un indice dans une formule (ex. écrire H₄O₂) au lieu d’ajuster les coefficients devant les molécules !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Coefficients stœchiométriques exacts (1, 2, 1, 2)",
+        "checkHint": "Aucun indice modifié à l’intérieur des formules."
+      },
+      {
+        "id": "r1",
+        "label": "Tableau de comptage C, H, O équilibré",
+        "checkHint": "Même nombre de chaque atome des deux côtés."
+      },
+      {
+        "id": "r2",
+        "label": "Masse finale calculée (80 g) avec loi citée",
+        "checkHint": "Loi de conservation de la masse (Lavoisier) mentionnée."
+      }
+    ]
+  },
+  {
+    "id": "paper:phys:p_sig",
+    "subjectId": "phys",
+    "chapterId": "p_sig",
+    "notionId": "p.4.sig_lum",
+    "methodId": "p_sig:m0",
+    "title": "Résoudre un problème d’écho et d’année-lumière",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier : 1) Un randonneur crie face à une falaise et entend son écho 2,4 s plus tard (v_son = 340 m/s). Calcule la distance à la falaise. 2) Convertis 2 années-lumière en km (1 al ≈ 9,46 × 10¹² km).",
+    "modelSolution": [
+      "1. Aller-retour du son : d = (v × t) ÷ 2 = (340 × 2,4) ÷ 2 = 816 ÷ 2 = 408 m.",
+      "2. Conversion : 2 al = 2 × 9,46 × 10¹² = 18,92 × 10¹² = 1,892 × 10¹³ km."
+    ],
+    "commonTrap": "Oublier la division par 2 pour l’écho, ou oublier la mise en notation scientifique (1,892 × 10¹³).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Division par 2 appliquée pour l’écho",
+        "checkHint": "d = 408 m avec formule écrite."
+      },
+      {
+        "id": "r1",
+        "label": "Produit par 9,46 × 10¹² posé",
+        "checkHint": "18,92 × 10¹² km (ou 1,892 × 10¹³ km)."
+      },
+      {
+        "id": "r2",
+        "label": "Unités et phrases réponses présentes",
+        "checkHint": "m et km correctement notés."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:s_5e",
+    "subjectId": "svt",
+    "chapterId": "s_5e",
+    "notionId": "s.4.rappel5e_resp_circ",
+    "methodId": "s_5e:m0",
+    "title": "Exploiter un tableau sanguin (entrée/sortie d’un muscle)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige une conclusion scientifique à partir des données : pour 100 mL de sang, le sang entrant dans un muscle contient 20 mL de O₂ et 90 mg de glucose ; le sang sortant contient 14 mL de O₂ et 75 mg de glucose.",
+    "modelSolution": [
+      "1. Constat chiffré : le sang sortant contient 6 mL de O₂ en moins (20 − 14) et 15 mg de glucose en moins (90 − 75) pour 100 mL de sang.",
+      "2. Interprétation : le muscle prélève en permanence du dioxygène et du glucose dans le sang.",
+      "3. Conclusion : il utilise ces deux éléments lors de la respiration cellulaire pour produire l’énergie nécessaire à son fonctionnement."
+    ],
+    "commonTrap": "Conclure sans citer les chiffres ni les unités du tableau !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Valeurs chiffrées comparées avec unités",
+        "checkHint": "Écarts de 6 mL d’O₂ et 15 mg de glucose cités."
+      },
+      {
+        "id": "r1",
+        "label": "Notion de prélèvement par l’organe formulée",
+        "checkHint": "Lien sang entrant > sang sortant expliqué."
+      },
+      {
+        "id": "r2",
+        "label": "Respiration cellulaire et énergie évoquées",
+        "checkHint": "Raison biologique clairement énoncée."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:s_rep",
+    "subjectId": "svt",
+    "chapterId": "s_rep",
+    "notionId": "s.4.rep_cycle",
+    "methodId": "s_rep:m0",
+    "title": "Schématiser le cycle féminin de 28 jours",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, trace un axe chronologique de J1 à J28 en plaçant : les règles (J1–J5), l’ovulation (J14), la période de fécondité (autour de J10–J16) et l’évolution de l’épaisseur de l’endomètre.",
+    "modelSolution": [
+      "1. J1 à J5 : règles (diminution de l’endomètre) puis reconstruction progressive.",
+      "2. J14 : pic hormonal et ovulation (libération d’un ovule dans la trompe) ; période de fécondité de J10 à J16 (durée de vie des spermatozoïdes + ovule).",
+      "3. J15 à J28 : muqueuse utérine épaisse et riche en vaisseaux sanguins prête à accueillir un embryon (ou règles à J28 s’il n’y a pas fécondation)."
+    ],
+    "commonTrap": "Croire que la fécondation n’est possible que le jour J14 exactement (les spermatozoïdes survivent 3 à 5 jours !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Axe J1–J28 propre avec J1–J5 et J14 placés",
+        "checkHint": "Repères clés situés au bon endroit."
+      },
+      {
+        "id": "r1",
+        "label": "Période de fécondité élargie autour de J14",
+        "checkHint": "Survie des gamètes prise en compte."
+      },
+      {
+        "id": "r2",
+        "label": "Évolution de la muqueuse utérine légendée",
+        "checkHint": "Lien avec les hormones et les règles noté."
+      }
+    ]
+  },
+  {
+    "id": "paper:svt:s4_risques",
+    "subjectId": "svt",
+    "chapterId": "s4_risques",
+    "notionId": "s.4.risq_biodiv",
+    "methodId": "s4_risques:m0",
+    "title": "Construire un schéma Risque = Aléa × Enjeux sur un exemple",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, choisis un risque naturel (inondation ou séisme) et construis un tableau en 3 colonnes : 1) Aléa, 2) Enjeux exposés, 3) Deux mesures de prévention / protection (ex. PPRI, normes parasismiques).",
+    "modelSolution": [
+      "1. Aléa : crue rapide d’un fleuve (ou secousse sismique de forte magnitude).",
+      "2. Enjeux : habitants, écoles, hôpitaux, routes et habitations situés dans la zone exposée.",
+      "3. Prévention : Plan de Prévention des Risques d’Inondation (PPRI, zones inconstructibles), alertes météo, exercices d’évacuation (ou constructions parasismiques)."
+    ],
+    "commonTrap": "Confondre prévoir (anticiper l’arrivée) et prévenir (réduire les dégâts avant la catastrophe).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Tableau clair en 3 colonnes",
+        "checkHint": "Aléa, enjeux et mesures bien séparés."
+      },
+      {
+        "id": "r1",
+        "label": "Exemple concret et cohérent",
+        "checkHint": "Mesures réellement adaptées à l’aléa choisi."
+      },
+      {
+        "id": "r2",
+        "label": "Vocabulaire scientifique précis",
+        "checkHint": "Termes aléa, vulnérabilité, prévention employés correctement."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:h_5e",
+    "subjectId": "hg",
+    "chapterId": "h_5e",
+    "notionId": "hg.4.rappel_med_ren",
+    "methodId": "h_5e:m0",
+    "title": "Schématiser les relations dans la société féodale",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, trace un schéma à 2 étages montrant : 1) le lien féodo-vassalique (suzerain / vassal autour du fief), 2) la seigneurie (seigneur / paysans : protection contre redevances et corvées).",
+    "modelSolution": [
+      "1. Étage noble : le suzerain remet un fief au vassal (noble) qui prête hommage et doit l’aide militaire et le conseil.",
+      "2. Étage seigneurial : le seigneur protège les paysans et leur laisse cultiver des tenures ; en échange, les paysans paient cens, banalités et effectuent des corvées sur la réserve."
+    ],
+    "commonTrap": "Confondre le vassal (toujours un noble) avec un paysan ou un serf !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Distinction nette vassal (noble) vs paysan",
+        "checkHint": "Aucune confusion entre les deux relations."
+      },
+      {
+        "id": "r1",
+        "label": "Vocabulaire féodal présent (fief, hommage, réserve, corvée)",
+        "checkHint": "Au moins 3 mots clés exacts."
+      },
+      {
+        "id": "r2",
+        "label": "Flèches réciproques (droits et devoirs)",
+        "checkHint": "Échange de services clairement représenté."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:h_xviii",
+    "subjectId": "hg",
+    "chapterId": "h_xviii",
+    "notionId": "hg.4.xviii_traite",
+    "methodId": "h_xviii:m0",
+    "title": "Synthétiser le commerce triangulaire et les Lumières",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, dessine un schéma triangulaire Europe – Afrique – Amériques indiquant les cargaisons sur chaque flèche, puis rédige 3 lignes résumant la critique de l’esclavage par les philosophes des Lumières.",
+    "modelSolution": [
+      "1. Europe → Afrique : armes, tissus, objets manufacturés (pacotille).",
+      "2. Afrique → Amériques : captifs africains déportés et vendus comme esclaves dans les plantations.",
+      "3. Amériques → Europe : produits coloniaux (sucre, café, coton, indigo). Les Lumières (Montesquieu, Voltaire, Condorcet) dénoncent l’esclavage au nom de la liberté et de l’égalité naturelles."
+    ],
+    "commonTrap": "Inverser le sens des flèches (les matières tropicales reviennent d’Amérique vers l’Europe).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Trois trajets orientés dans le bon sens",
+        "checkHint": "Europe → Afrique → Amériques → Europe."
+      },
+      {
+        "id": "r1",
+        "label": "Cargaisons exactes sur chaque branche",
+        "checkHint": "Captifs sur la traversée atlantique, sucre/café au retour."
+      },
+      {
+        "id": "r2",
+        "label": "Paragraphe sur les Lumières exact",
+        "checkHint": "Au moins un philosophe et un principe cités."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:h_ind",
+    "subjectId": "hg",
+    "chapterId": "h_ind",
+    "notionId": "hg.4.ind_tech",
+    "methodId": "h_ind:m0",
+    "title": "Comparer bourgeoisie et monde ouvrier au XIXe siècle",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, construis un tableau comparatif en 4 critères (logement, travail, revenus, droits/loisirs) opposant la bourgeoisie industrielle et la classe ouvrière au XIXe siècle.",
+    "modelSolution": [
+      "1. Logement : hôtels particuliers et immeubles haussmanniens vs logements exigus et insalubres des faubourgs ou corons.",
+      "2. Travail : dirigeants d’usines, banquiers, professions libérales vs journées de 12 à 15 h pénibles (y compris femmes et enfants).",
+      "3. Revenus & loisirs : patrimoine élevé, vacances, opéra vs salaires très bas, précarité, naissance des syndicats et du droit de grève (1864)."
+    ],
+    "commonTrap": "Oublier les conquêtes sociales progressives (interdiction du travail des enfants < 8 ans en 1841, droit de grève 1864, syndicats 1884).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Tableau clair avec 4 critères comparés",
+        "checkHint": "Bourgeoisie et ouvriers mis en regard."
+      },
+      {
+        "id": "r1",
+        "label": "Exemples historiques précis du XIXe siècle",
+        "checkHint": "Usines, corons, horaires ou lois sociales cités."
+      },
+      {
+        "id": "r2",
+        "label": "Rédaction soignée sans anachronisme",
+        "checkHint": "Époque XIXe respectée."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:h_col",
+    "subjectId": "hg",
+    "chapterId": "h_col",
+    "notionId": "hg.4.col_conq",
+    "methodId": "h_col:m0",
+    "title": "Rédiger un paragraphe sur la société coloniale",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un paragraphe structuré (8–10 lignes) expliquant les inégalités dans une société coloniale (ex. Algérie française) à l’aide de 3 termes précis : colons, indigènes, Code de l’indigénat.",
+    "modelSolution": [
+      "1. Présentation : les Européens (colons) disposent de la citoyenneté française, des meilleures terres et du pouvoir politique.",
+      "2. Inégalités juridiques : les populations colonisées (« indigènes ») sont soumises dès 1881 au Code de l’indigénat (impôts spéciaux, corvées, sanctions sans procès).",
+      "3. Bilan : malgré certains équipements (routes, écoles pour une minorité), la société coloniale repose sur une domination politique, économique et juridique."
+    ],
+    "commonTrap": "Présenter la colonisation comme une simple œuvre de modernisation en oubliant la privation de droits.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Les 3 mots clés employés correctement",
+        "checkHint": "Colons, indigènes, Code de l’indigénat intégrés."
+      },
+      {
+        "id": "r1",
+        "label": "Inégalités politiques et économiques expliquées",
+        "checkHint": "Opposition citoyens vs sujets coloniaux claire."
+      },
+      {
+        "id": "r2",
+        "label": "Paragraphe structuré avec phrase de bilan",
+        "checkHint": "Cohérence historique et syntaxe propre."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:g_5e",
+    "subjectId": "hg",
+    "chapterId": "g_5e",
+    "notionId": "hg.4.rappel_geo_dev",
+    "methodId": "g_5e:m0",
+    "title": "Analyser les inégalités de développement dans le monde",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, explique en un court paragraphe pourquoi deux pays touchés par un séisme de même magnitude (ex. Japon et Haïti) ne subissent pas le même bilan humain, en employant les mots : IDH, vulnérabilité, prévention.",
+    "modelSolution": [
+      "1. Niveau de richesse (IDH) : un pays à IDH très élevé (Japon) finance des bâtiments parasismiques et des secours rapides.",
+      "2. Vulnérabilité : un pays pauvre (IDH faible, comme Haïti) a un bâti fragile et des infrastructures insuffisantes, ce qui accroît fortement la vulnérabilité.",
+      "3. Prévention : la culture du risque (exercices, alertes précoces) réduit drastiquement le nombre de victimes."
+    ],
+    "commonTrap": "Croire que seule la puissance naturelle du séisme explique le nombre de morts.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Comparaison de deux pays concrets",
+        "checkHint": "Contraste Nord/Sud ou Japon/Haïti illustré."
+      },
+      {
+        "id": "r1",
+        "label": "Les 3 notions géographiques bien utilisées",
+        "checkHint": "IDH, vulnérabilité et prévention expliquées."
+      },
+      {
+        "id": "r2",
+        "label": "Lien logique cause → conséquence",
+        "checkHint": "Explication claire du bilan humain différent."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:g_urb",
+    "subjectId": "hg",
+    "chapterId": "g_urb",
+    "notionId": "hg.4.geo_urb_durable",
+    "methodId": "g_urb:m0",
+    "title": "Décrire un paysage urbain contrasté en 3 plans",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, décris en 3 étapes (premier plan, second plan, arrière-plan) le contraste typique d’une métropole du Sud (comme Mumbai ou São Paulo) en utilisant : bidonville, ségrégation socio-spatiale, CBD.",
+    "modelSolution": [
+      "1. Premier plan : quartier d’habitat précaire (bidonville / favela) très dense, construit en matériaux de récupération avec peu de services.",
+      "2. Second plan : ligne de rupture nette (mur sécurisé, voie rapide) matérialisant la ségrégation socio-spatiale.",
+      "3. Arrière-plan : tours modernes et gratte-ciel du centre d’affaires (CBD) et résidences aisées."
+    ],
+    "commonTrap": "Oublier de nommer la rupture spatiale (ségrégation) entre les deux quartiers.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Description organisée en 3 plans",
+        "checkHint": "1er plan, 2e plan et arrière-plan distincts."
+      },
+      {
+        "id": "r1",
+        "label": "Vocabulaire géographique exact",
+        "checkHint": "Bidonville, CBD et ségrégation employés."
+      },
+      {
+        "id": "r2",
+        "label": "Exemple de métropole nommé",
+        "checkHint": "Mumbai, São Paulo ou Mexico cité."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:g_mob",
+    "subjectId": "hg",
+    "chapterId": "g_mob",
+    "notionId": "hg.4.geo_mob_mig",
+    "methodId": "g_mob:m0",
+    "title": "Classer les grandes mobilités transnationales",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, réalise une carte mentale ou un tableau distinguant les 3 grandes catégories de mobilités internationales (migrations économiques, réfugiés, tourisme international) avec pour chacune : 1 cause, 1 flux majeur (départ → arrivée) et 1 effet.",
+    "modelSolution": [
+      "1. Migrations économiques : recherche d’emploi / meilleurs revenus (ex. Amérique latine → États-Unis, Afrique → Europe) ; envois de fonds (remises) vers les pays d’origine.",
+      "2. Réfugiés : fuite de guerres ou persécutions (ex. conflits au Moyen-Orient ou en Afrique vers pays voisins puis Europe) ; accueil encadré par le droit d’asile.",
+      "3. Tourisme : loisirs/culture (Europe, Amérique du Nord, Asie) ; crée des emplois mais peut causer du surtourisme."
+    ],
+    "commonTrap": "Croire que toutes les migrations vont uniquement du Sud vers le Nord (les flux Sud-Sud sont aussi très importants !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "3 types de mobilités clairement séparés",
+        "checkHint": "Économique, réfugiés, tourisme."
+      },
+      {
+        "id": "r1",
+        "label": "Flux géographiques concrets indiqués",
+        "checkHint": "Pays/régions de départ et d’arrivée exacts."
+      },
+      {
+        "id": "r2",
+        "label": "Effets positifs et défis mentionnés",
+        "checkHint": "Remises, droit d’asile, emploi ou surtourisme."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:emc4_lib",
+    "subjectId": "hg",
+    "chapterId": "emc4_lib",
+    "notionId": "hg.4.emc_medias",
+    "methodId": "emc4_lib:m0",
+    "title": "Argumenter sur liberté d’expression et limites de la loi",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige une réponse argumentée (6–8 lignes) à la question : « Pourquoi la liberté d’expression est-elle encadrée par la loi en démocratie ? » en citant la DDHC et deux limites précises.",
+    "modelSolution": [
+      "1. Principe : garantie par l’article 11 de la DDHC (1789), la liberté d’expression permet de débattre, d’informer et de critiquer dans une démocratie.",
+      "2. Limites légales : selon l’article 4, la liberté s’arrête où commence celle d’autrui ; la loi interdit donc la diffamation, l’injure publique, le harcèlement et l’incitation à la haine.",
+      "3. Conclusion : ces limites ne suppriment pas la liberté, elles protègent la dignité et la sécurité de chacun."
+    ],
+    "commonTrap": "Confondre liberté d’expression et droit de tout dire sans responsabilité (y compris insultes ou menaces).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Référence à la DDHC (1789) présente",
+        "checkHint": "Principe démocratique rappelé."
+      },
+      {
+        "id": "r1",
+        "label": "Au moins deux limites légales précises citées",
+        "checkHint": "Diffamation, injure, harcèlement ou incitation à la haine."
+      },
+      {
+        "id": "r2",
+        "label": "Argumentation nuancée et structurée",
+        "checkHint": "Lien entre liberté et respect d’autrui."
+      }
+    ]
+  },
+  {
+    "id": "paper:hg:emc4_just",
+    "subjectId": "hg",
+    "chapterId": "emc4_just",
+    "notionId": "hg.4.emc_just_org",
+    "methodId": "emc4_just:m0",
+    "title": "Expliquer les grands principes d’un procès équitable",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, présente en 4 points clés les garanties d’un procès équitable en France (présomption d’innocence, droit à un avocat, droit de faire appel, justice adaptée aux mineurs).",
+    "modelSolution": [
+      "1. Présomption d’innocence : toute personne est considérée innocente tant qu’elle n’a pas été définitivement reconnue coupable.",
+      "2. Droits de la défense : droit d’être assisté par un avocat et d’exposer ses arguments devant un juge indépendant.",
+      "3. Double degré de juridiction : droit de faire appel si l’on conteste le premier jugement.",
+      "4. Justice des mineurs : privilégie l’éducation et la protection (juge des enfants, huis clos)."
+    ],
+    "commonTrap": "Oublier que la justice des mineurs cherche d’abord à éduquer et protéger avant de sanctionner.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "4 principes expliqués avec tes propres mots",
+        "checkHint": "Innocence, défense, appel, mineurs."
+      },
+      {
+        "id": "r1",
+        "label": "Vocabulaire juridique exact",
+        "checkHint": "Présomption d’innocence, appel, juge des enfants."
+      },
+      {
+        "id": "r2",
+        "label": "Présentation claire et lisible",
+        "checkHint": "Puces ou paragraphes bien séparés."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_5e",
+    "subjectId": "en",
+    "chapterId": "a_5e",
+    "notionId": "en.4.rappel_be_have",
+    "methodId": "a_5e:m0",
+    "title": "Rédiger sa présentation complète en anglais",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris un paragraphe de 6 phrases en anglais pour te présenter (nom, âge, famille avec have got, ce qu’il y a dans ta ville avec there is/are, et deux activités que tu sais faire avec can).",
+    "modelSolution": [
+      "1. Identité & famille : « My name is Alex and I am thirteen years old. I have got one sister and a dog. »",
+      "2. Lieu de vie : « In my town, there is a big library and there are two parks. »",
+      "3. Capacités : « I can play basketball very well, and I can speak French and English, but I can’t play the violin. »"
+    ],
+    "commonTrap": "Écrire « I have 13 years » au lieu de « I am 13 years old », ou « There is two parks » au lieu de « There are ».",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Âge exprimé avec BE (I am …)",
+        "checkHint": "Aucun calque du français « I have … years »."
+      },
+      {
+        "id": "r1",
+        "label": "Have got + There is / There are corrects",
+        "checkHint": "Accord singulier/pluriel respecté."
+      },
+      {
+        "id": "r2",
+        "label": "Can + base verbale sans « to »",
+        "checkHint": "Phrases correctes et ponctuées."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_pres",
+    "subjectId": "en",
+    "chapterId": "a_pres",
+    "notionId": "en.4.pres_choice_stat",
+    "methodId": "a_pres:m0",
+    "title": "Comparer habitudes et action en cours (Present simple vs continuous)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige 6 phrases en anglais opposant ce que tu fais d’habitude le mercredi (Present simple + usually / every Wednesday) et ce que tu es en train de faire aujourd’hui (Present continuous + today / right now).",
+    "modelSolution": [
+      "1. Habitudes (Present simple) : « Every Wednesday, I usually go to football practice and my sister plays the piano. »",
+      "2. Action en cours (Present continuous) : « Today, it is raining, so I am revising my English at home and my sister is reading a comic book. »",
+      "3. Vérification : -s à la 3e personne au Present simple (« plays ») ; be + V-ing au Present continuous (« is raining », « am revising »)."
+    ],
+    "commonTrap": "Oublier le -s à he/she/it au Present simple ou oublier l’auxiliaire be au Present continuous.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Marqueurs de temps adaptés aux deux présents",
+        "checkHint": "Usually/every vs today/right now."
+      },
+      {
+        "id": "r1",
+        "label": "Present simple exact (avec -s à la 3e personne)",
+        "checkHint": "Aucune erreur de conjugaison."
+      },
+      {
+        "id": "r2",
+        "label": "Present continuous complet (be + V-ing)",
+        "checkHint": "Auxiliaire présent dans chaque phrase."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_past",
+    "subjectId": "en",
+    "chapterId": "a_past",
+    "notionId": "en.4.past_cont",
+    "methodId": "a_past:m0",
+    "title": "Raconter un événement surprenant au passé (Past simple & continuous)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris un court récit au passé (6–8 phrases en anglais) racontant un imprévu pendant le week-end. Utilise au moins 2 formes au Past continuous (décor), 4 verbes au Past simple (dont 2 irréguliers) et les mots « while » et « when ».",
+    "modelSolution": [
+      "1. Décor (Past continuous) : « Last Saturday, the sun was shining and my friends and I were cycling in the park. »",
+      "2. Événement soudain (when + Past simple) : « Suddenly, a small dog ran across the path when I saw a puddle. I stopped quickly and fell on the grass! »",
+      "3. Fin : « While my friends were helping me up, the dog’s owner arrived and apologised. We laughed and went home. »"
+    ],
+    "commonTrap": "Confondre was/were (we were, he was) ou ajouter -ed à un verbe irrégulier (go → went, jamais goed).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Past continuous bien formé (was/were + V-ing)",
+        "checkHint": "Utilisé pour les actions d’arrière-plan."
+      },
+      {
+        "id": "r1",
+        "label": "Past simple exact dont ≥ 2 verbes irréguliers",
+        "checkHint": "Formes vérifiées (went, saw, ran, fell…)."
+      },
+      {
+        "id": "r2",
+        "label": "Articulation logique avec while / when",
+        "checkHint": "Récit fluide et compréhensible."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_perf",
+    "subjectId": "en",
+    "chapterId": "a_perf",
+    "notionId": "en.4.pres_perf",
+    "methodId": "a_perf:m0",
+    "title": "Rédiger un bilan d’expériences avec Present perfect, for et since",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris 5 phrases en anglais sur tes passions et expériences : 2 phrases avec « have + participe passé + for / since », 2 phrases avec « ever / never / already », et 1 phrase au Past simple avec une date précise.",
+    "modelSolution": [
+      "1. Durée / origine : « I have lived in my town for ten years. I have played tennis since 2022. »",
+      "2. Expériences : « I have already visited London, but I have never been to Australia. »",
+      "3. Contraste Past simple daté : « Last summer, I went to Spain with my cousins. »"
+    ],
+    "commonTrap": "Traduire « J’habite ici depuis 3 ans » par « I live here since 3 years » (il faut le Present perfect + for !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Present perfect correct (have/has + V-en)",
+        "checkHint": "Participes passés justes (lived, been, visited…)."
+      },
+      {
+        "id": "r1",
+        "label": "Distinction for (durée) vs since (point de départ)",
+        "checkHint": "Aucune inversion for/since."
+      },
+      {
+        "id": "r2",
+        "label": "Past simple utilisé dès qu’une date passée apparaît",
+        "checkHint": "« Last summer, I went… » bien séparé du Present perfect."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_comp",
+    "subjectId": "en",
+    "chapterId": "a_comp",
+    "notionId": "en.4.comp_sup",
+    "methodId": "a_comp:m0",
+    "title": "Comparer deux objets et donner des conseils avec modaux",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un mini-dialogue au marché ou en boutique (6 répliques en anglais) contenant : 1 comparatif d’adjectif court (-er than), 1 comparatif d’adjectif long (more … than), 1 superlatif et 2 modaux (should / mustn’t / don’t have to).",
+    "modelSolution": [
+      "1. Comparatifs : « These trainers are cheaper than the blue ones, but the blue ones are more comfortable than the white ones. »",
+      "2. Superlatif : « Actually, this pair is the best choice for running! »",
+      "3. Modaux : « You should try them on first. You don’t have to buy them today, and you mustn’t forget your receipt. »"
+    ],
+    "commonTrap": "Écrire « more cheap » au lieu de « cheaper », ou confondre mustn’t (interdiction) et don’t have to (pas d’obligation).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Comparatifs court (-er) et long (more…) justes",
+        "checkHint": "Règle des syllabes respectée."
+      },
+      {
+        "id": "r1",
+        "label": "Superlatif correctement formé (the -est / the most / the best)",
+        "checkHint": "Article « the » présent."
+      },
+      {
+        "id": "r2",
+        "label": "Modaux suivis de la base verbale sans « to »",
+        "checkHint": "Sens de should / mustn’t / don’t have to exact."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a_kill_rumours_202611",
+    "subjectId": "en",
+    "chapterId": "a_kill_rumours_202611",
+    "notionId": "en.4.rumours_vocab",
+    "methodId": "a_kill_rumours_202611:m0",
+    "title": "Rédiger une charte anti-rumeurs et un témoignage au passé",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris : 1) Un court témoignage de 4 phrases au passé expliquant comment un « upstander » a stoppé une rumeur au collège ; 2) Trois règles d’or en anglais (avec should / mustn’t) pour lutter contre le cyberharcèlement.",
+    "modelSolution": [
+      "1. Témoignage : « Yesterday, a bully spread a false rumour while we were preparing a class project. I didn’t stay a silent bystander: I stood up for my friend and reported the message to a teacher. »",
+      "2. Charte : « 1. You mustn’t share hurtful screenshots. 2. You should always check the facts. 3. You should support classmates who feel isolated. »"
+    ],
+    "commonTrap": "Oublier la base verbale après didn’t / mustn’t / should ou confondre bystander (passif) et upstander (actif).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Vocabulaire du chapitre réinvesti",
+        "checkHint": "Au moins 4 mots clés (bully, rumour, bystander, upstander, report…)."
+      },
+      {
+        "id": "r1",
+        "label": "Past simple / Past continuous corrects",
+        "checkHint": "Auxiliaires et irréguliers exacts (spread, stood up)."
+      },
+      {
+        "id": "r2",
+        "label": "3 règles claires avec modaux",
+        "checkHint": "Base verbale respectée après should / mustn’t."
+      }
+    ]
+  },
+  {
+    "id": "paper:en:a4_fut_rel",
+    "subjectId": "en",
+    "chapterId": "a4_fut_rel",
+    "notionId": "en.4.fut_forms",
+    "methodId": "a4_fut_rel:m0",
+    "title": "Rédiger 5 phrases combinant futur, pronoms relatifs et voix passive",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris en anglais : 2 prédictions pour 2050 (will), 2 phrases avec pronoms relatifs (who / which / where), et 1 phrase à la voix passive au passé (« The telephone was invented by… »).",
+    "modelSolution": [
+      "1. Futur : « In 2050, cities will use clean energy and students will study in green schools. »",
+      "2. Relatifs : « Marie Curie is a scientist who discovered radium. This is the lab where she worked. »",
+      "3. Passif : « The first telephone was invented by Alexander Graham Bell in 1876. »"
+    ],
+    "commonTrap": "Utiliser « which » pour une personne (il faut « who ») ou oublier « was/were » à la voix passive au passé.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Futur will + base verbale correct",
+        "checkHint": "Pas de -s ni de « to » après will."
+      },
+      {
+        "id": "r1",
+        "label": "Pronoms relatifs adaptés (who personne / which chose / where lieu)",
+        "checkHint": "Aucune confusion."
+      },
+      {
+        "id": "r2",
+        "label": "Voix passive correcte (was/were + participe passé + by)",
+        "checkHint": "Accord et participe exacts."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e_5e",
+    "subjectId": "es",
+    "chapterId": "e_5e",
+    "notionId": "es.4.rappel_art_quest",
+    "methodId": "e_5e:m0",
+    "title": "Rédiger son emploi du temps et sa présentation en espagnol",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris 5 phrases en espagnol indiquant ton prénom, ton âge, l’heure à laquelle tu vas au collège (al instituto), ta matière préférée et une question simple à ton correspondant.",
+    "modelSolution": [
+      "1. Présentation : « ¡Hola! Me llamo Léa y tengo trece años. »",
+      "2. Horaires : « Voy al instituto a las ocho menos cuarto y como a la una. »",
+      "3. Goûts & question : « Mi asignatura favorita es la historia. ¿Cómo se llama tu colegio? »"
+    ],
+    "commonTrap": "Oublier la contraction « al », écrire « Es las ocho » au lieu de « Son las ocho », ou oublier les points ¿ ¡.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Contraction « al » et heures exactes",
+        "checkHint": "« a la una » (singulier) vs « a las … » (pluriel)."
+      },
+      {
+        "id": "r1",
+        "label": "Ponctuation espagnole complète (¡ ! et ¿ ?)",
+        "checkHint": "Points inversés présents en début de phrase."
+      },
+      {
+        "id": "r2",
+        "label": "Accords et orthographe soignés",
+        "checkHint": "Phrases complètes et naturelles."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e_pres",
+    "subjectId": "es",
+    "chapterId": "e_pres",
+    "notionId": "es.4.pres_reg_pron",
+    "methodId": "e_pres:m0",
+    "title": "Décrire sa journée type au présent (verbes pronominaux et diphtongues)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige un paragraphe de 6 phrases en espagnol racontant ta routine quotidienne en utilisant : despertarse (e→ie), ducharse, poder (o→ue), volver (o→ue) et une phrase à « nosotros ».",
+    "modelSolution": [
+      "1. Matin : « Me despierto a las siete, me ducho y desayuno con mi familia. »",
+      "2. Journée : « Puedo ir al colegio a pie y vuelvo a casa a las cinco. »",
+      "3. Pluriel (sans diphtongue !) : « Por la tarde, nosotros podemos hacer los deberes juntos y jugamos al fútbol. »"
+    ],
+    "commonTrap": "Diphtonguer à nosotros (« puedemos » est faux → « podemos ») ou oublier le pronom réfléchi « me ».",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Diphtongues exactes à yo (despierto, puedo, vuelvo)",
+        "checkHint": "Voyelle modifiée correctement."
+      },
+      {
+        "id": "r1",
+        "label": "Radical pur conservé à nosotros (podemos, jugamos)",
+        "checkHint": "Aucune diphtongue à la 1re pers. pluriel."
+      },
+      {
+        "id": "r2",
+        "label": "Pronoms réfléchis placés devant le verbe",
+        "checkHint": "Me despierto / me ducho bien accordés."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e_ser",
+    "subjectId": "es",
+    "chapterId": "e_ser",
+    "notionId": "es.4.ser_estar_hay",
+    "methodId": "e_ser:m0",
+    "title": "Rédiger un dialogue chez le médecin + description (ser/estar/gustar)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris 6 phrases en espagnol utilisant chacun de ces verbes au moins une fois : ser (identité/métier), estar (lieu + état), hay, gustar (au pluriel) et doler (symptôme).",
+    "modelSolution": [
+      "1. Ser & estar : « Mi hermano es estudiante. Hoy está en casa porque está enfermo. »",
+      "2. Hay & gustar : « En nuestra ciudad hay un hospital moderno. A él le gustan los deportes, pero hoy no puede correr. »",
+      "3. Doler : « Le duele la garganta y le duelen los ojos. »"
+    ],
+    "commonTrap": "Utiliser « ser » pour un lieu ou un état passager, ou accorder « gustar/doler » avec la personne au lieu de la chose !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Distinction ser (identité) vs estar (lieu/état) exacte",
+        "checkHint": "Aucune inversion ser/estar."
+      },
+      {
+        "id": "r1",
+        "label": "Hay employé devant un indéfini",
+        "checkHint": "« hay un hospital » correct."
+      },
+      {
+        "id": "r2",
+        "label": "Accords corrects de gustar (gustan) et doler (duele/duelen)",
+        "checkHint": "Accord avec le nom placé après."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e_pret",
+    "subjectId": "es",
+    "chapterId": "e_pret",
+    "notionId": "es.4.pret_reg",
+    "methodId": "e_pret:m0",
+    "title": "Raconter un voyage au passé (pretérito indefinido)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris un petit carnet de voyage de 6 phrases en espagnol au passé simple (pretérito indefinido) en utilisant : viajar, comer, ir (fui), hacer (hice), tener (tuve) et visitar.",
+    "modelSolution": [
+      "1. Départ : « El verano pasado viajé a Valencia con mi familia. Fui en tren y tuve mucha suerte con el tiempo. »",
+      "2. Activités : « Visitamos el centro histórico, comí una paella deliciosa e hice muchas fotos en la playa. »"
+    ],
+    "commonTrap": "Oublier les accents écrits sur les verbes réguliers (viajé, comí) ou mettre un accent sur les prétérits forts (tuve, hice = SANS accent !).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Accents écrits placés sur les réguliers (viajé, comí)",
+        "checkHint": "Distinction net avec le présent."
+      },
+      {
+        "id": "r1",
+        "label": "Prétérits forts sans accent (fui, tuve, hice)",
+        "checkHint": "Radicaux irréguliers exacts."
+      },
+      {
+        "id": "r2",
+        "label": "Cohérence du récit au passé",
+        "checkHint": "Connecteurs temporels présents (El verano pasado…)."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e_obl",
+    "subjectId": "es",
+    "chapterId": "e_obl",
+    "notionId": "es.4.obl_fut",
+    "methodId": "e_obl:m0",
+    "title": "Créer une affiche écologique (obligations, futur proche et impératif)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, rédige en espagnol une mini-affiche pour protéger la planète : 2 obligations (hay que + tener que), 2 projets au futur proche (ir a + inf.) et 2 conseils à l’impératif affirmatif (tú).",
+    "modelSolution": [
+      "1. Obligations : « Hay que reciclar el plástico. Todos tenemos que ahorrar agua cada día. »",
+      "2. Futur proche : « En el instituto, vamos a plantar árboles y voy a venir en bicicleta. »",
+      "3. Impératif (tú) : « ¡Apaga la luz al salir! ¡Usa una botella reutilizable! »"
+    ],
+    "commonTrap": "Oublier « que » après hay/tener, oublier « a » dans « ir a + infinitif », ou ajouter un -s à l’impératif affirmatif (tú).",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Obligations impersonnelle (hay que) et personnelle (tener que)",
+        "checkHint": "Infinitif bien conservé après que."
+      },
+      {
+        "id": "r1",
+        "label": "Futur proche correct (ir conjugué + a + infinitif)",
+        "checkHint": "Préposition « a » présente."
+      },
+      {
+        "id": "r2",
+        "label": "Impératif affirmatif tú sans -s (apaga, usa)",
+        "checkHint": "Formes identiques à la 3e pers. du présent."
+      }
+    ]
+  },
+  {
+    "id": "paper:es:e4_imp_por",
+    "subjectId": "es",
+    "chapterId": "e4_imp_por",
+    "notionId": "es.4.indef_imp",
+    "methodId": "e4_imp_por:m0",
+    "title": "Rédiger un récit au passé mêlant imparfait, prétérit et por/para",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, écris 6 phrases en espagnol racontant un souvenir d’enfance en combinant : 2 verbes à l’imparfait (décor/habitude), 2 verbes au prétérit (événement soudain), « por » (passage/cause) et « para » (but).",
+    "modelSolution": [
+      "1. Décor à l’imparfait : « Cuando era pequeño, caminábamos a menudo por el bosque y hacía mucho sol. »",
+      "2. Rupture au prétérit : « Un día, de repente, empezó a llover muy fuerte y corrimos hacia un refugio para protegernos. »",
+      "3. Comparatif bonus : « Ese día fue más emocionante que una película. »"
+    ],
+    "commonTrap": "Confondre por (cause / à travers) et para (but / destinataire), ou utiliser le prétérit pour une habitude passée.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Imparfait pour décor/habitude et prétérit pour rupture",
+        "checkHint": "Contraste des deux temps bien respecté."
+      },
+      {
+        "id": "r1",
+        "label": "Emploi juste de « por » et de « para »",
+        "checkHint": "Sens exact dans chaque phrase."
+      },
+      {
+        "id": "r2",
+        "label": "Accents et orthographe vérifiés",
+        "checkHint": "Notamment empezó, hacía, caminábamos."
+      }
+    ]
+  },
+  {
+    "id": "paper:tech:t_5e",
+    "subjectId": "tech",
+    "chapterId": "t_5e",
+    "notionId": "t.4.rappel5e_besoin",
+    "methodId": "t_5e:m0",
+    "title": "Analyser un objet technique (besoin, fonction, matériaux, ACV)",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, choisis un objet du quotidien (ex. trottinette ou gourde) et rédige sa fiche technique : 1) fonction d’usage (verbe à l’infinitif), 2) deux solutions techniques + matériaux justifiés, 3) deux pistes d’éco-conception sur son cycle de vie (ACV).",
+    "modelSolution": [
+      "1. Fonction d’usage (gourde) : « Transporter et conserver une boisson à bonne température pour l’utilisateur. »",
+      "2. Solutions techniques & matériaux : corps en acier inoxydable (résistant à la corrosion, alimentaire, recyclable) + joint en silicone (étanche, souple).",
+      "3. Éco-conception (ACV) : privilégier l’inox recyclé, rendre le bouchon et le joint démontables et remplaçables pour allonger la durée de vie."
+    ],
+    "commonTrap": "Donner le nom d’une pièce à la place de la fonction d’usage, ou limiter l’ACV au seul recyclage final sans penser à la fabrication et à la réparabilité.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Fonction d’usage rédigée à l’infinitif",
+        "checkHint": "Tournée vers l’utilisateur, sans nom de pièce."
+      },
+      {
+        "id": "r1",
+        "label": "Matériaux associés à des propriétés précises",
+        "checkHint": "Recyclabilité, légèreté, étanchéité ou résistance justifiées."
+      },
+      {
+        "id": "r2",
+        "label": "Analyse du Cycle de Vie (ACV) sur plusieurs étapes",
+        "checkHint": "Fabrication, usage/réparation et fin de vie évoqués."
+      }
+    ]
   }
 ]

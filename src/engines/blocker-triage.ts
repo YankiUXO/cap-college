@@ -1,32 +1,68 @@
 import type { ContentIndex } from '../core/content-index';
-import type { Chapter, MethodItem, SocraticPromptContext, SubjectId } from '../core/types';
-import { plainTitle } from '../core/sanitize';
+import type {
+  BlockerPrereq,
+  BlockerResult,
+  Chapter,
+  MethodItem,
+  NotionNode,
+  SubjectId,
+} from '../core/types';
+import { plainTitle, stripHtml } from '../core/sanitize';
 
-export interface BlockerResult {
-  id: string;
-  subjectId: SubjectId;
-  subjectName: string;
-  chapterId: string;
-  chapterTitle: string;
-  notionId: string;
-  method?: MethodItem;
-  ifAsked: string;
-  methodText: string;
-  trapText: string;
-  workedExampleHtml?: string;
-  prereqLabels: string[];
-  score: number;
-  socraticContext: SocraticPromptContext;
+export type { BlockerPrereq, BlockerResult };
+
+function stripHtmlDeep(str: string): string {
+  let cur = str;
+  for (let i = 0; i < 8; i += 1) {
+    const next = stripHtml(cur);
+    if (next === cur) break;
+    cur = next;
+  }
+  return cur.trim();
 }
 
 function normQuery(str: string): string {
-  return str
+  return stripHtmlDeep(str)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9\s'-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function resolveBlockerPrereq(p: NotionNode, index: ContentIndex): BlockerPrereq | null {
+  const directCh = p.chapterId ? index.getChapter(p.chapterId) : null;
+  let resolvedCh = directCh;
+
+  if (!resolvedCh && p.subjectId) {
+    const bridges = index
+      .getChapters({ subjectId: p.subjectId })
+      .filter((c) => c.isBridge5e);
+    if (bridges.length > 0) {
+      const subDomain =
+        p.subjectId === 'hg' && p.chapterId
+          ? /^g/i.test(p.chapterId)
+            ? 'geo'
+            : /^h/i.test(p.chapterId)
+              ? 'hist'
+              : undefined
+          : undefined;
+      resolvedCh =
+        (subDomain ? bridges.find((c) => c.subDomain === subDomain) : undefined) ??
+        bridges[0] ??
+        null;
+    }
+  }
+
+  if (!resolvedCh) return null;
+
+  return {
+    id: p.id,
+    label: p.label,
+    chapterId: resolvedCh.id,
+    subjectId: resolvedCh.subjectId,
+  };
 }
 
 function buildResultForChapterMethod(
@@ -37,10 +73,21 @@ function buildResultForChapterMethod(
   query: string,
   score: number,
 ): BlockerResult {
-  const notionId = method?.notionId || ch.defaultNotion;
-  const prereqs = index.getPrerequisites(notionId).slice(0, 3);
-  const workedExampleHtml = ch.workedExamples[0]?.html;
-  const ifAsked = method?.ifAsked || `Comment réussir : ${plainTitle(ch.title)}`;
+  const notionId = method?.notionId || ch.defaultNotion || '';
+  const prereqNodes = notionId ? index.getPrerequisites(notionId).slice(0, 3) : [];
+  const prereqs: BlockerPrereq[] = [];
+  for (const p of prereqNodes) {
+    const resolved = resolveBlockerPrereq(p, index);
+    if (resolved) prereqs.push(resolved);
+  }
+  const matchedEx =
+    (method?.workedExampleId
+      ? ch.workedExamples.find((w) => w.id === method.workedExampleId)
+      : undefined) ?? ch.workedExamples[0];
+  const workedExampleHtml = matchedEx?.html;
+  const workedExampleInlineFigs = matchedEx?.inlineFigs;
+  const safeChapterTitle = stripHtmlDeep(plainTitle(ch.title));
+  const ifAsked = method?.ifAsked || `Comment réussir : ${safeChapterTitle}`;
   const methodText =
     method?.method ||
     ch.synth.rules[0]?.body ||
@@ -51,29 +98,33 @@ function buildResultForChapterMethod(
     ch.pitfalls[0]?.html ||
     'Relis bien la question et vérifie les unités ou les signes avant de conclure.';
 
+  const cleanQuery = stripHtmlDeep(query);
+
   return {
     id: method ? method.id : `${ch.id}:chapter`,
     subjectId: ch.subjectId,
     subjectName,
     chapterId: ch.id,
-    chapterTitle: plainTitle(ch.title),
+    chapterTitle: safeChapterTitle,
     notionId,
     method,
-    ifAsked: plainTitle(ifAsked),
-    methodText: plainTitle(methodText),
-    trapText: plainTitle(trapText),
+    ifAsked,
+    methodText,
+    trapText,
     workedExampleHtml,
-    prereqLabels: prereqs.map((p) => p.label),
+    workedExampleInlineFigs,
+    prereqs,
+    prereqLabels: prereqNodes.map((p) => p.label),
     score,
     socraticContext: {
       grade: '4e',
       subjectName,
-      chapterTitle: plainTitle(ch.title),
-      notionLabel: index.getNotion(notionId)?.label,
-      methodIfAsked: plainTitle(ifAsked),
-      methodSteps: plainTitle(methodText),
-      commonTrap: plainTitle(trapText),
-      studentQuestion: query.trim() || `Je bloque sur : ${plainTitle(ch.title)}`,
+      chapterTitle: safeChapterTitle,
+      notionLabel: notionId ? index.getNotion(notionId)?.label : undefined,
+      methodIfAsked: stripHtmlDeep(plainTitle(ifAsked)),
+      methodSteps: stripHtmlDeep(plainTitle(methodText)),
+      commonTrap: stripHtmlDeep(plainTitle(trapText)),
+      studentQuestion: cleanQuery || `Je bloque sur : ${safeChapterTitle}`,
     },
   };
 }

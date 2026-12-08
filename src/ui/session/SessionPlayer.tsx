@@ -1,8 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { gradeQuestion, normalizeText, parseNumericInput } from '../../core/grading';
-import { plainTitle } from '../../core/sanitize';
-import { speakText } from '../../core/speech';
-import type { ConfidenceLevel } from '../../core/types';
+import {
+  gradeQuestion,
+  normalizeText,
+  orderClicksToRanks,
+  parseNumericInput,
+  prepareQuestion,
+} from '../../core/grading';
+import { speakText, stopSpeech } from '../../core/speech';
+import type { ConfidenceLevel, SvgAstNode } from '../../core/types';
 import {
   PHASE_LABELS,
   canSkipToDirectTest,
@@ -18,8 +23,23 @@ interface FeedbackState {
   correct: boolean;
   explanation: string;
   diagnostic?: string;
+  expectedDisplay?: string;
+  expectedInlineFigs?: Record<string, SvgAstNode>;
   overconfident?: boolean;
   luckyGuess?: boolean;
+}
+
+function scrollWindowToTop(): void {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  try {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  } catch {
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // jsdom or restricted environment
+    }
+  }
 }
 
 export const SessionPlayer: React.FC = () => {
@@ -36,10 +56,23 @@ export const SessionPlayer: React.FC = () => {
   } = useApp();
 
   const card: AtomicSessionCard | undefined = activeSession?.built.cards[activeSession.currentIndex];
-  const cardKey = card?.id ?? 'none';
+  const sessionId = activeSession?.built.id ?? 'none';
+  const isFinished = Boolean(activeSession?.finished);
+  const cardKey = card ? `${sessionId}:${card.id}` : 'none';
+  const scrollKey = activeSession
+    ? isFinished || !card
+      ? `${sessionId}:recap`
+      : cardKey
+    : 'none';
+
+  const preparedQuestion = useMemo(() => {
+    if (!card?.question) return null;
+    return prepareQuestion(card.question, `${cardKey}:${card.question.id}`);
+  }, [cardKey, card?.question]);
 
   const [answer, setAnswer] = useState<unknown>(null);
   const [fadingInputs, setFadingInputs] = useState<Record<string, string>>({});
+  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
   const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
@@ -56,6 +89,7 @@ export const SessionPlayer: React.FC = () => {
   useEffect(() => {
     setAnswer(null);
     setFadingInputs({});
+    setRevealedHints({});
     setConfidence(null);
     setFeedback(null);
     setPaperRevealed(false);
@@ -63,6 +97,20 @@ export const SessionPlayer: React.FC = () => {
     setFlashFlipped(false);
     cardStartRef.current = Date.now();
   }, [cardKey]);
+
+  // Reset scroll to top and stop any playing audio on every card change AND recap transition
+  useEffect(() => {
+    stopSpeech();
+    if (scrollKey !== 'none') {
+      scrollWindowToTop();
+    }
+  }, [scrollKey]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
 
   const elapsedSec = () => Math.max(5, Math.round((Date.now() - cardStartRef.current) / 1000));
 
@@ -78,7 +126,7 @@ export const SessionPlayer: React.FC = () => {
     return ids.map((id) => {
       const m = contentIndex.getMethod(id);
       const n = contentIndex.getNotion(id);
-      return plainTitle(m?.ifAsked || n?.label || id);
+      return m?.ifAsked || n?.label || id;
     });
   }, [activeSession, contentIndex]);
 
@@ -128,7 +176,7 @@ export const SessionPlayer: React.FC = () => {
                 {solidifiedLabels.slice(0, 6).map((lbl, i) => (
                   <li key={i} className="flex items-center gap-2">
                     <span className="text-[var(--emerald)] font-bold">✓</span>
-                    <span>{lbl}</span>
+                    <RichText as="span" html={lbl} />
                   </li>
                 ))}
               </ul>
@@ -169,6 +217,10 @@ export const SessionPlayer: React.FC = () => {
 
   const totalCards = activeSession.built.cards.length;
   const currentNum = activeSession.currentIndex + 1;
+  const remainingSec = activeSession.built.cards
+    .slice(activeSession.currentIndex)
+    .reduce((sum, c) => sum + (c.estimatedSec ?? 60), 0);
+  const remainingMinutes = Math.max(1, Math.round(remainingSec / 60));
   const needsConfidence = requiresConfidenceCalibration(card.phase);
   const showSkipBtn = canSkipToDirectTest(card.phase) && !feedback;
 
@@ -181,7 +233,10 @@ export const SessionPlayer: React.FC = () => {
     const t = card.question.type;
     if (t === 'qcm' || t === 'tf') return typeof answer === 'number' && answer >= 0;
     if (t === 'multi') return Array.isArray(answer) && answer.length > 0;
-    if (t === 'order') return Array.isArray(answer) && answer.length > 0;
+    if (t === 'order') {
+      const itemsLen = Array.isArray(card.question.items) ? card.question.items.length : 0;
+      return Array.isArray(answer) && (itemsLen > 0 ? answer.length === itemsLen : answer.length > 0);
+    }
     if (t === 'match') {
       const m = answer as Record<number, string> | null;
       return Boolean(m && Object.values(m).some((v) => v && v.trim().length > 0));
@@ -237,6 +292,16 @@ export const SessionPlayer: React.FC = () => {
         }
       }
 
+      const expectedSummary = allCorrect
+        ? undefined
+        : blankKeys
+            .map((k) => {
+              const spec = fc.blanks[k]!;
+              const exp = Array.isArray(spec.expected) ? spec.expected[0] : spec.expected;
+              return `(${k}) ${exp}${spec.unit ? ` ${spec.unit}` : ''}`;
+            })
+            .join(' · ');
+
       recordCardCompletion({
         card,
         correct: allCorrect,
@@ -250,24 +315,25 @@ export const SessionPlayer: React.FC = () => {
         diagnostic: allCorrect
           ? undefined
           : `${diagnostics.join(' ')} ${fc.trapReminder ? `Piège : ${fc.trapReminder}` : ''}`.trim(),
+        expectedDisplay: expectedSummary,
       });
       return;
     }
 
     // 2. Amorce or Autonomy question card
-    if (card.question) {
+    if (card.question && preparedQuestion) {
       let gradedInput: unknown = answer;
-      if (card.question.type === 'match' && answer && typeof answer === 'object') {
-        const pairs = (card.question.items ?? []) as [string, string][];
+      if (preparedQuestion.type === 'match' && answer && typeof answer === 'object') {
+        const pairs = (preparedQuestion.items ?? []) as [string, string][];
         const rec = answer as Record<number, string>;
         gradedInput = pairs.map((_p, idx) => rec[idx] ?? '');
       }
-      if (card.question.type === 'order' && Array.isArray(answer)) {
-        const items = (card.question.items ?? []) as string[];
-        gradedInput = (answer as number[]).map((i) => items[i] ?? '');
+      if (preparedQuestion.type === 'order' && Array.isArray(answer)) {
+        const items = (preparedQuestion.items ?? []) as string[];
+        gradedInput = orderClicksToRanks(answer as number[], items.length);
       }
 
-      const res = gradeQuestion(card.question, gradedInput);
+      const res = gradeQuestion(preparedQuestion, gradedInput);
       const isCorrect = res.correct;
       const chosenConf = needsConfidence ? (confidence ?? 'hesitant') : undefined;
       const overconfident = chosenConf === 'sure' && !isCorrect;
@@ -283,6 +349,11 @@ export const SessionPlayer: React.FC = () => {
           'Regarde bien la méthode ci-dessus pour repérer où le raisonnement a bifurqué.';
       }
 
+      const expectedDisplay =
+        !isCorrect && res.expectedDisplay && res.expectedDisplay !== '—'
+          ? res.expectedDisplay
+          : undefined;
+
       recordCardCompletion({
         card,
         correct: isCorrect,
@@ -296,6 +367,8 @@ export const SessionPlayer: React.FC = () => {
           card.question.explanation ||
           (isCorrect ? 'Bonne réponse !' : 'Voici le point clé à retenir.'),
         diagnostic: diagnosticMsg,
+        expectedDisplay,
+        expectedInlineFigs: card.question.inlineFigs,
         overconfident,
         luckyGuess,
       });
@@ -322,11 +395,12 @@ export const SessionPlayer: React.FC = () => {
 
   // Flashcard rate handler
   const handleFlashRate = (rating: 'good' | 'again') => {
+    if (confidence === null) return;
     const isGood = rating === 'good';
     recordCardCompletion({
       card,
       correct: isGood,
-      confidence: confidence ?? 'hesitant',
+      confidence,
       durationSec: elapsedSec(),
     });
     advanceSessionCard();
@@ -351,7 +425,9 @@ export const SessionPlayer: React.FC = () => {
             <span>
               Carte {currentNum} / {totalCards}
             </span>
-            <span>~{Math.max(1, Math.round(((totalCards - currentNum + 1) * 70) / 60))} min restantes</span>
+            <span>
+              ~{remainingMinutes} min restante{remainingMinutes > 1 ? 's' : ''}
+            </span>
           </div>
           <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${totalCards}, 1fr)` }}>
             {activeSession.built.cards.map((c, idx) => (
@@ -372,7 +448,10 @@ export const SessionPlayer: React.FC = () => {
         <button
           type="button"
           data-testid="card-quit-btn"
-          onClick={quitSession}
+          onClick={() => {
+            stopSpeech();
+            quitSession();
+          }}
           className="cap-btn-soft px-3 py-1.5 text-xs shrink-0"
         >
           Pause
@@ -423,16 +502,17 @@ export const SessionPlayer: React.FC = () => {
         {card.phase === 'worked_example' && card.workedExample && (
           <div className="space-y-4">
             <h2 data-testid="card-question-prompt" className="text-lg sm:text-xl font-extrabold m-0">
-              {card.workedExample.ifAsked}
+              <RichText as="span" html={card.workedExample.ifAsked} />
             </h2>
 
             <div className="rounded-2xl bg-[var(--accent-soft)]/60 border border-[var(--accent)]/25 p-4 space-y-1">
               <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
                 La méthode en 1 coup d&apos;œil
               </div>
-              <p className="text-sm sm:text-base font-medium text-[var(--ink)] m-0">
-                {card.workedExample.methodSteps}
-              </p>
+              <RichText
+                html={card.workedExample.methodSteps}
+                className="text-sm sm:text-base font-medium text-[var(--ink)]"
+              />
             </div>
 
             {card.workedExample.fig && <SvgFigure fig={card.workedExample.fig} />}
@@ -441,11 +521,16 @@ export const SessionPlayer: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wide text-[var(--emerald)] mb-1.5">
                 Exemple résolu pas à pas
               </div>
-              <RichText html={card.workedExample.exampleHtml} className="text-sm" />
+              <RichText
+                html={card.workedExample.exampleHtml}
+                inlineFigs={card.workedExample.inlineFigs}
+                className="text-sm"
+              />
             </div>
 
             <div className="rounded-xl bg-[var(--amber-soft)] text-[var(--amber)] px-3.5 py-2.5 text-xs sm:text-sm">
-              <strong>Piège classique :</strong> {card.workedExample.trap}
+              <strong>Piège classique :</strong>{' '}
+              <RichText as="span" html={card.workedExample.trap} />
             </div>
 
             <button
@@ -488,6 +573,13 @@ export const SessionPlayer: React.FC = () => {
                 }
 
                 const segments = step.content.split(/(\{\{\d+\}\})/g);
+                const stepBlankKeys = [
+                  ...new Set(
+                    segments
+                      .map((seg) => /^\{\{(\d+)\}\}$/.exec(seg)?.[1])
+                      .filter((k): k is string => Boolean(k)),
+                  ),
+                ];
                 return (
                   <div
                     key={sIdx}
@@ -510,7 +602,7 @@ export const SessionPlayer: React.FC = () => {
                             disabled={Boolean(feedback)}
                             value={fadingInputs[blankKey] ?? ''}
                             aria-label={`Étape à compléter ${blankKey}`}
-                            placeholder={blankSpec?.hint?.slice(0, 24) || 'Complète...'}
+                            placeholder={blankSpec?.numeric ? 'Nombre...' : 'Complète...'}
                             onChange={(e) =>
                               setFadingInputs((prev) => ({ ...prev, [blankKey]: e.target.value }))
                             }
@@ -519,6 +611,54 @@ export const SessionPlayer: React.FC = () => {
                         );
                       })}
                     </div>
+
+                    {stepBlankKeys.some((k) => Boolean(card.fadingCard?.blanks[k]?.hint)) && (
+                      <div className="pt-1 space-y-1.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {stepBlankKeys.map((blankKey) => {
+                            const hintText = card.fadingCard?.blanks[blankKey]?.hint;
+                            if (!hintText) return null;
+                            const isOpen = Boolean(revealedHints[blankKey]);
+                            const labelSuffix = stepBlankKeys.length > 1 ? ` (${blankKey})` : '';
+                            return (
+                              <button
+                                key={blankKey}
+                                type="button"
+                                data-testid={`fading-hint-btn-${blankKey}`}
+                                aria-expanded={isOpen}
+                                onClick={() =>
+                                  setRevealedHints((prev) => ({
+                                    ...prev,
+                                    [blankKey]: !prev[blankKey],
+                                  }))
+                                }
+                                className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--accent)]/35 bg-[var(--surface)] text-[var(--accent)] hover:bg-[var(--accent-soft)] cursor-pointer transition-colors"
+                              >
+                                {isOpen ? `Masquer l'indice${labelSuffix}` : `💡 Indice${labelSuffix}`}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {stepBlankKeys.map((blankKey) => {
+                          const hintText = card.fadingCard?.blanks[blankKey]?.hint;
+                          if (!hintText || !revealedHints[blankKey]) return null;
+                          return (
+                            <div
+                              key={blankKey}
+                              data-testid={`fading-hint-text-${blankKey}`}
+                              className="text-xs rounded-lg bg-[var(--surface)] border border-[var(--border)] px-3 py-2 text-[var(--ink-soft)]"
+                            >
+                              {stepBlankKeys.length > 1 && (
+                                <strong className="text-[var(--accent)] mr-1">
+                                  Trou ({blankKey}) :
+                                </strong>
+                              )}
+                              <RichText as="span" html={hintText} />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -548,11 +688,12 @@ export const SessionPlayer: React.FC = () => {
             </div>
 
             <h2 data-testid="card-question-prompt" className="text-lg font-extrabold m-0">
-              {card.paperPencilCard.title}
+              <RichText as="span" html={card.paperPencilCard.title} />
             </h2>
-            <p className="text-sm sm:text-base text-[var(--ink-soft)] m-0 leading-relaxed">
-              {card.paperPencilCard.prompt}
-            </p>
+            <RichText
+              html={card.paperPencilCard.prompt}
+              className="text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed"
+            />
 
             {!paperRevealed ? (
               <button
@@ -574,11 +715,14 @@ export const SessionPlayer: React.FC = () => {
                   </div>
                   <ol className="m-0 pl-5 space-y-1.5 text-sm text-[var(--ink)]">
                     {card.paperPencilCard.modelSolution.map((step, i) => (
-                      <li key={i}>{step}</li>
+                      <li key={i}>
+                        <RichText html={step} />
+                      </li>
                     ))}
                   </ol>
                   <div className="text-xs text-[var(--amber)] pt-1">
-                    <strong>Piège à vérifier :</strong> {card.paperPencilCard.commonTrap}
+                    <strong>Piège à vérifier :</strong>{' '}
+                    <RichText as="span" html={card.paperPencilCard.commonTrap} />
                   </div>
                 </div>
 
@@ -618,7 +762,11 @@ export const SessionPlayer: React.FC = () => {
                         </span>
                         <span className="text-sm">
                           <strong className="block">{item.label}</strong>
-                          <span className="text-xs text-[var(--muted)]">{item.checkHint}</span>
+                          <RichText
+                            as="span"
+                            html={item.checkHint}
+                            className="text-xs text-[var(--muted)]"
+                          />
                         </span>
                       </button>
                     );
@@ -645,18 +793,36 @@ export const SessionPlayer: React.FC = () => {
               <RichText html={card.flashcard.front} />
             </div>
 
-            {/* Confidence calibration BEFORE or right with reveal */}
-            <ConfidenceBar value={confidence} onChange={setConfidence} />
+            {/* Confidence calibration BEFORE reveal (locked after flip) */}
+            <ConfidenceBar
+              value={confidence}
+              onChange={setConfidence}
+              disabled={flashFlipped}
+            />
 
             {!flashFlipped ? (
-              <button
-                type="button"
-                data-testid="flashcard-flip-btn"
-                onClick={() => setFlashFlipped(true)}
-                className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
-              >
-                Retourner la carte
-              </button>
+              <div className="space-y-2">
+                {confidence === null && (
+                  <p
+                    data-testid="flashcard-confidence-hint"
+                    className="text-xs text-[var(--muted)] text-center m-0"
+                  >
+                    Choisis d&apos;abord ton niveau de confiance ci-dessus pour retourner la carte.
+                  </p>
+                )}
+                <button
+                  type="button"
+                  data-testid="flashcard-flip-btn"
+                  disabled={confidence === null}
+                  onClick={() => {
+                    if (confidence === null) return;
+                    setFlashFlipped(true);
+                  }}
+                  className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+                >
+                  Retourner la carte
+                </button>
+              </div>
             ) : (
               <div className="space-y-4 cap-fade-in">
                 <div
@@ -690,18 +856,24 @@ export const SessionPlayer: React.FC = () => {
         )}
 
         {/* === PHASE E: AMORCE (guided, NO confidence) OR AUTONOMY (WITH confidence calibration) === */}
-        {(card.phase === 'amorce' || card.phase === 'autonomy') && card.question && (
+        {(card.phase === 'amorce' || card.phase === 'autonomy') && card.question && preparedQuestion && (
           <div className="space-y-4">
+            {card.question.context && (
+              <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] px-3.5 py-2.5 text-sm text-[var(--ink-soft)]">
+                <RichText html={card.question.context} inlineFigs={card.question.inlineFigs} />
+              </div>
+            )}
+
             <div data-testid="card-question-prompt" className="text-base sm:text-lg font-bold leading-snug">
               <RichText html={card.question.prompt} inlineFigs={card.question.inlineFigs} />
             </div>
 
-            {card.question.audio && (
+            {preparedQuestion.audio && (
               <button
                 type="button"
                 data-testid="audio-play-btn"
                 onClick={() =>
-                  speakText(card.question!.audio!.text, card.question!.audio!.lang, {
+                  speakText(preparedQuestion.audio!.text, preparedQuestion.audio!.lang, {
                     rate: db.settings.speechRate,
                   })
                 }
@@ -714,7 +886,7 @@ export const SessionPlayer: React.FC = () => {
             {card.question.fig && <SvgFigure fig={card.question.fig} />}
 
             <QuestionInput
-              question={card.question}
+              question={preparedQuestion}
               value={answer}
               onChange={setAnswer}
               disabled={Boolean(feedback)}
@@ -748,7 +920,8 @@ export const SessionPlayer: React.FC = () => {
 const ConfidenceBar: React.FC<{
   value: ConfidenceLevel | null;
   onChange: (c: ConfidenceLevel) => void;
-}> = ({ value, onChange }) => {
+  disabled?: boolean;
+}> = ({ value, onChange, disabled = false }) => {
   const opts: { id: ConfidenceLevel; label: string; emoji: string }[] = [
     { id: 'sure', label: 'Sûr', emoji: '💪' },
     { id: 'hesitant', label: 'Hésitant', emoji: '🤔' },
@@ -774,8 +947,11 @@ const ConfidenceBar: React.FC<{
               type="button"
               data-testid={`confidence-${opt.id}`}
               aria-pressed={active}
-              onClick={() => onChange(opt.id)}
-              className={`py-2 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              disabled={disabled}
+              onClick={() => {
+                if (!disabled) onChange(opt.id);
+              }}
+              className={`py-2 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer disabled:opacity-70 disabled:cursor-default ${
                 active
                   ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                   : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--border-strong)]'
@@ -817,6 +993,26 @@ const FeedbackSection: React.FC<{
             </span>
           )}
         </div>
+
+        {!feedback.correct && feedback.expectedDisplay && (
+          <div
+            data-testid="card-expected-answer"
+            className="text-sm rounded-xl bg-[var(--emerald-soft)]/60 border border-[var(--emerald)]/30 px-3 py-2 text-[var(--ink)]"
+          >
+            <strong className="text-xs uppercase tracking-wide text-[var(--emerald)] mr-1.5">
+              Réponse attendue :
+            </strong>
+            {feedback.expectedDisplay.includes('[[FIG:') && feedback.expectedInlineFigs ? (
+              <RichText
+                html={feedback.expectedDisplay}
+                inlineFigs={feedback.expectedInlineFigs}
+                className="font-semibold mt-1"
+              />
+            ) : (
+              <RichText as="span" html={feedback.expectedDisplay} className="font-semibold" />
+            )}
+          </div>
+        )}
 
         {!feedback.correct && feedback.diagnostic && (
           <div

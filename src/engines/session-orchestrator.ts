@@ -1,6 +1,6 @@
 import type { ContentIndex } from '../core/content-index';
 import { createRng, hashStr } from '../core/rng';
-import { plainTitle } from '../core/sanitize';
+import { plainTitle, stripHtml } from '../core/sanitize';
 import type {
   CanonicalQuestion,
   CardPhase,
@@ -11,8 +11,8 @@ import type {
   StreakState,
   SubjectId,
   SvgAstNode,
+  WorkedExampleBlock,
 } from '../core/types';
-import { getGradePack } from '../data/registry';
 import type { AppDatabase } from '../storage/db';
 import { generateCanonicalQuestion } from './generators';
 import { getInitialPhase } from './card-flow';
@@ -25,6 +25,7 @@ export interface WorkedExamplePayload {
   exampleHtml: string;
   trap: string;
   fig?: SvgAstNode;
+  inlineFigs?: Record<string, SvgAstNode>;
 }
 
 export interface FlashcardPayload {
@@ -70,6 +71,7 @@ export interface BuildSessionOptions {
   scopeChapterId?: string;
   scopeMethodId?: string;
   examId?: string;
+  include5eReview?: boolean;
   excludeCardIds?: ReadonlySet<string>;
   excludeQuestionIds?: ReadonlySet<string>;
 }
@@ -172,24 +174,264 @@ export function updateSoftStreak(
   };
 }
 
+const MATCH_STOPWORDS = new Set([
+  'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'au', 'aux',
+  'et', 'ou', 'en', 'sur', 'dans', 'par', 'pour', 'avec', 'sans',
+  'son', 'sa', 'ses', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes',
+  'qui', 'que', 'quoi', 'dont', 'est', 'sont', 'pas', 'plus',
+  'tout', 'tous', 'toute', 'toutes', 'comme', 'quand', 'alors',
+  'donc', 'mais', 'car', 'aussi', 'bien', 'tres', 'peu', 'etre',
+  'avoir', 'faire', 'dun', 'dune', 'sil', 'quil', 'non', 'oui',
+]);
+
+export function isBridge5eChapter(ch: Pick<Chapter, 'id'>): boolean {
+  return /_5e$/.test(ch.id);
+}
+
+function tokenizeForMatch(htmlOrText: string): string[] {
+  const plain = stripHtml(htmlOrText)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const raw = plain.split(/[^a-z0-9]+/).filter((t) => t.length >= 3 && !MATCH_STOPWORDS.has(t));
+  return [...new Set(raw)];
+}
+
+function tokensMatch(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (a.length >= 4 && b.length >= 4) {
+    return a.startsWith(b) || b.startsWith(a);
+  }
+  return false;
+}
+
+function scoreWeightedOverlap(
+  weightedQuery: readonly [string, number][],
+  targetTokens: readonly string[],
+): number {
+  let score = 0;
+  for (const [qTok, weight] of weightedQuery) {
+    if (targetTokens.some((tTok) => tokensMatch(qTok, tTok))) {
+      score += weight;
+    }
+  }
+  return score;
+}
+
+function buildMethodWeightedTokens(method: MethodItem): [string, number][] {
+  const map = new Map<string, number>();
+  for (const tok of tokenizeForMatch(method.ifAsked)) {
+    map.set(tok, Math.max(map.get(tok) ?? 0, 3));
+  }
+  for (const tok of tokenizeForMatch(method.method)) {
+    map.set(tok, Math.max(map.get(tok) ?? 0, 1));
+  }
+  return [...map.entries()];
+}
+
+export function resolveWorkedExampleForMethod(
+  ch: Chapter,
+  method?: MethodItem,
+): WorkedExampleBlock | undefined {
+  if (ch.workedExamples.length === 0) return undefined;
+  if (method?.workedExampleId) {
+    const exact = ch.workedExamples.find((w) => w.id === method.workedExampleId);
+    if (exact) return exact;
+  }
+  if (method && ch.workedExamples.length > 1) {
+    const queryTokens = buildMethodWeightedTokens(method);
+    if (queryTokens.length > 0) {
+      let best: WorkedExampleBlock | undefined;
+      let bestScore = 0;
+      for (const w of ch.workedExamples) {
+        const headingTokens = tokenizeForMatch(w.heading);
+        const lessonHeadingTokens = tokenizeForMatch(ch.lesson[w.lessonIndex]?.heading ?? '');
+        const bodyTokens = tokenizeForMatch(w.html);
+        const score =
+          scoreWeightedOverlap(queryTokens, headingTokens) * 3 +
+          scoreWeightedOverlap(queryTokens, lessonHeadingTokens) * 2 +
+          scoreWeightedOverlap(queryTokens, bodyTokens);
+        if (score > bestScore) {
+          bestScore = score;
+          best = w;
+        }
+      }
+      if (best && bestScore > 0) return best;
+    }
+  }
+  return ch.workedExamples[0];
+}
+
+interface QuestionTarget {
+  notionId?: string;
+  method?: MethodItem;
+}
+
+function findMatchingGenSpecs(ch: Chapter, target?: QuestionTarget): string[] {
+  if (!target || ch.gen.length === 0) return [];
+  const targetNotionId = target.method?.notionId ?? target.notionId;
+  const notionParts = targetNotionId
+    ? targetNotionId
+        .toLowerCase()
+        .split(/[._:-]+/)
+        .filter((p) => p.length >= 3)
+    : [];
+  const methodTokens = target.method ? tokenizeForMatch(`${target.method.ifAsked} ${target.method.method}`) : [];
+  if (notionParts.length === 0 && methodTokens.length === 0) return [];
+
+  const nonGeneric = ch.gen.filter((spec) => spec !== 'gloss' && spec !== 'gldef');
+  const scored: { spec: string; score: number }[] = [];
+  for (const spec of nonGeneric) {
+    const parts = spec
+      .toLowerCase()
+      .split(/[_:,]+/)
+      .filter((p) => p.length >= 3);
+    let score = 0;
+    for (let i = 0; i < parts.length; i += 1) {
+      const part = parts[i]!;
+      const specificity = i === parts.length - 1 && parts.length > 1 ? 3 : 1;
+      if (notionParts.some((np) => np === part || (part.length >= 3 && np.startsWith(part)))) {
+        score += 4 * specificity;
+      }
+      if (
+        methodTokens.some(
+          (mt) => mt === part || (part.length >= 3 && (mt.startsWith(part) || part.startsWith(mt))),
+        )
+      ) {
+        score += 2 * specificity;
+      }
+    }
+    if (score > 0) {
+      scored.push({ spec, score });
+    }
+  }
+  if (scored.length === 0) return [];
+  const maxScore = Math.max(...scored.map((s) => s.score));
+  return scored.filter((s) => s.score === maxScore).map((s) => s.spec);
+}
+
+function scoreQuestionForMethod(q: CanonicalQuestion, method: MethodItem): number {
+  const queryTokens = buildMethodWeightedTokens(method);
+  if (queryTokens.length === 0) return 0;
+  const qTokens = tokenizeForMatch(`${q.prompt} ${q.explanation} ${q.tag ?? ''}`);
+  const notionParts = (q.notionId || '')
+    .toLowerCase()
+    .split(/[._:-]+/)
+    .filter((p) => p.length >= 3);
+  let score = scoreWeightedOverlap(queryTokens, qTokens);
+  for (const [qTok, weight] of queryTokens) {
+    if (notionParts.some((np) => np === qTok || (np.length >= 3 && qTok.startsWith(np)))) {
+      score += weight * 2;
+    }
+  }
+  return score;
+}
+
+function tryGenerateFromSpecs(
+  specs: readonly string[],
+  ch: Chapter,
+  tier: 1 | 2 | 3 | 4,
+  rng: ReturnType<typeof createRng>,
+  usedQuestionIds: Set<string>,
+  targetNotionId?: string,
+  requireExactNotion = false,
+): CanonicalQuestion | null {
+  if (specs.length === 0) return null;
+  let fallback: CanonicalQuestion | null = null;
+  const attempts = Math.min(3, specs.length + 1);
+  const startIdx = Math.floor(rng() * specs.length);
+  for (let i = 0; i < attempts; i += 1) {
+    const spec = specs[(startIdx + i) % specs.length]!;
+    const genQ = generateCanonicalQuestion(spec, ch, tier, rng);
+    if (!genQ || usedQuestionIds.has(genQ.id)) continue;
+    if (!targetNotionId || genQ.notionId === targetNotionId) {
+      usedQuestionIds.add(genQ.id);
+      return genQ;
+    }
+    if (!requireExactNotion && !fallback) fallback = genQ;
+  }
+  if (!requireExactNotion && fallback) {
+    usedQuestionIds.add(fallback.id);
+    return fallback;
+  }
+  return null;
+}
+
 function pickQuestionForChapter(
   ch: Chapter,
   tier: 1 | 2 | 3 | 4,
   rng: ReturnType<typeof createRng>,
   usedQuestionIds: Set<string>,
   preferGenerated = false,
+  target?: QuestionTarget,
 ): CanonicalQuestion | null {
+  const targetNotionId = target?.method?.notionId ?? target?.notionId;
+  const unused = ch.questions.filter((q) => !usedQuestionIds.has(q.id));
+  const matchingGens = findMatchingGenSpecs(ch, target);
+
+  const staticByNotion = targetNotionId
+    ? unused.filter((q) => q.notionId === targetNotionId)
+    : [];
+
+  let staticByMethod: CanonicalQuestion[] = [];
+  if (target?.method && staticByNotion.length === 0 && unused.length > 0) {
+    const scored = unused
+      .map((q) => ({ q, score: scoreQuestionForMethod(q, target.method!) }))
+      .filter((entry) => entry.score > 0);
+    if (scored.length > 0) {
+      const maxScore = Math.max(...scored.map((s) => s.score));
+      const threshold = Math.max(1, maxScore * 0.6);
+      staticByMethod = scored.filter((s) => s.score >= threshold).map((s) => s.q);
+    }
+  }
+  const hasTargetedStatic = staticByNotion.length > 0 || staticByMethod.length > 0;
+  const requireExactNotion = Boolean(targetNotionId && staticByNotion.length > 0);
+
   if (preferGenerated && ch.gen.length > 0) {
-    const spec = ch.gen[Math.floor(rng() * ch.gen.length)]!;
-    const genQ = generateCanonicalQuestion(spec, ch, tier, rng);
-    if (genQ && !usedQuestionIds.has(genQ.id)) {
-      usedQuestionIds.add(genQ.id);
-      return genQ;
+    if (matchingGens.length > 0) {
+      const genQ = tryGenerateFromSpecs(
+        matchingGens,
+        ch,
+        tier,
+        rng,
+        usedQuestionIds,
+        targetNotionId,
+        requireExactNotion,
+      );
+      if (genQ) return genQ;
+    }
+    if (!target || !hasTargetedStatic) {
+      const genQ = tryGenerateFromSpecs(
+        ch.gen,
+        ch,
+        tier,
+        rng,
+        usedQuestionIds,
+        targetNotionId,
+        requireExactNotion,
+      );
+      if (genQ) return genQ;
     }
   }
 
-  // Filter static questions matching tier first, then any unused static question
-  const unused = ch.questions.filter((q) => !usedQuestionIds.has(q.id));
+  // Targeted static questions: exact notionId first, then method keyword overlap
+  if (staticByNotion.length > 0) {
+    const tierMatch = staticByNotion.filter((q) => q.tier === tier);
+    const pool = tierMatch.length > 0 ? tierMatch : staticByNotion;
+    const chosen = pool[Math.floor(rng() * pool.length)]!;
+    usedQuestionIds.add(chosen.id);
+    return chosen;
+  }
+
+  if (staticByMethod.length > 0) {
+    const tierMatch = staticByMethod.filter((q) => q.tier === tier);
+    const pool = tierMatch.length > 0 ? tierMatch : staticByMethod;
+    const chosen = pool[Math.floor(rng() * pool.length)]!;
+    usedQuestionIds.add(chosen.id);
+    return chosen;
+  }
+
+  // Unfiltered static questions: tier match first, then any unused
   const tierMatch = unused.filter((q) => q.tier === tier);
   const pool = tierMatch.length > 0 ? tierMatch : unused;
   if (pool.length > 0) {
@@ -198,27 +440,27 @@ function pickQuestionForChapter(
     return chosen;
   }
 
-  // Fallback to procedural generator
+  // Fallback to procedural generator (matching specs first, then any)
   if (ch.gen.length > 0) {
-    const spec = ch.gen[Math.floor(rng() * ch.gen.length)]!;
-    const genQ = generateCanonicalQuestion(spec, ch, tier, rng);
-    if (genQ) {
-      usedQuestionIds.add(genQ.id);
-      return genQ;
-    }
+    const genQ =
+      tryGenerateFromSpecs(matchingGens, ch, tier, rng, usedQuestionIds, targetNotionId) ??
+      tryGenerateFromSpecs(ch.gen, ch, tier, rng, usedQuestionIds);
+    if (genQ) return genQ;
   }
 
-  // Final synthetic check from chapter keys/glossary so a chapter NEVER dead-ends
-  if (ch.flashcards.length > 0) {
-    const [front, back] = ch.flashcards[0]!;
+  // Final synthetic check from chapter flashcards so a chapter NEVER dead-ends
+  for (let i = 0; i < ch.flashcards.length; i += 1) {
+    const synId = `syn_${ch.id}_${i}`;
+    if (usedQuestionIds.has(synId)) continue;
+    const [front, back] = ch.flashcards[i]!;
     const synthetic: CanonicalQuestion = {
-      id: `syn_${ch.id}_0`,
+      id: synId,
       type: 'text',
       prompt: front,
       answer: back,
       explanation: back,
       tier,
-      notionId: ch.defaultNotion,
+      notionId: targetNotionId || ch.defaultNotion,
       chapterId: ch.id,
       subjectId: ch.subjectId,
     };
@@ -230,58 +472,265 @@ function pickQuestionForChapter(
 
 function buildWorkedExamplePayload(ch: Chapter, method?: MethodItem): WorkedExamplePayload {
   const m = method ?? ch.synth.methods[0];
-  const ex = ch.workedExamples[0];
+  const ex = resolveWorkedExampleForMethod(ch, m);
   const pitfall = ch.pitfalls[0];
-  const fig = ch.synth.fig ?? ch.lesson.find((b) => b.fig)?.fig;
+
+  let fig: SvgAstNode | undefined;
+  if (ex && ex.lessonIndex >= 0 && ch.lesson[ex.lessonIndex]?.fig) {
+    fig = ch.lesson[ex.lessonIndex]!.fig;
+  } else if (!method || ch.synth.methods.length <= 1) {
+    fig = ch.synth.fig;
+  }
+
   return {
     title: plainTitle(m?.ifAsked || ch.title),
-    ifAsked: plainTitle(m?.ifAsked || `Méthode clé — ${ch.title}`),
-    methodSteps: plainTitle(
+    ifAsked: m?.ifAsked || `Méthode clé — ${plainTitle(ch.title)}`,
+    methodSteps:
       m?.method ||
-        ch.synth.rules[0]?.body ||
-        ch.keys[0] ||
-        'Repère les données utiles, applique la propriété du cours étape par étape puis vérifie ton résultat.',
-    ),
+      ch.synth.rules[0]?.body ||
+      ch.keys[0] ||
+      'Repère les données utiles, applique la propriété du cours étape par étape puis vérifie ton résultat.',
     exampleHtml:
       ex?.html ||
       ch.synth.rules[0]?.body ||
-      `<p><strong>Application :</strong> ${plainTitle(ch.keys[0] || ch.title)}</p>`,
-    trap: plainTitle(
+      `<p><strong>Application :</strong> ${ch.keys[0] || plainTitle(ch.title)}</p>`,
+    trap:
       m?.trap ||
-        pitfall?.html ||
-        'Prends 10 secondes pour relire la question et vérifier les unités ou les signes.',
-    ),
+      pitfall?.html ||
+      'Prends 10 secondes pour relire la question et vérifier les unités ou les signes.',
     fig,
+    inlineFigs: ex?.inlineFigs,
   };
 }
 
-function findFadingCard(ch: Chapter, fadingBank: FadingCard[]): FadingCard | undefined {
+function findFadingCard(
+  ch: Chapter,
+  fadingBank: FadingCard[],
+  method?: MethodItem,
+  strictMethodScope = false,
+): FadingCard | undefined {
+  if (method) {
+    const byMethod = fadingBank.find((f) => f.chapterId === ch.id && f.methodId === method.id);
+    if (byMethod) return byMethod;
+    if (method.notionId) {
+      const byNotion = fadingBank.find((f) => f.chapterId === ch.id && f.notionId === method.notionId);
+      if (byNotion) return byNotion;
+    }
+    if (strictMethodScope) return undefined;
+  }
   return fadingBank.find((f) => f.chapterId === ch.id);
 }
 
-function findPaperPencilCard(ch: Chapter, ppBank: PaperPencilCard[]): PaperPencilCard | undefined {
+function findPaperPencilCard(
+  ch: Chapter,
+  ppBank: PaperPencilCard[],
+  method?: MethodItem,
+  strictMethodScope = false,
+): PaperPencilCard | undefined {
+  if (method) {
+    const byMethod = ppBank.find((p) => p.chapterId === ch.id && p.methodId === method.id);
+    if (byMethod) return byMethod;
+    if (method.notionId) {
+      const byNotion = ppBank.find((p) => p.chapterId === ch.id && p.notionId === method.notionId);
+      if (byNotion) return byNotion;
+    }
+    if (strictMethodScope) return undefined;
+  }
   return ppBank.find((p) => p.chapterId === ch.id);
 }
 
-function makeSyntheticPaperPencil(ch: Chapter, method?: MethodItem): PaperPencilCard {
+function formatExpectedAnswerForNotebook(q: CanonicalQuestion): string {
+  if (q.type === 'qcm' && Array.isArray(q.opts)) {
+    const idx = Number(q.answer);
+    if (Number.isInteger(idx) && idx >= 0 && idx < q.opts.length) {
+      return q.opts[idx]!;
+    }
+  }
+  if (q.type === 'multi' && Array.isArray(q.opts) && Array.isArray(q.answer)) {
+    const labels = q.answer
+      .map((i) => q.opts![Number(i)])
+      .filter((s): s is string => typeof s === 'string' && s.length > 0);
+    if (labels.length > 0) return labels.join(' ; ');
+  }
+  if (q.type === 'tf') {
+    const isTrue =
+      q.answer === true || q.answer === 0 || String(q.answer).trim().toLowerCase() === 'true';
+    return isTrue ? 'Vrai' : 'Faux';
+  }
+  if (q.type === 'num') {
+    const val = String(q.answer ?? '').trim();
+    return q.unit ? `${val} ${q.unit}` : val;
+  }
+  if (q.type === 'text') {
+    if (Array.isArray(q.answer)) {
+      return String(q.answer[0] ?? '').trim();
+    }
+    return String(q.answer ?? '').trim();
+  }
+  if (q.type === 'order' && Array.isArray(q.items)) {
+    return (q.items as string[]).join(' → ');
+  }
+  if (q.type === 'match' && Array.isArray(q.items)) {
+    return (q.items as [string, string][])
+      .map((pair) => (Array.isArray(pair) ? `${pair[0]} → ${pair[1]}` : String(pair)))
+      .join(' ; ');
+  }
+  return String(q.answer ?? '').trim();
+}
+
+function pickConcretePaperPencilQuestion(
+  ch: Chapter,
+  method: MethodItem | undefined,
+  rng: ReturnType<typeof createRng>,
+  usedQuestionIds?: Set<string>,
+): CanonicalQuestion | null {
+  const isUnused = (q: CanonicalQuestion) => !usedQuestionIds || !usedQuestionIds.has(q.id);
+  const openTypes = (q: CanonicalQuestion) => q.type === 'num' || q.type === 'text';
+
+  const pickBest = (candidates: CanonicalQuestion[]): CanonicalQuestion | null => {
+    if (candidates.length === 0) return null;
+    if (method?.notionId) {
+      const byNotion = candidates.filter((q) => q.notionId === method.notionId);
+      if (byNotion.length > 0) {
+        return byNotion[Math.floor(rng() * byNotion.length)]!;
+      }
+    }
+    if (method) {
+      const scored = candidates
+        .map((q) => ({ q, score: scoreQuestionForMethod(q, method) }))
+        .filter((s) => s.score > 0);
+      if (scored.length > 0) {
+        const maxScore = Math.max(...scored.map((s) => s.score));
+        const best = scored.filter((s) => s.score >= maxScore * 0.7).map((s) => s.q);
+        return best[Math.floor(rng() * best.length)]!;
+      }
+    }
+    return candidates[Math.floor(rng() * candidates.length)]!;
+  };
+
+  // 1a. Unused open-ended static question (num or text)
+  const unusedOpen = ch.questions.filter((q) => isUnused(q) && openTypes(q));
+  const pickedOpen = pickBest(unusedOpen);
+  if (pickedOpen) {
+    usedQuestionIds?.add(pickedOpen.id);
+    return pickedOpen;
+  }
+
+  // 1b. Procedural generator (preferring non-glossary matching specs)
+  if (ch.gen.length > 0) {
+    const target: QuestionTarget | undefined = method
+      ? { notionId: method.notionId, method }
+      : undefined;
+    const matchingGens = findMatchingGenSpecs(ch, target);
+    const nonGloss = ch.gen.filter((s) => s !== 'gloss' && s !== 'gldef');
+    const specs = matchingGens.length > 0 ? matchingGens : nonGloss.length > 0 ? nonGloss : ch.gen;
+    const usedSet = usedQuestionIds ?? new Set<string>();
+    const hasUnusedExactNotion = Boolean(
+      method?.notionId && ch.questions.some((q) => isUnused(q) && q.notionId === method.notionId),
+    );
+    const genQ = tryGenerateFromSpecs(
+      specs,
+      ch,
+      2,
+      rng,
+      usedSet,
+      method?.notionId,
+      hasUnusedExactNotion,
+    );
+    if (genQ) return genQ;
+  }
+
+  // 1c. Any unused static question, then any static question
+  const unusedAny = ch.questions.filter(isUnused);
+  const pickedAny = pickBest(unusedAny) ?? pickBest(ch.questions);
+  if (pickedAny) {
+    usedQuestionIds?.add(pickedAny.id);
+    return pickedAny;
+  }
+
+  return null;
+}
+
+function makeSyntheticPaperPencil(
+  ch: Chapter,
+  method?: MethodItem,
+  rng?: ReturnType<typeof createRng>,
+  usedQuestionIds?: Set<string>,
+): PaperPencilCard {
   const m = method ?? ch.synth.methods[0];
+  const localRng = rng ?? createRng(hashStr(`pp:${ch.id}:${m?.id ?? 'default'}`));
+  const trapText =
+    m?.trap ||
+    ch.pitfalls[0]?.html ||
+    'Oublier de justifier ou de conclure par une phrase claire.';
+  const methodText =
+    m?.method ||
+    ch.synth.rules[0]?.body ||
+    ch.keys[0] ||
+    'Appliquer la propriété du chapitre.';
+
+  let prompt: string;
+  let modelSolution: string[];
+
+  const concreteQ = pickConcretePaperPencilQuestion(ch, m, localRng, usedQuestionIds);
+  if (concreteQ) {
+    const parts: string[] = [];
+    if (concreteQ.context) {
+      parts.push(concreteQ.context);
+    }
+    parts.push(concreteQ.prompt);
+    if ((concreteQ.type === 'qcm' || concreteQ.type === 'multi') && concreteQ.opts?.length) {
+      parts.push(`Propositions : ${concreteQ.opts.join(' · ')}`);
+    }
+    prompt = `Sur ton cahier, résous en rédigeant toutes les étapes : ${parts.join(' ')}`;
+    const expected = formatExpectedAnswerForNotebook(concreteQ);
+    modelSolution = [
+      `Méthode : ${methodText}`,
+      expected
+        ? `Réponse attendue : ${expected}`
+        : `Résultat : vérifier la cohérence avec la méthode du chapitre.`,
+      `Justification : ${concreteQ.explanation || trapText}`,
+    ];
+  } else {
+    const ex = resolveWorkedExampleForMethod(ch, m);
+    if (ex) {
+      prompt = `Sur ton cahier, refais sans regarder le corrigé l’exercice « ${ex.heading} » en rédigeant toutes les étapes.`;
+      modelSolution = [
+        `Méthode : ${methodText}`,
+        ex.html,
+        `Point de vigilance : ${trapText}`,
+      ];
+    } else if (ch.flashcards.length > 0) {
+      const [front, back] = ch.flashcards[0]!;
+      prompt = `Sur ton cahier, rédige une réponse complète et justifiée à la question : ${front}`;
+      modelSolution = [
+        `Méthode : ${methodText}`,
+        `Réponse attendue : ${back}`,
+        `Point de vigilance : ${trapText}`,
+      ];
+    } else {
+      prompt = `Sur ton cahier, rédige les étapes clés pour « ${m?.ifAsked || plainTitle(ch.title)} » et vérifie chaque condition d’application.`;
+      modelSolution = [
+        `1. Identifier la situation : ${m?.ifAsked || plainTitle(ch.title)}`,
+        `2. Appliquer la méthode : ${methodText}`,
+        `3. Vérifier et éviter le piège : ${trapText}`,
+      ];
+    }
+  }
+
   return {
-    id: `pp_auto_${ch.id}`,
+    id: `pp_auto_${ch.id}${m ? `_${m.id.split(':')[1] ?? 'm'}` : ''}`,
     subjectId: ch.subjectId,
     chapterId: ch.id,
     notionId: m?.notionId || ch.defaultNotion,
     methodId: m?.id || `${ch.id}:m0`,
-    title: plainTitle(m?.ifAsked || ch.title),
+    title: m?.ifAsked || plainTitle(ch.title),
     tier: 2,
     estimatedMinutes: 3,
     materialsHint: 'Prends ton cahier et ton stylo (2 à 3 min).',
-    prompt: `Sur ton cahier, rédige proprement les étapes de la méthode « ${plainTitle(m?.ifAsked || ch.title)} » puis applique-la sur un exemple.`,
-    modelSolution: [
-      `1. Identifier la situation : ${plainTitle(m?.ifAsked || ch.title)}`,
-      `2. Appliquer la méthode : ${plainTitle(m?.method || ch.keys[0] || 'Appliquer la propriété du chapitre.')}`,
-      `3. Vérifier et éviter le piège : ${plainTitle(m?.trap || 'Vérifier les unités et rédiger une phrase réponse.')}`,
-    ],
-    commonTrap: plainTitle(m?.trap || 'Oublier de justifier ou de conclure par une phrase claire.'),
+    prompt,
+    modelSolution,
+    commonTrap: trapText,
     rubric: [
       {
         id: 'r0',
@@ -296,10 +745,29 @@ function makeSyntheticPaperPencil(ch: Chapter, method?: MethodItem): PaperPencil
       {
         id: 'r2',
         label: 'J’ai vérifié mon résultat et évité le piège classique',
-        checkHint: plainTitle(m?.trap || 'Résultat cohérent et rédigé proprement.'),
+        checkHint: trapText,
       },
     ],
   };
+}
+
+function pickSubjectDiscoveryChapter(
+  subChapters: readonly Chapter[],
+  db: AppDatabase,
+  include5eReview: boolean,
+): Chapter | undefined {
+  if (subChapters.length === 0) return undefined;
+  if (include5eReview) {
+    return subChapters.find((c) => !db.notions[c.defaultNotion]?.seen) ?? subChapters[0];
+  }
+  const non5e = subChapters.filter((c) => !isBridge5eChapter(c));
+  const bridge5e = subChapters.filter(isBridge5eChapter);
+  return (
+    non5e.find((c) => !db.notions[c.defaultNotion]?.seen) ??
+    bridge5e.find((c) => !db.notions[c.defaultNotion]?.seen) ??
+    non5e[0] ??
+    bridge5e[0]
+  );
 }
 
 /**
@@ -307,7 +775,7 @@ function makeSyntheticPaperPencil(ch: Chapter, method?: MethodItem): PaperPencil
  * 1. Explicit scopeChapterId (from Blocker or Explorer)
  * 2. Upcoming exams' EXACT `exam.chapterIds`
  * 3. Due FSRS reviews (capped by `settings.dailyReviewCap`)
- * 4. Balanced 4e discovery across distinct subjects (guarantees >= 2 subjects interleaved)
+ * 4. Balanced 4e discovery across distinct subjects (pure 4e before `*_5e` unless `include5eReview`)
  */
 function selectTargetChapters(
   db: AppDatabase,
@@ -316,6 +784,7 @@ function selectTargetChapters(
   opts: BuildSessionOptions,
 ): { primary: Chapter[]; secondary: Chapter[]; activeExamId?: string } {
   const allChapters = index.getChapters({ level: '4e' });
+  const include5eReview = Boolean(opts.include5eReview);
 
   if (opts.scopeChapterId) {
     const ch = index.getChapter(opts.scopeChapterId);
@@ -376,9 +845,8 @@ function selectTargetChapters(
   for (const sid of preferredSubjectOrder) {
     const subChapters = allChapters.filter((c) => c.subjectId === sid && !seenChIds.has(c.id));
     if (subChapters.length === 0) continue;
-    // Prefer a chapter with enrichment cards or unseen notions
-    const best =
-      subChapters.find((c) => !db.notions[c.defaultNotion]?.seen) ?? subChapters[0]!;
+    const best = pickSubjectDiscoveryChapter(subChapters, db, include5eReview);
+    if (!best) continue;
     if (primary.length === 0) {
       primary.push(best);
       seenChIds.add(best.id);
@@ -391,9 +859,10 @@ function selectTargetChapters(
     if (primary.length + secondary.length >= 5) break;
   }
 
-  // Guarantee non-empty fallback
-  if (primary.length === 0 && allChapters[0]) {
-    primary.push(allChapters[0]);
+  // Guarantee non-empty fallback (deprioritizing *_5e unless include5eReview)
+  if (primary.length === 0 && allChapters.length > 0) {
+    const fallback = pickSubjectDiscoveryChapter(allChapters, db, include5eReview) ?? allChapters[0];
+    if (fallback) primary.push(fallback);
   }
   return { primary, secondary, activeExamId };
 }
@@ -415,9 +884,8 @@ export function buildDailySession(
   const today = opts.todayIso ?? isoToday();
   const hasNotebook = opts.hasNotebook ?? db.settings.hasNotebook ?? true;
   const rng = createRng(hashStr(opts.seed ?? `cap4e:${today}:${db.sessions.length}`));
-  const pack4e = getGradePack('4e');
-  const fadingBank = pack4e.enrichment.fading;
-  const ppBank = pack4e.enrichment.paperPencil;
+  const fadingBank = index.getFadingCards();
+  const ppBank = index.getPaperPencilCards();
 
   const usedCardIds = new Set<string>(opts.excludeCardIds ?? []);
   const usedQuestionIds = new Set<string>(opts.excludeQuestionIds ?? []);
@@ -442,13 +910,21 @@ export function buildDailySession(
     budget: number,
     allowPaperPencil: boolean,
     reasonTag?: string,
+    seqOpts?: { preferAutonomyOverFading?: boolean; strictMethodScope?: boolean },
   ): AtomicSessionCard[] => {
     const out: AtomicSessionCard[] = [];
     const subName = SUBJECT_NAMES[ch.subjectId];
     const chTitle = plainTitle(ch.title);
-    const method =
-      (opts.scopeMethodId ? ch.synth.methods.find((m) => m.id === opts.scopeMethodId) : undefined) ??
-      ch.synth.methods[0];
+    const matchedScopedMethod = opts.scopeMethodId
+      ? ch.synth.methods.find((m) => m.id === opts.scopeMethodId)
+      : undefined;
+    const method = matchedScopedMethod ?? ch.synth.methods[0];
+    const strictMethodScope = Boolean(seqOpts?.strictMethodScope && matchedScopedMethod);
+    const qTarget: QuestionTarget | undefined = strictMethodScope
+      ? { notionId: method?.notionId, method }
+      : method?.notionId
+        ? { notionId: method.notionId, method }
+        : undefined;
     const notionId = method?.notionId || ch.defaultNotion;
     const notionProg = db.notions[notionId];
     const initialPhase = getInitialPhase(notionProg);
@@ -456,8 +932,10 @@ export function buildDailySession(
 
     if (initialPhase === 'amorce') {
       // 1. Amorce (problem-first)
-      const amorceQ = pickQuestionForChapter(ch, 1, rng, usedQuestionIds, false);
-      const directTestQ = pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true) ?? amorceQ;
+      const amorceQ = pickQuestionForChapter(ch, 1, rng, usedQuestionIds, false, qTarget);
+      // Use a non-mutating clone of usedQuestionIds so the optional skip-button payload never starves autoQ
+      const directTestQ =
+        pickQuestionForChapter(ch, 2, rng, new Set(usedQuestionIds), true, qTarget) ?? amorceQ;
       if (amorceQ && out.length < budget) {
         out.push({
           id: makeCardId('amorce', ch.id),
@@ -466,7 +944,7 @@ export function buildDailySession(
           subjectName: subName,
           chapterId: ch.id,
           chapterTitle: chTitle,
-          notionId,
+          notionId: amorceQ.notionId || notionId,
           methodId: method?.id,
           estimatedSec: 60,
           reasonTag: reasonTag ?? 'Découverte active',
@@ -493,59 +971,104 @@ export function buildDailySession(
         });
       }
 
-      // 3. Fading (guided fill-in-the-step before full autonomy)
-      const fadingCard = findFadingCard(ch, fadingBank);
-      if (fadingCard && out.length < budget) {
-        out.push({
-          id: makeCardId('fading', ch.id),
-          phase: 'fading',
-          subjectId: ch.subjectId,
-          subjectName: subName,
-          chapterId: ch.id,
-          chapterTitle: chTitle,
-          notionId: fadingCard.notionId || notionId,
-          methodId: fadingCard.methodId || method?.id,
-          estimatedSec: 75,
-          reasonTag: 'Étape guidée',
-          fadingCard,
-          directTestQuestion: directTestQ ?? undefined,
-        });
-      }
+      if (seqOpts?.preferAutonomyOverFading) {
+        // Prefer autonomy when earlier blocks lacked one, but fall back to fading if autoQ is unavailable
+        const autoQ =
+          out.length < budget
+            ? pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true, qTarget)
+            : null;
+        if (autoQ && out.length < budget) {
+          out.push({
+            id: makeCardId('auto', ch.id),
+            phase: 'autonomy',
+            subjectId: ch.subjectId,
+            subjectName: subName,
+            chapterId: ch.id,
+            chapterTitle: chTitle,
+            notionId: autoQ.notionId || notionId,
+            methodId: method?.id,
+            estimatedSec: 75,
+            reasonTag: reasonTag ?? 'Mise en autonomie',
+            question: autoQ,
+          });
+        } else if (out.length < budget) {
+          const fadingCard = findFadingCard(ch, fadingBank, method, strictMethodScope);
+          if (fadingCard) {
+            out.push({
+              id: makeCardId('fading', ch.id),
+              phase: 'fading',
+              subjectId: ch.subjectId,
+              subjectName: subName,
+              chapterId: ch.id,
+              chapterTitle: chTitle,
+              notionId: fadingCard.notionId || notionId,
+              methodId: fadingCard.methodId || method?.id,
+              estimatedSec: 75,
+              reasonTag: 'Étape guidée',
+              fadingCard,
+              directTestQuestion: directTestQ ?? undefined,
+            });
+          }
+        }
+      } else {
+        // 3. Fading (guided fill-in-the-step before full autonomy)
+        const fadingCard = findFadingCard(ch, fadingBank, method, strictMethodScope);
+        if (fadingCard && out.length < budget) {
+          out.push({
+            id: makeCardId('fading', ch.id),
+            phase: 'fading',
+            subjectId: ch.subjectId,
+            subjectName: subName,
+            chapterId: ch.id,
+            chapterTitle: chTitle,
+            notionId: fadingCard.notionId || notionId,
+            methodId: fadingCard.methodId || method?.id,
+            estimatedSec: 75,
+            reasonTag: 'Étape guidée',
+            fadingCard,
+            directTestQuestion: directTestQ ?? undefined,
+          });
+        }
 
-      // 4. Autonomy exercise (triggers Confidence Calibration!)
-      const autoQ = pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true);
-      if (autoQ && out.length < budget) {
-        out.push({
-          id: makeCardId('auto', ch.id),
-          phase: 'autonomy',
-          subjectId: ch.subjectId,
-          subjectName: subName,
-          chapterId: ch.id,
-          chapterTitle: chTitle,
-          notionId: autoQ.notionId || notionId,
-          methodId: method?.id,
-          estimatedSec: 75,
-          reasonTag: reasonTag ?? 'Mise en autonomie',
-          question: autoQ,
-        });
+        // 4. Autonomy exercise (triggers Confidence Calibration!)
+        if (out.length < budget) {
+          const autoQ = pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true, qTarget);
+          if (autoQ) {
+            out.push({
+              id: makeCardId('auto', ch.id),
+              phase: 'autonomy',
+              subjectId: ch.subjectId,
+              subjectName: subName,
+              chapterId: ch.id,
+              chapterTitle: chTitle,
+              notionId: autoQ.notionId || notionId,
+              methodId: method?.id,
+              estimatedSec: 75,
+              reasonTag: reasonTag ?? 'Mise en autonomie',
+              question: autoQ,
+            });
+          }
+        }
       }
     } else {
       // Already seen notion -> direct Autonomy + optional Flashcard recall (SAFE because seen === true!)
-      const autoQ1 = pickQuestionForChapter(ch, tier, rng, usedQuestionIds, true);
-      if (autoQ1 && out.length < budget) {
-        out.push({
-          id: makeCardId('auto', ch.id),
-          phase: 'autonomy',
-          subjectId: ch.subjectId,
-          subjectName: subName,
-          chapterId: ch.id,
-          chapterTitle: chTitle,
-          notionId: autoQ1.notionId || notionId,
-          methodId: method?.id,
-          estimatedSec: 75,
-          reasonTag: reasonTag ?? 'Consolidation FSRS',
-          question: autoQ1,
-        });
+      if (out.length < budget) {
+        const autoQ1 = pickQuestionForChapter(ch, tier, rng, usedQuestionIds, true, qTarget);
+        if (autoQ1) {
+          out.push({
+            id: makeCardId('auto', ch.id),
+            phase: 'autonomy',
+            subjectId: ch.subjectId,
+            subjectName: subName,
+            chapterId: ch.id,
+            chapterTitle: chTitle,
+            notionId: autoQ1.notionId || notionId,
+            methodId: method?.id,
+            estimatedSec: 75,
+            reasonTag: reasonTag ?? 'Consolidation FSRS',
+            question: autoQ1,
+          });
+        }
       }
 
       if (ch.flashcards.length > 0 && notionProg?.seen && out.length < budget) {
@@ -565,27 +1088,31 @@ export function buildDailySession(
         });
       }
 
-      const autoQ2 = pickQuestionForChapter(ch, tier, rng, usedQuestionIds, false);
-      if (autoQ2 && out.length < budget) {
-        out.push({
-          id: makeCardId('auto', ch.id),
-          phase: 'autonomy',
-          subjectId: ch.subjectId,
-          subjectName: subName,
-          chapterId: ch.id,
-          chapterTitle: chTitle,
-          notionId: autoQ2.notionId || notionId,
-          methodId: method?.id,
-          estimatedSec: 75,
-          reasonTag: reasonTag ?? 'Entraînement',
-          question: autoQ2,
-        });
+      if (out.length < budget) {
+        const autoQ2 = pickQuestionForChapter(ch, tier, rng, usedQuestionIds, false, qTarget);
+        if (autoQ2) {
+          out.push({
+            id: makeCardId('auto', ch.id),
+            phase: 'autonomy',
+            subjectId: ch.subjectId,
+            subjectName: subName,
+            chapterId: ch.id,
+            chapterTitle: chTitle,
+            notionId: autoQ2.notionId || notionId,
+            methodId: method?.id,
+            estimatedSec: 75,
+            reasonTag: reasonTag ?? 'Entraînement',
+            question: autoQ2,
+          });
+        }
       }
     }
 
     // Optional Paper-Pencil companion card ONLY when hasNotebook === true
     if (allowPaperPencil && hasNotebook && out.length < budget) {
-      const pp = findPaperPencilCard(ch, ppBank) ?? makeSyntheticPaperPencil(ch, method);
+      const pp =
+        findPaperPencilCard(ch, ppBank, method, strictMethodScope) ??
+        makeSyntheticPaperPencil(ch, method, rng, usedQuestionIds);
       out.push({
         id: makeCardId('paper', ch.id),
         phase: 'paper_pencil',
@@ -604,76 +1131,180 @@ export function buildDailySession(
     return out;
   };
 
-  // Assemble 8-10 cards interleaved across 2-3 subjects (or 5 cards when scoped to 1 chapter)
-  const isScoped = Boolean(opts.scopeChapterId);
+  const makePaperPencilCardForChapter = (ch: Chapter, method?: MethodItem): AtomicSessionCard => {
+    const pp =
+      findPaperPencilCard(ch, ppBank, method, false) ??
+      makeSyntheticPaperPencil(ch, method, rng, usedQuestionIds);
+    return {
+      id: makeCardId('paper', ch.id),
+      phase: 'paper_pencil',
+      subjectId: ch.subjectId,
+      subjectName: SUBJECT_NAMES[ch.subjectId],
+      chapterId: ch.id,
+      chapterTitle: plainTitle(ch.title),
+      notionId: pp.notionId || ch.defaultNotion,
+      methodId: pp.methodId || method?.id,
+      estimatedSec: 90,
+      reasonTag: 'Sur ton cahier',
+      paperPencilCard: pp,
+    };
+  };
+
+  // Assemble 8-10 cards in coherent 2-3 card mini-blocks across 2-3 subjects (or up to 5 cards when scoped)
+  const isScoped = Boolean(opts.scopeChapterId && index.getChapter(opts.scopeChapterId));
   if (isScoped && primary[0]) {
-    targetCards.push(...addChapterSequence(primary[0], 5, true, 'Déblocage ciblé'));
+    targetCards.push(
+      ...addChapterSequence(primary[0], 5, true, 'Déblocage ciblé', {
+        strictMethodScope: Boolean(opts.scopeMethodId),
+      }),
+    );
   } else {
     const chA = primary[0];
-    const chB = secondary[0] ?? primary[1];
-    const chC = secondary[1] ?? secondary[0] ?? primary[2];
-
-    const seqA = chA
-      ? addChapterSequence(chA, 4, true, activeExamId ? 'Priorité contrôle' : undefined)
-      : [];
-    const seqB = chB ? addChapterSequence(chB, 3, false, 'Entrelacement') : [];
-    const seqC = chC && chC.id !== chB?.id ? addChapterSequence(chC, 2, false, 'Ouverture') : [];
-
-    // Interleave cleanly so subjects alternate naturally without breaking guided order of chA
-    const maxLen = Math.max(seqA.length, seqB.length, seqC.length);
-    for (let i = 0; i < maxLen; i += 1) {
-      if (seqA[i]) targetCards.push(seqA[i]!);
-      if (seqB[i]) targetCards.push(seqB[i]!);
-      if (seqC[i]) targetCards.push(seqC[i]!);
-    }
-
-    // Guarantee at least 1 paper_pencil card when hasNotebook === true and target count 8..10
-    if (hasNotebook && !targetCards.some((c) => c.phase === 'paper_pencil') && chA) {
-      const pp = findPaperPencilCard(chA, ppBank) ?? makeSyntheticPaperPencil(chA);
-      targetCards.push({
-        id: makeCardId('paper', chA.id),
-        phase: 'paper_pencil',
-        subjectId: chA.subjectId,
-        subjectName: SUBJECT_NAMES[chA.subjectId],
-        chapterId: chA.id,
-        chapterTitle: plainTitle(chA.title),
-        notionId: pp.notionId || chA.defaultNotion,
-        methodId: pp.methodId,
-        estimatedSec: 90,
-        reasonTag: 'Sur ton cahier',
-        paperPencilCard: pp,
-      });
-    }
-
-    // Pad up to 8 cards if needed using autonomy exercises from secondary chapters
-    const fallbackPool = [...primary, ...secondary, ...index.getChapters({ level: '4e' }).slice(0, 6)];
-    let padIdx = 0;
-    while (targetCards.length < 8 && padIdx < fallbackPool.length * 2) {
-      const ch = fallbackPool[padIdx % fallbackPool.length]!;
-      padIdx += 1;
-      const q = pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true);
-      if (q) {
-        targetCards.push({
-          id: makeCardId('auto', ch.id),
-          phase: 'autonomy',
-          subjectId: ch.subjectId,
-          subjectName: SUBJECT_NAMES[ch.subjectId],
-          chapterId: ch.id,
-          chapterTitle: plainTitle(ch.title),
-          notionId: q.notionId || ch.defaultNotion,
-          methodId: ch.synth.methods[0]?.id,
-          estimatedSec: 75,
-          reasonTag: 'Entraînement',
-          question: q,
-        });
+    const otherCandidates: Chapter[] = [];
+    const seenPick = new Set<string>(chA ? [chA.id] : []);
+    for (const c of [...primary.slice(1), ...secondary]) {
+      if (!seenPick.has(c.id)) {
+        seenPick.add(c.id);
+        otherCandidates.push(c);
       }
+    }
+    const chB =
+      otherCandidates.find((c) => c.subjectId !== chA?.subjectId) ?? otherCandidates[0];
+    const remainingPrimary = primary
+      .slice(1)
+      .filter((c) => c.id !== chA?.id && c.id !== chB?.id);
+    const remainingCandidates = otherCandidates.filter((c) => c.id !== chB?.id);
+    const chC =
+      remainingPrimary.find(
+        (c) => c.subjectId !== chA?.subjectId && c.subjectId !== chB?.subjectId,
+      ) ??
+      remainingPrimary[0] ??
+      remainingCandidates.find(
+        (c) => c.subjectId !== chA?.subjectId && c.subjectId !== chB?.subjectId,
+      ) ??
+      remainingCandidates[0];
+
+    if (chA && chB && chC) {
+      const seqA = addChapterSequence(
+        chA,
+        3,
+        false,
+        activeExamId ? 'Priorité contrôle' : undefined,
+      );
+      const blockAHasAutonomy = seqA.some((c) => c.phase === 'autonomy');
+      const seqB = addChapterSequence(chB, 3, false, 'Entrelacement', {
+        preferAutonomyOverFading: !blockAHasAutonomy,
+      });
+      const hasAutonomySoFar = blockAHasAutonomy || seqB.some((c) => c.phase === 'autonomy');
+      const seqC = addChapterSequence(chC, 3, false, 'Ouverture', {
+        preferAutonomyOverFading: !hasAutonomySoFar,
+      });
+
+      // Coherent mini-blocks: [A×3] -> [B×3] -> [C×3]
+      targetCards.push(...seqA, ...seqB, ...seqC);
+
+      // Spaced return Card 10 for chA (A -> B -> C -> A)
+      if (hasNotebook && !targetCards.some((c) => c.phase === 'paper_pencil')) {
+        targetCards.push(makePaperPencilCardForChapter(chA, chA.synth.methods[0]));
+      } else if (!hasNotebook && targetCards.length < 10 && !blockAHasAutonomy) {
+        const spacedQ = pickQuestionForChapter(chA, 2, rng, usedQuestionIds, true);
+        if (spacedQ) {
+          targetCards.push({
+            id: makeCardId('auto', chA.id),
+            phase: 'autonomy',
+            subjectId: chA.subjectId,
+            subjectName: SUBJECT_NAMES[chA.subjectId],
+            chapterId: chA.id,
+            chapterTitle: plainTitle(chA.title),
+            notionId: spacedQ.notionId || chA.defaultNotion,
+            methodId: chA.synth.methods[0]?.id,
+            estimatedSec: 75,
+            reasonTag: 'Mise en autonomie',
+            question: spacedQ,
+          });
+        }
+      }
+    } else if (chA && chB) {
+      const seqA = addChapterSequence(
+        chA,
+        4,
+        false,
+        activeExamId ? 'Priorité contrôle' : undefined,
+      );
+      const seqB = addChapterSequence(chB, 4, false, 'Entrelacement', {
+        preferAutonomyOverFading: !seqA.some((c) => c.phase === 'autonomy'),
+      });
+      targetCards.push(...seqA, ...seqB);
+      if (hasNotebook && !targetCards.some((c) => c.phase === 'paper_pencil')) {
+        targetCards.push(makePaperPencilCardForChapter(chA, chA.synth.methods[0]));
+      }
+    } else if (chA) {
+      const seqA = addChapterSequence(
+        chA,
+        5,
+        hasNotebook,
+        activeExamId ? 'Priorité contrôle' : undefined,
+      );
+      targetCards.push(...seqA);
+    }
+
+    // Pad up to 8 cards if needed using autonomy exercises (deprioritizing *_5e unless include5eReview)
+    const all4e = index.getChapters({ level: '4e' });
+    const orderedExtra = opts.include5eReview
+      ? all4e
+      : [...all4e.filter((c) => !isBridge5eChapter(c)), ...all4e.filter(isBridge5eChapter)];
+    const fallbackPool: Chapter[] = [];
+    const seenFb = new Set<string>();
+    for (const c of [...primary, ...secondary, ...orderedExtra.slice(0, 8)]) {
+      if (!seenFb.has(c.id)) {
+        seenFb.add(c.id);
+        fallbackPool.push(c);
+      }
+    }
+
+    let safetyPasses = 0;
+    while (targetCards.length < 8 && fallbackPool.length > 0 && safetyPasses < 4) {
+      let addedThisPass = 0;
+      for (const ch of fallbackPool) {
+        if (targetCards.length >= 8) break;
+        const q = pickQuestionForChapter(ch, 2, rng, usedQuestionIds, true);
+        if (q) {
+          targetCards.push({
+            id: makeCardId('auto', ch.id),
+            phase: 'autonomy',
+            subjectId: ch.subjectId,
+            subjectName: SUBJECT_NAMES[ch.subjectId],
+            chapterId: ch.id,
+            chapterTitle: plainTitle(ch.title),
+            notionId: q.notionId || ch.defaultNotion,
+            methodId: ch.synth.methods[0]?.id,
+            estimatedSec: 75,
+            reasonTag: 'Entraînement',
+            question: q,
+          });
+          addedThisPass += 1;
+        }
+      }
+      if (addedThisPass === 0) break;
+      safetyPasses += 1;
     }
   }
 
-  // Enforce hard cap of 10 cards & hard invariant: if !hasNotebook, ZERO paper_pencil cards
-  const finalCards = targetCards
-    .filter((c) => (hasNotebook ? true : c.phase !== 'paper_pencil'))
-    .slice(0, 10);
+  // Enforce hard cap of 10 cards & hard invariant:
+  // - if !hasNotebook: ZERO paper_pencil cards
+  // - if hasNotebook && !isScoped: preserve paper_pencil inside the 10-card cap
+  const filteredCards = targetCards.filter((c) => (hasNotebook ? true : c.phase !== 'paper_pencil'));
+  const finalCards = filteredCards.slice(0, 10);
+  if (
+    hasNotebook &&
+    filteredCards.length > 10 &&
+    !finalCards.some((c) => c.phase === 'paper_pencil')
+  ) {
+    const ppCard = filteredCards.find((c) => c.phase === 'paper_pencil');
+    if (ppCard) {
+      finalCards[9] = ppCard;
+    }
+  }
 
   const totalSec = finalCards.reduce((sum, c) => sum + c.estimatedSec, 0);
   const subjectsIncluded = [...new Set(finalCards.map((c) => c.subjectId))];
@@ -701,6 +1332,7 @@ export function buildRound2Session(
 ): BuiltSession {
   const today = opts.todayIso ?? isoToday();
   const hasNotebook = opts.hasNotebook ?? db.settings.hasNotebook ?? true;
+  const include5eReview = Boolean(opts.include5eReview);
   const excludeCardIds = new Set<string>([
     ...(opts.excludeCardIds ?? []),
     ...round1Cards.map((c) => c.id),
@@ -713,9 +1345,25 @@ export function buildRound2Session(
   const rng = createRng(hashStr(opts.seed ?? `cap4e:r2:${today}:${round1Cards.length}:${db.sessions.length}`));
   const allChapters = index.getChapters({ level: '4e' });
 
-  // Prefer fresh chapters from different subjects for an energizing Round 2
-  const fresh = allChapters.filter((c) => !round1Chapters.has(c.id));
-  const pool = fresh.length >= 2 ? fresh : allChapters;
+  // Prefer fresh non-5e chapters from different subjects (unless include5eReview === true)
+  const freshAll = allChapters.filter((c) => !round1Chapters.has(c.id));
+  const freshNon5e = freshAll.filter((c) => !isBridge5eChapter(c));
+  const fresh5e = freshAll.filter(isBridge5eChapter);
+  const allNon5e = allChapters.filter((c) => !isBridge5eChapter(c));
+  const all5e = allChapters.filter(isBridge5eChapter);
+
+  const pool = include5eReview
+    ? freshAll.length >= 2
+      ? freshAll
+      : allChapters
+    : freshNon5e.length >= 2
+      ? freshNon5e
+      : freshNon5e.length + fresh5e.length >= 2
+        ? [...freshNon5e, ...fresh5e]
+        : allNon5e.length >= 2
+          ? [...allNon5e, ...all5e]
+          : allChapters;
+
   const picked: Chapter[] = [];
   const pickedSubs = new Set<SubjectId>();
 
@@ -756,27 +1404,38 @@ export function buildRound2Session(
     });
   }
 
-  // Ensure 4-5 cards
-  let idx = 0;
-  while (cards.length < 4 && idx < pool.length) {
-    const ch = pool[idx]!;
-    idx += 1;
-    const q = pickQuestionForChapter(ch, 2, rng, excludeQuestionIds, true);
-    if (!q) continue;
-    const cid = `r2_extra_${ch.id}_${seq++}`;
-    cards.push({
-      id: cid,
-      phase: 'autonomy',
-      subjectId: ch.subjectId,
-      subjectName: SUBJECT_NAMES[ch.subjectId],
-      chapterId: ch.id,
-      chapterTitle: plainTitle(ch.title),
-      notionId: q.notionId || ch.defaultNotion,
-      methodId: ch.synth.methods[0]?.id,
-      estimatedSec: 75,
-      reasonTag: 'Round 2 · Défi',
-      question: q,
-    });
+  // Ensure 4-5 cards (bounded multi-pass over pool when few chapters exist)
+  let safetyPasses = 0;
+  while (cards.length < 4 && pool.length > 0 && safetyPasses < 4) {
+    let addedThisPass = 0;
+    for (const ch of pool) {
+      if (cards.length >= 4) break;
+      const q = pickQuestionForChapter(ch, 2, rng, excludeQuestionIds, true);
+      if (!q) continue;
+      let cid = `r2_extra_${ch.id}_${seq}`;
+      while (excludeCardIds.has(cid)) {
+        seq += 1;
+        cid = `r2_extra_${ch.id}_${seq}`;
+      }
+      excludeCardIds.add(cid);
+      seq += 1;
+      cards.push({
+        id: cid,
+        phase: 'autonomy',
+        subjectId: ch.subjectId,
+        subjectName: SUBJECT_NAMES[ch.subjectId],
+        chapterId: ch.id,
+        chapterTitle: plainTitle(ch.title),
+        notionId: q.notionId || ch.defaultNotion,
+        methodId: ch.synth.methods[0]?.id,
+        estimatedSec: 75,
+        reasonTag: 'Round 2 · Défi',
+        question: q,
+      });
+      addedThisPass += 1;
+    }
+    if (addedThisPass === 0) break;
+    safetyPasses += 1;
   }
 
   const totalSec = cards.reduce((s, c) => s + c.estimatedSec, 0);

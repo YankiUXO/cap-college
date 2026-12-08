@@ -1,35 +1,63 @@
-import React, { useMemo } from 'react';
-import { sanitizeRichText } from '../../core/sanitize';
+import React, { useId, useMemo } from 'react';
+import { sanitizeInlineHtml, sanitizeRichText } from '../../core/sanitize';
 import type { SvgAstNode } from '../../core/types';
 import { renderSvgAst } from '../../engines/svg-builders';
 
-interface RichTextProps {
+export interface RichTextProps {
   html: string;
+  as?: 'div' | 'span';
   inlineFigs?: Record<string, SvgAstNode>;
   className?: string;
 }
 
 /**
- * Renders sanitized rich-text strings safely via `sanitizeRichText` (strict allowlist, zero XSS)
- * and resolves inline `[[FIG:<id>]]` AST SVG tokens with zero `eval`.
+ * Renders sanitized rich-text strings safely via `sanitizeRichText` (or `sanitizeInlineHtml` when `as="span"`)
+ * with strict allowlist, zero XSS, and unique per-instance SVG IDs for inline `[[FIG:<id>]]` AST tokens.
  */
-export const RichText: React.FC<RichTextProps> = ({ html, inlineFigs, className = '' }) => {
+export const RichText: React.FC<RichTextProps> = ({
+  html,
+  as = 'div',
+  inlineFigs,
+  className = '',
+}) => {
+  const reactId = useId();
+  const idPrefix = useMemo(() => {
+    const cleaned = reactId.replace(/[^a-zA-Z0-9_-]/g, '');
+    return `rt-${cleaned || '0'}`;
+  }, [reactId]);
+
   const safeHtml = useMemo(() => {
-    let clean = sanitizeRichText(html || '');
-    if (inlineFigs) {
-      clean = clean.replace(/\[\[FIG:([A-Za-z0-9_-]+)\]\]/g, (_m, figId: string) => {
-        const ast = inlineFigs[figId];
-        if (!ast) return '';
-        const svg = renderSvgAst(ast);
-        return svg ? `<span class="inline-block align-middle mx-1 cap-svg-box">${svg}</span>` : '';
-      });
+    if (as === 'span') {
+      return sanitizeInlineHtml(html || '');
     }
-    return clean;
-  }, [html, inlineFigs]);
+    let figCounter = 0;
+    return sanitizeRichText(html || '', inlineFigs, {
+      idPrefix,
+      renderFig: (ast, opts) => {
+        figCounter += 1;
+        const base = opts?.idPrefix || idPrefix;
+        const svg = renderSvgAst(ast, { idPrefix: `${base}-${figCounter}` });
+        if (!svg) return '';
+        if (svg.trimStart().startsWith('<div')) {
+          return `<div class="my-2 cap-svg-box">${svg}</div>`;
+        }
+        return `<span class="inline-block align-middle mx-1 cap-svg-box">${svg}</span>`;
+      },
+    });
+  }, [html, as, inlineFigs, idPrefix]);
+
+  if (as === 'span') {
+    return (
+      <span
+        className={`cap-richtext-inline ${className}`.trim()}
+        dangerouslySetInnerHTML={{ __html: safeHtml }}
+      />
+    );
+  }
 
   return (
     <div
-      className={`cap-richtext ${className}`}
+      className={`cap-richtext ${className}`.trim()}
       dangerouslySetInnerHTML={{ __html: safeHtml }}
     />
   );

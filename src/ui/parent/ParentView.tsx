@@ -212,16 +212,63 @@ export const ParentView: React.FC = () => {
             </section>
 
             <section data-testid="parent-score20-estimate" className="cap-card p-5 space-y-1">
+              {digest.estimatedScore20 !== null ? (
+                <>
+                  <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                    Estimation repère /20 (Vue Parent uniquement)
+                  </div>
+                  <div className="text-2xl font-extrabold text-[var(--accent)]">
+                    {`${digest.estimatedScore20.toFixed(1)} / 20`}
+                  </div>
+                  <div className="text-xs text-[var(--muted)]">
+                    {digest.controleBlancCount > 0 && digest.gradedAttempts >= digest.minAttemptsRequired
+                      ? `Basée sur ${digest.gradedAttempts} exercices et ${digest.controleBlancCount} contrôle${digest.controleBlancCount > 1 ? 's' : ''} blanc${digest.controleBlancCount > 1 ? 's' : ''}`
+                      : digest.controleBlancCount > 0
+                        ? `Basée sur ${digest.controleBlancCount} contrôle${digest.controleBlancCount > 1 ? 's' : ''} blanc${digest.controleBlancCount > 1 ? 's' : ''}`
+                        : `Basée sur ${digest.gradedAttempts} exercices d'entraînement`}{' '}
+                    · non affichée à l&apos;élève au quotidien.
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                    Estimation repère (Vue Parent uniquement)
+                  </div>
+                  <div className="text-2xl font-extrabold text-[var(--muted)]">—</div>
+                  <div className="text-xs text-[var(--muted)]">
+                    Estimation disponible après {digest.minAttemptsRequired} exercices d&apos;entraînement (
+                    {digest.gradedAttempts}/{digest.minAttemptsRequired}) ou 1 contrôle blanc.
+                  </div>
+                </>
+              )}
+            </section>
+          </div>
+
+          {/* 1b. Independent Accuracy Rate & Programme Coverage */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <section data-testid="parent-accuracy-rate" className="cap-card p-5 space-y-1">
               <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-                Estimation repère /20 (Vue Parent uniquement)
+                Taux de réussite
               </div>
-              <div className="text-2xl font-extrabold text-[var(--accent)]">
-                {digest.estimatedScore20 !== null
-                  ? `${digest.estimatedScore20.toFixed(1)} / 20`
-                  : '— / 20 (en calibrage)'}
+              <div className="text-2xl font-extrabold text-[var(--emerald)]">
+                {digest.accuracyPercent !== null ? `${digest.accuracyPercent} %` : '—'}
               </div>
               <div className="text-xs text-[var(--muted)]">
-                Synthèse non affichée à l&apos;élève au quotidien pour préserver le droit à l&apos;erreur.
+                {digest.gradedAttempts > 0
+                  ? `Sur ${digest.gradedAttempts} exercice${digest.gradedAttempts > 1 ? 's' : ''} corrigé${digest.gradedAttempts > 1 ? 's' : ''}`
+                  : 'Aucun exercice corrigé pour l’instant'}
+              </div>
+            </section>
+
+            <section data-testid="parent-coverage-rate" className="cap-card p-5 space-y-1">
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                Couverture du programme
+              </div>
+              <div className="text-2xl font-extrabold text-[var(--indigo)]">
+                {digest.coveragePercent} %
+              </div>
+              <div className="text-xs text-[var(--muted)]">
+                {digest.seenNotionsCount} / {digest.totalNotionsCount} notions de 4e abordées
               </div>
             </section>
           </div>

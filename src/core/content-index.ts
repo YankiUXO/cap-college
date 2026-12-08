@@ -611,7 +611,10 @@ export function createContentIndex(options: CreateContentIndexOptions = {}): Con
           trap: String(m.trap ?? ''),
         };
         if (isSafeId(m.notionId)) {
-          normalizedMethod.notionId = m.notionId;
+          normalizedMethod.notionId = m.notionId.trim();
+        }
+        if (isSafeId(m.workedExampleId)) {
+          normalizedMethod.workedExampleId = m.workedExampleId.trim();
         }
         methodMap.set(mid, normalizedMethod);
         chMethodList.push(normalizedMethod);

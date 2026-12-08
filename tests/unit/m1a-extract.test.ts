@@ -346,10 +346,10 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     }
   });
 
-  it('verifies all 1,234 unified canonical questions, 9 types, visual QCM explanations, tol: 0, cloze & essay', () => {
-    expect(staticQs.length).toBe(812);
-    expect(dstQs.length).toBe(422);
-    expect(allQs.length).toBe(1234);
+  it('verifies all 1,323 unified canonical questions, 9 types, visual QCM explanations, tol: 0, cloze & essay', () => {
+    expect(staticQs.length).toBe(824);
+    expect(dstQs.length).toBe(499);
+    expect(allQs.length).toBe(1323);
 
     const byType: Record<QuestionType, number> = {
       qcm: 0,
@@ -366,20 +366,20 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       byType[q.type]++;
     }
     expect(byType).toEqual({
-      qcm: 563,
-      num: 407,
-      tf: 108,
-      text: 95,
+      qcm: 611,
+      num: 427,
+      tf: 116,
+      text: 100,
       multi: 25,
-      match: 20,
+      match: 28,
       order: 10,
       cloze: 3,
       essay: 3,
     });
 
-    // All non-cloze/non-essay questions (1,228/1,234), including all 15 untyped V9 visual QCMs, have non-empty explanations
+    // All non-cloze/non-essay questions (1,317/1,323), including all 15 untyped V9 visual QCMs, have non-empty explanations
     const explainedQs = allQs.filter((q) => q.type !== 'cloze' && q.type !== 'essay');
-    expect(explainedQs.length).toBe(1228);
+    expect(explainedQs.length).toBe(1317);
     for (const q of explainedQs) {
       expect(q.explanation.trim().length).toBeGreaterThan(0);
     }
@@ -406,13 +406,14 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       expect(q.answer === 0 || q.answer === 1).toBe(true);
     }
 
-    // cloze: 3 DSTs × 38 structured gaps
+    // cloze: 3 standalone EN DSTs × 6 structured gaps with interactive wordBank
     const clozes = allQs.filter((x) => x.type === 'cloze');
     expect(clozes.length).toBe(3);
     for (const cl of clozes) {
       expect(cl.gaps).toBeDefined();
+      expect(Array.isArray(cl.wordBank) && cl.wordBank.length >= 6).toBe(true);
       const entries = Object.entries(cl.gaps ?? {});
-      expect(entries.length).toBe(38);
+      expect(entries.length).toBe(6);
       for (const [, spec] of entries) {
         expect(Array.isArray(spec.answer) ? spec.answer.length : String(spec.answer).length).toBeGreaterThan(0);
         expect((spec.explanation ?? '').length).toBeGreaterThan(0);
@@ -453,7 +454,7 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     expect(flCount).toBe(909);
     expect(glCount).toBe(654);
     expect(tlCount).toBe(66);
-    expect(dstCount).toBe(33);
+    expect(dstCount).toBe(47);
     expect(methodCount).toBe(262);
     expect(ruleCount).toBe(262);
     expect(widgets.length).toBe(23);
@@ -469,18 +470,20 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     const tRes = chapters.find((ch) => ch.id === 't_res');
     expect(tRes?.lesson[1]?.widget).toEqual({ id: 'labo_binaire' });
 
-    // Stable method IDs `${chapterId}:m${idx}` and ZERO fabricated round-robin notionId
+    // Stable method IDs `${chapterId}:m${idx}`; optional editorial notionId & workedExampleId must be valid when present
     const valid4eNotions = new Set(pack4e.notions.filter((n) => !n.isPrereqRef).map((n) => n.id));
     for (const ch of chapters) {
+      const chapterWorkedExampleIds = new Set(ch.workedExamples.map((w) => w.id));
       ch.synth.methods.forEach((m, idx) => {
         expect(m.id).toBe(`${ch.id}:m${idx}`);
         expect(m.chapterId).toBe(ch.id);
         expect(m.subjectId).toBe(ch.subjectId);
-        // Raw V9 synth.methods carries only { ifAsked, method, trap } — extractor MUST NOT fabricate notionId
-        expect(m.notionId).toBeUndefined();
         if (m.notionId !== undefined) {
           expect(valid4eNotions.has(m.notionId)).toBe(true);
           expect(ch.notions).toContain(m.notionId);
+        }
+        if (m.workedExampleId !== undefined) {
+          expect(chapterWorkedExampleIds.has(m.workedExampleId)).toBe(true);
         }
         expect(m.ifAsked.length).toBeGreaterThan(0);
         expect(m.method.length).toBeGreaterThan(0);
@@ -488,13 +491,13 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     }
   });
 
-  it('verifies structured pedagogical blocks extracted via balanced div walker (130 ok, 91 warn, 160 law, 46 formula, 23 nested intact)', () => {
+  it('verifies structured pedagogical blocks extracted via balanced div walker (134 ok, 91 warn, 160 law, 46 formula, 23 nested intact)', () => {
     const okBlocks = chapters.flatMap((ch) => ch.workedExamples);
     const warnBlocks = chapters.flatMap((ch) => ch.pitfalls);
     const lawBlocks = chapters.flatMap((ch) => ch.laws);
     const formulaBlocks = chapters.flatMap((ch) => ch.formulas);
 
-    expect(okBlocks.length).toBe(130);
+    expect(okBlocks.length).toBe(134);
     expect(warnBlocks.length).toBe(91);
     expect(lawBlocks.length).toBe(160);
     expect(formulaBlocks.length).toBe(46);
@@ -722,16 +725,18 @@ describe('M1a — Option 2 Enrichment Referential & Structural Integrity', () =>
     chapters.flatMap((ch) => ch.synth.methods.map((m) => [m.id, m] as const)),
   );
 
-  it('verifies fading.json covers all 8 subjects (24 cards) with 100% valid IDs and matching blanks', () => {
+  it('verifies fading.json covers all 8 subjects (65/65 chapters) with 100% valid IDs and matching blanks', () => {
     const fading = pack4e.enrichment.fading;
-    expect(fading.length).toBe(24);
+    expect(fading.length).toBe(65);
 
     const bySubject = new Map<SubjectId, number>();
     const seenIds = new Set<string>();
+    const seenChapters = new Set<string>();
 
     for (const card of fading) {
       expect(seenIds.has(card.id)).toBe(false);
       seenIds.add(card.id);
+      seenChapters.add(card.chapterId);
       bySubject.set(card.subjectId, (bySubject.get(card.subjectId) ?? 0) + 1);
 
       const ch = chapterById.get(card.chapterId);
@@ -823,22 +828,24 @@ describe('M1a — Option 2 Enrichment Referential & Structural Integrity', () =>
       expect(card.trapReminder.trim().length).toBeGreaterThan(0);
     }
 
+    expect(seenChapters.size).toBe(65);
     for (const sid of pack4e.meta.subjectOrder) {
-      expect(bySubject.get(sid)).toBe(3);
+      expect(bySubject.get(sid)).toBe(pack4e.subjects[sid].chapters.length);
     }
   });
 
-  it('verifies paper-pencil.json covers all 6 required subjects (18 cards) with exact 3-point rubrics', () => {
+  it('verifies paper-pencil.json covers all 8 subjects (65/65 chapters) with exact 3-point rubrics', () => {
     const paperCards = pack4e.enrichment.paperPencil;
-    expect(paperCards.length).toBe(18);
+    expect(paperCards.length).toBe(65);
 
-    const requiredSubjects: SubjectId[] = ['maths', 'phys', 'fr', 'hg', 'svt', 'tech'];
     const bySubject = new Map<SubjectId, number>();
     const seenIds = new Set<string>();
+    const seenChapters = new Set<string>();
 
     for (const card of paperCards) {
       expect(seenIds.has(card.id)).toBe(false);
       seenIds.add(card.id);
+      seenChapters.add(card.chapterId);
       bySubject.set(card.subjectId, (bySubject.get(card.subjectId) ?? 0) + 1);
 
       const ch = chapterById.get(card.chapterId);
@@ -860,8 +867,9 @@ describe('M1a — Option 2 Enrichment Referential & Structural Integrity', () =>
       }
     }
 
-    for (const sid of requiredSubjects) {
-      expect(bySubject.get(sid)).toBe(3);
+    expect(seenChapters.size).toBe(65);
+    for (const sid of pack4e.meta.subjectOrder) {
+      expect(bySubject.get(sid)).toBe(pack4e.subjects[sid].chapters.length);
     }
   });
 });

@@ -110,7 +110,9 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
                   <span className="text-xs text-[var(--muted)]">{res.chapterTitle}</span>
                 </div>
 
-                <h3 className="text-base font-bold m-0">{res.ifAsked}</h3>
+                <h3 className="text-base font-bold m-0">
+                  <RichText as="span" html={res.ifAsked} />
+                </h3>
 
                 <div
                   data-testid="blocker-method-text"
@@ -119,11 +121,11 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
                   <strong className="block text-xs uppercase tracking-wide text-[var(--emerald)] mb-1">
                     Méthode pas à pas
                   </strong>
-                  {res.methodText}
+                  <RichText html={res.methodText} />
                 </div>
 
                 <div className="text-xs text-[var(--amber)] bg-[var(--amber-soft)] rounded-xl px-3 py-2">
-                  <strong>Piège fréquent :</strong> {res.trapText}
+                  <strong>Piège fréquent :</strong> <RichText as="span" html={res.trapText} />
                 </div>
 
                 {res.workedExampleHtml && (
@@ -132,14 +134,39 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
                       Voir un exemple résolu
                     </summary>
                     <div className="mt-2">
-                      <RichText html={res.workedExampleHtml} />
+                      <RichText
+                        html={res.workedExampleHtml}
+                        inlineFigs={res.workedExampleInlineFigs}
+                      />
                     </div>
                   </details>
                 )}
 
-                {res.prereqLabels.length > 0 && (
-                  <div className="text-xs text-[var(--muted)]">
-                    <strong>Prérequis utiles :</strong> {res.prereqLabels.join(' · ')}
+                {res.prereqs.length > 0 && (
+                  <div className="text-xs text-[var(--muted)] space-y-1.5">
+                    <strong className="block">Prérequis utiles :</strong>
+                    <div className="flex flex-wrap gap-1.5">
+                      {res.prereqs.map((prereq) => (
+                        <button
+                          key={prereq.id}
+                          type="button"
+                          data-testid="blocker-prereq-btn"
+                          data-prereq-id={prereq.id}
+                          data-chapter-id={prereq.chapterId}
+                          onClick={() => {
+                            onClose();
+                            launchDailySession({ scopeChapterId: prereq.chapterId });
+                          }}
+                          title={`Réviser ce prérequis : ${prereq.label}`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-left max-w-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                        >
+                          <span>{prereq.label}</span>
+                          <span aria-hidden="true" className="shrink-0">
+                            →
+                          </span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
 

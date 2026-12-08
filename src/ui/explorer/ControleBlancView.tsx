@@ -1,15 +1,390 @@
-import React, { useMemo, useState } from 'react';
-import { gradeQuestion, score20 } from '../../core/grading';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  gradeQuestion,
+  orderClicksToRanks,
+  prepareQuestion,
+  score20,
+  type GradeResult,
+  type NormalizedQuestion,
+  type RubricScoreResult,
+} from '../../core/grading';
 import { plainTitle } from '../../core/sanitize';
-import type { DstExam } from '../../core/types';
+import { getSpeechStatus, speakText, stopSpeech } from '../../core/speech';
+import type { DstExam, QuestionAudioSpec, SubjectId, SvgAstNode } from '../../core/types';
 import { isoToday } from '../../engines/fsrs';
+import {
+  countWords,
+  evaluateWordCountStatus as rawEvaluateWordCountStatus,
+} from '../../engines/language-ateliers';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
 import { QuestionInput } from '../session/QuestionInput';
 import { useApp } from '../state/AppContext';
 
+interface WordCountStatusResult {
+  status: 'empty' | 'under' | 'over' | 'ok';
+  inRange: boolean;
+  count: number;
+  min: number;
+  max: number;
+  delta: number;
+  tone: 'neutral' | 'warn' | 'good';
+  label: string;
+}
+
+const evaluateWordCount = rawEvaluateWordCountStatus as unknown as (
+  count: number,
+  min: number,
+  max: number,
+) => WordCountStatusResult;
+
+interface ActiveDstSession {
+  attemptId: number;
+  dst: DstExam;
+  questions: NormalizedQuestion[];
+}
+
+interface DstQuestionDetail {
+  correct: boolean;
+  status: GradeResult['status'];
+  earned: number;
+  maxPts: number;
+  expectedDisplay: string;
+  userDisplay: string;
+  explanation: string;
+  note?: string;
+  cloze?: GradeResult['cloze'];
+  rubricResult?: RubricScoreResult;
+}
+
+interface DstGradeSummary {
+  s20: number;
+  earned: number;
+  total: number;
+  details: DstQuestionDetail[];
+}
+
+type StickyFigSource =
+  | { kind: 'ast'; fig: SvgAstNode; sourceIdx: number; scopeContext: string | null }
+  | { kind: 'html'; html: string; sourceIdx: number; scopeContext: string | null };
+
+interface QuestionRenderGroup {
+  key: string;
+  sectionHeader?: string;
+  stickyFig?: StickyFigSource;
+  questionIndices: number[];
+}
+
+function scrollWindowToTop(): void {
+  if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
+  try {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  } catch {
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // jsdom or restricted environment
+    }
+  }
+}
+
+function normalizeSearch(str: string): string {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function formatTimerMmSs(totalSec: number): string {
+  const clamped = Math.max(0, Math.floor(totalSec));
+  const m = Math.floor(clamped / 60);
+  const s = clamped % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function formatPts(n: number): string {
+  const rounded = Math.round(n * 100) / 100;
+  return String(rounded).replace('.', ',');
+}
+
+function isSvgAstNode(fig: unknown): fig is SvgAstNode {
+  return Boolean(fig && typeof fig === 'object' && '$fig' in (fig as Record<string, unknown>));
+}
+
+function resolveEssayBounds(q: NormalizedQuestion): { min: number; max: number } | null {
+  if (
+    typeof q.minWords === 'number' &&
+    Number.isFinite(q.minWords) &&
+    q.minWords > 0 &&
+    typeof q.maxWords === 'number' &&
+    Number.isFinite(q.maxWords) &&
+    q.maxWords >= q.minWords
+  ) {
+    return { min: Math.trunc(q.minWords), max: Math.trunc(q.maxWords) };
+  }
+  const match = /(\d+)\s*(?:à|–|-)\s*(\d+)\s*mots/i.exec(q.prompt || '');
+  if (match && match[1] && match[2]) {
+    const min = Number(match[1]);
+    const max = Number(match[2]);
+    if (Number.isFinite(min) && Number.isFinite(max) && min > 0 && max >= min) {
+      return { min, max };
+    }
+  }
+  return null;
+}
+
+function resolveAudioSpec(q: NormalizedQuestion): { text: string; langTag: string } | null {
+  const raw = q.audio as QuestionAudioSpec | string | undefined;
+  if (!raw) return null;
+  if (typeof raw === 'string') {
+    const text = raw.trim();
+    if (!text) return null;
+    const langTag =
+      q.subjectId === 'en' ? 'en-GB' : q.subjectId === 'es' ? 'es-ES' : 'fr-FR';
+    return { text, langTag };
+  }
+  if (typeof raw === 'object' && typeof raw.text === 'string' && raw.text.trim().length > 0) {
+    const langTag =
+      raw.locale ||
+      (raw.lang === 'es'
+        ? 'es-ES'
+        : raw.lang === 'fr'
+          ? 'fr-FR'
+          : raw.lang === 'en'
+            ? 'en-GB'
+            : q.subjectId === 'es'
+              ? 'es-ES'
+              : q.subjectId === 'en'
+                ? 'en-GB'
+                : 'fr-FR');
+    return { text: raw.text.trim(), langTag };
+  }
+  return null;
+}
+
+const PROMPT_INLINE_FIG_RE =
+  /<div\s+class=["']fig["'][^>]*>[\s\S]*?<svg[\s\S]*?<\/svg>[\s\S]*?<\/div>/i;
+
+const EXPLICIT_FIG_REF_RE =
+  /\b(figure\s+pr[eé]c[eé]dente|m[eê]me\s+(?:type\s+de\s+)?(?:circuit|figure|sch[eé]ma|rep[eè]re|graphique)|cette\s+(?:figure|intensit[eé]|tension|courbe|repr[eé]sentation)|sur\s+(?:la|cette)\s+(?:figure|courbe|sch[eé]ma)|d['’]apr[eè]s\s+(?:la|le|cette)\s+(?:figure|sch[eé]ma|graphique|circuit))(?=$|[\s.,;:!?()[\]])/i;
+
+function extractPromptInlineFig(prompt: string): { cleanPrompt: string; figHtml: string | null } {
+  const match = PROMPT_INLINE_FIG_RE.exec(prompt);
+  if (!match) return { cleanPrompt: prompt, figHtml: null };
+  const figHtml = match[0];
+  const cleanPrompt = prompt.replace(figHtml, '').trim();
+  return { cleanPrompt, figHtml };
+}
+
+function extractSourceLines(source: Record<string, unknown> | undefined): {
+  title?: string;
+  author?: string;
+  reference?: string;
+  note?: string;
+  lines: string[];
+} | null {
+  if (!source || typeof source !== 'object') return null;
+  const title = typeof source['title'] === 'string' ? source['title'] : undefined;
+  const author = typeof source['author'] === 'string' ? source['author'] : undefined;
+  const reference = typeof source['reference'] === 'string' ? source['reference'] : undefined;
+  const note = typeof source['note'] === 'string' ? source['note'] : undefined;
+
+  let lines: string[] = [];
+  if (Array.isArray(source['lines'])) {
+    lines = source['lines'].map((l) => String(l ?? ''));
+  } else if (typeof source['text'] === 'string' && source['text'].trim().length > 0) {
+    lines = source['text'].split(/\r?\n/);
+  }
+
+  if (!title && !author && !reference && !note && lines.length === 0) return null;
+  return { title, author, reference, note, lines };
+}
+
+function getRubricScoreSteps(max: number): number[] {
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 1;
+  const steps: number[] = [];
+  const floorMax = Math.floor(safeMax);
+  for (let s = 0; s <= floorMax; s++) {
+    steps.push(s);
+  }
+  if (safeMax > floorMax) {
+    steps.push(Math.round(safeMax * 100) / 100);
+  }
+  return steps;
+}
+
+function isQuestionAnswered(
+  q: NormalizedQuestion,
+  val: unknown,
+  essayRubric?: Record<number, number>,
+): boolean {
+  if (q.type === 'qcm' || q.type === 'tf') {
+    return typeof val === 'number' && val >= 0;
+  }
+  if (q.type === 'multi') {
+    return Array.isArray(val) && val.length > 0;
+  }
+  if (q.type === 'num' || q.type === 'text') {
+    return typeof val === 'string' && val.trim().length > 0;
+  }
+  if (q.type === 'match') {
+    return Boolean(
+      val &&
+        typeof val === 'object' &&
+        !Array.isArray(val) &&
+        Object.values(val as Record<string, string>).some(
+          (v) => typeof v === 'string' && v.trim().length > 0,
+        ),
+    );
+  }
+  if (q.type === 'order') {
+    return Array.isArray(val) && val.length > 0;
+  }
+  if (q.type === 'cloze') {
+    return Boolean(
+      val &&
+        typeof val === 'object' &&
+        !Array.isArray(val) &&
+        Object.values(val as Record<string, string>).some(
+          (v) => typeof v === 'string' && v.trim().length > 0,
+        ),
+    );
+  }
+  if (q.type === 'essay') {
+    return (
+      (typeof val === 'string' && val.trim().length > 0) ||
+      Boolean(essayRubric && Object.keys(essayRubric).length > 0)
+    );
+  }
+  return false;
+}
+
+function computeQuestionGroups(questions: readonly NormalizedQuestion[]): {
+  groups: QuestionRenderGroup[];
+  stickySourceIndices: Set<number>;
+} {
+  const figByIdx: (StickyFigSource | null)[] = [];
+  const sectionByIdx: (string | null)[] = [];
+  const ownerSourceIdx: (number | null)[] = [];
+
+  let currentSection: string | null = null;
+  let activeFig: StickyFigSource | null = null;
+
+  questions.forEach((q, idx) => {
+    if (q.section) {
+      currentSection = q.section;
+      activeFig = null;
+    }
+    sectionByIdx.push(currentSection);
+
+    let ownFig: StickyFigSource | null = null;
+    if (isSvgAstNode(q.fig)) {
+      ownFig = {
+        kind: 'ast',
+        fig: q.fig,
+        sourceIdx: idx,
+        scopeContext: q.context ?? null,
+      };
+    } else if (typeof q.fig === 'string' && q.fig.trim().length > 0) {
+      ownFig = {
+        kind: 'html',
+        html: q.fig,
+        sourceIdx: idx,
+        scopeContext: q.context ?? null,
+      };
+    } else {
+      const extracted = extractPromptInlineFig(q.prompt);
+      if (extracted.figHtml) {
+        ownFig = {
+          kind: 'html',
+          html: extracted.figHtml,
+          sourceIdx: idx,
+          scopeContext: q.context ?? null,
+        };
+      }
+    }
+
+    figByIdx.push(ownFig);
+
+    if (ownFig) {
+      activeFig = ownFig;
+      ownerSourceIdx.push(idx);
+    } else if (activeFig) {
+      const qContext = q.context ?? null;
+      const contextConflict = Boolean(
+        qContext && activeFig.scopeContext && qContext !== activeFig.scopeContext,
+      );
+      const matchesSharedContext = Boolean(
+        activeFig.scopeContext !== null &&
+          qContext !== null &&
+          qContext === activeFig.scopeContext,
+      );
+      const carriesSectionHtml = Boolean(
+        activeFig.kind === 'html' &&
+          activeFig.scopeContext === null &&
+          currentSection !== null &&
+          !contextConflict,
+      );
+      const carriesExplicitAstRef = Boolean(
+        activeFig.kind === 'ast' &&
+          !contextConflict &&
+          EXPLICIT_FIG_REF_RE.test(q.prompt || ''),
+      );
+      if (matchesSharedContext || carriesSectionHtml || carriesExplicitAstRef) {
+        ownerSourceIdx.push(activeFig.sourceIdx);
+      } else {
+        ownerSourceIdx.push(null);
+      }
+    } else {
+      ownerSourceIdx.push(null);
+    }
+  });
+
+  const stickySourceIndices = new Set<number>();
+  const groups: QuestionRenderGroup[] = [];
+  let i = 0;
+  while (i < questions.length) {
+    const q = questions[i]!;
+    if (figByIdx[i] && ownerSourceIdx[i] === i) {
+      let lastDepIdx = i;
+      for (let k = i + 1; k < questions.length; k++) {
+        if (sectionByIdx[k] !== sectionByIdx[i]) break;
+        if (figByIdx[k] !== null) break;
+        if (ownerSourceIdx[k] === i) {
+          lastDepIdx = k;
+        }
+      }
+      if (lastDepIdx > i) {
+        stickySourceIndices.add(i);
+        const indices: number[] = [];
+        for (let k = i; k <= lastDepIdx; k++) {
+          indices.push(k);
+        }
+        groups.push({
+          key: `sticky-${i}`,
+          sectionHeader: q.section,
+          stickyFig: figByIdx[i]!,
+          questionIndices: indices,
+        });
+        i = lastDepIdx + 1;
+        continue;
+      }
+    }
+
+    groups.push({
+      key: `single-${i}`,
+      sectionHeader: q.section,
+      questionIndices: [i],
+    });
+    i += 1;
+  }
+
+  return { groups, stickySourceIndices };
+}
+
 export const ControleBlancView: React.FC = () => {
-  const { contentIndex, navigate, recordControleBlanc } = useApp();
+  const { contentIndex, db, navigate, recordControleBlanc } = useApp();
 
   const allDsts = useMemo(() => {
     const out: { dst: DstExam; chapterTitle: string; subjectName: string }[] = [];
@@ -22,140 +397,849 @@ export const ControleBlancView: React.FC = () => {
     return out;
   }, [contentIndex]);
 
-  const [activeDst, setActiveDst] = useState<DstExam | null>(null);
+  const subjectCounts = useMemo(() => {
+    const counts = new Map<SubjectId, { name: string; count: number }>();
+    for (const item of allDsts) {
+      const subId = item.dst.subjectId;
+      const prev = counts.get(subId);
+      if (prev) {
+        prev.count += 1;
+      } else {
+        counts.set(subId, { name: item.subjectName, count: 1 });
+      }
+    }
+    return Array.from(counts.entries()).map(([id, info]) => ({
+      id,
+      name: info.name,
+      count: info.count,
+    }));
+  }, [allDsts]);
+
+  const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const filteredDsts = useMemo(() => {
+    const qNorm = normalizeSearch(searchQuery);
+    return allDsts.filter(({ dst, chapterTitle, subjectName }) => {
+      if (subjectFilter !== 'all' && dst.subjectId !== subjectFilter) return false;
+      if (!qNorm) return true;
+      const haystack = normalizeSearch(
+        `${plainTitle(dst.title)} ${dst.desc || ''} ${chapterTitle} ${subjectName}`,
+      );
+      return haystack.includes(qNorm);
+    });
+  }, [allDsts, subjectFilter, searchQuery]);
+
+  const attemptCounterRef = useRef(0);
+  const [activeSession, setActiveSession] = useState<ActiveDstSession | null>(null);
   const [answers, setAnswers] = useState<Record<number, unknown>>({});
-  const [result, setResult] = useState<{
-    s20: number;
-    earned: number;
-    total: number;
-    details: { correct: boolean; explanation: string }[];
-  } | null>(null);
+  const [essayRubricScores, setEssayRubricScores] = useState<
+    Record<number, Record<number, number>>
+  >({});
+  const [result, setResult] = useState<DstGradeSummary | null>(null);
+  const [rubricDirtyAfterSubmit, setRubricDirtyAfterSubmit] = useState(false);
 
-  const startDst = (dst: DstExam) => {
-    setActiveDst(dst);
-    setAnswers({});
-    setResult(null);
-  };
+  // Optional countdown timer
+  const [timerEnabled, setTimerEnabled] = useState(false);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [remainingSec, setRemainingSec] = useState(0);
 
-  const handleSubmit = () => {
-    if (!activeDst) return;
+  // Per-question audio transcript & sticky-fig collapse states
+  const [expandedTranscripts, setExpandedTranscripts] = useState<Record<number, boolean>>({});
+  const [audioRates, setAudioRates] = useState<Record<number, number>>({});
+  const [collapsedStickyFigs, setCollapsedStickyFigs] = useState<Record<number, boolean>>({});
+
+  const timerExpired = remainingSec <= 0;
+
+  useEffect(() => {
+    if (!activeSession || !timerEnabled || !timerRunning || result || timerExpired) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setRemainingSec((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [activeSession, timerEnabled, timerRunning, result, timerExpired]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
+
+  const gradeAllQuestions = (
+    questions: readonly NormalizedQuestion[],
+    ansMap: Record<number, unknown>,
+    rubricMap: Record<number, Record<number, number>>,
+  ): DstGradeSummary => {
     let earned = 0;
     let total = 0;
-    const details: { correct: boolean; explanation: string }[] = [];
+    const details: DstQuestionDetail[] = [];
 
-    activeDst.questions.forEach((q, idx) => {
-      const pts = q.points ?? 1;
-      total += pts;
-      let val = answers[idx];
-      if (q.type === 'match' && val && typeof val === 'object') {
+    questions.forEach((q, idx) => {
+      let val = ansMap[idx];
+      if (q.type === 'match' && val && typeof val === 'object' && !Array.isArray(val)) {
         const pairs = (q.items ?? []) as [string, string][];
         const rec = val as Record<number, string>;
         val = pairs.map((_p, i) => rec[i] ?? '');
-      }
-      if (q.type === 'order' && Array.isArray(val)) {
+      } else if (q.type === 'order' && Array.isArray(val)) {
         const items = (q.items ?? []) as string[];
-        val = (val as number[]).map((i) => items[i] ?? '');
+        val = orderClicksToRanks(val as number[], items.length);
+      } else if (q.type === 'essay') {
+        const essayText = typeof val === 'string' ? val : '';
+        const qRubric = rubricMap[idx];
+        if (qRubric && Object.keys(qRubric).length > 0 && Array.isArray(q.rubric)) {
+          const manualScores = q.rubric.map((_, cIdx) =>
+            Object.hasOwn(qRubric, cIdx) ? (qRubric[cIdx] ?? null) : null,
+          );
+          val = { text: essayText, manualScores };
+        } else {
+          val = essayText;
+        }
       }
+
       const g = gradeQuestion(q, val);
-      if (g.correct) earned += pts;
-      details.push({ correct: g.correct, explanation: q.explanation || g.diagnostic || g.note || '' });
+      earned += g.earned;
+      total += g.maxPts;
+      details.push({
+        correct: g.correct,
+        status: g.status,
+        earned: g.earned,
+        maxPts: g.maxPts,
+        expectedDisplay: g.expectedDisplay,
+        userDisplay: g.userDisplay,
+        explanation: g.explanation || q.explanation || g.diagnostic || g.note || '',
+        note: g.note,
+        cloze: g.cloze,
+        rubricResult: g.rubricResult,
+      });
     });
 
-    const s20 = score20(earned, Math.max(1, total));
-    setResult({ s20, earned, total, details });
+    const roundedEarned = Math.round(earned * 100) / 100;
+    const roundedTotal = Math.round(total * 100) / 100;
+    const s20 = roundedTotal > 0 ? score20(roundedEarned, roundedTotal) : 0;
+    return { s20, earned: roundedEarned, total: roundedTotal, details };
+  };
+
+  const startDst = (dst: DstExam) => {
+    stopSpeech();
+    attemptCounterRef.current += 1;
+    const attemptSeed = `${dst.id}:${attemptCounterRef.current}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+    const prepared = dst.questions.map((q, idx) =>
+      prepareQuestion(q, `${attemptSeed}:${idx}`),
+    );
+    setActiveSession({ attemptId: attemptCounterRef.current, dst, questions: prepared });
+    setAnswers({});
+    setEssayRubricScores({});
+    setResult(null);
+    setRubricDirtyAfterSubmit(false);
+    setTimerEnabled(false);
+    setTimerRunning(false);
+    setRemainingSec(Math.max(1, dst.minutes || 30) * 60);
+    setExpandedTranscripts({});
+    setAudioRates({});
+    setCollapsedStickyFigs({});
+    scrollWindowToTop();
+  };
+
+  const exitDst = () => {
+    stopSpeech();
+    setActiveSession(null);
+    setResult(null);
+    setRubricDirtyAfterSubmit(false);
+    setTimerEnabled(false);
+    setTimerRunning(false);
+    scrollWindowToTop();
+  };
+
+  const unansweredCount = useMemo(() => {
+    if (!activeSession) return 0;
+    return activeSession.questions.filter(
+      (q, idx) => !isQuestionAnswered(q, answers[idx], essayRubricScores[idx]),
+    ).length;
+  }, [activeSession, answers, essayRubricScores]);
+
+  const { groups: questionGroups, stickySourceIndices } = useMemo(() => {
+    if (!activeSession) {
+      return { groups: [] as QuestionRenderGroup[], stickySourceIndices: new Set<number>() };
+    }
+    return computeQuestionGroups(activeSession.questions);
+  }, [activeSession]);
+
+  const persistDstResult = (dst: DstExam, summary: DstGradeSummary) => {
     recordControleBlanc({
-      dstId: activeDst.id,
-      chapterId: activeDst.chapterId,
-      subjectId: activeDst.subjectId,
-      title: plainTitle(activeDst.title),
+      dstId: dst.id,
+      chapterId: dst.chapterId,
+      subjectId: dst.subjectId,
+      title: plainTitle(dst.title),
       date: isoToday(),
-      score20: s20,
-      earned,
-      total,
+      score20: summary.s20,
+      earned: summary.earned,
+      total: summary.total,
     });
   };
+
+  const handleSubmit = () => {
+    if (!activeSession) return;
+
+    if (unansweredCount > 0 && typeof window !== 'undefined' && typeof window.confirm === 'function') {
+      const msg =
+        unansweredCount === 1
+          ? 'Il reste 1 question sans réponse. Veux-tu quand même corriger ton contrôle blanc maintenant ?'
+          : `Il reste ${unansweredCount} questions sans réponse. Veux-tu quand même corriger ton contrôle blanc maintenant ?`;
+      const confirmed = window.confirm(msg);
+      if (confirmed === false) return;
+    }
+
+    stopSpeech();
+    setTimerRunning(false);
+    const summary = gradeAllQuestions(activeSession.questions, answers, essayRubricScores);
+    setResult(summary);
+    setRubricDirtyAfterSubmit(false);
+    persistDstResult(activeSession.dst, summary);
+    scrollWindowToTop();
+  };
+
+  const handleRubricScoreSelect = (qIdx: number, critIdx: number, score: number) => {
+    const nextMap: Record<number, Record<number, number>> = {
+      ...essayRubricScores,
+      [qIdx]: {
+        ...(essayRubricScores[qIdx] ?? {}),
+        [critIdx]: score,
+      },
+    };
+    setEssayRubricScores(nextMap);
+
+    if (result && activeSession) {
+      const recomputed = gradeAllQuestions(activeSession.questions, answers, nextMap);
+      setResult(recomputed);
+      setRubricDirtyAfterSubmit(true);
+    }
+  };
+
+  const handleSaveUpdatedRubricScore = () => {
+    if (!activeSession || !result) return;
+    persistDstResult(activeSession.dst, result);
+    setRubricDirtyAfterSubmit(false);
+  };
+
+  const handleTimerToggle = () => {
+    if (!activeSession || result) return;
+    if (!timerEnabled) {
+      setTimerEnabled(true);
+      setTimerRunning(true);
+      if (remainingSec <= 0) {
+        setRemainingSec(Math.max(1, activeSession.dst.minutes || 30) * 60);
+      }
+    } else {
+      setTimerRunning((prev) => !prev);
+    }
+  };
+
+  const renderQuestionCard = (q: NormalizedQuestion, idx: number, isStickyHost: boolean) => {
+    const totalQ = activeSession?.questions.length ?? 0;
+    const audioSpec = resolveAudioSpec(q);
+    const sourceInfo = q.type === 'essay' ? extractSourceLines(q.source) : null;
+    const essayBounds = q.type === 'essay' ? resolveEssayBounds(q) : null;
+    const essayText = q.type === 'essay' && typeof answers[idx] === 'string' ? answers[idx] : '';
+    const essayWc = q.type === 'essay' ? countWords(essayText) : 0;
+    const essayWcStatus =
+      q.type === 'essay' && essayBounds
+        ? evaluateWordCount(essayWc, essayBounds.min, essayBounds.max)
+        : null;
+
+    const extractedPromptFig = isStickyHost ? extractPromptInlineFig(q.prompt) : null;
+    const displayPrompt = extractedPromptFig?.figHtml ? extractedPromptFig.cleanPrompt : q.prompt;
+    const detail = result?.details[idx];
+    const qPts = q.points ?? 1;
+
+    return (
+      <div
+        key={`${activeSession?.attemptId ?? 0}-${q.id || idx}`}
+        className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3 min-w-0"
+      >
+        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--muted)] flex-wrap">
+          <span>
+            Question {idx + 1} / {totalQ}
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)]">
+            {formatPts(qPts)} pt{qPts > 1 ? 's' : ''}
+          </span>
+        </div>
+
+        {q.context && (
+          <div
+            data-testid="dst-question-context"
+            className="rounded-xl bg-[var(--surface)] border border-[var(--border)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--ink-soft)]"
+          >
+            <RichText html={q.context} inlineFigs={q.inlineFigs} />
+          </div>
+        )}
+
+        {audioSpec && (() => {
+          const speechStatus = getSpeechStatus(audioSpec.langTag);
+          const rate = audioRates[idx] ?? db.settings.speechRate ?? 1.0;
+          const showTranscript = !speechStatus.hasVoice || Boolean(expandedTranscripts[idx]);
+          return (
+            <div
+              data-testid="dst-audio-bar"
+              className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3 space-y-2"
+            >
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  data-testid="dst-audio-play-btn"
+                  onClick={() =>
+                    speakText(audioSpec.text, audioSpec.langTag, {
+                      rate,
+                      transcript: audioSpec.text,
+                    })
+                  }
+                  className="cap-btn-soft px-3 py-1.5 text-xs"
+                >
+                  🔊 Écouter l&apos;audio
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAudioRates((prev) => {
+                      const current = prev[idx] ?? db.settings.speechRate ?? 1.0;
+                      return {
+                        ...prev,
+                        [idx]: current <= 0.8 ? 1.0 : 0.75,
+                      };
+                    })
+                  }
+                  className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--ink-soft)] cursor-pointer"
+                >
+                  Vitesse : {rate === 1 ? '1×' : `${String(rate).replace('.', ',')}×`}
+                </button>
+                {speechStatus.hasVoice && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedTranscripts((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                    }
+                    className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--accent)] cursor-pointer"
+                  >
+                    {showTranscript ? 'Masquer la transcription' : 'Afficher la transcription'}
+                  </button>
+                )}
+              </div>
+              {showTranscript && (
+                <div
+                  data-testid="dst-audio-transcript"
+                  className="text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] px-3 py-2 text-[var(--ink-soft)] space-y-1"
+                >
+                  {!speechStatus.hasVoice && (
+                    <div className="text-[var(--amber)] font-semibold">
+                      {speechStatus.fallbackMessage}
+                    </div>
+                  )}
+                  <p className="m-0 text-[var(--ink)]">{audioSpec.text}</p>
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+        {sourceInfo && (
+          <div
+            data-testid="essay-source"
+            className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3.5 space-y-2"
+          >
+            {(sourceInfo.title || sourceInfo.author || sourceInfo.reference) && (
+              <div className="space-y-0.5">
+                {sourceInfo.title && (
+                  <div className="text-sm font-extrabold text-[var(--ink)]">
+                    {sourceInfo.title}
+                  </div>
+                )}
+                {(sourceInfo.author || sourceInfo.reference) && (
+                  <div className="text-xs text-[var(--muted)]">
+                    {[sourceInfo.author, sourceInfo.reference].filter(Boolean).join(' · ')}
+                  </div>
+                )}
+              </div>
+            )}
+            {sourceInfo.lines.length > 0 && (
+              <blockquote className="m-0 pl-3 border-l-2 border-[var(--accent)]/40 space-y-1 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+                {sourceInfo.lines.map((line, lIdx) =>
+                  line.trim() === '' ? (
+                    <div key={lIdx} className="h-2" />
+                  ) : (
+                    <p key={lIdx} className="m-0">
+                      {line}
+                    </p>
+                  ),
+                )}
+              </blockquote>
+            )}
+            {sourceInfo.note && (
+              <p className="m-0 text-xs italic text-[var(--muted)]">{sourceInfo.note}</p>
+            )}
+          </div>
+        )}
+
+        <RichText
+          html={displayPrompt}
+          inlineFigs={q.inlineFigs}
+          className="text-sm font-bold"
+        />
+
+        {!isStickyHost && q.fig && (
+          isSvgAstNode(q.fig) ? (
+            <div className="max-w-full overflow-x-auto">
+              <SvgFigure fig={q.fig} />
+            </div>
+          ) : (
+            <div className="max-w-full overflow-x-auto">
+              <RichText html={q.fig} />
+            </div>
+          )
+        )}
+
+        <QuestionInput
+          key={`${activeSession?.attemptId ?? 0}-${idx}-${q.id ?? ''}`}
+          question={q}
+          value={answers[idx] ?? null}
+          onChange={(v) => setAnswers((prev) => ({ ...prev, [idx]: v }))}
+          disabled={Boolean(result)}
+        />
+
+        {q.type === 'essay' && (
+          <div
+            data-testid="essay-word-count"
+            className={`text-xs font-semibold px-3 py-1.5 rounded-xl border inline-flex items-center gap-2 flex-wrap ${
+              essayWcStatus
+                ? essayWcStatus.tone === 'good'
+                  ? 'bg-[var(--emerald-soft)]/70 border-[var(--emerald)]/40 text-[var(--emerald)]'
+                  : essayWcStatus.tone === 'warn'
+                    ? 'bg-[var(--amber-soft)]/70 border-[var(--amber)]/40 text-[var(--amber)]'
+                    : 'bg-[var(--surface)] border-[var(--border)] text-[var(--muted)]'
+                : 'bg-[var(--surface)] border-[var(--border)] text-[var(--muted)]'
+            }`}
+          >
+            {essayWcStatus ? (
+              <span>{essayWcStatus.label}</span>
+            ) : (
+              <span>
+                {essayWc} mot{essayWc > 1 ? 's' : ''}
+              </span>
+            )}
+          </div>
+        )}
+
+        {q.type === 'essay' && Array.isArray(q.rubric) && q.rubric.length > 0 && (
+          <div
+            data-testid="essay-rubric"
+            className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3.5 space-y-2.5"
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
+                Grille d&apos;auto-évaluation ({formatPts(qPts)} pts)
+              </div>
+              <span className="text-xs text-[var(--muted)]">
+                {result
+                  ? 'Compare avec le corrigé modèle et ajuste tes points :'
+                  : 'Tu peux t’auto-évaluer avant ou après la correction'}
+              </span>
+            </div>
+            <div className="space-y-2">
+              {q.rubric.map((crit, cIdx) => {
+                const chosenScore = essayRubricScores[idx]?.[cIdx];
+                const steps = getRubricScoreSteps(crit.max);
+                return (
+                  <div
+                    key={cIdx}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-2.5 space-y-1.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold text-[var(--ink)]">
+                          {crit.label}
+                        </div>
+                        {crit.detail && (
+                          <div className="text-xs text-[var(--muted)]">{crit.detail}</div>
+                        )}
+                      </div>
+                      <span className="text-xs font-bold text-[var(--accent)] shrink-0">
+                        /{formatPts(crit.max)}
+                      </span>
+                    </div>
+                    <div
+                      data-testid={`essay-rubric-crit-${idx}-${cIdx}`}
+                      className="flex flex-wrap gap-1.5"
+                    >
+                      {steps.map((step) => {
+                        const active = chosenScore === step;
+                        return (
+                          <button
+                            key={step}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => handleRubricScoreSelect(idx, cIdx, step)}
+                            className={`min-w-8 px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer transition-colors ${
+                              active
+                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)]'
+                            }`}
+                          >
+                            {formatPts(step)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {detail && (
+          <div className="space-y-2.5">
+            <div
+              className={`text-xs rounded-xl p-3 space-y-2 ${
+                detail.status === 'good'
+                  ? 'bg-[var(--emerald-soft)] text-[var(--emerald)]'
+                  : detail.status === 'part'
+                    ? 'bg-[var(--amber-soft)] text-[var(--amber)]'
+                    : detail.status === 'pending'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'bg-[var(--rose-soft)] text-[var(--rose)]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <strong>
+                  {detail.status === 'good'
+                    ? '✓ Correct'
+                    : detail.status === 'part'
+                      ? '◐ Partiellement correct'
+                      : detail.status === 'pending'
+                        ? '📝 Auto-évaluation attendue'
+                        : '✗ À revoir'}
+                </strong>
+                <span className="font-bold">
+                  {formatPts(detail.earned)} / {formatPts(detail.maxPts)} pt
+                  {detail.maxPts > 1 ? 's' : ''}
+                </span>
+              </div>
+
+              {!detail.correct &&
+                q.type !== 'essay' &&
+                q.type !== 'cloze' &&
+                detail.expectedDisplay &&
+                detail.expectedDisplay !== '—' && (
+                  <div
+                    data-testid="dst-expected-answer"
+                    className="rounded-lg bg-[var(--surface)]/85 border border-[var(--border)] px-2.5 py-1.5 text-[var(--ink)]"
+                  >
+                    <strong className="text-[var(--emerald)] mr-1">Réponse attendue :</strong>
+                    {detail.expectedDisplay.includes('[[FIG:') && q.inlineFigs ? (
+                      <RichText
+                        html={detail.expectedDisplay}
+                        inlineFigs={q.inlineFigs}
+                        className="font-semibold mt-1"
+                      />
+                    ) : (
+                      <RichText
+                        as="span"
+                        html={detail.expectedDisplay}
+                        className="font-semibold"
+                      />
+                    )}
+                  </div>
+                )}
+
+              {detail.cloze && detail.cloze.gaps.length > 0 && (
+                <div
+                  data-testid="dst-cloze-gaps-feedback"
+                  className="rounded-lg bg-[var(--surface)]/90 border border-[var(--border)] p-2.5 text-[var(--ink)] space-y-1.5"
+                >
+                  <div className="font-bold text-xs">
+                    Bilan des trous : {detail.cloze.correctCount} / {detail.cloze.totalGaps} réussi
+                    {detail.cloze.correctCount > 1 ? 's' : ''}
+                  </div>
+                  <div className="space-y-1 max-h-64 overflow-y-auto pr-1">
+                    {detail.cloze.gaps.map((gap) => (
+                      <div
+                        key={gap.id}
+                        className={`rounded-md px-2 py-1 text-xs border ${
+                          gap.ok
+                            ? 'bg-[var(--emerald-soft)]/50 border-[var(--emerald)]/30'
+                            : 'bg-[var(--rose-soft)]/50 border-[var(--rose)]/30'
+                        }`}
+                      >
+                        <span className="font-bold mr-1.5">
+                          {gap.ok ? '✓' : '✗'} #{gap.id}
+                        </span>
+                        <span>
+                          Ta réponse : <strong>{gap.userAnswer || '—'}</strong>
+                        </span>
+                        {!gap.ok && gap.expected.length > 0 && (
+                          <span className="ml-2 text-[var(--emerald)]">
+                            · Attendu : <strong>{gap.expected.join(' / ')}</strong>
+                          </span>
+                        )}
+                        {gap.explanation && (
+                          <div className="text-[var(--ink-soft)] mt-0.5">{gap.explanation}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {detail.explanation && (
+                <RichText html={detail.explanation} className="text-[var(--ink)]" />
+              )}
+            </div>
+
+            {q.type === 'essay' && (
+              <div className="space-y-2">
+                {q.model && (
+                  <div
+                    data-testid="essay-model"
+                    className="rounded-xl bg-[var(--surface)] border border-[var(--emerald)]/35 p-3.5 space-y-1.5 text-xs sm:text-sm"
+                  >
+                    <div className="text-xs font-bold uppercase tracking-wide text-[var(--emerald)]">
+                      Corrigé modèle
+                    </div>
+                    <RichText html={q.model} className="text-[var(--ink)] whitespace-pre-line" />
+                  </div>
+                )}
+
+                {Array.isArray(q.analysis) && q.analysis.length > 0 && (
+                  <div
+                    data-testid="essay-analysis"
+                    className="rounded-xl bg-[var(--surface)] border border-[var(--accent)]/35 p-3.5 space-y-1.5 text-xs sm:text-sm"
+                  >
+                    <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
+                      Points clés de l&apos;analyse
+                    </div>
+                    <ul className="m-0 pl-5 space-y-1 text-[var(--ink-soft)]">
+                      {q.analysis.map((item, aIdx) => (
+                        <li key={aIdx}>
+                          <RichText as="span" html={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {Array.isArray(q.errors) && q.errors.length > 0 && (
+                  <div
+                    data-testid="essay-errors"
+                    className="rounded-xl bg-[var(--amber-soft)]/50 border border-[var(--amber)]/35 p-3.5 space-y-1.5 text-xs sm:text-sm"
+                  >
+                    <div className="text-xs font-bold uppercase tracking-wide text-[var(--amber)]">
+                      Erreurs fréquentes à éviter
+                    </div>
+                    <ul className="m-0 pl-5 space-y-1 text-[var(--ink)]">
+                      {q.errors.map((errItem, eIdx) => (
+                        <li key={eIdx}>
+                          <RichText as="span" html={errItem} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const activeDst = activeSession?.dst ?? null;
 
   return (
     <div data-testid="controle-blanc-view" className="max-w-4xl mx-auto space-y-5 cap-fade-in">
       <div>
         <button
           type="button"
-          onClick={() => (activeDst ? setActiveDst(null) : navigate('#/explorer'))}
+          onClick={() => (activeSession ? exitDst() : navigate('#/explorer'))}
           className="text-xs font-bold text-[var(--accent)] bg-transparent border-0 p-0 mb-1 cursor-pointer hover:underline"
         >
-          ← {activeDst ? 'Tous les contrôles blancs' : 'Retour à Explorer'}
+          ← {activeSession ? 'Tous les contrôles blancs' : 'Retour à Explorer'}
         </button>
         <h1 className="text-2xl font-extrabold m-0">Contrôle blanc volontaire (4e)</h1>
         <p className="text-sm text-[var(--muted)] m-0">
-          Entraînement noté sur 20 uniquement quand tu choisis de te tester en conditions réelles ({allDsts.length} sujets).
+          Entraînement noté sur 20 uniquement quand tu choisis de te tester en conditions réelles (
+          {allDsts.length} sujet{allDsts.length > 1 ? 's' : ''}).
         </p>
       </div>
 
-      {activeDst ? (
-        <section className="cap-card-elevated p-5 sm:p-6 space-y-5">
+      {activeSession && activeDst ? (
+        <section className="cap-card-elevated p-4 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-3 flex-wrap">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-xl font-extrabold m-0">{plainTitle(activeDst.title)}</h2>
               <p className="text-xs text-[var(--muted)] m-0 mt-0.5">
-                {activeDst.questions.length} questions · ~{activeDst.minutes} min
+                {activeSession.questions.length} question
+                {activeSession.questions.length > 1 ? 's' : ''} · ~{activeDst.minutes} min
               </p>
             </div>
-            {result && (
-              <div
-                data-testid="controle-blanc-score20"
-                className="px-4 py-2 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-lg"
-              >
-                {result.s20.toFixed(1)} / 20
-              </div>
-            )}
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {!result && (
+                <>
+                  <button
+                    type="button"
+                    data-testid="controle-blanc-timer-toggle"
+                    onClick={handleTimerToggle}
+                    className="cap-btn-soft px-3 py-1.5 text-xs"
+                  >
+                    {!timerEnabled
+                      ? `⏱ Chrono (${activeDst.minutes} min)`
+                      : timerRunning
+                        ? '⏸ Pause'
+                        : '▶ Reprendre'}
+                  </button>
+                  {timerEnabled && (
+                    <span
+                      data-testid="controle-blanc-timer-display"
+                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
+                        remainingSec === 0
+                          ? 'bg-[var(--rose-soft)] text-[var(--rose)] border-[var(--rose)]/40'
+                          : 'bg-[var(--surface-2)] text-[var(--ink)] border-[var(--border)]'
+                      }`}
+                    >
+                      {remainingSec === 0 ? 'Temps écoulé' : formatTimerMmSs(remainingSec)}
+                    </span>
+                  )}
+                </>
+              )}
+
+              {result && (
+                <div className="flex flex-col items-end gap-1">
+                  <div
+                    data-testid="controle-blanc-score20"
+                    className="px-4 py-2 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-lg"
+                  >
+                    {result.s20.toFixed(1)} / 20
+                  </div>
+                  <span className="text-xs text-[var(--muted)]">
+                    ({formatPts(result.earned)} / {formatPts(result.total)} pt
+                    {result.total > 1 ? 's' : ''})
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="space-y-4">
-            {activeDst.questions.map((q, idx) => (
-              <div
-                key={q.id || idx}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3"
+          {result && rubricDirtyAfterSubmit && (
+            <div className="rounded-xl bg-[var(--accent-soft)]/60 border border-[var(--accent)]/35 px-3.5 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+              <span className="text-xs sm:text-sm font-semibold text-[var(--ink)]">
+                Ta grille d&apos;auto-évaluation a été mise à jour ({result.s20.toFixed(1)} / 20).
+              </span>
+              <button
+                type="button"
+                onClick={handleSaveUpdatedRubricScore}
+                className="cap-btn-primary px-3.5 py-1.5 text-xs"
               >
-                <div className="text-xs font-bold text-[var(--muted)]">
-                  Question {idx + 1} / {activeDst.questions.length}
+                Enregistrer ma note actualisée
+              </button>
+            </div>
+          )}
+
+          <div className="space-y-4">
+            {questionGroups.map((group) => {
+              const stickyFig = group.stickyFig;
+              const isCollapsed = stickyFig
+                ? Boolean(collapsedStickyFigs[stickyFig.sourceIdx])
+                : false;
+
+              return (
+                <div key={group.key} className="space-y-4">
+                  {group.sectionHeader && (
+                    <h3
+                      data-testid="dst-section-header"
+                      className="text-sm sm:text-base font-extrabold text-[var(--accent)] border-b border-[var(--border)] pb-1.5 pt-2 m-0"
+                    >
+                      <RichText as="span" html={group.sectionHeader} />
+                    </h3>
+                  )}
+
+                  {stickyFig && (
+                    <div
+                      data-testid="dst-sticky-fig"
+                      className="sticky top-2 z-10 rounded-2xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 backdrop-blur-sm shadow-sm p-3 space-y-2 max-w-full overflow-x-auto"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-xs font-bold text-[var(--accent)]">
+                          Figure partagée (Q{group.questionIndices[0]! + 1}–Q
+                          {group.questionIndices[group.questionIndices.length - 1]! + 1})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCollapsedStickyFigs((prev) => ({
+                              ...prev,
+                              [stickyFig.sourceIdx]: !prev[stickyFig.sourceIdx],
+                            }))
+                          }
+                          className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--ink-soft)] cursor-pointer"
+                        >
+                          {isCollapsed
+                            ? `Afficher la figure (Q${stickyFig.sourceIdx + 1})`
+                            : 'Masquer la figure'}
+                        </button>
+                      </div>
+                      {!isCollapsed && (
+                        <div className="max-w-full overflow-x-auto">
+                          {stickyFig.kind === 'ast' ? (
+                            <SvgFigure fig={stickyFig.fig} />
+                          ) : (
+                            <RichText html={stickyFig.html} />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {group.questionIndices.map((qIdx) => {
+                    const q = activeSession.questions[qIdx]!;
+                    const isStickyHost = stickySourceIndices.has(qIdx);
+                    return renderQuestionCard(q, qIdx, isStickyHost);
+                  })}
                 </div>
-                <RichText html={q.prompt} inlineFigs={q.inlineFigs} className="text-sm font-bold" />
-                {q.fig && <SvgFigure fig={q.fig} />}
-                <QuestionInput
-                  question={q}
-                  value={answers[idx] ?? null}
-                  onChange={(v) => setAnswers((prev) => ({ ...prev, [idx]: v }))}
-                  disabled={Boolean(result)}
-                />
-                {result?.details[idx] && (
-                  <div
-                    className={`text-xs rounded-xl p-2.5 ${
-                      result.details[idx]!.correct
-                        ? 'bg-[var(--emerald-soft)] text-[var(--emerald)]'
-                        : 'bg-[var(--rose-soft)] text-[var(--rose)]'
-                    }`}
-                  >
-                    <strong>{result.details[idx]!.correct ? '✓ Correct' : '✗ À revoir'}</strong>
-                    {result.details[idx]!.explanation && (
-                      <RichText html={result.details[idx]!.explanation} className="mt-1" />
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {!result ? (
-            <button
-              type="button"
-              data-testid="controle-blanc-submit-btn"
-              onClick={handleSubmit}
-              className="cap-btn-primary w-full py-3.5 text-base"
-            >
-              Corriger mon contrôle blanc
-            </button>
+            <div className="space-y-3">
+              {unansweredCount > 0 && (
+                <div
+                  data-testid="controle-blanc-empty-warning"
+                  className="rounded-xl bg-[var(--amber-soft)]/70 border border-[var(--amber)]/35 px-3.5 py-2 text-xs font-semibold text-[var(--amber)]"
+                >
+                  ⚠ {unansweredCount} question{unansweredCount > 1 ? 's' : ''} sans réponse
+                </div>
+              )}
+              <button
+                type="button"
+                data-testid="controle-blanc-submit-btn"
+                onClick={handleSubmit}
+                className="cap-btn-primary w-full py-3.5 text-base"
+              >
+                Corriger mon contrôle blanc
+              </button>
+            </div>
           ) : (
             <div className="flex flex-wrap gap-2 justify-end">
+              {rubricDirtyAfterSubmit && (
+                <button
+                  type="button"
+                  onClick={handleSaveUpdatedRubricScore}
+                  className="cap-btn-soft px-4 py-2 text-sm text-[var(--accent)]"
+                >
+                  Enregistrer ma note actualisée
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => startDst(activeDst)}
@@ -165,7 +1249,7 @@ export const ControleBlancView: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveDst(null)}
+                onClick={exitDst}
                 className="cap-btn-primary px-5 py-2 text-sm"
               >
                 Choisir un autre sujet
@@ -174,35 +1258,99 @@ export const ControleBlancView: React.FC = () => {
           )}
         </section>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {allDsts.map(({ dst, chapterTitle, subjectName }) => (
-            <article
-              key={dst.id}
-              data-testid="controle-blanc-card"
-              data-dst-id={dst.id}
-              className="cap-card p-4 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[var(--accent)]">{subjectName}</span>
-                  <span className="text-[var(--muted)]">
-                    {dst.questions.length} q. · ~{dst.minutes} min
-                  </span>
-                </div>
-                <h2 className="text-sm font-extrabold m-0">{plainTitle(dst.title)}</h2>
-                <p className="text-xs text-[var(--muted)] m-0">{chapterTitle}</p>
-              </div>
-
+        <div className="space-y-4">
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                data-testid="controle-blanc-start-btn"
-                onClick={() => startDst(dst)}
-                className="cap-btn-soft px-4 py-2 text-xs self-start"
+                data-testid="controle-blanc-filter-all"
+                aria-pressed={subjectFilter === 'all'}
+                onClick={() => setSubjectFilter('all')}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                  subjectFilter === 'all'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                    : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                }`}
               >
-                Démarrer ce contrôle blanc →
+                Toutes ({allDsts.length})
               </button>
-            </article>
-          ))}
+              {subjectCounts.map((sub) => (
+                <button
+                  key={sub.id}
+                  type="button"
+                  data-testid={`controle-blanc-filter-${sub.id}`}
+                  aria-pressed={subjectFilter === sub.id}
+                  onClick={() => setSubjectFilter(sub.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                    subjectFilter === sub.id
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                      : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                  }`}
+                >
+                  {sub.name} ({sub.count})
+                </button>
+              ))}
+            </div>
+
+            <input
+              type="search"
+              data-testid="controle-blanc-search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Rechercher un sujet, chapitre ou notion..."
+              className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-4 py-2.5 text-sm"
+            />
+          </div>
+
+          {filteredDsts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {filteredDsts.map(({ dst, chapterTitle, subjectName }) => (
+                <article
+                  key={dst.id}
+                  data-testid="controle-blanc-card"
+                  data-dst-id={dst.id}
+                  className="cap-card p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[var(--accent)]">{subjectName}</span>
+                      <span className="text-[var(--muted)]">
+                        {dst.questions.length} question{dst.questions.length > 1 ? 's' : ''} · ~
+                        {dst.minutes} min
+                      </span>
+                    </div>
+                    <h2 className="text-sm font-extrabold m-0">{plainTitle(dst.title)}</h2>
+                    <p className="text-xs text-[var(--muted)] m-0">{chapterTitle}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-testid="controle-blanc-start-btn"
+                    onClick={() => startDst(dst)}
+                    className="cap-btn-soft px-4 py-2 text-xs self-start"
+                  >
+                    Démarrer ce contrôle blanc →
+                  </button>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="cap-card p-6 text-center space-y-3">
+              <p className="text-sm text-[var(--muted)] m-0">
+                Aucun contrôle blanc ne correspond à tes filtres.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubjectFilter('all');
+                  setSearchQuery('');
+                }}
+                className="cap-btn-soft px-4 py-2 text-xs"
+              >
+                Réinitialiser les filtres
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -79,19 +79,36 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["-6x", "−6x"],
+        "expected": [
+          "-6x",
+          "−6x"
+        ],
         "hint": "Un négatif multiplié par un positif donne un négatif.",
         "explanation": "(−3) × 2x = −6x."
       },
       "2": {
-        "expected": ["12", "+12"],
+        "expected": [
+          "12",
+          "+12"
+        ],
         "hint": "Attention à la règle des signes : négatif × négatif = positif !",
         "explanation": "(−3) × (−4) = +12 (deux signes moins donnent un plus).",
         "numeric": true,
         "tolerance": 0
       },
       "3": {
-        "expected": ["-x + 12", "-x+12", "−x + 12", "−x+12", "12 - x", "12-x", "12 − x", "12−x", "-1x + 12", "-1x+12"],
+        "expected": [
+          "-x + 12",
+          "-x+12",
+          "−x + 12",
+          "−x+12",
+          "12 - x",
+          "12-x",
+          "12 − x",
+          "12−x",
+          "-1x + 12",
+          "-1x+12"
+        ],
         "hint": "Regroupe 5x avec le terme en x trouvé à l'étape 2, puis conserve la constante.",
         "explanation": "5x − 6x = −x, donc A = −x + 12."
       }
@@ -127,7 +144,9 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["adjacent"],
+        "expected": [
+          "adjacent"
+        ],
         "hint": "Dans cos(angle), quel côté qui touche l'angle aigu (autre que l'hypoténuse) place-t-on au numérateur ?",
         "explanation": "Dans un triangle rectangle, cos(OÂB) = côté adjacent / hypoténuse = OA / AB."
       },
@@ -171,17 +190,24 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["avant", "devant"],
+        "expected": [
+          "avant",
+          "devant"
+        ],
         "hint": "Regarde si « qu' » est situé avant ou après « ont écrit ».",
         "explanation": "Le pronom relatif « qu' » est placé avant le verbe « ont écrit »."
       },
       "2": {
-        "expected": ["pluriel"],
+        "expected": [
+          "pluriel"
+        ],
         "hint": "« Les lettres » : singulier ou pluriel ?",
         "explanation": "« Les lettres » est féminin pluriel, ce qui impose la marque -es."
       },
       "3": {
-        "expected": ["écrites"],
+        "expected": [
+          "écrites"
+        ],
         "hint": "Participe passé de « écrire » au féminin pluriel.",
         "explanation": "Le participe passé s'accorde avec le COD antéposé « les lettres » → écrites."
       }
@@ -217,12 +243,18 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["attribut du sujet", "attribut"],
+        "expected": [
+          "attribut du sujet",
+          "attribut"
+        ],
         "hint": "Fonction d'un adjectif ou GN relié au sujet par « être / sembler / devenir ».",
         "explanation": "Après le verbe attributif « semble », « passionnant » est attribut du sujet « Ce roman »."
       },
       "2": {
-        "expected": ["COD", "complément d'objet direct"],
+        "expected": [
+          "COD",
+          "complément d'objet direct"
+        ],
         "hint": "Complément essentiel direct d'un verbe d'action.",
         "explanation": "« un roman » est COD du verbe « lit » (« Léa le lit »)."
       }
@@ -258,12 +290,16 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["fut"],
+        "expected": [
+          "fut"
+        ],
         "hint": "Passé simple du verbe « être » avec « elle » (l'enquête).",
         "explanation": "« publia » est au passé simple, donc on conjugue « être » au passé simple : fut."
       },
       "2": {
-        "expected": ["publiée"],
+        "expected": [
+          "publiée"
+        ],
         "hint": "Avec « être », le participe passé s'accorde avec le sujet « l'enquête » (féminin singulier).",
         "explanation": "« L'enquête » est féminin singulier, donc le participe passé prend -e : publiée."
       }
@@ -299,7 +335,10 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["0.05", "0,05"],
+        "expected": [
+          "0.05",
+          "0,05"
+        ],
         "hint": "Divise 50 par 1 000 (décale la virgule de 3 rangs vers la gauche).",
         "explanation": "50 mA = 50 / 1000 A = 0,05 A.",
         "unit": "A",
@@ -354,7 +393,10 @@
         "tolerance": 0
       },
       "2": {
-        "expected": ["0.27", "0,27"],
+        "expected": [
+          "0.27",
+          "0,27"
+        ],
         "hint": "Décale la virgule de 3 rangs vers la gauche.",
         "explanation": "270 mA = 0,27 A.",
         "unit": "A",
@@ -529,17 +571,25 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["sensitif", "optique"],
+        "expected": [
+          "sensitif",
+          "optique"
+        ],
         "hint": "Type de nerf qui transporte l'information d'un organe des sens vers le cerveau.",
         "explanation": "Le nerf sensitif conduit le message de l'organe sensoriel au centre nerveux."
       },
       "2": {
-        "expected": ["cerveau", "encéphale"],
+        "expected": [
+          "cerveau",
+          "encéphale"
+        ],
         "hint": "Centre nerveux qui analyse les sensations et déclenche un mouvement volontaire.",
         "explanation": "Le cerveau analyse l'information visuelle et élabore la commande motrice."
       },
       "3": {
-        "expected": ["moteur"],
+        "expected": [
+          "moteur"
+        ],
         "hint": "Type de nerf qui transmet l'ordre vers le muscle effecteur.",
         "explanation": "Le nerf moteur relie le centre nerveux aux muscles effecteurs."
       }
@@ -575,17 +625,25 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["Lumières", "lumières"],
+        "expected": [
+          "Lumières",
+          "lumières"
+        ],
         "hint": "Mouvement intellectuel du XVIIIe siècle (Voltaire, Montesquieu, Rousseau).",
         "explanation": "Les Lumières défendent la liberté, l'égalité devant la loi et la souveraineté nationale."
       },
       "2": {
-        "expected": ["ordres"],
+        "expected": [
+          "ordres"
+        ],
         "hint": "Nom donné aux trois groupes sociaux hiérarchisés sous l'Ancien Régime.",
         "explanation": "Sous l'Ancien Régime, la société était divisée en trois ordres inégaux."
       },
       "3": {
-        "expected": ["privilèges", "privileges"],
+        "expected": [
+          "privilèges",
+          "privileges"
+        ],
         "hint": "Avantages réservés à la noblesse et au clergé (abolis le 4 août 1789).",
         "explanation": "La DDHC remplace les privilèges de naissance par l'égalité devant la loi et l'impôt."
       }
@@ -621,12 +679,19 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["Bonne-Espérance", "Bonne Espérance"],
+        "expected": [
+          "Bonne-Espérance",
+          "Bonne Espérance"
+        ],
         "hint": "Grand cap situé à la pointe sud de l'Afrique.",
         "explanation": "Le canal évite le détour par le cap de Bonne-Espérance, économisant près de 10 jours de navigation."
       },
       "2": {
-        "expected": ["porte-conteneurs", "porte conteneurs", "conteneurs"],
+        "expected": [
+          "porte-conteneurs",
+          "porte conteneurs",
+          "conteneurs"
+        ],
         "hint": "Navires géants transportant des boîtes métalliques standardisées.",
         "explanation": "La conteneurisation (porte-conteneurs) est le moteur de la maritimisation des échanges."
       }
@@ -662,12 +727,19 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["Afrique", "l'Afrique"],
+        "expected": [
+          "Afrique",
+          "l'Afrique"
+        ],
         "hint": "Deuxième sommet du triangle atlantique.",
         "explanation": "Les captifs étaient embarqués dans les comptoirs des côtes d'Afrique de l'Ouest."
       },
       "2": {
-        "expected": ["sucre", "tabac", "cacao"],
+        "expected": [
+          "sucre",
+          "tabac",
+          "cacao"
+        ],
         "hint": "Denrée phare cultivée dans les plantations des Antilles (canne à ...).",
         "explanation": "Le sucre de canne (avec le café, le coton et le tabac) enrichissait les grands ports européens."
       }
@@ -703,12 +775,16 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["were visiting"],
+        "expected": [
+          "were visiting"
+        ],
         "hint": "Auxiliaire be au prétérit avec « we » + visit-ing.",
         "explanation": "Avec « we », on utilise « were » + V-ing : were visiting."
       },
       "2": {
-        "expected": ["dropped"],
+        "expected": [
+          "dropped"
+        ],
         "hint": "Verbe régulier court consonne-voyelle-consonne : on double la consonne finale avant -ed.",
         "explanation": "drop → dropped (redoublement du p final devant -ed)."
       }
@@ -744,17 +820,24 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["has lived", "'s lived"],
+        "expected": [
+          "has lived",
+          "'s lived"
+        ],
         "hint": "3e personne du singulier : has + participe passé régulier de live.",
         "explanation": "Avec « she », on emploie « has » + lived : has lived."
       },
       "2": {
-        "expected": ["since"],
+        "expected": [
+          "since"
+        ],
         "hint": "2021 est un point de départ précis dans le temps.",
         "explanation": "Devant une date ou un point de départ (2021), on utilise « since »."
       },
       "3": {
-        "expected": ["for"],
+        "expected": [
+          "for"
+        ],
         "hint": "« five years » est une durée mesurée.",
         "explanation": "Devant une durée (five years), on utilise « for »."
       }
@@ -790,12 +873,18 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["mustn't", "must not"],
+        "expected": [
+          "mustn't",
+          "must not"
+        ],
         "hint": "Modal négatif qui signifie « il est interdit de ».",
         "explanation": "mustn't exprime une interdiction stricte."
       },
       "2": {
-        "expected": ["don't have to", "do not have to"],
+        "expected": [
+          "don't have to",
+          "do not have to"
+        ],
         "hint": "Forme signifiant « tu n'es pas obligé de ».",
         "explanation": "don't have to exprime l'absence d'obligation (tu peux si tu veux, mais ce n'est pas obligatoire)."
       }
@@ -831,22 +920,30 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["está"],
+        "expected": [
+          "está"
+        ],
         "hint": "Localisation géographique : toujours « estar » (avec accent sur le á).",
         "explanation": "On situe une ville avec « estar » : Guadalajara está en México."
       },
       "2": {
-        "expected": ["hay"],
+        "expected": [
+          "hay"
+        ],
         "hint": "Traduction invariable de « il y a » devant un nom indéfini.",
         "explanation": "Devant « muchas plazas » (indéfini), on utilise « hay »."
       },
       "3": {
-        "expected": ["es"],
+        "expected": [
+          "es"
+        ],
         "hint": "Profession / statut identitaire : verbe « ser » à la 3e personne.",
         "explanation": "La profession s'exprime avec « ser » : es estudiante."
       },
       "4": {
-        "expected": ["está"],
+        "expected": [
+          "está"
+        ],
         "hint": "État passager (« hoy » = aujourd'hui) : verbe « estar ».",
         "explanation": "Être malade aujourd'hui est un état passager → está enferma."
       }
@@ -882,17 +979,23 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["hice"],
+        "expected": [
+          "hice"
+        ],
         "hint": "Radical hic- + terminaison atone -e (sans accent).",
         "explanation": "hacer (yo) au pretérito indefinido → hice."
       },
       "2": {
-        "expected": ["tuve"],
+        "expected": [
+          "tuve"
+        ],
         "hint": "Radical tuv- + terminaison atone -e (sans accent).",
         "explanation": "tener (yo) au pretérito indefinido → tuve."
       },
       "3": {
-        "expected": ["dijeron"],
+        "expected": [
+          "dijeron"
+        ],
         "hint": "Après le j du radical dij-, on écrit -eron (sans le i !).",
         "explanation": "decir (ellos) → dijeron (le j absorbe le i de -ieron)."
       }
@@ -928,17 +1031,23 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["para"],
+        "expected": [
+          "para"
+        ],
         "hint": "Un but / objectif (« afin de ») s'introduit toujours par...",
         "explanation": "Le but devant un infinitif s'introduit avec « para » : para aprobar."
       },
       "2": {
-        "expected": ["para"],
+        "expected": [
+          "para"
+        ],
         "hint": "Le destinataire d'un cadeau s'introduit par...",
         "explanation": "Le destinataire s'exprime avec « para » : para ti."
       },
       "3": {
-        "expected": ["por"],
+        "expected": [
+          "por"
+        ],
         "hint": "Se promener « dans / à travers » un lieu de passage.",
         "explanation": "Le lieu de passage ou de promenade s'introduit avec « por » : por el parque."
       }
@@ -974,17 +1083,26 @@
     ],
     "blanks": {
       "1": {
-        "expected": ["distribuer", "Distribuer"],
+        "expected": [
+          "distribuer",
+          "Distribuer"
+        ],
         "hint": "Fonction d'un relais ou interrupteur commandé qui laisse passer ou coupe l'énergie.",
         "explanation": "Le relais (préactionneur) assure la fonction DISTRIBUER."
       },
       "2": {
-        "expected": ["convertir", "Convertir"],
+        "expected": [
+          "convertir",
+          "Convertir"
+        ],
         "hint": "Fonction d'un moteur ou d'une lampe (actionneur).",
         "explanation": "Le moteur (actionneur) assure la fonction CONVERTIR."
       },
       "3": {
-        "expected": ["mécanique", "mecanique"],
+        "expected": [
+          "mécanique",
+          "mecanique"
+        ],
         "hint": "Forme d'énergie liée au mouvement de rotation du store.",
         "explanation": "Un moteur électrique convertit l'énergie électrique en énergie mécanique."
       }
@@ -1076,5 +1194,1460 @@
       }
     },
     "trapReminder": "Attention : Scratch tourne toujours de l'angle EXTÉRIEUR (360 ÷ n), pas de l'angle intérieur du polygone !"
+  },
+  {
+    "id": "fade:maths:m_5e",
+    "subjectId": "maths",
+    "chapterId": "m_5e",
+    "notionId": "m.4.rappel5e_arith",
+    "methodId": "m_5e:m0",
+    "title": "Respecter les priorités opératoires",
+    "tier": 1,
+    "problemStatement": "Calcule l’expression A = 14 − 3 × (2 + 4).",
+    "workedExampleSummary": "On calcule d’abord les parenthèses, puis la multiplication, et enfin la soustraction.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Calculer la parenthèse",
+        "content": "Dans (2 + 4), la somme vaut 6. On obtient A = 14 − 3 × 6."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Effectuer le produit prioritaire",
+        "content": "On multiplie 3 par 6 : 3 × 6 = {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Terminer par la soustraction",
+        "content": "On soustrait le produit de l’étape 2 à 14 : A = {{2}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "18",
+        "hint": "Multiplie 3 par 6.",
+        "explanation": "3 × 6 = 18.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": [
+          "-4",
+          "−4"
+        ],
+        "hint": "Soustrais 18 à 14 (résultat négatif).",
+        "explanation": "14 − 18 = −4.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais calculer 14 − 3 = 11 avant la multiplication !"
+  },
+  {
+    "id": "fade:maths:m_rel",
+    "subjectId": "maths",
+    "chapterId": "m_rel",
+    "notionId": "m.4.rel_mul_div",
+    "methodId": "m_rel:m0",
+    "title": "Additionner deux fractions de dénominateurs différents",
+    "tier": 2,
+    "problemStatement": "Calcule la somme irréductible S = 3/4 + 5/6.",
+    "workedExampleSummary": "On met les deux fractions au même dénominateur (12) avant d’additionner les numérateurs.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Trouver le dénominateur commun",
+        "content": "Le plus petit multiple commun à 4 et 6 est 12 : 3/4 = 9/12 et 5/6 = 10/12."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Additionner les numérateurs",
+        "content": "En gardant le dénominateur commun, S = (9 + 10)/12 = {{1}}/12."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "19",
+        "hint": "Calcule 9 + 10.",
+        "explanation": "9 + 10 = 19, donc S = 19/12 (irréductible).",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais additionner les dénominateurs entre eux (4 + 6 ≠ 10) !"
+  },
+  {
+    "id": "fade:maths:m_pow",
+    "subjectId": "maths",
+    "chapterId": "m_pow",
+    "notionId": "m.4.pow_def",
+    "methodId": "m_pow:m0",
+    "title": "Passer en notation scientifique",
+    "tier": 2,
+    "problemStatement": "Écris le nombre N = 47 000 en notation scientifique sous la forme a × 10ⁿ.",
+    "workedExampleSummary": "Le facteur décimal a doit vérifier 1 ≤ a < 10 ; on compte ensuite le décalage de la virgule.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Placer la virgule après le premier chiffre non nul",
+        "content": "Dans 47 000, on place la virgule après 4 pour obtenir un nombre entre 1 et 10."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Écrire le facteur décimal a",
+        "content": "Le facteur décimal vaut a = {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Déterminer l’exposant de 10",
+        "content": "En décalant la virgule de 4 rangs vers la gauche, l’exposant de 10 dans a × 10ⁿ vaut {{2}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "4,7",
+          "4.7"
+        ],
+        "hint": "Place la virgule entre 4 et 7.",
+        "explanation": "4,7 vérifie bien 1 ≤ 4,7 < 10.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "4",
+        "hint": "Nombre de rangs pour passer de 4,7 à 47 000.",
+        "explanation": "4,7 × 10⁴ = 4,7 × 10 000 = 47 000.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "47 × 10³ n’est pas une notation scientifique car 47 ≥ 10."
+  },
+  {
+    "id": "fade:maths:m_prop",
+    "subjectId": "maths",
+    "chapterId": "m_prop",
+    "notionId": "m.4.prop_4e",
+    "methodId": "m_prop:m0",
+    "title": "Calculer une vitesse moyenne avec conversion de durée",
+    "tier": 2,
+    "problemStatement": "Un train parcourt 180 km en 1 h 30 min. Calcule sa vitesse moyenne en km/h.",
+    "workedExampleSummary": "On convertit d’abord la durée en heures décimales avant d’appliquer v = d ÷ t.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Convertir 1 h 30 min en heures décimales",
+        "content": "30 minutes représentent une demi-heure (30 ÷ 60 = 0,5 h)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Écrire la durée totale en heures",
+        "content": "La durée décimale vaut t = {{1}} h."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Appliquer v = d ÷ t",
+        "content": "En divisant 180 km par la durée décimale trouvée à l’étape 2, on obtient v = {{2}} km/h."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "1,5",
+          "1.5"
+        ],
+        "hint": "1 h + 0,5 h = ?",
+        "explanation": "1 h 30 min = 1,5 h (et non 1,3 h !).",
+        "numeric": true,
+        "tolerance": 0.01
+      },
+      "2": {
+        "expected": "120",
+        "hint": "Divise 180 par 1,5.",
+        "explanation": "180 ÷ 1,5 = 120 km/h.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Piège classique : 1 h 30 min = 1,5 h, jamais 1,30 h !"
+  },
+  {
+    "id": "fade:maths:m_stat",
+    "subjectId": "maths",
+    "chapterId": "m_stat",
+    "notionId": "m.4.stat_ind",
+    "methodId": "m_stat:m0",
+    "title": "Calculer une moyenne pondérée",
+    "tier": 2,
+    "problemStatement": "Un élève obtient 10 (coefficient 2) et 16 (coefficient 1). Calcule sa moyenne.",
+    "workedExampleSummary": "On multiplie chaque note par son coefficient, on additionne, puis on divise par la somme des coefficients.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Calculer la somme pondérée",
+        "content": "10 × 2 + 16 × 1 = 20 + 16 = 36."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Additionner les coefficients",
+        "content": "L’effectif total (somme des coefficients) est 2 + 1 = {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Diviser pour obtenir la moyenne",
+        "content": "La moyenne vaut 36 ÷ 3 = {{2}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "3",
+        "hint": "Additionne les deux coefficients (2 et 1).",
+        "explanation": "2 + 1 = 3 coefficients au total.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "12",
+        "hint": "Divise 36 par 3.",
+        "explanation": "36 ÷ 3 = 12/20.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais diviser par le nombre de notes distinctes (2) au lieu de la somme des coefficients (3)."
+  },
+  {
+    "id": "fade:maths:m_geo",
+    "subjectId": "maths",
+    "chapterId": "m_geo",
+    "notionId": "m.4.thales_tri",
+    "methodId": "m_geo:m0",
+    "title": "Appliquer le théorème de Thalès",
+    "tier": 2,
+    "problemStatement": "Dans un triangle ABC, M ∈ [AB], N ∈ [AC] et (MN) ∥ (BC). On donne AM = 3 cm, AB = 9 cm et BC = 12 cm. Calcule MN.",
+    "workedExampleSummary": "On écrit l’égalité des rapports AM/AB = AN/AC = MN/BC puis on effectue le produit en croix.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Poser l’égalité de Thalès",
+        "content": "Comme (MN) ∥ (BC), on a AM / AB = MN / BC, soit 3 / 9 = MN / 12."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Calculer MN par produit en croix",
+        "content": "MN = (3 × 12) ÷ 9 = 36 ÷ 9 = {{1}} cm."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "4",
+        "hint": "Calcule 36 ÷ 9.",
+        "explanation": "36 ÷ 9 = 4 cm (le rapport de réduction vaut 1/3).",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Toujours prendre les longueurs entières depuis le sommet commun (AM et AB, jamais MB !)."
+  },
+  {
+    "id": "fade:maths:m4_quadri",
+    "subjectId": "maths",
+    "chapterId": "m4_quadri",
+    "notionId": "m.4.quadri_parall",
+    "methodId": "m4_quadri:m0",
+    "title": "Reconnaître un quadrilatère particulier",
+    "tier": 2,
+    "problemStatement": "ABCD est un parallélogramme dont les diagonales [AC] et [BD] ont la même longueur (AC = BD = 10 cm). Quelle est la nature précise de ABCD ?",
+    "workedExampleSummary": "Un parallélogramme dont les diagonales sont de même longueur est un rectangle.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer l’hypothèse de départ",
+        "content": "On sait déjà que ABCD est un parallélogramme (diagonales qui se coupent en leur milieu)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conclure sur la nature précise",
+        "content": "Comme ses diagonales ont en plus la même longueur, ABCD est un {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "rectangle"
+        ],
+        "hint": "Quel parallélogramme possède des diagonales égales et 4 angles droits ?",
+        "explanation": "Un parallélogramme ayant des diagonales de même longueur est un rectangle."
+      }
+    },
+    "trapReminder": "Attention : diagonales perpendiculaires → losange ; diagonales de même longueur → rectangle !"
+  },
+  {
+    "id": "fade:maths:m4_transfo",
+    "subjectId": "maths",
+    "chapterId": "m4_transfo",
+    "notionId": "m.4.trans_def",
+    "methodId": "m4_transfo:m0",
+    "title": "Utiliser le rapport de similitude de deux triangles semblables",
+    "tier": 2,
+    "problemStatement": "Deux triangles semblables ont des côtés homologues mesurant 4 cm et 6 cm. Un second côté du petit triangle mesure 5 cm. Calcule son homologue dans le grand triangle.",
+    "workedExampleSummary": "On calcule d’abord le rapport d’agrandissement k = grand côté ÷ petit côté, puis on multiplie.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier les côtés homologues",
+        "content": "Le côté de 4 cm correspond au côté de 6 cm dans le grand triangle."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Calculer le rapport k",
+        "content": "Le rapport de similitude vaut k = 6 ÷ 4 = {{1}}."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Calculer le côté cherché",
+        "content": "En multipliant 5 cm par le rapport k trouvé à l’étape 2, on obtient {{2}} cm."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "1,5",
+          "1.5",
+          "3/2"
+        ],
+        "hint": "Divise 6 par 4.",
+        "explanation": "k = 6 ÷ 4 = 1,5.",
+        "numeric": true,
+        "tolerance": 0.01
+      },
+      "2": {
+        "expected": [
+          "7,5",
+          "7.5"
+        ],
+        "hint": "Multiplie 5 par 1,5.",
+        "explanation": "5 × 1,5 = 7,5 cm.",
+        "numeric": true,
+        "tolerance": 0.01
+      }
+    },
+    "trapReminder": "On multiplie par le rapport k : on n’ajoute jamais une différence constante !"
+  },
+  {
+    "id": "fade:maths:m4_espace",
+    "subjectId": "maths",
+    "chapterId": "m4_espace",
+    "notionId": "m.4.esp_vol",
+    "methodId": "m4_espace:m0",
+    "title": "Calculer le volume d’une pyramide",
+    "tier": 2,
+    "problemStatement": "Une pyramide a pour base un rectangle de 6 cm sur 4 cm et une hauteur de 5 cm. Calcule son volume en cm³.",
+    "workedExampleSummary": "On calcule l’aire de la base B, puis on applique V = (B × h) ÷ 3.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Calculer l’aire B de la base rectangulaire",
+        "content": "B = longueur × largeur = 6 × 4 = 24 cm²."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Appliquer la formule du volume",
+        "content": "V = (24 × 5) ÷ 3 = 120 ÷ 3 = {{1}} cm³."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "40",
+        "hint": "Calcule 120 ÷ 3.",
+        "explanation": "V = 120 ÷ 3 = 40 cm³.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais oublier de diviser par 3 pour une pyramide ou un cône !"
+  },
+  {
+    "id": "fade:maths:m4_grandeurs",
+    "subjectId": "maths",
+    "chapterId": "m4_grandeurs",
+    "notionId": "m.4.grand_comp",
+    "methodId": "m4_grandeurs:m0",
+    "title": "Retrouver un prix initial avant une remise",
+    "tier": 2,
+    "problemStatement": "Après une réduction de 20 %, une veste coûte 48 €. Calcule son prix initial.",
+    "workedExampleSummary": "On calcule le coefficient multiplicateur CM = 1 − 0,20 = 0,80, puis on divise le prix final par CM.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Calculer le coefficient multiplicateur",
+        "content": "Une baisse de 20 % correspond à CM = 1 − 20/100 = 0,80."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Diviser le prix soldé par CM",
+        "content": "Prix initial = 48 ÷ 0,80 = {{1}} €."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "60",
+        "hint": "Divise 48 par 0,80 (ou calcule 480 ÷ 8).",
+        "explanation": "48 ÷ 0,80 = 60 €. Vérification : 60 × 0,80 = 48 €.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais ajouter +20 % au prix soldé (48 × 1,20 = 57,60 € est faux !)."
+  },
+  {
+    "id": "fade:maths:m4_annales_dst",
+    "subjectId": "maths",
+    "chapterId": "m4_annales_dst",
+    "notionId": "m.4.pyth_hyp",
+    "methodId": "m4_annales_dst:m0",
+    "title": "Simplifier un produit de fractions avant de calculer",
+    "tier": 2,
+    "problemStatement": "Calcule le produit irréductible P = (6/5) × (15/9).",
+    "workedExampleSummary": "On décompose numérateurs et dénominateurs en facteurs simples pour simplifier avant de multiplier.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Regrouper les facteurs",
+        "content": "P = (6 × 15) / (5 × 9) = (2 × 3 × 3 × 5) / (5 × 3 × 3)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Simplifier haut et bas",
+        "content": "En barrant 5, 3 et 3 en haut et en bas, il reste P = {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "2",
+        "hint": "Quel facteur reste-t-il au numérateur après avoir barré 5, 3 et 3 ?",
+        "explanation": "90 / 45 = 2.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Toujours simplifier avant de multiplier pour éviter de grands nombres sources d’erreurs."
+  },
+  {
+    "id": "fade:maths:m4_annales_ie",
+    "subjectId": "maths",
+    "chapterId": "m4_annales_ie",
+    "notionId": "m.4.frac_ops",
+    "methodId": "m4_annales_ie:m0",
+    "title": "Encadrer une racine carrée entre deux entiers",
+    "tier": 2,
+    "problemStatement": "Encadre √75 entre deux entiers consécutifs.",
+    "workedExampleSummary": "On cherche les deux carrés parfaits les plus proches autour de 75.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Tester les carrés parfaits voisins",
+        "content": "On connaît 8² = 64 et 9² = 81."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Écrire l’encadrement",
+        "content": "Comme 64 < 75 < 81, on a {{1}} < √75 < {{2}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "8",
+        "hint": "Racine carrée de 64.",
+        "explanation": "8² = 64 < 75.",
+        "numeric": true,
+        "tolerance": 0
+      },
+      "2": {
+        "expected": "9",
+        "hint": "Entier juste après 8.",
+        "explanation": "9² = 81 > 75, donc 8 < √75 < 9.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Comparer le nombre sous la racine aux carrés parfaits (n²), pas aux doubles (2n) !"
+  },
+  {
+    "id": "fade:maths:m4_algo",
+    "subjectId": "maths",
+    "chapterId": "m4_algo",
+    "notionId": "m.4.algo_var",
+    "methodId": "m4_algo:m0",
+    "title": "Suivre une variable dans une boucle Scratch",
+    "tier": 2,
+    "problemStatement": "Initialement, score = 2. On exécute 3 fois : « mettre score à score × 2 + 1 ». Quelle est la valeur finale ?",
+    "workedExampleSummary": "On calcule tour par tour la nouvelle valeur de la variable en remplaçant la précédente.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Tour 1 et Tour 2",
+        "content": "Tour 1 : 2 × 2 + 1 = 5. Tour 2 : 5 × 2 + 1 = 11."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Tour 3 (valeur finale)",
+        "content": "Tour 3 : 11 × 2 + 1 = {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "23",
+        "hint": "Calcule 11 × 2 + 1.",
+        "explanation": "11 × 2 + 1 = 23.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais repartir de la valeur initiale au tour suivant : chaque tour réutilise le résultat précédent."
+  },
+  {
+    "id": "fade:fr:f_5e",
+    "subjectId": "fr",
+    "chapterId": "f_5e",
+    "notionId": "f.4.rappel_phrase_gn",
+    "methodId": "f_5e:m0",
+    "title": "Identifier la fonction d’un adjectif expansion du nom",
+    "tier": 2,
+    "problemStatement": "Dans « Le vieux phare éclaire la mer », identifie le nom noyau et la fonction de « vieux ».",
+    "workedExampleSummary": "Un adjectif placé directement à côté du nom qu’il qualifie (sans verbe d’état) est épithète.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer le nom noyau",
+        "content": "Dans le groupe nominal « Le vieux phare », le nom noyau est « phare »."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Donner la fonction de « vieux »",
+        "content": "L’adjectif « vieux » est collé directement au nom « phare » : sa fonction est {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "épithète",
+          "epithete"
+        ],
+        "hint": "Fonction d’un adjectif directement rattaché à un nom (commence par « é »).",
+        "explanation": "« vieux » est épithète du nom « phare »."
+      }
+    },
+    "trapReminder": "Ne pas confondre épithète (dans le GN) et attribut du sujet (séparé par un verbe d’état comme « être »)."
+  },
+  {
+    "id": "fade:fr:f_recit",
+    "subjectId": "fr",
+    "chapterId": "f_recit",
+    "notionId": "f.4.recit_narr",
+    "methodId": "f_recit:m0",
+    "title": "Identifier le point de vue (focalisation) d’un récit",
+    "tier": 2,
+    "problemStatement": "Un narrateur connaît les pensées secrètes de tous les personnages, leur passé et leur avenir. Quelle est cette focalisation ?",
+    "workedExampleSummary": "On distingue point de vue interne (1 personnage), externe (caméra) et omniscient (sait tout).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer l’indice clé",
+        "content": "Le narrateur en sait plus que n’importe quel personnage : il lit dans toutes les pensées."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer la focalisation",
+        "content": "Il s’agit du point de vue {{1}} (ou focalisation zéro)."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "omniscient",
+          "omnisciente"
+        ],
+        "hint": "Du latin « omni » (tout) + « sciens » (qui sait).",
+        "explanation": "Le point de vue omniscient (focalisation zéro) permet au narrateur de tout savoir."
+      }
+    },
+    "trapReminder": "Ne pas confondre narrateur à la 3e personne et point de vue externe : un récit à la 3e personne peut être interne ou omniscient."
+  },
+  {
+    "id": "fade:fr:f_poe",
+    "subjectId": "fr",
+    "chapterId": "f_poe",
+    "notionId": "f.4.poe_versif",
+    "methodId": "f_poe:m0",
+    "title": "Distinguer comparaison et métaphore",
+    "tier": 2,
+    "problemStatement": "Identifie la figure de style dans « Ses yeux sont des étoiles » (sans outil de comparaison).",
+    "workedExampleSummary": "La comparaison utilise un outil (comme, tel, semblable à) ; la métaphore rapproche directement sans outil.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Vérifier la présence d’un outil comparatif",
+        "content": "On rapproche « ses yeux » et « des étoiles », mais aucun mot comme « comme » ou « tel » n’apparaît."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer la figure de style",
+        "content": "Ce rapprochement direct sans outil s’appelle une {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "métaphore",
+          "metaphore"
+        ],
+        "hint": "Image poétique sans « comme ».",
+        "explanation": "Sans outil comparatif, le rapprochement est une métaphore."
+      }
+    },
+    "trapReminder": "Dès qu’un outil comme « comme », « semblable à » ou « pareil à » est présent, c’est une comparaison."
+  },
+  {
+    "id": "fade:fr:f_info",
+    "subjectId": "fr",
+    "chapterId": "f_info",
+    "notionId": "f.4.info_esprit_critique",
+    "methodId": "f_info:m0",
+    "title": "Vérifier la fiabilité d’une information en ligne",
+    "tier": 2,
+    "problemStatement": "Un post viral affirme une nouvelle incroyable sans citer de date ni d’auteur. Quel réflexe appliquer avant de partager ?",
+    "workedExampleSummary": "Une information fiable doit être sourcée, datée et recoupée par plusieurs médias sérieux.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer les signaux d’alerte",
+        "content": "Absence d’auteur identifié, absence de date et ton sensationnaliste doivent alerter."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer l’étape indispensable",
+        "content": "Avant tout partage, il faut vérifier la {{1}} et recouper l’info sur d’autres médias fiables."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "source",
+          "sources"
+        ],
+        "hint": "D’où vient l’information ? Qui l’a publiée ?",
+        "explanation": "Identifier la source (et la croiser) évite de relayer une infox (fake news)."
+      }
+    },
+    "trapReminder": "Un grand nombre de partages ou de « likes » n’est jamais une preuve de vérité !"
+  },
+  {
+    "id": "fade:fr:f_paragraphe_argumente_202611",
+    "subjectId": "fr",
+    "chapterId": "f_paragraphe_argumente_202611",
+    "notionId": "f.4.arg_struct",
+    "methodId": "f_paragraphe_argumente_202611:m0",
+    "title": "Structurer un paragraphe argumenté",
+    "tier": 2,
+    "problemStatement": "On te demande : « Le Loup est-il sincère avec l’Agneau ? ». Complète les étapes du paragraphe argumenté.",
+    "workedExampleSummary": "Un paragraphe argumenté enchaîne : idée directrice (thèse) → argument → citation du texte → interprétation.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Annoncer l’idée directrice",
+        "content": "D’emblée, on répond clairement à la question : le Loup fait preuve de mauvaise foi."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Prouver avec le texte",
+        "content": "Pour prouver son argument, on insère une courte {{1}} entre guillemets tirée de la fable, puis on l’explique."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "citation"
+        ],
+        "hint": "Passage exact recopié du texte entre guillemets.",
+        "explanation": "La citation prouve l’argument ; elle doit toujours être commentée ensuite."
+      }
+    },
+    "trapReminder": "Ne jamais se contenter de résumer l’histoire : il faut analyser comment le texte prouve ta réponse."
+  },
+  {
+    "id": "fade:phys:p_5e",
+    "subjectId": "phys",
+    "chapterId": "p_5e",
+    "notionId": "p.4.rappel5e_etats",
+    "methodId": "p_5e:m0",
+    "title": "Choisir une technique de séparation d’un mélange",
+    "tier": 2,
+    "problemStatement": "On veut récupérer le sable mélangé à de l’eau (mélange hétérogène solide + liquide). Quelle technique utiliser ?",
+    "workedExampleSummary": "Un mélange hétérogène solide/liquide se sépare par décantation puis filtration.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier la nature du mélange",
+        "content": "On distingue les grains de sable à l’œil nu dans l’eau : le mélange est hétérogène."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Choisir le protocole adapté",
+        "content": "Pour retenir le sable solide sur un papier filtre et recueillir l’eau limpide, on réalise une {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "filtration"
+        ],
+        "hint": "Technique utilisant un entonnoir et un filtre.",
+        "explanation": "La filtration sépare les particules solides en suspension d’un liquide."
+      }
+    },
+    "trapReminder": "Attention : la filtration ne permet PAS de séparer le sel dissous dans l’eau (mélange homogène)."
+  },
+  {
+    "id": "fade:phys:p_sig",
+    "subjectId": "phys",
+    "chapterId": "p_sig",
+    "notionId": "p.4.sig_lum",
+    "methodId": "p_sig:m0",
+    "title": "Calculer la profondeur avec un sonar (piège de l’écho)",
+    "tier": 2,
+    "problemStatement": "Un sonar émet un ultrason dans l’eau (v = 1 500 m/s) et reçoit l’écho après t = 0,6 s. Calcule la profondeur d.",
+    "workedExampleSummary": "L’onde effectue un aller-retour : la distance au fond vaut d = (v × t) ÷ 2.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Calculer la distance totale aller-retour",
+        "content": "Distance parcourue par l’onde : D = 1 500 × 0,6 = 900 m."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Diviser par 2 pour la profondeur",
+        "content": "Comme l’onde a fait l’aller ET le retour, la profondeur vaut d = 900 ÷ 2 = {{1}} m."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": "450",
+        "hint": "Divise 900 par 2.",
+        "explanation": "d = 900 ÷ 2 = 450 m.",
+        "numeric": true,
+        "tolerance": 0
+      }
+    },
+    "trapReminder": "Ne jamais oublier de diviser par 2 lorsqu’un signal rebondit (écho, sonar, échographie) !"
+  },
+  {
+    "id": "fade:phys:p4_mvt",
+    "subjectId": "phys",
+    "chapterId": "p4_mvt",
+    "notionId": "p.4.mvt_vit",
+    "methodId": "p4_mvt:m0",
+    "title": "Caractériser un mouvement par sa trajectoire et sa vitesse",
+    "tier": 2,
+    "problemStatement": "Une voiture roule en ligne droite et sa vitesse augmente de 30 km/h à 70 km/h. Qualifie son mouvement.",
+    "workedExampleSummary": "Un mouvement se décrit toujours par 2 adjectifs : trajectoire (rectiligne/circulaire) + variation de vitesse (uniforme/accéléré/ralenti).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Qualifier la trajectoire",
+        "content": "La voiture se déplace en ligne droite : la trajectoire est rectiligne."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Qualifier l’évolution de la vitesse",
+        "content": "Comme la vitesse augmente, le mouvement est rectiligne et {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "accéléré",
+          "accelere"
+        ],
+        "hint": "Mot décrivant une vitesse qui augmente (contraire de ralenti).",
+        "explanation": "Trajectoire droite + vitesse croissante = mouvement rectiligne accéléré."
+      }
+    },
+    "trapReminder": "Toujours indiquer le référentiel choisi et les DEUX adjectifs (trajectoire + vitesse)."
+  },
+  {
+    "id": "fade:svt:s_5e",
+    "subjectId": "svt",
+    "chapterId": "s_5e",
+    "notionId": "s.4.rappel5e_resp_circ",
+    "methodId": "s_5e:m0",
+    "title": "Relier effort physique et besoins des muscles",
+    "tier": 2,
+    "problemStatement": "Pendant une course, le rythme cardiaque et la respiration accélèrent. Quels deux éléments indispensables sont apportés aux muscles par le sang ?",
+    "workedExampleSummary": "Les muscles consomment du dioxygène et du glucose pour produire l’énergie nécessaire à leur contraction.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier le besoin énergétique",
+        "content": "En se contractant plus vite, les muscles consomment davantage d’énergie."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer le nutriment énergétique",
+        "content": "Pour la respiration cellulaire, le sang leur apporte du dioxygène (O₂) et du {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "glucose"
+        ],
+        "hint": "Sucre simple issu de la digestion, transporté par le sang.",
+        "explanation": "Dioxygène + glucose → énergie + dioxyde de carbone (CO₂)."
+      }
+    },
+    "trapReminder": "Ne pas inverser cause et effet : le cœur accélère PARCE QUE les muscles demandent plus de dioxygène et de glucose."
+  },
+  {
+    "id": "fade:svt:s_rep",
+    "subjectId": "svt",
+    "chapterId": "s_rep",
+    "notionId": "s.4.rep_cycle",
+    "methodId": "s_rep:m0",
+    "title": "Expliquer le déclenchement des règles à la fin du cycle",
+    "tier": 2,
+    "problemStatement": "En l’absence de fécondation, pourquoi la muqueuse de l’utérus (endomètre) est-elle éliminée vers le 28e jour ?",
+    "workedExampleSummary": "La chute des taux d’hormones ovariennes (œstrogènes et progestérone) provoque la destruction de la couche superficielle de l’endomètre.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Observer le taux d’hormones en fin de cycle",
+        "content": "S’il n’y a pas d’embryon implanté, la production d’œstrogènes et de progestérone chute brusquement."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer la conséquence",
+        "content": "Cette baisse hormonale entraîne la destruction de la muqueuse utérine : ce sont les {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "règles",
+          "regles",
+          "menstruations"
+        ],
+        "hint": "Écoulement sanguin marquant le début d’un nouveau cycle.",
+        "explanation": "La chute hormonale provoque les règles (menstruations), qui marquent le jour 1 du cycle suivant."
+      }
+    },
+    "trapReminder": "S’il y a grossesse, l’embryon sécrète l’hormone HCG qui maintient le taux hormonal et empêche les règles."
+  },
+  {
+    "id": "fade:svt:s4_risques",
+    "subjectId": "svt",
+    "chapterId": "s4_risques",
+    "notionId": "s.4.risq_biodiv",
+    "methodId": "s4_risques:m0",
+    "title": "Calculer les composantes d’un risque naturel",
+    "tier": 2,
+    "problemStatement": "Une vallée déserte connaît de fortes crues chaque hiver. Pourquoi le risque humain y est-il faible malgré un aléa fort ?",
+    "workedExampleSummary": "Risque = Aléa (phénomène naturel) × Enjeux / Vulnérabilité (populations et biens exposés).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier l’aléa",
+        "content": "Les crues fréquentes constituent un aléa naturel élevé."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer l’autre facteur du risque",
+        "content": "Comme la vallée est déserte, il n’y a presque pas d’{{1}} humains (ni habitations), donc le risque reste faible."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "enjeux",
+          "enjeu"
+        ],
+        "hint": "Terme géographique désignant les personnes et biens menacés (Risque = Aléa × …).",
+        "explanation": "Sans enjeux (habitants, infrastructures), même un aléa fort produit un risque faible."
+      }
+    },
+    "trapReminder": "Ne jamais confondre aléa (événement naturel) et risque (croisement entre aléa et enjeux humains)."
+  },
+  {
+    "id": "fade:hg:h_5e",
+    "subjectId": "hg",
+    "chapterId": "h_5e",
+    "notionId": "hg.4.rappel_med_ren",
+    "methodId": "h_5e:m0",
+    "title": "Distinguer Moyen Âge et Temps modernes",
+    "tier": 2,
+    "problemStatement": "En 1492, Christophe Colomb atteint l’Amérique. Quelle grande période historique s’ouvre alors jusqu’en 1789 ?",
+    "workedExampleSummary": "1492 marque le passage du Moyen Âge aux Temps modernes (qui s’achèvent avec la Révolution française en 1789).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer la date charnière",
+        "content": "Avant 1492 (ou 1453), on se situe au Moyen Âge."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer la période 1492–1789",
+        "content": "De 1492 à 1789, les historiens parlent des Temps {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "modernes"
+        ],
+        "hint": "Complète « Temps … » (Renaissance, Louis XIV, Lumières).",
+        "explanation": "Les Temps modernes s’étendent de 1492 à 1789."
+      }
+    },
+    "trapReminder": "Ne jamais classer la Renaissance, François Ier ou Louis XIV au Moyen Âge !"
+  },
+  {
+    "id": "fade:hg:h_ind",
+    "subjectId": "hg",
+    "chapterId": "h_ind",
+    "notionId": "hg.4.ind_tech",
+    "methodId": "h_ind:m0",
+    "title": "Distinguer 1re et 2e industrialisation",
+    "tier": 2,
+    "problemStatement": "Au début du XIXe siècle (vers 1830), quelle source d’énergie alimente la machine à vapeur et les premières locomotives ?",
+    "workedExampleSummary": "La 1re industrialisation repose sur le charbon et la vapeur ; la 2e (fin XIXe) ajoute électricité et pétrole.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Situer la chronologie",
+        "content": "En 1830, on est au cœur de la première industrialisation (textile, métallurgie, rail)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Identifier l’énergie phare",
+        "content": "Le combustible fossile qui chauffe les chaudières des machines à vapeur est le {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "charbon"
+        ],
+        "hint": "Roche noire extraite dans les mines (ex. Nord-Pas-de-Calais).",
+        "explanation": "Le charbon est l’énergie moteur de la 1re révolution industrielle."
+      }
+    },
+    "trapReminder": "Ne jamais citer le pétrole ou l’automobile pour les années 1800–1850 !"
+  },
+  {
+    "id": "fade:hg:h_col",
+    "subjectId": "hg",
+    "chapterId": "h_col",
+    "notionId": "hg.4.col_conq",
+    "methodId": "h_col:m0",
+    "title": "Distinguer colonie et protectorat",
+    "tier": 2,
+    "problemStatement": "Au XIXe siècle, la Tunisie garde son souverain local (le bey) mais sous le contrôle étroit d’un résident général français. Quel est ce statut ?",
+    "workedExampleSummary": "Une colonie est administrée directement par la métropole ; un protectorat conserve son souverain sous tutelle.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Observer le mode d’administration",
+        "content": "Le souverain traditionnel est maintenu sur le trône mais n’a plus de pouvoir réel sur la diplomatie ou l’armée."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Nommer ce statut",
+        "content": "Ce régime de domination indirecte s’appelle un {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "protectorat"
+        ],
+        "hint": "Mot dérivé de « protéger » (ex. Tunisie en 1881, Maroc en 1912).",
+        "explanation": "La Tunisie et le Maroc étaient des protectorats, contrairement à l’Algérie (départements) ou à l’AOF (colonies)."
+      }
+    },
+    "trapReminder": "Ne pas confondre les 3 statuts : départements (Algérie), colonies directes (AOF/Madagascar), protectorats (Tunisie/Maroc)."
+  },
+  {
+    "id": "fade:hg:h_rep",
+    "subjectId": "hg",
+    "chapterId": "h_rep",
+    "notionId": "hg.4.rep_crises",
+    "methodId": "h_rep:m0",
+    "title": "Expliquer les lois scolaires de Jules Ferry (1881–1882)",
+    "tier": 2,
+    "problemStatement": "Quels sont les trois grands principes instaurés pour l’école primaire publique par Jules Ferry en 1881–1882 ?",
+    "workedExampleSummary": "Jules Ferry rend l’école primaire publique gratuite, laïque et obligatoire (de 6 à 13 ans) pour former des citoyens.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Rappeler deux des trois principes",
+        "content": "Les lois Ferry rendent l’école publique gratuite (1881) et obligatoire de 6 à 13 ans (1882)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter le troisième principe",
+        "content": "Pour garantir la neutralité religieuse dans la classe, l’école publique devient aussi {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "laïque",
+          "laique"
+        ],
+        "hint": "Indépendante de toute religion.",
+        "explanation": "Gratuite, obligatoire et laïque : les 3 piliers de l’école républicaine."
+      }
+    },
+    "trapReminder": "Ne pas confondre les lois Ferry (1881–1882, école) avec la loi de séparation des Églises et de l’État (1905)."
+  },
+  {
+    "id": "fade:hg:g_5e",
+    "subjectId": "hg",
+    "chapterId": "g_5e",
+    "notionId": "hg.4.rappel_geo_dev",
+    "methodId": "g_5e:m0",
+    "title": "Interpréter l’Indice de Développement Humain (IDH)",
+    "tier": 2,
+    "problemStatement": "L’IDH d’un pays vaut 0,92. Ce pays a-t-il un niveau de développement très élevé ou faible ?",
+    "workedExampleSummary": "L’IDH est compris entre 0 et 1 et combine richesse par habitant, espérance de vie et niveau d’éducation.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer l’échelle de l’IDH",
+        "content": "L’Indice de Développement Humain varie toujours entre 0 (minimum) et 1 (maximum)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conclure sur 0,92",
+        "content": "Comme 0,92 est très proche de 1, ce pays présente un niveau de développement très {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "élevé",
+          "eleve"
+        ],
+        "hint": "Contraire de « faible ».",
+        "explanation": "Au-dessus de 0,80, l’IDH est considéré comme très élevé (ex. France, Norvège)."
+      }
+    },
+    "trapReminder": "L’IDH ne mesure pas seulement l’argent : il inclut aussi la santé (espérance de vie) et l’éducation."
+  },
+  {
+    "id": "fade:hg:g_urb",
+    "subjectId": "hg",
+    "chapterId": "g_urb",
+    "notionId": "hg.4.geo_urb_durable",
+    "methodId": "g_urb:m0",
+    "title": "Reconnaître une ville mondiale",
+    "tier": 2,
+    "problemStatement": "Lagos compte plus de 15 millions d’habitants mais reste peu intégrée aux décisions financières planétaires, tandis que Londres rayonne mondialement. Laquelle est une ville mondiale ?",
+    "workedExampleSummary": "Une mégapole se définit par sa population (> 10 M) ; une ville mondiale par ses fonctions de commandement planétaires.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Distinguer les deux critères",
+        "content": "Lagos dépasse 10 millions d’habitants : c’est une mégapole, mais ses fonctions internationales sont limitées."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Identifier la ville mondiale",
+        "content": "Grâce à sa bourse, ses sièges de firmes transnationales et ses universités, la ville mondiale ici est {{1}}."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "Londres",
+          "londres"
+        ],
+        "hint": "Capitale britannique citée dans l’énoncé.",
+        "explanation": "Londres (comme New York, Tokyo et Paris) est une ville mondiale majeure."
+      }
+    },
+    "trapReminder": "Une grande population ne suffit jamais à faire une ville mondiale !"
+  },
+  {
+    "id": "fade:hg:g_mob",
+    "subjectId": "hg",
+    "chapterId": "g_mob",
+    "notionId": "hg.4.geo_mob_mig",
+    "methodId": "g_mob:m0",
+    "title": "Distinguer flux migratoire et flux touristique",
+    "tier": 2,
+    "problemStatement": "Une famille quitte son pays durablement pour trouver un emploi à l’étranger. S’agit-il d’une migration ou de tourisme ?",
+    "workedExampleSummary": "Un migrant s’installe durablement (souvent > 1 an) pour travailler, étudier ou fuir un danger ; un touriste séjourne temporairement pour ses loisirs.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer la durée et le motif",
+        "content": "Le départ est durable et motivé par la recherche d’un emploi (motif économique)."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Qualifier cette mobilité",
+        "content": "Il s’agit d’une {{1}} économique (et non de tourisme)."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "migration"
+        ],
+        "hint": "Changement durable de pays de résidence.",
+        "explanation": "Une installation durable pour travailler est une migration économique."
+      }
+    },
+    "trapReminder": "Ne pas confondre réfugié (fuit une guerre ou persécution) et migrant économique (cherche un emploi)."
+  },
+  {
+    "id": "fade:hg:emc4_lib",
+    "subjectId": "hg",
+    "chapterId": "emc4_lib",
+    "notionId": "hg.4.emc_medias",
+    "methodId": "emc4_lib:m0",
+    "title": "Appliquer le principe de laïcité",
+    "tier": 2,
+    "problemStatement": "En France, la loi de 1905 sépare les Églises et l’État. Quelle liberté fondamentale protège-t-elle pour chaque citoyen ?",
+    "workedExampleSummary": "La laïcité garantit la liberté de conscience (croire ou ne pas croire) et la neutralité de l’État.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Rappeler le rôle de l’État",
+        "content": "L’État républicain est neutre : il ne privilégie ni n’interdit aucune religion."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter le nom de cette liberté",
+        "content": "Chaque citoyen jouit de la liberté de {{1}}, c’est-à-dire le droit de croire ou de ne pas croire."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "conscience"
+        ],
+        "hint": "Liberté de … (croire, changer de religion ou être athée).",
+        "explanation": "La liberté de conscience est le cœur de la laïcité républicaine."
+      }
+    },
+    "trapReminder": "La laïcité n’est pas contre les religions : elle garantit la liberté de croire ou de ne pas croire dans l’égalité."
+  },
+  {
+    "id": "fade:hg:emc4_just",
+    "subjectId": "hg",
+    "chapterId": "emc4_just",
+    "notionId": "hg.4.emc_just_org",
+    "methodId": "emc4_just:m0",
+    "title": "Distinguer justice civile et justice pénale",
+    "tier": 2,
+    "problemStatement": "Un adolescent est jugé pour un vol de vélo (infraction punie par la loi). Relève-t-il de la justice civile ou pénale ?",
+    "workedExampleSummary": "La justice civile règle les litiges entre personnes (divorce, loyer) ; la justice pénale juge les infractions à la loi.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Analyser la nature de l’acte",
+        "content": "Un vol est un délit : c’est une infraction interdite et punie par le Code pénal."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Identifier la branche de justice",
+        "content": "Cette affaire relève de la justice {{1}} (et, pour un mineur, du juge des enfants)."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "pénale",
+          "penale"
+        ],
+        "hint": "Branche de la justice qui sanctionne les infractions (contraventions, délits, crimes).",
+        "explanation": "Toute infraction à la loi relève de la justice pénale."
+      }
+    },
+    "trapReminder": "Ne pas confondre un litige privé (justice civile) et une infraction punie par la société (justice pénale)."
+  },
+  {
+    "id": "fade:en:a_5e",
+    "subjectId": "en",
+    "chapterId": "a_5e",
+    "notionId": "en.4.rappel_be_have",
+    "methodId": "a_5e:m0",
+    "title": "Former une question en WH- au présent",
+    "tier": 2,
+    "problemStatement": "Pose la question en anglais pour demander : « Où habite-t-il ? » (avec live).",
+    "workedExampleSummary": "Structure d’une question au Present simple : mot interrogatif + do/does + sujet + base verbale.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Choisir le mot interrogatif et l’auxiliaire",
+        "content": "« Où » se dit « Where ». Le sujet « he » est à la 3e personne du singulier : il impose l’auxiliaire du Present simple avec -es."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Compléter la question sans piège",
+        "content": "Where {{1}} he live?"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "does"
+        ],
+        "hint": "Auxiliaire du Present simple à la 3e personne du singulier (he/she/it).",
+        "explanation": "Where does he live? (attention : « live » reste à la base verbale sans -s)."
+      }
+    },
+    "trapReminder": "Ne jamais ajouter -s au verbe après « does » (« Where does he lives? » est faux !)."
+  },
+  {
+    "id": "fade:en:a_pres",
+    "subjectId": "en",
+    "chapterId": "a_pres",
+    "notionId": "en.4.pres_choice_stat",
+    "methodId": "a_pres:m0",
+    "title": "Choisir entre Present simple et Present continuous",
+    "tier": 2,
+    "problemStatement": "Complète : « Look! The dog ___ (run) in the garden right now. »",
+    "workedExampleSummary": "Action en cours au moment où l’on parle (« Look! », « right now ») → Present continuous (be + V-ing).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Repérer les marqueurs temporels",
+        "content": "« Look! » et « right now » indiquent une action qui se déroule en ce moment précis."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer au Present continuous",
+        "content": "The dog {{1}} in the garden right now (attention au doublement du n)."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "is running"
+        ],
+        "hint": "be (3e pers. sing.) + run + -ing (avec doublement CVC).",
+        "explanation": "is running (run est Consonne-Voyelle-Consonne → on double le n)."
+      }
+    },
+    "trapReminder": "Ne pas oublier l’auxiliaire « is » ni le doublement du « n » dans « running »."
+  },
+  {
+    "id": "fade:en:a_kill_rumours_202611",
+    "subjectId": "en",
+    "chapterId": "a_kill_rumours_202611",
+    "notionId": "en.4.rumours_vocab",
+    "methodId": "a_kill_rumours_202611:m0",
+    "title": "Articuler Past continuous et Past simple dans un récit",
+    "tier": 2,
+    "problemStatement": "Complète : « While we ___ (walk) to school, a classmate sent a cruel message. »",
+    "workedExampleSummary": "Action longue en arrière-plan après « while » → Past continuous (was/were + V-ing).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier le sujet et la valeur",
+        "content": "Après « while », l’action de marcher est le décor en cours ; le sujet « we » est au pluriel."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer au Past continuous",
+        "content": "While we {{1}} to school, a classmate sent a cruel message."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "were walking"
+        ],
+        "hint": "Auxiliaire be au passé avec « we » + walk + -ing.",
+        "explanation": "While we were walking (Past continuous pour le décor)."
+      }
+    },
+    "trapReminder": "Avec « we / you / they », l’auxiliaire est toujours « were », jamais « was »."
+  },
+  {
+    "id": "fade:en:a4_fut_rel",
+    "subjectId": "en",
+    "chapterId": "a4_fut_rel",
+    "notionId": "en.4.fut_forms",
+    "methodId": "a4_fut_rel:m0",
+    "title": "Exprimer une décision ou prédiction au futur",
+    "tier": 2,
+    "problemStatement": "Complète : « Next year, robots ___ (help) doctors in hospitals. »",
+    "workedExampleSummary": "Pour une prédiction générale sur l’avenir, on emploie « will + base verbale ».",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier la valeur du futur",
+        "content": "On fait une prédiction sur l’avenir (« Next year ») sans planification déjà réservée."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Former le futur avec will",
+        "content": "Next year, robots {{1}} doctors in hospitals."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "will help"
+        ],
+        "hint": "Auxiliaire modal du futur + base verbale « help ».",
+        "explanation": "will help (« will » est invariable à toutes les personnes)."
+      }
+    },
+    "trapReminder": "Jamais de « to » ni de « -s » après « will » (« will helps » ou « will to help » sont faux !)."
+  },
+  {
+    "id": "fade:es:e_5e",
+    "subjectId": "es",
+    "chapterId": "e_5e",
+    "notionId": "es.4.rappel_art_quest",
+    "methodId": "e_5e:m0",
+    "title": "Contracter « a + el » et « de + el » en espagnol",
+    "tier": 2,
+    "problemStatement": "Traduis « Je vais au cinéma » en espagnol : « Voy ___ cine. »",
+    "workedExampleSummary": "Devant un nom masculin singulier, « a + el » se contracte obligatoirement en « al » (et « de + el » en « del »).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Vérifier le genre et le nombre",
+        "content": "« el cine » est un nom masculin singulier."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Appliquer la contraction obligatoire",
+        "content": "On écrit donc : « Voy {{1}} cine. »"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "al"
+        ],
+        "hint": "Contraction obligatoire de « a + el » (2 lettres).",
+        "explanation": "a + el → al (« Voy al cine »)."
+      }
+    },
+    "trapReminder": "Ne jamais écrire « a el cine » ni contracter au féminin (« a la tienda » reste séparé)."
+  },
+  {
+    "id": "fade:es:e_pres",
+    "subjectId": "es",
+    "chapterId": "e_pres",
+    "notionId": "es.4.pres_reg_pron",
+    "methodId": "e_pres:m0",
+    "title": "Conjuguer un verbe à diphtongue (poder) au présent",
+    "tier": 2,
+    "problemStatement": "Complète au présent de l’indicatif : « Yo ___ (poder) hablar español, pero nosotros ___ (poder) practicar más. »",
+    "workedExampleSummary": "La diphtongue o → ue s’applique aux personnes 1, 2, 3, 6, mais JAMAIS à nosotros / vosotros.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier les deux personnes",
+        "content": "« Yo » (1re pers. sing.) diphtongue ; « nosotros » (1re pers. plur.) conserve le radical pur."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer les deux formes",
+        "content": "Yo {{1}} hablar español, pero nosotros {{2}} practicar más."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "puedo"
+        ],
+        "hint": "Diphtongue o → ue à la 1re personne (yo).",
+        "explanation": "yo puedo (o → ue)."
+      },
+      "2": {
+        "expected": [
+          "podemos"
+        ],
+        "hint": "Pas de diphtongue à nosotros !",
+        "explanation": "nosotros podemos (radical pur pod- + -emos)."
+      }
+    },
+    "trapReminder": "Ne jamais écrire « puedemos » : nosotros et vosotros ne diphtonguent jamais !"
+  },
+  {
+    "id": "fade:es:e_obl",
+    "subjectId": "es",
+    "chapterId": "e_obl",
+    "notionId": "es.4.obl_fut",
+    "methodId": "e_obl:m0",
+    "title": "Exprimer le futur proche (ir a + infinitif)",
+    "tier": 2,
+    "problemStatement": "Traduis « Nous allons visiter Madrid » en espagnol : « Nosotros ___ a visitar Madrid. »",
+    "workedExampleSummary": "Futur proche : verbe « ir » au présent (voy, vas, va, vamos, vais, van) + a + infinitif.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Identifier la structure",
+        "content": "Pour le futur proche, seul le verbe « ir » se conjugue ; le second verbe reste à l’infinitif."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Conjuguer « ir » à nosotros",
+        "content": "Nosotros {{1}} a visitar Madrid."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "vamos"
+        ],
+        "hint": "1re personne du pluriel (nosotros) du verbe « ir » au présent.",
+        "explanation": "Nosotros vamos a visitar Madrid."
+      }
+    },
+    "trapReminder": "Ne jamais oublier la préposition « a » entre « ir » conjugué et l’infinitif !"
+  },
+  {
+    "id": "fade:tech:t_5e",
+    "subjectId": "tech",
+    "chapterId": "t_5e",
+    "notionId": "t.4.rappel5e_besoin",
+    "methodId": "t_5e:m0",
+    "title": "Distinguer fonction d’usage et solution technique",
+    "tier": 2,
+    "problemStatement": "Pour une gourde isotherme : « Maintenir une boisson chaude ou froide » est-ce la fonction d’usage ou une solution technique ?",
+    "workedExampleSummary": "La fonction d’usage répond à « À quoi sert l’objet pour l’utilisateur ? » (verbe à l’infinitif) ; la solution technique est une pièce concrète (ex. double paroi en inox).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Observer la formulation",
+        "content": "L’expression commence par un verbe à l’infinitif (« Maintenir ») décrivant le service rendu à l’utilisateur."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Qualifier cette fonction",
+        "content": "Il s’agit de la fonction d’{{1}} de la gourde."
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "usage"
+        ],
+        "hint": "Complète « fonction d’… » (service rendu à l’utilisateur).",
+        "explanation": "« Maintenir une boisson à température » = fonction d’usage ; « double paroi sous vide » = solution technique."
+      }
+    },
+    "trapReminder": "Ne pas répondre par le nom d’une pièce (« double paroi ») quand on demande la fonction d’usage."
   }
 ]

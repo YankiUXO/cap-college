@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { plainTitle } from '../../core/sanitize';
+import { computeExamReadiness } from '../../engines/exam-readiness';
 import { diffDaysIso, isoToday } from '../../engines/fsrs';
+import { RichText } from '../components/RichText';
 import { useApp } from '../state/AppContext';
 
 /**
@@ -24,7 +26,7 @@ export const ProgressView: React.FC = () => {
         const ch = contentIndex.getChapter(method?.chapterId || notion?.chapterId || '');
         items.push({
           id,
-          title: plainTitle(method?.ifAsked || notion?.label || ch?.title || id),
+          title: method?.ifAsked || notion?.label || ch?.title || id,
           chapterTitle: ch ? plainTitle(ch.title) : '',
           subjectId: method?.subjectId || notion?.subjectId || ch?.subjectId || 'maths',
         });
@@ -38,7 +40,7 @@ export const ProgressView: React.FC = () => {
         const ch = contentIndex.getChapter(np.chapterId);
         items.push({
           id: np.notionId,
-          title: plainTitle(notion?.label || ch?.title || np.notionId),
+          title: notion?.label || ch?.title || np.notionId,
           chapterTitle: ch ? plainTitle(ch.title) : '',
           subjectId: np.subjectId,
         });
@@ -53,13 +55,11 @@ export const ProgressView: React.FC = () => {
       .filter((e) => e && !e.archived)
       .map((ex) => {
         const days = diffDaysIso(today, ex.examDate);
-        const notions = ex.chapterIds.flatMap((id) => contentIndex.getChapter(id)?.notions ?? []);
-        const solidCount = notions.filter((nid) => (db.notions[nid]?.masteryScore ?? 0) >= 60).length;
-        const pct = notions.length > 0 ? Math.round((solidCount / notions.length) * 100) : 0;
-        return { exam: ex, days, solidCount, totalNotions: notions.length, pct };
+        const readiness = computeExamReadiness(ex, db, contentIndex);
+        return { exam: ex, days, readiness };
       })
       .sort((a, b) => a.days - b.days);
-  }, [db.exams, db.notions, contentIndex, today]);
+  }, [db, contentIndex, today]);
 
   const totalCardsCompleted = useMemo(
     () => db.sessions.reduce((sum, s) => sum + s.cards.length, 0),
@@ -120,7 +120,7 @@ export const ProgressView: React.FC = () => {
         <h2 className="text-lg font-bold m-0">Préparation aux prochains contrôles</h2>
         {examReadiness.length > 0 ? (
           <div className="space-y-3">
-            {examReadiness.map(({ exam, days, solidCount, totalNotions, pct }) => (
+            {examReadiness.map(({ exam, days, readiness }) => (
               <div
                 key={exam.id}
                 className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -133,13 +133,14 @@ export const ProgressView: React.FC = () => {
                     </span>
                   </div>
                   <div className="text-xs text-[var(--muted)]">
-                    {solidCount} notion{solidCount > 1 ? 's' : ''} solide
-                    {solidCount > 1 ? 's' : ''} sur {Math.max(1, totalNotions)} · {pct} % prêt
+                    {readiness.solidCount} notion{readiness.solidCount > 1 ? 's' : ''} solide
+                    {readiness.solidCount > 1 ? 's' : ''} sur {Math.max(1, readiness.totalNotions)} ·{' '}
+                    {readiness.percent} % prêt
                   </div>
                   <div className="w-44 h-2 rounded-full bg-[var(--surface-3)] overflow-hidden">
                     <div
                       className="h-full rounded-full bg-[var(--emerald)]"
-                      style={{ width: `${Math.max(6, pct)}%` }}
+                      style={{ width: `${readiness.percent > 0 ? Math.max(6, readiness.percent) : 0}%` }}
                     />
                   </div>
                 </div>
@@ -171,7 +172,7 @@ export const ProgressView: React.FC = () => {
                 className="flex items-center justify-between gap-3 rounded-xl bg-[var(--surface-2)] px-3.5 py-2.5 text-sm"
               >
                 <div>
-                  <span className="font-semibold text-[var(--ink)]">{item.title}</span>
+                  <RichText as="span" html={item.title} className="font-semibold text-[var(--ink)]" />
                   {item.chapterTitle && (
                     <span className="block text-xs text-[var(--muted)]">{item.chapterTitle}</span>
                   )}

@@ -806,6 +806,32 @@ function buildFrConjugationAccepted(verbObj, tenseId, personIdx, conjData) {
     }
   };
 
+  const expandFrPronouns = (rawPron) => {
+    if (!rawPron) return [];
+    const results = [rawPron];
+    const subjMatch = /^(que\s+|qu')(.+)$/i.exec(rawPron);
+    if (subjMatch) {
+      const prefix = subjMatch[1];
+      const body = subjMatch[2];
+      if (body.includes('/')) {
+        for (const p of body.split('/')) {
+          const clean = p.trim();
+          if (!clean) continue;
+          const startsVowel = /^[aeiouhàâéèêëîïôùûüœ]/i.test(clean);
+          results.push(startsVowel ? `qu'${clean}` : `que ${clean}`);
+        }
+      }
+      return results;
+    }
+    if (rawPron.includes('/')) {
+      for (const p of rawPron.split('/')) {
+        const clean = p.trim();
+        if (clean) results.push(clean);
+      }
+    }
+    return results;
+  };
+
   for (const f of baseForms) {
     add(f);
     if (tenseId === 'imperatif') {
@@ -813,13 +839,13 @@ function buildFrConjugationAccepted(verbObj, tenseId, personIdx, conjData) {
       continue;
     }
     const pron = frPronoun(personIdx, f, verbObj, null);
-    if (pron) {
-      add(pron.endsWith("'") ? `${pron}${f}` : `${pron} ${f}`);
+    for (const p of expandFrPronouns(pron)) {
+      add(p.endsWith("'") ? `${p}${f}` : `${p} ${f}`);
     }
     if (tenseId === 'subjonctif') {
       const subjPron = frPronoun(personIdx, f, verbObj, 'subjonctif');
-      if (subjPron) {
-        add(subjPron.endsWith("'") ? `${subjPron}${f}` : `${subjPron} ${f}`);
+      for (const sp of expandFrPronouns(subjPron)) {
+        add(sp.endsWith("'") ? `${sp}${f}` : `${sp} ${f}`);
       }
     }
   }
@@ -847,8 +873,12 @@ function buildEsConjugationAccepted(verbObj, tenseId, personIdx, conjData) {
         add(f.slice(3).trim());
       }
     } else if (personIdx >= 0 && personIdx < ES_PRONOUNS.length) {
-      const pron = ES_PRONOUNS[personIdx].split('/')[0];
-      add(`${pron} ${f}`);
+      const rawPron = ES_PRONOUNS[personIdx];
+      add(`${rawPron} ${f}`);
+      for (const p of rawPron.split('/')) {
+        const clean = p.trim();
+        if (clean) add(`${clean} ${f}`);
+      }
     }
   }
   return out;
@@ -1803,14 +1833,17 @@ function buildAudioDictationDrill(
   const speechLang = langNorm === 'en' ? 'en-GB' : 'es-ES';
   const langLabel = langNorm === 'en' ? 'anglais' : 'espagnol';
   const todayStr = resolveTodayKey(opts.today);
+  const levelFilter = opts.level ?? 'all';
 
   const buildVocabItems = (limit) => {
     const vocabSrs = resolveVocabDataset(langData);
     const words = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
     const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
-    const filtered = themeId
-      ? words.filter((w) => normalizeText(w.theme) === normalizeText(themeId))
-      : words;
+    const filtered = words.filter((w) => {
+      if (!matchesLevelFilter(w.level, levelFilter)) return false;
+      if (themeId && normalizeText(w.theme) !== normalizeText(themeId)) return false;
+      return true;
+    });
     const srsMap = isPlainObject(db?.langSRS?.vocab?.[langNorm]) ? db.langSRS.vocab[langNorm] : {};
     const picked = selectBySrsPriority(filtered, srsMap, limit, rand, todayStr, (w) => w.id);
     return picked.map((w) => {
@@ -1840,7 +1873,7 @@ function buildAudioDictationDrill(
   const buildIrregularItems = (limit) => {
     if (langNorm !== 'en') return [];
     const verbs = getIrregularVerbs(
-      { family: opts.family ?? 'all', today: todayStr },
+      { family: opts.family ?? 'all', level: levelFilter, today: todayStr },
       db,
       langData
     );
@@ -1876,7 +1909,15 @@ function buildAudioDictationDrill(
   const buildSentenceItems = (limit) => {
     const vocabSrs = resolveVocabDataset(langData);
     const words = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
-    const withEx = words.filter((w) => isPlainObject(w) && typeof w.example === 'string' && w.example.trim());
+    const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
+    const withEx = words.filter(
+      (w) =>
+        isPlainObject(w) &&
+        typeof w.example === 'string' &&
+        w.example.trim() &&
+        matchesLevelFilter(w.level, levelFilter) &&
+        (!themeId || normalizeText(w.theme) === normalizeText(themeId))
+    );
     const picked = shuffle(withEx, rand).slice(0, limit);
     return picked.map((w) => ({
       id: `dict_${langNorm}_sentences_${w.id}`,

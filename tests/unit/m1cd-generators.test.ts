@@ -10,13 +10,19 @@ import {
   conjugateEs,
 } from '../../src/engines/generators';
 import {
-  buildIrregularDrill,
-  buildGrammarDrill,
+  buildAudioDictationDrill,
   buildConjugationDrill,
-  getVocabDrill,
-  getFalseFriendsDrill,
   buildConnectorsDrill,
+  buildGrammarDrill,
+  buildIrregularDrill,
+  buildValeursDesTempsDrill,
+  countWords,
+  evaluateWordCountStatus,
   getAudioComprehensionDrills,
+  getConnectors,
+  getFalseFriendsDrill,
+  getGrammarRules,
+  getVocabDrill,
   getWritingPrompts,
 } from '../../src/engines/language-ateliers.js';
 
@@ -69,13 +75,22 @@ describe('M1c/d — 69 Procedural Generators, Conjugators & 6 Language Ateliers'
   });
 
   it('builds drills across all 6 language workshops', () => {
-    expect(buildIrregularDrill({}, { count: 5 }).length).toBeGreaterThan(0);
-    expect(buildGrammarDrill({ lang: 'en', count: 5 }).length).toBeGreaterThan(0);
+    expect(buildIrregularDrill({ count: 5 })).toHaveLength(5);
+    const enGrammar = buildGrammarDrill('en', 'all', 5);
+    expect(enGrammar).toHaveLength(5);
+    expect(enGrammar.every((item) => item.lang === 'en')).toBe(true);
     expect(buildConjugationDrill('fr', { count: 5 }).length).toBeGreaterThan(0);
+    expect(buildValeursDesTempsDrill({ count: 5, level: '4e' })).toHaveLength(5);
     expect(getVocabDrill('en', { count: 5 }).length).toBeGreaterThan(0);
     expect(getFalseFriendsDrill('en', 5).length).toBeGreaterThan(0);
+    expect(getConnectors('fr')).toHaveLength(38);
     expect(buildConnectorsDrill('fr', 5).length).toBeGreaterThan(0);
+    expect(getGrammarRules('en', '4e')).toHaveLength(5);
     expect(getAudioComprehensionDrills('en').length).toBeGreaterThan(0);
+    const enDict4e = buildAudioDictationDrill('en', { count: 5, level: '4e' });
+    expect(enDict4e.length).toBeGreaterThan(0);
+    expect(enDict4e.every((item) => item.level === '4e')).toBe(true);
     expect(getWritingPrompts('fr').length).toBeGreaterThan(0);
+    expect(evaluateWordCountStatus(countWords("C'est un paragraphe de test."), 3, 10).status).toBe('ok');
   });
 });

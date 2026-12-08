@@ -2,6 +2,11 @@ import type {
   CalibrationRecord,
   ExamPlan,
   FsrsCardState,
+  LangConjStat,
+  LangGrammarStat,
+  LangSRSState,
+  LangSrsCard,
+  LangStatsState,
   NotionProgress,
   SessionRecord,
   StreakState,
@@ -38,6 +43,8 @@ export interface AppDatabase {
   calibrations: CalibrationRecord[];
   packs: UserClassPack[];
   controleBlancResults: ControleBlancResult[];
+  langSRS: LangSRSState;
+  langStats: LangStatsState;
 }
 
 export interface ControleBlancResult {
@@ -56,6 +63,151 @@ export interface ControleBlancResult {
 function makeDeviceId(): string {
   const rand = Math.random().toString(36).slice(2, 10);
   return `dev_${Date.now().toString(36)}_${rand}`;
+}
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const ISO_DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
+function parseStrictFiniteNumber(value: unknown): number | null {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const n = Number(trimmed);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+function normalizeNonNegInt(value: unknown): number {
+  const n = parseStrictFiniteNumber(value);
+  if (n === null) return 0;
+  return Math.max(0, Math.trunc(n));
+}
+
+function normalizeIsoDay(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  const match = ISO_DAY_RE.exec(trimmed);
+  if (!match) return '';
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  if (y < 1970 || m < 1 || m > 12 || d < 1 || d > 31) return '';
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (
+    dt.getUTCFullYear() !== y ||
+    dt.getUTCMonth() !== m - 1 ||
+    dt.getUTCDate() !== d
+  ) {
+    return '';
+  }
+  return trimmed;
+}
+
+function normalizeLangSrsCard(raw: unknown): LangSrsCard | null {
+  if (!isPlainRecord(raw)) return null;
+  const rawBox = raw['box'] ?? raw['srsBox'];
+  const parsedBox = parseStrictFiniteNumber(rawBox);
+  const box = parsedBox !== null ? Math.max(1, Math.min(5, Math.trunc(parsedBox))) : 1;
+  return {
+    box,
+    nextReview: normalizeIsoDay(raw['nextReview']),
+    ok: normalizeNonNegInt(raw['ok']),
+    ko: normalizeNonNegInt(raw['ko']),
+    lastReview: normalizeIsoDay(raw['lastReview']),
+  };
+}
+
+function normalizeLangGrammarStat(raw: unknown): LangGrammarStat | null {
+  if (!isPlainRecord(raw)) return null;
+  const ok = normalizeNonNegInt(raw['ok']);
+  const ko = normalizeNonNegInt(raw['ko']);
+  const total = ok + ko;
+  let score = 0;
+  if (total > 0) {
+    score = Math.round((ok / total) * 100);
+  } else {
+    const parsedScore = parseStrictFiniteNumber(raw['score']);
+    if (parsedScore !== null) {
+      score = Math.max(0, Math.min(100, Math.round(parsedScore)));
+    }
+  }
+  return { ok, ko, score };
+}
+
+function normalizeLangConjStat(raw: unknown): LangConjStat | null {
+  if (!isPlainRecord(raw)) return null;
+  const ok = normalizeNonNegInt(raw['ok']);
+  const ko = normalizeNonNegInt(raw['ko']);
+  const lastKo = normalizeIsoDay(raw['lastKo']);
+  return lastKo ? { ok, ko, lastKo } : { ok, ko };
+}
+
+function normalizeRecord<T>(
+  raw: unknown,
+  normalizeItem: (value: unknown) => T | null,
+): Record<string, T> {
+  const out: Record<string, T> = {};
+  if (!isPlainRecord(raw)) return out;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!key || FORBIDDEN_KEYS.has(key)) continue;
+    const normalized = normalizeItem(value);
+    if (normalized !== null) {
+      out[key] = normalized;
+    }
+  }
+  return out;
+}
+
+export function createEmptyLangSRS(): LangSRSState {
+  return {
+    enIrr: {},
+    vocab: {
+      en: {},
+      es: {},
+    },
+    grammar: {},
+  };
+}
+
+export function createEmptyLangStats(): LangStatsState {
+  return {
+    conj: {
+      fr: {},
+      es: {},
+    },
+  };
+}
+
+export function normalizeLangSRS(raw: unknown): LangSRSState {
+  if (!isPlainRecord(raw)) return createEmptyLangSRS();
+  const rawVocab = isPlainRecord(raw['vocab']) ? raw['vocab'] : undefined;
+  return {
+    enIrr: normalizeRecord(raw['enIrr'], normalizeLangSrsCard),
+    vocab: {
+      en: normalizeRecord(rawVocab?.['en'], normalizeLangSrsCard),
+      es: normalizeRecord(rawVocab?.['es'], normalizeLangSrsCard),
+    },
+    grammar: normalizeRecord(raw['grammar'], normalizeLangGrammarStat),
+  };
+}
+
+export function normalizeLangStats(raw: unknown): LangStatsState {
+  if (!isPlainRecord(raw)) return createEmptyLangStats();
+  const rawConj = isPlainRecord(raw['conj']) ? raw['conj'] : undefined;
+  return {
+    conj: {
+      fr: normalizeRecord(rawConj?.['fr'], normalizeLangConjStat),
+      es: normalizeRecord(rawConj?.['es'], normalizeLangConjStat),
+    },
+  };
 }
 
 export function createEmptyDatabase(now = Date.now()): AppDatabase {
@@ -89,6 +241,8 @@ export function createEmptyDatabase(now = Date.now()): AppDatabase {
     calibrations: [],
     packs: [],
     controleBlancResults: [],
+    langSRS: createEmptyLangSRS(),
+    langStats: createEmptyLangStats(),
   };
 }
 
@@ -206,6 +360,12 @@ export async function loadDatabase(): Promise<AppDatabase> {
     if (Array.isArray(metaMap.get('controleBlancResults'))) {
       base.controleBlancResults = metaMap.get('controleBlancResults') as ControleBlancResult[];
     }
+    if (metaMap.has('langSRS')) {
+      base.langSRS = normalizeLangSRS(metaMap.get('langSRS'));
+    }
+    if (metaMap.has('langStats')) {
+      base.langStats = normalizeLangStats(metaMap.get('langStats'));
+    }
 
     const storedSettings = settingsMap.get('userSettings');
     if (storedSettings && typeof storedSettings === 'object') {
@@ -255,7 +415,13 @@ export async function loadDatabase(): Promise<AppDatabase> {
 }
 
 export async function saveDatabase(data: AppDatabase): Promise<void> {
-  memoryFallbackDb = structuredClone(data);
+  const normalizedLangSRS = normalizeLangSRS(data.langSRS);
+  const normalizedLangStats = normalizeLangStats(data.langStats);
+  memoryFallbackDb = structuredClone({
+    ...data,
+    langSRS: normalizedLangSRS,
+    langStats: normalizedLangStats,
+  });
   if (!hasIndexedDb()) {
     return;
   }
@@ -270,6 +436,8 @@ export async function saveDatabase(data: AppDatabase): Promise<void> {
         { key: 'profile', value: data.profile },
         { key: 'streak', value: data.streak },
         { key: 'controleBlancResults', value: data.controleBlancResults || [] },
+        { key: 'langSRS', value: normalizedLangSRS },
+        { key: 'langStats', value: normalizedLangStats },
       ]);
       replaceStoreEntries(tx, 'settings', [{ key: 'userSettings', value: data.settings }]);
       replaceStoreEntries(
@@ -341,5 +509,7 @@ export function dbToSyncPayload(db: AppDatabase, now = Date.now()): SyncPayload 
     calibrations: structuredClone(db.calibrations),
     streak: structuredClone(db.streak),
     packs: structuredClone(db.packs),
+    langSRS: structuredClone(normalizeLangSRS(db.langSRS)),
+    langStats: structuredClone(normalizeLangStats(db.langStats)),
   };
 }

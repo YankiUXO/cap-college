@@ -2,6 +2,11 @@ import type {
   CalibrationRecord,
   ExamPlan,
   FsrsCardState,
+  LangConjStat,
+  LangGrammarStat,
+  LangSRSState,
+  LangSrsCard,
+  LangStatsState,
   NotionProgress,
   SessionRecord,
   StreakState,
@@ -9,7 +14,12 @@ import type {
   UserClassPack,
 } from '../core/types';
 import type { AppDatabase } from './db';
-import { createEmptyDatabase, dbToSyncPayload } from './db';
+import {
+  createEmptyDatabase,
+  dbToSyncPayload,
+  normalizeLangSRS,
+  normalizeLangStats,
+} from './db';
 
 export const SYNC_PREFIX = 'CAP4E1:';
 
@@ -118,7 +128,7 @@ export function validateSyncPayload(raw: unknown): SyncPayload {
     throw new SyncDecodeError(`Version de sauvegarde non supportée (${String(clean['version'])}).`);
   }
   const empty = createEmptyDatabase();
-  return {
+  const payload: SyncPayload = {
     version: 1,
     exportedAt: typeof clean['exportedAt'] === 'number' ? clean['exportedAt'] : Date.now(),
     deviceId: typeof clean['deviceId'] === 'string' && clean['deviceId'] ? clean['deviceId'] : empty.deviceId,
@@ -157,6 +167,15 @@ export function validateSyncPayload(raw: unknown): SyncPayload {
         : empty.streak,
     packs: Array.isArray(clean['packs']) ? (clean['packs'] as UserClassPack[]) : [],
   };
+
+  if (clean['langSRS'] !== undefined) {
+    payload.langSRS = normalizeLangSRS(clean['langSRS']);
+  }
+  if (clean['langStats'] !== undefined) {
+    payload.langStats = normalizeLangStats(clean['langStats']);
+  }
+
+  return payload;
 }
 
 // ---------------------------------------------------------------------------
@@ -212,6 +231,88 @@ function mergeStreak(a: StreakState, b: StreakState): StreakState {
     graceDaysUsedThisWeek: newer.graceDaysUsedThisWeek,
     graceWeekStart: newer.graceWeekStart,
     updatedAt: Math.max(a.updatedAt, b.updatedAt),
+  };
+}
+
+function mergeLangSrsCard(a: LangSrsCard, b: LangSrsCard): LangSrsCard {
+  const aLast = a.lastReview || '';
+  const bLast = b.lastReview || '';
+  let winner: LangSrsCard;
+  if (aLast !== bLast) {
+    winner = aLast > bLast ? a : b;
+  } else if (a.box !== b.box) {
+    winner = a.box > b.box ? a : b;
+  } else {
+    winner = (a.nextReview || '') >= (b.nextReview || '') ? a : b;
+  }
+  return {
+    box: winner.box,
+    nextReview: winner.nextReview,
+    ok: Math.max(a.ok, b.ok),
+    ko: Math.max(a.ko, b.ko),
+    lastReview: aLast >= bLast ? a.lastReview : b.lastReview,
+  };
+}
+
+function mergeLangGrammarStat(a: LangGrammarStat, b: LangGrammarStat): LangGrammarStat {
+  const ok = Math.max(a.ok, b.ok);
+  const ko = Math.max(a.ko, b.ko);
+  const total = ok + ko;
+  const score = total > 0 ? Math.round((ok / total) * 100) : Math.max(a.score, b.score);
+  return { ok, ko, score };
+}
+
+function mergeLangConjStat(a: LangConjStat, b: LangConjStat): LangConjStat {
+  const ok = Math.max(a.ok, b.ok);
+  const ko = Math.max(a.ko, b.ko);
+  const aLast = a.lastKo || '';
+  const bLast = b.lastKo || '';
+  const lastKo = aLast >= bLast ? a.lastKo : b.lastKo;
+  return lastKo ? { ok, ko, lastKo } : { ok, ko };
+}
+
+function mergeRecord<T>(
+  localMap: Record<string, T>,
+  remoteMap: Record<string, T>,
+  mergeFn: (a: T, b: T) => T,
+): Record<string, T> {
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(localMap)) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    out[k] = structuredClone(v);
+  }
+  for (const [k, v] of Object.entries(remoteMap)) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    if (Object.hasOwn(out, k)) {
+      out[k] = mergeFn(out[k]!, v);
+    } else {
+      out[k] = structuredClone(v);
+    }
+  }
+  return out;
+}
+
+function mergeLangSRS(local?: LangSRSState, remote?: LangSRSState): LangSRSState {
+  const a = normalizeLangSRS(local);
+  const b = normalizeLangSRS(remote);
+  return {
+    enIrr: mergeRecord(a.enIrr, b.enIrr, mergeLangSrsCard),
+    vocab: {
+      en: mergeRecord(a.vocab.en, b.vocab.en, mergeLangSrsCard),
+      es: mergeRecord(a.vocab.es, b.vocab.es, mergeLangSrsCard),
+    },
+    grammar: mergeRecord(a.grammar, b.grammar, mergeLangGrammarStat),
+  };
+}
+
+function mergeLangStats(local?: LangStatsState, remote?: LangStatsState): LangStatsState {
+  const a = normalizeLangStats(local);
+  const b = normalizeLangStats(remote);
+  return {
+    conj: {
+      fr: mergeRecord(a.conj.fr, b.conj.fr, mergeLangConjStat),
+      es: mergeRecord(a.conj.es, b.conj.es, mergeLangConjStat),
+    },
   };
 }
 
@@ -285,6 +386,8 @@ export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): Sync
     calibrations,
     streak: mergeStreak(local.streak, remote.streak),
     packs: [...packMap.values()],
+    langSRS: mergeLangSRS(local.langSRS, remote.langSRS),
+    langStats: mergeLangStats(local.langStats, remote.langStats),
   };
 }
 
@@ -301,6 +404,8 @@ export function applySyncPayloadToDb(db: AppDatabase, remote: SyncPayload): AppD
     calibrations: merged.calibrations,
     streak: merged.streak,
     packs: merged.packs,
+    langSRS: merged.langSRS ?? normalizeLangSRS(db.langSRS),
+    langStats: merged.langStats ?? normalizeLangStats(db.langStats),
   };
 }
 

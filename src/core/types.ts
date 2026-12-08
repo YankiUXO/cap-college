@@ -66,11 +66,14 @@ export interface CanonicalQuestion {
   choices?: string[];
   text?: string; // cloze narrative containing {{1}}..{{n}}
   gaps?: Record<string, ClozeGapSpec>;
+  wordBank?: string[];
   rubric?: EssayRubricItem[];
   model?: string;
   source?: Record<string, unknown>;
   analysis?: string[];
   errors?: string[];
+  minWords?: number;
+  maxWords?: number;
   fig?: SvgAstNode;
   inlineFigs?: Record<string, SvgAstNode>;
   audio?: QuestionAudioSpec;
@@ -86,11 +89,17 @@ export interface CanonicalQuestion {
   points?: number;
 }
 
+export interface ClozeQuestion extends CanonicalQuestion {
+  type: 'cloze';
+  wordBank?: string[];
+}
+
 export interface MethodItem {
   id: string; // `${chapterId}:m${index}`
   chapterId: string;
   subjectId: SubjectId;
   notionId?: string;
+  workedExampleId?: string;
   ifAsked: string;
   method: string;
   trap: string;
@@ -809,6 +818,42 @@ export interface UserClassPack {
   updatedAt: number;
 }
 
+export interface LangSrsCard {
+  box: number; // Leitner box 1..5
+  nextReview: string; // ISO YYYY-MM-DD (or '' if unset/due)
+  ok: number;
+  ko: number;
+  lastReview: string; // ISO YYYY-MM-DD (or '' if unset)
+}
+
+export interface LangGrammarStat {
+  ok: number;
+  ko: number;
+  score: number; // 0..100
+}
+
+export interface LangConjStat {
+  ok: number;
+  ko: number;
+  lastKo?: string; // ISO YYYY-MM-DD
+}
+
+export interface LangSRSState {
+  enIrr: Record<string, LangSrsCard>;
+  vocab: {
+    en: Record<string, LangSrsCard>;
+    es: Record<string, LangSrsCard>;
+  };
+  grammar: Record<string, LangGrammarStat>;
+}
+
+export interface LangStatsState {
+  conj: {
+    fr: Record<string, LangConjStat>;
+    es: Record<string, LangConjStat>;
+  };
+}
+
 export interface SyncPayload {
   version: 1;
   exportedAt: number;
@@ -822,6 +867,8 @@ export interface SyncPayload {
   calibrations: CalibrationRecord[];
   streak: StreakState;
   packs: UserClassPack[];
+  langSRS?: LangSRSState;
+  langStats?: LangStatsState;
 }
 
 export interface SocraticPromptContext {
@@ -834,6 +881,32 @@ export interface SocraticPromptContext {
   commonTrap?: string;
   studentQuestion: string;
   studentAttempt?: string;
+}
+
+export interface BlockerPrereq {
+  id: string;
+  label: string;
+  chapterId: string;
+  subjectId: SubjectId;
+}
+
+export interface BlockerResult {
+  id: string;
+  subjectId: SubjectId;
+  subjectName: string;
+  chapterId: string;
+  chapterTitle: string;
+  notionId: string;
+  method?: MethodItem;
+  ifAsked: string;
+  methodText: string;
+  trapText: string;
+  workedExampleHtml?: string;
+  workedExampleInlineFigs?: Record<string, SvgAstNode>;
+  prereqs: BlockerPrereq[];
+  prereqLabels: string[];
+  score: number;
+  socraticContext: SocraticPromptContext;
 }
 
 export interface ExamReadinessSummary {

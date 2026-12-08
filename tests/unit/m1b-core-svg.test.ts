@@ -947,9 +947,9 @@ describe('src/core/content-index.ts — 323-node DAG, search & prototype-safe pa
     expect(getMethod('m_pyth:m0')?.chapterId).toBe('m_pyth');
     expect(getRules()).toHaveLength(262);
 
-    expect(getFadingCards()).toHaveLength(24);
+    expect(getFadingCards()).toHaveLength(65);
     expect(getFadingCard(getFadingCards()[0]!.id)).not.toBeNull();
-    expect(getPaperPencilCards()).toHaveLength(18);
+    expect(getPaperPencilCards()).toHaveLength(65);
     expect(getPaperPencilCard(getPaperPencilCards()[0]!.id)).not.toBeNull();
 
     expect(getLanguageData().enIrregularVerbs.verbs).toHaveLength(115);
@@ -1201,17 +1201,17 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     );
     expect(gradeQuestion(orderQ, orderQ._o).status).toBe('good');
 
-    // 8. cloze — BOTH real 4e Record gaps (38 gaps!) AND legacy V9 Array gaps
+    // 8. cloze — BOTH real 4e Record gaps (6 standalone gaps with wordBank) AND legacy V9 Array gaps
     const realCloze = collectAll4eQuestions().find((q) => q.type === 'cloze');
     expect(realCloze).toBeDefined();
-    expect(questionPoints(realCloze)).toBe(38);
+    expect(questionPoints(realCloze)).toBe(6);
     const allCorrectAnswers: Record<string, string> = {};
     for (const [gid, spec] of Object.entries(realCloze!.gaps!)) {
       allCorrectAnswers[gid] = Array.isArray(spec.answer) ? spec.answer[0]! : spec.answer;
     }
     const clozeFull = gradeQuestion(realCloze!, allCorrectAnswers);
     expect(clozeFull.correct).toBe(true);
-    expect(clozeFull.cloze?.correctCount).toBe(38);
+    expect(clozeFull.cloze?.correctCount).toBe(6);
 
     const legacyArrayCloze = {
       t: 'cloze',
@@ -1540,9 +1540,9 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     expect(gradeQuestion(esPorPara, 0).misconceptionCode).toBeUndefined();
   });
 
-  it('NEVER attaches a diagnostic when a student answers correctly across all 1,234 4e questions', () => {
+  it('NEVER attaches a diagnostic when a student answers correctly across all 1,323 4e questions', () => {
     const allQuestions = collectAll4eQuestions();
-    expect(allQuestions).toHaveLength(1234);
+    expect(allQuestions).toHaveLength(1323);
 
     for (const q of allQuestions) {
       let correctAns: unknown = q.answer;

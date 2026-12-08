@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { plainTitle } from '../../core/sanitize';
+import { computeExamReadiness } from '../../engines/exam-readiness';
 import { diffDaysIso, isoToday } from '../../engines/fsrs';
 import { useApp } from '../state/AppContext';
 import { BlockerDrawer } from './BlockerDrawer';
@@ -24,6 +25,7 @@ export const HomeView: React.FC = () => {
     launchDailySession,
     toggleNotebook,
     deleteExam,
+    navigate,
   } = useApp();
 
   const [examModalOpen, setExamModalOpen] = useState(false);
@@ -42,17 +44,14 @@ export const HomeView: React.FC = () => {
           .filter((c): c is NonNullable<typeof c> => Boolean(c))
           .map((c) => plainTitle(c.title));
 
-        // Readiness calculation (concrete %, strictly zero /20)
-        const notions = ex.chapterIds.flatMap((id) => contentIndex.getChapter(id)?.notions ?? []);
-        const seenCount = notions.filter((nid) => db.notions[nid]?.seen).length;
-        const readinessPct =
-          notions.length > 0 ? Math.round((seenCount / notions.length) * 100) : 0;
+        // Unified readiness calculation (concrete %, strictly zero /20)
+        const readiness = computeExamReadiness(ex, db, contentIndex);
 
-        return { exam: ex, days, chapterTitles, readinessPct };
+        return { exam: ex, days, chapterTitles, readiness };
       })
       .filter((x) => x.days >= -1)
       .sort((a, b) => a.days - b.days);
-  }, [db.exams, db.notions, contentIndex, today]);
+  }, [db, contentIndex, today]);
 
   const subjectTags = previewSession.subjectsIncluded
     .map((sid) => SUBJECT_SHORT[sid] ?? sid)
@@ -123,7 +122,7 @@ export const HomeView: React.FC = () => {
           <span aria-hidden="true">→</span>
         </button>
 
-        {/* Two sober direct shortcuts */}
+        {/* Direct shortcuts (2x2 calm launchpad grid, zero /20) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button
             type="button"
@@ -151,7 +150,37 @@ export const HomeView: React.FC = () => {
             </span>
             <div>
               <div className="font-bold text-sm text-[var(--ink)]">Je bloque sur un devoir</div>
-              <div className="text-xs text-[var(--muted)]">Méthode express + exemple en 30 s</div>
+              <div className="text-xs text-[var(--muted)]">{'Méthode express + exemple en 30\u00A0s'}</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-testid="home-open-langues"
+            onClick={() => navigate('#/langues')}
+            className="cap-card p-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer flex items-center gap-3"
+          >
+            <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-lg shrink-0">
+              🎧
+            </span>
+            <div>
+              <div className="font-bold text-sm text-[var(--ink)]">Ateliers Langues</div>
+              <div className="text-xs text-[var(--muted)]">FR / EN / ES · Verbes, grammaire &amp; audio</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-testid="home-open-controle-blanc"
+            onClick={() => navigate('#/controle-blanc')}
+            className="cap-card p-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer flex items-center gap-3"
+          >
+            <span className="w-10 h-10 rounded-xl bg-[var(--emerald-soft)] text-[var(--emerald)] flex items-center justify-center text-lg shrink-0">
+              📝
+            </span>
+            <div>
+              <div className="font-bold text-sm text-[var(--ink)]">Contrôle blanc</div>
+              <div className="text-xs text-[var(--muted)]">Sujets de 4e pour s&apos;entraîner en conditions réelles</div>
             </div>
           </button>
         </div>
@@ -175,7 +204,7 @@ export const HomeView: React.FC = () => {
         )}
 
         <ul className="list-none p-0 m-0 space-y-2.5">
-          {upcomingExams.map(({ exam, days, chapterTitles, readinessPct }) => (
+          {upcomingExams.map(({ exam, days, chapterTitles, readiness }) => (
             <li
               key={exam.id}
               className="cap-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -196,11 +225,11 @@ export const HomeView: React.FC = () => {
                   <div className="w-28 h-2 rounded-full bg-[var(--surface-2)] overflow-hidden">
                     <div
                       className="h-full rounded-full bg-[var(--emerald)] transition-all"
-                      style={{ width: `${Math.max(8, readinessPct)}%` }}
+                      style={{ width: `${readiness.percent > 0 ? Math.max(8, readiness.percent) : 0}%` }}
                     />
                   </div>
                   <span className="text-xs font-semibold text-[var(--ink-soft)]">
-                    Préparation : {readinessPct} %
+                    Préparation : {readiness.percent} %
                   </span>
                 </div>
               </div>

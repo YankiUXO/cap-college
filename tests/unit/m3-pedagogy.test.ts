@@ -144,12 +144,34 @@ describe('M3 — Invisible Pedagogical Engines (FSRS, Card Flow, Orchestrator, B
       updatedAt: 2000,
     };
 
-    const digest = computeParentDigest(db, index, '2026-12-06');
-    expect(digest.overconfidenceAlerts).toHaveLength(1);
-    expect(digest.humanHelpPoints.length).toBeGreaterThan(0);
-    expect(digest.estimatedScore20).not.toBeNull();
+    const digestEarly = computeParentDigest(db, index, '2026-12-06');
+    expect(digestEarly.overconfidenceAlerts).toHaveLength(1);
+    expect(digestEarly.humanHelpPoints.length).toBeGreaterThan(0);
+    expect(digestEarly.estimatedScore20).toBeNull();
+    expect(digestEarly.gradedAttempts).toBe(3);
+    expect(digestEarly.sampleCount).toBe(3);
+    expect(digestEarly.accuracyPercent).toBe(67);
 
-    const html = renderParentPrintableHtml(digest, 'Léo');
+    const earlyHtml = renderParentPrintableHtml(digestEarly, 'Léo');
+    expect(earlyHtml).toContain('Bilan Parents — Cap 4e');
+    expect(earlyHtml).toContain('En calibrage (3/10)');
+    expect(earlyHtml).not.toContain('/ 20');
+    expect(earlyHtml).not.toMatch(/https?:\/\//i);
+
+    // Reach minimum calibration threshold (>= 10 graded attempts) -> calibrated /20 score
+    db.notions['m.4.pyth_hyp'] = {
+      ...db.notions['m.4.pyth_hyp']!,
+      attempts: 10,
+      correct: 8,
+      masteryScore: 76,
+    };
+
+    const digestCalibrated = computeParentDigest(db, index, '2026-12-06');
+    expect(digestCalibrated.overconfidenceAlerts).toHaveLength(1);
+    expect(digestCalibrated.humanHelpPoints.length).toBeGreaterThan(0);
+    expect(digestCalibrated.estimatedScore20).toBe(16);
+
+    const html = renderParentPrintableHtml(digestCalibrated, 'Léo');
     expect(html).toContain('Bilan Parents — Cap 4e');
     expect(html).toContain('/ 20');
     expect(html).not.toMatch(/https?:\/\//i);

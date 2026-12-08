@@ -8,7 +8,31 @@ import type {
 } from '../core/types';
 import { escapeHtml, plainTitle } from '../core/sanitize';
 import type { AppDatabase } from '../storage/db';
+import { collectExamNotionIds, computeExamReadiness } from './exam-readiness';
 import { diffDaysIso, isoToday } from './fsrs';
+
+export const MIN_ESTIMATE_ATTEMPTS = 10;
+
+export interface CalibratedParentDigest extends ParentDigest {
+  /** Total graded exercise attempts summed across db.notions. */
+  gradedAttempts: number;
+  /** Alias of gradedAttempts for sample-threshold consumers. */
+  sampleCount: number;
+  /** Minimum graded attempts required to calibrate /20 without a Contrôle Blanc. */
+  minAttemptsRequired: number;
+  /** Alias of minAttemptsRequired. */
+  minSampleThreshold: number;
+  /** Count of valid recorded Contrôle Blanc results. */
+  controleBlancCount: number;
+  /** Independent exercise accuracy rate (0..100) when gradedAttempts > 0, else null. */
+  accuracyPercent: number | null;
+  /** Independent 4e curriculum coverage percentage (0..100). */
+  coveragePercent: number;
+  /** Count of seen 4e curriculum notions. */
+  seenNotionsCount: number;
+  /** Total count of unique 4e curriculum notions. */
+  totalNotionsCount: number;
+}
 
 const SUBJECT_NAMES: Readonly<Record<SubjectId, string>> = {
   maths: 'Mathématiques',
@@ -30,7 +54,7 @@ export function computeParentDigest(
   db: AppDatabase,
   index: ContentIndex,
   todayIso = isoToday(),
-): ParentDigest {
+): CalibratedParentDigest {
   const recentSessions = db.sessions.filter((s) => {
     const d = diffDaysIso(s.date, todayIso);
     return d >= 0 && d < 7 && s.cards.length > 0;
@@ -45,34 +69,38 @@ export function computeParentDigest(
   );
   const weeklyMinutes = Math.round(totalSec / 60);
 
-  // 1. Exam readiness for upcoming exams
+  // 1. Exam readiness for upcoming exams (unified with HomeView & ProgressView)
   const examReadiness: ExamReadinessSummary[] = Object.values(db.exams)
     .filter((ex) => ex && !ex.archived)
     .map((ex) => {
       const daysRemaining = diffDaysIso(todayIso, ex.examDate);
-      const chIds = ex.chapterIds.length > 0 ? ex.chapterIds : [];
+      const readiness = computeExamReadiness(ex, db, index);
+      const chIds = [...new Set((ex.chapterIds || []).filter((id) => typeof id === 'string' && id.length > 0))];
       let coveredChapters = 0;
-      let totalMastery = 0;
       const weakChapterIds: string[] = [];
 
       for (const chId of chIds) {
-        const ch = index.getChapter(chId);
-        const notionIds = ch ? ch.notions : [];
-        const scores = notionIds
-          .map((nid) => db.notions[nid])
-          .filter((np): np is NonNullable<typeof np> => Boolean(np && np.seen));
-        if (scores.length > 0) {
+        const notionIds = collectExamNotionIds([chId], index);
+        let seenInChapter = 0;
+        let masterySum = 0;
+
+        for (const nid of notionIds) {
+          const np = db.notions[nid];
+          if (np?.seen) {
+            seenInChapter += 1;
+            const m = Number.isFinite(np.masteryScore) ? Math.max(0, Math.min(100, np.masteryScore)) : 0;
+            masterySum += m;
+          }
+        }
+
+        if (seenInChapter > 0) {
           coveredChapters += 1;
-          const avg = scores.reduce((a, b) => a + b.masteryScore, 0) / scores.length;
-          totalMastery += avg;
-          if (avg < 65) weakChapterIds.push(chId);
+          const chapterAvg = notionIds.length > 0 ? masterySum / notionIds.length : 0;
+          if (chapterAvg < 65) weakChapterIds.push(chId);
         } else {
           weakChapterIds.push(chId);
         }
       }
-
-      const readinessPct =
-        chIds.length > 0 ? Math.round(totalMastery / chIds.length) : 0;
 
       return {
         examId: ex.id,
@@ -80,7 +108,7 @@ export function computeParentDigest(
         subjectId: ex.subjectId,
         examDate: ex.examDate,
         daysRemaining,
-        readinessPct: Math.max(0, Math.min(100, readinessPct)),
+        readinessPct: readiness.percent,
         coveredChapters,
         totalChapters: chIds.length,
         weakChapterIds,
@@ -157,27 +185,63 @@ export function computeParentDigest(
     .sort((a, b) => b.priority - a.priority)
     .slice(0, 3);
 
-  // 4. Parent-only /20 estimation combining observed notion mastery & voluntary Contrôle Blanc results
-  const seenNotions = Object.values(db.notions).filter((n) => n.seen && n.attempts > 0);
-  const cbResults = db.controleBlancResults || [];
+  // 4. Independent Accuracy Rate & Programme Coverage
+  let totalAttempts = 0;
+  let totalCorrect = 0;
+  for (const np of Object.values(db.notions)) {
+    if (!np) continue;
+    const att = Number.isFinite(np.attempts) ? Math.max(0, Math.trunc(np.attempts)) : 0;
+    const cor = Number.isFinite(np.correct)
+      ? Math.max(0, Math.min(att, Math.trunc(np.correct)))
+      : 0;
+    totalAttempts += att;
+    totalCorrect += cor;
+  }
+
+  const accuracyPercent: number | null =
+    totalAttempts > 0
+      ? Math.max(0, Math.min(100, Math.round((totalCorrect / totalAttempts) * 100)))
+      : null;
+
+  const curriculumNotions = index.getNotions({ level: '4e' });
+  const fallbackNotions = curriculumNotions.length > 0 ? curriculumNotions : index.getNotions();
+  const uniqueCurriculumIds = new Set(fallbackNotions.map((n) => n.id));
+  const totalNotionsCount = uniqueCurriculumIds.size;
+  let seenNotionsCount = 0;
+  for (const nid of uniqueCurriculumIds) {
+    if (db.notions[nid]?.seen) seenNotionsCount += 1;
+  }
+  const coveragePercent =
+    totalNotionsCount > 0
+      ? Math.max(0, Math.min(100, Math.round((seenNotionsCount / totalNotionsCount) * 100)))
+      : 0;
+
+  // 5. Calibrated Parent-only /20 estimation (requires >= MIN_ESTIMATE_ATTEMPTS OR >= 1 Contrôle Blanc)
+  const cbResults = (db.controleBlancResults || []).filter(
+    (r) => r && typeof r.score20 === 'number' && Number.isFinite(r.score20),
+  );
+  const hasEnoughAttempts = totalAttempts >= MIN_ESTIMATE_ATTEMPTS;
+  const hasCb = cbResults.length >= 1;
+
   let estimatedScore20: number | null = null;
+  if (hasEnoughAttempts || hasCb) {
+    const practiceAvg20 = hasEnoughAttempts ? (totalCorrect / totalAttempts) * 20 : null;
+    const cbAvg20 = hasCb
+      ? cbResults.reduce((s, r) => s + Math.max(0, Math.min(20, r.score20)), 0) / cbResults.length
+      : null;
 
-  if (seenNotions.length > 0 || cbResults.length > 0) {
-    const notionAvg20 =
-      seenNotions.length > 0
-        ? (seenNotions.reduce((s, n) => s + n.masteryScore, 0) / seenNotions.length) * 0.2
-        : null;
-    const cbAvg20 =
-      cbResults.length > 0
-        ? cbResults.reduce((s, r) => s + r.score20, 0) / cbResults.length
-        : null;
-
-    if (notionAvg20 !== null && cbAvg20 !== null) {
-      estimatedScore20 = Number((notionAvg20 * 0.6 + cbAvg20 * 0.4).toFixed(1));
+    let rawScore20: number | null = null;
+    if (practiceAvg20 !== null && cbAvg20 !== null) {
+      rawScore20 = practiceAvg20 * 0.4 + cbAvg20 * 0.6;
     } else if (cbAvg20 !== null) {
-      estimatedScore20 = Number(cbAvg20.toFixed(1));
-    } else if (notionAvg20 !== null) {
-      estimatedScore20 = Number(notionAvg20.toFixed(1));
+      rawScore20 = cbAvg20;
+    } else if (practiceAvg20 !== null) {
+      rawScore20 = practiceAvg20;
+    }
+
+    if (rawScore20 !== null) {
+      const clamped = Math.max(0, Math.min(20, rawScore20));
+      estimatedScore20 = Math.round(clamped * 10) / 10;
     }
   }
 
@@ -191,15 +255,39 @@ export function computeParentDigest(
     humanHelpPoints,
     overconfidenceAlerts,
     streak: { ...db.streak },
+    gradedAttempts: totalAttempts,
+    sampleCount: totalAttempts,
+    minAttemptsRequired: MIN_ESTIMATE_ATTEMPTS,
+    minSampleThreshold: MIN_ESTIMATE_ATTEMPTS,
+    controleBlancCount: cbResults.length,
+    accuracyPercent,
+    coveragePercent,
+    seenNotionsCount,
+    totalNotionsCount,
   };
 }
 
 /**
  * Generates a standalone, 100% offline, XSS-safe printable HTML Parent Report (0 external links/fonts/scripts).
  */
-export function renderParentPrintableHtml(digest: ParentDigest, studentName = 'Élève 4e'): string {
+export function renderParentPrintableHtml(
+  digest: ParentDigest | CalibratedParentDigest,
+  studentName = 'Élève 4e',
+): string {
+  const cal = 'gradedAttempts' in digest ? digest : null;
+  const attemptsDone = cal?.gradedAttempts ?? 0;
+  const attemptsRequired = cal?.minAttemptsRequired ?? MIN_ESTIMATE_ATTEMPTS;
+
   const scoreDisplay =
-    digest.estimatedScore20 !== null ? `${digest.estimatedScore20.toFixed(1)} / 20` : 'En cours de calibrage';
+    digest.estimatedScore20 !== null
+      ? `${digest.estimatedScore20.toFixed(1)} / 20`
+      : `En calibrage (${attemptsDone}/${attemptsRequired})`;
+  const scoreLabel =
+    digest.estimatedScore20 !== null ? 'Repère /20 (Parent)' : 'Repère de niveau (Parent)';
+
+  const accuracyDisplay =
+    cal && cal.accuracyPercent !== null ? `${cal.accuracyPercent} %` : '—';
+  const coverageDisplay = cal ? `${cal.coveragePercent} %` : '—';
 
   const examsHtml =
     digest.examReadiness.length > 0
@@ -244,9 +332,9 @@ export function renderParentPrintableHtml(digest: ParentDigest, studentName = '�
     h1 { font-size: 1.5rem; margin: 0 0 4px; }
     h2 { font-size: 1.1rem; margin: 22px 0 8px; border-bottom: 1px solid #e4e4e7; padding-bottom: 4px; }
     .meta { color: #52525b; font-size: 0.9rem; margin-bottom: 18px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
     .kpi { border: 1px solid #e4e4e7; border-radius: 10px; padding: 12px; background: #faf8f5; }
-    .kpi strong { display: block; font-size: 1.25rem; }
+    .kpi strong { display: block; font-size: 1.15rem; }
     .kpi span { font-size: 0.8rem; color: #52525b; }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td { border: 1px solid #e4e4e7; padding: 8px 10px; text-align: left; }
@@ -262,7 +350,9 @@ export function renderParentPrintableHtml(digest: ParentDigest, studentName = '�
     <div class="kpi"><strong>${digest.activeDays7} / 7 j</strong><span>Jours actifs (7j)</span></div>
     <div class="kpi"><strong>${digest.weeklySessions}</strong><span>Séances (7j)</span></div>
     <div class="kpi"><strong>${digest.weeklyMinutes} min</strong><span>Temps actif</span></div>
-    <div class="kpi"><strong>${escapeHtml(scoreDisplay)}</strong><span>Repère /20 (Parent)</span></div>
+    <div class="kpi"><strong>${escapeHtml(scoreDisplay)}</strong><span>${escapeHtml(scoreLabel)}</span></div>
+    <div class="kpi"><strong>${escapeHtml(accuracyDisplay)}</strong><span>Taux de réussite</span></div>
+    <div class="kpi"><strong>${escapeHtml(coverageDisplay)}</strong><span>Couverture du programme</span></div>
   </div>
 
   <h2>1. Préparation aux contrôles à venir</h2>

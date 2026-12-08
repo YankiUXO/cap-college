@@ -228,6 +228,7 @@ export type QuestionInput =
       ch?: string[];
       text?: string;
       gaps?: Record<string, ClozeGapSpec> | LegacyClozeGapItem[];
+      wordBank?: string[];
       rubric?: EssayRubricItem[];
       model?: string;
       source?: Record<string, unknown>;
@@ -238,7 +239,7 @@ export type QuestionInput =
       fig?: SvgAstNode | string;
       f?: SvgAstNode | string;
       inlineFigs?: Record<string, SvgAstNode>;
-      audio?: QuestionAudioSpec;
+      audio?: QuestionAudioSpec | string;
       context?: string;
       ctx?: string;
       c?: string;
@@ -282,6 +283,7 @@ export interface NormalizedQuestion {
   choices?: string[];
   text?: string;
   gaps?: Record<string, ClozeGapSpec>;
+  wordBank?: string[];
   rubric?: EssayRubricItem[];
   model?: string;
   source?: Record<string, unknown>;
@@ -551,6 +553,7 @@ function computeRubricMax(rubric: unknown): number {
 interface NormalizedClozeGapEntry {
   id: string;
   entry: string;
+  hint: string;
   accepted: string[];
   explanation: string;
 }
@@ -574,6 +577,7 @@ function extractClozeGapEntries(rawGaps: unknown): NormalizedClozeGapEntry[] {
       out.push({
         id: gapId,
         entry: typeof g['entry'] === 'string' ? g['entry'] : '',
+        hint: typeof g['hint'] === 'string' ? g['hint'] : '',
         accepted,
         explanation: typeof g['explanation'] === 'string' ? g['explanation'] : '',
       });
@@ -595,6 +599,7 @@ function extractClozeGapEntries(rawGaps: unknown): NormalizedClozeGapEntry[] {
       out.push({
         id: gapId,
         entry: typeof spec['entry'] === 'string' ? spec['entry'] : '',
+        hint: typeof spec['hint'] === 'string' ? spec['hint'] : '',
         accepted,
         explanation: typeof spec['explanation'] === 'string' ? spec['explanation'] : '',
       });
@@ -608,11 +613,12 @@ function normalizeClozeGapsRecord(rawGaps: unknown): Record<string, ClozeGapSpec
   if (entries.length === 0) return undefined;
   const rec: Record<string, ClozeGapSpec> = {};
   for (const g of entries) {
-    const spec: ClozeGapSpec = {
+    const spec: ClozeGapSpec & { hint?: string } = {
       answer: g.accepted.length === 1 ? (g.accepted[0] ?? '') : g.accepted.slice(),
     };
     if (g.explanation) spec.explanation = g.explanation;
     if (g.entry) spec.entry = g.entry;
+    if (g.hint) spec.hint = g.hint;
     rec[g.id] = spec;
   }
   return rec;
@@ -828,6 +834,19 @@ export function normalizeQuestion(
   }
   if (isPlainObject(q['audio'])) {
     normalized.audio = { ...(q['audio'] as unknown as QuestionAudioSpec) };
+  } else if (typeof q['audio'] === 'string' && q['audio'].trim().length > 0) {
+    const rawLang = q['lang'];
+    const rawSub = q['subjectId'];
+    const derivedLang: LanguageCode =
+      rawLang === 'fr' || rawLang === 'en' || rawLang === 'es'
+        ? rawLang
+        : rawSub === 'fr' || rawSub === 'en' || rawSub === 'es'
+          ? rawSub
+          : 'fr';
+    normalized.audio = {
+      text: q['audio'].trim(),
+      lang: derivedLang,
+    };
   }
   if (typeof q['section'] === 'string' || typeof q['sec'] === 'string') {
     normalized.section = String(q['section'] ?? q['sec']);
@@ -853,6 +872,14 @@ export function normalizeQuestion(
   // Native cloze properties
   if (typeof q['text'] === 'string') normalized.text = q['text'];
   if (gaps !== undefined) normalized.gaps = gaps;
+  if (Array.isArray(q['wordBank'])) {
+    const bank = q['wordBank']
+      .map((w) => String(w ?? '').trim())
+      .filter((w) => w.length > 0);
+    if (bank.length > 0) {
+      normalized.wordBank = bank;
+    }
+  }
 
   // Native essay properties
   if (isPlainObject(q['source'])) normalized.source = { ...q['source'] };
@@ -881,7 +908,7 @@ export const nq = normalizeQuestion;
  * permutations (`_o` for qcm/multi/tf/order, `_c` for match).
  */
 export function prepareQuestion(
-  q: QuestionInput,
+  q: QuestionInput | NormalizedQuestion,
   rng?: RngInput
 ): NormalizedQuestion {
   const c = normalizeQuestion(q);
@@ -899,29 +926,68 @@ export function prepareQuestion(
     c._o = shuffle(indices, rand);
   } else if (c.type === 'match') {
     const base = Array.isArray(c.choices) ? c.choices : [];
-    const pairs = Array.isArray(c.items) ? (c.items as [string, string][]) : [];
-    const seen = new Set<string>();
-    const uniqRhs: string[] = [];
-    for (const pair of pairs) {
-      if (Array.isArray(pair) && pair.length >= 2) {
-        const rhs = String(pair[1]);
-        if (!seen.has(rhs)) {
-          seen.add(rhs);
-          uniqRhs.push(rhs);
-        }
-      }
-    }
-    const matchesMaterializedRhs =
-      base.length > 0 &&
-      base.length === uniqRhs.length &&
-      base.every((val, idx) => val === uniqRhs[idx]);
-    c._c = c._autoChoices || matchesMaterializedRhs ? shuffle(base, rand) : base.slice();
+    c._c = shuffle(base, rand);
   }
 
   return c;
 }
 
 export const prep = prepareQuestion;
+
+/**
+ * Validate a display permutation `_o` for an array of `length` items.
+ * Returns a fresh copy of `rawPerm` iff it is a bijection on `0..length-1`;
+ * otherwise falls back to the identity order `[0, 1, ..., length - 1]`.
+ */
+export function resolveDisplayOrder(
+  rawPerm: readonly number[] | null | undefined,
+  length: number
+): number[] {
+  const len = Number.isFinite(length) ? Math.max(0, Math.trunc(length)) : 0;
+  if (len === 0) return [];
+  if (Array.isArray(rawPerm) && rawPerm.length === len) {
+    const seen = new Set<number>();
+    let valid = true;
+    for (const v of rawPerm) {
+      if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v >= len || seen.has(v)) {
+        valid = false;
+        break;
+      }
+      seen.add(v);
+    }
+    if (valid && seen.size === len) {
+      return rawPerm.slice();
+    }
+  }
+  return Array.from({ length: len }, (_, i) => i);
+}
+
+/**
+ * Convert a student's click sequence of display-slot indices (`chosenDisplayIndices[pos] = displayIdx`)
+ * into the display-indexed rank array (`ranks[displayIdx] = pos`) expected by `gradeQuestionCore`
+ * for `order` questions (`parseIntIndex(ansArr[j]) === perm[j]`).
+ */
+export function orderClicksToRanks(
+  chosenDisplayIndices: readonly number[] | null | undefined,
+  itemCount: number
+): (number | null)[] {
+  const len = Number.isFinite(itemCount) ? Math.max(0, Math.trunc(itemCount)) : 0;
+  const ranks: (number | null)[] = Array.from({ length: len }, () => null);
+  if (!Array.isArray(chosenDisplayIndices) || len === 0) {
+    return ranks;
+  }
+  const seen = new Set<number>();
+  let rank = 0;
+  for (const rawIdx of chosenDisplayIndices) {
+    const dispIdx = parseIntIndex(rawIdx);
+    if (dispIdx === null || dispIdx < 0 || dispIdx >= len) continue;
+    if (seen.has(dispIdx)) continue;
+    seen.add(dispIdx);
+    ranks[dispIdx] = rank;
+    rank += 1;
+  }
+  return ranks;
+}
 
 /* ================= TOLERANT NUMERIC / FRACTION / UNIT PARSER ================= */
 
@@ -4102,10 +4168,7 @@ function gradeQuestionCore(n: NormalizedQuestion, userAns: unknown): CoreGradePa
 
   if (n.type === 'order') {
     const items = Array.isArray(n.items) ? (n.items as string[]) : [];
-    const perm =
-      Array.isArray(n._o) && n._o.length === items.length
-        ? n._o
-        : items.map((_, i) => i);
+    const perm = resolveDisplayOrder(n._o, items.length);
     const expectedDisplay = items.length
       ? items.map((label, i) => `${i + 1}. ${displayVal(label)}`).join(' → ')
       : NA_DISPLAY;
