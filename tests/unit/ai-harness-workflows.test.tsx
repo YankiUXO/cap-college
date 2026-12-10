@@ -114,6 +114,32 @@ describe('Gemini BYOK Connector, Storage & Sync Safety', () => {
     });
     expect(body.generationConfig.responseMimeType).toBe('application/json');
     expect(body.generationConfig.responseJsonSchema).toBeDefined();
+    expect(body.generationConfig.maxOutputTokens).toBeGreaterThanOrEqual(2048);
+  });
+
+  it('filters out Gemini thought:true parts so thinking tokens never leak or corrupt JSON', async () => {
+    const mockFetch = makeMockFetchJson({
+      candidates: [
+        {
+          content: {
+            parts: [
+              { thought: true, text: 'Internal reasoning...' },
+              { text: 'OK Cap 4e' },
+            ],
+          },
+          finishReason: 'STOP',
+        },
+      ],
+    });
+    const res = await testAiConnection(makeGeminiConfig(), mockFetch);
+    expect(res.ok).toBe(true);
+    expect(res.text).toBe('OK Cap 4e');
+    const [, init] = (mockFetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
+    const body = JSON.parse(String(init.body));
+    expect(body.generationConfig?.maxOutputTokens).toBeUndefined();
   });
 
   it('enforces soft daily quota and skips quota on testAiConnection', async () => {

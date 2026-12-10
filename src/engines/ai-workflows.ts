@@ -1033,7 +1033,7 @@ export async function generateDynamicExercises(opts: {
       systemPrompt: harness.systemPrompt,
       messages: [{ role: 'user', parts: [{ text: userPrompt }] }],
       responseSchema: GENERATED_QUESTIONS_SCHEMA,
-      maxOutputTokens: 2800,
+      maxOutputTokens: 6144,
     },
     (raw) =>
       validateAndSanitizeAiQuestions(raw, {
@@ -1115,7 +1115,7 @@ export async function generateDynamicDst(opts: {
       systemPrompt: harness.systemPrompt,
       messages: [{ role: 'user', parts: [{ text: userPrompt }] }],
       responseSchema: GENERATED_QUESTIONS_SCHEMA,
-      maxOutputTokens: 4200,
+      maxOutputTokens: 8192,
     },
     (raw) =>
       validateAndSanitizeAiQuestions(raw, {

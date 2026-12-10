@@ -317,7 +317,9 @@ export async function callAiChat(
 
       const generationConfig: Record<string, unknown> = {};
       if (request.maxOutputTokens && request.maxOutputTokens > 0) {
-        generationConfig['maxOutputTokens'] = request.maxOutputTokens;
+        // Gemini 2.5+/3.x thinking models count internal reasoning tokens inside maxOutputTokens,
+        // so enforce generous headroom to prevent empty text or truncated JSON responses.
+        generationConfig['maxOutputTokens'] = Math.max(2048, request.maxOutputTokens);
       }
       if (request.responseSchema) {
         generationConfig['responseMimeType'] = 'application/json';
@@ -358,20 +360,26 @@ export async function callAiChat(
 
       const data = (await res.json()) as {
         candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
+          content?: { parts?: Array<{ text?: string; thought?: boolean }> };
           finishReason?: string;
         }>;
+        promptFeedback?: { blockReason?: string };
       };
-      const parts = data.candidates?.[0]?.content?.parts ?? [];
+      const candidate = data.candidates?.[0];
+      const parts = candidate?.content?.parts ?? [];
       const text = parts
+        .filter((p) => p.thought !== true)
         .map((p) => (typeof p.text === 'string' ? p.text : ''))
         .join('')
         .trim();
       if (!text) {
+        const reason = candidate?.finishReason || data.promptFeedback?.blockReason || '';
         return {
           ok: false,
           text: '',
-          error: "Gemini n'a renvoyé aucun texte. Réessaie en reformulant légèrement.",
+          error: reason
+            ? `Gemini n'a renvoyé aucun texte (${reason}). Essaie un autre modèle Flash ou réessaie.`
+            : "Gemini n'a renvoyé aucun texte. Réessaie en reformulant légèrement.",
         };
       }
       return { ok: true, text };
@@ -627,23 +635,21 @@ export async function testAiConnection(
   fetchImpl: typeof fetch = globalThis.fetch,
 ): Promise<AiTutorResponse> {
   if (config.provider === 'gemini') {
-    const res = await callAiChat(
+    return callAiChat(
       {
         systemPrompt: 'Réponds uniquement par "OK Cap 4e" sans autre texte.',
         messages: [{ role: 'user', parts: [{ text: 'Ping' }] }],
-        maxOutputTokens: 20,
         skipQuota: true,
       },
       config,
       fetchImpl,
     );
-    return res;
   }
   return callAiChat(
     {
       systemPrompt: 'Réponds uniquement par "OK Cap 4e".',
       messages: [{ role: 'user', parts: [{ text: 'Ping' }] }],
-      maxOutputTokens: 20,
+      maxOutputTokens: 120,
       skipQuota: true,
     },
     config,
