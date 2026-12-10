@@ -572,7 +572,11 @@ export async function listGeminiModels(
   if (!key) {
     return { ok: false, models: [], error: 'Saisis d’abord ta clé API Gemini.' };
   }
-  const base = (endpoint || GEMINI_DEFAULT_ENDPOINT).trim().replace(/\/+$/, '');
+  const base = (endpoint || GEMINI_DEFAULT_ENDPOINT)
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/v1beta$/i, '')
+    .replace(/\/v1$/i, '');
   try {
     const res = await fetchImpl(`${base}/v1beta/models?pageSize=100`, {
       method: 'GET',
