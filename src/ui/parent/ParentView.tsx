@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
+import { getAiDailyUsage, isAiReady } from '../../core/ai-connector';
 import { computeParentDigest, renderParentPrintableHtml } from '../../engines/parent-analytics';
 import { hashPin, verifyPin } from '../../storage/db';
 import { useApp } from '../state/AppContext';
 
 export const ParentView: React.FC = () => {
-  const { db, contentIndex, parentUnlocked, setParentUnlocked, updateSettings } = useApp();
+  const { db, contentIndex, parentUnlocked, setParentUnlocked, updateSettings, navigate } = useApp();
 
   const hasPin = Boolean(db.settings.parentPinHash);
   const locked = hasPin && !parentUnlocked;
@@ -192,6 +193,31 @@ export const ParentView: React.FC = () => {
                   {pinConfigError}
                 </p>
               )}
+            </section>
+          )}
+
+          {/* Optional AI Usage Summary Banner (shown only when AI BYOK is enabled) */}
+          {isAiReady(db.settings.ai) && (
+            <section
+              data-testid="parent-ai-status"
+              className="cap-card p-3.5 flex items-center justify-between gap-3 flex-wrap no-print"
+            >
+              <div className="text-xs text-[var(--ink-soft)]">
+                <strong className="text-[var(--indigo)]">⚡ Assistant IA dynamique actif</strong> ·{' '}
+                {db.settings.ai.provider === 'gemini' ? 'Gemini BYOK' : db.settings.ai.provider} (
+                {db.settings.ai.model || 'modèle par défaut'}) ·{' '}
+                <strong>
+                  {getAiDailyUsage().count} / {db.settings.ai.dailyQuota ?? 60}
+                </strong>{' '}
+                requêtes aujourd&apos;hui
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('#/settings')}
+                className="cap-btn-soft px-3 py-1 text-xs"
+              >
+                Régler quota / modules →
+              </button>
             </section>
           )}
 

@@ -552,10 +552,20 @@ export function normalizeUserSettings(raw: unknown, fallback: UserSettings): Use
   const rawUpdatedAt = parseStrictFiniteNumber(raw['updatedAt']);
   const provider = rawAi?.['provider'];
   const safeProvider: UserSettings['ai']['provider'] =
-    provider === 'openai_compatible' || provider === 'ollama' || provider === 'none'
+    provider === 'gemini' ||
+    provider === 'openai_compatible' ||
+    provider === 'ollama' ||
+    provider === 'none'
       ? provider
       : fallback.ai.provider;
   const rawAiUpdatedAt = rawAi ? parseStrictFiniteNumber(rawAi['updatedAt']) : null;
+  const rawAiQuota = rawAi ? parseStrictFiniteNumber(rawAi['dailyQuota']) : null;
+  const rawFeatures = rawAi && isPlainRecord(rawAi['features']) ? rawAi['features'] : null;
+  const fallbackFeatures = fallback.ai.features ?? {
+    tutor: true,
+    languages: true,
+    dynamicExercises: true,
+  };
   const safeStudyPace: StudyPace =
     raw['studyPace'] === 'fast' || raw['studyPace'] === 'standard'
       ? raw['studyPace']
@@ -584,6 +594,24 @@ export function normalizeUserSettings(raw: unknown, fallback: UserSettings): Use
       model: typeof rawAi?.['model'] === 'string' ? rawAi['model'] : fallback.ai.model,
       apiKey:
         typeof rawAi?.['apiKey'] === 'string' ? rawAi['apiKey'] : (fallback.ai.apiKey ?? ''),
+      features: {
+        tutor:
+          typeof rawFeatures?.['tutor'] === 'boolean'
+            ? rawFeatures['tutor']
+            : fallbackFeatures.tutor,
+        languages:
+          typeof rawFeatures?.['languages'] === 'boolean'
+            ? rawFeatures['languages']
+            : fallbackFeatures.languages,
+        dynamicExercises:
+          typeof rawFeatures?.['dynamicExercises'] === 'boolean'
+            ? rawFeatures['dynamicExercises']
+            : fallbackFeatures.dynamicExercises,
+      },
+      dailyQuota:
+        rawAiQuota !== null && rawAiQuota >= 5
+          ? Math.min(500, Math.trunc(rawAiQuota))
+          : (fallback.ai.dailyQuota ?? 60),
       updatedAt:
         rawAiUpdatedAt !== null && rawAiUpdatedAt >= 0
           ? Math.trunc(rawAiUpdatedAt)
@@ -655,7 +683,12 @@ function sanitizePendingSettingsPatch(raw: Record<string, unknown>): PendingSett
     }
     if (Object.hasOwn(rawAi, 'provider')) {
       const prov = rawAi['provider'];
-      if (prov === 'openai_compatible' || prov === 'ollama' || prov === 'none') {
+      if (
+        prov === 'gemini' ||
+        prov === 'openai_compatible' ||
+        prov === 'ollama' ||
+        prov === 'none'
+      ) {
         aiPatch.provider = prov;
       }
     }
@@ -667,6 +700,20 @@ function sanitizePendingSettingsPatch(raw: Record<string, unknown>): PendingSett
     }
     if (Object.hasOwn(rawAi, 'apiKey') && typeof rawAi['apiKey'] === 'string') {
       aiPatch.apiKey = rawAi['apiKey'];
+    }
+    if (Object.hasOwn(rawAi, 'dailyQuota')) {
+      const q = parseStrictFiniteNumber(rawAi['dailyQuota']);
+      if (q !== null && q >= 5) {
+        aiPatch.dailyQuota = Math.min(500, Math.trunc(q));
+      }
+    }
+    if (Object.hasOwn(rawAi, 'features') && isPlainRecord(rawAi['features'])) {
+      const f = rawAi['features'];
+      aiPatch.features = {
+        tutor: typeof f['tutor'] === 'boolean' ? f['tutor'] : true,
+        languages: typeof f['languages'] === 'boolean' ? f['languages'] : true,
+        dynamicExercises: typeof f['dynamicExercises'] === 'boolean' ? f['dynamicExercises'] : true,
+      };
     }
     if (Object.hasOwn(rawAi, 'updatedAt')) {
       const aiTs = parseStrictFiniteNumber(rawAi['updatedAt']);

@@ -1,8 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { isAiFeatureEnabled } from '../../core/ai-connector';
 import { normalizeText } from '../../core/grading';
 import { getSpeechStatus, onVoicesChanged, speakText, stopSpeech } from '../../core/speech';
-import type { GradeLevel, LanguageBank, LanguageCode } from '../../core/types';
+import type { GradeLevel, LanguageBank, LanguageCode, SubjectId } from '../../core/types';
 import { getLanguageBank } from '../../data/registry';
+import { gradeEssayWithAi, type AiEssayGradeResult } from '../../engines/ai-workflows';
+import { AiLanguageCoach } from '../ai/AiLanguageCoach';
 import {
   buildAudioDictationDrill,
   buildConjugationDrill,
@@ -3105,13 +3108,18 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
 // TAB 6 — EXPRESSION ÉCRITE (FR / EN / ES — F18)
 // ============================================================================
 
-const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, mutateLangDb }) => {
+const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mutateLangDb }) => {
+  const { contentIndex, isOffline } = useApp();
   const [writingLevel, setWritingLevel] = useState<'4e' | '3e' | 'all'>('4e');
   const [selectedPromptId, setSelectedPromptId] = useState<string>('');
   const [writingText, setWritingText] = useState('');
   const [compChoices, setCompChoices] = useState<Record<number, number>>({});
   const [rubricScores, setRubricScores] = useState<Record<number, number>>({});
   const [showModel, setShowModel] = useState(false);
+  const [aiGrading, setAiGrading] = useState(false);
+  const [aiGradeResult, setAiGradeResult] = useState<AiEssayGradeResult | null>(null);
+  const [aiGradeError, setAiGradeError] = useState<string | null>(null);
+  const aiLangEnabled = isAiFeatureEnabled(db.settings.ai, 'languages');
 
   // Reset everything cleanly on activeLang change
   useEffect(() => {
@@ -3121,6 +3129,8 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, mutateL
     setCompChoices({});
     setRubricScores({});
     setShowModel(false);
+    setAiGradeResult(null);
+    setAiGradeError(null);
   }, [activeLang]);
 
   const prompts = useMemo(
@@ -3138,6 +3148,8 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, mutateL
     setCompChoices({});
     setRubricScores({});
     setShowModel(false);
+    setAiGradeResult(null);
+    setAiGradeError(null);
   };
 
   const fnLabelMap = useMemo(() => {
@@ -3382,15 +3394,124 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, mutateL
             {wc.label}
           </div>
 
-          <button
-            type="button"
-            aria-expanded={showModel}
-            onClick={() => setShowModel((v) => !v)}
-            className="cap-btn-soft px-3.5 py-1.5 text-xs font-bold"
-          >
-            {showModel ? 'Masquer le corrigé modèle' : 'Voir le corrigé modèle'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {aiLangEnabled && (
+              <button
+                type="button"
+                data-testid="writing-ai-grade-btn"
+                disabled={aiGrading || isOffline || wordCount < 5}
+                onClick={async () => {
+                  setAiGradeError(null);
+                  setAiGrading(true);
+                  try {
+                    const subj: SubjectId =
+                      activeLang === 'en' ? 'en' : activeLang === 'es' ? 'es' : 'fr';
+                    const res = await gradeEssayWithAi({
+                      db,
+                      contentIndex,
+                      subjectId: subj,
+                      prompt: currentWriting.prompt,
+                      studentText: writingText,
+                      rubric: currentWriting.rubric,
+                      modelAnswer: currentWriting.model,
+                      minWords: currentWriting.minWords,
+                      maxWords: currentWriting.maxWords,
+                      config: db.settings.ai,
+                    });
+                    if (!res.ok || !res.data) {
+                      setAiGradeError(res.error || 'Correction IA indisponible.');
+                      return;
+                    }
+                    setAiGradeResult(res.data);
+                    const nextScores: Record<number, number> = {};
+                    for (const c of res.data.criteria) {
+                      nextScores[c.index] = Math.round(c.earned);
+                    }
+                    setRubricScores(nextScores);
+                    mutateLangDb(() => {}, { countActivity: true });
+                  } catch (err) {
+                    setAiGradeError(
+                      err instanceof Error ? err.message : 'Erreur de correction IA.',
+                    );
+                  } finally {
+                    setAiGrading(false);
+                  }
+                }}
+                className="cap-btn-primary px-3.5 py-1.5 text-xs font-bold"
+              >
+                {aiGrading ? 'Correction IA…' : '✨ Corriger mon texte avec l’IA'}
+              </button>
+            )}
+
+            <button
+              type="button"
+              aria-expanded={showModel}
+              onClick={() => setShowModel((v) => !v)}
+              className="cap-btn-soft px-3.5 py-1.5 text-xs font-bold"
+            >
+              {showModel ? 'Masquer le corrigé modèle' : 'Voir le corrigé modèle'}
+            </button>
+          </div>
         </div>
+
+        {aiGradeError && (
+          <div
+            role="alert"
+            className="rounded-xl bg-[var(--rose-soft)] text-[var(--rose)] border border-[var(--rose)]/30 px-3 py-2 text-xs font-semibold"
+          >
+            {aiGradeError}
+          </div>
+        )}
+
+        {aiGradeResult && (
+          <div
+            data-testid="writing-ai-grade-result"
+            className="rounded-2xl border border-[var(--indigo)]/35 bg-[var(--indigo-soft)]/35 p-4 space-y-3 text-xs sm:text-sm"
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <strong className="text-[var(--indigo)]">✨ Retour personnalisé IA</strong>
+              <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--indigo)]/30 text-[var(--indigo)]">
+                Grille suggérée : {aiGradeResult.totalEarned} pts sur {aiGradeResult.totalMax}
+              </span>
+            </div>
+            <p className="m-0 font-semibold text-[var(--ink)]">{aiGradeResult.encouragement}</p>
+
+            {aiGradeResult.strengths.length > 0 && (
+              <div className="space-y-1">
+                <div className="text-xs font-extrabold text-[var(--emerald)]">Points forts</div>
+                <ul className="m-0 pl-5 space-y-0.5 text-xs text-[var(--ink-soft)]">
+                  {aiGradeResult.strengths.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {aiGradeResult.improvements.length > 0 && (
+              <div className="space-y-1">
+                <div className="text-xs font-extrabold text-[var(--amber)]">
+                  Axes d&apos;amélioration ciblés
+                </div>
+                <ul className="m-0 pl-5 space-y-0.5 text-xs text-[var(--ink-soft)]">
+                  {aiGradeResult.improvements.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {aiGradeResult.improvedSample && (
+              <details className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3">
+                <summary className="cursor-pointer text-xs font-bold text-[var(--accent)]">
+                  Voir une version améliorée de ton texte
+                </summary>
+                <p className="m-0 mt-2 text-xs sm:text-sm whitespace-pre-line text-[var(--ink)] leading-relaxed">
+                  {aiGradeResult.improvedSample}
+                </p>
+              </details>
+            )}
+          </div>
+        )}
       </div>
 
       {/* 4. Interactive Self-Evaluation Rubric (ZERO /20 literal!) */}
@@ -3625,6 +3746,9 @@ export const LanguageAteliersView: React.FC = () => {
           </button>
         ))}
       </div>
+
+      {/* Optional AI Oral & Conversation Coach (hidden/null when AI is OFF) */}
+      <AiLanguageCoach activeLang={activeLang} />
 
       {/* Active Tab Panel */}
       <section role="tabpanel" className="cap-card-elevated p-4 sm:p-6 space-y-4 min-w-0">

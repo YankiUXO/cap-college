@@ -3,6 +3,7 @@ import { createContentIndex } from '../../core/content-index';
 import type { ContentIndex } from '../../core/content-index';
 import type {
   CalibrationRecord,
+  CanonicalQuestion,
   CardPhase,
   ConfidenceLevel,
   ExamPlan,
@@ -14,6 +15,7 @@ import type {
   UserClassPack,
   UserSettings,
 } from '../../core/types';
+import { plainTitle } from '../../core/sanitize';
 import { applyCardOutcomeToNotion } from '../../engines/card-flow';
 import { isoToday, reviewFsrsItem } from '../../engines/fsrs';
 import {
@@ -121,6 +123,12 @@ interface AppContextValue {
     scopeNotionIds?: string[];
     studyPace?: StudyPace;
     mode?: 'daily' | 'remediation' | 'challenge';
+  }) => void;
+  launchDynamicExercisesSession?: (opts: {
+    chapterId: string;
+    questions: CanonicalQuestion[];
+    title?: string;
+    isChallenge?: boolean;
   }) => void;
   launchRound2: () => void;
   recordCardCompletion: (record: {
@@ -386,6 +394,56 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         built,
         currentIndex: 0,
         startedAt: Date.now(),
+        completedCards: [],
+        finished: false,
+      });
+      navigate('#/session');
+    },
+    [contentIndex, navigate],
+  );
+
+  const launchDynamicExercisesSession = useCallback(
+    (opts: {
+      chapterId: string;
+      questions: CanonicalQuestion[];
+      title?: string;
+      isChallenge?: boolean;
+    }) => {
+      if (!Array.isArray(opts.questions) || opts.questions.length === 0) return;
+      const chapter = contentIndex.getChapter(opts.chapterId);
+      const subject = chapter ? contentIndex.getSubject(chapter.subjectId) : null;
+      const subjectId: SubjectId = chapter?.subjectId ?? opts.questions[0]!.subjectId;
+      const subjectName = subject?.name ?? subjectId;
+      const chapterTitle = chapter ? plainTitle(chapter.title) : opts.title || 'Exercices IA';
+      const now = Date.now();
+      const cards: AtomicSessionCard[] = opts.questions.map((q, idx) => ({
+        id: `ai_card_${now}_${idx + 1}`,
+        phase: 'autonomy',
+        subjectId: q.subjectId || subjectId,
+        subjectName,
+        chapterId: q.chapterId || opts.chapterId,
+        chapterTitle,
+        notionId: q.notionId || chapter?.defaultNotion || opts.chapterId,
+        estimatedSec: 65,
+        reasonTag: opts.isChallenge ? '✨ Défi IA inédit' : '✨ Exercice IA inédit',
+        isChallenge: Boolean(opts.isChallenge),
+        question: q,
+      }));
+      const built: BuiltSession = {
+        id: `ai_session_${now}`,
+        round: 1,
+        date: isoToday(),
+        hasNotebook: false,
+        mode: opts.isChallenge ? 'challenge' : 'daily',
+        studyPace: dbRef.current.settings.studyPace ?? 'standard',
+        estimatedMinutes: Math.max(3, Math.round((cards.length * 65) / 60)),
+        cards,
+        subjectsIncluded: [...new Set(cards.map((c) => c.subjectId))],
+      };
+      setActiveSession({
+        built,
+        currentIndex: 0,
+        startedAt: now,
         completedCards: [],
         finished: false,
       });
@@ -926,6 +984,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       parentUnlocked,
       setParentUnlocked,
       launchDailySession,
+      launchDynamicExercisesSession,
       launchRound2,
       recordCardCompletion,
       advanceSessionCard,
@@ -956,6 +1015,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       activeSession,
       parentUnlocked,
       launchDailySession,
+      launchDynamicExercisesSession,
       launchRound2,
       recordCardCompletion,
       advanceSessionCard,

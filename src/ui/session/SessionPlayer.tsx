@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { isAiFeatureEnabled } from '../../core/ai-connector';
 import {
   gradeQuestion,
   normalizeText,
@@ -16,6 +17,7 @@ import {
 } from '../../engines/card-flow';
 import { resolveProgressiveHints } from '../../engines/progressive-hints';
 import type { AtomicSessionCard } from '../../engines/session-orchestrator';
+import { AiTutorDrawer } from '../ai/AiTutorDrawer';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
 import { useApp } from '../state/AppContext';
@@ -122,6 +124,10 @@ export const SessionPlayer: React.FC = () => {
   // Flashcard states
   const [flashFlipped, setFlashFlipped] = useState(false);
 
+  // Optional contextual AI Tutor drawer state (inactive when AI is OFF)
+  const [aiTutorOpen, setAiTutorOpen] = useState(false);
+  const aiTutorEnabled = isAiFeatureEnabled(db.settings.ai, 'tutor');
+
   const cardStartRef = useRef<number>(Date.now());
   const submittedCardKeyRef = useRef<string | null>(null);
   const advancedCardKeyRef = useRef<string | null>(null);
@@ -138,6 +144,7 @@ export const SessionPlayer: React.FC = () => {
     setPaperRevealed(false);
     setSelfChecks([false, false, false]);
     setFlashFlipped(false);
+    setAiTutorOpen(false);
     cardStartRef.current = Date.now();
     submittedCardKeyRef.current = null;
     advancedCardKeyRef.current = null;
@@ -542,6 +549,10 @@ export const SessionPlayer: React.FC = () => {
           return;
         }
       }
+    }
+
+    if (aiTutorOpen) {
+      return;
     }
 
     if (card.phase === 'worked_example' && card.workedExample) {
@@ -1141,11 +1152,37 @@ export const SessionPlayer: React.FC = () => {
                 {card.phase === 'amorce' ? 'Tester mon intuition' : 'Valider ma réponse'}
               </button>
             ) : (
-              <FeedbackSection feedback={feedback} onNext={handleAdvanceCard} />
+              <FeedbackSection
+                feedback={feedback}
+                onNext={handleAdvanceCard}
+                onAskTutor={aiTutorEnabled ? () => setAiTutorOpen(true) : undefined}
+              />
             )}
           </div>
         )}
       </article>
+
+      {aiTutorEnabled && card && (
+        <AiTutorDrawer
+          open={aiTutorOpen}
+          onClose={() => setAiTutorOpen(false)}
+          subjectId={card.subjectId}
+          chapterId={card.chapterId}
+          notionId={card.notionId}
+          methodId={card.methodId}
+          questionPrompt={
+            card.question?.prompt ||
+            card.paperPencilCard?.prompt ||
+            card.workedExample?.ifAsked ||
+            card.chapterTitle
+          }
+          studentAttempt={
+            typeof answer === 'string' || typeof answer === 'number'
+              ? String(answer)
+              : undefined
+          }
+        />
+      )}
     </div>
   );
 };
@@ -1202,7 +1239,8 @@ const ConfidenceBar: React.FC<{
 const FeedbackSection: React.FC<{
   feedback: FeedbackState;
   onNext: () => void;
-}> = ({ feedback, onNext }) => {
+  onAskTutor?: () => void;
+}> = ({ feedback, onNext, onAskTutor }) => {
   const normExplanation = normalizeFeedbackForDedup(feedback.explanation);
   const normDiagnostic =
     !feedback.correct && feedback.diagnostic
@@ -1271,6 +1309,19 @@ const FeedbackSection: React.FC<{
 
         {showExplanation && (
           <RichText html={feedback.explanation} className="text-sm text-[var(--ink-soft)]" />
+        )}
+
+        {onAskTutor && (
+          <div className="pt-1">
+            <button
+              type="button"
+              data-testid="card-ai-tutor-btn"
+              onClick={onAskTutor}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
+            >
+              🤖 {feedback.correct ? 'Approfondir avec le tuteur IA' : 'Mieux comprendre avec le tuteur IA'}
+            </button>
+          </div>
         )}
       </div>
 

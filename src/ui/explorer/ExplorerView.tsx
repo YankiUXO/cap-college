@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { isAiFeatureEnabled } from '../../core/ai-connector';
 import { plainTitle } from '../../core/sanitize';
 import { getDstFormat } from '../../core/types';
 import type {
@@ -9,6 +10,8 @@ import type {
   SvgAstNode,
   SynthesisRule,
 } from '../../core/types';
+import { generateDynamicExercises } from '../../engines/ai-workflows';
+import { AiTutorDrawer } from '../ai/AiTutorDrawer';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
 import { useApp } from '../state/AppContext';
@@ -108,7 +111,15 @@ function scrollPageToTop(): void {
 }
 
 export const ExplorerView: React.FC = () => {
-  const { contentIndex, navigate, launchDailySession, openControleBlanc, db } = useApp();
+  const {
+    contentIndex,
+    navigate,
+    launchDailySession,
+    launchDynamicExercisesSession,
+    openControleBlanc,
+    db,
+    isOffline,
+  } = useApp();
   const subjects = useMemo(() => contentIndex.getSubjects(), [contentIndex]);
 
   const dstCount = useMemo(
@@ -133,6 +144,13 @@ export const ExplorerView: React.FC = () => {
     () => new Set(),
   );
   const [highlightedExampleId, setHighlightedExampleId] = useState<string | null>(null);
+
+  // Optional AI chapter assistant states (hidden when AI is OFF)
+  const [aiTutorOpen, setAiTutorOpen] = useState(false);
+  const [aiExLoading, setAiExLoading] = useState(false);
+  const [aiExError, setAiExError] = useState<string | null>(null);
+  const aiTutorEnabled = isAiFeatureEnabled(db.settings.ai, 'tutor');
+  const aiDynExEnabled = isAiFeatureEnabled(db.settings.ai, 'dynamicExercises');
 
   const tabButtonRefs = useRef<Partial<Record<ExplorerTab, HTMLButtonElement | null>>>({});
 
@@ -583,15 +601,89 @@ export const ExplorerView: React.FC = () => {
               </div>
             </div>
 
-            <button
-              type="button"
-              data-testid="explorer-chapter-practice-btn"
-              onClick={() => launchDailySession({ scopeChapterId: selectedChapter.id })}
-              className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
-            >
-              Lancer une mini-séance en cartes →
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-testid="explorer-chapter-practice-btn"
+                onClick={() => launchDailySession({ scopeChapterId: selectedChapter.id })}
+                className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
+              >
+                Lancer une mini-séance en cartes →
+              </button>
+
+              {aiTutorEnabled && (
+                <button
+                  type="button"
+                  data-testid="explorer-ai-tutor-btn"
+                  onClick={() => setAiTutorOpen(true)}
+                  className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
+                >
+                  🤖 Tuteur IA du chapitre
+                </button>
+              )}
+
+              {aiDynExEnabled && (
+                <button
+                  type="button"
+                  data-testid="explorer-ai-exercises-btn"
+                  disabled={aiExLoading || isOffline}
+                  onClick={async () => {
+                    setAiExError(null);
+                    setAiExLoading(true);
+                    try {
+                      const res = await generateDynamicExercises({
+                        db,
+                        contentIndex,
+                        chapterId: selectedChapter.id,
+                        count: 5,
+                        difficulty: db.settings.studyPace === 'fast' ? 'defi' : 'standard',
+                        config: db.settings.ai,
+                      });
+                      if (!res.ok || !res.questions?.length) {
+                        setAiExError(
+                          res.error || "Impossible de générer la série d'exercices IA.",
+                        );
+                        return;
+                      }
+                      launchDynamicExercisesSession?.({
+                        chapterId: selectedChapter.id,
+                        questions: res.questions,
+                        title: res.title,
+                        isChallenge: db.settings.studyPace === 'fast',
+                      });
+                    } catch (err) {
+                      setAiExError(
+                        err instanceof Error ? err.message : 'Erreur de génération IA.',
+                      );
+                    } finally {
+                      setAiExLoading(false);
+                    }
+                  }}
+                  className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {aiExLoading ? 'Génération IA…' : '✨ Exercices IA inédits (5 Q)'}
+                </button>
+              )}
+            </div>
           </div>
+
+          {aiExError && (
+            <div
+              role="alert"
+              className="rounded-xl bg-[var(--rose-soft)] text-[var(--rose)] border border-[var(--rose)]/30 px-3.5 py-2 text-xs font-semibold"
+            >
+              {aiExError}
+            </div>
+          )}
+
+          {aiTutorEnabled && (
+            <AiTutorDrawer
+              open={aiTutorOpen}
+              onClose={() => setAiTutorOpen(false)}
+              subjectId={selectedChapter.subjectId}
+              chapterId={selectedChapter.id}
+            />
+          )}
 
           {/* Always-visible chapter diagram */}
           {selectedChapter.synth?.fig && (

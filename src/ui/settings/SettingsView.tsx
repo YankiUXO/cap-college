@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
 import {
+  GEMINI_DEFAULT_ENDPOINT,
+  GEMINI_DEFAULT_MODEL,
+  GEMINI_RECOMMENDED_MODELS,
+  getAiDailyUsage,
+  listGeminiModels,
+  testAiConnection,
+  type GeminiModelInfo,
+} from '../../core/ai-connector';
+import type { AiProvider } from '../../core/types';
+import {
   SyncDecodeError,
   decodeSyncCode,
   encodeSyncCode,
@@ -340,7 +350,7 @@ export const SettingsView: React.FC = () => {
         )}
       </section>
 
-      {/* Hidden Collapsible Advanced AI Connector (BYOK / Local Ollama — OFF by default) */}
+      {/* Hidden Collapsible Advanced AI Connector (Gemini BYOK / OpenAI / Local Ollama — OFF by default) */}
       <section className="cap-card p-5 space-y-3">
         <button
           type="button"
@@ -350,72 +360,352 @@ export const SettingsView: React.FC = () => {
           className="w-full flex items-center justify-between text-left bg-transparent border-0 p-0 cursor-pointer text-[var(--ink)]"
         >
           <span className="text-sm font-extrabold">
-            Réglages avancés · Connecteur IA optionnel (désactivé par défaut)
+            Réglages avancés · Assistant IA dynamique BYOK (Gemini / OpenAI / Ollama)
           </span>
           <span className="text-xs text-[var(--muted)]">{showAiPanel ? 'Masquer ▲' : 'Afficher ▼'}</span>
         </button>
 
-        {showAiPanel && (
-          <div data-testid="settings-ai-panel" className="space-y-3 pt-2 border-t border-[var(--border)]">
-            <p className="text-xs text-[var(--muted)] m-0">
-              Par défaut, Cap 4e n&apos;effectue aucun appel réseau et propose un prompt socratique local 1 clic.
-              Un parent peut activer ici son propre serveur local Ollama ou une clé API BYOK.
-            </p>
-
-            <label className="flex items-center gap-2 text-sm font-semibold cursor-pointer">
-              <input
-                type="checkbox"
-                data-testid="settings-ai-enabled-checkbox"
-                checked={db.settings.ai.enabled}
-                onChange={(e) =>
-                  updateSettings({
-                    ai: {
-                      ...db.settings.ai,
-                      enabled: e.target.checked,
-                      provider: e.target.checked
-                        ? db.settings.ai.provider === 'none'
-                          ? 'ollama'
-                          : db.settings.ai.provider
-                        : 'none',
-                    },
-                  })
-                }
-              />
-              <span>Activer le connecteur IA (BYOK / Ollama local)</span>
-            </label>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="block text-xs">
-                <span className="block font-bold text-[var(--muted)] mb-1">Endpoint API / Ollama</span>
-                <input
-                  type="url"
-                  data-testid="settings-ai-endpoint-input"
-                  value={db.settings.ai.endpoint}
-                  onChange={(e) =>
-                    updateSettings({ ai: { ...db.settings.ai, endpoint: e.target.value } })
-                  }
-                  placeholder="http://localhost:11434"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
-                />
-              </label>
-
-              <label className="block text-xs">
-                <span className="block font-bold text-[var(--muted)] mb-1">Clé API (optionnelle pour Ollama)</span>
-                <input
-                  type="password"
-                  data-testid="settings-ai-key-input"
-                  value={db.settings.ai.apiKey ?? ''}
-                  onChange={(e) =>
-                    updateSettings({ ai: { ...db.settings.ai, apiKey: e.target.value } })
-                  }
-                  placeholder="sk-..."
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs"
-                />
-              </label>
-            </div>
-          </div>
-        )}
+        {showAiPanel && <AiSettingsPanel />}
       </section>
     </div>
   );
 };
+
+const AiSettingsPanel: React.FC = () => {
+  const { db, updateSettings } = useApp();
+  const ai = db.settings.ai;
+  const features = ai.features ?? { tutor: true, languages: true, dynamicExercises: true };
+  const dailyQuota = ai.dailyQuota ?? 60;
+  const usage = getAiDailyUsage();
+
+  const [testing, setTesting] = useState(false);
+  const [loadingModels, setLoadingModels] = useState(false);
+  const [discoveredModels, setDiscoveredModels] = useState<GeminiModelInfo[]>([]);
+  const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const handleToggleEnabled = (checked: boolean) => {
+    const nextProvider: AiProvider = checked
+      ? ai.provider === 'none'
+        ? 'gemini'
+        : ai.provider
+      : 'none';
+    updateSettings({
+      ai: {
+        ...ai,
+        enabled: checked,
+        provider: nextProvider,
+        endpoint:
+          checked && nextProvider === 'gemini' && !ai.endpoint
+            ? GEMINI_DEFAULT_ENDPOINT
+            : ai.endpoint,
+        model:
+          checked && nextProvider === 'gemini' && !ai.model
+            ? GEMINI_DEFAULT_MODEL
+            : ai.model,
+        features,
+        dailyQuota,
+      },
+    });
+    setStatusMsg(null);
+  };
+
+  const handleProviderChange = (nextProvider: AiProvider) => {
+    const isEnabled = nextProvider !== 'none';
+    updateSettings({
+      ai: {
+        ...ai,
+        enabled: isEnabled,
+        provider: nextProvider,
+        endpoint:
+          nextProvider === 'gemini'
+            ? GEMINI_DEFAULT_ENDPOINT
+            : nextProvider === 'ollama'
+              ? ai.endpoint || 'http://localhost:11434'
+              : ai.endpoint === GEMINI_DEFAULT_ENDPOINT
+                ? ''
+                : ai.endpoint,
+        model:
+          nextProvider === 'gemini'
+            ? ai.model && /gemini/i.test(ai.model)
+              ? ai.model
+              : GEMINI_DEFAULT_MODEL
+            : nextProvider === 'ollama'
+              ? ai.model && !/gemini/i.test(ai.model)
+                ? ai.model
+                : 'llama3.2'
+              : ai.model && !/gemini/i.test(ai.model)
+                ? ai.model
+                : 'gpt-4o-mini',
+        features,
+        dailyQuota,
+      },
+    });
+    setStatusMsg(null);
+  };
+
+  const handleLoadGeminiModels = async () => {
+    setLoadingModels(true);
+    setStatusMsg(null);
+    const res = await listGeminiModels(ai.apiKey || '', ai.endpoint || GEMINI_DEFAULT_ENDPOINT);
+    setLoadingModels(false);
+    if (!res.ok) {
+      setStatusMsg({ ok: false, text: res.error || 'Impossible de charger les modèles.' });
+      return;
+    }
+    setDiscoveredModels(res.models);
+    if (res.models.length > 0 && !res.models.some((m) => m.id === ai.model)) {
+      const preferred =
+        res.models.find((m) => /3\.8-flash|3\.6-flash|2\.5-flash/i.test(m.id)) ?? res.models[0]!;
+      updateSettings({ ai: { ...ai, model: preferred.id } });
+    }
+    setStatusMsg({
+      ok: true,
+      text: `${res.models.length} modèle${res.models.length > 1 ? 's' : ''} Gemini détecté${res.models.length > 1 ? 's' : ''} sur ta clé ✓`,
+    });
+  };
+
+  const handleTestConnection = async () => {
+    setTesting(true);
+    setStatusMsg(null);
+    try {
+      const res = await testAiConnection(ai);
+      if (res.ok) {
+        setStatusMsg({
+          ok: true,
+          text: `Connexion réussie (${ai.model || GEMINI_DEFAULT_MODEL}) : « ${res.text.slice(0, 40)} » ✓`,
+        });
+      } else {
+        setStatusMsg({ ok: false, text: res.error || 'Échec du test de connexion.' });
+      }
+    } catch (err) {
+      setStatusMsg({
+        ok: false,
+        text: err instanceof Error ? err.message : 'Erreur de configuration IA.',
+      });
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const modelChoices =
+    discoveredModels.length > 0
+      ? discoveredModels.map((m) => ({ id: m.id, label: `${m.displayName} (${m.id})` }))
+      : GEMINI_RECOMMENDED_MODELS.map((m) => ({ id: m.id, label: `${m.label} — ${m.note}` }));
+
+  return (
+    <div data-testid="settings-ai-panel" className="space-y-4 pt-2 border-t border-[var(--border)]">
+      <p className="text-xs text-[var(--muted)] m-0 leading-relaxed">
+        Par défaut, Cap 4e n&apos;effectue aucun appel réseau et reste 100 % hors-ligne. Un parent peut
+        activer ici l&apos;assistant IA dynamique (tuteur socratique, coach oral Langues avec micro,
+        exercices et contrôles blancs inédits). <strong>Ta clé API reste uniquement sur cet appareil</strong>{' '}
+        et n&apos;est jamais incluse dans les QR codes ou sauvegardes JSON.
+      </p>
+
+      <label className="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+        <input
+          type="checkbox"
+          data-testid="settings-ai-enabled-checkbox"
+          checked={ai.enabled}
+          onChange={(e) => handleToggleEnabled(e.target.checked)}
+        />
+        <span>Activer l&apos;assistant IA dynamique (BYOK Gemini / OpenAI / Ollama)</span>
+      </label>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label className="block text-xs">
+          <span className="block font-bold text-[var(--muted)] mb-1">Fournisseur IA</span>
+          <select
+            data-testid="settings-ai-provider-select"
+            value={ai.provider}
+            onChange={(e) => handleProviderChange(e.target.value as AiProvider)}
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs font-semibold"
+          >
+            <option value="none">Désactivé (100 % hors-ligne)</option>
+            <option value="gemini">Google Gemini API (recommandé · audio natif)</option>
+            <option value="openai_compatible">API OpenAI-compatible (OpenRouter, Mistral…)</option>
+            <option value="ollama">Ollama local (PC familial)</option>
+          </select>
+        </label>
+
+        <label className="block text-xs">
+          <span className="block font-bold text-[var(--muted)] mb-1">
+            Plafond quotidien doux ({usage.count} / {dailyQuota} aujourd&apos;hui)
+          </span>
+          <select
+            data-testid="settings-ai-quota-select"
+            value={dailyQuota}
+            onChange={(e) =>
+              updateSettings({ ai: { ...ai, dailyQuota: Number(e.target.value) || 60 } })
+            }
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs font-semibold"
+          >
+            <option value={30}>30 requêtes / jour (modéré)</option>
+            <option value={60}>60 requêtes / jour (recommandé)</option>
+            <option value={120}>120 requêtes / jour (intensif)</option>
+            <option value={250}>250 requêtes / jour (large)</option>
+          </select>
+        </label>
+      </div>
+
+      {ai.provider === 'gemini' && (
+        <div className="rounded-xl bg-[var(--indigo-soft)]/50 border border-[var(--indigo)]/25 p-3 text-xs text-[var(--ink-soft)] space-y-1">
+          <div className="font-bold text-[var(--indigo)]">
+            Clé API Google AI Studio (BYOK)
+          </div>
+          <p className="m-0">
+            Crée une clé gratuite sur <strong>aistudio.google.com/apikey</strong> (les modèles Flash et
+            audio bénéficient d&apos;un tier gratuit généreux, ou de ton compte Google Cloud facturé à
+            l&apos;usage ; l&apos;abonnement web Gemini Ultra seul ne génère pas de clé REST).
+          </p>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label className="block text-xs">
+          <span className="block font-bold text-[var(--muted)] mb-1">
+            {ai.provider === 'gemini' ? 'Clé API Gemini (Google AI Studio)' : 'Clé API (optionnelle pour Ollama)'}
+          </span>
+          <input
+            type="password"
+            data-testid="settings-ai-key-input"
+            value={ai.apiKey ?? ''}
+            onChange={(e) => updateSettings({ ai: { ...ai, apiKey: e.target.value } })}
+            placeholder={ai.provider === 'gemini' ? 'AIzaSy...' : 'sk-...'}
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs"
+          />
+        </label>
+
+        <label className="block text-xs">
+          <span className="block font-bold text-[var(--muted)] mb-1">Modèle IA</span>
+          {ai.provider === 'gemini' ? (
+            <select
+              data-testid="settings-ai-model-select"
+              value={ai.model || GEMINI_DEFAULT_MODEL}
+              onChange={(e) => updateSettings({ ai: { ...ai, model: e.target.value } })}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs font-semibold"
+            >
+              {!modelChoices.some((m) => m.id === (ai.model || GEMINI_DEFAULT_MODEL)) && ai.model && (
+                <option value={ai.model}>{ai.model}</option>
+              )}
+              {modelChoices.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type="text"
+              data-testid="settings-ai-model-input"
+              value={ai.model}
+              onChange={(e) => updateSettings({ ai: { ...ai, model: e.target.value } })}
+              placeholder={ai.provider === 'ollama' ? 'llama3.2' : 'gpt-4o-mini'}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs"
+            />
+          )}
+        </label>
+      </div>
+
+      <label className="block text-xs">
+        <span className="block font-bold text-[var(--muted)] mb-1">Endpoint API / Ollama</span>
+        <input
+          type="url"
+          data-testid="settings-ai-endpoint-input"
+          value={ai.endpoint}
+          onChange={(e) => updateSettings({ ai: { ...ai, endpoint: e.target.value } })}
+          placeholder={
+            ai.provider === 'gemini'
+              ? GEMINI_DEFAULT_ENDPOINT
+              : ai.provider === 'ollama'
+                ? 'http://localhost:11434'
+                : 'https://api.openai.com'
+          }
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs"
+        />
+      </label>
+
+      {/* Granular Parent Feature Controls */}
+      <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3 space-y-2">
+        <div className="text-xs font-bold text-[var(--ink)]">Modules IA autorisés</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={features.tutor}
+              onChange={(e) =>
+                updateSettings({
+                  ai: { ...ai, features: { ...features, tutor: e.target.checked } },
+                })
+              }
+            />
+            <span>🤖 Tuteur socratique</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={features.languages}
+              onChange={(e) =>
+                updateSettings({
+                  ai: { ...ai, features: { ...features, languages: e.target.checked } },
+                })
+              }
+            />
+            <span>🎙️ Coach Langues &amp; écrit</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={features.dynamicExercises}
+              onChange={(e) =>
+                updateSettings({
+                  ai: { ...ai, features: { ...features, dynamicExercises: e.target.checked } },
+                })
+              }
+            />
+            <span>✨ Exercices &amp; DST IA</span>
+          </label>
+        </div>
+      </div>
+
+      {/* Test & Model Discovery Actions */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-testid="settings-ai-test-btn"
+          disabled={!ai.enabled || testing}
+          onClick={() => void handleTestConnection()}
+          className="cap-btn-primary px-4 py-2 text-xs"
+        >
+          {testing ? 'Test en cours…' : 'Tester la connexion IA'}
+        </button>
+
+        {ai.provider === 'gemini' && (
+          <button
+            type="button"
+            data-testid="settings-ai-load-models-btn"
+            disabled={!ai.apiKey?.trim() || loadingModels}
+            onClick={() => void handleLoadGeminiModels()}
+            className="cap-btn-soft px-3.5 py-2 text-xs"
+          >
+            {loadingModels ? 'Chargement…' : 'Charger mes modèles Gemini'}
+          </button>
+        )}
+      </div>
+
+      {statusMsg && (
+        <div
+          data-testid="settings-ai-status"
+          role="status"
+          className={`text-xs font-semibold rounded-xl px-3.5 py-2.5 border ${
+            statusMsg.ok
+              ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/35'
+              : 'bg-[var(--rose-soft)] text-[var(--rose)] border-[var(--rose)]/35'
+          }`}
+        >
+          {statusMsg.text}
+        </div>
+      )}
+    </div>
+  );
+};
+

@@ -740,11 +740,18 @@ export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): Sync
 }
 
 export function applySyncPayloadToDb(db: AppDatabase, remote: SyncPayload): AppDatabase {
+  const localApiKey = db?.settings?.ai?.apiKey || '';
   const merged = mergeSyncPayloads(dbToSyncPayload(db), remote);
   return {
     ...db,
     profile: merged.profile,
-    settings: merged.settings,
+    settings: {
+      ...merged.settings,
+      ai: {
+        ...merged.settings.ai,
+        apiKey: localApiKey,
+      },
+    },
     fsrs: merged.fsrs,
     notions: merged.notions,
     exams: merged.exams,

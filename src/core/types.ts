@@ -732,12 +732,22 @@ export interface UserProfile {
   updatedAt: number;
 }
 
+export type AiProvider = 'none' | 'gemini' | 'openai_compatible' | 'ollama';
+
+export interface AiFeatureFlags {
+  tutor: boolean;
+  languages: boolean;
+  dynamicExercises: boolean;
+}
+
 export interface AiConfig {
   enabled: boolean;
-  provider: 'none' | 'openai_compatible' | 'ollama';
+  provider: AiProvider;
   endpoint: string;
   model: string;
   apiKey?: string;
+  features?: AiFeatureFlags;
+  dailyQuota?: number;
   updatedAt: number;
 }
 

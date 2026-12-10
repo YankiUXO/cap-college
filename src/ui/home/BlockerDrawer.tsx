@@ -1,7 +1,12 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { askOptionalAi, buildSocraticPrompt } from '../../core/ai-connector';
+import {
+  askOptionalAi,
+  buildSocraticPrompt,
+  isAiFeatureEnabled,
+} from '../../core/ai-connector';
 import { searchHomeworkBlockers } from '../../engines/blocker-triage';
 import type { BlockerResult } from '../../engines/blocker-triage';
+import { AiTutorDrawer } from '../ai/AiTutorDrawer';
 import { RichText } from '../components/RichText';
 import { useApp } from '../state/AppContext';
 import { useDialogA11y } from './ExamModal';
@@ -18,6 +23,8 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [aiReply, setAiReply] = useState<{ id: string; text: string; error?: string } | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [tutorBlocker, setTutorBlocker] = useState<BlockerResult | null>(null);
+  const aiTutorEnabled = isAiFeatureEnabled(db.settings.ai, 'tutor');
 
   const panelRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -208,6 +215,17 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
                   >
                     {showPrompt ? 'Masquer le prompt tuteur' : 'Générer un prompt tuteur IA'}
                   </button>
+
+                  {aiTutorEnabled && (
+                    <button
+                      type="button"
+                      data-testid="blocker-ai-chat-btn"
+                      onClick={() => setTutorBlocker(res)}
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
+                    >
+                      🤖 Discuter avec le tuteur IA
+                    </button>
+                  )}
                 </div>
 
                 {showPrompt && (
@@ -266,6 +284,18 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
           )}
         </div>
       </div>
+
+      {tutorBlocker && (
+        <AiTutorDrawer
+          open={Boolean(tutorBlocker)}
+          onClose={() => setTutorBlocker(null)}
+          subjectId={tutorBlocker.subjectId}
+          chapterId={tutorBlocker.chapterId}
+          notionId={tutorBlocker.notionId}
+          methodId={tutorBlocker.method?.id}
+          questionPrompt={query.trim() || tutorBlocker.ifAsked}
+        />
+      )}
     </div>
   );
 };

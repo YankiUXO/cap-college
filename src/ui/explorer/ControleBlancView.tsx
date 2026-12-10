@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isAiFeatureEnabled } from '../../core/ai-connector';
 import {
   gradeQuestion,
   orderClicksToRanks,
@@ -19,6 +20,11 @@ import type {
   SubjectId,
   SvgAstNode,
 } from '../../core/types';
+import {
+  generateDynamicDst,
+  gradeEssayWithAi,
+  type AiEssayGradeResult,
+} from '../../engines/ai-workflows';
 import { GENERATED_DST_FORMATS, generateOnTheFlyDst } from '../../engines/dst-generator';
 import {
   computeDstRemediation,
@@ -424,12 +430,25 @@ export const ControleBlancView: React.FC = () => {
   const {
     contentIndex,
     db,
+    isOffline,
     navigate,
     recordControleBlanc,
     launchDailySession,
     pendingControleBlanc,
     consumeControleBlancLaunch,
   } = useApp();
+
+  // Optional AI Contrôle Blanc & Essay Grader states (hidden when AI is OFF)
+  const aiDynDstEnabled = isAiFeatureEnabled(db.settings.ai, 'dynamicExercises');
+  const aiEssayEnabled =
+    isAiFeatureEnabled(db.settings.ai, 'dynamicExercises') ||
+    isAiFeatureEnabled(db.settings.ai, 'languages');
+  const [aiGenIncludeEssay, setAiGenIncludeEssay] = useState(false);
+  const [aiGenLoading, setAiGenLoading] = useState(false);
+  const [aiGenError, setAiGenError] = useState<string | null>(null);
+  const [aiEssayLoading, setAiEssayLoading] = useState<Record<number, boolean>>({});
+  const [aiEssayFeedback, setAiEssayFeedback] = useState<Record<number, AiEssayGradeResult>>({});
+  const [aiEssayError, setAiEssayError] = useState<Record<number, string>>({});
 
   const allDsts = useMemo(() => {
     const out: {
@@ -784,6 +803,9 @@ export const ControleBlancView: React.FC = () => {
         questions: prepared,
       });
       setAnswers(draftToRestore ? { ...draftToRestore.answers } : {});
+      setAiEssayLoading({});
+      setAiEssayFeedback({});
+      setAiEssayError({});
       setEssayRubricScores(
         draftToRestore ? { ...draftToRestore.essayRubricScores } : {},
       );
@@ -1350,12 +1372,121 @@ export const ControleBlancView: React.FC = () => {
               <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
                 Grille d&apos;auto-évaluation ({formatPts(qPts)} pts)
               </div>
-              <span className="text-xs text-[var(--muted)]">
-                {result
-                  ? 'Compare avec le corrigé modèle et ajuste tes points :'
-                  : 'Tu peux t’auto-évaluer avant ou après la correction'}
-              </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                {aiEssayEnabled && (
+                  <button
+                    type="button"
+                    data-testid={`dst-essay-ai-grade-btn-${idx}`}
+                    disabled={
+                      Boolean(aiEssayLoading[idx]) ||
+                      isOffline ||
+                      typeof answers[idx] !== 'string' ||
+                      countWords(String(answers[idx] || '')) < 5
+                    }
+                    onClick={async () => {
+                      const text = typeof answers[idx] === 'string' ? answers[idx] : '';
+                      setAiEssayError((prev) => {
+                        const next = { ...prev };
+                        delete next[idx];
+                        return next;
+                      });
+                      setAiEssayLoading((prev) => ({ ...prev, [idx]: true }));
+                      try {
+                        const res = await gradeEssayWithAi({
+                          db,
+                          contentIndex,
+                          subjectId: (q.subjectId || activeSession?.dst.subjectId || 'fr') as SubjectId,
+                          chapterId: q.chapterId || activeSession?.dst.chapterId,
+                          prompt: plainTitle(q.prompt || ''),
+                          studentText: text,
+                          rubric: q.rubric ?? [],
+                          modelAnswer: typeof q.model === 'string' ? plainTitle(q.model) : undefined,
+                          minWords: q.minWords,
+                          maxWords: q.maxWords,
+                          config: db.settings.ai,
+                        });
+                        if (!res.ok || !res.data) {
+                          setAiEssayError((prev) => ({
+                            ...prev,
+                            [idx]: res.error || 'Évaluation IA indisponible.',
+                          }));
+                          return;
+                        }
+                        setAiEssayFeedback((prev) => ({ ...prev, [idx]: res.data! }));
+                        for (const c of res.data.criteria) {
+                          const steps = getRubricScoreSteps(c.max);
+                          // Snap to closest valid step button
+                          let bestStep = steps[0] ?? 0;
+                          let bestDist = Infinity;
+                          for (const s of steps) {
+                            const d = Math.abs(s - c.earned);
+                            if (d < bestDist) {
+                              bestDist = d;
+                              bestStep = s;
+                            }
+                          }
+                          handleRubricScoreSelect(idx, c.index, bestStep);
+                        }
+                      } catch (err) {
+                        setAiEssayError((prev) => ({
+                          ...prev,
+                          [idx]: err instanceof Error ? err.message : 'Erreur d’évaluation IA.',
+                        }));
+                      } finally {
+                        setAiEssayLoading((prev) => ({ ...prev, [idx]: false }));
+                      }
+                    }}
+                    className="px-3 py-1 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/35 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {aiEssayLoading[idx] ? 'Évaluation IA…' : '✨ Évaluer ma rédaction avec l’IA'}
+                  </button>
+                )}
+                <span className="text-xs text-[var(--muted)]">
+                  {result
+                    ? 'Compare avec le corrigé modèle et ajuste tes points :'
+                    : 'Tu peux t’auto-évaluer avant ou après la correction'}
+                </span>
+              </div>
             </div>
+
+            {aiEssayError[idx] && (
+              <div
+                role="alert"
+                className="rounded-lg bg-[var(--rose-soft)] text-[var(--rose)] border border-[var(--rose)]/30 px-3 py-1.5 text-xs font-semibold"
+              >
+                {aiEssayError[idx]}
+              </div>
+            )}
+
+            {aiEssayFeedback[idx] && (
+              <div
+                data-testid={`dst-essay-ai-feedback-${idx}`}
+                className="rounded-xl bg-[var(--indigo-soft)]/40 border border-[var(--indigo)]/30 p-3 text-xs space-y-2"
+              >
+                <div className="font-extrabold text-[var(--indigo)]">
+                  ✨ Retour IA ({formatPts(aiEssayFeedback[idx]!.totalEarned)} /{' '}
+                  {formatPts(aiEssayFeedback[idx]!.totalMax)} pts pré-remplis)
+                </div>
+                <p className="m-0 font-semibold text-[var(--ink)]">
+                  {aiEssayFeedback[idx]!.encouragement}
+                </p>
+                {aiEssayFeedback[idx]!.criteria.length > 0 && (
+                  <ul className="m-0 pl-4 space-y-0.5 text-[var(--ink-soft)]">
+                    {aiEssayFeedback[idx]!.criteria.map((c) => (
+                      <li key={c.index}>
+                        <strong>{c.label}</strong> ({formatPts(c.earned)}/{formatPts(c.max)}) :{' '}
+                        {c.comment}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {aiEssayFeedback[idx]!.improvements.length > 0 && (
+                  <div className="text-[var(--amber)]">
+                    <strong>À améliorer :</strong> {aiEssayFeedback[idx]!.improvements.join(' · ')}
+                  </div>
+                )}
+              </div>
+            )}
             <div className="space-y-2">
               {q.rubric.map((crit, cIdx) => {
                 const chosenScore = essayRubricScores[idx]?.[cIdx];
@@ -2081,16 +2212,84 @@ export const ControleBlancView: React.FC = () => {
                 })}
               </div>
 
-              <button
-                type="button"
-                data-testid="controle-blanc-generate-btn"
-                disabled={!resolvedGenChapterId}
-                onClick={handleGenerateCustomDst}
-                className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
-              >
-                Générer et démarrer →
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="controle-blanc-generate-btn"
+                  disabled={!resolvedGenChapterId}
+                  onClick={handleGenerateCustomDst}
+                  className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
+                >
+                  Générer et démarrer →
+                </button>
+
+                {aiDynDstEnabled && (
+                  <button
+                    type="button"
+                    data-testid="controle-blanc-ai-generate-btn"
+                    disabled={!resolvedGenChapterId || aiGenLoading || isOffline}
+                    onClick={async () => {
+                      if (!resolvedGenChapterId) return;
+                      setAiGenError(null);
+                      setAiGenLoading(true);
+                      try {
+                        const res = await generateDynamicDst({
+                          db,
+                          contentIndex,
+                          chapterId: resolvedGenChapterId,
+                          format: genFormat,
+                          difficulty: db.settings.studyPace === 'fast' ? 'defi' : 'standard',
+                          includeEssay: aiGenIncludeEssay,
+                          config: db.settings.ai,
+                        });
+                        if (!res.ok || !res.dst) {
+                          setAiGenError(
+                            res.error || 'Impossible de générer ce contrôle blanc avec l’IA.',
+                          );
+                          return;
+                        }
+                        startDst(res.dst, { fresh: true });
+                      } catch (err) {
+                        setAiGenError(
+                          err instanceof Error ? err.message : 'Erreur de génération IA.',
+                        );
+                      } finally {
+                        setAiGenLoading(false);
+                      }
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--indigo)] text-white border border-[var(--indigo)] hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
+                  >
+                    {aiGenLoading ? 'Création du sujet IA…' : '✨ Sujet inédit IA (Gemini)'}
+                  </button>
+                )}
+              </div>
             </div>
+
+            {aiDynDstEnabled && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60 text-xs">
+                <label className="inline-flex items-center gap-2 font-semibold text-[var(--ink-soft)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    data-testid="controle-blanc-ai-essay-checkbox"
+                    checked={aiGenIncludeEssay}
+                    onChange={(e) => setAiGenIncludeEssay(e.target.checked)}
+                  />
+                  <span>Inclure 1 question ouverte rédigée (évaluable par l&apos;IA)</span>
+                </label>
+                <span className="text-[11px] text-[var(--muted)]">
+                  Adapté au chapitre &amp; vérifié sur 20 pts
+                </span>
+              </div>
+            )}
+
+            {aiGenError && (
+              <div
+                role="alert"
+                className="rounded-xl bg-[var(--rose-soft)] text-[var(--rose)] border border-[var(--rose)]/30 px-3 py-2 text-xs font-semibold"
+              >
+                {aiGenError}
+              </div>
+            )}
           </section>
 
           {/* F15 — Catalog Subject, Status, Format & Search Filters */}
