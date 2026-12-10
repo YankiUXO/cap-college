@@ -14,6 +14,7 @@ import {
   LANGUAGE_GENERATORS,
   registerLanguageGenerators,
 } from './language-generators.js';
+import { getGeneratorProgressiveHints } from '../progressive-hints';
 
 export {
   FR_TENSES,
@@ -158,6 +159,31 @@ export function generateCanonicalQuestion(
   if (raw.audio) q.audio = raw.audio;
   if (raw.tag) q.tag = raw.tag;
   if (raw.ruleId) q.ruleId = raw.ruleId;
+
+  const rawHints: string[] = [];
+  if (Array.isArray(rawRec['hints'])) {
+    for (const h of rawRec['hints'] as unknown[]) {
+      if (typeof h === 'string' && h.trim().length > 0 && !rawHints.includes(h.trim())) {
+        rawHints.push(h.trim());
+      }
+    }
+  }
+  if (typeof rawRec['hint'] === 'string' && rawRec['hint'].trim().length > 0) {
+    const h = rawRec['hint'].trim();
+    if (!rawHints.includes(h)) rawHints.push(h);
+  }
+  if (rawHints.length < 2 && q.tier >= 3) {
+    const genHints = getGeneratorProgressiveHints(spec);
+    if (genHints) {
+      for (const gh of genHints) {
+        if (!rawHints.includes(gh)) rawHints.push(gh);
+        if (rawHints.length >= 2) break;
+      }
+    }
+  }
+  if (rawHints.length > 0) {
+    q.hints = rawHints.slice(0, 2);
+  }
 
   return q;
 }

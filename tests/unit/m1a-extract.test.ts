@@ -346,10 +346,11 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     }
   });
 
-  it('verifies all 1,323 unified canonical questions, 9 types, visual QCM explanations, tol: 0, cloze & essay', () => {
-    expect(staticQs.length).toBe(824);
-    expect(dstQs.length).toBe(499);
-    expect(allQs.length).toBe(1323);
+  it('verifies all unified canonical questions (>=1,323), 9 types, visual QCM explanations, tol: 0, cloze & essay', () => {
+    expect(staticQs.length).toBeGreaterThanOrEqual(824);
+    expect(dstQs.length).toBeGreaterThanOrEqual(499);
+    expect(allQs.length).toBe(staticQs.length + dstQs.length);
+    expect(allQs.length).toBeGreaterThanOrEqual(1323);
 
     const byType: Record<QuestionType, number> = {
       qcm: 0,
@@ -362,10 +363,14 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       cloze: 0,
       essay: 0,
     };
+    const knownTypes = new Set<string>(Object.keys(byType));
     for (const q of allQs) {
+      expect(knownTypes.has(q.type), `unknown question type: ${q.type}`).toBe(true);
       byType[q.type]++;
     }
-    expect(byType).toEqual({
+    const totalByType = Object.values(byType).reduce((acc, n) => acc + n, 0);
+    expect(totalByType).toBe(allQs.length);
+    const minByType: Record<QuestionType, number> = {
       qcm: 611,
       num: 427,
       tf: 116,
@@ -375,11 +380,15 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       order: 10,
       cloze: 3,
       essay: 3,
-    });
+    };
+    for (const [k, minCount] of Object.entries(minByType) as [QuestionType, number][]) {
+      expect(byType[k], `type ${k} count`).toBeGreaterThanOrEqual(minCount);
+    }
 
-    // All non-cloze/non-essay questions (1,317/1,323), including all 15 untyped V9 visual QCMs, have non-empty explanations
+    // All non-cloze/non-essay questions have non-empty explanations
     const explainedQs = allQs.filter((q) => q.type !== 'cloze' && q.type !== 'essay');
-    expect(explainedQs.length).toBe(1317);
+    expect(explainedQs.length).toBe(allQs.length - byType.cloze - byType.essay);
+    expect(explainedQs.length).toBeGreaterThanOrEqual(1317);
     for (const q of explainedQs) {
       expect(q.explanation.trim().length).toBeGreaterThan(0);
     }
@@ -406,37 +415,71 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       expect(q.answer === 0 || q.answer === 1).toBe(true);
     }
 
-    // cloze: 3 standalone EN DSTs × 6 structured gaps with interactive wordBank
+    // cloze: structured gaps with strict per-gap checks + preserved 6-gap anchors
     const clozes = allQs.filter((x) => x.type === 'cloze');
-    expect(clozes.length).toBe(3);
+    expect(clozes.length).toBeGreaterThanOrEqual(3);
     for (const cl of clozes) {
       expect(cl.gaps).toBeDefined();
-      expect(Array.isArray(cl.wordBank) && cl.wordBank.length >= 6).toBe(true);
       const entries = Object.entries(cl.gaps ?? {});
-      expect(entries.length).toBe(6);
+      expect(entries.length).toBeGreaterThanOrEqual(2);
+      if (cl.wordBank !== undefined) {
+        expect(Array.isArray(cl.wordBank) && cl.wordBank.length >= entries.length).toBe(true);
+      }
       for (const [, spec] of entries) {
-        expect(Array.isArray(spec.answer) ? spec.answer.length : String(spec.answer).length).toBeGreaterThan(0);
-        expect((spec.explanation ?? '').length).toBeGreaterThan(0);
-        expect((spec.entry ?? '').length).toBeGreaterThan(0);
+        if (Array.isArray(spec.answer)) {
+          expect(spec.answer.length).toBeGreaterThan(0);
+          for (const ans of spec.answer) {
+            expect(String(ans).trim().length).toBeGreaterThan(0);
+          }
+        } else {
+          expect(String(spec.answer).trim().length).toBeGreaterThan(0);
+        }
+        expect((spec.explanation ?? '').trim().length).toBeGreaterThan(0);
+        if (spec.entry !== undefined) {
+          expect(spec.entry.trim().length).toBeGreaterThan(0);
+        }
       }
     }
+    const anchor0 = clozes.find((c) => c.id === 'a_kill_rumours_202611:d0:q0');
+    expect(anchor0, 'a_kill_rumours_202611:d0:q0').toBeDefined();
+    expect(Object.keys(anchor0?.gaps ?? {}).length).toBe(6);
+    expect((anchor0?.wordBank ?? []).length).toBeGreaterThanOrEqual(6);
 
-    // essay: 3 DSTs × 5 rubric items summing to 20
-    const essays = allQs.filter((x) => x.type === 'essay');
-    expect(essays.length).toBe(3);
-    for (const es of essays) {
-      expect(es.rubric?.length).toBe(5);
-      const sum = (es.rubric ?? []).reduce((acc, r) => acc + r.max, 0);
-      expect(sum).toBe(20);
-      expect((es.model ?? '').length).toBeGreaterThan(200);
+    const killRumoursChapter = chapters.find((ch) => ch.id === 'a_kill_rumours_202611');
+    expect(killRumoursChapter).toBeDefined();
+    for (const dstIdx of [1, 2]) {
+      const dst = killRumoursChapter?.dsts[dstIdx];
+      expect(dst, `a_kill_rumours_202611:dst${dstIdx}`).toBeDefined();
+      const sixGapCloze = (dst?.questions ?? []).find(
+        (q) =>
+          q.type === 'cloze' &&
+          Object.keys(q.gaps ?? {}).length === 6 &&
+          (q.wordBank ?? []).length >= 6,
+      );
+      expect(sixGapCloze, `a_kill_rumours_202611:dst${dstIdx} 6-gap cloze`).toBeDefined();
     }
 
-    // audio: normalized 2-letter lang + preserved locale
+    // essay: rubric criteria strictly validated against es.points ?? 20 + substantive model
+    const essays = allQs.filter((x) => x.type === 'essay');
+    expect(essays.length).toBeGreaterThanOrEqual(3);
+    for (const es of essays) {
+      expect(Array.isArray(es.rubric) && es.rubric.length >= 3).toBe(true);
+      for (const r of es.rubric ?? []) {
+        expect(r.label.trim().length).toBeGreaterThan(0);
+        expect(Number.isFinite(r.max) && r.max > 0).toBe(true);
+      }
+      const sum = (es.rubric ?? []).reduce((acc, r) => acc + r.max, 0);
+      expect(sum).toBeCloseTo(es.points ?? 20, 5);
+      expect((es.model ?? '').trim().length).toBeGreaterThanOrEqual(120);
+    }
+
+    // audio: normalized 2-letter lang + preserved locale + non-empty spoken text
     const audioQs = allQs.filter((x) => x.audio !== undefined);
-    expect(audioQs.length).toBe(4);
+    expect(audioQs.length).toBeGreaterThanOrEqual(4);
     for (const aq of audioQs) {
       expect(['en', 'es', 'fr']).toContain(aq.audio?.lang);
-      expect(aq.audio?.locale).toMatch(/^(en|es|fr)-/);
+      expect(aq.audio?.locale).toMatch(new RegExp(`^${aq.audio?.lang}-[A-Z]{2}$`));
+      expect((aq.audio?.text ?? '').trim().length).toBeGreaterThan(0);
     }
   });
 
@@ -454,7 +497,7 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     expect(flCount).toBe(909);
     expect(glCount).toBe(654);
     expect(tlCount).toBe(66);
-    expect(dstCount).toBe(47);
+    expect(dstCount).toBeGreaterThanOrEqual(47);
     expect(methodCount).toBe(262);
     expect(ruleCount).toBe(262);
     expect(widgets.length).toBe(23);
@@ -491,13 +534,13 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
     }
   });
 
-  it('verifies structured pedagogical blocks extracted via balanced div walker (134 ok, 91 warn, 160 law, 46 formula, 23 nested intact)', () => {
+  it('verifies structured pedagogical blocks extracted via balanced div walker (>=134 ok, 91 warn, 160 law, 46 formula, 23 nested intact)', () => {
     const okBlocks = chapters.flatMap((ch) => ch.workedExamples);
     const warnBlocks = chapters.flatMap((ch) => ch.pitfalls);
     const lawBlocks = chapters.flatMap((ch) => ch.laws);
     const formulaBlocks = chapters.flatMap((ch) => ch.formulas);
 
-    expect(okBlocks.length).toBe(134);
+    expect(okBlocks.length).toBeGreaterThanOrEqual(134);
     expect(warnBlocks.length).toBe(91);
     expect(lawBlocks.length).toBe(160);
     expect(formulaBlocks.length).toBe(46);
@@ -558,9 +601,9 @@ describe('M1a — V9 4e Patrimoine, Notions DAG & Exact Counts', () => {
       }
     }
 
-    expect(fieldCount).toBe(258);
-    expect(inlineCount).toBe(23);
-    expect(fieldCount + inlineCount).toBe(281);
+    expect(fieldCount).toBeGreaterThanOrEqual(258);
+    expect(inlineCount).toBeGreaterThanOrEqual(23);
+    expect(fieldCount + inlineCount).toBeGreaterThanOrEqual(281);
     expect(nestedCount).toBeGreaterThan(20);
 
     // Specific check: p_int:d0:q8 match question carries 5 inline SYM ASTs

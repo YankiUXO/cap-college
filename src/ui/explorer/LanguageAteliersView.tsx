@@ -72,7 +72,10 @@ const EMPTY_INPUT_MSG = 'Écris une réponse avant de vérifier.';
 interface SharedTabProps {
   activeLang: LanguageCode;
   db: AppDatabase;
-  mutateLangDb: (mutator: (draft: AppDatabase) => void) => void;
+  mutateLangDb: (
+    mutator: (draft: AppDatabase) => void,
+    opts?: { countActivity?: boolean },
+  ) => void;
   bank: LanguageBank;
   voicesVersion: number;
   onSelectLang: (lang: LanguageCode) => void;
@@ -1161,7 +1164,6 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
   db,
   mutateLangDb,
   bank,
-  onSelectLang,
 }) => {
   const dbRef = useRef(db);
   dbRef.current = db;
@@ -1169,6 +1171,8 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
   const [subMode, setSubMode] = useState<'srs' | 'false_friends' | 'connectors'>(
     activeLang === 'fr' ? 'connectors' : 'srs',
   );
+  const effectiveSubMode: 'srs' | 'false_friends' | 'connectors' =
+    activeLang === 'fr' ? 'connectors' : subMode;
   const [theme, setTheme] = useState<string>('all');
   const [level, setLevel] = useState<LevelChoice>('4e');
   const [mode, setMode] = useState<VocabDrillMode>('fr_to_target');
@@ -1256,51 +1260,59 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
     <div className="space-y-4 min-w-0">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <h2 className="text-lg font-extrabold m-0">Vocabulaire, Faux-amis &amp; Connecteurs</h2>
+          <h2 className="text-lg font-extrabold m-0">
+            {activeLang === 'fr' ? 'Connecteurs logiques' : 'Vocabulaire, Faux-amis & Connecteurs'}
+          </h2>
           <p className="text-xs text-[var(--muted)] m-0">
-            Cartes SRS (boîtes Leitner), pièges des faux-amis et 114 connecteurs logiques.
+            {activeLang === 'fr'
+              ? '38 connecteurs logiques classés par fonction + quiz d’application.'
+              : 'Cartes SRS (boîtes Leitner), pièges des faux-amis et 114 connecteurs logiques.'}
           </p>
         </div>
 
         <div role="tablist" aria-label="Sous-modes vocabulaire" className="flex flex-wrap gap-1.5">
+          {activeLang !== 'fr' && (
+            <>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={effectiveSubMode === 'srs'}
+                onClick={() => {
+                  stopSpeech();
+                  setSubMode('srs');
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                  effectiveSubMode === 'srs' ? pillActiveCls : pillIdleCls
+                }`}
+              >
+                Vocabulaire SRS
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={effectiveSubMode === 'false_friends'}
+                onClick={() => {
+                  stopSpeech();
+                  setSubMode('false_friends');
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                  effectiveSubMode === 'false_friends' ? pillActiveCls : pillIdleCls
+                }`}
+              >
+                Faux-amis
+              </button>
+            </>
+          )}
           <button
             type="button"
             role="tab"
-            aria-selected={subMode === 'srs'}
-            onClick={() => {
-              stopSpeech();
-              setSubMode('srs');
-            }}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-              subMode === 'srs' ? pillActiveCls : pillIdleCls
-            }`}
-          >
-            Vocabulaire SRS
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subMode === 'false_friends'}
-            onClick={() => {
-              stopSpeech();
-              setSubMode('false_friends');
-            }}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-              subMode === 'false_friends' ? pillActiveCls : pillIdleCls
-            }`}
-          >
-            Faux-amis
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subMode === 'connectors'}
+            aria-selected={effectiveSubMode === 'connectors'}
             onClick={() => {
               stopSpeech();
               setSubMode('connectors');
             }}
             className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-              subMode === 'connectors' ? pillActiveCls : pillIdleCls
+              effectiveSubMode === 'connectors' ? pillActiveCls : pillIdleCls
             }`}
           >
             Connecteurs logiques
@@ -1308,44 +1320,8 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
         </div>
       </div>
 
-      {/* Guard when user selects SRS or False Friends while activeLang === 'fr' */}
-      {activeLang === 'fr' && subMode !== 'connectors' ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 space-y-3">
-          <h3 className="text-base font-extrabold m-0">
-            {subMode === 'srs' ? 'Vocabulaire SRS' : 'Faux-amis'} — Disponible en anglais et en espagnol
-          </h3>
-          <p className="text-sm text-[var(--ink-soft)] m-0">
-            En français, entraîne-toi directement avec les 38 connecteurs logiques pour structurer tes
-            rédactions, ou bascule en anglais / espagnol pour le vocabulaire bilingue et les faux-amis.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectLang('en')}
-              className="cap-btn-primary px-3.5 py-1.5 text-xs"
-            >
-              Basculer en 🇬🇧 Anglais
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectLang('es')}
-              className="cap-btn-soft px-3.5 py-1.5 text-xs"
-            >
-              Basculer en 🇪🇸 Espagnol
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubMode('connectors')}
-              className="cap-btn-soft px-3.5 py-1.5 text-xs"
-            >
-              Voir les Connecteurs (FR)
-            </button>
-          </div>
-        </div>
-      ) : null}
-
       {/* SUB-MODE 1: VOCAB SRS (EN / ES) */}
-      {activeLang !== 'fr' && subMode === 'srs' && (
+      {activeLang !== 'fr' && effectiveSubMode === 'srs' && (
         <div className="space-y-4 min-w-0">
           <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3">
             <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
@@ -1645,7 +1621,7 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
       )}
 
       {/* SUB-MODE 2: FAUX-AMIS (EN / ES) */}
-      {activeLang !== 'fr' && subMode === 'false_friends' && (
+      {activeLang !== 'fr' && effectiveSubMode === 'false_friends' && (
         <div className="space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <p className="text-xs text-[var(--muted)] m-0">
@@ -1698,6 +1674,7 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
                           onClick={() => {
                             if (isDone) return;
                             setFfChoices((p) => ({ ...p, [key]: oi }));
+                            mutateLangDb(() => {}, { countActivity: true });
                           }}
                           className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
                             isCorrectOpt
@@ -1738,7 +1715,7 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
       )}
 
       {/* SUB-MODE 3: CONNECTEURS LOGIQUES (FR / EN / ES) */}
-      {subMode === 'connectors' && (
+      {effectiveSubMode === 'connectors' && (
         <div className="space-y-4 min-w-0">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex flex-wrap gap-1.5">
@@ -1845,6 +1822,7 @@ const VocabAtelierTab: React.FC<SharedTabProps> = ({
                             onClick={() => {
                               if (isDone) return;
                               setConnChoices((p) => ({ ...p, [key]: oi }));
+                              mutateLangDb(() => {}, { countActivity: true });
                             }}
                             className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
                               isCorrectOpt
@@ -2327,6 +2305,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
                           onClick={() => {
                             if (isDone) return;
                             setValeursChoices((p) => ({ ...p, [key]: oi }));
+                            mutateLangDb(() => {}, { countActivity: true });
                           }}
                           className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
                             isCorrectOpt
@@ -2501,6 +2480,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
 const AudioAtelierTab: React.FC<SharedTabProps> = ({
   activeLang,
   db,
+  mutateLangDb,
   voicesVersion,
   onSelectLang,
   onSelectTab,
@@ -2859,7 +2839,11 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
                             <button
                               key={oIdx}
                               type="button"
-                              onClick={() => setAudioChoices((p) => ({ ...p, [qIdx]: oIdx }))}
+                              onClick={() => {
+                                if (isDone) return;
+                                setAudioChoices((p) => ({ ...p, [qIdx]: oIdx }));
+                                mutateLangDb(() => {}, { countActivity: true });
+                              }}
                               className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
                                 isCorrectOpt
                                   ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] font-bold'
@@ -3011,6 +2995,9 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
                     },
                   }));
                   setDictEmptyNotice((p) => ({ ...p, [key]: '' }));
+                  if (!checked) {
+                    mutateLangDb(() => {}, { countActivity: true });
+                  }
                 };
 
                 return (
@@ -3118,7 +3105,7 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
 // TAB 6 — EXPRESSION ÉCRITE (FR / EN / ES — F18)
 // ============================================================================
 
-const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank }) => {
+const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, mutateLangDb }) => {
   const [writingLevel, setWritingLevel] = useState<'4e' | '3e' | 'all'>('4e');
   const [selectedPromptId, setSelectedPromptId] = useState<string>('');
   const [writingText, setWritingText] = useState('');
@@ -3308,7 +3295,11 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank }) => {
                       <button
                         key={oIdx}
                         type="button"
-                        onClick={() => setCompChoices((p) => ({ ...p, [qIdx]: oIdx }))}
+                        onClick={() => {
+                          if (isDone) return;
+                          setCompChoices((p) => ({ ...p, [qIdx]: oIdx }));
+                          mutateLangDb(() => {}, { countActivity: true });
+                        }}
                         className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
                           isCorrectOpt
                             ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] font-bold'
@@ -3495,14 +3486,21 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank }) => {
 // MAIN SHELL — LanguageAteliersView
 // ============================================================================
 
-const TABS: readonly { id: LangTab; label: string; testId: string }[] = [
-  { id: 'verbs', label: 'Verbes irréguliers', testId: 'lang-tab-verbs' },
-  { id: 'grammar', label: 'Grammaire', testId: 'lang-tab-grammar' },
-  { id: 'conjugation', label: 'Conjugaison', testId: 'lang-tab-conjugation' },
-  { id: 'vocab', label: 'Vocabulaire', testId: 'lang-tab-vocab' },
-  { id: 'audio', label: 'Écoute & Audio', testId: 'lang-tab-audio' },
-  { id: 'writing', label: 'Expression écrite', testId: 'lang-tab-writing' },
+const TABS: readonly {
+  id: LangTab;
+  label: string;
+  testId: string;
+  langs: readonly LanguageCode[];
+}[] = [
+  { id: 'verbs', label: 'Verbes irréguliers', testId: 'lang-tab-verbs', langs: ['en'] },
+  { id: 'grammar', label: 'Grammaire', testId: 'lang-tab-grammar', langs: ['en', 'es', 'fr'] },
+  { id: 'conjugation', label: 'Conjugaison', testId: 'lang-tab-conjugation', langs: ['es', 'fr'] },
+  { id: 'vocab', label: 'Vocabulaire', testId: 'lang-tab-vocab', langs: ['en', 'es', 'fr'] },
+  { id: 'audio', label: 'Écoute & Audio', testId: 'lang-tab-audio', langs: ['en', 'es'] },
+  { id: 'writing', label: 'Expression écrite', testId: 'lang-tab-writing', langs: ['en', 'es', 'fr'] },
 ];
+
+const getVisibleTabs = (lang: LanguageCode) => TABS.filter((t) => t.langs.includes(lang));
 
 const LANGUAGES: readonly { id: LanguageCode; label: string }[] = [
   { id: 'en', label: '🇬🇧 Anglais' },
@@ -3512,11 +3510,17 @@ const LANGUAGES: readonly { id: LanguageCode; label: string }[] = [
 
 export const LanguageAteliersView: React.FC = () => {
   const { db, mutateLangDb, navigate } = useApp();
-  const [tab, setTab] = useState<LangTab>('audio');
-  const [activeLang, setActiveLang] = useState<LanguageCode>('en');
+  const [{ activeLang, tab }, setAtelierState] = useState<{
+    activeLang: LanguageCode;
+    tab: LangTab;
+  }>({ activeLang: 'en', tab: 'audio' });
   const [voicesVersion, setVoicesVersion] = useState(0);
 
   const bank = useMemo(() => getLanguageBank(), []);
+  const visibleTabs = useMemo(() => getVisibleTabs(activeLang), [activeLang]);
+  const effectiveTab: LangTab = visibleTabs.some((t) => t.id === tab)
+    ? tab
+    : (visibleTabs[0]?.id ?? 'grammar');
 
   useEffect(() => {
     const unsub = onVoicesChanged(() => setVoicesVersion((v) => v + 1));
@@ -3528,12 +3532,30 @@ export const LanguageAteliersView: React.FC = () => {
 
   const handleSelectLang = (nextLang: LanguageCode) => {
     stopSpeech();
-    setActiveLang(nextLang);
+    setAtelierState((prev) => {
+      const nextVisible = getVisibleTabs(nextLang);
+      return {
+        activeLang: nextLang,
+        tab: nextVisible.some((t) => t.id === prev.tab)
+          ? prev.tab
+          : (nextVisible[0]?.id ?? 'grammar'),
+      };
+    });
   };
 
   const handleSelectTab = (nextTab: LangTab) => {
     stopSpeech();
-    setTab(nextTab);
+    setAtelierState((prev) => {
+      const allowed = getVisibleTabs(prev.activeLang);
+      return {
+        activeLang: prev.activeLang,
+        tab: allowed.some((t) => t.id === nextTab)
+          ? nextTab
+          : (allowed.some((t) => t.id === prev.tab)
+              ? prev.tab
+              : (allowed[0]?.id ?? 'grammar')),
+      };
+    });
   };
 
   const sharedProps: SharedTabProps = {
@@ -3562,7 +3584,8 @@ export const LanguageAteliersView: React.FC = () => {
           </button>
           <h1 className="text-2xl font-extrabold m-0">Ateliers Langues (4e)</h1>
           <p className="text-sm text-[var(--muted)] m-0">
-            6 ateliers interactifs avec répétition espacée, audio hors-ligne et suivi de maîtrise.
+            {visibleTabs.length} ateliers interactifs avec répétition espacée, audio hors-ligne et
+            suivi de maîtrise.
           </p>
         </div>
 
@@ -3584,17 +3607,18 @@ export const LanguageAteliersView: React.FC = () => {
         </div>
       </div>
 
-      {/* 6 Canonical Atelier Tabs — ALWAYS simultaneously visible */}
+      {/* Relevant Atelier Tabs filtered by active language */}
       <div className="flex flex-wrap gap-1.5">
-        {TABS.map((t) => (
+        {visibleTabs.map((t) => (
           <button
             key={t.id}
             type="button"
             data-testid={t.testId}
-            aria-pressed={tab === t.id}
+            aria-pressed={effectiveTab === t.id}
+            aria-selected={effectiveTab === t.id}
             onClick={() => handleSelectTab(t.id)}
             className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border cursor-pointer transition-colors ${
-              tab === t.id ? pillActiveCls : pillIdleCls
+              effectiveTab === t.id ? pillActiveCls : pillIdleCls
             }`}
           >
             {t.label}
@@ -3604,12 +3628,14 @@ export const LanguageAteliersView: React.FC = () => {
 
       {/* Active Tab Panel */}
       <section role="tabpanel" className="cap-card-elevated p-4 sm:p-6 space-y-4 min-w-0">
-        {tab === 'verbs' && <IrregularVerbsTab {...sharedProps} />}
-        {tab === 'grammar' && <GrammarAtelierTab key={activeLang} {...sharedProps} />}
-        {tab === 'conjugation' && <ConjugationAtelierTab key={activeLang} {...sharedProps} />}
-        {tab === 'vocab' && <VocabAtelierTab key={activeLang} {...sharedProps} />}
-        {tab === 'audio' && <AudioAtelierTab key={activeLang} {...sharedProps} />}
-        {tab === 'writing' && <WritingAtelierTab key={activeLang} {...sharedProps} />}
+        {effectiveTab === 'verbs' && <IrregularVerbsTab {...sharedProps} />}
+        {effectiveTab === 'grammar' && <GrammarAtelierTab key={activeLang} {...sharedProps} />}
+        {effectiveTab === 'conjugation' && (
+          <ConjugationAtelierTab key={activeLang} {...sharedProps} />
+        )}
+        {effectiveTab === 'vocab' && <VocabAtelierTab key={activeLang} {...sharedProps} />}
+        {effectiveTab === 'audio' && <AudioAtelierTab key={activeLang} {...sharedProps} />}
+        {effectiveTab === 'writing' && <WritingAtelierTab key={activeLang} {...sharedProps} />}
       </section>
     </div>
   );

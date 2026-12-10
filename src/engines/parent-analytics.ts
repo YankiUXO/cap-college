@@ -1,5 +1,6 @@
 import type { ContentIndex } from '../core/content-index';
 import type {
+  ControleBlancResult,
   ExamReadinessSummary,
   HumanHelpPoint,
   OverconfidenceAlert,
@@ -12,6 +13,47 @@ import { collectExamNotionIds, computeExamReadiness } from './exam-readiness';
 import { diffDaysIso, isoToday } from './fsrs';
 
 export const MIN_ESTIMATE_ATTEMPTS = 10;
+
+export const PARENT_SUBJECT_ORDER: readonly SubjectId[] = [
+  'maths',
+  'fr',
+  'phys',
+  'svt',
+  'hg',
+  'en',
+  'es',
+  'tech',
+] as const;
+
+export interface SubjectParentSummary {
+  subjectId: SubjectId;
+  subjectName: string;
+  attempts: number;
+  correct: number;
+  accuracyPercent: number | null;
+  seenNotions: number;
+  masteredNotions: number;
+  totalNotions: number;
+  coveragePercent: number;
+  masteryPercent: number;
+  controleBlancCount: number;
+  bestDstScore20: number | null;
+  avgDstScore20: number | null;
+  estimatedScore20: number | null;
+}
+
+export interface ParentLanguageSummary {
+  enIrrSeen: number;
+  enIrrMastered: number;
+  vocabEnSeen: number;
+  vocabEsSeen: number;
+  grammarRulesPracticed: number;
+  grammarAttempts: number;
+  grammarAccuracyPercent: number | null;
+  conjFrAttempts: number;
+  conjEsAttempts: number;
+  totalExercises: number;
+}
 
 export interface CalibratedParentDigest extends ParentDigest {
   /** Total graded exercise attempts summed across db.notions. */
@@ -32,6 +74,12 @@ export interface CalibratedParentDigest extends ParentDigest {
   seenNotionsCount: number;
   /** Total count of unique 4e curriculum notions. */
   totalNotionsCount: number;
+  /** Per-subject mastery, coverage and DST /20 breakdown across all 8 subjects (F29). */
+  subjectBreakdown: SubjectParentSummary[];
+  /** Unified Ateliers Langues summary across EN, ES, FR (F29). */
+  languageSummary: ParentLanguageSummary;
+  /** Most recent Contrôle Blanc results (up to 5, newest first). */
+  recentControleBlancs: ControleBlancResult[];
 }
 
 const SUBJECT_NAMES: Readonly<Record<SubjectId, string>> = {
@@ -45,6 +93,48 @@ const SUBJECT_NAMES: Readonly<Record<SubjectId, string>> = {
   tech: 'Technologie',
 };
 
+const ISO_DAY_PREFIX_RE = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/;
+
+function normalizeIsoDateDay(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  const match = ISO_DAY_PREFIX_RE.exec(trimmed);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  if (y < 1970 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    return null;
+  }
+  return `${match[1]}-${match[2]}-${match[3]}`;
+}
+
+function safeNonNegInt(raw: unknown): number {
+  return typeof raw === 'number' && Number.isFinite(raw) ? Math.max(0, Math.trunc(raw)) : 0;
+}
+
+function clampScore20(raw: unknown): number {
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) return 0;
+  return Math.round(Math.max(0, Math.min(20, raw)) * 10) / 10;
+}
+
+function getSubjectName(subjectId: unknown): string {
+  if (typeof subjectId === 'string' && Object.hasOwn(SUBJECT_NAMES, subjectId)) {
+    return SUBJECT_NAMES[subjectId as SubjectId];
+  }
+  const raw = typeof subjectId === 'string' ? subjectId.trim() : '';
+  return raw || 'Matière';
+}
+
+function isWithinLast7Days(rawDate: unknown, todayDay: string): string | null {
+  const day = normalizeIsoDateDay(rawDate);
+  if (!day) return null;
+  const d = diffDaysIso(day, todayDay);
+  return d >= 0 && d < 7 ? day : null;
+}
+
 /**
  * Computes the 30-second Parent Digest.
  * NOTE: `estimatedScore20` is computed ONLY here for the Parent Space —
@@ -55,27 +145,82 @@ export function computeParentDigest(
   index: ContentIndex,
   todayIso = isoToday(),
 ): CalibratedParentDigest {
-  const recentSessions = db.sessions.filter((s) => {
-    const d = diffDaysIso(s.date, todayIso);
-    return d >= 0 && d < 7 && s.cards.length > 0;
+  const safeToday = normalizeIsoDateDay(todayIso) ?? isoToday();
+
+  const recentSessions = (db.sessions || []).filter((s) => {
+    if (!s || !Array.isArray(s.cards) || s.cards.length === 0) return false;
+    return isWithinLast7Days(s.date, safeToday) !== null;
   });
 
-  const activeDaySet = new Set(recentSessions.map((s) => s.date));
+  const cbResults = (db.controleBlancResults || []).filter(
+    (r) => r && typeof r.score20 === 'number' && Number.isFinite(r.score20),
+  );
+
+  const activeDaySet = new Set<string>();
+  for (const s of recentSessions) {
+    const day = isWithinLast7Days(s.date, safeToday);
+    if (day) activeDaySet.add(day);
+  }
+
+  // Unify recent Contrôles blancs & Ateliers Langues activity into 7-day active days & minutes (F29)
+  let dstWeeklyMinutes = 0;
+  for (const r of cbResults) {
+    const day = isWithinLast7Days(r.date, safeToday);
+    if (day) {
+      activeDaySet.add(day);
+      const totalPts =
+        typeof r.total === 'number' && Number.isFinite(r.total) && r.total > 0 ? r.total : 15;
+      dstWeeklyMinutes += Math.min(45, Math.max(5, Math.round(totalPts)));
+    }
+  }
+  for (const card of [
+    ...Object.values(db.langSRS?.enIrr ?? {}),
+    ...Object.values(db.langSRS?.vocab?.en ?? {}),
+    ...Object.values(db.langSRS?.vocab?.es ?? {}),
+  ]) {
+    const day = isWithinLast7Days(card?.lastReview, safeToday);
+    if (day) {
+      activeDaySet.add(day);
+    }
+  }
+  for (const stat of [
+    ...Object.values(db.langStats?.conj?.fr ?? {}),
+    ...Object.values(db.langStats?.conj?.es ?? {}),
+  ]) {
+    const day = isWithinLast7Days(stat?.lastKo, safeToday);
+    if (day) {
+      activeDaySet.add(day);
+    }
+  }
+  if (db.streak && safeNonNegInt(db.streak.current) > 0) {
+    const streakDay = isWithinLast7Days(db.streak.lastActiveDate, safeToday);
+    if (streakDay) activeDaySet.add(streakDay);
+  }
+
   const totalSec = recentSessions.reduce(
     (sum, s) =>
       sum +
-      s.cards.reduce((cs, c) => cs + Math.max(20, Math.min(300, c.durationSec || 60)), 0),
+      s.cards.reduce((cs, c) => {
+        const dur =
+          typeof c?.durationSec === 'number' && Number.isFinite(c.durationSec)
+            ? c.durationSec
+            : 60;
+        return cs + Math.max(20, Math.min(300, dur || 60));
+      }, 0),
     0,
   );
-  const weeklyMinutes = Math.round(totalSec / 60);
+  const weeklyMinutes = Math.round(totalSec / 60) + dstWeeklyMinutes;
 
   // 1. Exam readiness for upcoming exams (unified with HomeView & ProgressView)
-  const examReadiness: ExamReadinessSummary[] = Object.values(db.exams)
+  const examReadiness: ExamReadinessSummary[] = Object.values(db.exams || {})
     .filter((ex) => ex && !ex.archived)
     .map((ex) => {
-      const daysRemaining = diffDaysIso(todayIso, ex.examDate);
+      const examDay = normalizeIsoDateDay(ex.examDate);
+      const daysRemaining = examDay ? diffDaysIso(safeToday, examDay) : -999;
       const readiness = computeExamReadiness(ex, db, index);
-      const chIds = [...new Set((ex.chapterIds || []).filter((id) => typeof id === 'string' && id.length > 0))];
+      const chIds = [
+        ...new Set((ex.chapterIds || []).filter((id) => typeof id === 'string' && id.length > 0)),
+      ];
       let coveredChapters = 0;
       const weakChapterIds: string[] = [];
 
@@ -85,10 +230,12 @@ export function computeParentDigest(
         let masterySum = 0;
 
         for (const nid of notionIds) {
-          const np = db.notions[nid];
+          const np = db.notions?.[nid];
           if (np?.seen) {
             seenInChapter += 1;
-            const m = Number.isFinite(np.masteryScore) ? Math.max(0, Math.min(100, np.masteryScore)) : 0;
+            const m = Number.isFinite(np.masteryScore)
+              ? Math.max(0, Math.min(100, np.masteryScore))
+              : 0;
             masterySum += m;
           }
         }
@@ -106,7 +253,7 @@ export function computeParentDigest(
         examId: ex.id,
         title: ex.title,
         subjectId: ex.subjectId,
-        examDate: ex.examDate,
+        examDate: examDay ?? (typeof ex.examDate === 'string' ? ex.examDate : ''),
         daysRemaining,
         readinessPct: readiness.percent,
         coveredChapters,
@@ -119,17 +266,19 @@ export function computeParentDigest(
 
   // 2. Overconfidence alerts ("Sûr mais faux" illusions of competence)
   const overconfMap = new Map<string, OverconfidenceAlert>();
-  for (const cal of db.calibrations) {
-    if (!cal.isOverconfident) continue;
+  for (const cal of db.calibrations || []) {
+    if (!cal || !cal.isOverconfident) continue;
     const key = cal.notionId || cal.chapterId;
     const prev = overconfMap.get(key);
     const notion = index.getNotion(cal.notionId);
     const ch = index.getChapter(cal.chapterId);
-    const label = notion?.label || (ch ? plainTitle(ch.title) : cal.chapterId);
+    const label =
+      notion?.label || (ch ? plainTitle(ch.title) : cal.chapterId || cal.notionId || 'Notion');
+    const calDate = normalizeIsoDateDay(cal.date) ?? (typeof cal.date === 'string' ? cal.date : '');
 
     if (prev) {
       prev.count += 1;
-      if (cal.date > prev.lastSeenDate) prev.lastSeenDate = cal.date;
+      if (calDate > prev.lastSeenDate) prev.lastSeenDate = calDate;
     } else {
       overconfMap.set(key, {
         id: `oc_${key}`,
@@ -138,7 +287,7 @@ export function computeParentDigest(
         notionId: cal.notionId,
         label,
         count: 1,
-        lastSeenDate: cal.date,
+        lastSeenDate: calDate,
       });
     }
   }
@@ -154,7 +303,7 @@ export function computeParentDigest(
       subjectId: oc.subjectId,
       chapterId: oc.chapterId,
       notionId: oc.notionId,
-      title: `${SUBJECT_NAMES[oc.subjectId]} — ${oc.label}`,
+      title: `${getSubjectName(oc.subjectId)} — ${oc.label}`,
       reason: `Illusion de compétence : s'est cru sûr(e) puis s'est trompé(e) (${oc.count}×).`,
       suggestedAction:
         'Lui demander d’expliquer sa démarche à voix haute sur un exemple du cahier pour débusquer le piège.',
@@ -162,21 +311,28 @@ export function computeParentDigest(
     });
   }
 
-  for (const np of Object.values(db.notions)) {
-    if (!np || np.attempts < 1) continue;
-    if (np.masteryScore < 60 && !helpMap.has(np.notionId)) {
+  for (const np of Object.values(db.notions || {})) {
+    if (!np) continue;
+    const attempts = safeNonNegInt(np.attempts);
+    const correct = Math.min(attempts, safeNonNegInt(np.correct));
+    if (attempts < 1 || correct >= attempts) continue;
+    const mastery = Number.isFinite(np.masteryScore)
+      ? Math.max(0, Math.min(100, np.masteryScore))
+      : 0;
+    if (mastery < 60 && !helpMap.has(np.notionId)) {
       const notion = index.getNotion(np.notionId);
       const ch = index.getChapter(np.chapterId);
-      const label = notion?.label || (ch ? plainTitle(ch.title) : np.chapterId);
+      const label =
+        notion?.label || (ch ? plainTitle(ch.title) : np.chapterId || np.notionId || 'Notion');
       helpMap.set(np.notionId, {
         subjectId: np.subjectId,
         chapterId: np.chapterId,
         notionId: np.notionId,
-        title: `${SUBJECT_NAMES[np.subjectId]} — ${label}`,
-        reason: `Notion encore fragile (${np.correct}/${np.attempts} réussites).`,
+        title: `${getSubjectName(np.subjectId)} — ${label}`,
+        reason: `Notion encore fragile (${correct}/${attempts} réussites).`,
         suggestedAction:
           'Refaire ensemble un exemple résolu sur papier avant de reprendre l’entraînement autonome.',
-        priority: 70 - np.masteryScore,
+        priority: 70 - mastery,
       });
     }
   }
@@ -188,12 +344,10 @@ export function computeParentDigest(
   // 4. Independent Accuracy Rate & Programme Coverage
   let totalAttempts = 0;
   let totalCorrect = 0;
-  for (const np of Object.values(db.notions)) {
+  for (const np of Object.values(db.notions || {})) {
     if (!np) continue;
-    const att = Number.isFinite(np.attempts) ? Math.max(0, Math.trunc(np.attempts)) : 0;
-    const cor = Number.isFinite(np.correct)
-      ? Math.max(0, Math.min(att, Math.trunc(np.correct)))
-      : 0;
+    const att = safeNonNegInt(np.attempts);
+    const cor = Math.min(att, safeNonNegInt(np.correct));
     totalAttempts += att;
     totalCorrect += cor;
   }
@@ -209,7 +363,7 @@ export function computeParentDigest(
   const totalNotionsCount = uniqueCurriculumIds.size;
   let seenNotionsCount = 0;
   for (const nid of uniqueCurriculumIds) {
-    if (db.notions[nid]?.seen) seenNotionsCount += 1;
+    if (db.notions?.[nid]?.seen) seenNotionsCount += 1;
   }
   const coveragePercent =
     totalNotionsCount > 0
@@ -217,9 +371,6 @@ export function computeParentDigest(
       : 0;
 
   // 5. Calibrated Parent-only /20 estimation (requires >= MIN_ESTIMATE_ATTEMPTS OR >= 1 Contrôle Blanc)
-  const cbResults = (db.controleBlancResults || []).filter(
-    (r) => r && typeof r.score20 === 'number' && Number.isFinite(r.score20),
-  );
   const hasEnoughAttempts = totalAttempts >= MIN_ESTIMATE_ATTEMPTS;
   const hasCb = cbResults.length >= 1;
 
@@ -227,7 +378,7 @@ export function computeParentDigest(
   if (hasEnoughAttempts || hasCb) {
     const practiceAvg20 = hasEnoughAttempts ? (totalCorrect / totalAttempts) * 20 : null;
     const cbAvg20 = hasCb
-      ? cbResults.reduce((s, r) => s + Math.max(0, Math.min(20, r.score20)), 0) / cbResults.length
+      ? cbResults.reduce((s, r) => s + clampScore20(r.score20), 0) / cbResults.length
       : null;
 
     let rawScore20: number | null = null;
@@ -240,13 +391,151 @@ export function computeParentDigest(
     }
 
     if (rawScore20 !== null) {
-      const clamped = Math.max(0, Math.min(20, rawScore20));
-      estimatedScore20 = Math.round(clamped * 10) / 10;
+      estimatedScore20 = clampScore20(rawScore20);
     }
   }
 
+  // 6. Per-subject breakdown across ALL 8 subjects (F29)
+  const subjectBreakdown: SubjectParentSummary[] = PARENT_SUBJECT_ORDER.map((subjectId) => {
+    const subCurriculumIds = new Set(
+      fallbackNotions.filter((n) => n.subjectId === subjectId).map((n) => n.id),
+    );
+    const totalNotions = subCurriculumIds.size;
+    let seenNotions = 0;
+    let masteredNotions = 0;
+    let masterySum = 0;
+
+    for (const nid of subCurriculumIds) {
+      const np = db.notions?.[nid];
+      if (np?.seen) {
+        seenNotions += 1;
+        const m = Number.isFinite(np.masteryScore)
+          ? Math.max(0, Math.min(100, np.masteryScore))
+          : 0;
+        masterySum += m;
+        if (m >= 60) masteredNotions += 1;
+      }
+    }
+
+    let attempts = 0;
+    let correct = 0;
+    for (const np of Object.values(db.notions || {})) {
+      if (!np || np.subjectId !== subjectId) continue;
+      const att = safeNonNegInt(np.attempts);
+      const cor = Math.min(att, safeNonNegInt(np.correct));
+      attempts += att;
+      correct += cor;
+    }
+
+    const subCbs = cbResults.filter((r) => r.subjectId === subjectId);
+    const subScores = subCbs.map((r) => clampScore20(r.score20));
+    const bestDstScore20 =
+      subScores.length > 0 ? Math.round(Math.max(...subScores) * 10) / 10 : null;
+    const avgDstScore20 =
+      subScores.length > 0
+        ? Math.round((subScores.reduce((acc, v) => acc + v, 0) / subScores.length) * 10) / 10
+        : null;
+
+    let subEstimated20: number | null = null;
+    if (avgDstScore20 !== null && attempts >= MIN_ESTIMATE_ATTEMPTS) {
+      subEstimated20 = clampScore20((correct / attempts) * 20 * 0.4 + avgDstScore20 * 0.6);
+    } else if (avgDstScore20 !== null) {
+      subEstimated20 = avgDstScore20;
+    } else if (attempts >= MIN_ESTIMATE_ATTEMPTS) {
+      subEstimated20 = clampScore20((correct / attempts) * 20);
+    }
+
+    return {
+      subjectId,
+      subjectName: getSubjectName(subjectId),
+      attempts,
+      correct,
+      accuracyPercent: attempts > 0 ? Math.round((correct / attempts) * 100) : null,
+      seenNotions,
+      masteredNotions,
+      totalNotions,
+      coveragePercent:
+        totalNotions > 0 ? Math.round((seenNotions / totalNotions) * 100) : 0,
+      masteryPercent: seenNotions > 0 ? Math.round(masterySum / seenNotions) : 0,
+      controleBlancCount: subCbs.length,
+      bestDstScore20,
+      avgDstScore20,
+      estimatedScore20: subEstimated20,
+    };
+  });
+
+  // 7. Ateliers Langues summary (F29)
+  const enIrrCards = Object.values(db.langSRS?.enIrr ?? {}).filter(Boolean);
+  const enIrrSeen = enIrrCards.length;
+  const enIrrMastered = enIrrCards.filter((c) => safeNonNegInt(c?.box) >= 3).length;
+  const enIrrAttempts = enIrrCards.reduce(
+    (s, c) => s + safeNonNegInt(c?.ok) + safeNonNegInt(c?.ko),
+    0,
+  );
+
+  const vocabEnCards = Object.values(db.langSRS?.vocab?.en ?? {}).filter(Boolean);
+  const vocabEsCards = Object.values(db.langSRS?.vocab?.es ?? {}).filter(Boolean);
+  const vocabEnSeen = vocabEnCards.length;
+  const vocabEsSeen = vocabEsCards.length;
+  const vocabAttempts =
+    vocabEnCards.reduce((s, c) => s + safeNonNegInt(c?.ok) + safeNonNegInt(c?.ko), 0) +
+    vocabEsCards.reduce((s, c) => s + safeNonNegInt(c?.ok) + safeNonNegInt(c?.ko), 0);
+
+  const grammarStats = Object.values(db.langSRS?.grammar ?? {}).filter(Boolean);
+  const grammarOk = grammarStats.reduce((s, g) => s + safeNonNegInt(g?.ok), 0);
+  const grammarKo = grammarStats.reduce((s, g) => s + safeNonNegInt(g?.ko), 0);
+  const grammarAttempts = grammarOk + grammarKo;
+
+  const conjFrStats = Object.values(db.langStats?.conj?.fr ?? {}).filter(Boolean);
+  const conjEsStats = Object.values(db.langStats?.conj?.es ?? {}).filter(Boolean);
+  const conjFrAttempts = conjFrStats.reduce(
+    (s, c) => s + safeNonNegInt(c?.ok) + safeNonNegInt(c?.ko),
+    0,
+  );
+  const conjEsAttempts = conjEsStats.reduce(
+    (s, c) => s + safeNonNegInt(c?.ok) + safeNonNegInt(c?.ko),
+    0,
+  );
+
+  const languageSummary: ParentLanguageSummary = {
+    enIrrSeen,
+    enIrrMastered,
+    vocabEnSeen,
+    vocabEsSeen,
+    grammarRulesPracticed: grammarStats.length,
+    grammarAttempts,
+    grammarAccuracyPercent:
+      grammarAttempts > 0 ? Math.round((grammarOk / grammarAttempts) * 100) : null,
+    conjFrAttempts,
+    conjEsAttempts,
+    totalExercises:
+      enIrrAttempts + vocabAttempts + grammarAttempts + conjFrAttempts + conjEsAttempts,
+  };
+
+  const recentControleBlancs = cbResults
+    .map((r) => ({
+      ...r,
+      date: normalizeIsoDateDay(r.date) ?? '',
+      score20: clampScore20(r.score20),
+      updatedAt: safeNonNegInt(r.updatedAt),
+    }))
+    .sort((a, b) =>
+      b.updatedAt !== a.updatedAt ? b.updatedAt - a.updatedAt : b.date.localeCompare(a.date),
+    )
+    .slice(0, 5);
+
+  const rawStreak = db.streak && typeof db.streak === 'object' ? db.streak : null;
+  const safeStreak = {
+    current: safeNonNegInt(rawStreak?.current),
+    best: safeNonNegInt(rawStreak?.best),
+    lastActiveDate: normalizeIsoDateDay(rawStreak?.lastActiveDate) ?? undefined,
+    graceDaysUsedThisWeek: safeNonNegInt(rawStreak?.graceDaysUsedThisWeek),
+    graceWeekStart: normalizeIsoDateDay(rawStreak?.graceWeekStart) ?? undefined,
+    updatedAt: safeNonNegInt(rawStreak?.updatedAt),
+  };
+
   return {
-    generatedDate: todayIso,
+    generatedDate: safeToday,
     weeklySessions: recentSessions.length,
     weeklyMinutes,
     activeDays7: activeDaySet.size,
@@ -254,7 +543,7 @@ export function computeParentDigest(
     estimatedScore20,
     humanHelpPoints,
     overconfidenceAlerts,
-    streak: { ...db.streak },
+    streak: safeStreak,
     gradedAttempts: totalAttempts,
     sampleCount: totalAttempts,
     minAttemptsRequired: MIN_ESTIMATE_ATTEMPTS,
@@ -264,11 +553,15 @@ export function computeParentDigest(
     coveragePercent,
     seenNotionsCount,
     totalNotionsCount,
+    subjectBreakdown,
+    languageSummary,
+    recentControleBlancs,
   };
 }
 
 /**
  * Generates a standalone, 100% offline, XSS-safe printable HTML Parent Report (0 external links/fonts/scripts).
+ * Strictly suppresses `/20` when uncalibrated (`estimatedScore20 === null` & 0 DSTs).
  */
 export function renderParentPrintableHtml(
   digest: ParentDigest | CalibratedParentDigest,
@@ -280,7 +573,7 @@ export function renderParentPrintableHtml(
 
   const scoreDisplay =
     digest.estimatedScore20 !== null
-      ? `${digest.estimatedScore20.toFixed(1)} / 20`
+      ? `${clampScore20(digest.estimatedScore20).toFixed(1)} / 20`
       : `En calibrage (${attemptsDone}/${attemptsRequired})`;
   const scoreLabel =
     digest.estimatedScore20 !== null ? 'Repère /20 (Parent)' : 'Repère de niveau (Parent)';
@@ -294,7 +587,7 @@ export function renderParentPrintableHtml(
       ? digest.examReadiness
           .map(
             (ex) => `<tr>
-              <td><strong>${escapeHtml(ex.title)}</strong> (${escapeHtml(SUBJECT_NAMES[ex.subjectId])})</td>
+              <td><strong>${escapeHtml(ex.title)}</strong> (${escapeHtml(getSubjectName(ex.subjectId))})</td>
               <td>${escapeHtml(ex.examDate)} (J-${Math.max(0, ex.daysRemaining)})</td>
               <td>${ex.readinessPct} % (${ex.coveredChapters}/${Math.max(1, ex.totalChapters)} chap.)</td>
             </tr>`,
@@ -307,7 +600,7 @@ export function renderParentPrintableHtml(
       ? `<ul>${digest.overconfidenceAlerts
           .map(
             (a) =>
-              `<li><strong>${escapeHtml(SUBJECT_NAMES[a.subjectId])} — ${escapeHtml(a.label)}</strong> : ${a.count} fois « Sûr mais faux » (dernier : ${escapeHtml(a.lastSeenDate)})</li>`,
+              `<li><strong>${escapeHtml(getSubjectName(a.subjectId))} — ${escapeHtml(a.label)}</strong> : ${a.count} fois « Sûr mais faux » (dernier : ${escapeHtml(a.lastSeenDate)})</li>`,
           )
           .join('')}</ul>`
       : '<p>Aucune illusion de compétence marquée détectée cette semaine.</p>';
@@ -321,6 +614,37 @@ export function renderParentPrintableHtml(
           )
           .join('')}</ol>`
       : '<p>Tout progresse sereinement : continuez d’encourager la régularité sur de courtes séances.</p>';
+
+  const subjectRowsHtml =
+    cal && cal.subjectBreakdown.length > 0
+      ? cal.subjectBreakdown
+          .map((s) => {
+            const repere =
+              s.bestDstScore20 !== null
+                ? `${clampScore20(s.bestDstScore20).toFixed(1)} / 20 (${s.controleBlancCount} DST)`
+                : s.estimatedScore20 !== null
+                  ? `${clampScore20(s.estimatedScore20).toFixed(1)} / 20`
+                  : '—';
+            return `<tr>
+              <td><strong>${escapeHtml(s.subjectName)}</strong></td>
+              <td>${s.seenNotions}/${s.totalNotions} notions (${s.masteredNotions} maîtrisées)</td>
+              <td>${s.seenNotions > 0 ? `${s.masteryPercent} %` : '—'}</td>
+              <td>${escapeHtml(repere)}</td>
+            </tr>`;
+          })
+          .join('')
+      : '';
+
+  const ateliersDstHtml = cal
+    ? `<p><strong>Contrôles blancs :</strong> ${cal.controleBlancCount} réalisé${cal.controleBlancCount > 1 ? 's' : ''}${
+        cal.recentControleBlancs.length > 0
+          ? ` (${cal.recentControleBlancs
+              .map((r) => `${escapeHtml(r.title)} : ${clampScore20(r.score20).toFixed(1)} / 20`)
+              .join(' ; ')})`
+          : ''
+      }.</p>
+      <p><strong>Ateliers Langues (Anglais, Espagnol, Français) :</strong> ${cal.languageSummary.totalExercises} exercice${cal.languageSummary.totalExercises > 1 ? 's' : ''} — ${cal.languageSummary.enIrrSeen} verbes irréguliers (${cal.languageSummary.enIrrMastered} maîtrisés), ${cal.languageSummary.vocabEnSeen + cal.languageSummary.vocabEsSeen} cartes de vocabulaire, ${cal.languageSummary.grammarRulesPracticed} règles de grammaire, ${cal.languageSummary.conjFrAttempts + cal.languageSummary.conjEsAttempts} essais de conjugaison.</p>`
+    : '';
 
   return `<!doctype html>
 <html lang="fr">
@@ -361,10 +685,27 @@ export function renderParentPrintableHtml(
     <tbody>${examsHtml}</tbody>
   </table>
 
-  <h2>2. Points où votre aide humaine est la plus utile</h2>
+  ${
+    subjectRowsHtml
+      ? `<h2>2. Ventilation par matière (8 matières)</h2>
+  <table>
+    <thead><tr><th>Matière</th><th>Notions 4e</th><th>Maîtrise</th><th>Repère DST</th></tr></thead>
+    <tbody>${subjectRowsHtml}</tbody>
+  </table>`
+      : ''
+  }
+
+  ${
+    ateliersDstHtml
+      ? `<h2>3. Contrôles blancs &amp; Ateliers Langues</h2>
+  ${ateliersDstHtml}`
+      : ''
+  }
+
+  <h2>${subjectRowsHtml ? '4' : '2'}. Points où votre aide humaine est la plus utile</h2>
   ${helpHtml}
 
-  <h2>3. Illusions de compétence (« Sûr mais faux »)</h2>
+  <h2>${subjectRowsHtml ? '5' : '3'}. Illusions de compétence (« Sûr mais faux »)</h2>
   ${illusionsHtml}
 </body>
 </html>`;

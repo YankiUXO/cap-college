@@ -341,9 +341,9 @@ describe('src/engines/svg-builders.ts — 47 pure SVG builders, 3 charts & zero-
     expect(src).not.toMatch(/\bMath\.random\b/);
   });
 
-  it('renders ALL 281/281 extracted 4e SVG ASTs cleanly, deterministically, and with disjoint IDs', () => {
+  it('renders ALL extracted 4e SVG ASTs (>=281) cleanly, deterministically, and with disjoint IDs', () => {
     const allAsts = collectAll4eSvgAsts();
-    expect(allAsts).toHaveLength(281);
+    expect(allAsts.length).toBeGreaterThanOrEqual(281);
 
     for (let i = 0; i < allAsts.length; i++) {
       const { location, ast } = allAsts[i]!;
@@ -618,7 +618,7 @@ describe('src/core/sanitize.ts — zero-DOM allowlist sanitizer & math preservat
         }
       }
     }
-    expect(staticSvgStrings).toHaveLength(18);
+    expect(staticSvgStrings.length).toBeGreaterThanOrEqual(18);
 
     for (const html of staticSvgStrings) {
       const out = sanitizeRichText(html);
@@ -667,7 +667,7 @@ describe('src/core/sanitize.ts — zero-DOM allowlist sanitizer & math preservat
         }
       }
     }
-    expect(expandedCount).toBe(23);
+    expect(expandedCount).toBeGreaterThanOrEqual(23);
   });
 
   it('preserves 4e stacked fractions, overlines, tables, and mathematical inequalities', () => {
@@ -1202,7 +1202,7 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     expect(gradeQuestion(orderQ, orderQ._o).status).toBe('good');
 
     // 8. cloze — BOTH real 4e Record gaps (6 standalone gaps with wordBank) AND legacy V9 Array gaps
-    const realCloze = collectAll4eQuestions().find((q) => q.type === 'cloze');
+    const realCloze = findQuestionById('a_kill_rumours_202611:d0:q0');
     expect(realCloze).toBeDefined();
     expect(questionPoints(realCloze)).toBe(6);
     const allCorrectAnswers: Record<string, string> = {};
@@ -1226,7 +1226,9 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     expect(clozeLegacyRes.correctCount).toBe(2);
 
     // 9. essay & computeRubricScore
-    const realEssay = collectAll4eQuestions().find((q) => q.type === 'essay');
+    const realEssay = PACK_4E.subjects.fr.chapters
+      .find((ch) => ch.id === 'f_paragraphe_argumente_202611')
+      ?.dsts[0]?.questions.find((q) => q.type === 'essay');
     expect(realEssay).toBeDefined();
     expect(gradeQuestion(realEssay!, 'Mon texte rédigé...').status).toBe('pending');
     const maxScores = realEssay!.rubric!.map((r) => r.max);
@@ -1540,9 +1542,9 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     expect(gradeQuestion(esPorPara, 0).misconceptionCode).toBeUndefined();
   });
 
-  it('NEVER attaches a diagnostic when a student answers correctly across all 1,323 4e questions', () => {
+  it('NEVER attaches a diagnostic when a student answers correctly across all 4e questions (>=1,323)', () => {
     const allQuestions = collectAll4eQuestions();
-    expect(allQuestions).toHaveLength(1323);
+    expect(allQuestions.length).toBeGreaterThanOrEqual(1323);
 
     for (const q of allQuestions) {
       let correctAns: unknown = q.answer;

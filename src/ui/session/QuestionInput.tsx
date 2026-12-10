@@ -140,8 +140,10 @@ const ClozeQuestionInput: React.FC<QuestionInputProps> = ({
   );
 
   // Derive currently active chip assignments cleanly against gapMap so manual edits/resets release chips
+  // and externally restored drafts disable already-used wordBank chips (handling duplicate words via multiset matching).
   const { usedChipIndices } = useMemo(() => {
     const used = new Set<number>();
+    const claimedGaps = new Set<string>();
     for (const gKey of effectiveGapKeys) {
       const cIdx = chipByGap[gKey];
       if (
@@ -152,6 +154,17 @@ const ClozeQuestionInput: React.FC<QuestionInputProps> = ({
         (gapMap[gKey] ?? '') === wordBank[cIdx]
       ) {
         used.add(cIdx);
+        claimedGaps.add(gKey);
+      }
+    }
+    for (const gKey of effectiveGapKeys) {
+      if (claimedGaps.has(gKey)) continue;
+      const val = (gapMap[gKey] ?? '').trim();
+      if (!val) continue;
+      const matchIdx = wordBank.findIndex((w, i) => !used.has(i) && w === val);
+      if (matchIdx >= 0) {
+        used.add(matchIdx);
+        claimedGaps.add(gKey);
       }
     }
     return { usedChipIndices: used };

@@ -11,7 +11,6 @@ import {
 } from './helpers/app';
 import { withOfflineContext } from './helpers/network';
 import {
-  ALL_LANGUAGE_TABS,
   EXPLORER_TAB_COURS,
   EXPLORER_TAB_EXAMPLES,
   EXPLORER_TAB_GLOSSARY,
@@ -78,7 +77,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
     // Launch method #2 targeted practice from Explorer
     const detail = await openExplorerChapter(page, 'maths', 'm_pyth');
     await clickExplorerTab(detail, EXPLORER_TAB_METHODS);
-    await detail.getByTestId('explorer-method-practice-btn').nth(2).click();
+    await detail.getByTestId('explorer-method-practice-btn').nth(1).click();
     await expect(page.getByTestId('session-player')).toBeVisible();
 
     for (let i = 0; i < 3; i += 1) {
@@ -355,7 +354,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
     await setNotebookToggle(page, false);
 
     const powDetail = await openExplorerChapter(page, 'maths', 'm_pow');
-    await powDetail.getByTestId('explorer-method-practice-btn').first().click();
+    await powDetail.getByTestId('explorer-chapter-practice-btn').click();
     await expect(page.getByTestId('session-player')).toBeVisible();
 
     let sawSupInSession = false;
@@ -432,7 +431,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
       await assertNoHorizontalOverflow(page);
     }
 
-    await pythDetail.getByTestId('explorer-method-practice-btn').nth(1).click();
+    await pythDetail.getByTestId('explorer-method-practice-btn').nth(0).click();
     await expect(page.getByTestId('session-player')).toBeVisible();
     expect(await isDarkModeActive(page)).toBe(true);
     await assertNoHorizontalOverflow(page);
@@ -441,7 +440,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
     runtimeGuard.assertZeroRuntimeErrors();
   });
 
-  test('T3-OV-06: Offline mode supports Home shortcuts, Language Ateliers (all 6 tabs), Explorer 4-tab view + SVG labs, and ControleBlanc filters', async ({
+  test('T3-OV-06: Offline mode supports Home shortcuts, Language Ateliers (per-language filtered tabs), Explorer 4-tab view + SVG labs, and ControleBlanc filters', async ({
     page,
     context,
     runtimeGuard,
@@ -456,10 +455,8 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
       await homeLangBtn.click();
       await expect(page.getByTestId('langues-view')).toBeVisible();
 
-      for (const tabId of ALL_LANGUAGE_TABS) {
-        await expect(page.getByTestId(`lang-tab-${tabId}`)).toBeVisible();
-      }
       await switchLanguageAtelier(page, 'en', 'vocab');
+      await switchLanguageAtelier(page, 'fr', 'conjugation');
 
       // Navigate to Explorer 4-tab view + SVG lab while offline
       const pythDetail = await openExplorerChapter(page, 'maths', 'm_pyth');

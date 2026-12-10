@@ -105,38 +105,162 @@ export const InteractiveLabWidget: React.FC<InteractiveLabWidgetProps> = ({ desc
 // 1. Labo Pythagore & Cosinus (Dynamic inline SVG triangle + French commas)
 // ---------------------------------------------------------------------------
 
+export interface LaboPythagoreLabel {
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle' | 'end';
+}
+
+export interface LaboPythagoreLayout {
+  viewWidth: number;
+  viewHeight: number;
+  unit: number;
+  triW: number;
+  triH: number;
+  c: number;
+  cosAngle: number;
+  angleDeg: number;
+  ax: number;
+  ay: number;
+  bx: number;
+  by: number;
+  cx: number;
+  cy: number;
+  sq: number;
+  arcR: number;
+  arcStartX: number;
+  arcStartY: number;
+  arcEndX: number;
+  arcEndY: number;
+  angleFitsInside: boolean;
+  labels: {
+    vertexA: LaboPythagoreLabel;
+    vertexB: LaboPythagoreLabel;
+    vertexC: LaboPythagoreLabel;
+    edgeAB: LaboPythagoreLabel;
+    edgeAC: LaboPythagoreLabel;
+    edgeBC: LaboPythagoreLabel;
+    angle: LaboPythagoreLabel;
+  };
+}
+
+export function computeLaboPythagoreLayout(a: number, b: number): LaboPythagoreLayout {
+  const rawA = typeof a === 'number' && Number.isFinite(a) ? a : 3;
+  const rawB = typeof b === 'number' && Number.isFinite(b) ? b : 4;
+  const safeA = Math.max(2, Math.min(12, rawA));
+  const safeB = Math.max(2, Math.min(12, rawB));
+  const viewWidth = 320;
+  const viewHeight = 215;
+
+  const c = Math.hypot(safeA, safeB);
+  const cosAngle = safeB / c;
+  const angleDeg = (Math.atan2(safeA, safeB) * 180) / Math.PI;
+
+  const unit = Math.min(26, Math.max(11.5, 130 / Math.max(safeA, safeB)));
+  const triH = safeA * unit;
+  const triW = safeB * unit;
+
+  const ax = 84;
+  const ay = 170;
+  const bx = 84;
+  const by = ay - triH;
+  const cx = ax + triW;
+  const cy = ay;
+
+  const sq = Math.min(11, triH * 0.28, triW * 0.28);
+  const arcR = Math.min(18, triW * 0.42, c * unit * 0.35);
+  const arcStartX = cx - arcR;
+  const arcStartY = cy;
+  const arcEndX = cx - arcR * cosAngle;
+  const arcEndY = cy - arcR * (safeA / c);
+
+  const midHypX = (bx + cx) / 2;
+  const midHypY = (by + cy) / 2;
+
+  const angleText = `${fmtFr(angleDeg, 1)}°`;
+  const angleEstW = angleText.length * 7.2;
+  const angleInX = cx - arcR - 5;
+  const angleInY = cy - 9;
+  const angleTopRightClearance =
+    (safeB / c) * (angleInY - 10 - by) - (safeA / c) * (angleInX - bx);
+  const angleFitsInside =
+    angleInX - angleEstW >= ax + sq + 4 && angleTopRightClearance >= 6;
+
+  return {
+    viewWidth,
+    viewHeight,
+    unit,
+    triW,
+    triH,
+    c,
+    cosAngle,
+    angleDeg,
+    ax,
+    ay,
+    bx,
+    by,
+    cx,
+    cy,
+    sq,
+    arcR,
+    arcStartX,
+    arcStartY,
+    arcEndX,
+    arcEndY,
+    angleFitsInside,
+    labels: {
+      vertexA: { x: ax - 8, y: ay + 13, anchor: 'end' },
+      vertexB: { x: bx, y: by - 9, anchor: 'middle' },
+      vertexC: { x: cx + 7, y: cy + 13, anchor: 'start' },
+      edgeAB: { x: ax - 8, y: (ay + by) / 2 + 3.5, anchor: 'end' },
+      edgeAC: { x: (ax + cx) / 2, y: triW < 88 ? ay + 30 : ay + 19, anchor: 'middle' },
+      edgeBC: {
+        x: midHypX + 10 * (safeA / c),
+        y: midHypY - 10 * (safeB / c) - 3,
+        anchor: 'start',
+      },
+      angle: {
+        x: angleFitsInside ? angleInX : cx + 10,
+        y: angleFitsInside ? angleInY : cy - 6,
+        anchor: angleFitsInside ? 'end' : 'start',
+      },
+    },
+  };
+}
+
 const LaboPythagore: React.FC<{
   descriptor: Extract<InteractiveLabDescriptor, { id: 'labo_pythagore' }>;
 }> = ({ descriptor }) => {
-  const initA = Math.max(2, Math.min(12, Math.round(descriptor.a ?? 3)));
-  const initB = Math.max(2, Math.min(12, Math.round(descriptor.b ?? 4)));
+  const rawA = typeof descriptor.a === 'number' && Number.isFinite(descriptor.a) ? descriptor.a : 3;
+  const rawB = typeof descriptor.b === 'number' && Number.isFinite(descriptor.b) ? descriptor.b : 4;
+  const initA = Math.max(2, Math.min(12, Math.round(rawA)));
+  const initB = Math.max(2, Math.min(12, Math.round(rawB)));
   const [a, setA] = useState(initA);
   const [b, setB] = useState(initB);
 
   const sumSq = a * a + b * b;
-  const c = Math.hypot(a, b);
-  const cosAngle = b / c;
-  const angleDeg = (Math.acos(Math.max(-1, Math.min(1, cosAngle))) * 180) / Math.PI;
+  const layout = computeLaboPythagoreLayout(a, b);
+  const {
+    viewWidth,
+    viewHeight,
+    c,
+    cosAngle,
+    angleDeg,
+    ax,
+    ay,
+    bx,
+    by,
+    cx,
+    cy,
+    sq,
+    arcR,
+    arcStartX,
+    arcStartY,
+    arcEndX,
+    arcEndY,
+    labels,
+  } = layout;
   const isCosMode = descriptor.mode === 'cos' || descriptor.mode === 'trigo';
-
-  // Geometric coordinates with fixed 1:1 scale so every slider step updates the SVG
-  const unit = 11.5;
-  const ax = 52;
-  const ay = 162;
-  const bx = 52;
-  const by = ay - a * unit;
-  const cx = ax + b * unit;
-  const cy = 162;
-  const sq = Math.min(12, a * 4, b * 4);
-
-  // Angle arc at vertex C
-  const arcR = Math.min(24, b * 5.5, c * 4);
-  const arcStartX = cx - arcR;
-  const arcStartY = cy;
-  const arcEndX = cx - arcR * cosAngle;
-  const arcEndY = cy - arcR * (a / c);
-  const midHypX = (bx + cx) / 2;
-  const midHypY = (by + cy) / 2;
 
   return (
     <div className="space-y-3">
@@ -146,12 +270,12 @@ const LaboPythagore: React.FC<{
 
       <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2">
         <svg
-          viewBox="0 0 280 190"
+          viewBox={`0 0 ${viewWidth} ${viewHeight}`}
           role="img"
           aria-label="Triangle rectangle ABC dynamique"
           className="w-full h-auto max-w-full block"
         >
-          <rect x="0" y="0" width="280" height="190" rx="10" fill="var(--surface)" />
+          <rect x="0" y="0" width={viewWidth} height={viewHeight} rx="10" fill="var(--surface)" />
 
           {/* Dynamic right triangle ABC */}
           <polygon
@@ -202,9 +326,10 @@ const LaboPythagore: React.FC<{
             strokeWidth="2.2"
           />
           <text
-            x={cx - arcR - 6}
-            y={cy - 6}
-            textAnchor="end"
+            data-label="angle-c"
+            x={labels.angle.x}
+            y={labels.angle.y}
+            textAnchor={labels.angle.anchor}
             fontSize="10"
             fontWeight="700"
             fill="var(--amber)"
@@ -213,31 +338,57 @@ const LaboPythagore: React.FC<{
           </text>
 
           {/* Vertices */}
-          <text x={ax - 12} y={ay + 12} fontSize="12" fontWeight="700" fill="var(--ink)">
+          <text
+            data-label="vertex-a"
+            x={labels.vertexA.x}
+            y={labels.vertexA.y}
+            textAnchor={labels.vertexA.anchor}
+            fontSize="12"
+            fontWeight="700"
+            fill="var(--ink)"
+          >
             A
           </text>
-          <text x={bx - 12} y={Math.max(14, by + 4)} fontSize="12" fontWeight="700" fill="var(--ink)">
+          <text
+            data-label="vertex-b"
+            x={labels.vertexB.x}
+            y={labels.vertexB.y}
+            textAnchor={labels.vertexB.anchor}
+            fontSize="12"
+            fontWeight="700"
+            fill="var(--ink)"
+          >
             B
           </text>
-          <text x={cx + 6} y={cy + 12} fontSize="12" fontWeight="700" fill="var(--ink)">
+          <text
+            data-label="vertex-c"
+            x={labels.vertexC.x}
+            y={labels.vertexC.y}
+            textAnchor={labels.vertexC.anchor}
+            fontSize="12"
+            fontWeight="700"
+            fill="var(--ink)"
+          >
             C
           </text>
 
           {/* Edge labels */}
           <text
-            x={ax - 6}
-            y={(ay + by) / 2 + 3}
-            textAnchor="end"
+            data-label="edge-ab"
+            x={labels.edgeAB.x}
+            y={labels.edgeAB.y}
+            textAnchor={labels.edgeAB.anchor}
             fontSize="10"
             fontWeight="600"
             fill="var(--ink-soft)"
           >
-            {a} cm
+            AB = {a} cm
           </text>
           <text
-            x={(ax + cx) / 2}
-            y={ay + 16}
-            textAnchor="middle"
+            data-label="edge-ac"
+            x={labels.edgeAC.x}
+            y={labels.edgeAC.y}
+            textAnchor={labels.edgeAC.anchor}
             fontSize="10"
             fontWeight="700"
             fill={isCosMode ? 'var(--emerald)' : 'var(--ink-soft)'}
@@ -245,9 +396,10 @@ const LaboPythagore: React.FC<{
             AC = {b} cm
           </text>
           <text
-            x={Math.min(272, midHypX + 8)}
-            y={Math.max(16, midHypY - 6)}
-            textAnchor="start"
+            data-label="edge-bc"
+            x={labels.edgeBC.x}
+            y={labels.edgeBC.y}
+            textAnchor={labels.edgeBC.anchor}
             fontSize="10"
             fontWeight="700"
             fill={isCosMode ? 'var(--rose)' : 'var(--accent)'}
@@ -258,12 +410,12 @@ const LaboPythagore: React.FC<{
           {/* Compact legend in cosinus mode */}
           {isCosMode && (
             <g>
-              <circle cx="204" cy="24" r="4" fill="var(--emerald)" />
-              <text x="212" y="27" fontSize="9.5" fontWeight="600" fill="var(--ink-soft)">
+              <circle cx="204" cy="15" r="4" fill="var(--emerald)" />
+              <text x="212" y="18" fontSize="9.5" fontWeight="600" fill="var(--ink-soft)">
                 Adjacent (AC)
               </text>
-              <circle cx="204" cy="40" r="4" fill="var(--rose)" />
-              <text x="212" y="43" fontSize="9.5" fontWeight="600" fill="var(--ink-soft)">
+              <circle cx="204" cy="31" r="4" fill="var(--rose)" />
+              <text x="212" y="34" fontSize="9.5" fontWeight="600" fill="var(--ink-soft)">
                 Hypoténuse (BC)
               </text>
             </g>
@@ -280,6 +432,7 @@ const LaboPythagore: React.FC<{
             type="range"
             min={2}
             max={12}
+            step={1}
             value={a}
             onChange={(e) => setA(Number(e.target.value))}
             className="w-full"
@@ -293,6 +446,7 @@ const LaboPythagore: React.FC<{
             type="range"
             min={2}
             max={12}
+            step={1}
             value={b}
             onChange={(e) => setB(Number(e.target.value))}
             className="w-full"

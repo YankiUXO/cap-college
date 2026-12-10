@@ -1,5 +1,6 @@
 import type {
   CalibrationRecord,
+  ControleBlancResult,
   ExamPlan,
   FsrsCardState,
   LangConjStat,
@@ -17,8 +18,13 @@ import type { AppDatabase } from './db';
 import {
   createEmptyDatabase,
   dbToSyncPayload,
+  normalizeControleBlancResults,
+  normalizeIsoDay,
   normalizeLangSRS,
   normalizeLangStats,
+  normalizeStudyPace,
+  normalizeUserClassPack,
+  normalizeUserSettings,
 } from './db';
 
 export const SYNC_PREFIX = 'CAP4E1:';
@@ -119,6 +125,175 @@ export function decodeSyncCode(rawCode: string): SyncPayload {
   return validateSyncPayload(parsed);
 }
 
+const ISO_DATE_PREFIX_RE = /^\d{4}-\d{2}-\d{2}/;
+
+function sanitizeTimestamp(raw: unknown, fallback = 0): number {
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= 0
+    ? Math.trunc(raw)
+    : fallback;
+}
+
+function sanitizeNonNegNumber(raw: unknown, fallback = 0): number {
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 ? raw : fallback;
+}
+
+function sanitizeNonNegInt(raw: unknown, fallback = 0): number {
+  return typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 ? Math.trunc(raw) : fallback;
+}
+
+function sanitizeIsoDate(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!ISO_DATE_PREFIX_RE.test(trimmed)) return undefined;
+  const valid = normalizeIsoDay(trimmed.slice(0, 10));
+  return valid || undefined;
+}
+
+function sanitizeTheme(
+  raw: unknown,
+  fallback: SyncPayload['settings']['theme'] = 'light',
+): SyncPayload['settings']['theme'] {
+  return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : fallback;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
+function sanitizeFsrsCard(raw: unknown): FsrsCardState | null {
+  if (!isPlainObject(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id)) return null;
+  const kindRaw = raw['kind'];
+  const kind: FsrsCardState['kind'] =
+    kindRaw === 'method' || kindRaw === 'notion' || kindRaw === 'vocab' || kindRaw === 'flash'
+      ? kindRaw
+      : 'notion';
+  const stateRaw = raw['state'];
+  const state: FsrsCardState['state'] =
+    stateRaw === 'new' ||
+    stateRaw === 'learning' ||
+    stateRaw === 'review' ||
+    stateRaw === 'relearning'
+      ? stateRaw
+      : 'new';
+  const difficulty = Math.max(1, Math.min(10, sanitizeNonNegNumber(raw['difficulty'], 5)));
+  const dueDate = sanitizeIsoDate(raw['dueDate']) ?? '1970-01-01';
+  const lastReviewDate = sanitizeIsoDate(raw['lastReviewDate']);
+  return {
+    id,
+    kind,
+    stability: sanitizeNonNegNumber(raw['stability'], 1),
+    difficulty,
+    elapsedDays: sanitizeNonNegNumber(raw['elapsedDays'], 0),
+    scheduledDays: sanitizeNonNegNumber(raw['scheduledDays'], 1),
+    reps: sanitizeNonNegInt(raw['reps'], 0),
+    lapses: sanitizeNonNegInt(raw['lapses'], 0),
+    state,
+    dueDate,
+    ...(lastReviewDate ? { lastReviewDate } : {}),
+    overconfidenceCount: sanitizeNonNegInt(raw['overconfidenceCount'], 0),
+    updatedAt: sanitizeTimestamp(raw['updatedAt'], 0),
+  };
+}
+
+function sanitizeNotionProgress(raw: unknown): NotionProgress | null {
+  if (!isPlainObject(raw)) return null;
+  const notionId = typeof raw['notionId'] === 'string' ? raw['notionId'].trim() : '';
+  if (!notionId || FORBIDDEN_KEYS.has(notionId)) return null;
+  const chapterId = typeof raw['chapterId'] === 'string' ? raw['chapterId'].trim() : '';
+  const subjectId =
+    typeof raw['subjectId'] === 'string' && raw['subjectId'].trim()
+      ? (raw['subjectId'].trim() as NotionProgress['subjectId'])
+      : 'maths';
+  const rawTier = sanitizeNonNegInt(raw['currentTier'], 1);
+  const currentTier = (rawTier >= 1 && rawTier <= 4 ? rawTier : rawTier > 4 ? 4 : 1) as
+    | 1
+    | 2
+    | 3
+    | 4;
+  const masteryScore = Math.max(0, Math.min(100, sanitizeNonNegNumber(raw['masteryScore'], 0)));
+  const lastSeenDate = sanitizeIsoDate(raw['lastSeenDate']);
+  return {
+    notionId,
+    chapterId,
+    subjectId,
+    seen: Boolean(raw['seen']),
+    attempts: sanitizeNonNegInt(raw['attempts'], 0),
+    correct: sanitizeNonNegInt(raw['correct'], 0),
+    currentTier,
+    masteryScore,
+    ...(lastSeenDate ? { lastSeenDate } : {}),
+    updatedAt: sanitizeTimestamp(raw['updatedAt'], 0),
+  };
+}
+
+function sanitizeExamPlan(raw: unknown): ExamPlan | null {
+  if (!isPlainObject(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id)) return null;
+  const examDate = sanitizeIsoDate(raw['examDate']);
+  if (!examDate) return null;
+  const subjectId =
+    typeof raw['subjectId'] === 'string' && raw['subjectId'].trim()
+      ? (raw['subjectId'].trim() as ExamPlan['subjectId'])
+      : 'maths';
+  const title = typeof raw['title'] === 'string' ? raw['title'] : '';
+  const chapterIds = Array.isArray(raw['chapterIds'])
+    ? raw['chapterIds'].filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
+    : [];
+  return {
+    id,
+    subjectId,
+    title,
+    examDate,
+    chapterIds,
+    ...(typeof raw['notes'] === 'string' ? { notes: raw['notes'] } : {}),
+    ...(typeof raw['archived'] === 'boolean' ? { archived: raw['archived'] } : {}),
+    createdAt: sanitizeTimestamp(raw['createdAt'], 0),
+    updatedAt: sanitizeTimestamp(raw['updatedAt'], 0),
+  };
+}
+
+function sanitizeStreakState(raw: unknown): StreakState {
+  const empty = createEmptyDatabase(0).streak;
+  if (!isPlainObject(raw)) return { ...empty, updatedAt: 0 };
+  const hasValidCurrent =
+    typeof raw['current'] === 'number' && Number.isFinite(raw['current']) && raw['current'] >= 0;
+  const current = hasValidCurrent ? Math.trunc(raw['current'] as number) : 0;
+  const best = sanitizeNonNegInt(raw['best'], 0);
+  // Ignore lastActiveDate/updatedAt from a streak payload with missing/non-numeric `current`
+  // so a hostile remote payload cannot reset a healthy local streak to 0.
+  const lastActiveDate = hasValidCurrent ? sanitizeIsoDate(raw['lastActiveDate']) : undefined;
+  const graceWeekStart = hasValidCurrent ? sanitizeIsoDate(raw['graceWeekStart']) : undefined;
+  return {
+    current,
+    best,
+    ...(lastActiveDate ? { lastActiveDate } : {}),
+    graceDaysUsedThisWeek: hasValidCurrent
+      ? sanitizeNonNegInt(raw['graceDaysUsedThisWeek'], 0)
+      : 0,
+    ...(graceWeekStart ? { graceWeekStart } : {}),
+    updatedAt: hasValidCurrent ? sanitizeTimestamp(raw['updatedAt'], 0) : 0,
+  };
+}
+
+function sanitizeValidatedMap<T>(
+  raw: unknown,
+  sanitizeItem: (value: unknown) => T | null,
+): Record<string, T> {
+  if (!isPlainObject(raw)) return {};
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeItem(v);
+    if (sanitized !== null) {
+      out[k] = sanitized;
+    }
+  }
+  return out;
+}
+
 export function validateSyncPayload(raw: unknown): SyncPayload {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new SyncDecodeError('Fichier de sauvegarde invalide (objet attendu).');
@@ -128,46 +303,58 @@ export function validateSyncPayload(raw: unknown): SyncPayload {
     throw new SyncDecodeError(`Version de sauvegarde non supportée (${String(clean['version'])}).`);
   }
   const empty = createEmptyDatabase();
+  const rawProfile =
+    clean['profile'] && typeof clean['profile'] === 'object' && !Array.isArray(clean['profile'])
+      ? (clean['profile'] as Record<string, unknown>)
+      : null;
+  const rawSettings =
+    clean['settings'] && typeof clean['settings'] === 'object' && !Array.isArray(clean['settings'])
+      ? (clean['settings'] as Record<string, unknown>)
+      : null;
+  const settingsFallback = { ...empty.settings, updatedAt: 0 };
+  const normalizedSettings = rawSettings
+    ? normalizeUserSettings(rawSettings, settingsFallback)
+    : settingsFallback;
+  normalizedSettings.ai = { ...normalizedSettings.ai, apiKey: '' };
+
   const payload: SyncPayload = {
     version: 1,
-    exportedAt: typeof clean['exportedAt'] === 'number' ? clean['exportedAt'] : Date.now(),
+    exportedAt: sanitizeTimestamp(clean['exportedAt'], Date.now()),
     deviceId: typeof clean['deviceId'] === 'string' && clean['deviceId'] ? clean['deviceId'] : empty.deviceId,
-    profile:
-      clean['profile'] && typeof clean['profile'] === 'object'
-        ? { ...empty.profile, ...(clean['profile'] as SyncPayload['profile']) }
-        : empty.profile,
-    settings:
-      clean['settings'] && typeof clean['settings'] === 'object'
-        ? {
-            ...empty.settings,
-            ...(clean['settings'] as SyncPayload['settings']),
-            ai: {
-              ...empty.settings.ai,
-              ...(((clean['settings'] as Record<string, unknown>)['ai'] as Partial<SyncPayload['settings']['ai']>) || {}),
-            },
-          }
-        : empty.settings,
-    fsrs:
-      clean['fsrs'] && typeof clean['fsrs'] === 'object' && !Array.isArray(clean['fsrs'])
-        ? (clean['fsrs'] as Record<string, FsrsCardState>)
-        : {},
-    notions:
-      clean['notions'] && typeof clean['notions'] === 'object' && !Array.isArray(clean['notions'])
-        ? (clean['notions'] as Record<string, NotionProgress>)
-        : {},
-    exams:
-      clean['exams'] && typeof clean['exams'] === 'object' && !Array.isArray(clean['exams'])
-        ? (clean['exams'] as Record<string, ExamPlan>)
-        : {},
-    sessions: Array.isArray(clean['sessions']) ? (clean['sessions'] as SessionRecord[]) : [],
-    calibrations: Array.isArray(clean['calibrations']) ? (clean['calibrations'] as CalibrationRecord[]) : [],
-    streak:
-      clean['streak'] && typeof clean['streak'] === 'object'
-        ? { ...empty.streak, ...(clean['streak'] as StreakState) }
-        : empty.streak,
-    packs: Array.isArray(clean['packs']) ? (clean['packs'] as UserClassPack[]) : [],
+    profile: rawProfile
+      ? {
+          ...empty.profile,
+          ...(rawProfile as Partial<SyncPayload['profile']>),
+          updatedAt: sanitizeTimestamp(rawProfile['updatedAt'], 0),
+        }
+      : { ...empty.profile, updatedAt: 0 },
+    settings: normalizedSettings,
+    fsrs: sanitizeValidatedMap(clean['fsrs'], sanitizeFsrsCard),
+    notions: sanitizeValidatedMap(clean['notions'], sanitizeNotionProgress),
+    exams: sanitizeValidatedMap(clean['exams'], sanitizeExamPlan),
+    sessions: Array.isArray(clean['sessions'])
+      ? clean['sessions'].filter(
+          (s): s is SessionRecord =>
+            isPlainObject(s) && typeof s['id'] === 'string' && s['id'].length > 0,
+        )
+      : [],
+    calibrations: Array.isArray(clean['calibrations'])
+      ? clean['calibrations'].filter(
+          (c): c is CalibrationRecord =>
+            isPlainObject(c) && typeof c['id'] === 'string' && c['id'].length > 0,
+        )
+      : [],
+    streak: sanitizeStreakState(clean['streak']),
+    packs: Array.isArray(clean['packs'])
+      ? clean['packs']
+          .map((p) => normalizeUserClassPack(p))
+          .filter((p): p is UserClassPack => p !== null)
+      : [],
   };
 
+  if (clean['controleBlancResults'] !== undefined) {
+    payload.controleBlancResults = normalizeControleBlancResults(clean['controleBlancResults']);
+  }
   if (clean['langSRS'] !== undefined) {
     payload.langSRS = normalizeLangSRS(clean['langSRS']);
   }
@@ -183,54 +370,96 @@ export function validateSyncPayload(raw: unknown): SyncPayload {
 // ---------------------------------------------------------------------------
 
 function mergeFsrsCard(a: FsrsCardState, b: FsrsCardState): FsrsCardState {
-  const newest = a.updatedAt >= b.updatedAt ? a : b;
-  const older = a.updatedAt >= b.updatedAt ? b : a;
+  const aTs = sanitizeTimestamp(a.updatedAt, 0);
+  const bTs = sanitizeTimestamp(b.updatedAt, 0);
+  const newest = aTs >= bTs ? a : b;
+  const older = aTs >= bTs ? b : a;
+  const newestLast = sanitizeIsoDate(newest.lastReviewDate);
+  const olderLast = sanitizeIsoDate(older.lastReviewDate);
+  const lastReviewDate = (newestLast || '') >= (olderLast || '') ? newestLast : olderLast;
   return {
     ...newest,
-    reps: Math.max(a.reps, b.reps),
-    lapses: Math.max(a.lapses, b.lapses),
-    overconfidenceCount: Math.max(a.overconfidenceCount || 0, b.overconfidenceCount || 0),
-    lastReviewDate:
-      (newest.lastReviewDate || '') >= (older.lastReviewDate || '')
-        ? newest.lastReviewDate
-        : older.lastReviewDate,
-    updatedAt: Math.max(a.updatedAt, b.updatedAt),
+    id: newest.id || older.id,
+    stability: sanitizeNonNegNumber(newest.stability, sanitizeNonNegNumber(older.stability, 1)),
+    difficulty: Math.max(
+      1,
+      Math.min(10, sanitizeNonNegNumber(newest.difficulty, sanitizeNonNegNumber(older.difficulty, 5))),
+    ),
+    elapsedDays: sanitizeNonNegNumber(newest.elapsedDays, sanitizeNonNegNumber(older.elapsedDays, 0)),
+    scheduledDays: sanitizeNonNegNumber(
+      newest.scheduledDays,
+      sanitizeNonNegNumber(older.scheduledDays, 1),
+    ),
+    reps: Math.max(sanitizeNonNegInt(a.reps, 0), sanitizeNonNegInt(b.reps, 0)),
+    lapses: Math.max(sanitizeNonNegInt(a.lapses, 0), sanitizeNonNegInt(b.lapses, 0)),
+    dueDate: sanitizeIsoDate(newest.dueDate) ?? sanitizeIsoDate(older.dueDate) ?? '1970-01-01',
+    overconfidenceCount: Math.max(
+      sanitizeNonNegInt(a.overconfidenceCount, 0),
+      sanitizeNonNegInt(b.overconfidenceCount, 0),
+    ),
+    ...(lastReviewDate ? { lastReviewDate } : {}),
+    updatedAt: Math.max(aTs, bTs),
   };
 }
 
 function mergeNotion(a: NotionProgress, b: NotionProgress): NotionProgress {
-  const newest = a.updatedAt >= b.updatedAt ? a : b;
+  const aTs = sanitizeTimestamp(a.updatedAt, 0);
+  const bTs = sanitizeTimestamp(b.updatedAt, 0);
+  const newest = aTs >= bTs ? a : b;
+  const older = aTs >= bTs ? b : a;
+  const aLast = sanitizeIsoDate(a.lastSeenDate);
+  const bLast = sanitizeIsoDate(b.lastSeenDate);
+  const lastSeenDate = (aLast || '') >= (bLast || '') ? aLast : bLast;
+  const aTier = Math.max(1, Math.min(4, sanitizeNonNegInt(a.currentTier, 1)));
+  const bTier = Math.max(1, Math.min(4, sanitizeNonNegInt(b.currentTier, 1)));
   return {
     ...newest,
-    seen: a.seen || b.seen,
-    attempts: Math.max(a.attempts, b.attempts),
-    correct: Math.max(a.correct, b.correct),
-    currentTier: Math.max(a.currentTier, b.currentTier) as 1 | 2 | 3 | 4,
-    masteryScore: Math.max(a.masteryScore, b.masteryScore),
-    lastSeenDate:
-      (a.lastSeenDate || '') >= (b.lastSeenDate || '') ? a.lastSeenDate : b.lastSeenDate,
-    updatedAt: Math.max(a.updatedAt, b.updatedAt),
+    notionId: newest.notionId || older.notionId,
+    chapterId: newest.chapterId || older.chapterId,
+    subjectId: newest.subjectId || older.subjectId,
+    seen: Boolean(a.seen || b.seen),
+    attempts: Math.max(sanitizeNonNegInt(a.attempts, 0), sanitizeNonNegInt(b.attempts, 0)),
+    correct: Math.max(sanitizeNonNegInt(a.correct, 0), sanitizeNonNegInt(b.correct, 0)),
+    currentTier: Math.max(aTier, bTier) as 1 | 2 | 3 | 4,
+    masteryScore: Math.max(
+      Math.max(0, Math.min(100, sanitizeNonNegNumber(a.masteryScore, 0))),
+      Math.max(0, Math.min(100, sanitizeNonNegNumber(b.masteryScore, 0))),
+    ),
+    ...(lastSeenDate ? { lastSeenDate } : {}),
+    updatedAt: Math.max(aTs, bTs),
   };
 }
 
+function mergeExam(a: ExamPlan, b: ExamPlan): ExamPlan {
+  const aTs = sanitizeTimestamp(a.updatedAt, 0);
+  const bTs = sanitizeTimestamp(b.updatedAt, 0);
+  return bTs > aTs ? structuredClone(b) : structuredClone(a);
+}
+
 function mergeStreak(a: StreakState, b: StreakState): StreakState {
-  const aDate = a.lastActiveDate || '';
-  const bDate = b.lastActiveDate || '';
+  const sa = sanitizeStreakState(a);
+  const sb = sanitizeStreakState(b);
+  const aDate = sa.lastActiveDate || '';
+  const bDate = sb.lastActiveDate || '';
   const newer =
     aDate > bDate
-      ? a
+      ? sa
       : bDate > aDate
-        ? b
-        : a.current >= b.current
-          ? a
-          : b;
+        ? sb
+        : sa.current >= sb.current
+          ? sa
+          : sb;
+  const lastActiveDate = aDate >= bDate ? sa.lastActiveDate : sb.lastActiveDate;
   return {
-    current: Math.max(newer.current, aDate === bDate ? Math.max(a.current, b.current) : newer.current),
-    best: Math.max(a.best, b.best, a.current, b.current),
-    lastActiveDate: aDate >= bDate ? a.lastActiveDate : b.lastActiveDate,
+    current: Math.max(
+      newer.current,
+      aDate === bDate ? Math.max(sa.current, sb.current) : newer.current,
+    ),
+    best: Math.max(sa.best, sb.best, sa.current, sb.current),
+    ...(lastActiveDate ? { lastActiveDate } : {}),
     graceDaysUsedThisWeek: newer.graceDaysUsedThisWeek,
-    graceWeekStart: newer.graceWeekStart,
-    updatedAt: Math.max(a.updatedAt, b.updatedAt),
+    ...(newer.graceWeekStart ? { graceWeekStart: newer.graceWeekStart } : {}),
+    updatedAt: Math.max(sa.updatedAt, sb.updatedAt),
   };
 }
 
@@ -316,67 +545,178 @@ function mergeLangStats(local?: LangStatsState, remote?: LangStatsState): LangSt
   };
 }
 
+function mergeControleBlancResults(
+  local?: ControleBlancResult[],
+  remote?: ControleBlancResult[],
+): ControleBlancResult[] {
+  return normalizeControleBlancResults([
+    ...normalizeControleBlancResults(local),
+    ...normalizeControleBlancResults(remote),
+  ]);
+}
+
 export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): SyncPayload {
-  const fsrs: Record<string, FsrsCardState> = { ...local.fsrs };
-  for (const [k, v] of Object.entries(remote.fsrs)) {
-    fsrs[k] = fsrs[k] ? mergeFsrsCard(fsrs[k]!, v) : structuredClone(v);
+  const fsrs: Record<string, FsrsCardState> = {};
+  for (const [k, v] of Object.entries(local.fsrs ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeFsrsCard(v);
+    if (!sanitized) continue;
+    fsrs[k] = sanitized;
+  }
+  for (const [k, v] of Object.entries(remote.fsrs ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeFsrsCard(v);
+    if (!sanitized) continue;
+    fsrs[k] = Object.hasOwn(fsrs, k) ? mergeFsrsCard(fsrs[k]!, sanitized) : sanitized;
   }
 
-  const notions: Record<string, NotionProgress> = { ...local.notions };
-  for (const [k, v] of Object.entries(remote.notions)) {
-    notions[k] = notions[k] ? mergeNotion(notions[k]!, v) : structuredClone(v);
+  const notions: Record<string, NotionProgress> = {};
+  for (const [k, v] of Object.entries(local.notions ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeNotionProgress(v);
+    if (!sanitized) continue;
+    notions[k] = sanitized;
+  }
+  for (const [k, v] of Object.entries(remote.notions ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeNotionProgress(v);
+    if (!sanitized) continue;
+    notions[k] = Object.hasOwn(notions, k) ? mergeNotion(notions[k]!, sanitized) : sanitized;
   }
 
-  const exams: Record<string, ExamPlan> = { ...local.exams };
-  for (const [k, v] of Object.entries(remote.exams)) {
-    const existing = exams[k];
-    if (!existing || v.updatedAt > existing.updatedAt) {
-      exams[k] = structuredClone(v);
-    }
+  const exams: Record<string, ExamPlan> = {};
+  for (const [k, v] of Object.entries(local.exams ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeExamPlan(v);
+    if (!sanitized) continue;
+    exams[k] = sanitized;
+  }
+  for (const [k, v] of Object.entries(remote.exams ?? {})) {
+    if (!k || FORBIDDEN_KEYS.has(k)) continue;
+    const sanitized = sanitizeExamPlan(v);
+    if (!sanitized) continue;
+    const existing = Object.hasOwn(exams, k) ? exams[k] : undefined;
+    exams[k] = existing ? mergeExam(existing, sanitized) : sanitized;
   }
 
   const sessionMap = new Map<string, SessionRecord>();
-  for (const s of [...local.sessions, ...remote.sessions]) {
+  for (const s of [...(Array.isArray(local.sessions) ? local.sessions : []), ...(Array.isArray(remote.sessions) ? remote.sessions : [])]) {
+    if (!isPlainObject(s) || typeof s.id !== 'string' || !s.id) continue;
     const prev = sessionMap.get(s.id);
-    if (!prev || s.updatedAt > prev.updatedAt) {
+    if (!prev || sanitizeTimestamp(s.updatedAt, 0) > sanitizeTimestamp(prev.updatedAt, 0)) {
       sessionMap.set(s.id, structuredClone(s));
     }
   }
-  const sessions = [...sessionMap.values()].sort((a, b) => a.startedAt - b.startedAt);
+  const sessions = [...sessionMap.values()].sort(
+    (a, b) => sanitizeTimestamp(a.startedAt, 0) - sanitizeTimestamp(b.startedAt, 0),
+  );
 
   const calibMap = new Map<string, CalibrationRecord>();
-  for (const c of [...local.calibrations, ...remote.calibrations]) {
+  for (const c of [...(Array.isArray(local.calibrations) ? local.calibrations : []), ...(Array.isArray(remote.calibrations) ? remote.calibrations : [])]) {
+    if (!isPlainObject(c) || typeof c.id !== 'string' || !c.id) continue;
     const prev = calibMap.get(c.id);
-    if (!prev || c.updatedAt > prev.updatedAt) {
+    if (!prev || sanitizeTimestamp(c.updatedAt, 0) > sanitizeTimestamp(prev.updatedAt, 0)) {
       calibMap.set(c.id, structuredClone(c));
     }
   }
-  const calibrations = [...calibMap.values()].sort((a, b) => a.timestamp - b.timestamp);
+  const calibrations = [...calibMap.values()].sort(
+    (a, b) => sanitizeTimestamp(a.timestamp, 0) - sanitizeTimestamp(b.timestamp, 0),
+  );
 
   const packMap = new Map<string, UserClassPack>();
-  for (const p of [...local.packs, ...remote.packs]) {
-    const prev = packMap.get(p.id);
-    if (!prev || p.updatedAt > prev.updatedAt) {
-      packMap.set(p.id, structuredClone(p));
+  for (const p of [...(Array.isArray(local.packs) ? local.packs : []), ...(Array.isArray(remote.packs) ? remote.packs : [])]) {
+    const sanitizedPack = normalizeUserClassPack(p);
+    if (!sanitizedPack) continue;
+    const prev = packMap.get(sanitizedPack.id);
+    if (!prev || sanitizeTimestamp(sanitizedPack.updatedAt, 0) > sanitizeTimestamp(prev.updatedAt, 0)) {
+      packMap.set(sanitizedPack.id, structuredClone(sanitizedPack));
     }
   }
 
+  const emptyDefaults = createEmptyDatabase(0);
+  const rawLocalSettings = isPlainObject(local?.settings)
+    ? (local.settings as unknown as Record<string, unknown>)
+    : null;
+  const rawRemoteSettings = isPlainObject(remote?.settings)
+    ? (remote.settings as unknown as Record<string, unknown>)
+    : null;
+  const localSettings = normalizeUserSettings(rawLocalSettings, {
+    ...emptyDefaults.settings,
+    updatedAt: 0,
+  });
+  const remoteSettings = normalizeUserSettings(rawRemoteSettings, {
+    ...emptyDefaults.settings,
+    updatedAt: 0,
+  });
+  const localSettingsTs = localSettings.updatedAt;
+  const remoteSettingsTs = remoteSettings.updatedAt;
   const settingsNewest =
-    local.settings.updatedAt >= remote.settings.updatedAt ? local.settings : remote.settings;
+    localSettingsTs >= remoteSettingsTs ? localSettings : remoteSettings;
+  const settingsOlder =
+    localSettingsTs >= remoteSettingsTs ? remoteSettings : localSettings;
+  const rawNewestSettings =
+    localSettingsTs >= remoteSettingsTs ? rawLocalSettings : rawRemoteSettings;
+  const mergedStudyPace =
+    localSettingsTs > remoteSettingsTs
+      ? normalizeStudyPace(localSettings.studyPace)
+      : remoteSettingsTs > localSettingsTs
+        ? normalizeStudyPace(remoteSettings.studyPace)
+        : normalizeStudyPace(localSettings.studyPace) === 'fast' ||
+            normalizeStudyPace(remoteSettings.studyPace) === 'fast'
+          ? 'fast'
+          : 'standard';
+
+  const rawLocalProfile = isPlainObject(local?.profile)
+    ? (local.profile as unknown as Record<string, unknown>)
+    : null;
+  const rawRemoteProfile = isPlainObject(remote?.profile)
+    ? (remote.profile as unknown as Record<string, unknown>)
+    : null;
+  const localProfile = rawLocalProfile
+    ? {
+        ...emptyDefaults.profile,
+        ...(rawLocalProfile as Partial<SyncPayload['profile']>),
+        updatedAt: sanitizeTimestamp(rawLocalProfile['updatedAt'], 0),
+      }
+    : { ...emptyDefaults.profile, updatedAt: 0 };
+  const remoteProfile = rawRemoteProfile
+    ? {
+        ...emptyDefaults.profile,
+        ...(rawRemoteProfile as Partial<SyncPayload['profile']>),
+        updatedAt: sanitizeTimestamp(rawRemoteProfile['updatedAt'], 0),
+      }
+    : { ...emptyDefaults.profile, updatedAt: 0 };
+  const localProfileTs = localProfile.updatedAt;
+  const remoteProfileTs = remoteProfile.updatedAt;
   const profileNewest =
-    local.profile.updatedAt >= remote.profile.updatedAt ? local.profile : remote.profile;
+    localProfileTs >= remoteProfileTs ? localProfile : remoteProfile;
+
+  const hasControleBlanc =
+    local.controleBlancResults !== undefined || remote.controleBlancResults !== undefined;
+
+  const fallbackTheme = settingsOlder.theme;
+  const mergedTheme = sanitizeTheme(rawNewestSettings?.['theme'], fallbackTheme);
 
   return {
     version: 1,
-    exportedAt: Math.max(local.exportedAt, remote.exportedAt),
-    deviceId: local.deviceId,
-    profile: structuredClone(profileNewest),
+    exportedAt: Math.max(
+      sanitizeTimestamp(local.exportedAt, 0),
+      sanitizeTimestamp(remote.exportedAt, 0),
+    ),
+    deviceId: typeof local.deviceId === 'string' && local.deviceId ? local.deviceId : emptyDefaults.deviceId,
+    profile: {
+      ...structuredClone(profileNewest),
+      updatedAt: Math.max(localProfileTs, remoteProfileTs),
+    },
     settings: {
       ...structuredClone(settingsNewest),
+      theme: mergedTheme,
+      studyPace: mergedStudyPace,
+      updatedAt: Math.max(localSettingsTs, remoteSettingsTs),
       // Keep local API key intact so sync never wipes local secret
       ai: {
         ...structuredClone(settingsNewest.ai),
-        apiKey: local.settings.ai.apiKey || settingsNewest.ai.apiKey || '',
+        apiKey: localSettings.ai.apiKey || '',
       },
     },
     fsrs,
@@ -386,6 +726,14 @@ export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): Sync
     calibrations,
     streak: mergeStreak(local.streak, remote.streak),
     packs: [...packMap.values()],
+    ...(hasControleBlanc
+      ? {
+          controleBlancResults: mergeControleBlancResults(
+            local.controleBlancResults,
+            remote.controleBlancResults,
+          ),
+        }
+      : {}),
     langSRS: mergeLangSRS(local.langSRS, remote.langSRS),
     langStats: mergeLangStats(local.langStats, remote.langStats),
   };
@@ -404,6 +752,8 @@ export function applySyncPayloadToDb(db: AppDatabase, remote: SyncPayload): AppD
     calibrations: merged.calibrations,
     streak: merged.streak,
     packs: merged.packs,
+    controleBlancResults:
+      merged.controleBlancResults ?? normalizeControleBlancResults(db.controleBlancResults),
     langSRS: merged.langSRS ?? normalizeLangSRS(db.langSRS),
     langStats: merged.langStats ?? normalizeLangStats(db.langStats),
   };

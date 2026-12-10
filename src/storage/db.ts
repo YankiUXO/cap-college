@@ -1,5 +1,6 @@
 import type {
   CalibrationRecord,
+  ControleBlancResult,
   ExamPlan,
   FsrsCardState,
   LangConjStat,
@@ -10,6 +11,7 @@ import type {
   NotionProgress,
   SessionRecord,
   StreakState,
+  StudyPace,
   SyncPayload,
   UserClassPack,
   UserProfile,
@@ -47,29 +49,31 @@ export interface AppDatabase {
   langStats: LangStatsState;
 }
 
-export interface ControleBlancResult {
-  id: string;
-  dstId: string;
-  chapterId: string;
-  subjectId: string;
-  title: string;
-  date: string;
-  score20: number;
-  earned: number;
-  total: number;
-  updatedAt: number;
-}
+export type { ControleBlancResult } from '../core/types';
 
 function makeDeviceId(): string {
   const rand = Math.random().toString(36).slice(2, 10);
   return `dev_${Date.now().toString(36)}_${rand}`;
 }
 
+export const PENDING_SETTINGS_KEY = 'cap4e_pending_settings_v1';
+
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const ISO_DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
+function isIdentifiedRecord<T extends { id: string }>(value: unknown): value is T {
+  return isPlainRecord(value) && typeof value['id'] === 'string' && value['id'].length > 0;
+}
+
+function normalizeTheme(
+  raw: unknown,
+  fallback: UserSettings['theme'] = 'light',
+): UserSettings['theme'] {
+  return raw === 'light' || raw === 'dark' || raw === 'system' ? raw : fallback;
 }
 
 function parseStrictFiniteNumber(value: unknown): number | null {
@@ -91,7 +95,7 @@ function normalizeNonNegInt(value: unknown): number {
   return Math.max(0, Math.trunc(n));
 }
 
-function normalizeIsoDay(value: unknown): string {
+export function normalizeIsoDay(value: unknown): string {
   if (typeof value !== 'string') return '';
   const trimmed = value.trim();
   const match = ISO_DAY_RE.exec(trimmed);
@@ -109,6 +113,133 @@ function normalizeIsoDay(value: unknown): string {
     return '';
   }
   return trimmed;
+}
+
+export function normalizeUserClassPack(raw: unknown): UserClassPack | null {
+  if (!isPlainRecord(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id)) return null;
+  if (!Array.isArray(raw['chapters'])) return null;
+  const chapters = raw['chapters'].filter(
+    (ch): ch is UserClassPack['chapters'][number] =>
+      isPlainRecord(ch) &&
+      typeof ch['id'] === 'string' &&
+      ch['id'].trim().length > 0 &&
+      !FORBIDDEN_KEYS.has(ch['id'].trim()),
+  );
+  return {
+    id,
+    name: typeof raw['name'] === 'string' ? raw['name'] : id,
+    ...(typeof raw['version'] === 'string' ? { version: raw['version'] } : {}),
+    importedAt: normalizeNonNegInt(raw['importedAt']),
+    chapters,
+    updatedAt: normalizeNonNegInt(raw['updatedAt']),
+  };
+}
+
+export function normalizeFsrsCardState(raw: unknown): FsrsCardState | null {
+  if (!isPlainRecord(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id)) return null;
+  const kindRaw = raw['kind'];
+  const kind: FsrsCardState['kind'] =
+    kindRaw === 'method' || kindRaw === 'notion' || kindRaw === 'vocab' || kindRaw === 'flash'
+      ? kindRaw
+      : 'notion';
+  const stateRaw = raw['state'];
+  const state: FsrsCardState['state'] =
+    stateRaw === 'new' ||
+    stateRaw === 'learning' ||
+    stateRaw === 'review' ||
+    stateRaw === 'relearning'
+      ? stateRaw
+      : 'new';
+  const rawStability = parseStrictFiniteNumber(raw['stability']);
+  const rawDifficulty = parseStrictFiniteNumber(raw['difficulty']);
+  const rawElapsed = parseStrictFiniteNumber(raw['elapsedDays']);
+  const rawScheduled = parseStrictFiniteNumber(raw['scheduledDays']);
+  const dueDate = normalizeIsoDay(
+    typeof raw['dueDate'] === 'string' ? raw['dueDate'].trim().slice(0, 10) : '',
+  ) || '1970-01-01';
+  const lastReviewDate = normalizeIsoDay(
+    typeof raw['lastReviewDate'] === 'string' ? raw['lastReviewDate'].trim().slice(0, 10) : '',
+  );
+  return {
+    id,
+    kind,
+    stability: rawStability !== null && rawStability >= 0 ? rawStability : 1,
+    difficulty:
+      rawDifficulty !== null ? Math.max(1, Math.min(10, rawDifficulty)) : 5,
+    elapsedDays: rawElapsed !== null && rawElapsed >= 0 ? rawElapsed : 0,
+    scheduledDays: rawScheduled !== null && rawScheduled >= 0 ? rawScheduled : 1,
+    reps: normalizeNonNegInt(raw['reps']),
+    lapses: normalizeNonNegInt(raw['lapses']),
+    state,
+    dueDate,
+    ...(lastReviewDate ? { lastReviewDate } : {}),
+    overconfidenceCount: normalizeNonNegInt(raw['overconfidenceCount']),
+    updatedAt: normalizeNonNegInt(raw['updatedAt']),
+  };
+}
+
+export function normalizeNotionProgress(raw: unknown): NotionProgress | null {
+  if (!isPlainRecord(raw)) return null;
+  const notionId = typeof raw['notionId'] === 'string' ? raw['notionId'].trim() : '';
+  if (!notionId || FORBIDDEN_KEYS.has(notionId)) return null;
+  const chapterId = typeof raw['chapterId'] === 'string' ? raw['chapterId'].trim() : '';
+  const subjectId =
+    typeof raw['subjectId'] === 'string' && raw['subjectId'].trim()
+      ? (raw['subjectId'].trim() as NotionProgress['subjectId'])
+      : 'maths';
+  const rawTier = parseStrictFiniteNumber(raw['currentTier']);
+  const tierInt = rawTier !== null && rawTier >= 1 ? Math.trunc(rawTier) : 1;
+  const currentTier = (tierInt > 4 ? 4 : tierInt) as 1 | 2 | 3 | 4;
+  const rawMastery = parseStrictFiniteNumber(raw['masteryScore']);
+  const masteryScore = rawMastery !== null ? Math.max(0, Math.min(100, rawMastery)) : 0;
+  const lastSeenDate = normalizeIsoDay(
+    typeof raw['lastSeenDate'] === 'string' ? raw['lastSeenDate'].trim().slice(0, 10) : '',
+  );
+  return {
+    notionId,
+    chapterId,
+    subjectId,
+    seen: Boolean(raw['seen']),
+    attempts: normalizeNonNegInt(raw['attempts']),
+    correct: normalizeNonNegInt(raw['correct']),
+    currentTier,
+    masteryScore,
+    ...(lastSeenDate ? { lastSeenDate } : {}),
+    updatedAt: normalizeNonNegInt(raw['updatedAt']),
+  };
+}
+
+export function normalizeExamPlan(raw: unknown): ExamPlan | null {
+  if (!isPlainRecord(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id)) return null;
+  const examDate = normalizeIsoDay(
+    typeof raw['examDate'] === 'string' ? raw['examDate'].trim().slice(0, 10) : '',
+  );
+  if (!examDate) return null;
+  const subjectId =
+    typeof raw['subjectId'] === 'string' && raw['subjectId'].trim()
+      ? (raw['subjectId'].trim() as ExamPlan['subjectId'])
+      : 'maths';
+  const title = typeof raw['title'] === 'string' ? raw['title'] : '';
+  const chapterIds = Array.isArray(raw['chapterIds'])
+    ? raw['chapterIds'].filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
+    : [];
+  return {
+    id,
+    subjectId,
+    title,
+    examDate,
+    chapterIds,
+    ...(typeof raw['notes'] === 'string' ? { notes: raw['notes'] } : {}),
+    ...(typeof raw['archived'] === 'boolean' ? { archived: raw['archived'] } : {}),
+    createdAt: normalizeNonNegInt(raw['createdAt']),
+    updatedAt: normalizeNonNegInt(raw['updatedAt']),
+  };
 }
 
 function normalizeLangSrsCard(raw: unknown): LangSrsCard | null {
@@ -210,6 +341,93 @@ export function normalizeLangStats(raw: unknown): LangStatsState {
   };
 }
 
+export function normalizeStudyPace(value: unknown): StudyPace {
+  return value === 'fast' ? 'fast' : 'standard';
+}
+
+function normalizeScore20(value: unknown): number {
+  const n = parseStrictFiniteNumber(value);
+  if (n === null) return 0;
+  const clamped = Math.max(0, Math.min(20, n));
+  const rounded = Math.round(clamped * 10) / 10;
+  return rounded === 0 ? 0 : rounded;
+}
+
+function normalizeNonNegFloat(value: unknown): number {
+  const n = parseStrictFiniteNumber(value);
+  if (n === null) return 0;
+  const clamped = Math.max(0, n);
+  return clamped === 0 ? 0 : clamped;
+}
+
+function compareCodeUnits(a: string, b: string): number {
+  if (a === b) return 0;
+  return a > b ? 1 : -1;
+}
+
+function compareControleBlancWinner(a: ControleBlancResult, b: ControleBlancResult): number {
+  if (a.updatedAt !== b.updatedAt) return a.updatedAt - b.updatedAt;
+  if (a.score20 !== b.score20) return a.score20 - b.score20;
+  if (a.earned !== b.earned) return a.earned - b.earned;
+  if (a.total !== b.total) return a.total - b.total;
+  const dateCmp = compareCodeUnits(a.date, b.date);
+  if (dateCmp !== 0) return dateCmp;
+  const dstCmp = compareCodeUnits(a.dstId, b.dstId);
+  if (dstCmp !== 0) return dstCmp;
+  const chCmp = compareCodeUnits(a.chapterId, b.chapterId);
+  if (chCmp !== 0) return chCmp;
+  const subCmp = compareCodeUnits(a.subjectId, b.subjectId);
+  if (subCmp !== 0) return subCmp;
+  return compareCodeUnits(a.title, b.title);
+}
+
+export function normalizeControleBlancResults(raw: unknown): ControleBlancResult[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, ControleBlancResult>();
+  for (const entry of raw) {
+    if (!isPlainRecord(entry)) continue;
+    const id = typeof entry['id'] === 'string' ? entry['id'].trim() : '';
+    if (!id || FORBIDDEN_KEYS.has(id)) continue;
+    const dstId = typeof entry['dstId'] === 'string' ? entry['dstId'].trim() : '';
+    if (!dstId || FORBIDDEN_KEYS.has(dstId)) continue;
+    const chapterId = typeof entry['chapterId'] === 'string' ? entry['chapterId'].trim() : '';
+    const subjectId = typeof entry['subjectId'] === 'string' ? entry['subjectId'].trim() : '';
+    const title = typeof entry['title'] === 'string' ? entry['title'].trim() : '';
+    const date = normalizeIsoDay(entry['date']);
+    const score20 = normalizeScore20(entry['score20']);
+    const total = normalizeNonNegFloat(entry['total']);
+    const rawEarned = normalizeNonNegFloat(entry['earned']);
+    const clampedEarned = total > 0 ? Math.min(total, rawEarned) : rawEarned;
+    const earned = clampedEarned === 0 ? 0 : clampedEarned;
+    const updatedAt = normalizeNonNegInt(entry['updatedAt']);
+
+    const cand: ControleBlancResult = {
+      id,
+      dstId,
+      chapterId,
+      subjectId,
+      title,
+      date,
+      score20,
+      earned,
+      total,
+      updatedAt,
+    };
+
+    const prev = byId.get(id);
+    if (!prev || compareControleBlancWinner(cand, prev) > 0) {
+      byId.set(id, cand);
+    }
+  }
+
+  return [...byId.values()].sort((a, b) => {
+    if (a.updatedAt !== b.updatedAt) return a.updatedAt - b.updatedAt;
+    const dateCmp = compareCodeUnits(a.date, b.date);
+    if (dateCmp !== 0) return dateCmp;
+    return compareCodeUnits(a.id, b.id);
+  });
+}
+
 export function createEmptyDatabase(now = Date.now()): AppDatabase {
   return {
     deviceId: makeDeviceId(),
@@ -225,6 +443,7 @@ export function createEmptyDatabase(now = Date.now()): AppDatabase {
       hasNotebook: true,
       dailyReviewCap: 12,
       speechRate: 1.0,
+      studyPace: 'standard',
       ai: createDefaultAiConfig(now),
       updatedAt: now,
     },
@@ -320,6 +539,340 @@ function replaceStoreEntries<T>(
   }
 }
 
+export function normalizeUserSettings(raw: unknown, fallback: UserSettings): UserSettings {
+  if (!isPlainRecord(raw)) {
+    return {
+      ...fallback,
+      ai: { ...fallback.ai },
+    };
+  }
+  const rawAi = isPlainRecord(raw['ai']) ? raw['ai'] : null;
+  const rawCap = parseStrictFiniteNumber(raw['dailyReviewCap']);
+  const rawSpeech = parseStrictFiniteNumber(raw['speechRate']);
+  const rawUpdatedAt = parseStrictFiniteNumber(raw['updatedAt']);
+  const provider = rawAi?.['provider'];
+  const safeProvider: UserSettings['ai']['provider'] =
+    provider === 'openai_compatible' || provider === 'ollama' || provider === 'none'
+      ? provider
+      : fallback.ai.provider;
+  const rawAiUpdatedAt = rawAi ? parseStrictFiniteNumber(rawAi['updatedAt']) : null;
+  const safeStudyPace: StudyPace =
+    raw['studyPace'] === 'fast' || raw['studyPace'] === 'standard'
+      ? raw['studyPace']
+      : normalizeStudyPace(fallback.studyPace);
+  return {
+    theme: normalizeTheme(raw['theme'], fallback.theme),
+    hasNotebook:
+      typeof raw['hasNotebook'] === 'boolean' ? raw['hasNotebook'] : fallback.hasNotebook,
+    dailyReviewCap:
+      rawCap !== null && rawCap >= 1
+        ? Math.min(100, Math.trunc(rawCap))
+        : fallback.dailyReviewCap,
+    speechRate:
+      rawSpeech !== null && rawSpeech > 0
+        ? Math.max(0.5, Math.min(2, rawSpeech))
+        : fallback.speechRate,
+    studyPace: safeStudyPace,
+    ...(typeof raw['parentPinHash'] === 'string' && raw['parentPinHash']
+      ? { parentPinHash: raw['parentPinHash'] }
+      : {}),
+    ai: {
+      enabled: typeof rawAi?.['enabled'] === 'boolean' ? rawAi['enabled'] : fallback.ai.enabled,
+      provider: safeProvider,
+      endpoint:
+        typeof rawAi?.['endpoint'] === 'string' ? rawAi['endpoint'] : fallback.ai.endpoint,
+      model: typeof rawAi?.['model'] === 'string' ? rawAi['model'] : fallback.ai.model,
+      apiKey:
+        typeof rawAi?.['apiKey'] === 'string' ? rawAi['apiKey'] : (fallback.ai.apiKey ?? ''),
+      updatedAt:
+        rawAiUpdatedAt !== null && rawAiUpdatedAt >= 0
+          ? Math.trunc(rawAiUpdatedAt)
+          : fallback.ai.updatedAt,
+    },
+    updatedAt:
+      rawUpdatedAt !== null && rawUpdatedAt >= 0
+        ? Math.trunc(rawUpdatedAt)
+        : fallback.updatedAt,
+  };
+}
+
+interface PendingSettingsPatch {
+  theme?: UserSettings['theme'];
+  hasNotebook?: boolean;
+  dailyReviewCap?: number;
+  speechRate?: number;
+  studyPace?: StudyPace;
+  parentPinHash?: string | null;
+  ai?: Partial<UserSettings['ai']>;
+}
+
+type PendingSettingsJournal =
+  | { mode: 'full'; settings: UserSettings; updatedAt: number }
+  | { mode: 'patch'; patch: PendingSettingsPatch; updatedAt: number };
+
+function sanitizePendingSettingsPatch(raw: Record<string, unknown>): PendingSettingsPatch {
+  const out: PendingSettingsPatch = {};
+  if (Object.hasOwn(raw, 'theme')) {
+    const t = raw['theme'];
+    if (t === 'light' || t === 'dark' || t === 'system') {
+      out.theme = t;
+    }
+  }
+  if (Object.hasOwn(raw, 'hasNotebook') && typeof raw['hasNotebook'] === 'boolean') {
+    out.hasNotebook = raw['hasNotebook'];
+  }
+  if (Object.hasOwn(raw, 'dailyReviewCap')) {
+    const rawCap = parseStrictFiniteNumber(raw['dailyReviewCap']);
+    if (rawCap !== null && rawCap >= 1) {
+      out.dailyReviewCap = Math.min(100, Math.trunc(rawCap));
+    }
+  }
+  if (Object.hasOwn(raw, 'speechRate')) {
+    const rawSpeech = parseStrictFiniteNumber(raw['speechRate']);
+    if (rawSpeech !== null && rawSpeech > 0) {
+      out.speechRate = Math.max(0.5, Math.min(2, rawSpeech));
+    }
+  }
+  if (Object.hasOwn(raw, 'studyPace')) {
+    const p = raw['studyPace'];
+    if (p === 'fast' || p === 'standard') {
+      out.studyPace = p;
+    }
+  }
+  if (Object.hasOwn(raw, 'parentPinHash')) {
+    const pin = raw['parentPinHash'];
+    if (typeof pin === 'string' && pin) {
+      out.parentPinHash = pin;
+    } else if (pin === undefined || pin === null || pin === '') {
+      out.parentPinHash = null;
+    }
+  }
+  if (Object.hasOwn(raw, 'ai') && isPlainRecord(raw['ai'])) {
+    const rawAi = raw['ai'];
+    const aiPatch: Partial<UserSettings['ai']> = {};
+    if (Object.hasOwn(rawAi, 'enabled') && typeof rawAi['enabled'] === 'boolean') {
+      aiPatch.enabled = rawAi['enabled'];
+    }
+    if (Object.hasOwn(rawAi, 'provider')) {
+      const prov = rawAi['provider'];
+      if (prov === 'openai_compatible' || prov === 'ollama' || prov === 'none') {
+        aiPatch.provider = prov;
+      }
+    }
+    if (Object.hasOwn(rawAi, 'endpoint') && typeof rawAi['endpoint'] === 'string') {
+      aiPatch.endpoint = rawAi['endpoint'];
+    }
+    if (Object.hasOwn(rawAi, 'model') && typeof rawAi['model'] === 'string') {
+      aiPatch.model = rawAi['model'];
+    }
+    if (Object.hasOwn(rawAi, 'apiKey') && typeof rawAi['apiKey'] === 'string') {
+      aiPatch.apiKey = rawAi['apiKey'];
+    }
+    if (Object.hasOwn(rawAi, 'updatedAt')) {
+      const aiTs = parseStrictFiniteNumber(rawAi['updatedAt']);
+      if (aiTs !== null && aiTs >= 0) {
+        aiPatch.updatedAt = Math.trunc(aiTs);
+      }
+    }
+    if (Object.keys(aiPatch).length > 0) {
+      out.ai = aiPatch;
+    }
+  }
+  return out;
+}
+
+function applyPendingSettingsPatch(
+  baseSettings: UserSettings,
+  patch: PendingSettingsPatch,
+  updatedAt: number,
+): UserSettings {
+  const merged: Record<string, unknown> = {
+    ...baseSettings,
+    ai: patch.ai ? { ...baseSettings.ai, ...patch.ai } : { ...baseSettings.ai },
+    updatedAt,
+  };
+  if (Object.hasOwn(patch, 'theme') && patch.theme !== undefined) {
+    merged['theme'] = patch.theme;
+  }
+  if (Object.hasOwn(patch, 'hasNotebook') && patch.hasNotebook !== undefined) {
+    merged['hasNotebook'] = patch.hasNotebook;
+  }
+  if (Object.hasOwn(patch, 'dailyReviewCap') && patch.dailyReviewCap !== undefined) {
+    merged['dailyReviewCap'] = patch.dailyReviewCap;
+  }
+  if (Object.hasOwn(patch, 'speechRate') && patch.speechRate !== undefined) {
+    merged['speechRate'] = patch.speechRate;
+  }
+  if (Object.hasOwn(patch, 'studyPace') && patch.studyPace !== undefined) {
+    merged['studyPace'] = patch.studyPace;
+  }
+  if (Object.hasOwn(patch, 'parentPinHash')) {
+    if (typeof patch.parentPinHash === 'string' && patch.parentPinHash) {
+      merged['parentPinHash'] = patch.parentPinHash;
+    } else {
+      delete merged['parentPinHash'];
+    }
+  }
+  return normalizeUserSettings(merged, baseSettings);
+}
+
+function applyPendingSettingsJournal(
+  baseSettings: UserSettings,
+  journal: PendingSettingsJournal,
+): UserSettings {
+  if (journal.mode === 'patch') {
+    return applyPendingSettingsPatch(baseSettings, journal.patch, journal.updatedAt);
+  }
+  const defaults = createEmptyDatabase(journal.updatedAt).settings;
+  return normalizeUserSettings(journal.settings, defaults);
+}
+
+function readPendingSettingsJournal(): PendingSettingsJournal | null {
+  try {
+    if (typeof localStorage === 'undefined' || localStorage === null) return null;
+    const raw = localStorage.getItem(PENDING_SETTINGS_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPlainRecord(parsed)) return null;
+    const ts = parseStrictFiniteNumber(parsed['updatedAt']);
+    if (ts === null || ts <= 0) return null;
+    const updatedAt = Math.trunc(ts);
+
+    if (parsed['mode'] === 'patch' && isPlainRecord(parsed['patch'])) {
+      return {
+        mode: 'patch',
+        patch: sanitizePendingSettingsPatch(parsed['patch']),
+        updatedAt,
+      };
+    }
+
+    if (parsed['mode'] === 'full' && isPlainRecord(parsed['settings'])) {
+      const defaults = createEmptyDatabase(updatedAt).settings;
+      return {
+        mode: 'full',
+        settings: normalizeUserSettings({ ...parsed['settings'], updatedAt }, defaults),
+        updatedAt,
+      };
+    }
+
+    // Legacy / raw localStorage format (without explicit `mode`)
+    const hasFullSnapshotShape =
+      Object.hasOwn(parsed, 'theme') &&
+      Object.hasOwn(parsed, 'hasNotebook') &&
+      Object.hasOwn(parsed, 'dailyReviewCap') &&
+      Object.hasOwn(parsed, 'speechRate') &&
+      Object.hasOwn(parsed, 'ai');
+    if (hasFullSnapshotShape) {
+      const defaults = createEmptyDatabase(updatedAt).settings;
+      return {
+        mode: 'full',
+        settings: normalizeUserSettings({ ...parsed, updatedAt }, defaults),
+        updatedAt,
+      };
+    }
+    return {
+      mode: 'patch',
+      patch: sanitizePendingSettingsPatch(parsed),
+      updatedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function stagePendingSettings(settings: UserSettings): void {
+  try {
+    if (typeof localStorage === 'undefined' || localStorage === null) return;
+    const defaults = createEmptyDatabase().settings;
+    const sanitized = normalizeUserSettings(settings, defaults);
+    const payload: PendingSettingsJournal = {
+      mode: 'full',
+      settings: sanitized,
+      updatedAt: sanitized.updatedAt,
+    };
+    localStorage.setItem(PENDING_SETTINGS_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota or restricted-environment errors
+  }
+}
+
+export function stagePendingSettingsPatch(
+  patch: Partial<UserSettings>,
+  updatedAt: number,
+): void {
+  try {
+    if (typeof localStorage === 'undefined' || localStorage === null) return;
+    if (!isPlainRecord(patch)) return;
+    const safeTs = parseStrictFiniteNumber(updatedAt);
+    if (safeTs === null || safeTs <= 0) return;
+    const nextTs = Math.trunc(safeTs);
+    const sanitizedPatch = sanitizePendingSettingsPatch(patch as Record<string, unknown>);
+    const existing = readPendingSettingsJournal();
+
+    if (existing && existing.mode === 'patch') {
+      const mergedPatch: PendingSettingsPatch = {
+        ...existing.patch,
+        ...sanitizedPatch,
+        ...(existing.patch.ai || sanitizedPatch.ai
+          ? {
+              ai: {
+                ...(existing.patch.ai ?? {}),
+                ...(sanitizedPatch.ai ?? {}),
+              },
+            }
+          : {}),
+      };
+      const payload: PendingSettingsJournal = {
+        mode: 'patch',
+        patch: mergedPatch,
+        updatedAt: Math.max(existing.updatedAt, nextTs),
+      };
+      localStorage.setItem(PENDING_SETTINGS_KEY, JSON.stringify(payload));
+      return;
+    }
+
+    if (existing && existing.mode === 'full') {
+      const mergedTs = Math.max(existing.updatedAt, nextTs);
+      const mergedFull = applyPendingSettingsPatch(existing.settings, sanitizedPatch, mergedTs);
+      const payload: PendingSettingsJournal = {
+        mode: 'full',
+        settings: mergedFull,
+        updatedAt: mergedTs,
+      };
+      localStorage.setItem(PENDING_SETTINGS_KEY, JSON.stringify(payload));
+      return;
+    }
+
+    const payload: PendingSettingsJournal = {
+      mode: 'patch',
+      patch: sanitizedPatch,
+      updatedAt: nextTs,
+    };
+    localStorage.setItem(PENDING_SETTINGS_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota or restricted-environment errors
+  }
+}
+
+export function hasPendingSettingsJournal(): boolean {
+  return readPendingSettingsJournal() !== null;
+}
+
+function clearPendingSettingsJournal(maxCommittedUpdatedAt?: number): void {
+  try {
+    if (typeof localStorage === 'undefined' || localStorage === null) return;
+    if (maxCommittedUpdatedAt !== undefined) {
+      const existing = readPendingSettingsJournal();
+      if (existing && existing.updatedAt > maxCommittedUpdatedAt) {
+        return;
+      }
+    }
+    localStorage.removeItem(PENDING_SETTINGS_KEY);
+  } catch {
+    // Ignore restricted-environment errors
+  }
+}
+
 export async function loadDatabase(): Promise<AppDatabase> {
   if (!hasIndexedDb()) {
     if (!memoryFallbackDb) {
@@ -351,14 +904,18 @@ export async function loadDatabase(): Promise<AppDatabase> {
     if (typeof metaMap.get('deviceId') === 'string') {
       base.deviceId = metaMap.get('deviceId') as string;
     }
-    if (metaMap.get('profile') && typeof metaMap.get('profile') === 'object') {
-      base.profile = { ...base.profile, ...(metaMap.get('profile') as UserProfile) };
+    const storedProfile = metaMap.get('profile');
+    if (isPlainRecord(storedProfile)) {
+      base.profile = { ...base.profile, ...(storedProfile as unknown as Partial<UserProfile>) };
     }
-    if (metaMap.get('streak') && typeof metaMap.get('streak') === 'object') {
-      base.streak = { ...base.streak, ...(metaMap.get('streak') as StreakState) };
+    const storedStreak = metaMap.get('streak');
+    if (isPlainRecord(storedStreak)) {
+      base.streak = { ...base.streak, ...(storedStreak as unknown as Partial<StreakState>) };
     }
-    if (Array.isArray(metaMap.get('controleBlancResults'))) {
-      base.controleBlancResults = metaMap.get('controleBlancResults') as ControleBlancResult[];
+    if (metaMap.has('controleBlancResults')) {
+      base.controleBlancResults = normalizeControleBlancResults(
+        metaMap.get('controleBlancResults'),
+      );
     }
     if (metaMap.has('langSRS')) {
       base.langSRS = normalizeLangSRS(metaMap.get('langSRS'));
@@ -368,33 +925,64 @@ export async function loadDatabase(): Promise<AppDatabase> {
     }
 
     const storedSettings = settingsMap.get('userSettings');
-    if (storedSettings && typeof storedSettings === 'object') {
-      const s = storedSettings as Partial<UserSettings>;
-      base.settings = {
-        ...base.settings,
-        ...s,
-        ai: { ...base.settings.ai, ...(s.ai || {}) },
-      };
+    let storedSettingsUpdatedAt = 0;
+    if (isPlainRecord(storedSettings)) {
+      storedSettingsUpdatedAt = normalizeNonNegInt(storedSettings['updatedAt']);
+      base.settings = normalizeUserSettings(storedSettings, base.settings);
+    }
+
+    const pendingSettings = readPendingSettingsJournal();
+    if (pendingSettings) {
+      if (pendingSettings.updatedAt > storedSettingsUpdatedAt) {
+        base.settings = applyPendingSettingsJournal(base.settings, pendingSettings);
+      } else {
+        clearPendingSettingsJournal(storedSettingsUpdatedAt);
+      }
     }
 
     for (const row of fsrsRows) {
-      if (row.value && row.key) base.fsrs[row.key] = row.value;
+      if (row && typeof row.key === 'string' && row.key && !FORBIDDEN_KEYS.has(row.key)) {
+        const sanitized = normalizeFsrsCardState(row.value);
+        if (sanitized) {
+          base.fsrs[row.key] = sanitized;
+        }
+      }
     }
     for (const row of notionRows) {
-      if (row.value && row.key) base.notions[row.key] = row.value;
+      if (row && typeof row.key === 'string' && row.key && !FORBIDDEN_KEYS.has(row.key)) {
+        const sanitized = normalizeNotionProgress(row.value);
+        if (sanitized) {
+          base.notions[row.key] = sanitized;
+        }
+      }
     }
     for (const row of examRows) {
-      if (row.value && row.key) base.exams[row.key] = row.value;
+      if (row && typeof row.key === 'string' && row.key && !FORBIDDEN_KEYS.has(row.key)) {
+        const sanitized = normalizeExamPlan(row.value);
+        if (sanitized) {
+          base.exams[row.key] = sanitized;
+        }
+      }
     }
     base.sessions = sessionRows
-      .map((r) => r.value)
-      .filter(Boolean)
-      .sort((a, b) => a.startedAt - b.startedAt);
+      .map((r) => r?.value)
+      .filter((v): v is SessionRecord => isIdentifiedRecord<SessionRecord>(v))
+      .sort(
+        (a, b) =>
+          (Number.isFinite(a.startedAt) ? a.startedAt : 0) -
+          (Number.isFinite(b.startedAt) ? b.startedAt : 0),
+      );
     base.calibrations = calibRows
-      .map((r) => r.value)
-      .filter(Boolean)
-      .sort((a, b) => a.timestamp - b.timestamp);
-    base.packs = packRows.map((r) => r.value).filter(Boolean);
+      .map((r) => r?.value)
+      .filter((v): v is CalibrationRecord => isIdentifiedRecord<CalibrationRecord>(v))
+      .sort(
+        (a, b) =>
+          (Number.isFinite(a.timestamp) ? a.timestamp : 0) -
+          (Number.isFinite(b.timestamp) ? b.timestamp : 0),
+      );
+    base.packs = packRows
+      .map((r) => normalizeUserClassPack(r?.value))
+      .filter((v): v is UserClassPack => v !== null);
 
     memoryFallbackDb = structuredClone(base);
     return base;
@@ -414,102 +1002,163 @@ export async function loadDatabase(): Promise<AppDatabase> {
   }
 }
 
+let saveChain: Promise<void> = Promise.resolve();
+
+export function flushPendingSaves(): Promise<void> {
+  return saveChain;
+}
+
 export async function saveDatabase(data: AppDatabase): Promise<void> {
+  const defaults = createEmptyDatabase();
+  const normalizedControleBlancResults = normalizeControleBlancResults(data.controleBlancResults);
   const normalizedLangSRS = normalizeLangSRS(data.langSRS);
   const normalizedLangStats = normalizeLangStats(data.langStats);
-  memoryFallbackDb = structuredClone({
+  const normalizedSettings = normalizeUserSettings(data.settings, defaults.settings);
+  const safeFsrs = normalizeRecord(data.fsrs, normalizeFsrsCardState);
+  const safeNotions = normalizeRecord(data.notions, normalizeNotionProgress);
+  const safeExams = normalizeRecord(data.exams, normalizeExamPlan);
+  const safeSessions = Array.isArray(data.sessions)
+    ? data.sessions.filter((v): v is SessionRecord => isIdentifiedRecord<SessionRecord>(v))
+    : [];
+  const safeCalibrations = Array.isArray(data.calibrations)
+    ? data.calibrations.filter((v): v is CalibrationRecord =>
+        isIdentifiedRecord<CalibrationRecord>(v),
+      )
+    : [];
+  const safePacks = Array.isArray(data.packs)
+    ? data.packs
+        .map((v) => normalizeUserClassPack(v))
+        .filter((v): v is UserClassPack => v !== null)
+    : [];
+  const snapshot: AppDatabase = structuredClone({
     ...data,
+    settings: normalizedSettings,
+    fsrs: safeFsrs,
+    notions: safeNotions,
+    exams: safeExams,
+    sessions: safeSessions,
+    calibrations: safeCalibrations,
+    packs: safePacks,
+    controleBlancResults: normalizedControleBlancResults,
     langSRS: normalizedLangSRS,
     langStats: normalizedLangStats,
   });
+  memoryFallbackDb = structuredClone(snapshot);
   if (!hasIndexedDb()) {
+    clearPendingSettingsJournal(snapshot.settings.updatedAt);
     return;
   }
 
-  let idb: IDBDatabase | null = null;
-  try {
-    idb = await openIdb();
-    await new Promise<void>((resolve, reject) => {
-      const tx = idb!.transaction([...STORE_NAMES], 'readwrite');
-      replaceStoreEntries<unknown>(tx, 'meta', [
-        { key: 'deviceId', value: data.deviceId },
-        { key: 'profile', value: data.profile },
-        { key: 'streak', value: data.streak },
-        { key: 'controleBlancResults', value: data.controleBlancResults || [] },
-        { key: 'langSRS', value: normalizedLangSRS },
-        { key: 'langStats', value: normalizedLangStats },
-      ]);
-      replaceStoreEntries(tx, 'settings', [{ key: 'userSettings', value: data.settings }]);
-      replaceStoreEntries(
-        tx,
-        'fsrs',
-        Object.entries(data.fsrs).map(([key, value]) => ({ key, value })),
-      );
-      replaceStoreEntries(
-        tx,
-        'notions',
-        Object.entries(data.notions).map(([key, value]) => ({ key, value })),
-      );
-      replaceStoreEntries(
-        tx,
-        'exams',
-        Object.entries(data.exams).map(([key, value]) => ({ key, value })),
-      );
-      replaceStoreEntries(
-        tx,
-        'sessions',
-        data.sessions.map((s) => ({ key: s.id, value: s })),
-      );
-      replaceStoreEntries(
-        tx,
-        'calibrations',
-        data.calibrations.map((c) => ({ key: c.id, value: c })),
-      );
-      replaceStoreEntries(
-        tx,
-        'packs',
-        data.packs.map((p) => ({ key: p.id, value: p })),
-      );
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error('IndexedDB write failed'));
-      tx.onabort = () => reject(tx.error ?? new Error('IndexedDB write aborted'));
-    });
-  } catch {
-    // Keep in-memory fallback silently when IndexedDB is restricted
-  } finally {
-    if (idb) {
-      try {
-        idb.close();
-      } catch {
-        // ignore
+  // Synchronously persist pending settings before starting the async IDB write so
+  // an immediate page reload under I/O contention never drops theme/pace changes.
+  stagePendingSettings(snapshot.settings);
+
+  const runWrite = async (): Promise<void> => {
+    let idb: IDBDatabase | null = null;
+    try {
+      idb = await openIdb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = idb!.transaction([...STORE_NAMES], 'readwrite');
+        replaceStoreEntries<unknown>(tx, 'meta', [
+          { key: 'deviceId', value: snapshot.deviceId },
+          { key: 'profile', value: snapshot.profile },
+          { key: 'streak', value: snapshot.streak },
+          { key: 'controleBlancResults', value: snapshot.controleBlancResults },
+          { key: 'langSRS', value: snapshot.langSRS },
+          { key: 'langStats', value: snapshot.langStats },
+        ]);
+        replaceStoreEntries(tx, 'settings', [{ key: 'userSettings', value: snapshot.settings }]);
+        replaceStoreEntries(
+          tx,
+          'fsrs',
+          Object.entries(snapshot.fsrs).map(([key, value]) => ({ key, value })),
+        );
+        replaceStoreEntries(
+          tx,
+          'notions',
+          Object.entries(snapshot.notions).map(([key, value]) => ({ key, value })),
+        );
+        replaceStoreEntries(
+          tx,
+          'exams',
+          Object.entries(snapshot.exams).map(([key, value]) => ({ key, value })),
+        );
+        replaceStoreEntries(
+          tx,
+          'sessions',
+          snapshot.sessions.map((s) => ({ key: s.id, value: s })),
+        );
+        replaceStoreEntries(
+          tx,
+          'calibrations',
+          snapshot.calibrations.map((c) => ({ key: c.id, value: c })),
+        );
+        replaceStoreEntries(
+          tx,
+          'packs',
+          snapshot.packs.map((p) => ({ key: p.id, value: p })),
+        );
+        tx.oncomplete = () => {
+          clearPendingSettingsJournal(snapshot.settings.updatedAt);
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error ?? new Error('IndexedDB write failed'));
+        tx.onabort = () => reject(tx.error ?? new Error('IndexedDB write aborted'));
+      });
+    } catch {
+      // Keep in-memory fallback silently when IndexedDB is restricted
+    } finally {
+      if (idb) {
+        try {
+          idb.close();
+        } catch {
+          // ignore
+        }
       }
     }
-  }
+  };
+
+  saveChain = saveChain.catch(() => {}).then(runWrite);
+  return saveChain;
 }
 
 export function resetMemoryFallback(): void {
   memoryFallbackDb = null;
+  clearPendingSettingsJournal();
 }
 
 export function dbToSyncPayload(db: AppDatabase, now = Date.now()): SyncPayload {
+  const defaults = createEmptyDatabase(now);
+  const safeSettings = normalizeUserSettings(db?.settings, defaults.settings);
+  const safePacks = Array.isArray(db?.packs)
+    ? db.packs
+        .map((p) => normalizeUserClassPack(p))
+        .filter((p): p is UserClassPack => p !== null)
+    : [];
   return {
     version: 1,
     exportedAt: now,
-    deviceId: db.deviceId,
-    profile: structuredClone(db.profile),
+    deviceId: typeof db?.deviceId === 'string' && db.deviceId ? db.deviceId : defaults.deviceId,
+    profile: isPlainRecord(db?.profile)
+      ? { ...defaults.profile, ...structuredClone(db.profile) }
+      : defaults.profile,
     settings: {
-      ...structuredClone(db.settings),
+      ...structuredClone(safeSettings),
+      studyPace: normalizeStudyPace(safeSettings.studyPace),
       // Never leak raw API keys in sync codes by default
-      ai: { ...db.settings.ai, apiKey: '' },
+      ai: { ...safeSettings.ai, apiKey: '' },
     },
-    fsrs: structuredClone(db.fsrs),
-    notions: structuredClone(db.notions),
-    exams: structuredClone(db.exams),
-    sessions: structuredClone(db.sessions),
-    calibrations: structuredClone(db.calibrations),
-    streak: structuredClone(db.streak),
-    packs: structuredClone(db.packs),
-    langSRS: structuredClone(normalizeLangSRS(db.langSRS)),
-    langStats: structuredClone(normalizeLangStats(db.langStats)),
+    fsrs: isPlainRecord(db?.fsrs) ? structuredClone(db.fsrs) : {},
+    notions: isPlainRecord(db?.notions) ? structuredClone(db.notions) : {},
+    exams: isPlainRecord(db?.exams) ? structuredClone(db.exams) : {},
+    sessions: Array.isArray(db?.sessions) ? structuredClone(db.sessions) : [],
+    calibrations: Array.isArray(db?.calibrations) ? structuredClone(db.calibrations) : [],
+    streak: isPlainRecord(db?.streak)
+      ? { ...defaults.streak, ...structuredClone(db.streak) }
+      : defaults.streak,
+    packs: structuredClone(safePacks),
+    controleBlancResults: structuredClone(normalizeControleBlancResults(db?.controleBlancResults)),
+    langSRS: structuredClone(normalizeLangSRS(db?.langSRS)),
+    langStats: structuredClone(normalizeLangStats(db?.langStats)),
   };
 }

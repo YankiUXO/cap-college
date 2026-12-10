@@ -33,19 +33,19 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           inFocusSession ? 'hidden sm:block' : ''
         }`}
       >
-        <div className="max-w-5xl mx-auto px-4 h-15 flex items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 h-15 flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => go('#/')}
-            className="flex items-center gap-2.5 text-left rounded-xl px-1.5 py-1 hover:bg-[var(--surface-2)] transition-colors cursor-pointer border-0 bg-transparent text-[var(--ink)]"
+            className="flex items-center gap-2.5 text-left rounded-xl px-1.5 py-1 hover:bg-[var(--surface-2)] transition-colors cursor-pointer border-0 bg-transparent text-[var(--ink)] min-w-0 shrink-0"
             aria-label="Accueil Cap 4e"
           >
-            <span className="w-8 h-8 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-extrabold text-sm flex items-center justify-center shadow-sm">
+            <span className="w-8 h-8 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">
               4e
             </span>
             <span className="leading-tight">
-              <span className="block font-extrabold text-base tracking-tight">Cap 4e</span>
-              <span className="block text-[11px] text-[var(--muted)]">Compagnon hors-ligne</span>
+              <span className="block font-extrabold text-base tracking-tight whitespace-nowrap">Cap 4e</span>
+              <span className="hidden sm:block text-[11px] text-[var(--muted)] whitespace-nowrap">Compagnon hors-ligne</span>
             </span>
           </button>
 
@@ -96,7 +96,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           </nav>
 
           {/* Discreet right controls: Parent Space + Settings */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             {db.streak.current > 0 && (
               <span
                 className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)]"
@@ -110,7 +110,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               data-testid="nav-parent"
               onClick={() => go('#/parent')}
               aria-current={isParent ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 isParent
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
                   : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:bg-[var(--surface-2)]'
@@ -124,7 +124,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               onClick={() => go('#/settings')}
               aria-current={isSettings ? 'page' : undefined}
               aria-label="Réglages"
-              className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 isSettings
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
                   : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:bg-[var(--surface-2)]'

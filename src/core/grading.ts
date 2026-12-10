@@ -258,6 +258,8 @@ export type QuestionInput =
       lang?: LanguageCode;
       trap?: string;
       qKey?: string;
+      hints?: string[];
+      hint?: string;
       _n?: boolean;
       _o?: number[];
       _c?: string[];
@@ -307,6 +309,7 @@ export interface NormalizedQuestion {
   lang?: LanguageCode;
   trap?: string;
   qKey?: string;
+  hints?: string[];
   _o?: number[];
   _c?: string[];
   _autoChoices?: boolean;
@@ -896,6 +899,27 @@ export function normalizeQuestion(
   }
   if (typeof q['maxWords'] === 'number' && Number.isFinite(q['maxWords'])) {
     normalized.maxWords = q['maxWords'];
+  }
+
+  // Progressive hints (normalize `hints` array + singular `hint` alias without mutating input)
+  const normalizedHints: string[] = [];
+  if (Array.isArray(q['hints'])) {
+    for (const item of q['hints']) {
+      if (typeof item !== 'string') continue;
+      const trimmed = item.trim();
+      if (trimmed.length > 0 && !normalizedHints.includes(trimmed)) {
+        normalizedHints.push(trimmed);
+      }
+    }
+  }
+  if (typeof q['hint'] === 'string') {
+    const trimmedHint = q['hint'].trim();
+    if (trimmedHint.length > 0 && !normalizedHints.includes(trimmedHint)) {
+      normalizedHints.push(trimmedHint);
+    }
+  }
+  if (normalizedHints.length > 0) {
+    normalized.hints = normalizedHints;
   }
 
   return normalized;

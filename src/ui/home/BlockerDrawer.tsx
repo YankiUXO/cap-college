@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { askOptionalAi, buildSocraticPrompt } from '../../core/ai-connector';
 import { searchHomeworkBlockers } from '../../engines/blocker-triage';
 import type { BlockerResult } from '../../engines/blocker-triage';
 import { RichText } from '../components/RichText';
 import { useApp } from '../state/AppContext';
+import { useDialogA11y } from './ExamModal';
 
 interface BlockerDrawerProps {
   open: boolean;
@@ -17,6 +18,15 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [aiReply, setAiReply] = useState<{ id: string; text: string; error?: string } | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const { backdropProps } = useDialogA11y({
+    open,
+    onClose,
+    panelRef,
+    initialFocusRef: searchInputRef,
+  });
 
   const results = useMemo(
     () => searchHomeworkBlockers(query, contentIndex, { limit: 6 }),
@@ -54,14 +64,18 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
 
   return (
     <div
+      data-testid="blocker-drawer-backdrop"
       className="fixed inset-0 z-50 flex justify-end bg-black/45"
       role="dialog"
       aria-modal="true"
       aria-labelledby="blocker-drawer-title"
+      {...backdropProps}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         data-testid="blocker-drawer"
-        className="w-full max-w-xl h-full bg-[var(--bg)] border-l border-[var(--border)] shadow-2xl overflow-y-auto p-5 sm:p-6 cap-fade-in"
+        className="w-full max-w-xl h-full bg-[var(--bg)] border-l border-[var(--border)] shadow-2xl overflow-y-auto p-5 sm:p-6 cap-fade-in focus:outline-none"
       >
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
@@ -83,12 +97,12 @@ export const BlockerDrawer: React.FC<BlockerDrawerProps> = ({ open, onClose }) =
         </div>
 
         <input
+          ref={searchInputRef}
           type="search"
           data-testid="blocker-search-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Ex. Pythagore, loi d'Ohm, fractions, imparfait, prétérit..."
-          autoFocus
           className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-4 py-3 text-sm shadow-sm mb-4"
         />
 

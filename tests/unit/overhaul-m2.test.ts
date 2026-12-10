@@ -116,7 +116,9 @@ async function renderAteliersView(): Promise<ReturnType<typeof render>> {
 
 function getLangButton(name: RegExp): HTMLElement {
   const view = screen.getByTestId('langues-view');
-  const btns = within(view).getAllByRole('button', { name });
+  const switcher = view.querySelector('[aria-label="Choisir la langue"]');
+  const scope = switcher instanceof HTMLElement ? switcher : view;
+  const btns = within(scope).getAllByRole('button', { name });
   const first = btns[0];
   if (!first) throw new Error(`Language button not found for ${name}`);
   return first;
@@ -253,7 +255,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     vi.restoreAllMocks();
   });
 
-  it('F13: Irregular verbs drill avoids F1 slice, persists to IDB without mid-series reshuffle, exposes 115-verb table, and guards ES/FR', async () => {
+  it('F13: Irregular verbs drill avoids F1 slice, persists to IDB without mid-series reshuffle, exposes 115-verb table, and hides verbs tab on ES/FR with auto-fallback', async () => {
     await renderAteliersView();
     fireEvent.click(screen.getByTestId('lang-tab-verbs'));
 
@@ -322,10 +324,16 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(panel.textContent).toContain('wrote');
     expect(panel.textContent).toContain('written');
 
-    // Guard on ES and FR (0 drill text inputs)
+    // F09: Switching to ES/FR hides lang-tab-verbs and auto-falls back to a valid tab (grammar)
     fireEvent.click(getLangButton(/espagnol/i));
-    expect(within(screen.getByRole('tabpanel')).queryAllByRole('textbox')).toHaveLength(0);
-    expect(screen.getByRole('tabpanel').textContent).toMatch(/spécifique à l'anglais/i);
+    expect(screen.queryByTestId('lang-tab-verbs')).toBeNull();
+    expect(screen.getByTestId('lang-tab-conjugation')).toBeTruthy();
+    expect(screen.getByTestId('lang-tab-grammar').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(/spécifique à l'anglais/i);
+
+    fireEvent.click(getLangButton(/français/i));
+    expect(screen.queryByTestId('lang-tab-verbs')).toBeNull();
+    expect(screen.getByTestId('lang-tab-grammar').getAttribute('aria-pressed')).toBe('true');
   });
 
   it('F14: Grammar isolates languages, displays rule lessons, grades boolean TF accurately, persists to IDB, and resets cleanly on lang switch', async () => {
@@ -413,22 +421,23 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(frPanel.textContent).toMatch(/Fiches par fonction \(38\)/i);
     expect(frPanel.textContent).toMatch(/tout d'abord|cependant|par conséquent/i);
 
-    // Clicking SRS tab under FR shows guard
-    fireEvent.click(within(frPanel).getByRole('tab', { name: /vocabulaire srs/i }));
-    expect(frPanel.textContent).toMatch(/Disponible en anglais et en espagnol/i);
+    // F09: SRS & Faux-amis sub-tabs are hidden under FR; Connecteurs logiques stays active with zero dead-end guard
+    expect(within(frPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
+    expect(within(frPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
+    const connectorsTab = within(frPanel).getByRole('tab', { name: /connecteurs logiques/i });
+    expect(connectorsTab.getAttribute('aria-selected')).toBe('true');
+    expect(frPanel.textContent).not.toMatch(/Disponible en anglais et en espagnol/i);
   });
 
-  it('F16: Conjugation guards EN, accepts bare & pronoun+verb in FR, renders HTML memos via RichText, Valeurs des temps, live heatmap, and clean ES switch', async () => {
+  it('F16: Conjugation hides on EN, accepts bare & pronoun+verb in FR, renders HTML memos via RichText, Valeurs des temps, live heatmap, and clean ES/EN switches', async () => {
     await renderAteliersView();
+
+    // F09: Conjugation tab is hidden on default EN
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+
+    // Switch to Français -> lang-tab-conjugation appears
+    fireEvent.click(getLangButton(/français/i));
     fireEvent.click(screen.getByTestId('lang-tab-conjugation'));
-
-    // EN guard: 0 drill text inputs, no "Conjugue «"
-    const enPanel = screen.getByRole('tabpanel');
-    expect(within(enPanel).queryAllByRole('textbox')).toHaveLength(0);
-    expect(enPanel.textContent).not.toMatch(/Conjugue\s*«/i);
-
-    // Click "Passer en Français" from guard panel
-    fireEvent.click(within(enPanel).getByRole('button', { name: /passer en.*français/i }));
     const frPanel = screen.getByRole('tabpanel');
 
     // Tense select includes present
@@ -442,7 +451,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
 
     const resolvePresentForm = (card: HTMLElement): { bare: string; withPronoun: string } => {
       const prompt = card.querySelector('span')?.textContent ?? '';
-      const m = prompt.match(/Conjugue\s+«\s*([^»]+?)\s*».*?:\s*([^\s_]+(?:\s*\/\s*[^\s_]+)*)\s+___/i);
+      const m = prompt.match(/Conjugue\s+«\s*([^»]+?)\s*».*?:\s*([^\s_]+(?:\s*\/\s*[^\s_]+)*)\s*___/i);
       if (!m) throw new Error(`Unexpected FR prompt: ${prompt}`);
       const verb = m[1]!.trim();
       const rawPronoun = m[2]!.trim().toLowerCase();
@@ -503,9 +512,15 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     const esPanel = screen.getByRole('tabpanel');
     expect(esPanel.textContent).not.toMatch(/Présent de l'indicatif|Imparfait|Passé composé/i);
     expect(within(esPanel).getAllByRole('textbox').length).toBeGreaterThanOrEqual(1);
+
+    // F09: Switch ES (conjugation) -> EN hides lang-tab-conjugation and auto-falls back to lang-tab-verbs
+    fireEvent.click(getLangButton(/anglais/i));
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+    expect(screen.getByTestId('lang-tab-verbs').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(/Conjugue\s*«/i);
   });
 
-  it('F17: Audio defaults to 4e, applies 0.75x speed, honors dual-mode hasVoice/!hasVoice transcript + onVoicesChanged + stopSpeech, exposes Dictée & guards FR', async () => {
+  it('F17: Audio defaults to 4e, applies 0.75x speed, honors dual-mode hasVoice/!hasVoice transcript + onVoicesChanged + stopSpeech, exposes Dictée & hides audio tab on FR with auto-fallback', async () => {
     const mock = createMockSpeechProvider({ voices: [] });
     setSpeechProvider(mock.provider);
     resetSpeechCache();
@@ -546,9 +561,13 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     fireEvent.click(within(screen.getByRole('tabpanel')).getByRole('tab', { name: /dictée audio/i }));
     expect(within(screen.getByRole('tabpanel')).getAllByTestId('audio-play-btn').length).toBeGreaterThan(0);
 
-    // Switch to FR -> explicit guard (no silent EN fallback)
+    // F09: Switch to FR hides lang-tab-audio and auto-falls back to lang-tab-grammar with zero dead-end guard
     fireEvent.click(getLangButton(/français/i));
-    expect(screen.getByRole('tabpanel').textContent).toMatch(/Disponible en anglais et en espagnol/i);
+    expect(screen.queryByTestId('lang-tab-audio')).toBeNull();
+    expect(screen.getByTestId('lang-tab-grammar').getAttribute('aria-pressed')).toBe('true');
+    const frFallbackText = screen.getByRole('tabpanel').textContent ?? '';
+    expect(frFallbackText).not.toMatch(/Disponible en anglais et en espagnol/i);
+    expect(frFallbackText).not.toMatch(/Science Museum|Recuerdos de Valencia/i);
 
     // Unmount calls stopSpeech
     const cancelsBeforeUnmount = mock.cancelSpy.mock.calls.length;
@@ -653,5 +672,264 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(Object.keys(reloaded.langSRS.enIrr)).toHaveLength(0);
     expect(Object.keys(reloaded.langSRS.vocab.en)).toHaveLength(0);
     expect(Object.keys(reloaded.langStats.conj.fr)).toHaveLength(0);
+  });
+
+  it('F09: Strictly filters visible tabs per active language, auto-falls back on invalid transitions, preserves valid tabs, and filters FR Vocab sub-tabs', async () => {
+    await renderAteliersView();
+    const view = screen.getByTestId('langues-view');
+    const getVisibleTabTestIds = () =>
+      Array.from(view.querySelectorAll('[data-testid^="lang-tab-"]')).map((el) =>
+        el.getAttribute('data-testid'),
+      );
+
+    const expectActiveTab = (activeTestId: string) => {
+      const tabButtons = Array.from(view.querySelectorAll('[data-testid^="lang-tab-"]'));
+      expect(tabButtons.some((el) => el.getAttribute('data-testid') === activeTestId)).toBe(true);
+      for (const el of tabButtons) {
+        const isActive = el.getAttribute('data-testid') === activeTestId;
+        expect(el.getAttribute('aria-pressed')).toBe(isActive ? 'true' : 'false');
+        expect(el.getAttribute('aria-selected')).toBe(isActive ? 'true' : 'false');
+      }
+    };
+
+    // 1. Exact visible tab list per language + aria-pressed / aria-selected contract
+    expect(getVisibleTabTestIds()).toEqual([
+      'lang-tab-verbs',
+      'lang-tab-grammar',
+      'lang-tab-vocab',
+      'lang-tab-audio',
+      'lang-tab-writing',
+    ]);
+    expectActiveTab('lang-tab-audio');
+
+    fireEvent.click(getLangButton(/espagnol/i));
+    expect(getVisibleTabTestIds()).toEqual([
+      'lang-tab-grammar',
+      'lang-tab-conjugation',
+      'lang-tab-vocab',
+      'lang-tab-audio',
+      'lang-tab-writing',
+    ]);
+    expectActiveTab('lang-tab-audio');
+
+    fireEvent.click(getLangButton(/français/i));
+    expect(getVisibleTabTestIds()).toEqual([
+      'lang-tab-grammar',
+      'lang-tab-conjugation',
+      'lang-tab-vocab',
+      'lang-tab-writing',
+    ]);
+    expectActiveTab('lang-tab-grammar');
+
+    // 2. All 6 invalid cross-language transitions auto-fallback with zero dead-end guard text
+    const DEAD_END_REGEX =
+      /spécifique à l'anglais|Disponible en anglais et en espagnol|Passer en Français/i;
+
+    // en/verbs -> es => grammar
+    fireEvent.click(getLangButton(/anglais/i));
+    fireEvent.click(screen.getByTestId('lang-tab-verbs'));
+    expectActiveTab('lang-tab-verbs');
+    fireEvent.click(getLangButton(/espagnol/i));
+    expect(screen.queryByTestId('lang-tab-verbs')).toBeNull();
+    expectActiveTab('lang-tab-grammar');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // en/verbs -> fr => grammar
+    fireEvent.click(getLangButton(/anglais/i));
+    fireEvent.click(screen.getByTestId('lang-tab-verbs'));
+    fireEvent.click(getLangButton(/français/i));
+    expect(screen.queryByTestId('lang-tab-verbs')).toBeNull();
+    expectActiveTab('lang-tab-grammar');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // es/conjugation -> en => verbs
+    fireEvent.click(getLangButton(/espagnol/i));
+    fireEvent.click(screen.getByTestId('lang-tab-conjugation'));
+    fireEvent.click(getLangButton(/anglais/i));
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+    expectActiveTab('lang-tab-verbs');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // fr/conjugation -> en => verbs
+    fireEvent.click(getLangButton(/français/i));
+    fireEvent.click(screen.getByTestId('lang-tab-conjugation'));
+    fireEvent.click(getLangButton(/anglais/i));
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+    expectActiveTab('lang-tab-verbs');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // en/audio -> fr => grammar
+    fireEvent.click(screen.getByTestId('lang-tab-audio'));
+    fireEvent.click(getLangButton(/français/i));
+    expect(screen.queryByTestId('lang-tab-audio')).toBeNull();
+    expectActiveTab('lang-tab-grammar');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // es/audio -> fr => grammar
+    fireEvent.click(getLangButton(/espagnol/i));
+    fireEvent.click(screen.getByTestId('lang-tab-audio'));
+    fireEvent.click(getLangButton(/français/i));
+    expect(screen.queryByTestId('lang-tab-audio')).toBeNull();
+    expectActiveTab('lang-tab-grammar');
+    expect(screen.getByRole('tabpanel').textContent).not.toMatch(DEAD_END_REGEX);
+
+    // 3. Valid cross-language transitions preserve the active tab
+    for (const sharedTab of ['lang-tab-grammar', 'lang-tab-vocab', 'lang-tab-writing'] as const) {
+      fireEvent.click(getLangButton(/anglais/i));
+      fireEvent.click(screen.getByTestId(sharedTab));
+      expectActiveTab(sharedTab);
+      fireEvent.click(getLangButton(/espagnol/i));
+      expectActiveTab(sharedTab);
+      fireEvent.click(getLangButton(/français/i));
+      expectActiveTab(sharedTab);
+      fireEvent.click(getLangButton(/anglais/i));
+      expectActiveTab(sharedTab);
+    }
+
+    // conjugation preserved across es <-> fr
+    fireEvent.click(getLangButton(/espagnol/i));
+    fireEvent.click(screen.getByTestId('lang-tab-conjugation'));
+    expectActiveTab('lang-tab-conjugation');
+    fireEvent.click(getLangButton(/français/i));
+    expectActiveTab('lang-tab-conjugation');
+    fireEvent.click(getLangButton(/espagnol/i));
+    expectActiveTab('lang-tab-conjugation');
+
+    // audio preserved across en <-> es
+    fireEvent.click(getLangButton(/anglais/i));
+    fireEvent.click(screen.getByTestId('lang-tab-audio'));
+    expectActiveTab('lang-tab-audio');
+    fireEvent.click(getLangButton(/espagnol/i));
+    expectActiveTab('lang-tab-audio');
+    fireEvent.click(getLangButton(/anglais/i));
+    expectActiveTab('lang-tab-audio');
+  }, 15_000);
+
+  it('F09: Batched same-tick tab + language switch never leaves stale raw tab state (both batch orders)', async () => {
+    await renderAteliersView();
+
+    const expectTabActive = (activeId: string, inactiveId?: string) => {
+      expect(screen.getByTestId(activeId).getAttribute('aria-pressed')).toBe('true');
+      expect(screen.getByTestId(activeId).getAttribute('aria-selected')).toBe('true');
+      if (inactiveId) {
+        expect(screen.getByTestId(inactiveId).getAttribute('aria-pressed')).toBe('false');
+        expect(screen.getByTestId(inactiveId).getAttribute('aria-selected')).toBe('false');
+      }
+    };
+
+    // 1. tab -> lang order: fr:grammar -> same-tick (conjugation, en) -> es lands on grammar
+    fireEvent.click(getLangButton(/français/i));
+    fireEvent.click(screen.getByTestId('lang-tab-grammar'));
+    expectTabActive('lang-tab-grammar');
+
+    const conjBtn = screen.getByTestId('lang-tab-conjugation');
+    const enBtn = getLangButton(/anglais/i);
+    act(() => {
+      conjBtn.click();
+      enBtn.click();
+    });
+
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+    expectTabActive('lang-tab-verbs');
+
+    fireEvent.click(getLangButton(/espagnol/i));
+    expectTabActive('lang-tab-grammar', 'lang-tab-conjugation');
+
+    // 2. Reverse lang -> tab order (pair 1): fr:grammar -> same-tick (en, frConj) -> es lands on grammar (NOT conjugation)
+    fireEvent.click(getLangButton(/français/i));
+    fireEvent.click(screen.getByTestId('lang-tab-grammar'));
+    expectTabActive('lang-tab-grammar');
+
+    const enBtn1 = getLangButton(/anglais/i);
+    const frConjBtn = screen.getByTestId('lang-tab-conjugation');
+    act(() => {
+      enBtn1.click();
+      frConjBtn.click();
+    });
+    expect(screen.queryByTestId('lang-tab-conjugation')).toBeNull();
+    expectTabActive('lang-tab-grammar');
+
+    fireEvent.click(getLangButton(/espagnol/i));
+    expectTabActive('lang-tab-grammar', 'lang-tab-conjugation');
+
+    // 3. Reverse lang -> tab order (pair 2): en:grammar -> same-tick (fr, enVerbs) -> en lands on grammar (NOT verbs)
+    fireEvent.click(getLangButton(/anglais/i));
+    fireEvent.click(screen.getByTestId('lang-tab-grammar'));
+    expectTabActive('lang-tab-grammar');
+
+    const frBtn2 = getLangButton(/français/i);
+    const enVerbsBtn = screen.getByTestId('lang-tab-verbs');
+    act(() => {
+      frBtn2.click();
+      enVerbsBtn.click();
+    });
+    expect(screen.queryByTestId('lang-tab-verbs')).toBeNull();
+    expectTabActive('lang-tab-grammar');
+
+    fireEvent.click(getLangButton(/anglais/i));
+    expectTabActive('lang-tab-grammar', 'lang-tab-verbs');
+
+    // 4. Reverse lang -> tab order (pair 3): es:grammar -> same-tick (fr, esAudio) -> es lands on grammar (NOT audio)
+    fireEvent.click(getLangButton(/espagnol/i));
+    fireEvent.click(screen.getByTestId('lang-tab-grammar'));
+    expectTabActive('lang-tab-grammar');
+
+    const frBtn3 = getLangButton(/français/i);
+    const esAudioBtn = screen.getByTestId('lang-tab-audio');
+    act(() => {
+      frBtn3.click();
+      esAudioBtn.click();
+    });
+    expect(screen.queryByTestId('lang-tab-audio')).toBeNull();
+    expectTabActive('lang-tab-grammar');
+
+    fireEvent.click(getLangButton(/espagnol/i));
+    expectTabActive('lang-tab-grammar', 'lang-tab-audio');
+  });
+
+  it('F09: VocabAtelierTab hides FR dead-end sub-tabs (SRS & Faux-amis) and auto-switches to Connecteurs logiques', async () => {
+    await renderAteliersView();
+    const DEAD_END_REGEX =
+      /spécifique à l'anglais|Disponible en anglais et en espagnol|Passer en Français/i;
+
+    fireEvent.click(screen.getByTestId('lang-tab-vocab'));
+    const enVocabPanel = screen.getByRole('tabpanel');
+    expect(
+      within(enVocabPanel).getByRole('tab', { name: /vocabulaire srs/i }).getAttribute('aria-selected'),
+    ).toBe('true');
+
+    // en (srs) -> fr => SRS & Faux-amis hidden, Connecteurs active
+    fireEvent.click(getLangButton(/français/i));
+    let frVocabPanel = screen.getByRole('tabpanel');
+    expect(within(frVocabPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
+    expect(within(frVocabPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
+    expect(
+      within(frVocabPanel).getByRole('tab', { name: /connecteurs logiques/i }).getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(frVocabPanel.textContent).not.toMatch(DEAD_END_REGEX);
+
+    // es (false_friends) -> fr => auto-switches to Connecteurs, zero dead-end guard
+    fireEvent.click(getLangButton(/espagnol/i));
+    const esVocabPanel = screen.getByRole('tabpanel');
+    fireEvent.click(within(esVocabPanel).getByRole('tab', { name: /faux-amis/i }));
+    expect(
+      within(esVocabPanel).getByRole('tab', { name: /faux-amis/i }).getAttribute('aria-selected'),
+    ).toBe('true');
+    fireEvent.click(getLangButton(/français/i));
+    frVocabPanel = screen.getByRole('tabpanel');
+    expect(within(frVocabPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
+    expect(within(frVocabPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
+    expect(
+      within(frVocabPanel).getByRole('tab', { name: /connecteurs logiques/i }).getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(frVocabPanel.textContent).not.toMatch(DEAD_END_REGEX);
+
+    // fr (connectors) -> en => SRS & Faux-amis reappear and SRS is active
+    fireEvent.click(getLangButton(/anglais/i));
+    const enVocabAgain = screen.getByRole('tabpanel');
+    expect(
+      within(enVocabAgain).getByRole('tab', { name: /vocabulaire srs/i }).getAttribute('aria-selected'),
+    ).toBe('true');
+    expect(within(enVocabAgain).getByRole('tab', { name: /faux-amis/i })).toBeTruthy();
   });
 });

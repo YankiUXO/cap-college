@@ -1,24 +1,38 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { plainTitle } from '../../core/sanitize';
 import { computeExamReadiness } from '../../engines/exam-readiness';
 import { diffDaysIso, isoToday } from '../../engines/fsrs';
 import { RichText } from '../components/RichText';
+import { ExamModal } from '../home/ExamModal';
 import { useApp } from '../state/AppContext';
+
+const SUBJECT_LABELS: Record<string, string> = {
+  maths: 'Maths',
+  fr: 'Français',
+  phys: 'Physique-Chimie',
+  svt: 'SVT',
+  hg: 'HG-EMC',
+  en: 'Anglais',
+  es: 'Espagnol',
+  tech: 'Technologie',
+};
 
 /**
  * Student Progress View (`#/progress`).
  * STRICT INVARIANT (Q6a): ZERO `/20` score text anywhere in this view!
- * Shows concrete, empowering milestones: methods solidified, soft streak, and exam readiness.
+ * Shows concrete, empowering milestones: methods solidified, soft streak, exam readiness,
+ * Contrôles blancs practice count, and Ateliers Langues activity.
  */
 export const ProgressView: React.FC = () => {
-  const { db, contentIndex, launchDailySession } = useApp();
+  const { db, contentIndex, launchDailySession, navigate } = useApp();
+  const [examModalOpen, setExamModalOpen] = useState(false);
   const today = isoToday();
 
   const solidifiedMethods = useMemo(() => {
     const items: { id: string; title: string; chapterTitle: string; subjectId: string }[] = [];
     const seen = new Set<string>();
 
-    for (const [id, card] of Object.entries(db.fsrs)) {
+    for (const [id, card] of Object.entries(db.fsrs ?? {})) {
       if (card.reps >= 1 && card.lapses === 0 && !seen.has(id)) {
         seen.add(id);
         const method = contentIndex.getMethod(id);
@@ -33,7 +47,7 @@ export const ProgressView: React.FC = () => {
       }
     }
 
-    for (const np of Object.values(db.notions)) {
+    for (const np of Object.values(db.notions ?? {})) {
       if (np.seen && np.masteryScore >= 50 && !seen.has(np.notionId)) {
         seen.add(np.notionId);
         const notion = contentIndex.getNotion(np.notionId);
@@ -51,7 +65,7 @@ export const ProgressView: React.FC = () => {
   }, [db.fsrs, db.notions, contentIndex]);
 
   const examReadiness = useMemo(() => {
-    return Object.values(db.exams)
+    return Object.values(db.exams ?? {})
       .filter((e) => e && !e.archived)
       .map((ex) => {
         const days = diffDaysIso(today, ex.examDate);
@@ -65,6 +79,60 @@ export const ProgressView: React.FC = () => {
     () => db.sessions.reduce((sum, s) => sum + s.cards.length, 0),
     [db.sessions],
   );
+
+  // F29: Qualitative Contrôles blancs summary (STRICTLY ZERO /20!)
+  const dstProgress = useMemo(() => {
+    const results = db.controleBlancResults ?? [];
+    const uniqueDsts = new Set(results.map((r) => r.dstId));
+    const uniqueSubjects = [
+      ...new Set(
+        results
+          .map((r) => r.subjectId)
+          .filter((sid): sid is string => typeof sid === 'string' && sid.length > 0),
+      ),
+    ];
+    return {
+      completedCount: results.length,
+      uniqueSubjectsCount: uniqueSubjects.length,
+      uniqueDstCount: uniqueDsts.size,
+      subjectLabels: uniqueSubjects.map((sid) => SUBJECT_LABELS[sid] ?? sid),
+    };
+  }, [db.controleBlancResults]);
+
+  // F29: Qualitative Ateliers Langues summary (STRICTLY ZERO /20!)
+  const langProgress = useMemo(() => {
+    const enIrrCards = Object.values(db.langSRS?.enIrr ?? {});
+    const enIrrMastered = enIrrCards.filter((c) => c.box >= 3).length;
+    const enIrrAttempts = enIrrCards.reduce((s, c) => s + c.ok + c.ko, 0);
+
+    const vocabEnCards = Object.values(db.langSRS?.vocab?.en ?? {});
+    const vocabEsCards = Object.values(db.langSRS?.vocab?.es ?? {});
+    const vocabSeen = vocabEnCards.length + vocabEsCards.length;
+    const vocabAttempts =
+      vocabEnCards.reduce((s, c) => s + c.ok + c.ko, 0) +
+      vocabEsCards.reduce((s, c) => s + c.ok + c.ko, 0);
+
+    const grammarEntries = Object.values(db.langSRS?.grammar ?? {});
+    const grammarAttempts = grammarEntries.reduce((s, g) => s + g.ok + g.ko, 0);
+
+    const conjFrEntries = Object.values(db.langStats?.conj?.fr ?? {});
+    const conjEsEntries = Object.values(db.langStats?.conj?.es ?? {});
+    const conjAttempts =
+      conjFrEntries.reduce((s, c) => s + c.ok + c.ko, 0) +
+      conjEsEntries.reduce((s, c) => s + c.ok + c.ko, 0);
+
+    const totalExercises = enIrrAttempts + vocabAttempts + grammarAttempts + conjAttempts;
+
+    return {
+      enIrrSeen: enIrrCards.length,
+      enIrrMastered,
+      vocabSeen,
+      grammarRules: grammarEntries.length,
+      grammarAttempts,
+      conjAttempts,
+      totalExercises,
+    };
+  }, [db.langSRS, db.langStats]);
 
   return (
     <div data-testid="progress-view" className="max-w-3xl mx-auto space-y-5 cap-fade-in">
@@ -115,9 +183,93 @@ export const ProgressView: React.FC = () => {
         </div>
       </div>
 
+      {/* F29: Unified Effort Summaries — Contrôles blancs & Ateliers Langues (STRICTLY ZERO /20!) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <section data-testid="progress-dst-summary" className="cap-card p-5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold m-0">📝 Contrôles blancs</h2>
+            <button
+              type="button"
+              onClick={() => navigate('#/controle-blanc')}
+              className="text-xs font-semibold text-[var(--accent)] bg-transparent border-0 cursor-pointer hover:underline shrink-0"
+            >
+              Ouvrir →
+            </button>
+          </div>
+          {dstProgress.completedCount > 0 ? (
+            <div className="space-y-1">
+              <div className="text-2xl font-extrabold text-[var(--emerald)]">
+                {dstProgress.completedCount} sujet{dstProgress.completedCount > 1 ? 's' : ''} réalisé
+                {dstProgress.completedCount > 1 ? 's' : ''}
+              </div>
+              <p className="text-xs text-[var(--muted)] m-0">
+                {dstProgress.uniqueSubjectsCount} matière
+                {dstProgress.uniqueSubjectsCount > 1 ? 's' : ''} entraînée
+                {dstProgress.uniqueSubjectsCount > 1 ? 's' : ''}
+                {dstProgress.subjectLabels.length > 0
+                  ? ` : ${dstProgress.subjectLabels.join(', ')}`
+                  : ''}
+                . Tes erreurs nourrissent tes révisions ciblées.
+              </p>
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--muted)] m-0 leading-relaxed">
+              Aucun contrôle blanc réalisé pour le moment. Entraîne-toi en conditions réelles quand tu le souhaites : chaque sujet complété compte dans ta régularité.
+            </p>
+          )}
+        </section>
+
+        <section data-testid="progress-lang-summary" className="cap-card p-5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold m-0">🎧 Ateliers Langues</h2>
+            <button
+              type="button"
+              onClick={() => navigate('#/langues')}
+              className="text-xs font-semibold text-[var(--accent)] bg-transparent border-0 cursor-pointer hover:underline shrink-0"
+            >
+              Ouvrir →
+            </button>
+          </div>
+          {langProgress.totalExercises > 0 ? (
+            <div className="space-y-1">
+              <div className="text-2xl font-extrabold text-[var(--indigo)]">
+                {langProgress.totalExercises} exercice{langProgress.totalExercises > 1 ? 's' : ''}{' '}
+                pratiqué{langProgress.totalExercises > 1 ? 's' : ''}
+              </div>
+              <p className="text-xs text-[var(--muted)] m-0">
+                Anglais, Espagnol &amp; Français : {langProgress.enIrrSeen} verbe
+                {langProgress.enIrrSeen > 1 ? 's' : ''} irrégulier
+                {langProgress.enIrrSeen > 1 ? 's' : ''} ({langProgress.enIrrMastered} ancré
+                {langProgress.enIrrMastered > 1 ? 's' : ''}), {langProgress.vocabSeen} mot
+                {langProgress.vocabSeen > 1 ? 's' : ''} de vocabulaire, {langProgress.grammarRules}{' '}
+                règle{langProgress.grammarRules > 1 ? 's' : ''} de grammaire et{' '}
+                {langProgress.conjAttempts} essai{langProgress.conjAttempts > 1 ? 's' : ''} de
+                conjugaison.
+              </p>
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--muted)] m-0 leading-relaxed">
+              Pratique les verbes irréguliers, la grammaire, le vocabulaire et l&apos;audio en Anglais, Espagnol et Français : chaque série renforce ta régularité.
+            </p>
+          )}
+        </section>
+      </div>
+
       {/* Exam readiness */}
       <section data-testid="progress-exam-readiness" className="cap-card p-5 space-y-3">
-        <h2 className="text-lg font-bold m-0">Préparation aux prochains contrôles</h2>
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <h2 className="text-lg font-bold m-0">Préparation aux prochains contrôles</h2>
+          {examReadiness.length > 0 && (
+            <button
+              type="button"
+              data-testid="progress-add-exam-btn"
+              onClick={() => setExamModalOpen(true)}
+              className="cap-btn-soft px-3.5 py-1.5 text-xs shrink-0"
+            >
+              + Ajouter un contrôle
+            </button>
+          )}
+        </div>
         {examReadiness.length > 0 ? (
           <div className="space-y-3">
             {examReadiness.map(({ exam, days, readiness }) => (
@@ -155,9 +307,19 @@ export const ProgressView: React.FC = () => {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[var(--muted)] m-0">
-            Aucun contrôle planifié pour le moment. Tu peux en ajouter un en 2 clics depuis « Ma séance ».
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-4">
+            <p className="text-sm text-[var(--muted)] m-0">
+              Aucun contrôle planifié pour le moment. Planifie ton prochain contrôle pour caler tes séances dessus.
+            </p>
+            <button
+              type="button"
+              data-testid="progress-add-exam-btn"
+              onClick={() => setExamModalOpen(true)}
+              className="cap-btn-primary px-4 py-2 text-xs shrink-0 self-start sm:self-center"
+            >
+              + Ajouter un contrôle
+            </button>
+          </div>
         )}
       </section>
 
@@ -189,6 +351,8 @@ export const ProgressView: React.FC = () => {
           </p>
         )}
       </section>
+
+      <ExamModal open={examModalOpen} onClose={() => setExamModalOpen(false)} />
     </div>
   );
 };

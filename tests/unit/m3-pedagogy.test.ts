@@ -176,4 +176,78 @@ describe('M3 — Invisible Pedagogical Engines (FSRS, Card Flow, Orchestrator, B
     expect(html).toContain('/ 20');
     expect(html).not.toMatch(/https?:\/\//i);
   });
+
+  it('never flags 100%-correct notions as fragile (F05) while flagging genuine errors (< 60 mastery) below overconfidence alerts', () => {
+    const db = createEmptyDatabase(1000);
+    const seedNotion = (
+      notionId: string,
+      chapterId: string,
+      subjectId: 'maths' | 'fr' | 'phys' | 'svt',
+      attempts: number,
+      correct: number,
+      masteryScore: number,
+    ) => {
+      db.notions[notionId] = {
+        notionId,
+        chapterId,
+        subjectId,
+        seen: attempts > 0,
+        attempts,
+        correct,
+        currentTier: 1,
+        masteryScore,
+        lastSeenDate: '2026-12-06',
+        updatedAt: 2000,
+      };
+    };
+
+    // None of these should EVER be flagged as "Notion encore fragile"
+    seedNotion('m.4.pyth_hyp', 'm_pyth', 'maths', 1, 1, 18); // 1/1 @ 18
+    seedNotion('m.4.pyth_leg', 'm_pyth', 'maths', 2, 2, 36); // 2/2 @ 36
+    seedNotion('m.4.pyth_rec', 'm_pyth', 'maths', 3, 3, 54); // 3/3 @ 54
+    seedNotion('m.4.rel_add', 'm_rel', 'maths', 0, 0, 0); // 0/0 @ 0
+    seedNotion('m.4.rel_mul', 'm_rel', 'maths', 3, 2, 60); // 2/3 @ 60 (at threshold)
+    seedNotion('f.4.conj_imp', 'f_conj', 'fr', 3, 2, 65); // 2/3 @ 65 (above threshold)
+    seedNotion('p.4.tens_loi', 'p_tens', 'phys', 1, 2, 18); // corrupted correct > attempts
+
+    const cleanDigest = computeParentDigest(db, index, '2026-12-06');
+    expect(cleanDigest.humanHelpPoints).toEqual([]);
+
+    // Now add genuine fragile notions (attempts >= 1 && correct < attempts && mastery < 60)
+    seedNotion('s.4.geo_tect', 's_geo', 'svt', 1, 0, 0); // 0/1 @ 0 -> priority 70
+    seedNotion('f.4.gram_sub', 'f_gram', 'fr', 2, 1, 25); // 1/2 @ 25 -> priority 45
+    seedNotion('p.4.mat_masse', 'p_mat', 'phys', 3, 2, 55); // 2/3 @ 55 -> priority 15
+
+    const fragileDigest = computeParentDigest(db, index, '2026-12-06');
+    expect(fragileDigest.humanHelpPoints).toHaveLength(3);
+    expect(fragileDigest.humanHelpPoints.map((h) => h.notionId)).toEqual([
+      's.4.geo_tect',
+      'f.4.gram_sub',
+      'p.4.mat_masse',
+    ]);
+    expect(fragileDigest.humanHelpPoints[0]?.reason).toBe('Notion encore fragile (0/1 réussites).');
+    expect(fragileDigest.humanHelpPoints[1]?.reason).toBe('Notion encore fragile (1/2 réussites).');
+    expect(fragileDigest.humanHelpPoints[2]?.reason).toBe('Notion encore fragile (2/3 réussites).');
+
+    // Overconfidence alert must ALWAYS sort ahead of fragile notions (priority >= 120 > 70)
+    db.calibrations.push({
+      id: 'cal_oc_f05',
+      timestamp: 3000,
+      date: '2026-12-06',
+      subjectId: 'maths',
+      chapterId: 'm_pyth',
+      notionId: 'm.4.pyth_hyp',
+      confidence: 'sure',
+      correct: false,
+      isOverconfident: true,
+      isLuckyGuess: false,
+      updatedAt: 3000,
+    });
+    const mixedDigest = computeParentDigest(db, index, '2026-12-06');
+    expect(mixedDigest.humanHelpPoints).toHaveLength(3);
+    expect(mixedDigest.humanHelpPoints[0]?.notionId).toBe('m.4.pyth_hyp');
+    expect(mixedDigest.humanHelpPoints[0]?.reason).toContain('Illusion de compétence');
+    expect(mixedDigest.humanHelpPoints[1]?.notionId).toBe('s.4.geo_tect');
+    expect(mixedDigest.humanHelpPoints[2]?.notionId).toBe('f.4.gram_sub');
+  });
 });

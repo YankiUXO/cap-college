@@ -61,6 +61,9 @@ function makeMockAppContext(
     updateSettings: vi.fn(),
     toggleNotebook: vi.fn(),
     recordControleBlanc: vi.fn(),
+    openControleBlanc: vi.fn(),
+    pendingControleBlanc: null,
+    consumeControleBlancLaunch: vi.fn(() => null),
     mutateLangDb: vi.fn(),
     applyRemoteSync: vi.fn(),
     importLegacyJson: vi.fn() as unknown as ReturnType<typeof actualUseApp>['importLegacyJson'],
@@ -304,6 +307,7 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
 
     // Open m_pyth: header CTA, chapter synth.fig SVG, and lab MUST be immediately visible without clicking any inner tab
     const pythDetail = openChapterCard('m_pyth');
+    expect(within(pythDetail).getByTestId('explorer-chapter-practice-btn')).toBeTruthy();
     expect(screen.getAllByTestId('explorer-method-practice-btn').length).toBeGreaterThan(1);
     const svgBox = within(pythDetail).getByTestId('card-svg-figure');
     expect(svgBox.querySelector('svg')).not.toBeNull();
@@ -540,9 +544,17 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(preview.textContent).toContain('Exemple 2 — Côté de l’angle droit');
     expect(preview.querySelectorAll('sup').length).toBeGreaterThan(0);
 
+    // Chapter header CTA passes scopeChapterId only
+    const chapterPracticeBtn = within(detail).getByTestId('explorer-chapter-practice-btn');
+    fireEvent.click(chapterPracticeBtn);
+    expect(launchDailySession).toHaveBeenCalledWith({
+      scopeChapterId: 'syn_m3_ch',
+    });
+
     // Per-method practice CTA passes both scopeChapterId and scopeMethodId
     const practiceBtns = within(detail).getAllByTestId('explorer-method-practice-btn');
-    fireEvent.click(practiceBtns[1]!);
+    expect(practiceBtns).toHaveLength(1);
+    fireEvent.click(practiceBtns[0]!);
     expect(launchDailySession).toHaveBeenCalledWith({
       scopeChapterId: 'syn_m3_ch',
       scopeMethodId: 'syn_m3_ch:m0',
@@ -677,5 +689,186 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(within(timelineSection).getAllByTestId('explorer-timeline-item')).toHaveLength(13);
     expect(within(timelineSection).getByTestId('explorer-timeline-bands')).toBeTruthy();
     expect(timelineSection.textContent).toContain('1789');
+  });
+
+  it('F10: Declutters top catalog chrome when a chapter is open and restores search/subject filters on back', async () => {
+    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
+    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
+
+    // Initial catalog state shows header banner, spotlight shortcuts, search input, and 8 subject buttons
+    expect(screen.getByRole('heading', { name: 'Explorer la 4e' })).toBeTruthy();
+    expect(screen.getByTestId('explorer-open-langues')).toBeTruthy();
+    expect(screen.getByTestId('explorer-open-controle-blanc')).toBeTruthy();
+    const searchInput = screen.getByPlaceholderText(/Rechercher un chapitre/i) as HTMLInputElement;
+    expect(searchInput).toBeTruthy();
+    const mathsSubjectBtn = screen.getByTestId('explorer-subject-maths');
+    expect(mathsSubjectBtn).toBeTruthy();
+    expect(
+      screen.getByTestId('explorer-view').querySelectorAll('[data-testid^="explorer-subject-"]')
+        .length,
+    ).toBe(8);
+
+    // Filter by Maths + search "pythagore", then open m_pyth
+    fireEvent.click(mathsSubjectBtn);
+    expect(mathsSubjectBtn.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.change(searchInput, { target: { value: 'pythagore' } });
+    openChapterCard('m_pyth');
+
+    // Catalog chrome is hidden while chapter detail is open
+    expect(screen.getByTestId('explorer-chapter-detail')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Explorer la 4e' })).toBeNull();
+    expect(screen.queryByTestId('explorer-open-langues')).toBeNull();
+    expect(screen.queryByTestId('explorer-open-controle-blanc')).toBeNull();
+    expect(screen.queryByPlaceholderText(/Rechercher un chapitre/i)).toBeNull();
+    expect(screen.queryByTestId('explorer-subject-maths')).toBeNull();
+
+    // Clicking back restores top catalog chrome with preserved search query and active subject
+    fireEvent.click(screen.getByTestId('explorer-back-btn'));
+    expect(screen.queryByTestId('explorer-chapter-detail')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Explorer la 4e' })).toBeTruthy();
+    expect(screen.getByTestId('explorer-open-langues')).toBeTruthy();
+    expect(screen.getByTestId('explorer-open-controle-blanc')).toBeTruthy();
+    expect(
+      (screen.getByPlaceholderText(/Rechercher un chapitre/i) as HTMLInputElement).value,
+    ).toBe('pythagore');
+    expect(screen.getByTestId('explorer-subject-maths').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('F10: Renders compact mobile (sm:hidden) and full desktop (hidden sm:inline) tab labels matching EXPLORER_TAB_* regexes', async () => {
+    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
+    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
+
+    openChapterCard('m_pyth');
+
+    const expectedTabs = [
+      {
+        testId: 'explorer-tab-methods',
+        shortLabel: 'Méthodes',
+        fullLabel: 'Méthodes pas à pas',
+        regex: /m[ée]thodes?/i,
+      },
+      {
+        testId: 'explorer-tab-cours',
+        shortLabel: 'Cours',
+        fullLabel: 'Comprendre le cours',
+        regex: /comprendre|cours|le[çc]on/i,
+      },
+      {
+        testId: 'explorer-tab-examples',
+        shortLabel: 'Exemples',
+        fullLabel: 'Exemples résolus',
+        regex: /exemples?/i,
+      },
+      {
+        testId: 'explorer-tab-glossary',
+        shortLabel: 'Glossaire',
+        fullLabel: 'Glossaire & Repères',
+        regex: /glossaire|rep[èe]res|lexique|d[ée]finitions|flashcards/i,
+      },
+    ] as const;
+
+    for (const item of expectedTabs) {
+      const tabBtn = screen.getByTestId(item.testId);
+      const mobileSpan = tabBtn.querySelector('span.sm\\:hidden');
+      const desktopSpan = tabBtn.querySelector('span.hidden.sm\\:inline');
+      expect(mobileSpan).not.toBeNull();
+      expect(desktopSpan).not.toBeNull();
+      expect(mobileSpan?.textContent?.trim()).toBe(item.shortLabel);
+      expect(desktopSpan?.textContent?.trim()).toBe(item.fullLabel);
+      expect(mobileSpan?.textContent ?? '').toMatch(item.regex);
+      expect(desktopSpan?.textContent ?? '').toMatch(item.regex);
+    }
+  });
+
+  it('F10: Harmonizes chapter header pills with Glossaire & Repères tab badge count and handles singular/plural', async () => {
+    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
+    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
+
+    // m_pyth: 10 glossary + 14 flashcards = 24
+    openChapterCard('m_pyth');
+    const pythTabCount = screen
+      .getByTestId('explorer-tab-glossary')
+      .querySelector('.cap-explorer-tab-count')
+      ?.textContent?.trim();
+    const pythGlossaryPill = screen.getByTestId('explorer-header-glossary-pill');
+    expect(pythTabCount).toBe('24');
+    expect(pythGlossaryPill.textContent).toContain('24 termes & repères');
+    expect(pythGlossaryPill.textContent).not.toMatch(/\b10 termes\b/);
+
+    // h_rev: 10 glossary + 13 flashcards + 13 timeline = 36, and 1 worked example (singular)
+    fireEvent.click(screen.getByTestId('explorer-back-btn'));
+    openChapterCard('h_rev');
+    const revTabCount = screen
+      .getByTestId('explorer-tab-glossary')
+      .querySelector('.cap-explorer-tab-count')
+      ?.textContent?.trim();
+    const revGlossaryPill = screen.getByTestId('explorer-header-glossary-pill');
+    expect(revTabCount).toBe('36');
+    expect(revGlossaryPill.textContent).toContain('36 termes & repères');
+    expect(revGlossaryPill.textContent).not.toMatch(/\b10 termes\b/);
+    expect(screen.getByTestId('explorer-header-pills').textContent).toContain('1 exemple');
+    expect(screen.getByTestId('explorer-header-pills').textContent).not.toContain('1 exemples');
+  });
+
+  it('F10: Deduplicates explorer-chapter-practice-btn vs explorer-method-practice-btn and handles 0-method chapter gracefully', async () => {
+    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
+    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
+
+    // Real curriculum chapter m_pyth: 1 chapter CTA + 4 method CTAs
+    const pythDetail = openChapterCard('m_pyth');
+    expect(within(pythDetail).getAllByTestId('explorer-chapter-practice-btn')).toHaveLength(1);
+    expect(within(pythDetail).getAllByTestId('explorer-method-practice-btn')).toHaveLength(4);
+    cleanup();
+
+    // Synthetic 0-method chapter: chapter CTA still launches whole-chapter practice, 0 method CTAs
+    const launchDailySession = vi.fn();
+    const zeroMethodChapter: Chapter = {
+      id: 'syn_zero_methods',
+      subjectId: 'maths',
+      level: '4e',
+      title: 'Chapitre sans méthodes',
+      theme: 'Test',
+      defaultNotion: 'm4.pyth.direct',
+      notions: ['m4.pyth.direct'],
+      tagToNotion: {},
+      keys: [],
+      lesson: [{ heading: 'Cours unique', html: '<p>Contenu unique.</p>' }],
+      workedExamples: [],
+      pitfalls: [],
+      laws: [],
+      formulas: [],
+      synth: { rules: [], methods: [] },
+      questions: [],
+      dsts: [],
+      gen: [],
+      ngen: 0,
+      glossary: [['Terme unique', 'Définition unique.']],
+      flashcards: [],
+      timeline: [],
+    };
+
+    mockAppOverride = makeMockAppContext({
+      contentIndex: createContentIndex({
+        gradePack: makeSyntheticGradePackWithChapter(zeroMethodChapter),
+      }),
+      launchDailySession,
+    });
+
+    render(React.createElement(ExplorerView));
+    const detail = openChapterCard('syn_zero_methods');
+    expect(within(detail).getAllByTestId('explorer-chapter-practice-btn')).toHaveLength(1);
+    expect(within(detail).queryAllByTestId('explorer-method-practice-btn')).toHaveLength(0);
+    expect(detail.textContent).toContain('Aucune méthode répertoriée pour ce chapitre.');
+    expect(within(detail).getByTestId('explorer-header-glossary-pill').textContent).toContain(
+      '1 terme',
+    );
+    expect(within(detail).getByTestId('explorer-header-pills').textContent).toContain(
+      '1 partie de cours',
+    );
+
+    fireEvent.click(within(detail).getByTestId('explorer-chapter-practice-btn'));
+    expect(launchDailySession).toHaveBeenCalledWith({
+      scopeChapterId: 'syn_zero_methods',
+    });
   });
 });

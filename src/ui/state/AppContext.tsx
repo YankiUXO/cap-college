@@ -8,6 +8,7 @@ import type {
   ExamPlan,
   SessionCardRecord,
   SessionRecord,
+  StudyPace,
   SubjectId,
   SyncPayload,
   UserClassPack,
@@ -17,24 +18,40 @@ import { applyCardOutcomeToNotion } from '../../engines/card-flow';
 import { isoToday, reviewFsrsItem } from '../../engines/fsrs';
 import {
   buildDailySession,
+  buildGuidedFallbackCardsForCard,
   buildRound2Session,
+  pickFreshDirectTestQuestion,
   updateSoftStreak,
 } from '../../engines/session-orchestrator';
 import type { AtomicSessionCard, BuiltSession } from '../../engines/session-orchestrator';
 import {
   createEmptyDatabase,
-  createEmptyLangSRS,
-  createEmptyLangStats,
   dbToSyncPayload,
+  hasPendingSettingsJournal,
   loadDatabase,
   normalizeLangSRS,
   normalizeLangStats,
   saveDatabase,
+  stagePendingSettingsPatch,
 } from '../../storage/db';
 import type { AppDatabase, ControleBlancResult } from '../../storage/db';
 import { applySyncPayloadToDb } from '../../storage/sync';
 import { importClassPack, importLegacyProgression } from '../../storage/legacy-import';
 import type { LegacyImportResult, PackImportResult } from '../../storage/legacy-import';
+import { applyDstRemediationToDb } from '../../engines/dst-remediation';
+import type { DstRemediationSummary } from '../../engines/dst-remediation';
+
+/**
+ * One-shot launch request passed from another view (e.g. Explorer chapter detail)
+ * to `ControleBlancView`, which consumes it exactly once on mount/update.
+ */
+export interface ControleBlancLaunchRequest {
+  dstId?: string;
+  generateChapterId?: string;
+  generateFormat?: 'court' | 'bilan';
+  /** Monotonic counter so repeated identical requests still trigger a launch. */
+  nonce: number;
+}
 
 export type AppRoute =
   | '#/'
@@ -97,7 +114,14 @@ interface AppContextValue {
   setParentUnlocked: (v: boolean) => void;
 
   // Session actions
-  launchDailySession: (opts?: { scopeChapterId?: string; scopeMethodId?: string; examId?: string }) => void;
+  launchDailySession: (opts?: {
+    scopeChapterId?: string;
+    scopeMethodId?: string;
+    examId?: string;
+    scopeNotionIds?: string[];
+    studyPace?: StudyPace;
+    mode?: 'daily' | 'remediation' | 'challenge';
+  }) => void;
   launchRound2: () => void;
   recordCardCompletion: (record: {
     card: AtomicSessionCard;
@@ -116,8 +140,23 @@ interface AppContextValue {
   deleteExam: (examId: string) => void;
   updateSettings: (patch: Partial<UserSettings>) => void;
   toggleNotebook: () => void;
-  recordControleBlanc: (res: Omit<ControleBlancResult, 'id' | 'updatedAt'>) => void;
-  mutateLangDb: (mutator: (draft: AppDatabase) => void) => void;
+  recordControleBlanc: (
+    res: Omit<ControleBlancResult, 'id' | 'updatedAt'> & { id?: string },
+    remediation?: Pick<DstRemediationSummary, 'outcomes' | 'failedNotionIds'>,
+  ) => void;
+  /** Navigates to `#/controle-blanc` with an optional one-shot launch request. */
+  openControleBlanc: (opts?: {
+    dstId?: string;
+    generateChapterId?: string;
+    generateFormat?: 'court' | 'bilan';
+  }) => void;
+  pendingControleBlanc: ControleBlancLaunchRequest | null;
+  /** Returns the pending launch request once (subsequent calls return null). */
+  consumeControleBlancLaunch: () => ControleBlancLaunchRequest | null;
+  mutateLangDb: (
+    mutator: (draft: AppDatabase) => void,
+    opts?: { countActivity?: boolean },
+  ) => void;
   applyRemoteSync: (remote: SyncPayload) => void;
   importLegacyJson: (raw: unknown) => LegacyImportResult;
   importPackJson: (raw: unknown) => PackImportResult;
@@ -125,6 +164,36 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
+
+function countTotalLangAttempts(
+  langSRS: AppDatabase['langSRS'] | undefined,
+  langStats: AppDatabase['langStats'] | undefined,
+): number {
+  let total = 0;
+  if (langSRS) {
+    for (const card of Object.values(langSRS.enIrr ?? {})) {
+      total += (card?.ok ?? 0) + (card?.ko ?? 0);
+    }
+    for (const card of Object.values(langSRS.vocab?.en ?? {})) {
+      total += (card?.ok ?? 0) + (card?.ko ?? 0);
+    }
+    for (const card of Object.values(langSRS.vocab?.es ?? {})) {
+      total += (card?.ok ?? 0) + (card?.ko ?? 0);
+    }
+    for (const stat of Object.values(langSRS.grammar ?? {})) {
+      total += (stat?.ok ?? 0) + (stat?.ko ?? 0);
+    }
+  }
+  if (langStats?.conj) {
+    for (const stat of Object.values(langStats.conj.fr ?? {})) {
+      total += (stat?.ok ?? 0) + (stat?.ko ?? 0);
+    }
+    for (const stat of Object.values(langStats.conj.es ?? {})) {
+      total += (stat?.ok ?? 0) + (stat?.ko ?? 0);
+    }
+  }
+  return total;
+}
 
 function scrollWindowToTop(): void {
   if (typeof window === 'undefined' || typeof window.scrollTo !== 'function') return;
@@ -139,8 +208,18 @@ function scrollWindowToTop(): void {
   }
 }
 
+let cachedBaseContentIndex: ContentIndex | null = null;
+function getBaseContentIndex(): ContentIndex {
+  if (!cachedBaseContentIndex) {
+    cachedBaseContentIndex = createContentIndex();
+  }
+  return cachedBaseContentIndex;
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [ready, setReady] = useState(false);
+  const readyRef = useRef(false);
+  const preReadyUpdatersRef = useRef<Array<(prev: AppDatabase) => AppDatabase>>([]);
   const [db, setDb] = useState<AppDatabase>(() => createEmptyDatabase());
   const dbRef = useRef<AppDatabase>(db);
   dbRef.current = db;
@@ -152,29 +231,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
   const [activeSession, setActiveSession] = useState<ActiveSessionState | null>(null);
+  const activeSessionRef = useRef<ActiveSessionState | null>(activeSession);
+  activeSessionRef.current = activeSession;
   const [parentUnlocked, setParentUnlocked] = useState<boolean>(false);
 
-  // Build ContentIndex dynamically with any imported user class packs
+  // Build ContentIndex dynamically only when user class packs actually change
+  const packsKey =
+    !Array.isArray(db.packs) || db.packs.length === 0
+      ? ''
+      : db.packs
+          .map(
+            (p: UserClassPack) =>
+              `${p.id}:${p.updatedAt}:${Array.isArray(p.chapters) ? p.chapters.length : 0}`,
+          )
+          .join('|');
+  const packsRef = useRef<UserClassPack[]>(Array.isArray(db.packs) ? db.packs : []);
+  packsRef.current = Array.isArray(db.packs) ? db.packs : [];
+
   const contentIndex = useMemo(() => {
-    const overlays = db.packs.map((p: UserClassPack) => ({
+    if (!packsKey) {
+      return getBaseContentIndex();
+    }
+    const overlays = packsRef.current.map((p: UserClassPack) => ({
       id: p.id,
       name: p.name,
-      chapters: p.chapters,
+      chapters: Array.isArray(p.chapters) ? p.chapters : [],
     }));
     return createContentIndex({ userPacks: overlays });
-  }, [db.packs]);
+  }, [packsKey]);
 
-  // Load IndexedDB on boot
+  // Load IndexedDB on boot and replay any user mutations that occurred before hydration completed
   useEffect(() => {
     let cancelled = false;
     loadDatabase().then((loaded) => {
       if (cancelled) return;
-      dbRef.current = loaded;
-      setDb(loaded);
-      setReady(true);
+      readyRef.current = true;
+      const queued = preReadyUpdatersRef.current;
+      preReadyUpdatersRef.current = [];
+      if (queued.length > 0) {
+        let merged = loaded;
+        for (const updater of queued) {
+          merged = updater(merged);
+        }
+        dbRef.current = merged;
+        setDb(merged);
+        setReady(true);
+        void saveDatabase(merged);
+      } else {
+        dbRef.current = loaded;
+        setDb(loaded);
+        setReady(true);
+        if (hasPendingSettingsJournal()) {
+          void saveDatabase(loaded);
+        }
+      }
     });
     return () => {
       cancelled = true;
+      readyRef.current = false;
     };
   }, []);
 
@@ -221,7 +335,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const next = updater(dbRef.current);
     dbRef.current = next;
     setDb(next);
-    void saveDatabase(next);
+    if (!readyRef.current) {
+      preReadyUpdatersRef.current.push(updater);
+    } else {
+      void saveDatabase(next);
+    }
     return next;
   }, []);
 
@@ -241,17 +359,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return buildDailySession(db, contentIndex, {
       todayIso: isoToday(),
       hasNotebook: db.settings.hasNotebook,
+      studyPace: db.settings.studyPace,
     });
   }, [db, contentIndex]);
 
   const launchDailySession = useCallback(
-    (opts?: { scopeChapterId?: string; scopeMethodId?: string; examId?: string }) => {
+    (opts?: {
+      scopeChapterId?: string;
+      scopeMethodId?: string;
+      examId?: string;
+      scopeNotionIds?: string[];
+      studyPace?: StudyPace;
+      mode?: 'daily' | 'remediation' | 'challenge';
+    }) => {
       const built = buildDailySession(dbRef.current, contentIndex, {
         todayIso: isoToday(),
         hasNotebook: dbRef.current.settings.hasNotebook,
         scopeChapterId: opts?.scopeChapterId,
         scopeMethodId: opts?.scopeMethodId,
         examId: opts?.examId,
+        scopeNotionIds: opts?.scopeNotionIds,
+        studyPace: opts?.studyPace ?? dbRef.current.settings.studyPace,
+        mode: opts?.mode,
       });
       setActiveSession({
         built,
@@ -271,6 +400,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const built = buildDailySession(dbRef.current, contentIndex, {
         todayIso: isoToday(),
         hasNotebook: dbRef.current.settings.hasNotebook,
+        studyPace: dbRef.current.settings.studyPace,
       });
       setActiveSession({
         built,
@@ -287,6 +417,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const built = buildRound2Session(dbRef.current, contentIndex, r1Cards, {
       todayIso: isoToday(),
       hasNotebook: dbRef.current.settings.hasNotebook,
+      studyPace: dbRef.current.settings.studyPace,
     });
     setActiveSession({
       built,
@@ -317,6 +448,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }) => {
       const now = Date.now();
       const today = isoToday();
+      const activePace: StudyPace =
+        activeSessionRef.current?.built.studyPace ?? dbRef.current.settings.studyPace ?? 'standard';
       const rec: SessionCardRecord = {
         cardId: card.id,
         phase: card.phase,
@@ -331,19 +464,56 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         durationSec: Math.max(5, Math.round(durationSec)),
       };
 
-      setActiveSession((prev) =>
-        prev
-          ? {
-              ...prev,
-              completedCards: [...prev.completedCards.filter((c) => c.cardId !== card.id), rec],
+      setActiveSession((prev) => {
+        if (!prev) return prev;
+        const nextCompleted = [
+          ...prev.completedCards.filter((c) => c.cardId !== card.id),
+          rec,
+        ];
+
+        // F27: Failing a fast-pace direct positioning test dynamically injects immediate guided support
+        const shouldInsertGuidedFallback =
+          correct === false &&
+          !card.isChallenge &&
+          prev.built.mode !== 'challenge' &&
+          (card.isPositioningTest || (activePace === 'fast' && card.phase === 'autonomy'));
+
+        if (shouldInsertGuidedFallback && prev.built.cards.length < 12) {
+          const nextCard = prev.built.cards[prev.currentIndex + 1];
+          const nextAlreadyGuidedForChapter =
+            nextCard &&
+            nextCard.chapterId === card.chapterId &&
+            (nextCard.phase === 'worked_example' ||
+              nextCard.phase === 'fading' ||
+              nextCard.phase === 'amorce');
+          if (!nextAlreadyGuidedForChapter) {
+            const existingIds = new Set(prev.built.cards.map((c) => c.id));
+            const fallbackCards = buildGuidedFallbackCardsForCard(card, contentIndex, existingIds);
+            if (fallbackCards.length > 0) {
+              const updatedCards = prev.built.cards.slice();
+              updatedCards.splice(prev.currentIndex + 1, 0, ...fallbackCards);
+              return {
+                ...prev,
+                completedCards: nextCompleted,
+                built: {
+                  ...prev.built,
+                  cards: updatedCards,
+                },
+              };
             }
-          : prev,
-      );
+          }
+        }
+
+        return {
+          ...prev,
+          completedCards: nextCompleted,
+        };
+      });
 
       persistDb((prev) => {
         const next = structuredClone(prev);
 
-        // 1. Update notion progress
+        // 1. Update notion progress (with active studyPace for accelerated Tier 3-4 progression)
         next.notions[card.notionId] = applyCardOutcomeToNotion(
           next.notions[card.notionId],
           {
@@ -354,6 +524,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             correct,
             selfCheckPassedCount,
             skippedToTest,
+            pace: activePace,
           },
           today,
           now,
@@ -414,7 +585,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return next;
       });
     },
-    [persistDb],
+    [contentIndex, persistDb],
   );
 
   const advanceSessionCard = useCallback(() => {
@@ -460,12 +631,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const replaceCurrentCardWithDirectTest = useCallback((card: AtomicSessionCard) => {
     setActiveSession((prev) => {
       if (!prev) return prev;
+      if (prev.currentIndex < 0 || prev.currentIndex >= prev.built.cards.length) {
+        return prev;
+      }
       const ch = contentIndex.getChapter(card.chapterId);
-      const testQ =
-        card.directTestQuestion ??
-        card.question ??
-        ch?.questions.find((q) => q.tier >= 2) ??
-        ch?.questions[0];
+      const targetTier: 1 | 2 | 3 | 4 =
+        (prev.built.studyPace ?? dbRef.current.settings.studyPace) === 'fast' ? 3 : 2;
+      const testQ = pickFreshDirectTestQuestion(
+        card,
+        prev.built.cards,
+        prev.currentIndex,
+        ch ?? undefined,
+        `direct:${prev.built.id}:${card.id}:${prev.completedCards.length}`,
+        targetTier,
+      );
       if (!testQ) return prev;
 
       const updatedCards = prev.built.cards.slice();
@@ -474,9 +653,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...card,
         id: `${card.id}_direct`,
         phase: targetPhase,
+        isSkippedToTest: true,
         question: testQ,
         workedExample: undefined,
         fadingCard: undefined,
+        directTestQuestion: undefined,
         reasonTag: 'Test direct',
       };
       return {
@@ -552,49 +733,130 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const updateSettings = useCallback(
     (patch: Partial<UserSettings>) => {
       const now = Date.now();
+      let stagedUpdatedAt = now;
       persistDb((prev) => {
         const next = structuredClone(prev);
+        const nextUpdatedAt = Math.max(now, (prev.settings?.updatedAt || 0) + 1);
+        stagedUpdatedAt = nextUpdatedAt;
         next.settings = {
           ...next.settings,
           ...patch,
-          ai: patch.ai ? { ...next.settings.ai, ...patch.ai, updatedAt: now } : next.settings.ai,
-          updatedAt: now,
+          ai: patch.ai
+            ? { ...next.settings.ai, ...patch.ai, updatedAt: nextUpdatedAt }
+            : next.settings.ai,
+          updatedAt: nextUpdatedAt,
         };
         return next;
       });
+      if (!readyRef.current) {
+        stagePendingSettingsPatch(patch, stagedUpdatedAt);
+      }
     },
     [persistDb],
   );
 
   const toggleNotebook = useCallback(() => {
-    updateSettings({ hasNotebook: !dbRef.current.settings.hasNotebook });
-  }, [updateSettings]);
+    const now = Date.now();
+    persistDb((prev) => {
+      const next = structuredClone(prev);
+      const nextUpdatedAt = Math.max(now, (prev.settings?.updatedAt || 0) + 1);
+      next.settings = {
+        ...next.settings,
+        hasNotebook: !prev.settings.hasNotebook,
+        updatedAt: nextUpdatedAt,
+      };
+      return next;
+    });
+  }, [persistDb]);
 
   const recordControleBlanc = useCallback(
-    (res: Omit<ControleBlancResult, 'id' | 'updatedAt'>) => {
+    (
+      res: Omit<ControleBlancResult, 'id' | 'updatedAt'> & { id?: string },
+      remediation?: Pick<DstRemediationSummary, 'outcomes' | 'failedNotionIds'>,
+    ) => {
       const now = Date.now();
+      const today = isoToday();
+      const targetId =
+        typeof res.id === 'string' && res.id.trim()
+          ? res.id.trim()
+          : `cb_${now}_${Math.random().toString(36).slice(2, 5)}`;
       persistDb((prev) => {
-        const next = structuredClone(prev);
-        next.controleBlancResults.push({
-          ...res,
-          id: `cb_${now}_${Math.random().toString(36).slice(2, 5)}`,
-          updatedAt: now,
-        });
+        const next =
+          remediation && remediation.outcomes.length > 0
+            ? applyDstRemediationToDb(prev, remediation, today, now)
+            : structuredClone(prev);
+        const existingIdx = next.controleBlancResults.findIndex((r) => r.id === targetId);
+        if (existingIdx >= 0) {
+          const existing = next.controleBlancResults[existingIdx]!;
+          next.controleBlancResults[existingIdx] = {
+            ...existing,
+            score20: res.score20,
+            earned: res.earned,
+            total: res.total,
+            updatedAt: Math.max(now, (existing.updatedAt || 0) + 1),
+          };
+        } else {
+          next.controleBlancResults.push({
+            ...res,
+            id: targetId,
+            updatedAt: now,
+          });
+          // A completed Contrôle blanc is real effort: it counts for the soft streak.
+          next.streak = updateSoftStreak(next.streak, today, 1, now);
+        }
         return next;
       });
     },
     [persistDb],
   );
 
+  const pendingControleBlancRef = useRef<ControleBlancLaunchRequest | null>(null);
+  const [pendingControleBlanc, setPendingControleBlanc] =
+    useState<ControleBlancLaunchRequest | null>(null);
+  const launchNonceRef = useRef(0);
+
+  const openControleBlanc = useCallback(
+    (opts?: { dstId?: string; generateChapterId?: string; generateFormat?: 'court' | 'bilan' }) => {
+      if (opts && (opts.dstId || opts.generateChapterId)) {
+        launchNonceRef.current += 1;
+        const req: ControleBlancLaunchRequest = {
+          dstId: opts.dstId,
+          generateChapterId: opts.generateChapterId,
+          generateFormat: opts.generateFormat,
+          nonce: launchNonceRef.current,
+        };
+        pendingControleBlancRef.current = req;
+        setPendingControleBlanc(req);
+      }
+      navigate('#/controle-blanc');
+    },
+    [navigate],
+  );
+
+  const consumeControleBlancLaunch = useCallback((): ControleBlancLaunchRequest | null => {
+    const req = pendingControleBlancRef.current;
+    if (!req) return null;
+    pendingControleBlancRef.current = null;
+    setPendingControleBlanc(null);
+    return req;
+  }, []);
+
   const mutateLangDb = useCallback(
-    (mutator: (draft: AppDatabase) => void) => {
+    (mutator: (draft: AppDatabase) => void, opts?: { countActivity?: boolean }) => {
+      const now = Date.now();
+      const today = isoToday();
       persistDb((prev) => {
         const next = structuredClone(prev);
-        if (!next.langSRS) next.langSRS = createEmptyLangSRS();
-        if (!next.langStats) next.langStats = createEmptyLangStats();
+        next.langSRS = normalizeLangSRS(next.langSRS);
+        next.langStats = normalizeLangStats(next.langStats);
+        const beforeAttempts = countTotalLangAttempts(next.langSRS, next.langStats);
         mutator(next);
         next.langSRS = normalizeLangSRS(next.langSRS);
         next.langStats = normalizeLangStats(next.langStats);
+        const afterAttempts = countTotalLangAttempts(next.langSRS, next.langStats);
+        if (opts?.countActivity || afterAttempts > beforeAttempts) {
+          next.streak = updateSoftStreak(next.streak, today, 1, now);
+        }
         return next;
       });
     },
@@ -610,9 +872,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const importLegacyJson = useCallback(
     (raw: unknown): LegacyImportResult => {
-      const { db: mergedDb, result } = importLegacyProgression(dbRef.current, raw);
+      const { result } = importLegacyProgression(dbRef.current, raw);
       if (result.ok) {
-        persistDb(() => mergedDb);
+        persistDb((prev) => {
+          const { db: mergedDb, result: replayResult } = importLegacyProgression(prev, raw);
+          return replayResult.ok ? mergedDb : prev;
+        });
       }
       return result;
     },
@@ -621,19 +886,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const importPackJson = useCallback(
     (raw: unknown): PackImportResult => {
-      const builtInIds = new Set(contentIndex.getChapters({ level: '4e' }).map((c) => c.id));
+      const builtInIds = new Set(getBaseContentIndex().getChapters({ level: '4e' }).map((c) => c.id));
       const res = importClassPack(raw, builtInIds);
       if (res.ok && res.status === 'imported' && res.pack) {
         const packToAdd = res.pack;
+        const importedChapterIds = new Set(packToAdd.chapters.map((c) => c.id));
         persistDb((prev) => {
           const next = structuredClone(prev);
-          next.packs = [...next.packs.filter((p) => p.id !== packToAdd.id), packToAdd];
+          const cleanedPrevPacks = (Array.isArray(next.packs) ? next.packs : [])
+            .filter((p) => p && p.id !== packToAdd.id)
+            .map((p) => ({
+              ...p,
+              chapters: (Array.isArray(p.chapters) ? p.chapters : []).filter(
+                (ch) => !importedChapterIds.has(ch.id),
+              ),
+            }))
+            .filter((p) => p.chapters.length > 0);
+          next.packs = [...cleanedPrevPacks, packToAdd];
           return next;
         });
       }
       return res;
     },
-    [contentIndex, persistDb],
+    [persistDb],
   );
 
   const getSyncPayload = useCallback(() => dbToSyncPayload(dbRef.current), []);
@@ -661,6 +936,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateSettings,
       toggleNotebook,
       recordControleBlanc,
+      openControleBlanc,
+      pendingControleBlanc,
+      consumeControleBlancLaunch,
       mutateLangDb,
       applyRemoteSync,
       importLegacyJson,
@@ -688,6 +966,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateSettings,
       toggleNotebook,
       recordControleBlanc,
+      openControleBlanc,
+      pendingControleBlanc,
+      consumeControleBlancLaunch,
       mutateLangDb,
       applyRemoteSync,
       importLegacyJson,

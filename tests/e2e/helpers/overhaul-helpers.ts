@@ -52,6 +52,22 @@ export const ALL_LANGUAGE_TABS: readonly LanguageTabId[] = [
   'writing',
 ] as const;
 
+export const VISIBLE_LANGUAGE_TABS: Readonly<
+  Record<LanguageCode, readonly LanguageTabId[]>
+> = {
+  en: ['verbs', 'grammar', 'vocab', 'audio', 'writing'],
+  es: ['grammar', 'conjugation', 'vocab', 'audio', 'writing'],
+  fr: ['grammar', 'conjugation', 'vocab', 'writing'],
+};
+
+export const HIDDEN_LANGUAGE_TABS: Readonly<
+  Record<LanguageCode, readonly LanguageTabId[]>
+> = {
+  en: ['conjugation'],
+  es: ['verbs'],
+  fr: ['verbs', 'audio'],
+};
+
 export const FORBIDDEN_LOCAL_LEAK_REGEX =
   /(?:\b4[èe](?:me)?\s*2\b|\bIE\s*n°|\bDST\s*n°|\bDST\s+commun\b|trois\s+feuilles|Cours\s+Stan|ton\s+classeur|scan\s+original|cours\s+de\s+(?:la\s+)?classe|colonnes\s+(?:paires|impaires)|\bactivit[ée]\s*[123]\b)/i;
 
@@ -118,7 +134,7 @@ export function wordCountRegex(n: number): RegExp {
 export const WORD_COUNT_UNDER_REGEX =
   /trop\s+court|encore\s+\d+\s+mots?|insuffisant/i;
 export const WORD_COUNT_OK_REGEX =
-  /objectif\s+atteint|dans\s+la\s+cible|parfait|longueur\s+id[ée]ale|format\s+id[ée]al|\bvalid[ée]\b/i;
+  /objectif\s+atteint|dans\s+la\s+cible|\bparfait\b|longueur\s+id[ée]ale|format\s+id[ée]al|\bvalid[ée]\b/i;
 export const WORD_COUNT_OVER_REGEX =
   /trop\s+long|\d+\s+mots?\s+en\s+trop|d[ée]pass[ée]/i;
 
@@ -180,6 +196,14 @@ export async function openExplorerChapter(
     .catch(() => false);
   if (!explorerVisible) {
     await navigateByHash(page, ROUTES.explorer);
+  }
+
+  const openDetail = page.getByTestId('explorer-chapter-detail');
+  if (await openDetail.isVisible().catch(() => false)) {
+    const backBtn = openDetail.getByTestId('explorer-back-btn');
+    await expect(backBtn).toBeVisible();
+    await backBtn.click();
+    await expect(openDetail).toBeHidden();
   }
 
   const subjectBtn = page.getByTestId(`explorer-subject-${subjectId}`);
@@ -253,11 +277,11 @@ export async function readExplorerMethodsBodyText(
         .trim();
     }
 
-    // Strategy 2: Individual method cards anchored by method practice buttons (index 1+, skipping header CTA index 0)
+    // Strategy 2: Individual method cards anchored by per-method practice buttons
     const practiceBtns = Array.from(
       root.querySelectorAll('[data-testid="explorer-method-practice-btn"]'),
     ).filter((el) => (el as HTMLElement).offsetParent !== null);
-    const methodBtns = practiceBtns.length > 1 ? practiceBtns.slice(1) : [];
+    const methodBtns = practiceBtns;
     if (methodBtns.length > 0) {
       const cards = new Set<Element>();
       for (const btn of methodBtns) {
@@ -687,9 +711,18 @@ export async function switchLanguageAtelier(
   await expect(langBtn).toBeVisible();
   await langBtn.click();
 
-  // Hard invariant #5: all 6 lang-tab-* buttons must stay simultaneously visible.
-  for (const tabId of ALL_LANGUAGE_TABS) {
+  if (!VISIBLE_LANGUAGE_TABS[lang].includes(tab)) {
+    throw new Error(
+      `Tab "${tab}" is hidden for language "${lang}" under F09 (visible: ${VISIBLE_LANGUAGE_TABS[lang].join(', ')})`,
+    );
+  }
+
+  // F09 invariant: only language-relevant lang-tab-* buttons are visible; irrelevant ones are hidden.
+  for (const tabId of VISIBLE_LANGUAGE_TABS[lang]) {
     await expect(page.getByTestId(`lang-tab-${tabId}`)).toBeVisible();
+  }
+  for (const hiddenTabId of HIDDEN_LANGUAGE_TABS[lang]) {
+    await expect(page.getByTestId(`lang-tab-${hiddenTabId}`)).toHaveCount(0);
   }
 
   const tabBtn = page.getByTestId(`lang-tab-${tab}`);
@@ -743,14 +776,15 @@ export async function getLanguageTabPanelText(
         .trim();
     }
 
-    // 2. Walk upward from lang-tab-verbs to the full 6-tab bar, then collect following siblings
-    const verbsTab = root.querySelector('[data-testid="lang-tab-verbs"]');
-    if (verbsTab) {
-      let tabBar: Element | null = verbsTab.parentElement;
+    // 2. Walk upward from the first visible lang-tab-* to the full tab bar, then collect following siblings
+    const firstLangTab = root.querySelector('[data-testid^="lang-tab-"]');
+    const expectedTabCount = root.querySelectorAll('[data-testid^="lang-tab-"]').length;
+    if (firstLangTab && expectedTabCount > 0) {
+      let tabBar: Element | null = firstLangTab.parentElement;
       while (
         tabBar &&
         tabBar !== root &&
-        tabBar.querySelectorAll('[data-testid^="lang-tab-"]').length < 6
+        tabBar.querySelectorAll('[data-testid^="lang-tab-"]').length < expectedTabCount
       ) {
         tabBar = tabBar.parentElement;
       }
@@ -776,7 +810,7 @@ export async function getLanguageTabPanelText(
     const sections = Array.from(root.querySelectorAll('section')).filter(
       (sec) =>
         (sec as HTMLElement).offsetParent !== null &&
-        !sec.querySelector('[data-testid="lang-tab-verbs"]'),
+        !sec.querySelector('[data-testid^="lang-tab-"]'),
     );
     if (sections.length > 0) {
       return sections
@@ -796,21 +830,27 @@ export async function getLanguageTabPanelText(
         hdr.remove();
       }
     });
-    const cloneVerbsTab = clone.querySelector('[data-testid="lang-tab-verbs"]');
-    if (cloneVerbsTab) {
-      let bar: Element | null = cloneVerbsTab.parentElement;
+    const cloneFirstTab = clone.querySelector('[data-testid^="lang-tab-"]');
+    const cloneTabCount = clone.querySelectorAll('[data-testid^="lang-tab-"]').length;
+    if (cloneFirstTab && cloneTabCount > 0) {
+      let bar: Element | null = cloneFirstTab.parentElement;
       while (
         bar &&
         bar !== clone &&
-        bar.querySelectorAll('[data-testid^="lang-tab-"]').length < 6
+        bar.querySelectorAll('[data-testid^="lang-tab-"]').length < cloneTabCount
       ) {
         bar = bar.parentElement;
       }
       if (
         bar &&
         bar !== clone &&
-        !bar.querySelector('input, textarea, select, table') &&
-        bar.children.length <= 8
+        !bar.querySelector('input, textarea, select, table, article, h2, h3, p') &&
+        bar.children.length > 0 &&
+        Array.from(bar.children).every(
+          (child) =>
+            child.matches('[data-testid^="lang-tab-"]') ||
+            child.querySelector('[data-testid^="lang-tab-"]') !== null,
+        )
       ) {
         bar.remove();
       }
@@ -1721,7 +1761,7 @@ export async function reachKnownOrderCard(
       );
       await clickExplorerTab(detail, EXPLORER_TAB_METHODS);
       const practiceBtns = detail.getByTestId('explorer-method-practice-btn');
-      const targetIdx = (candidate.methodIndex ?? 0) + 1;
+      const targetIdx = candidate.methodIndex ?? 0;
       const btnCount = await practiceBtns.count();
       const targetBtn =
         btnCount > targetIdx ? practiceBtns.nth(targetIdx) : practiceBtns.first();
@@ -1814,11 +1854,8 @@ export async function reachFlashcardRecallCard(
     const detail = await openExplorerChapter(page, 'maths', 'm_lit');
     await clickExplorerTab(detail, EXPLORER_TAB_METHODS);
     const practiceBtns = detail.getByTestId('explorer-method-practice-btn');
-    const targetBtn =
-      (await practiceBtns.count()) > 1
-        ? practiceBtns.nth(1)
-        : practiceBtns.first();
-    await targetBtn.click();
+    await expect(practiceBtns.first()).toBeVisible();
+    await practiceBtns.first().click();
     await expect(page.getByTestId('session-player')).toBeVisible();
   };
 

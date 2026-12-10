@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   gradeQuestion,
   orderClicksToRanks,
@@ -10,14 +10,38 @@ import {
 } from '../../core/grading';
 import { plainTitle } from '../../core/sanitize';
 import { getSpeechStatus, speakText, stopSpeech } from '../../core/speech';
-import type { DstExam, QuestionAudioSpec, SubjectId, SvgAstNode } from '../../core/types';
+import { getDstFormat } from '../../core/types';
+import type {
+  Chapter,
+  DstExam,
+  DstFormat,
+  QuestionAudioSpec,
+  SubjectId,
+  SvgAstNode,
+} from '../../core/types';
+import { GENERATED_DST_FORMATS, generateOnTheFlyDst } from '../../engines/dst-generator';
+import {
+  computeDstRemediation,
+  pickRemediationNotionIds,
+  type DstQuestionOutcome,
+  type DstRemediationSummary,
+} from '../../engines/dst-remediation';
 import { isoToday } from '../../engines/fsrs';
 import {
   countWords,
   evaluateWordCountStatus as rawEvaluateWordCountStatus,
 } from '../../engines/language-ateliers';
+import {
+  clearDstDraft,
+  isDraftCompatible,
+  listDstDrafts,
+  loadDstDraft,
+  saveDstDraft,
+  type DstDraft,
+} from '../../storage/dst-draft';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
+import { useDialogA11y } from '../home/ExamModal';
 import { QuestionInput } from '../session/QuestionInput';
 import { useApp } from '../state/AppContext';
 
@@ -38,8 +62,21 @@ const evaluateWordCount = rawEvaluateWordCountStatus as unknown as (
   max: number,
 ) => WordCountStatusResult;
 
+/** Height (px) of the sticky AppShell top bar (`h-15` + 1px border) the exam HUD sits under. */
+const TOPBAR_OFFSET_PX = 61;
+
+type StatusFilter = 'all' | 'todo' | 'done';
+type FormatFilter = 'all' | DstFormat;
+
+interface DstHistoryEntry {
+  best: number;
+  count: number;
+  lastDate: string;
+}
+
 interface ActiveDstSession {
   attemptId: number;
+  attemptSeed: string;
   dst: DstExam;
   questions: NormalizedQuestion[];
 }
@@ -384,18 +421,63 @@ function computeQuestionGroups(questions: readonly NormalizedQuestion[]): {
 }
 
 export const ControleBlancView: React.FC = () => {
-  const { contentIndex, db, navigate, recordControleBlanc } = useApp();
+  const {
+    contentIndex,
+    db,
+    navigate,
+    recordControleBlanc,
+    launchDailySession,
+    pendingControleBlanc,
+    consumeControleBlancLaunch,
+  } = useApp();
 
   const allDsts = useMemo(() => {
-    const out: { dst: DstExam; chapterTitle: string; subjectName: string }[] = [];
+    const out: {
+      dst: DstExam;
+      chapterTitle: string;
+      subjectName: string;
+      format: DstFormat;
+    }[] = [];
     for (const ch of contentIndex.getChapters({ level: '4e' })) {
       const subName = contentIndex.getSubject(ch.subjectId)?.name ?? ch.subjectId;
       for (const dst of ch.dsts) {
-        out.push({ dst, chapterTitle: plainTitle(ch.title), subjectName: subName });
+        out.push({
+          dst,
+          chapterTitle: plainTitle(ch.title),
+          subjectName: subName,
+          format: getDstFormat(dst),
+        });
       }
     }
     return out;
   }, [contentIndex]);
+
+  const dstById = useMemo(() => {
+    const map = new Map<string, DstExam>();
+    for (const item of allDsts) {
+      map.set(item.dst.id, item.dst);
+    }
+    return map;
+  }, [allDsts]);
+
+  // Prototype-safe history map keyed by dstId (F15)
+  const historyByDst = useMemo(() => {
+    const map = new Map<string, DstHistoryEntry>();
+    for (const r of db.controleBlancResults ?? []) {
+      if (!r || typeof r.dstId !== 'string' || !r.dstId || !Number.isFinite(r.score20)) continue;
+      const prev = map.get(r.dstId);
+      if (!prev) {
+        map.set(r.dstId, { best: r.score20, count: 1, lastDate: r.date });
+      } else {
+        map.set(r.dstId, {
+          best: Math.max(prev.best, r.score20),
+          count: prev.count + 1,
+          lastDate: r.date > prev.lastDate ? r.date : prev.lastDate,
+        });
+      }
+    }
+    return map;
+  }, [db.controleBlancResults]);
 
   const subjectCounts = useMemo(() => {
     const counts = new Map<SubjectId, { name: string; count: number }>();
@@ -415,34 +497,124 @@ export const ControleBlancView: React.FC = () => {
     }));
   }, [allDsts]);
 
+  // Generator selectors data (F18): all 8 subjects and their 4e chapters (pure-4e first)
+  const subjectsList = useMemo(() => contentIndex.getSubjects(), [contentIndex]);
+  const chaptersBySubject = useMemo(() => {
+    const map = new Map<SubjectId, Chapter[]>();
+    for (const sub of subjectsList) {
+      const list = contentIndex
+        .getChapters({ subjectId: sub.id, level: '4e' })
+        .slice()
+        .sort((a, b) => Number(/_5e$/.test(a.id)) - Number(/_5e$/.test(b.id)));
+      map.set(sub.id, list);
+    }
+    return map;
+  }, [contentIndex, subjectsList]);
+
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [formatFilter, setFormatFilter] = useState<FormatFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // On-the-fly generator controls (F18)
+  const [genSubject, setGenSubject] = useState<SubjectId>(
+    () => subjectsList[0]?.id ?? 'maths',
+  );
+  const genSubjectChapters = useMemo(
+    () => chaptersBySubject.get(genSubject) ?? [],
+    [chaptersBySubject, genSubject],
+  );
+  const [genChapterId, setGenChapterId] = useState<string>('');
+  const resolvedGenChapterId = useMemo(() => {
+    if (genChapterId && genSubjectChapters.some((c) => c.id === genChapterId)) {
+      return genChapterId;
+    }
+    return genSubjectChapters[0]?.id ?? '';
+  }, [genChapterId, genSubjectChapters]);
+  const [genFormat, setGenFormat] = useState<DstFormat>('court');
+
+  // Saved drafts in localStorage (F14)
+  const [savedDrafts, setSavedDrafts] = useState<DstDraft[]>(() => listDstDrafts());
+  const refreshDrafts = useCallback(() => {
+    setSavedDrafts(listDstDrafts());
+  }, []);
+
+  const draftByDstId = useMemo(() => {
+    const map = new Map<string, DstDraft>();
+    for (const d of savedDrafts) {
+      map.set(d.dstId, d);
+    }
+    return map;
+  }, [savedDrafts]);
+
+  const generatedDrafts = useMemo(
+    () => savedDrafts.filter((d) => Boolean(d.generatedDst)),
+    [savedDrafts],
+  );
+
+  const statusCounts = useMemo(() => {
+    let done = 0;
+    for (const { dst } of allDsts) {
+      if (historyByDst.has(dst.id)) done += 1;
+    }
+    return {
+      all: allDsts.length,
+      done,
+      todo: allDsts.length - done,
+    };
+  }, [allDsts, historyByDst]);
 
   const filteredDsts = useMemo(() => {
     const qNorm = normalizeSearch(searchQuery);
-    return allDsts.filter(({ dst, chapterTitle, subjectName }) => {
+    return allDsts.filter(({ dst, chapterTitle, subjectName, format }) => {
       if (subjectFilter !== 'all' && dst.subjectId !== subjectFilter) return false;
+      const isDone = historyByDst.has(dst.id);
+      if (statusFilter === 'done' && !isDone) return false;
+      if (statusFilter === 'todo' && isDone) return false;
+      if (formatFilter !== 'all' && format !== formatFilter) return false;
       if (!qNorm) return true;
       const haystack = normalizeSearch(
         `${plainTitle(dst.title)} ${dst.desc || ''} ${chapterTitle} ${subjectName}`,
       );
       return haystack.includes(qNorm);
     });
-  }, [allDsts, subjectFilter, searchQuery]);
+  }, [allDsts, subjectFilter, statusFilter, formatFilter, searchQuery, historyByDst]);
 
   const attemptCounterRef = useRef(0);
+  const submittedAttemptIdRef = useRef<number | null>(null);
+  const submittedResultIdRef = useRef<string | null>(null);
+  const gradedEssayIndicesAtSubmitRef = useRef<Set<number>>(new Set());
   const [activeSession, setActiveSession] = useState<ActiveDstSession | null>(null);
   const [answers, setAnswers] = useState<Record<number, unknown>>({});
   const [essayRubricScores, setEssayRubricScores] = useState<
     Record<number, Record<number, number>>
   >({});
   const [result, setResult] = useState<DstGradeSummary | null>(null);
+  const [remediationSummary, setRemediationSummary] = useState<DstRemediationSummary | null>(null);
   const [rubricDirtyAfterSubmit, setRubricDirtyAfterSubmit] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
+
+  // Custom accessible confirmation modal (F14) — replaces window.confirm
+  const [confirmModalOpen, setConfirmModalOpen] = useState(false);
+  const confirmPanelRef = useRef<HTMLDivElement>(null);
+  const confirmCancelBtnRef = useRef<HTMLButtonElement>(null);
+  const { backdropProps: confirmBackdropProps } = useDialogA11y({
+    open: Boolean(confirmModalOpen && activeSession && !result),
+    onClose: () => setConfirmModalOpen(false),
+    panelRef: confirmPanelRef,
+    initialFocusRef: confirmCancelBtnRef,
+  });
 
   // Optional countdown timer
   const [timerEnabled, setTimerEnabled] = useState(false);
   const [timerRunning, setTimerRunning] = useState(false);
   const [remainingSec, setRemainingSec] = useState(0);
+  const remainingSecRef = useRef(0);
+  remainingSecRef.current = remainingSec;
+
+  // Sticky HUD measured height for desktop shared-figure offset (F13)
+  const stickyHudRef = useRef<HTMLDivElement>(null);
+  const [stickyHudHeight, setStickyHudHeight] = useState(112);
 
   // Per-question audio transcript & sticky-fig collapse states
   const [expandedTranscripts, setExpandedTranscripts] = useState<Record<number, boolean>>({});
@@ -452,14 +624,43 @@ export const ControleBlancView: React.FC = () => {
   const timerExpired = remainingSec <= 0;
 
   useEffect(() => {
+    if (timerRunning && timerExpired) {
+      setTimerRunning(false);
+    }
+  }, [timerRunning, timerExpired]);
+
+  useEffect(() => {
     if (!activeSession || !timerEnabled || !timerRunning || result || timerExpired) {
       return;
     }
     const id = window.setInterval(() => {
-      setRemainingSec((prev) => (prev <= 1 ? 0 : prev - 1));
+      setRemainingSec((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => window.clearInterval(id);
   }, [activeSession, timerEnabled, timerRunning, result, timerExpired]);
+
+  useEffect(() => {
+    if (!activeSession) return;
+    const hudEl = stickyHudRef.current;
+    if (!hudEl) return;
+    const update = () => {
+      const h = Math.round(hudEl.getBoundingClientRect().height);
+      if (h > 0) setStickyHudHeight(h);
+    };
+    update();
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(update);
+      ro.observe(hudEl);
+      return () => ro.disconnect();
+    }
+    return undefined;
+  }, [activeSession]);
 
   useEffect(() => {
     return () => {
@@ -521,43 +722,260 @@ export const ControleBlancView: React.FC = () => {
     return { s20, earned: roundedEarned, total: roundedTotal, details };
   };
 
-  const startDst = (dst: DstExam) => {
-    stopSpeech();
-    attemptCounterRef.current += 1;
-    const attemptSeed = `${dst.id}:${attemptCounterRef.current}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
-    const prepared = dst.questions.map((q, idx) =>
-      prepareQuestion(q, `${attemptSeed}:${idx}`),
+  const buildRemediationSummary = useCallback(
+    (
+      session: ActiveDstSession,
+      summary: DstGradeSummary,
+      ansMap: Record<number, unknown>,
+      rubricMap: Record<number, Record<number, number>>,
+    ): DstRemediationSummary => {
+      const outcomes: DstQuestionOutcome[] = session.questions.map((q, idx) => {
+        const det = summary.details[idx];
+        const fallbackNotion =
+          contentIndex.getChapter(q.chapterId || session.dst.chapterId)?.defaultNotion ?? '';
+        const notionId = q.notionId || fallbackNotion;
+        const notionNode = notionId ? contentIndex.getNotion(notionId) : null;
+        return {
+          notionId,
+          chapterId: notionNode?.chapterId || q.chapterId || session.dst.chapterId,
+          subjectId: notionNode?.subjectId || q.subjectId || session.dst.subjectId,
+          earned: det?.earned ?? 0,
+          maxPts: det?.maxPts ?? (q.points ?? 1),
+          status: det?.status ?? 'bad',
+          answered: isQuestionAnswered(q, ansMap[idx], rubricMap[idx]),
+        };
+      });
+      return computeDstRemediation(outcomes, {
+        resolveLabel: (id) => contentIndex.getNotion(id)?.label,
+      });
+    },
+    [contentIndex],
+  );
+
+  const startDst = useCallback(
+    (dst: DstExam, opts?: { fresh?: boolean; restoredDraft?: DstDraft }) => {
+      stopSpeech();
+      attemptCounterRef.current += 1;
+      submittedAttemptIdRef.current = null;
+      submittedResultIdRef.current = null;
+      gradedEssayIndicesAtSubmitRef.current = new Set();
+
+      let draftToRestore: DstDraft | null = null;
+      if (opts?.fresh) {
+        clearDstDraft(dst.id);
+      } else {
+        const candidate = opts?.restoredDraft ?? loadDstDraft(dst.id);
+        if (candidate && isDraftCompatible(candidate, dst)) {
+          draftToRestore = candidate;
+        }
+      }
+
+      const attemptSeed =
+        draftToRestore?.attemptSeed ??
+        `${dst.id}:${attemptCounterRef.current}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+      const prepared = dst.questions.map((q, idx) =>
+        prepareQuestion(q, `${attemptSeed}:${idx}`),
+      );
+
+      setActiveSession({
+        attemptId: attemptCounterRef.current,
+        attemptSeed,
+        dst,
+        questions: prepared,
+      });
+      setAnswers(draftToRestore ? { ...draftToRestore.answers } : {});
+      setEssayRubricScores(
+        draftToRestore ? { ...draftToRestore.essayRubricScores } : {},
+      );
+      setDraftRestored(Boolean(draftToRestore));
+      setResult(null);
+      setRemediationSummary(null);
+      setRubricDirtyAfterSubmit(false);
+      setConfirmModalOpen(false);
+      setTimerEnabled(Boolean(draftToRestore?.timerEnabled));
+      setTimerRunning(false);
+      setRemainingSec(
+        draftToRestore?.remainingSec !== undefined
+          ? draftToRestore.remainingSec
+          : Math.max(1, dst.minutes || 30) * 60,
+      );
+      setExpandedTranscripts({});
+      setAudioRates({});
+      setCollapsedStickyFigs({});
+      if (opts?.fresh) {
+        refreshDrafts();
+      }
+      scrollWindowToTop();
+    },
+    [refreshDrafts],
+  );
+
+  // Consume one-shot launch requests from ExplorerView (F16 / F18)
+  useEffect(() => {
+    if (!pendingControleBlanc) return;
+    const req = consumeControleBlancLaunch();
+    if (!req) return;
+    if (req.dstId) {
+      const targetDst = dstById.get(req.dstId);
+      if (targetDst) {
+        startDst(targetDst);
+      }
+    } else if (req.generateChapterId) {
+      const targetChapter = contentIndex.getChapter(req.generateChapterId);
+      if (targetChapter) {
+        const generated = generateOnTheFlyDst(targetChapter, {
+          format: req.generateFormat === 'bilan' ? 'bilan' : 'court',
+          index: contentIndex,
+        });
+        startDst(generated, { fresh: true });
+      }
+    }
+  }, [pendingControleBlanc, consumeControleBlancLaunch, dstById, contentIndex, startDst]);
+
+  const answeredFlags = useMemo(() => {
+    if (!activeSession) return [] as boolean[];
+    return activeSession.questions.map((q, idx) =>
+      isQuestionAnswered(q, answers[idx], essayRubricScores[idx]),
     );
-    setActiveSession({ attemptId: attemptCounterRef.current, dst, questions: prepared });
-    setAnswers({});
-    setEssayRubricScores({});
-    setResult(null);
-    setRubricDirtyAfterSubmit(false);
-    setTimerEnabled(false);
-    setTimerRunning(false);
-    setRemainingSec(Math.max(1, dst.minutes || 30) * 60);
-    setExpandedTranscripts({});
-    setAudioRates({});
-    setCollapsedStickyFigs({});
-    scrollWindowToTop();
+  }, [activeSession, answers, essayRubricScores]);
+
+  const answeredCount = useMemo(
+    () => answeredFlags.filter(Boolean).length,
+    [answeredFlags],
+  );
+
+  const unansweredCount = activeSession
+    ? activeSession.questions.length - answeredCount
+    : 0;
+
+  const buildActiveDraft = (
+    session: ActiveDstSession,
+    ansMap: Record<number, unknown>,
+    rubricMap: Record<number, Record<number, number>>,
+    count: number,
+    isTimerEnabled: boolean,
+    remSec: number,
+  ): DstDraft => ({
+    v: 1,
+    dstId: session.dst.id,
+    title: plainTitle(session.dst.title),
+    subjectId: session.dst.subjectId,
+    chapterId: session.dst.chapterId,
+    attemptSeed: session.attemptSeed,
+    questionIds: session.dst.questions.map((q) => String(q.id ?? '')),
+    answers: ansMap,
+    essayRubricScores: rubricMap,
+    answeredCount: count,
+    totalQuestions: session.questions.length,
+    remainingSec: remSec,
+    timerEnabled: isTimerEnabled,
+    savedAt: Date.now(),
+    generatedDst: session.dst.isGenerated ? session.dst : undefined,
+  });
+
+  const draftSnapshotRef = useRef({
+    activeSession,
+    answers,
+    essayRubricScores,
+    result,
+    timerEnabled,
+    answeredCount,
+  });
+  draftSnapshotRef.current = {
+    activeSession,
+    answers,
+    essayRubricScores,
+    result,
+    timerEnabled,
+    answeredCount,
   };
+
+  // Flush elapsed countdown timer to draft if user navigates away while a session is active
+  useEffect(() => {
+    return () => {
+      const snap = draftSnapshotRef.current;
+      if (
+        snap.activeSession &&
+        !snap.result &&
+        submittedAttemptIdRef.current !== snap.activeSession.attemptId &&
+        snap.answeredCount > 0
+      ) {
+        saveDstDraft(
+          buildActiveDraft(
+            snap.activeSession,
+            snap.answers,
+            snap.essayRubricScores,
+            snap.answeredCount,
+            snap.timerEnabled,
+            remainingSecRef.current,
+          ),
+        );
+      }
+    };
+  }, []);
 
   const exitDst = () => {
     stopSpeech();
+    if (
+      activeSession &&
+      !result &&
+      submittedAttemptIdRef.current !== activeSession.attemptId &&
+      answeredCount > 0
+    ) {
+      saveDstDraft(
+        buildActiveDraft(
+          activeSession,
+          answers,
+          essayRubricScores,
+          answeredCount,
+          timerEnabled,
+          remainingSecRef.current,
+        ),
+      );
+    }
+    submittedAttemptIdRef.current = null;
+    submittedResultIdRef.current = null;
+    gradedEssayIndicesAtSubmitRef.current = new Set();
+    setConfirmModalOpen(false);
     setActiveSession(null);
     setResult(null);
+    setRemediationSummary(null);
     setRubricDirtyAfterSubmit(false);
+    setDraftRestored(false);
     setTimerEnabled(false);
     setTimerRunning(false);
+    refreshDrafts();
     scrollWindowToTop();
   };
 
-  const unansweredCount = useMemo(() => {
-    if (!activeSession) return 0;
-    return activeSession.questions.filter(
-      (q, idx) => !isQuestionAnswered(q, answers[idx], essayRubricScores[idx]),
-    ).length;
-  }, [activeSession, answers, essayRubricScores]);
+  // Auto-save active draft to localStorage synchronously whenever answers or timer state change (F14)
+  useEffect(() => {
+    if (!activeSession || result) return;
+    if (answeredCount > 0) {
+      saveDstDraft(
+        buildActiveDraft(
+          activeSession,
+          answers,
+          essayRubricScores,
+          answeredCount,
+          timerEnabled,
+          remainingSecRef.current,
+        ),
+      );
+    } else {
+      clearDstDraft(activeSession.dst.id);
+      if (draftRestored) setDraftRestored(false);
+    }
+  }, [
+    activeSession,
+    answers,
+    essayRubricScores,
+    result,
+    timerEnabled,
+    timerRunning,
+    answeredCount,
+    draftRestored,
+  ]);
 
   const { groups: questionGroups, stickySourceIndices } = useMemo(() => {
     if (!activeSession) {
@@ -566,38 +984,66 @@ export const ControleBlancView: React.FC = () => {
     return computeQuestionGroups(activeSession.questions);
   }, [activeSession]);
 
-  const persistDstResult = (dst: DstExam, summary: DstGradeSummary) => {
-    recordControleBlanc({
-      dstId: dst.id,
-      chapterId: dst.chapterId,
-      subjectId: dst.subjectId,
-      title: plainTitle(dst.title),
-      date: isoToday(),
-      score20: summary.s20,
-      earned: summary.earned,
-      total: summary.total,
+  const persistDstResult = (
+    dst: DstExam,
+    summary: DstGradeSummary,
+    remediation?: DstRemediationSummary,
+    resultId?: string,
+  ) => {
+    recordControleBlanc(
+      {
+        id: resultId,
+        dstId: dst.id,
+        chapterId: dst.chapterId,
+        subjectId: dst.subjectId,
+        title: plainTitle(dst.title),
+        date: isoToday(),
+        score20: summary.s20,
+        earned: summary.earned,
+        total: summary.total,
+      },
+      remediation,
+    );
+  };
+
+  const executeSubmit = () => {
+    if (!activeSession || result || submittedAttemptIdRef.current === activeSession.attemptId) {
+      return;
+    }
+    submittedAttemptIdRef.current = activeSession.attemptId;
+    const resultId = `cb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    submittedResultIdRef.current = resultId;
+    stopSpeech();
+    setConfirmModalOpen(false);
+    setTimerRunning(false);
+    const summary = gradeAllQuestions(activeSession.questions, answers, essayRubricScores);
+    const gradedEssays = new Set<number>();
+    activeSession.questions.forEach((q, idx) => {
+      if (q.type === 'essay' && summary.details[idx]?.status !== 'pending') {
+        gradedEssays.add(idx);
+      }
     });
+    gradedEssayIndicesAtSubmitRef.current = gradedEssays;
+    const rem = buildRemediationSummary(activeSession, summary, answers, essayRubricScores);
+    clearDstDraft(activeSession.dst.id);
+    setDraftRestored(false);
+    refreshDrafts();
+    setResult(summary);
+    setRemediationSummary(rem);
+    setRubricDirtyAfterSubmit(false);
+    persistDstResult(activeSession.dst, summary, rem, resultId);
+    scrollWindowToTop();
   };
 
   const handleSubmit = () => {
-    if (!activeSession) return;
-
-    if (unansweredCount > 0 && typeof window !== 'undefined' && typeof window.confirm === 'function') {
-      const msg =
-        unansweredCount === 1
-          ? 'Il reste 1 question sans réponse. Veux-tu quand même corriger ton contrôle blanc maintenant ?'
-          : `Il reste ${unansweredCount} questions sans réponse. Veux-tu quand même corriger ton contrôle blanc maintenant ?`;
-      const confirmed = window.confirm(msg);
-      if (confirmed === false) return;
+    if (!activeSession || result || submittedAttemptIdRef.current === activeSession.attemptId) {
+      return;
     }
-
-    stopSpeech();
-    setTimerRunning(false);
-    const summary = gradeAllQuestions(activeSession.questions, answers, essayRubricScores);
-    setResult(summary);
-    setRubricDirtyAfterSubmit(false);
-    persistDstResult(activeSession.dst, summary);
-    scrollWindowToTop();
+    if (unansweredCount > 0) {
+      setConfirmModalOpen(true);
+      return;
+    }
+    executeSubmit();
   };
 
   const handleRubricScoreSelect = (qIdx: number, critIdx: number, score: number) => {
@@ -613,33 +1059,97 @@ export const ControleBlancView: React.FC = () => {
     if (result && activeSession) {
       const recomputed = gradeAllQuestions(activeSession.questions, answers, nextMap);
       setResult(recomputed);
+      setRemediationSummary(
+        buildRemediationSummary(activeSession, recomputed, answers, nextMap),
+      );
       setRubricDirtyAfterSubmit(true);
     }
   };
 
   const handleSaveUpdatedRubricScore = () => {
     if (!activeSession || !result) return;
-    persistDstResult(activeSession.dst, result);
+    const newlyGradedEssayOutcomes: DstQuestionOutcome[] = [];
+    activeSession.questions.forEach((q, idx) => {
+      if (q.type !== 'essay') return;
+      if (gradedEssayIndicesAtSubmitRef.current.has(idx)) return;
+      const det = result.details[idx];
+      if (!det || det.status === 'pending') return;
+      gradedEssayIndicesAtSubmitRef.current.add(idx);
+      const fallbackNotion =
+        contentIndex.getChapter(q.chapterId || activeSession.dst.chapterId)?.defaultNotion ?? '';
+      const notionId = q.notionId || fallbackNotion;
+      const notionNode = notionId ? contentIndex.getNotion(notionId) : null;
+      newlyGradedEssayOutcomes.push({
+        notionId,
+        chapterId: notionNode?.chapterId || q.chapterId || activeSession.dst.chapterId,
+        subjectId: notionNode?.subjectId || q.subjectId || activeSession.dst.subjectId,
+        earned: det.earned,
+        maxPts: det.maxPts,
+        status: det.status,
+        answered: isQuestionAnswered(q, answers[idx], essayRubricScores[idx]),
+      });
+    });
+    const essayRemDelta =
+      newlyGradedEssayOutcomes.length > 0
+        ? computeDstRemediation(newlyGradedEssayOutcomes, {
+            resolveLabel: (id) => contentIndex.getNotion(id)?.label,
+          })
+        : undefined;
+    persistDstResult(
+      activeSession.dst,
+      result,
+      essayRemDelta,
+      submittedResultIdRef.current ?? undefined,
+    );
     setRubricDirtyAfterSubmit(false);
   };
 
   const handleTimerToggle = () => {
     if (!activeSession || result) return;
+    const fullDuration = Math.max(1, activeSession.dst.minutes || 30) * 60;
     if (!timerEnabled) {
       setTimerEnabled(true);
-      setTimerRunning(true);
       if (remainingSec <= 0) {
-        setRemainingSec(Math.max(1, activeSession.dst.minutes || 30) * 60);
+        setRemainingSec(fullDuration);
       }
+      setTimerRunning(true);
+    } else if (remainingSec <= 0) {
+      setRemainingSec(fullDuration);
+      setTimerRunning(true);
     } else {
       setTimerRunning((prev) => !prev);
     }
   };
 
+  const jumpToQuestion = (idx: number) => {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById(`dst-q-${idx}`);
+    if (!el) return;
+    if (typeof el.scrollIntoView === 'function') {
+      try {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        el.scrollIntoView();
+      }
+    }
+  };
+
+  const handleGenerateCustomDst = () => {
+    if (!resolvedGenChapterId) return;
+    const ch = contentIndex.getChapter(resolvedGenChapterId);
+    if (!ch) return;
+    const generated = generateOnTheFlyDst(ch, {
+      format: genFormat,
+      index: contentIndex,
+    });
+    startDst(generated, { fresh: true });
+  };
+
   const renderQuestionCard = (q: NormalizedQuestion, idx: number, isStickyHost: boolean) => {
     const totalQ = activeSession?.questions.length ?? 0;
     const audioSpec = resolveAudioSpec(q);
-    const sourceInfo = q.type === 'essay' ? extractSourceLines(q.source) : null;
+    // F15: unlock q.source document box for ALL question types (not only essay)
+    const sourceInfo = extractSourceLines(q.source);
     const essayBounds = q.type === 'essay' ? resolveEssayBounds(q) : null;
     const essayText = q.type === 'essay' && typeof answers[idx] === 'string' ? answers[idx] : '';
     const essayWc = q.type === 'essay' ? countWords(essayText) : 0;
@@ -655,8 +1165,9 @@ export const ControleBlancView: React.FC = () => {
 
     return (
       <div
+        id={`dst-q-${idx}`}
         key={`${activeSession?.attemptId ?? 0}-${q.id || idx}`}
-        className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3 min-w-0"
+        className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3 min-w-0 scroll-mt-44"
       >
         <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--muted)] flex-wrap">
           <span>
@@ -1054,6 +1565,8 @@ export const ControleBlancView: React.FC = () => {
   };
 
   const activeDst = activeSession?.dst ?? null;
+  const totalActiveQ = activeSession?.questions.length ?? 0;
+  const progressPct = totalActiveQ > 0 ? Math.round((answeredCount / totalActiveQ) * 100) : 0;
 
   return (
     <div data-testid="controle-blanc-view" className="max-w-4xl mx-auto space-y-5 cap-fade-in">
@@ -1073,35 +1586,96 @@ export const ControleBlancView: React.FC = () => {
       </div>
 
       {activeSession && activeDst ? (
-        <section className="cap-card-elevated p-4 sm:p-6 space-y-5">
+        <section className="cap-card-elevated p-4 sm:p-6 space-y-5 min-w-0">
+          {/* Exam Title & Score Header */}
           <div className="flex items-start justify-between gap-3 flex-wrap">
-            <div className="min-w-0">
-              <h2 className="text-xl font-extrabold m-0">{plainTitle(activeDst.title)}</h2>
-              <p className="text-xs text-[var(--muted)] m-0 mt-0.5">
-                {activeSession.questions.length} question
-                {activeSession.questions.length > 1 ? 's' : ''} · ~{activeDst.minutes} min
+            <div className="min-w-0 space-y-1">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                  {getDstFormat(activeDst) === 'court' ? 'Format Court' : 'Format Bilan'}
+                </span>
+                {activeDst.isGenerated && (
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--indigo-soft)] text-[var(--indigo)]">
+                    ✨ Généré à la volée
+                  </span>
+                )}
+              </div>
+              <h2 className="text-xl font-extrabold m-0 break-words">
+                {plainTitle(activeDst.title)}
+              </h2>
+              <p className="text-xs text-[var(--muted)] m-0">
+                {totalActiveQ} question{totalActiveQ > 1 ? 's' : ''} · ~{activeDst.minutes} min
               </p>
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            {result && (
+              <div className="flex flex-col items-end gap-1">
+                <div
+                  data-testid="controle-blanc-score20"
+                  className="px-4 py-2 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-lg"
+                >
+                  {result.s20.toFixed(1)} / 20
+                </div>
+                <span className="text-xs text-[var(--muted)]">
+                  ({formatPts(result.earned)} / {formatPts(result.total)} pt
+                  {result.total > 1 ? 's' : ''})
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* F13 — Sticky Exam HUD (answered counter, live timer, progress bar, Q1..QN quick-jump nav) */}
+          <div
+            ref={stickyHudRef}
+            data-testid="controle-blanc-sticky-hud"
+            style={{ top: `${TOPBAR_OFFSET_PX}px` }}
+            className="sticky z-20 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md shadow-sm p-3 space-y-2.5 min-w-0"
+          >
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <span
+                  data-testid="controle-blanc-answered-count"
+                  className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--border)]"
+                >
+                  {answeredCount} / {totalActiveQ} répondue{answeredCount > 1 ? 's' : ''}
+                </span>
+                {draftRestored && !result && (
+                  <span
+                    data-testid="controle-blanc-draft-badge"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)] border border-[var(--amber)]/35"
+                  >
+                    <span>💾 Brouillon restauré</span>
+                    <button
+                      type="button"
+                      onClick={() => startDst(activeDst, { fresh: true })}
+                      className="underline font-extrabold bg-transparent border-0 p-0 text-[var(--amber)] cursor-pointer text-[11px]"
+                    >
+                      Repartir à zéro
+                    </button>
+                  </span>
+                )}
+              </div>
+
               {!result && (
-                <>
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <button
                     type="button"
                     data-testid="controle-blanc-timer-toggle"
                     onClick={handleTimerToggle}
-                    className="cap-btn-soft px-3 py-1.5 text-xs"
+                    className="cap-btn-soft px-3 py-1 text-xs"
                   >
                     {!timerEnabled
                       ? `⏱ Chrono (${activeDst.minutes} min)`
-                      : timerRunning
-                        ? '⏸ Pause'
-                        : '▶ Reprendre'}
+                      : remainingSec <= 0
+                        ? '↺ Relancer'
+                        : timerRunning
+                          ? '⏸ Pause'
+                          : '▶ Reprendre'}
                   </button>
                   {timerEnabled && (
                     <span
                       data-testid="controle-blanc-timer-display"
-                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
+                      className={`px-2.5 py-1 rounded-xl text-xs font-extrabold border ${
                         remainingSec === 0
                           ? 'bg-[var(--rose-soft)] text-[var(--rose)] border-[var(--rose)]/40'
                           : 'bg-[var(--surface-2)] text-[var(--ink)] border-[var(--border)]'
@@ -1110,23 +1684,58 @@ export const ControleBlancView: React.FC = () => {
                       {remainingSec === 0 ? 'Temps écoulé' : formatTimerMmSs(remainingSec)}
                     </span>
                   )}
-                </>
-              )}
-
-              {result && (
-                <div className="flex flex-col items-end gap-1">
-                  <div
-                    data-testid="controle-blanc-score20"
-                    className="px-4 py-2 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] font-extrabold text-lg"
-                  >
-                    {result.s20.toFixed(1)} / 20
-                  </div>
-                  <span className="text-xs text-[var(--muted)]">
-                    ({formatPts(result.earned)} / {formatPts(result.total)} pt
-                    {result.total > 1 ? 's' : ''})
-                  </span>
                 </div>
               )}
+            </div>
+
+            <div
+              role="progressbar"
+              aria-label="Progression du contrôle blanc"
+              aria-valuenow={answeredCount}
+              aria-valuemin={0}
+              aria-valuemax={totalActiveQ}
+              className="h-1.5 w-full rounded-full bg-[var(--surface-3)] overflow-hidden"
+            >
+              <div
+                className="h-full rounded-full bg-[var(--accent)] transition-all duration-200"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div
+              data-testid="controle-blanc-qnav-grid"
+              aria-label="Navigation rapide entre les questions"
+              className="flex flex-wrap gap-1.5"
+            >
+              {activeSession.questions.map((_q, idx) => {
+                const answered = answeredFlags[idx] ?? false;
+                const qDet = result?.details[idx];
+                const stateClasses = qDet
+                  ? qDet.status === 'good'
+                    ? 'bg-[var(--emerald)] text-white border-[var(--emerald)]'
+                    : qDet.status === 'part'
+                      ? 'bg-[var(--amber)] text-white border-[var(--amber)]'
+                      : qDet.status === 'pending'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                        : 'bg-[var(--rose)] text-white border-[var(--rose)]'
+                  : answered
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]';
+
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    data-testid={`controle-blanc-qnav-item-${idx}`}
+                    data-answered={answered ? 'true' : 'false'}
+                    aria-label={`Question ${idx + 1} (${answered ? 'répondue' : 'non répondue'})`}
+                    onClick={() => jumpToQuestion(idx)}
+                    className={`min-w-7 h-7 px-1.5 rounded-lg border text-[11px] font-extrabold cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${stateClasses}`}
+                  >
+                    Q{idx + 1}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1142,6 +1751,85 @@ export const ControleBlancView: React.FC = () => {
               >
                 Enregistrer ma note actualisée
               </button>
+            </div>
+          )}
+
+          {/* F17 — Post-DST Per-Notion Recap & Targeted Remediation Loop */}
+          {result && remediationSummary && remediationSummary.entries.length > 0 && (
+            <div
+              data-testid="controle-blanc-notion-recap"
+              className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] p-4 space-y-3"
+            >
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-extrabold m-0 text-[var(--ink)]">
+                    Bilan par notion
+                  </h3>
+                  <p className="text-xs text-[var(--muted)] m-0 mt-0.5">
+                    {remediationSummary.failedNotionIds.length > 0
+                      ? 'Les notions fragiles ou à revoir ont été injectées automatiquement dans tes révisions FSRS.'
+                      : 'Bravo ! Toutes les notions évaluées sur ce sujet sont solides.'}
+                  </p>
+                </div>
+                {remediationSummary.failedNotionIds.length > 0 && (
+                  <button
+                    type="button"
+                    data-testid="controle-blanc-remediate-btn"
+                    onClick={() =>
+                      launchDailySession({
+                        scopeNotionIds: pickRemediationNotionIds(remediationSummary),
+                        scopeChapterId: activeDst.chapterId,
+                        mode: 'remediation',
+                      })
+                    }
+                    className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
+                  >
+                    🎯 Réviser mes erreurs (mini-séance ciblée) →
+                  </button>
+                )}
+              </div>
+
+              <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {remediationSummary.entries.map((entry) => {
+                  const statusMeta =
+                    entry.status === 'acquis'
+                      ? {
+                          label: 'Acquis',
+                          cls: 'bg-[var(--emerald-soft)] text-[var(--emerald)]',
+                        }
+                      : entry.status === 'fragile'
+                        ? {
+                            label: 'Fragile',
+                            cls: 'bg-[var(--amber-soft)] text-[var(--amber)]',
+                          }
+                        : {
+                            label: 'À revoir',
+                            cls: 'bg-[var(--rose-soft)] text-[var(--rose)]',
+                          };
+                  return (
+                    <li
+                      key={entry.notionId}
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 flex items-center justify-between gap-2 min-w-0"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold text-[var(--ink)] break-words">
+                          {entry.label}
+                        </div>
+                        <div className="text-[11px] text-[var(--muted)]">
+                          {formatPts(entry.earned)} / {formatPts(entry.total)} pt
+                          {entry.total > 1 ? 's' : ''} · {entry.correctCount}/{entry.questionCount}{' '}
+                          réussie{entry.correctCount > 1 ? 's' : ''}
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${statusMeta.cls}`}
+                      >
+                        {statusMeta.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           )}
 
@@ -1166,7 +1854,8 @@ export const ControleBlancView: React.FC = () => {
                   {stickyFig && (
                     <div
                       data-testid="dst-sticky-fig"
-                      className="sticky top-2 z-10 rounded-2xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 backdrop-blur-sm shadow-sm p-3 space-y-2 max-w-full overflow-x-auto"
+                      style={{ top: `${TOPBAR_OFFSET_PX + stickyHudHeight + 8}px` }}
+                      className="sm:sticky z-10 rounded-2xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 backdrop-blur-sm shadow-sm p-3 space-y-2 max-w-full overflow-x-auto"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className="text-xs font-bold text-[var(--accent)]">
@@ -1242,7 +1931,7 @@ export const ControleBlancView: React.FC = () => {
               )}
               <button
                 type="button"
-                onClick={() => startDst(activeDst)}
+                onClick={() => startDst(activeDst, { fresh: true })}
                 className="cap-btn-soft px-4 py-2 text-sm"
               >
                 Recommencer
@@ -1259,6 +1948,152 @@ export const ControleBlancView: React.FC = () => {
         </section>
       ) : (
         <div className="space-y-4">
+          {/* F14 — Saved drafts banner for generated DSTs (survives reload) */}
+          {generatedDrafts.length > 0 && (
+            <section
+              aria-label="Brouillons de contrôles blancs générés"
+              className="rounded-2xl border border-[var(--amber)]/40 bg-[var(--amber-soft)]/50 p-4 space-y-2.5"
+            >
+              <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--amber)]">
+                💾 Brouillon{generatedDrafts.length > 1 ? 's' : ''} de contrôle généré en cours
+              </div>
+              <div className="space-y-2">
+                {generatedDrafts.map((draft) => (
+                  <div
+                    key={draft.dstId}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 flex items-center justify-between gap-3 flex-wrap"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[var(--ink)] break-words">
+                        {draft.title}
+                      </div>
+                      <div className="text-xs text-[var(--muted)]">
+                        {draft.answeredCount} / {draft.totalQuestions} répondue
+                        {draft.answeredCount > 1 ? 's' : ''}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          draft.generatedDst &&
+                          startDst(draft.generatedDst, { restoredDraft: draft })
+                        }
+                        className="cap-btn-primary px-3.5 py-1.5 text-xs"
+                      >
+                        Reprendre le brouillon →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearDstDraft(draft.dstId);
+                          refreshDrafts();
+                        }}
+                        className="cap-btn-soft px-3 py-1.5 text-xs"
+                      >
+                        Supprimer
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* F18 — On-the-fly Chapter Contrôle Blanc Generator Card */}
+          <section
+            data-testid="controle-blanc-generator-card"
+            className="cap-card p-4 sm:p-5 space-y-3 border-[var(--accent)]/35 bg-[var(--surface)]"
+          >
+            <div className="space-y-0.5">
+              <h2 className="text-base font-extrabold m-0 text-[var(--ink)]">
+                ✨ Générer un contrôle blanc sur mesure
+              </h2>
+              <p className="text-xs text-[var(--muted)] m-0">
+                Compose un sujet inédit noté sur 20 à partir de n&apos;importe quel chapitre de 4e.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label className="space-y-1 text-xs font-bold text-[var(--ink-soft)] min-w-0">
+                <span className="block">Matière</span>
+                <select
+                  aria-label="Matière du contrôle blanc généré"
+                  value={genSubject}
+                  onChange={(e) => {
+                    const nextSub = e.target.value as SubjectId;
+                    setGenSubject(nextSub);
+                    const firstCh = chaptersBySubject.get(nextSub)?.[0]?.id ?? '';
+                    setGenChapterId(firstCh);
+                  }}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--ink)] px-3 py-2 text-xs sm:text-sm font-semibold"
+                >
+                  {subjectsList.map((sub) => (
+                    <option key={sub.id} value={sub.id}>
+                      {sub.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="space-y-1 text-xs font-bold text-[var(--ink-soft)] min-w-0">
+                <span className="block">Chapitre</span>
+                <select
+                  aria-label="Chapitre du contrôle blanc généré"
+                  value={resolvedGenChapterId}
+                  onChange={(e) => setGenChapterId(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--ink)] px-3 py-2 text-xs sm:text-sm font-semibold"
+                >
+                  {genSubjectChapters.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      {plainTitle(ch.title)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 flex-wrap pt-1">
+              <div
+                role="group"
+                aria-label="Format du contrôle blanc généré"
+                className="flex flex-wrap gap-1.5"
+              >
+                {(['court', 'bilan'] as const).map((fmt) => {
+                  const spec = GENERATED_DST_FORMATS[fmt];
+                  const active = genFormat === fmt;
+                  return (
+                    <button
+                      key={fmt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setGenFormat(fmt)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        active
+                          ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                          : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                      }`}
+                    >
+                      {spec.label} ({spec.minQ}–{spec.maxQ} Q · {spec.minMinutes}–
+                      {spec.maxMinutes} min)
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                data-testid="controle-blanc-generate-btn"
+                disabled={!resolvedGenChapterId}
+                onClick={handleGenerateCustomDst}
+                className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
+              >
+                Générer et démarrer →
+              </button>
+            </div>
+          </section>
+
+          {/* F15 — Catalog Subject, Status, Format & Search Filters */}
           <div className="space-y-3">
             <div className="flex flex-wrap gap-2">
               <button
@@ -1266,7 +2101,7 @@ export const ControleBlancView: React.FC = () => {
                 data-testid="controle-blanc-filter-all"
                 aria-pressed={subjectFilter === 'all'}
                 onClick={() => setSubjectFilter('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   subjectFilter === 'all'
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
                     : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
@@ -1281,7 +2116,7 @@ export const ControleBlancView: React.FC = () => {
                   data-testid={`controle-blanc-filter-${sub.id}`}
                   aria-pressed={subjectFilter === sub.id}
                   onClick={() => setSubjectFilter(sub.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     subjectFilter === sub.id
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
                       : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
@@ -1290,6 +2125,72 @@ export const ControleBlancView: React.FC = () => {
                   {sub.name} ({sub.count})
                 </button>
               ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div
+                role="group"
+                aria-label="Filtrer par statut"
+                className="flex flex-wrap gap-1.5"
+              >
+                {(
+                  [
+                    { id: 'all', label: `Tous (${statusCounts.all})` },
+                    { id: 'todo', label: `À faire (${statusCounts.todo})` },
+                    { id: 'done', label: `Déjà faits (${statusCounts.done})` },
+                  ] as const
+                ).map((item) => {
+                  const active = statusFilter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-testid={`controle-blanc-status-${item.id}`}
+                      aria-pressed={active}
+                      onClick={() => setStatusFilter(item.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        active
+                          ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
+                          : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filtrer par format"
+                className="flex flex-wrap gap-1.5"
+              >
+                {(
+                  [
+                    { id: 'all', label: 'Tous formats' },
+                    { id: 'court', label: 'Court (15–20 min)' },
+                    { id: 'bilan', label: 'Bilan (40–55 min)' },
+                  ] as const
+                ).map((item) => {
+                  const active = formatFilter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-testid={`controle-blanc-format-${item.id}`}
+                      aria-pressed={active}
+                      onClick={() => setFormatFilter(item.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-bold border cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        active
+                          ? 'bg-[var(--indigo)] text-white border-[var(--indigo)]'
+                          : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <input
@@ -1304,35 +2205,78 @@ export const ControleBlancView: React.FC = () => {
 
           {filteredDsts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {filteredDsts.map(({ dst, chapterTitle, subjectName }) => (
-                <article
-                  key={dst.id}
-                  data-testid="controle-blanc-card"
-                  data-dst-id={dst.id}
-                  className="cap-card p-4 flex flex-col justify-between gap-3"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-[var(--accent)]">{subjectName}</span>
-                      <span className="text-[var(--muted)]">
-                        {dst.questions.length} question{dst.questions.length > 1 ? 's' : ''} · ~
-                        {dst.minutes} min
-                      </span>
-                    </div>
-                    <h2 className="text-sm font-extrabold m-0">{plainTitle(dst.title)}</h2>
-                    <p className="text-xs text-[var(--muted)] m-0">{chapterTitle}</p>
-                  </div>
-
-                  <button
-                    type="button"
-                    data-testid="controle-blanc-start-btn"
-                    onClick={() => startDst(dst)}
-                    className="cap-btn-soft px-4 py-2 text-xs self-start"
+              {filteredDsts.map(({ dst, chapterTitle, subjectName, format }) => {
+                const hist = historyByDst.get(dst.id);
+                const draft = draftByDstId.get(dst.id);
+                return (
+                  <article
+                    key={dst.id}
+                    data-testid="controle-blanc-card"
+                    data-dst-id={dst.id}
+                    className="cap-card p-4 flex flex-col justify-between gap-3 min-w-0"
                   >
-                    Démarrer ce contrôle blanc →
-                  </button>
-                </article>
-              ))}
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex items-center justify-between gap-2 text-xs flex-wrap">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-bold text-[var(--accent)]">{subjectName}</span>
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
+                            {format === 'court' ? 'Court' : 'Bilan'}
+                          </span>
+                        </div>
+                        <span className="text-[var(--muted)]">
+                          {dst.questions.length} question{dst.questions.length > 1 ? 's' : ''} · ~
+                          {dst.minutes} min
+                        </span>
+                      </div>
+                      <h2 className="text-sm font-extrabold m-0 break-words">
+                        {plainTitle(dst.title)}
+                      </h2>
+                      <p className="text-xs text-[var(--muted)] m-0">{chapterTitle}</p>
+
+                      {(hist || draft) && (
+                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                          {hist && (
+                            <span
+                              data-testid="controle-blanc-history-badge"
+                              className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                            >
+                              ✓ Fait · Meilleure note {hist.best.toFixed(1).replace('.', ',')}/20
+                            </span>
+                          )}
+                          {draft && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--amber-soft)] text-[var(--amber)]">
+                              💾 Brouillon en cours ({draft.answeredCount}/{draft.totalQuestions})
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        data-testid="controle-blanc-start-btn"
+                        onClick={() => startDst(dst)}
+                        className="cap-btn-soft px-4 py-2 text-xs self-start"
+                      >
+                        {draft ? 'Reprendre le brouillon →' : 'Démarrer ce contrôle blanc →'}
+                      </button>
+                      {draft && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            clearDstDraft(dst.id);
+                            refreshDrafts();
+                          }}
+                          className="text-xs font-semibold text-[var(--muted)] hover:text-[var(--rose)] bg-transparent border-0 p-1 cursor-pointer"
+                        >
+                          Effacer le brouillon
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="cap-card p-6 text-center space-y-3">
@@ -1343,6 +2287,8 @@ export const ControleBlancView: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setSubjectFilter('all');
+                  setStatusFilter('all');
+                  setFormatFilter('all');
                   setSearchQuery('');
                 }}
                 className="cap-btn-soft px-4 py-2 text-xs"
@@ -1351,6 +2297,55 @@ export const ControleBlancView: React.FC = () => {
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* F14 — Accessible In-DOM Confirmation Modal (ZERO window.confirm) */}
+      {confirmModalOpen && activeSession && !result && (
+        <div
+          data-testid="controle-blanc-confirm-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cb-confirm-modal-title"
+          {...confirmBackdropProps}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+        >
+          <div
+            ref={confirmPanelRef}
+            tabIndex={-1}
+            className="cap-card-elevated w-full max-w-md p-5 sm:p-6 space-y-4 outline-none"
+          >
+            <div className="space-y-1.5">
+              <h2 id="cb-confirm-modal-title" className="text-lg font-extrabold m-0 text-[var(--ink)]">
+                Questions sans réponse
+              </h2>
+              <p className="text-sm text-[var(--ink-soft)] m-0">
+                {unansweredCount === 1
+                  ? 'Il reste 1 question sans réponse.'
+                  : `Il reste ${unansweredCount} questions sans réponse sur ${totalActiveQ}.`}{' '}
+                Veux-tu revenir compléter ta copie ou corriger ton contrôle blanc maintenant ?
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 flex-wrap pt-1">
+              <button
+                ref={confirmCancelBtnRef}
+                type="button"
+                onClick={() => setConfirmModalOpen(false)}
+                className="cap-btn-soft px-4 py-2 text-xs sm:text-sm"
+              >
+                Continuer mon contrôle
+              </button>
+              <button
+                type="button"
+                data-testid="controle-blanc-confirm-submit"
+                onClick={executeSubmit}
+                className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
+              >
+                Corriger quand même
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

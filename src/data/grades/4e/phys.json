@@ -470,7 +470,11 @@
             "La décantation",
             "L’agitation"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "L'eau salée est un mélange homogène : le sel dissous traverse les filtres et ne se dépose pas par gravité.",
+            "Cherche la technique thermique qui sépare l'eau du sel en la vaporisant puis en liquéfiant la vapeur dans un réfrigérant."
+          ]
         },
         {
           "id": "p_5e:q5",
@@ -501,7 +505,11 @@
             "Le gaz se dilate",
             "Le plastique fond"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Lors d'un changement d'état, le nombre de molécules d'eau ne change pas : la masse reste donc strictement constante.",
+            "Compare l'organisation spatiale des molécules dans la glace et dans l'eau liquide pour comprendre ce qui exerce la pression."
+          ]
         },
         {
           "id": "p_5e:q7",
@@ -1470,7 +1478,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Rappelle-toi comment se branche normalement un ampèremètre (en série) et quelle est sa résistance interne (quasi nulle).",
+            "Réfléchis au trajet choisi par le courant si l'on place un dipôle équivalent à un simple fil en dérivation aux bornes d'une lampe."
+          ]
         },
         {
           "id": "p_int:q9",
@@ -1533,7 +1545,11 @@
           "subjectId": "phys",
           "unit": "A",
           "tag": "mes",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "L'unité du nombre affiché sur l'écran du multimètre est toujours celle du calibre sélectionné (ici des milliampères).",
+            "Convertis 125,4 mA en ampères en divisant par 1 000 (car 1 A = 1 000 mA)."
+          ]
         },
         {
           "id": "p_int:q13",
@@ -1547,7 +1563,11 @@
           "subjectId": "phys",
           "unit": "A",
           "tag": "deriv",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Identifie le type de circuit (en dérivation) pour choisir entre loi d'unicité et loi d'additivité des intensités.",
+            "Applique la loi d'additivité dans un circuit en dérivation (I = I₁ + I₂ + I₃), puis isole I₃ par soustraction."
+          ]
         },
         {
           "id": "p_int:q14",
@@ -1595,7 +1615,7 @@
                 "Un ohmmètre",
                 "Un électromètre"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q1",
@@ -1614,7 +1634,7 @@
                 "L’ampère (A)",
                 "Le joule (J)"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q2",
@@ -1633,7 +1653,7 @@
                 "A = 62,5 I",
                 "mA = 62,5 I"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q3",
@@ -1652,7 +1672,7 @@
                 "Directement aux bornes de la pile",
                 "Peu importe"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q4",
@@ -1669,7 +1689,7 @@
                 "Vrai",
                 "Faux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q5",
@@ -1688,7 +1708,7 @@
                 "égale à la différence des intensités des branches dérivées",
                 "toujours nulle"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q6",
@@ -1707,7 +1727,7 @@
                 "La borne + du générateur uniquement",
                 "Un dipôle mal branché"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q7",
@@ -1726,7 +1746,7 @@
                 "aucun dipôle",
                 "obligatoirement un ampèremètre"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q8",
@@ -1809,7 +1829,7 @@
                   ]
                 }
               },
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "p_int:d0:q9",
@@ -1829,7 +1849,7 @@
                 "V",
                 "N’importe laquelle"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q10",
@@ -1867,7 +1887,7 @@
                 "les bornes A et COM sont inversées",
                 "la pile est usée"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q12",
@@ -1886,7 +1906,7 @@
                 "La lampe est grillée",
                 "Le calibre est trop petit"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q13",
@@ -1905,7 +1925,7 @@
                 "200 mA",
                 "10 A"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q14",
@@ -2007,7 +2027,7 @@
               "unit": "A",
               "section": "Partie 3 — Unités et ordres de grandeur",
               "tag": "conv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q16",
@@ -2021,7 +2041,7 @@
               "subjectId": "phys",
               "unit": "mA",
               "tag": "conv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q17",
@@ -2035,7 +2055,7 @@
               "subjectId": "phys",
               "unit": "A",
               "tag": "conv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q18",
@@ -2054,7 +2074,7 @@
                 "Environ 200 A",
                 "Environ 20 kA"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q19",
@@ -2107,7 +2127,7 @@
                 "diminue",
                 "reste la même"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q21",
@@ -2173,7 +2193,7 @@
                 "Les deux lampes brillent de la même façon",
                 "Aucune lampe ne brille"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q22",
@@ -2212,7 +2232,7 @@
               },
               "unit": "mA",
               "tag": "deriv",
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "p_int:d0:q23",
@@ -2226,7 +2246,7 @@
               "subjectId": "phys",
               "unit": "A",
               "tag": "deriv",
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "p_int:d0:q24",
@@ -2263,7 +2283,7 @@
                 "3",
                 "4"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q25",
@@ -2281,7 +2301,7 @@
                 "diminue",
                 "reste la même"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q26",
@@ -2302,7 +2322,7 @@
                 "L’intensité mesurée quand la lampe est grillée",
                 "L’intensité dans les fils de connexion"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q27",
@@ -2322,7 +2342,7 @@
                 "200 mA",
                 "115 mA"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q28",
@@ -2341,7 +2361,7 @@
                 "Normalement",
                 "Très fort, elle risque de griller"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d0:q29",
@@ -2361,7 +2381,8 @@
               ],
               "points": 1
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "p_int:dst1",
@@ -2395,7 +2416,7 @@
                 "Une batterie d’accumulateurs",
                 "Une diode électroluminescente"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q1",
@@ -2505,7 +2526,7 @@
                 "Circuit C",
                 "Circuit D"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q2",
@@ -2523,7 +2544,7 @@
                 "fermé: le courant circule",
                 "en court-circuit"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q3",
@@ -2632,7 +2653,7 @@
                 "Circuit B",
                 "Circuit C"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q4",
@@ -2675,7 +2696,7 @@
                 "La lampe L2",
                 "Aucun"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q5",
@@ -2694,7 +2715,7 @@
                 "Le courant s’arrête",
                 "Il n’est pas dangereux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q6",
@@ -2754,7 +2775,7 @@
                 "Conducteur",
                 "Isolant"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d1:q7",
@@ -2771,7 +2792,7 @@
                 "Vrai",
                 "Faux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q8",
@@ -2820,7 +2841,7 @@
                 "électrique → mécanique (+ thermique)",
                 "électrique → chimique"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d1:q9",
@@ -2838,7 +2859,7 @@
                 "reçoit de l’énergie électrique des récepteurs",
                 "sert seulement à fermer le circuit"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q10",
@@ -2904,7 +2925,7 @@
                 "Les deux",
                 "Aucun"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q11",
@@ -2922,7 +2943,7 @@
                 "très grande",
                 "la même qu’avec une diode passante"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q12",
@@ -2989,7 +3010,7 @@
                 "Les deux",
                 "Aucun"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q13",
@@ -3026,7 +3047,7 @@
                 "En dérivation",
                 "Ni l’un ni l’autre"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q14",
@@ -3046,7 +3067,7 @@
                 "en série, le courant entrant par COM",
                 "à la place du moteur"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q15",
@@ -3115,7 +3136,7 @@
                 "Les bornes sont inversées",
                 "L’ampèremètre est en panne"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q18",
@@ -3134,7 +3155,7 @@
                 "Borne mA, calibre 20 mA",
                 "Borne COM uniquement"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q19",
@@ -3153,7 +3174,7 @@
                 "200 mA",
                 "10 A"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q20",
@@ -3181,7 +3202,7 @@
               "subjectId": "phys",
               "unit": "A",
               "tag": "conv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q22",
@@ -3223,7 +3244,7 @@
                 "Environ 10 A",
                 "Plusieurs centaines d’ampères"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d1:q23",
@@ -3259,7 +3280,7 @@
               "unit": "A",
               "section": "Partie 3 — Les lois de l’intensité",
               "tag": "serie",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q24",
@@ -3303,7 +3324,7 @@
               },
               "unit": "A",
               "tag": "deriv",
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d1:q25",
@@ -3317,7 +3338,7 @@
               "subjectId": "phys",
               "unit": "mA",
               "tag": "deriv",
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d1:q26",
@@ -3377,7 +3398,7 @@
                 "Circuit B",
                 "Elles brillent pareil dans les deux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q27",
@@ -3408,7 +3429,7 @@
                 "Vrai",
                 "Faux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d1:q29",
@@ -3429,7 +3450,8 @@
               ],
               "points": 1
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "p_int:dst2",
@@ -3457,7 +3479,7 @@
                 "Le moteur consomme 1 watt",
                 "Le moteur doit être mesuré avec le calibre 1 A"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q1",
@@ -3476,7 +3498,7 @@
                 "0,1 A",
                 "1 000 A"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q2",
@@ -3490,7 +3512,7 @@
               "subjectId": "phys",
               "unit": "A",
               "tag": "conv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q3",
@@ -3509,7 +3531,7 @@
                 "Brancher l’ampèremètre aux bornes de la pile, puis lire la valeur",
                 "Choisir le calibre 2 mA, puis brancher en série"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q4",
@@ -3527,7 +3549,7 @@
                 "200 mA: il est plus grand donc plus précis",
                 "Les deux donnent exactement la même précision"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q5",
@@ -3570,7 +3592,7 @@
                 "La lampe brille plus fort",
                 "Rien: un ampèremètre peut se brancher n’importe où"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q6",
@@ -3589,7 +3611,7 @@
                 "Dans la branche contenant L1",
                 "Aux bornes de L2"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q7",
@@ -3608,7 +3630,7 @@
                 "Dans la branche de L2",
                 "Aux bornes du générateur"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q8",
@@ -3645,7 +3667,7 @@
               },
               "unit": "A",
               "tag": "deriv",
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d2:q9",
@@ -3664,7 +3686,7 @@
                 "L’intensité ne change pas",
                 "Les fils s’usent plus vite"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q10",
@@ -3683,7 +3705,7 @@
                 "Un seul interrupteur suffit pour tout éteindre",
                 "L’intensité est la même dans tous les appareils"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q11",
@@ -3699,7 +3721,7 @@
               "context": "Sur une multiprise, les appareils sont branchés <b>en dérivation</b>. On y branche une bouilloire (9 A), un grille-pain (4 A) et une lampe (0,2 A).",
               "section": "Partie 2 — Problème: la multiprise",
               "tag": "deriv",
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d2:q12",
@@ -3718,7 +3740,7 @@
                 "Oui, car chaque appareil a sa propre branche",
                 "Oui, car l’intensité est la même partout"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q13",
@@ -3737,7 +3759,7 @@
                 "augmente",
                 "reste égale à 13,2 A"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q14",
@@ -3773,7 +3795,7 @@
                 "Vrai",
                 "Faux"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q16",
@@ -3788,7 +3810,7 @@
               "unit": "A",
               "context": "Un circuit en série comporte une pile, une lampe L1 (intensité nominale 0,3 A) et une lampe L2. L’ampèremètre, placé entre la pile et L1, indique <b>120 mA</b>.",
               "tag": "serie",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q17",
@@ -3825,7 +3847,7 @@
                 "L’hypothèse est validée",
                 "On ne peut rien conclure"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q19",
@@ -3868,7 +3890,7 @@
                 "L1 brille plus fort",
                 "Rien ne change"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q20",
@@ -3906,7 +3928,7 @@
                 "L2 s’éteint et l’intensité augmente",
                 "Rien ne change pour l’intensité principale"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q22",
@@ -3920,7 +3942,7 @@
               "subjectId": "phys",
               "unit": "mA",
               "tag": "deriv",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q23",
@@ -3975,7 +3997,7 @@
                 "4",
                 "1"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q25",
@@ -4012,7 +4034,7 @@
                 "le générateur",
                 "des fils sans dipôle"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "p_int:d2:q27",
@@ -4057,7 +4079,7 @@
                 "5 000 mA",
                 "0,5 mA"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_int:d2:q28",
@@ -4118,9 +4140,10 @@
               "unit": "A",
               "context": "L’ampèremètre A de la branche principale indique 1,2 A. Le moteur est traversé par un courant de 0,5 A. Les lampes L1 et L2 sont identiques.",
               "tag": "deriv",
-              "points": 2
+              "points": 1
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "p_int:dst3",
@@ -4128,7 +4151,7 @@
           "subjectId": "phys",
           "title": "DST blanc n°4 — Express et situations de la vie courante",
           "desc": "Format court: multiprise, chargeurs, guirlande, voiture. Tout le chapitre en 30 minutes.",
-          "minutes": 30,
+          "minutes": 20,
           "questions": [
             {
               "id": "p_int:d3:q0",
@@ -4143,7 +4166,7 @@
               "unit": "mA",
               "section": "Partie 1 — Les bases",
               "tag": "conv",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q1",
@@ -4157,7 +4180,7 @@
               "subjectId": "phys",
               "unit": "A",
               "tag": "conv",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q2",
@@ -4176,7 +4199,7 @@
                 "10 A",
                 "2 mA"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q3",
@@ -4193,7 +4216,7 @@
                 "Vrai",
                 "Faux"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q4",
@@ -4229,7 +4252,7 @@
                 "L’intensité totale augmente",
                 "Rien ne change pour l’intensité totale"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q6",
@@ -4248,7 +4271,7 @@
                 "La pile était usée",
                 "Le courant était trop faible"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q7",
@@ -4267,7 +4290,7 @@
                 "Elle fonctionne normalement",
                 "Elle ne s’allume pas"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q8",
@@ -4286,7 +4309,7 @@
                 "2 kA",
                 "200 A"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q9",
@@ -4305,7 +4328,7 @@
                 "Le fil devient isolant",
                 "Il ne se passe rien"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "p_int:d3:q10",
@@ -4336,7 +4359,423 @@
               "unit": "A",
               "context": "Trois lampes identiques sont montées en dérivation. L’ampèremètre de la branche principale indique 0,75 A.",
               "tag": "deriv",
-              "points": 2
+              "points": 2.5
+            }
+          ],
+          "format": "court"
+        },
+        {
+          "id": "p_int:dst4",
+          "chapterId": "p_int",
+          "subjectId": "phys",
+          "title": "DST transversal — Électricité complète (intensité, tension et loi d’Ohm)",
+          "desc": "Sujet bilan transversal couvrant schémas de circuits, ampèremètre/voltmètre, lois des intensités et des tensions, loi d’Ohm et sécurité électrique domestique.",
+          "minutes": 50,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "p_int:d4:q0",
+              "section": "Partie 1 — Schématisation, appareils de mesure et conversions",
+              "type": "qcm",
+              "prompt": "Dans un circuit fermé alimenté par une pile, dans quel sens conventionnel circule le courant électrique à l’extérieur du générateur ?",
+              "opts": [
+                "De la borne positive (+) vers la borne négative (−).",
+                "De la borne négative (−) vers la borne positive (+).",
+                "Du dipôle de plus faible résistance vers la pile.",
+                "Le sens change aléatoirement à chaque allumage."
+              ],
+              "answer": 0,
+              "explanation": "Par convention, à l’extérieur du générateur, le courant électrique circule toujours de la borne + vers la borne −.",
+              "tier": 2,
+              "notionId": "p.4.int_circ",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q1",
+              "type": "num",
+              "prompt": "Un ampèremètre branché en série indique <b>350 mA</b>. Convertis cette intensité en <b>ampères (A)</b>.",
+              "answer": 0.35,
+              "unit": "A",
+              "tolerance": 0.005,
+              "fig": {
+                "$fig": "MM",
+                "args": [
+                  "350",
+                  "2000 mA",
+                  "mA et COM"
+                ]
+              },
+              "explanation": "1 A = 1 000 mA ⇒ 350 mA = 350 ÷ 1 000 = 0,35 A.",
+              "tier": 2,
+              "notionId": "p.4.int_mes",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q2",
+              "type": "qcm",
+              "prompt": "Un élève veut mesurer simultanément l’intensité I qui traverse une résistance R et la tension U aux bornes de R. Comment doit-il brancher ses deux appareils ?",
+              "opts": [
+                "L’ampèremètre en série dans la boucle et le voltmètre en dérivation aux bornes de R.",
+                "Les deux appareils en série avec R.",
+                "Les deux appareils en dérivation aux bornes de R.",
+                "Le voltmètre en série et l’ampèremètre en dérivation."
+              ],
+              "answer": 0,
+              "explanation": "L’ampèremètre se branche toujours en série (le courant doit le traverser) et le voltmètre toujours en dérivation aux bornes du dipôle étudié.",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q3",
+              "type": "qcm",
+              "prompt": "Sur un multimètre utilisé en ampèremètre, l’écran affiche « 1 . » (dépassement de calibre) sur le calibre <b>200 mA</b>. Que dois-tu faire immédiatement ?",
+              "opts": [
+                "Couper le circuit et passer sur le calibre supérieur (10 A, en déplaçant le fil rouge sur la borne 10 A).",
+                "Passer sur le calibre inférieur 20 mA.",
+                "Inverser les bornes COM et mA.",
+                "Ajouter une deuxième pile en série."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "MM",
+                "args": [
+                  "1 .",
+                  "200 mA",
+                  "mA et COM",
+                  true
+                ]
+              },
+              "explanation": "« 1 . » signale que l’intensité dépasse 200 mA : il faut utiliser le calibre supérieur (10 A sur la borne dédiée) pour éviter de griller le fusible.",
+              "tier": 3,
+              "notionId": "p.4.int_mes",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q4",
+              "type": "tf",
+              "prompt": "Dans un circuit comportant une DEL et un générateur, si on inverse les bornes de la DEL, le courant ne passe plus.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la DEL (diode électroluminescente) est un dipôle polarisé qui ne laisse passer le courant que dans le sens passant (sens de sa flèche).",
+              "tier": 2,
+              "notionId": "p.4.int_circ",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q5",
+              "section": "Partie 2 — Étude d’un circuit en série (lois de I et de U)",
+              "context": "On réalise le circuit en série ci-dessous avec un générateur de 12 V, une lampe L₁ (U₁ = 4,5 V) et une résistance R. L’ampèremètre placé avant L₁ mesure I = 0,15 A.",
+              "type": "num",
+              "prompt": "Quelle intensité (en <b>A</b>) mesure-t-on après la résistance R, juste avant la borne − du générateur ?",
+              "answer": 0.15,
+              "unit": "A",
+              "tolerance": 0.005,
+              "fig": {
+                "$fig": "S",
+                "args": [
+                  {
+                    "top": [
+                      "G:12 V"
+                    ],
+                    "right": [
+                      "Ab:0,15 A"
+                    ],
+                    "bottom": [
+                      "L:L1 (4,5 V)",
+                      "R:R = ?"
+                    ],
+                    "cur": "I"
+                  }
+                ]
+              },
+              "explanation": "Loi d’unicité de l’intensité en série : l’intensité a la même valeur partout dans une boucle unique, donc I = 0,15 A.",
+              "tier": 2,
+              "notionId": "p.4.int_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q6",
+              "context": "On réalise le circuit en série ci-dessous avec un générateur de 12 V, une lampe L₁ (U₁ = 4,5 V) et une résistance R. L’ampèremètre placé avant L₁ mesure I = 0,15 A.",
+              "type": "num",
+              "prompt": "Calcule la tension <b>U<sub>R</sub></b> (en V) aux bornes de la résistance R.",
+              "answer": 7.5,
+              "unit": "V",
+              "tolerance": 0.05,
+              "explanation": "Loi d’additivité des tensions en série : U_G = U_L1 + U_R ⇒ U_R = 12 − 4,5 = 7,5 V.",
+              "tier": 2,
+              "notionId": "p.4.tens_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q7",
+              "context": "On réalise le circuit en série ci-dessous avec un générateur de 12 V, une lampe L₁ (U₁ = 4,5 V) et une résistance R. L’ampèremètre placé avant L₁ mesure I = 0,15 A.",
+              "type": "num",
+              "prompt": "Déduis-en la valeur de la résistance <b>R</b> (en Ω) à l’aide de la loi d’Ohm.",
+              "answer": 50,
+              "unit": "Ω",
+              "tolerance": 0.5,
+              "explanation": "R = U_R / I = 7,5 / 0,15 = 50 Ω.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q8",
+              "type": "qcm",
+              "prompt": "Dans ce circuit en série, que se passe-t-il si on dévisse la lampe L₁ ?",
+              "opts": [
+                "Le circuit est ouvert : l’intensité devient nulle (0 A) dans toute la boucle.",
+                "Le courant continue de traverser la résistance R avec I = 0,15 A.",
+                "L’intensité double dans la résistance R.",
+                "La tension du générateur tombe à 0 V."
+              ],
+              "answer": 0,
+              "explanation": "Dans un circuit en série, il n’y a qu’une seule boucle : si un dipôle est retiré ou grillé, le circuit s’ouvre et aucun courant ne circule.",
+              "tier": 2,
+              "notionId": "p.4.int_circ",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q9",
+              "section": "Partie 3 — Circuit en dérivation et loi d’Ohm",
+              "context": "Un générateur de 6 V alimente en dérivation deux branches : la branche 1 contient une lampe L₁ traversée par I₁ = 250 mA ; la branche 2 contient une résistance R₂ = 40 Ω.",
+              "type": "num",
+              "prompt": "Quelle est la tension (en <b>V</b>) aux bornes de la résistance R₂ ?",
+              "answer": 6,
+              "unit": "V",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "P",
+                "args": [
+                  {
+                    "top": [
+                      "G:6 V"
+                    ],
+                    "rungs": [
+                      [
+                        "L:L1 (I1=250 mA)"
+                      ],
+                      [
+                        "R:R2 = 40 Ω"
+                      ]
+                    ],
+                    "cur": {
+                      "top": "I = ?",
+                      "rungs": [
+                        "I1",
+                        "I2"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "explanation": "Loi d’unicité des tensions en dérivation : U_L1 = U_R2 = U_G = 6 V.",
+              "tier": 2,
+              "notionId": "p.4.tens_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q10",
+              "context": "Un générateur de 6 V alimente en dérivation deux branches : la branche 1 contient une lampe L₁ traversée par I₁ = 250 mA ; la branche 2 contient une résistance R₂ = 40 Ω.",
+              "type": "num",
+              "prompt": "Calcule l’intensité <b>I₂</b> (en <b>A</b>) qui traverse la résistance R₂ = 40 Ω.",
+              "answer": 0.15,
+              "unit": "A",
+              "tolerance": 0.005,
+              "explanation": "D’après la loi d’Ohm : I₂ = U / R₂ = 6 / 40 = 0,15 A (soit 150 mA).",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q11",
+              "context": "Un générateur de 6 V alimente en dérivation deux branches : la branche 1 contient une lampe L₁ traversée par I₁ = 250 mA ; la branche 2 contient une résistance R₂ = 40 Ω.",
+              "type": "num",
+              "prompt": "À l’aide de la loi d’additivité des intensités, calcule l’intensité <b>I</b> (en <b>mA</b>) dans la branche principale.",
+              "answer": 400,
+              "unit": "mA",
+              "tolerance": 1,
+              "explanation": "I₁ = 250 mA et I₂ = 0,15 A = 150 mA. Par la loi d’additivité (loi des nœuds) : I = I₁ + I₂ = 250 + 150 = 400 mA.",
+              "tier": 3,
+              "notionId": "p.4.int_lois",
+              "points": 1.5,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q12",
+              "type": "qcm",
+              "prompt": "On ajoute une <b>3e branche en dérivation</b> contenant un petit moteur qui consomme 0,30 A. Comment évolue l’intensité dans la branche principale ?",
+              "opts": [
+                "Elle augmente et passe à 0,70 A (risque de surcharge si on multiplie trop les branches).",
+                "Elle diminue car le courant se divise entre plus d’appareils.",
+                "Elle reste égale à 0,40 A.",
+                "La tension aux bornes de L₁ est divisée par 3."
+              ],
+              "answer": 0,
+              "explanation": "En dérivation, chaque nouvelle branche appelle un courant supplémentaire qui s’ajoute dans la branche principale : I = 0,40 + 0,30 = 0,70 A.",
+              "tier": 3,
+              "notionId": "p.4.int_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q13",
+              "type": "num",
+              "prompt": "Un dipôle ohmique a pour caractéristique une droite passant par O(0 ; 0) et le point (I = 0,08 A ; U = 12 V). Calcule sa résistance <b>R</b> (en Ω).",
+              "answer": 150,
+              "unit": "Ω",
+              "tolerance": 0.5,
+              "fig": {
+                "$fig": "GRAPH",
+                "args": [
+                  {
+                    "lines": [
+                      {
+                        "a": 1.5,
+                        "b": 0,
+                        "color": "#dc2626",
+                        "quizLabel": "U = f(I)"
+                      }
+                    ],
+                    "points": [
+                      [
+                        2,
+                        3,
+                        "P"
+                      ]
+                    ],
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "R = U / I = 12 / 0,08 = 150 Ω.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q14",
+              "section": "Partie 4 — Sécurité électrique domestique et synthèse",
+              "type": "num",
+              "prompt": "Sur une multiprise domestique protégée par un disjoncteur de <b>16 A</b>, on branche en dérivation un radiateur (9 A), un grille-pain (4,5 A) et une bouilloire (5 A). Quelle intensité totale (en <b>A</b>) serait appelée dans le câble principal ?",
+              "answer": 18.5,
+              "unit": "A",
+              "tolerance": 0.1,
+              "explanation": "Les appareils d’une maison sont branchés en dérivation : I_totale = 9 + 4,5 + 5 = 18,5 A. Comme 18,5 A > 16 A, le disjoncteur déclenche pour éviter l’échauffement et l’incendie.",
+              "tier": 4,
+              "notionId": "p.4.int_nom",
+              "points": 1.5,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q15",
+              "type": "qcm",
+              "prompt": "Pourquoi tous les appareils d’une installation domestique (230 V) sont-ils branchés en <b>dérivation</b> plutôt qu’en série ?",
+              "opts": [
+                "Pour qu’ils reçoivent tous la même tension (230 V) et fonctionnent indépendamment les uns des autres.",
+                "Pour que l’intensité dans le compteur reste nulle.",
+                "Pour diviser la tension de 230 V par le nombre de pièces.",
+                "Pour qu’éteindre une lampe coupe automatiquement le réfrigérateur."
+              ],
+              "answer": 0,
+              "explanation": "En dérivation, chaque appareil reçoit sa tension nominale (230 V) et reste indépendant si un autre est éteint ou en panne.",
+              "tier": 2,
+              "notionId": "p.4.tens_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q16",
+              "type": "match",
+              "prompt": "Associe chaque loi électrique au type de circuit correspondant.",
+              "items": [
+                [
+                  "I = I₁ = I₂ (unicité de l’intensité)",
+                  "Circuit en série"
+                ],
+                [
+                  "U_G = U₁ + U₂ (additivité des tensions)",
+                  "Circuit en série"
+                ],
+                [
+                  "I = I₁ + I₂ (additivité des intensités)",
+                  "Circuit en dérivation"
+                ],
+                [
+                  "U_G = U₁ = U₂ (unicité des tensions)",
+                  "Circuit en dérivation"
+                ]
+              ],
+              "choices": [
+                "Circuit en série",
+                "Circuit en dérivation"
+              ],
+              "answer": [
+                "Circuit en série",
+                "Circuit en série",
+                "Circuit en dérivation",
+                "Circuit en dérivation"
+              ],
+              "explanation": "En série : intensité unique, tensions additives. En dérivation : tension unique, intensités additives.",
+              "tier": 2,
+              "notionId": "p.4.int_lois",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_int:d4:q17",
+              "type": "multi",
+              "prompt": "Parmi les situations suivantes, sélectionne <b>toutes celles qui provoquent un court-circuit dangereux</b> du générateur.",
+              "opts": [
+                "Relier directement les bornes + et − d’une pile par un fil de cuivre.",
+                "Placer un ampèremètre (résistance quasi nulle) en dérivation aux bornes de la pile.",
+                "Placer un voltmètre en dérivation aux bornes d’une lampe.",
+                "Laisser tomber un objet métallique reliant les deux bornes d’une pile plate."
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Relier + et − par un conducteur de très faible résistance (fil, métal, ampèremètre en dérivation) crée un court-circuit. Le voltmètre a au contraire une très grande résistance et se branche normalement en dérivation.",
+              "tier": 3,
+              "notionId": "p.4.int_nom",
+              "points": 1,
+              "chapterId": "p_int",
+              "subjectId": "phys"
             }
           ]
         }
@@ -4895,7 +5334,11 @@
           "chapterId": "p_tens",
           "subjectId": "phys",
           "unit": "A",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Relie la tension U, la résistance R et l'intensité I à l'aide de la loi d'Ohm : U = R × I.",
+            "Les unités (V et Ω) sont déjà dans le système international : isole I = U ÷ R pour obtenir directement des ampères."
+          ]
         },
         {
           "id": "p_tens:q4",
@@ -5010,7 +5453,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Utilise la loi d'Ohm (U = R × I) reliant tension aux bornes d'un conducteur ohmique, résistance et intensité.",
+            "Les unités (V et A) sont déjà adaptées : transforme la relation en R = U ÷ I puis effectue la division."
+          ]
         },
         {
           "id": "p_tens:q11",
@@ -5052,7 +5499,11 @@
             "en dérivation, borne COM côté +",
             "à la place du dipôle"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Un voltmètre mesure une différence de potentiel entre deux points d'un dipôle, sans ouvrir la boucle du circuit.",
+            "Pour lire une tension positive, le courant doit entrer par la borne d'entrée de mesure et sortir par la borne COM côté −."
+          ]
         },
         {
           "id": "p_tens:q13",
@@ -5071,7 +5522,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pense à la relation mathématique U = R × I de la loi d'Ohm lorsque la résistance R reste constante.",
+            "Traduis cette relation entre U et I en propriété graphique : quelle courbe représente une situation de proportionnalité ?"
+          ]
         },
         {
           "id": "p_tens:q14",
@@ -5114,7 +5569,7 @@
           "chapterId": "p_tens",
           "subjectId": "phys",
           "title": "Contrôle bilan — Tension électrique et loi d’Ohm",
-          "minutes": 25,
+          "minutes": 45,
           "questions": [
             {
               "id": "p_tens:d0:q0",
@@ -5132,7 +5587,8 @@
               "notionId": "p.4.tens_mes",
               "chapterId": "p_tens",
               "subjectId": "phys",
-              "points": 2
+              "points": 1,
+              "section": "Partie 1 — Voltmètre, tensions et loi d’Ohm (bases)"
             },
             {
               "id": "p_tens:d0:q1",
@@ -5144,7 +5600,7 @@
               "notionId": "p.4.tens_lois",
               "chapterId": "p_tens",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1.5,
               "tolerance": 0.05,
               "unit": "V"
             },
@@ -5158,7 +5614,7 @@
               "notionId": "p.4.tens_ohm",
               "chapterId": "p_tens",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1,
               "tolerance": 0,
               "unit": "V"
             },
@@ -5172,7 +5628,7 @@
               "notionId": "p.4.tens_ohm",
               "chapterId": "p_tens",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1.5,
               "tolerance": 0,
               "unit": "Ω"
             },
@@ -5190,7 +5646,577 @@
               "notionId": "p.4.tens_lois",
               "chapterId": "p_tens",
               "subjectId": "phys",
-              "points": 2
+              "points": 1
+            },
+            {
+              "id": "p_tens:d0:q5",
+              "section": "Partie 2 — Mesures au voltmètre et calibres",
+              "type": "qcm",
+              "prompt": "Un multimètre utilisé en voltmètre affiche <b>−6,24</b> sur le calibre 20 V (bornes V et COM). Que signifie le signe moins ?",
+              "opts": [
+                "Les bornes V et COM ont été inversées par rapport aux pôles + et − du générateur.",
+                "La pile est complètement déchargée.",
+                "Le calibre choisi est trop petit et le fusible a fondu.",
+                "Le voltmètre a été branché en série au lieu d’être en dérivation."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "MM",
+                "args": [
+                  "-6.24",
+                  "20 V",
+                  "V et COM"
+                ]
+              },
+              "explanation": "Un affichage négatif indique une inversion de branchement : la borne V doit être reliée du côté de la borne + du générateur et COM du côté de la borne −.",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q6",
+              "type": "qcm",
+              "prompt": "On souhaite mesurer une tension d’environ <b>1,6 V</b> avec un voltmètre disposant des calibres 200 mV, 2 V, 20 V et 200 V. Quel est le <b>meilleur calibre</b> ?",
+              "opts": [
+                "2 V",
+                "200 mV",
+                "20 V",
+                "200 V"
+              ],
+              "answer": 0,
+              "explanation": "Le calibre optimal est le plus petit calibre strictement supérieur à la valeur mesurée : 200 mV = 0,2 V est trop petit, donc on choisit 2 V pour une précision maximale.",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q7",
+              "type": "num",
+              "prompt": "Dans un circuit fermé, quelle est la tension électrique (en V) mesurée aux bornes d’un <b>interrupteur fermé</b> (ou d’un fil de connexion idéal) ?",
+              "answer": 0,
+              "unit": "V",
+              "tolerance": 0.01,
+              "explanation": "Un interrupteur fermé se comporte comme un fil de connexion : la tension à ses bornes est nulle (U = 0 V), contrairement à un interrupteur ouvert (U = U_générateur).",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q8",
+              "section": "Partie 3 — Lois des tensions dans les circuits",
+              "type": "num",
+              "prompt": "Sur le circuit en série ci-dessous alimenté par un générateur de <b>9 V</b>, on mesure U<sub>1</sub> = 3,2 V aux bornes de L<sub>1</sub> et U<sub>2</sub> = 2,3 V aux bornes de L<sub>2</sub>. Calcule la tension U<sub>3</sub> (en V) aux bornes du moteur M.",
+              "answer": 3.5,
+              "unit": "V",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "S",
+                "args": [
+                  {
+                    "top": [
+                      "G:9 V"
+                    ],
+                    "bottom": [
+                      "L:L1 (3,2 V)",
+                      "L:L2 (2,3 V)",
+                      "M:M (U3=?)"
+                    ]
+                  }
+                ]
+              },
+              "explanation": "Loi d’additivité des tensions en série : U_G = U1 + U2 + U3 ⇒ U3 = 9 − (3,2 + 2,3) = 9 − 5,5 = 3,5 V.",
+              "tier": 2,
+              "notionId": "p.4.tens_lois",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q9",
+              "type": "num",
+              "prompt": "Le circuit en dérivation ci-dessous comporte un générateur de <b>12 V</b> et deux branches dérivées (une lampe L<sub>1</sub> et une résistance R). Quelle est la tension (en V) aux bornes de la résistance R ?",
+              "answer": 12,
+              "unit": "V",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "P",
+                "args": [
+                  {
+                    "top": [
+                      "G:12 V"
+                    ],
+                    "rungs": [
+                      [
+                        "L:L1"
+                      ],
+                      [
+                        "R:R (U=?)"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "explanation": "Loi d’unicité des tensions en dérivation : toutes les branches dérivées reliées aux mêmes nœuds ont la même tension que le générateur, soit U_R = 12 V.",
+              "tier": 2,
+              "notionId": "p.4.tens_lois",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q10",
+              "type": "qcm",
+              "prompt": "Une lampe de tension nominale <b>6 V</b> est branchée directement aux bornes d’une pile de <b>12 V</b>. Que se passe-t-il ?",
+              "opts": [
+                "Elle est en surtension : elle brille trop fort et risque de griller rapidement.",
+                "Elle est en sous-tension : elle brille très faiblement.",
+                "Elle fonctionne de façon nominale et normale.",
+                "Elle ne laisse passer aucun courant électrique."
+              ],
+              "answer": 0,
+              "explanation": "Comme 12 V > 6 V, la lampe est en surtension : l’intensité qui la traverse dépasse sa valeur nominale et peut détruire son filament.",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q11",
+              "section": "Partie 4 — Résistance, caractéristique et synthèse loi d’Ohm",
+              "type": "num",
+              "prompt": "Un conducteur ohmique de résistance <b>R = 250 Ω</b> est soumis à une tension <b>U = 10 V</b>. Calcule l’intensité <b>I</b> du courant qui le traverse, exprimée en <b>mA</b>.",
+              "answer": 40,
+              "unit": "mA",
+              "tolerance": 0.5,
+              "explanation": "D’après la loi d’Ohm, I = U / R = 10 / 250 = 0,04 A = 40 mA.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q12",
+              "type": "qcm",
+              "prompt": "On trace la caractéristique U = f(I) d’un conducteur ohmique (tension en fonction de l’intensité). Quelle allure possède obligatoirement ce graphique ?",
+              "opts": [
+                "Une droite qui passe par l’origine O(0 ; 0) (situation de proportionnalité).",
+                "Une droite horizontale parallèle à l’axe des intensités.",
+                "Une courbe parabolique qui ne passe pas par l’origine.",
+                "Une droite décroissante qui coupe l’axe vertical à 12 V."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "GRAPH",
+                "args": [
+                  {
+                    "lines": [
+                      {
+                        "a": 0.5,
+                        "b": 0,
+                        "color": "#2563eb",
+                        "quizLabel": "Caractéristique U(I)"
+                      }
+                    ],
+                    "points": [
+                      [
+                        2,
+                        1,
+                        "M1"
+                      ],
+                      [
+                        4,
+                        2,
+                        "M2"
+                      ]
+                    ],
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "D’après la loi d’Ohm U = R × I, la tension U est proportionnelle à l’intensité I : la représentation graphique est une droite passant par l’origine dont le coefficient directeur vaut R.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q13",
+              "type": "num",
+              "prompt": "Une DEL fonctionne correctement sous U<sub>DEL</sub> = 2 V et I = 20 mA (0,02 A). On la protège en série avec une résistance R sous un générateur de <b>9 V</b>. Quelle résistance <b>R</b> (en Ω) faut-il choisir ?",
+              "answer": 350,
+              "unit": "Ω",
+              "tolerance": 1,
+              "fig": {
+                "$fig": "S",
+                "args": [
+                  {
+                    "top": [
+                      "G:9 V"
+                    ],
+                    "bottom": [
+                      "DEL:2 V",
+                      "R:R = ?"
+                    ],
+                    "cur": "20 mA"
+                  }
+                ]
+              },
+              "explanation": "En série, U_R = U_G − U_DEL = 9 − 2 = 7 V. Avec la loi d’Ohm : R = U_R / I = 7 / 0,02 = 350 Ω.",
+              "tier": 4,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q14",
+              "type": "match",
+              "prompt": "Associe chaque grandeur électrique à son unité légale et son appareil de mesure.",
+              "items": [
+                [
+                  "Tension électrique (U)",
+                  "Volt (V) — Voltmètre en dérivation"
+                ],
+                [
+                  "Intensité du courant (I)",
+                  "Ampère (A) — Ampèremètre en série"
+                ],
+                [
+                  "Résistance électrique (R)",
+                  "Ohm (Ω) — Ohmmètre hors circuit"
+                ],
+                [
+                  "Tension d’un fil fermé",
+                  "0 V"
+                ]
+              ],
+              "choices": [
+                "Volt (V) — Voltmètre en dérivation",
+                "Ampère (A) — Ampèremètre en série",
+                "Ohm (Ω) — Ohmmètre hors circuit",
+                "0 V"
+              ],
+              "answer": [
+                "Volt (V) — Voltmètre en dérivation",
+                "Ampère (A) — Ampèremètre en série",
+                "Ohm (Ω) — Ohmmètre hors circuit",
+                "0 V"
+              ],
+              "explanation": "Tension en V (voltmètre en dérivation), intensité en A (ampèremètre en série), résistance en Ω (ohmmètre aux bornes du dipôle isolé hors circuit).",
+              "tier": 2,
+              "notionId": "p.4.tens_mes",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d0:q15",
+              "type": "multi",
+              "prompt": "Dans un circuit en série comportant une pile et une lampe, on ajoute une résistance R en série. Sélectionne <b>tous les effets réels</b>.",
+              "opts": [
+                "L’intensité du courant diminue dans tout le circuit.",
+                "L’éclat de la lampe diminue.",
+                "La tension aux bornes de la pile se partage entre la lampe et la résistance.",
+                "L’intensité est plus grande avant la résistance qu’après la résistance."
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Ajouter une résistance en série réduit l’intensité partout de façon identique (loi d’unicité de I), donc la lampe brille moins et U_G = U_L + U_R.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            }
+          ],
+          "format": "bilan",
+          "desc": "Mesure au voltmètre, lois des tensions en série et en dérivation, résistance et loi d’Ohm (U = R × I)."
+        },
+        {
+          "id": "p_tens:dst1",
+          "chapterId": "p_tens",
+          "subjectId": "phys",
+          "title": "Contrôle court — Loi d’Ohm et calculs électriques",
+          "desc": "Formule U = R × I, conversions mA/A et kΩ/Ω, caractéristique d’un résistor et choix de résistance de protection.",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "p_tens:d1:q0",
+              "section": "Exercice 1 — Formule et unités de la loi d’Ohm",
+              "type": "qcm",
+              "prompt": "Quelle relation traduit exactement la <b>loi d’Ohm</b> pour un conducteur ohmique ?",
+              "opts": [
+                "U = R × I",
+                "R = U × I",
+                "I = R / U",
+                "U = R / I"
+              ],
+              "answer": 0,
+              "explanation": "La loi d’Ohm s’écrit U = R × I, avec U en volts (V), R en ohms (Ω) et I en ampères (A).",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q1",
+              "type": "num",
+              "prompt": "Sur le circuit ci-dessous, une résistance <b>R = 120 Ω</b> est traversée par un courant <b>I = 0,05 A</b>. Calcule la tension <b>U</b> (en V) à ses bornes.",
+              "answer": 6,
+              "unit": "V",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "S",
+                "args": [
+                  {
+                    "top": [
+                      "G:U = ?"
+                    ],
+                    "right": [
+                      "Ab:0,05 A"
+                    ],
+                    "bottom": [
+                      "R:120 Ω"
+                    ]
+                  }
+                ]
+              },
+              "explanation": "U = R × I = 120 × 0,05 = 6 V.",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q2",
+              "type": "num",
+              "prompt": "Une résistance de <b>220 Ω</b> est alimentée sous une tension de <b>5,5 V</b>. Calcule l’intensité <b>I</b> en <b>ampères (A)</b>.",
+              "answer": 0.025,
+              "unit": "A",
+              "tolerance": 0.001,
+              "explanation": "I = U / R = 5,5 / 220 = 0,025 A (soit 25 mA).",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q3",
+              "type": "num",
+              "prompt": "Aux bornes d’un dipôle ohmique, on mesure <b>U = 9 V</b> et <b>I = 150 mA</b>. Calcule la valeur de la résistance <b>R</b> (en Ω).",
+              "answer": 60,
+              "unit": "Ω",
+              "tolerance": 0.5,
+              "explanation": "Conversion obligatoire : 150 mA = 0,15 A. Puis R = U / I = 9 / 0,15 = 60 Ω.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q4",
+              "type": "num",
+              "prompt": "Une résistance porte l’indication <b>1,5 kΩ</b> (1 500 Ω) et est traversée par <b>4 mA</b> (0,004 A). Calcule la tension <b>U</b> (en V) à ses bornes.",
+              "answer": 6,
+              "unit": "V",
+              "tolerance": 0.05,
+              "explanation": "1,5 kΩ = 1 500 Ω et 4 mA = 0,004 A ⇒ U = 1 500 × 0,004 = 6 V.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q5",
+              "type": "tf",
+              "prompt": "Pour une même tension U aux bornes de deux résistances R₁ = 100 Ω et R₂ = 400 Ω, l’intensité qui traverse R₂ est 4 fois plus petite que celle qui traverse R₁.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "I = U / R : à tension constante, l’intensité est inversement proportionnelle à la résistance. Si R est multipliée par 4, I est divisée par 4.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q6",
+              "section": "Exercice 2 — Caractéristique U(I) et application expérimentale",
+              "type": "num",
+              "prompt": "Le relevé expérimental d’un résistor donne : pour I = 0,04 A, U = 3,2 V ; pour I = 0,10 A, U = 8,0 V. Quelle est la valeur de la résistance <b>R</b> (en Ω) ?",
+              "answer": 80,
+              "unit": "Ω",
+              "tolerance": 0.5,
+              "fig": {
+                "$fig": "GRAPH",
+                "args": [
+                  {
+                    "lines": [
+                      {
+                        "a": 0.8,
+                        "b": 0,
+                        "color": "#059669",
+                        "quizLabel": "Droite U = R × I"
+                      }
+                    ],
+                    "points": [
+                      [
+                        2,
+                        1.6,
+                        "A"
+                      ],
+                      [
+                        5,
+                        4,
+                        "B"
+                      ]
+                    ],
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Le rapport U / I est constant : 3,2 / 0,04 = 80 Ω et 8,0 / 0,10 = 80 Ω. La résistance vaut donc R = 80 Ω.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q7",
+              "type": "qcm",
+              "prompt": "Avec quel appareil et dans quelles conditions mesure-t-on directement la résistance d’un dipôle sans le brancher à un générateur ?",
+              "opts": [
+                "Avec un ohmmètre (bornes Ω et COM) branché directement sur le dipôle isolé hors circuit.",
+                "Avec un ohmmètre branché en série dans le circuit allumé.",
+                "Avec un ampèremètre branché en dérivation.",
+                "Avec un voltmètre relié uniquement à la borne COM."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "MM",
+                "args": [
+                  "330",
+                  "2 kΩ",
+                  "Ω et COM"
+                ]
+              },
+              "explanation": "Un ohmmètre s’utilise toujours hors tension, aux bornes du dipôle débranché du circuit (bornes Ω et COM).",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q8",
+              "type": "num",
+              "prompt": "Dans un circuit en série sous <b>12 V</b>, une lampe consomme <b>4,8 V</b> et une résistance R est traversée par <b>I = 0,06 A</b>. Calcule la valeur de <b>R</b> (en Ω).",
+              "answer": 120,
+              "unit": "Ω",
+              "tolerance": 0.5,
+              "explanation": "En série, U_R = 12 − 4,8 = 7,2 V. Puis R = U_R / I = 7,2 / 0,06 = 120 Ω.",
+              "tier": 4,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q9",
+              "type": "qcm",
+              "prompt": "Pourquoi un grille-pain ou un sèche-cheveux contient-il un fil métallique résistant ?",
+              "opts": [
+                "Parce qu’un conducteur ohmique convertit l’énergie électrique en énergie thermique (effet Joule).",
+                "Parce qu’une résistance produit de l’électricité à partir de l’air.",
+                "Parce qu’une résistance supprime totalement la tension du secteur.",
+                "Parce qu’elle transforme le courant continu en son."
+              ],
+              "answer": 0,
+              "explanation": "Le passage du courant dans une résistance provoque un échauffement (effet Joule), utilisé dans les appareils de chauffage.",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q10",
+              "type": "match",
+              "prompt": "Associe chaque calcul de loi d’Ohm à son résultat exact.",
+              "items": [
+                [
+                  "R = 47 Ω et I = 0,1 A → U = ?",
+                  "4,7 V"
+                ],
+                [
+                  "U = 12 V et R = 240 Ω → I = ?",
+                  "50 mA"
+                ],
+                [
+                  "U = 4,5 V et I = 0,03 A → R = ?",
+                  "150 Ω"
+                ],
+                [
+                  "U = 0 V aux bornes d’une résistance de 100 Ω → I = ?",
+                  "0 A"
+                ]
+              ],
+              "choices": [
+                "4,7 V",
+                "50 mA",
+                "150 Ω",
+                "0 A"
+              ],
+              "answer": [
+                "4,7 V",
+                "50 mA",
+                "150 Ω",
+                "0 A"
+              ],
+              "explanation": "47×0,1 = 4,7 V ; 12/240 = 0,05 A = 50 mA ; 4,5/0,03 = 150 Ω ; 0/100 = 0 A.",
+              "tier": 3,
+              "notionId": "p.4.tens_ohm",
+              "points": 2,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_tens:d1:q11",
+              "type": "text",
+              "prompt": "Quel est le nom du physicien allemand qui a établi la relation U = R × I (écris son nom de famille) ?",
+              "answer": [
+                "ohm",
+                "georg ohm",
+                "georg simon ohm"
+              ],
+              "explanation": "Georg Simon Ohm (1789–1854) a découvert la proportionnalité entre tension et intensité dans un conducteur métallique ; l’unité de résistance (Ω) porte son nom.",
+              "tier": 2,
+              "notionId": "p.4.tens_ohm",
+              "points": 1.5,
+              "chapterId": "p_tens",
+              "subjectId": "phys"
             }
           ]
         }
@@ -5810,7 +6836,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Lors d'une transformation chimique en système fermé, la masse totale se conserve (loi de Lavoisier).",
+            "Pose m_réactifs = m_produits : additionne les masses des deux réactifs, puis soustrais la masse de CO₂ formée."
+          ]
         },
         {
           "id": "p_mat:q11",
@@ -5826,7 +6856,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "La masse volumique ρ relie la masse m d'un objet au volume V qu'il occupe.",
+            "Applique ρ = m ÷ V : m est en g et V en cm³, le quotient donne donc directement la masse volumique en g/cm³."
+          ]
         },
         {
           "id": "p_mat:q12",
@@ -5906,7 +6940,7 @@
           "chapterId": "p_mat",
           "subjectId": "phys",
           "title": "Contrôle bilan — Atomes, molécules et transformations chimiques",
-          "minutes": 25,
+          "minutes": 45,
           "questions": [
             {
               "id": "p_mat:d0:q0",
@@ -5924,7 +6958,8 @@
               "notionId": "p.4.mat_atome",
               "chapterId": "p_mat",
               "subjectId": "phys",
-              "points": 2
+              "points": 1,
+              "section": "Partie 1 — Atomes, molécules et réactions (fondamentaux)"
             },
             {
               "id": "p_mat:d0:q1",
@@ -5942,7 +6977,7 @@
               "notionId": "p.4.mat_comb",
               "chapterId": "p_mat",
               "subjectId": "phys",
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "p_mat:d0:q2",
@@ -5954,7 +6989,7 @@
               "notionId": "p.4.mat_comb",
               "chapterId": "p_mat",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1,
               "tolerance": 0,
               "unit": "g"
             },
@@ -5968,7 +7003,7 @@
               "notionId": "p.4.mat_rho",
               "chapterId": "p_mat",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1.5,
               "tolerance": 0.05,
               "unit": "g/cm³"
             },
@@ -5988,9 +7023,296 @@
               "notionId": "p.4.mat_comb",
               "chapterId": "p_mat",
               "subjectId": "phys",
-              "points": 2
+              "points": 1
+            },
+            {
+              "id": "p_mat:d0:q5",
+              "section": "Partie 2 — Modèles atomiques et moléculaires",
+              "type": "num",
+              "prompt": "Observe le modèle atomique neutre ci-dessous (compte les électrons répartis sur les couches K et L). Quel est le <b>numéro atomique Z</b> (nombre de protons du noyau) de cet atome ?",
+              "answer": 8,
+              "tolerance": 0.01,
+              "fig": {
+                "$fig": "ATOME",
+                "args": [
+                  {
+                    "Z": 8,
+                    "sym": "O",
+                    "name": "Oxygène",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Un atome est électriquement neutre : il possède autant de protons (+) dans son noyau que d’électrons (−) dans son cortège. On compte 2 électrons sur la 1re couche et 6 sur la 2e, soit Z = 8 protons (atome d’oxygène).",
+              "tier": 3,
+              "notionId": "p.4.mat_atome",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q6",
+              "type": "qcm",
+              "prompt": "L’aspirine a pour formule brute <b>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub></b>. Combien d’atomes au total composent <b>une seule molécule</b> d’aspirine ?",
+              "opts": [
+                "21 atomes",
+                "3 atomes",
+                "17 atomes",
+                "288 atomes"
+              ],
+              "answer": 0,
+              "explanation": "On additionne les indices de chaque espèce d’atome : 9 atomes de carbone + 8 atomes d’hydrogène + 4 atomes d’oxygène = 21 atomes.",
+              "tier": 2,
+              "notionId": "p.4.mat_atome",
+              "points": 1,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q7",
+              "type": "match",
+              "prompt": "Associe chaque molécule courante à sa formule chimique exacte (observe les modèles moléculaires ci-dessous).",
+              "fig": {
+                "$fig": "MOL",
+                "args": [
+                  {
+                    "list": [
+                      "H2O",
+                      "CO2",
+                      "CH4",
+                      "O2"
+                    ],
+                    "quiz": true
+                  }
+                ]
+              },
+              "items": [
+                [
+                  "Eau",
+                  "H₂O"
+                ],
+                [
+                  "Dioxyde de carbone",
+                  "CO₂"
+                ],
+                [
+                  "Méthane",
+                  "CH₄"
+                ],
+                [
+                  "Dioxygène",
+                  "O₂"
+                ]
+              ],
+              "choices": [
+                "H₂O",
+                "CO₂",
+                "CH₄",
+                "O₂"
+              ],
+              "answer": [
+                "H₂O",
+                "CO₂",
+                "CH₄",
+                "O₂"
+              ],
+              "explanation": "H₂O = 2 H + 1 O ; CO₂ = 1 C + 2 O ; CH₄ = 1 C + 4 H ; O₂ = 2 O.",
+              "tier": 2,
+              "notionId": "p.4.mat_atome",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q8",
+              "section": "Partie 3 — Combustions et conservation de la masse",
+              "type": "qcm",
+              "prompt": "Observe la modélisation de la combustion complète du méthane ci-dessous. Quelle loi fondamentale de Lavoisier est illustrée par le bilan des atomes avant et après la flèche ?",
+              "opts": [
+                "Les atomes se conservent en nature et en nombre, donc la masse totale se conserve.",
+                "Les molécules restent identiques avant et après la combustion.",
+                "Le nombre total de molécules est toujours égal à 1.",
+                "Les atomes de carbone disparaissent en dégageant de la chaleur."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "REACTION",
+                "args": [
+                  {
+                    "react": [
+                      "CH4",
+                      "O2",
+                      "O2"
+                    ],
+                    "prod": [
+                      "CO2",
+                      "H2O",
+                      "H2O"
+                    ],
+                    "rTxt": "CH₄ + 2 O₂",
+                    "pTxt": "CO₂ + 2 H₂O"
+                  }
+                ]
+              },
+              "explanation": "Au cours d’une transformation chimique, les molécules des réactifs se cassent et leurs atomes se réarrangent pour former de nouvelles molécules : mêmes atomes (1 C, 4 H, 4 O) ⇒ même masse totale.",
+              "tier": 2,
+              "notionId": "p.4.mat_transf",
+              "points": 1,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q9",
+              "type": "qcm",
+              "prompt": "Une chaudière à gaz mal ventilée produit une flamme jaune/orangée et un dépôt noir. Quel gaz <b>incolore, inodore et mortel</b> se forme lors de cette combustion incomplète ?",
+              "opts": [
+                "Le monoxyde de carbone (CO)",
+                "Le diazote (N₂)",
+                "Le dioxygène (O₂)",
+                "La vapeur d’eau (H₂O)"
+              ],
+              "answer": 0,
+              "explanation": "Lorsque le dioxygène (comburant) manque, la combustion devient incomplète : il se forme du carbone (suie noire) et du monoxyde de carbone (CO), gaz très toxique.",
+              "tier": 2,
+              "notionId": "p.4.mat_comb",
+              "points": 1,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q10",
+              "type": "num",
+              "prompt": "Lors de la combustion complète de <b>16 g de méthane</b> avec <b>64 g de dioxygène</b>, il se forme <b>44 g de dioxyde de carbone</b> et de l’eau. Quelle masse d’<b>eau</b> (en g) s’est formée ?",
+              "answer": 36,
+              "unit": "g",
+              "tolerance": 0.1,
+              "explanation": "Conservation de la masse : m(réactifs) = 16 + 64 = 80 g = m(produits) = 44 + m(eau) ⇒ m(eau) = 80 − 44 = 36 g.",
+              "tier": 3,
+              "notionId": "p.4.mat_transf",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q11",
+              "type": "tf",
+              "prompt": "La dissolution du sel dans l’eau est une transformation chimique car de nouvelles molécules apparaissent.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! La dissolution est une transformation physique : les espèces chimiques (eau et sel) restent identiques et on peut récupérer le sel par évaporation.",
+              "tier": 2,
+              "notionId": "p.4.mat_transf",
+              "points": 1,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q12",
+              "section": "Partie 4 — Masse volumique, identification et flottabilité",
+              "type": "qcm",
+              "prompt": "On pèse un lingot inconnu de volume <b>V = 50 cm³</b> : la balance indique <b>m = 445 g</b>. À l’aide du graphique ci-dessous, de quel métal s’agit-il ?",
+              "opts": [
+                "Cuivre (8,9 g/cm³)",
+                "Aluminium (2,7 g/cm³)",
+                "Fer (7,8 g/cm³)",
+                "Plomb (11,3 g/cm³)"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Aluminium",
+                      2.7
+                    ],
+                    [
+                      "Fer",
+                      7.8
+                    ],
+                    [
+                      "Cuivre",
+                      8.9
+                    ],
+                    [
+                      "Plomb",
+                      11.3
+                    ]
+                  ],
+                  {
+                    "u": "g/cm³",
+                    "t": "Masse volumique de quatre métaux usuels"
+                  }
+                ]
+              },
+              "explanation": "ρ = m / V = 445 / 50 = 8,9 g/cm³, ce qui correspond exactement à la masse volumique du cuivre.",
+              "tier": 3,
+              "notionId": "p.4.mat_rho",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q13",
+              "type": "num",
+              "prompt": "L’huile alimentaire a une masse volumique ρ = <b>0,92 g/cm³</b>. Calcule la masse (en g) d’un volume <b>V = 250 cm³</b> d’huile.",
+              "answer": 230,
+              "unit": "g",
+              "tolerance": 0.5,
+              "explanation": "De ρ = m / V on déduit m = ρ × V = 0,92 × 250 = 230 g.",
+              "tier": 3,
+              "notionId": "p.4.mat_rho",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q14",
+              "type": "qcm",
+              "prompt": "On plonge dans de l’eau douce (ρ<sub>eau</sub> = 1,0 g/cm³) un bloc de bois de masse 160 g et de volume 200 cm³. Que fait ce bloc ?",
+              "opts": [
+                "Il flotte car sa masse volumique (0,8 g/cm³) est inférieure à celle de l’eau.",
+                "Il coule car 160 g est supérieur à 1 g/cm³.",
+                "Il coule car sa masse volumique vaut 1,25 g/cm³.",
+                "Il se dissout immédiatement dans l’eau."
+              ],
+              "answer": 0,
+              "explanation": "ρ = 160 / 200 = 0,8 g/cm³ < 1,0 g/cm³ : comme sa masse volumique est inférieure à celle de l’eau, le bloc flotte.",
+              "tier": 3,
+              "notionId": "p.4.mat_rho",
+              "points": 1,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_mat:d0:q15",
+              "type": "order",
+              "prompt": "Remets dans l’ordre les étapes du protocole expérimental pour déterminer la masse volumique d’un caillou de forme irrégulière.",
+              "items": [
+                "Mesurer la masse m du caillou sec sur une balance électronique",
+                "Verser un volume connu V₁ d’eau dans une éprouvette graduée",
+                "Immerger délicatement le caillou et lire le nouveau volume V₂ (d’où V = V₂ − V₁)",
+                "Calculer le quotient ρ = m / V et vérifier l’unité"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "On pèse toujours l’objet sec avant de le mouiller, puis on mesure son volume par déplacement d’eau (V₂ − V₁), enfin on calcule ρ = m / V.",
+              "tier": 4,
+              "notionId": "p.4.mat_rho",
+              "points": 1.5,
+              "chapterId": "p_mat",
+              "subjectId": "phys"
             }
-          ]
+          ],
+          "format": "bilan",
+          "desc": "Structure atomique et formules moléculaires, combustions complète et incomplète, conservation de la masse et masse volumique."
         }
       ],
       "gen": [
@@ -6549,7 +7871,11 @@
           "chapterId": "p_sig",
           "subjectId": "phys",
           "unit": "km",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Relie distance, vitesse et durée par d = v × t en utilisant la vitesse de la lumière dans le vide.",
+            "Rappelle-toi que la lumière parcourt environ 300 000 km chaque seconde : multiplie cette vitesse par 500 s."
+          ]
         },
         {
           "id": "p_sig:q7",
@@ -6599,7 +7925,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Attention au principe du sonar : l'écho revient après un aller jusqu'au fond marin suivi d'un retour jusqu'au bateau.",
+            "Calcule la distance totale d = v × Δt parcourue par l'ultrason, puis divise par 2 pour obtenir la profondeur simple."
+          ]
         },
         {
           "id": "p_sig:q10",
@@ -6636,7 +7966,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Rappelle-toi la vitesse approximative du son dans l'air (environ 340 m/s) et la relation v = d ÷ t.",
+            "Ici tu cherches la durée t d'un trajet simple : isole t = d ÷ v avec d en mètres et v en m/s."
+          ]
         },
         {
           "id": "p_sig:q12",
@@ -6685,7 +8019,7 @@
           "chapterId": "p_sig",
           "subjectId": "phys",
           "title": "Contrôle bilan — Signaux lumineux et sonores",
-          "minutes": 25,
+          "minutes": 40,
           "questions": [
             {
               "id": "p_sig:d0:q0",
@@ -6697,9 +8031,10 @@
               "notionId": "p.4.sig_son",
               "chapterId": "p_sig",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1.5,
               "tolerance": 0,
-              "unit": "m"
+              "unit": "m",
+              "section": "Partie 1 — Propagation du son et de la lumière (bases)"
             },
             {
               "id": "p_sig:d0:q1",
@@ -6711,7 +8046,7 @@
               "notionId": "p.4.sig_son",
               "chapterId": "p_sig",
               "subjectId": "phys",
-              "points": 2,
+              "points": 1.5,
               "tolerance": 0,
               "unit": "m"
             },
@@ -6731,7 +8066,7 @@
               "notionId": "p.4.sig_son",
               "chapterId": "p_sig",
               "subjectId": "phys",
-              "points": 2
+              "points": 1
             },
             {
               "id": "p_sig:d0:q3",
@@ -6749,9 +8084,257 @@
               "notionId": "p.4.sig_lum",
               "chapterId": "p_sig",
               "subjectId": "phys",
-              "points": 2
+              "points": 1
+            },
+            {
+              "id": "p_sig:d0:q4",
+              "section": "Partie 2 — Fréquence sonore, audition et vitesse du son",
+              "type": "num",
+              "prompt": "Un signal sonore périodique (schématisé ci-dessous) possède une période <b>T = 0,002 s</b> (2 ms). Calcule sa <b>fréquence f</b> en hertz (Hz).",
+              "answer": 500,
+              "unit": "Hz",
+              "tolerance": 1,
+              "fig": {
+                "$fig": "ONDE",
+                "args": [
+                  {
+                    "cap": "Représentation temporelle d’un signal sonore périodique"
+                  }
+                ]
+              },
+              "explanation": "La fréquence est l’inverse de la période exprimée en secondes : f = 1 / T = 1 / 0,002 = 500 Hz (son audible).",
+              "tier": 3,
+              "notionId": "p.4.sig_son",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q5",
+              "type": "match",
+              "prompt": "Classe chaque fréquence sonore dans le domaine acoustique correspondant.",
+              "items": [
+                [
+                  "12 Hz (séisme, éléphant)",
+                  "Infrason (< 20 Hz)"
+                ],
+                [
+                  "440 Hz (note La du diapason)",
+                  "Son audible (20 Hz – 20 000 Hz)"
+                ],
+                [
+                  "40 000 Hz (sonar de chauve-souris)",
+                  "Ultrason (> 20 000 Hz)"
+                ],
+                [
+                  "18 000 Hz (son très aigu)",
+                  "Son audible (20 Hz – 20 000 Hz)"
+                ]
+              ],
+              "choices": [
+                "Infrason (< 20 Hz)",
+                "Son audible (20 Hz – 20 000 Hz)",
+                "Ultrason (> 20 000 Hz)"
+              ],
+              "answer": [
+                "Infrason (< 20 Hz)",
+                "Son audible (20 Hz – 20 000 Hz)",
+                "Ultrason (> 20 000 Hz)",
+                "Son audible (20 Hz – 20 000 Hz)"
+              ],
+              "explanation": "L’oreille humaine perçoit les fréquences de 20 Hz à 20 000 Hz : en dessous ce sont les infrasons, au-dessus les ultrasons.",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q6",
+              "type": "qcm",
+              "prompt": "À l’aide du graphique ci-dessous comparant la vitesse du son dans différents milieux, dans quel état de la matière le son se propage-t-il généralement le plus vite ?",
+              "opts": [
+                "Dans les solides (comme l’acier), car les particules sont très proches et fortement liées.",
+                "Dans les gaz (comme l’air), car les molécules sont très espacées.",
+                "Dans le vide, où rien ne freine l’onde sonore.",
+                "La vitesse du son est identique dans tous les milieux."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Air (20 °C)",
+                      340
+                    ],
+                    [
+                      "Eau douce",
+                      1500
+                    ],
+                    [
+                      "Acier",
+                      5000
+                    ]
+                  ],
+                  {
+                    "u": "m/s",
+                    "t": "Vitesse de propagation du son selon le milieu"
+                  }
+                ]
+              },
+              "explanation": "Le son est une vibration mécanique de la matière : plus le milieu est dense et rigide (solide > liquide > gaz), plus la vibration se transmet vite (et elle est impossible dans le vide).",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q7",
+              "type": "qcm",
+              "prompt": "Lors d’un concert, le sonomètre indique <b>105 dB</b>. Quelle mesure de prévention est indispensable pour protéger l’audition ?",
+              "opts": [
+                "Porter des bouchons d’oreilles et faire des pauses régulières loin des enceintes (danger dès 85 dB).",
+                "Rester à moins de 1 m des haut-parleurs pour habituer le tympan.",
+                "Aucun risque n’existe en dessous de 140 dB.",
+                "Monter le volume de son casque par-dessus la musique."
+              ],
+              "answer": 0,
+              "explanation": "Le seuil de danger auditif se situe à 85 dB (et le seuil de douleur vers 120 dB) : à 105 dB, des lésions irréversibles apparaissent en quelques minutes sans protection.",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q8",
+              "section": "Partie 3 — Lumière, ombres et distances astronomiques",
+              "type": "qcm",
+              "prompt": "Observe le schéma de propagation rectiligne de la lumière ci-dessous. Une éclipse de Soleil a lieu pour un observateur terrestre lorsqu’il se trouve :",
+              "opts": [
+                "Dans la zone d’ombre portée créée par la Lune sur la Terre.",
+                "Du côté éclairé de la Lune, face au Soleil.",
+                "Dans le vide interstellaire au-delà de Mars.",
+                "À un endroit où la lumière contourne l’objet opaque en ligne courbe."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "OPTIQUE",
+                "args": [
+                  {
+                    "cap": "Formation des ombres par propagation rectiligne de la lumière"
+                  }
+                ]
+              },
+              "explanation": "La lumière se propage en ligne droite dans un milieu homogène : lorsque la Lune s’interpose entre le Soleil et la Terre, son cône d’ombre projette une ombre portée sur la Terre (éclipse solaire).",
+              "tier": 3,
+              "notionId": "p.4.sig_lum",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q9",
+              "type": "tf",
+              "prompt": "Une année-lumière (a.l.) représente la durée mise par la lumière pour faire le tour de la Terre.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! Malgré le mot « année », l’année-lumière est une unité de DISTANCE : c’est la distance parcourue par la lumière dans le vide pendant une année (environ 9,5 × 10¹² km).",
+              "tier": 2,
+              "notionId": "p.4.sig_lum",
+              "points": 1,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q10",
+              "type": "num",
+              "prompt": "La distance moyenne Terre–Soleil est d = <b>150 000 000 km</b> et la vitesse de la lumière vaut c = <b>300 000 km/s</b>. Calcule le temps (en <b>secondes</b>) mis par la lumière du Soleil pour atteindre la Terre.",
+              "answer": 500,
+              "unit": "s",
+              "tolerance": 1,
+              "explanation": "t = d / c = 150 000 000 / 300 000 = 500 s (soit 8 min 20 s).",
+              "tier": 3,
+              "notionId": "p.4.sig_calc",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q11",
+              "type": "num",
+              "prompt": "Un faisceau laser est envoyé de la Terre vers un réflecteur posé sur la Lune (aller-retour). Il revient au bout de <b>2,56 s</b> (c = 300 000 km/s). Calcule la distance Terre–Lune (en <b>km</b>).",
+              "answer": 384000,
+              "unit": "km",
+              "tolerance": 500,
+              "explanation": "Le laser parcourt un aller-retour (2 × d) : d = (c × t) / 2 = (300 000 × 2,56) / 2 = 384 000 km.",
+              "tier": 4,
+              "notionId": "p.4.sig_calc",
+              "points": 2,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q12",
+              "type": "num",
+              "prompt": "Un capteur de recul automobile émet des ultrasons dans l’air (v = 340 m/s) et reçoit l’écho d’un mur <b>0,01 s</b> plus tard. À quelle distance (en <b>m</b>) se trouve le mur ?",
+              "answer": 1.7,
+              "unit": "m",
+              "tolerance": 0.05,
+              "explanation": "Attention à l’aller-retour ! d = (v × t) / 2 = (340 × 0,01) / 2 = 3,4 / 2 = 1,7 m.",
+              "tier": 3,
+              "notionId": "p.4.sig_calc",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q13",
+              "type": "multi",
+              "prompt": "Sélectionne <b>toutes les sources primaires de lumière</b> (qui produisent elles-mêmes leur propre lumière).",
+              "opts": [
+                "Le Soleil",
+                "La flamme d’une bougie",
+                "La Lune",
+                "Un écran de smartphone allumé"
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Le Soleil, une flamme et un écran allumé émettent leur propre lumière (sources primaires). La Lune est un objet diffusant : elle renvoie la lumière du Soleil.",
+              "tier": 2,
+              "notionId": "p.4.sig_lum",
+              "points": 1.5,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p_sig:d0:q14",
+              "type": "text",
+              "prompt": "Quel nom donne-t-on à l’appareil de mesure utilisé pour évaluer le niveau d’intensité sonore en décibels (dB) ?",
+              "answer": [
+                "sonomètre",
+                "sonometre",
+                "un sonomètre",
+                "un sonometre"
+              ],
+              "explanation": "Le niveau sonore s’exprime en décibels (dB) et se mesure à l’aide d’un sonomètre.",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p_sig",
+              "subjectId": "phys"
             }
-          ]
+          ],
+          "format": "bilan",
+          "desc": "Propagation et fréquence des signaux sonores, télémétrie par écho, propagation rectiligne de la lumière, célérité et année-lumière."
         }
       ],
       "gen": [
@@ -7375,7 +8958,11 @@
             "Calculer la longueur du segment à l’aide de l’échelle: 6 ÷ 2 = 3 cm",
             "Tracer à partir du point d’application un segment fléché de 3 cm orienté dans le sens de l’action et le nommer"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Pour tracer un vecteur force, commence par repérer où et selon quelle ligne l'action s'exerce avant de dessiner la flèche.",
+            "Tu ne peux tracer la longueur finale du segment fléché qu'après avoir converti les newtons en centimètres avec l'échelle."
+          ]
         },
         {
           "id": "p4_mvt:q8",
@@ -7388,7 +8975,11 @@
           "chapterId": "p4_mvt",
           "subjectId": "phys",
           "unit": "cm",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "La longueur du segment fléché sur le schéma est proportionnelle à la valeur de la force en newtons.",
+            "Divise la valeur de la force (15 N) par la valeur représentée par 1 cm (3 N/cm) pour trouver la longueur en cm."
+          ]
         },
         {
           "id": "p4_mvt:q9",
@@ -7406,7 +8997,11 @@
             "La Terre (contact) et l’aimant (contact)",
             "Uniquement l’aimant (à distance)"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Dans un diagramme objet-interaction (DOI), recense tous les objets extérieurs qui agissent sur la bille (en négligeant l'air).",
+            "N'oublie aucun des deux types d'interactions : ce qui touche la bille (contact) et les attractions gravitationnelle et magnétique (à distance)."
+          ]
         },
         {
           "id": "p4_mvt:q10",
@@ -7419,7 +9014,11 @@
           "chapterId": "p4_mvt",
           "subjectId": "phys",
           "unit": "m/s",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Même si le mouvement est ralenti, la vitesse moyenne sur une phase ne dépend que de la distance parcourue et de la durée.",
+            "Applique directement v_moy = d ÷ t avec d = 60 m et t = 4 s (les unités donnent déjà des m/s)."
+          ]
         },
         {
           "id": "p4_mvt:q11",
@@ -7437,10 +9036,1011 @@
             "Point de contact, direction horizontale, sens vers la droite, valeur 0 N",
             "Centre de la Terre, direction verticale, sens vers le haut, valeur 16 N"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Le livre est immobile sous l'action de deux forces : son poids (exercé par la Terre) et la réaction de la table.",
+            "Pour l'équilibre, cette force s'applique sur la zone où la table touche le livre et compense exactement le poids (même direction, sens opposé, même valeur)."
+          ]
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "p4_mvt:dst0",
+          "chapterId": "p4_mvt",
+          "subjectId": "phys",
+          "title": "Contrôle court — Vitesse, trajectoire et chronophotographie",
+          "desc": "Calculs de vitesse moyenne (v = d/t), conversions m/s ↔ km/h, nature de la trajectoire et lecture de chronophotographies.",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "p4_mvt:d0:q0",
+              "section": "Exercice 1 — Chronophotographie et variations de vitesse",
+              "type": "qcm",
+              "prompt": "Sur une chronophotographie prise toutes les 0,2 s, la distance entre deux positions successives d’une bille est <b>d’abord de 4 cm, puis 7 cm, puis 10 cm, puis 13 cm</b>. En t’appuyant sur le principe schématisé ci-dessous, comment qualifie-t-on ce mouvement ?",
+              "opts": [
+                "Rectiligne accéléré",
+                "Rectiligne uniforme",
+                "Rectiligne ralenti (décéléré)",
+                "Circulaire uniforme"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "CHRONO",
+                "args": [
+                  {
+                    "cap": "Principe de la chronophotographie (positions relevées à Δt constant)"
+                  }
+                ]
+              },
+              "explanation": "À intervalles de temps Δt égaux, les distances parcourues augmentent régulièrement (4 → 7 → 10 → 13 cm) : la vitesse augmente, donc le mouvement est accéléré.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q1",
+              "type": "num",
+              "prompt": "Sur une chronophotographie uniforme, la bille parcourt exactement <b>15 cm</b> (0,15 m) pendant chaque intervalle de temps <b>Δt = 0,05 s</b>. Calcule sa vitesse en <b>m/s</b>.",
+              "answer": 3,
+              "unit": "m/s",
+              "tolerance": 0.05,
+              "explanation": "v = d / Δt = 0,15 / 0,05 = 3 m/s.",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 2,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q2",
+              "type": "qcm",
+              "prompt": "Lorsqu’un ascenseur démarre du rez-de-chaussée, monte à vitesse constante puis s’arrête au 5e étage, quelle succession de mouvements observe-t-on ?",
+              "opts": [
+                "Accéléré, puis uniforme, puis ralenti",
+                "Uniforme, puis accéléré, puis ralenti",
+                "Ralenti, puis uniforme, puis accéléré",
+                "Circulaire tout au long du trajet"
+              ],
+              "answer": 0,
+              "explanation": "Au démarrage la vitesse augmente (accéléré), en croisière elle est constante (uniforme), et à l’approche de l’étage elle diminue jusqu’à 0 (ralenti).",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q3",
+              "type": "tf",
+              "prompt": "La trajectoire d’un point de la nacelle d’une grande roue (en rotation autour de son axe fixe) est circulaire dans le référentiel terrestre.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la nacelle décrit un cercle centré sur l’axe de la grande roue, donc sa trajectoire est circulaire.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q4",
+              "section": "Exercice 2 — Calculs de vitesse moyenne et conversions",
+              "type": "num",
+              "prompt": "Un sprinteur parcourt <b>200 m</b> en <b>25 s</b>. Calcule sa vitesse moyenne en <b>m/s</b>.",
+              "answer": 8,
+              "unit": "m/s",
+              "tolerance": 0.05,
+              "explanation": "v = d / t = 200 / 25 = 8 m/s.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q5",
+              "type": "num",
+              "prompt": "Convertis la vitesse <b>v = 20 m/s</b> en <b>km/h</b>.",
+              "answer": 72,
+              "unit": "km/h",
+              "tolerance": 0.1,
+              "explanation": "Pour passer de m/s en km/h, on multiplie par 3,6 : 20 × 3,6 = 72 km/h.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q6",
+              "type": "num",
+              "prompt": "Une voiture roule sur route départementale à <b>90 km/h</b>. Quelle est sa vitesse en <b>m/s</b> ?",
+              "answer": 25,
+              "unit": "m/s",
+              "tolerance": 0.1,
+              "explanation": "Pour passer de km/h en m/s, on divise par 3,6 : 90 ÷ 3,6 = 25 m/s.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q7",
+              "type": "num",
+              "prompt": "Un cycliste roule à la vitesse moyenne constante de <b>24 km/h</b> pendant <b>1 h 30 min</b> (1,5 h). Quelle distance (en <b>km</b>) parcourt-il ?",
+              "answer": 36,
+              "unit": "km",
+              "tolerance": 0.1,
+              "explanation": "d = v × t = 24 × 1,5 = 36 km.",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 2,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q8",
+              "type": "num",
+              "prompt": "Un TGV parcourt <b>450 km</b> à la vitesse moyenne de <b>300 km/h</b>. Combien de temps (en <b>minutes</b>) dure ce trajet ?",
+              "answer": 90,
+              "unit": "min",
+              "tolerance": 0.5,
+              "explanation": "t = d / v = 450 / 300 = 1,5 h. En minutes : 1,5 × 60 = 90 min (soit 1 h 30 min).",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 2,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q9",
+              "type": "num",
+              "prompt": "Un conducteur roulant à <b>108 km/h</b> (30 m/s) a un temps de réaction de <b>1,2 s</b> avant de toucher la pédale de frein. Quelle distance (en <b>m</b>) parcourt-il pendant ce temps de réaction ?",
+              "answer": 36,
+              "unit": "m",
+              "tolerance": 0.5,
+              "explanation": "108 km/h = 108 ÷ 3,6 = 30 m/s. Distance de réaction : d = v × t = 30 × 1,2 = 36 m.",
+              "tier": 4,
+              "notionId": "p.4.mvt_vit",
+              "points": 2,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q10",
+              "type": "match",
+              "prompt": "Associe chaque situation concrète au qualificatif de son mouvement.",
+              "items": [
+                [
+                  "Voiture sur autoroute droite avec régulateur à 130 km/h",
+                  "Rectiligne uniforme"
+                ],
+                [
+                  "Pomme qui tombe verticalement vers le sol",
+                  "Rectiligne accéléré"
+                ],
+                [
+                  "Satellite géostationnaire tournant à vitesse constante autour de la Terre",
+                  "Circulaire uniforme"
+                ],
+                [
+                  "Train qui freine en ligne droite en entrant en gare",
+                  "Rectiligne ralenti"
+                ]
+              ],
+              "choices": [
+                "Rectiligne uniforme",
+                "Rectiligne accéléré",
+                "Circulaire uniforme",
+                "Rectiligne ralenti"
+              ],
+              "answer": [
+                "Rectiligne uniforme",
+                "Rectiligne accéléré",
+                "Circulaire uniforme",
+                "Rectiligne ralenti"
+              ],
+              "explanation": "On associe la forme de la trajectoire (rectiligne, circulaire, curviligne) à l’évolution de la valeur de la vitesse (uniforme, accéléré, ralenti).",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 2,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d0:q11",
+              "type": "qcm",
+              "prompt": "Deux véhicules A et B roulent à la même vitesse constante de 50 km/h sur une route droite. L’un a un temps de réaction de 1 s. Si sa vitesse double (100 km/h), comment évolue sa <b>distance de réaction</b> ?",
+              "opts": [
+                "Elle double également (car d_R = v × t_R est proportionnelle à v).",
+                "Elle reste identique.",
+                "Elle est divisée par 2.",
+                "Elle devient nulle."
+              ],
+              "answer": 0,
+              "explanation": "La distance de réaction d_R = v × t_R est proportionnelle à la vitesse v (à temps de réaction égal) : si v double, d_R double.",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            }
+          ]
+        },
+        {
+          "id": "p4_mvt:dst1",
+          "chapterId": "p4_mvt",
+          "subjectId": "phys",
+          "title": "Contrôle bilan — Référentiel, interactions (DOI) et forces",
+          "desc": "Relativité du mouvement et référentiel, actions de contact et à distance, diagramme objet-interaction (DOI) et modélisation vectorielle des forces.",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "p4_mvt:d1:q0",
+              "section": "Partie 1 — Relativité du mouvement et choix du référentiel",
+              "type": "qcm",
+              "prompt": "Un élève laisse tomber une gomme dans un bus qui roule en ligne droite à vitesse constante. Dans le <b>référentiel du bus</b>, quelle est la trajectoire de la gomme ?",
+              "opts": [
+                "Une droite verticale (rectiligne).",
+                "Un cercle complet.",
+                "Une droite horizontale vers l’arrière.",
+                "La gomme reste immobile en l’air."
+              ],
+              "answer": 0,
+              "explanation": "Par rapport au bus (qui avance avec l’élève et la gomme), la gomme tombe simplement à la verticale de la main : trajectoire rectiligne verticale.",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q1",
+              "type": "tf",
+              "prompt": "Un objet peut être simultanément immobile dans un référentiel et en mouvement dans un autre référentiel.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : le mouvement est toujours relatif au référentiel choisi (un passager assis dans un train est immobile par rapport au train, mais en mouvement par rapport au quai).",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q2",
+              "type": "qcm",
+              "prompt": "Deux cyclistes roulent côte à côte sur une piste droite à exactement <b>22 km/h</b>. Quel est le mouvement du cycliste B dans le <b>référentiel lié au cycliste A</b> ?",
+              "opts": [
+                "Il est immobile (vitesse relative nulle).",
+                "Il avance à 44 km/h.",
+                "Il recule à 22 km/h.",
+                "Il décrit un mouvement circulaire."
+              ],
+              "answer": 0,
+              "explanation": "La distance et la position entre A et B ne changent pas au cours du temps : B est immobile dans le référentiel de A.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q3",
+              "type": "qcm",
+              "prompt": "Quel référentiel choisit-on habituellement pour étudier la trajectoire de la planète Mars autour du Soleil ?",
+              "opts": [
+                "Le référentiel héliocentrique (centré sur le Soleil).",
+                "Le référentiel terrestre (lié au sol de la salle de classe).",
+                "Le référentiel d’un vélo roulant sur Terre.",
+                "Le référentiel géocentrique (centré sur la Terre)."
+              ],
+              "answer": 0,
+              "explanation": "Pour étudier le mouvement des planètes du Système solaire, on utilise le référentiel héliocentrique (centré sur le Soleil), où leurs trajectoires sont quasi circulaires.",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q4",
+              "section": "Partie 2 — Interactions et Diagramme Objet-Interaction (DOI)",
+              "type": "qcm",
+              "prompt": "Observe le Diagramme Objet-Interaction (DOI) d’une <b>lampe suspendue au plafond par un fil</b> ci-dessous. Que représente la flèche en pointillés (Action 2) entre la Terre et la lampe ?",
+              "opts": [
+                "Une interaction à distance (attraction gravitationnelle exercée par la Terre).",
+                "Une interaction de contact entre le fil et la lampe.",
+                "Un courant électrique traversant le fil.",
+                "Un frottement de l’air qui pousse la lampe vers le haut."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "FORCES_DOI",
+                "args": [
+                  {
+                    "mode": "doi",
+                    "obj": "Lampe suspendue",
+                    "c1": "Fil",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Par convention dans un DOI, une double flèche en trait plein représente une interaction de contact (fil ↔ lampe) et une double flèche en pointillés représente une interaction à distance (Terre ↔ lampe).",
+              "tier": 2,
+              "notionId": "p.4.mvt_inter",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q5",
+              "type": "match",
+              "prompt": "Classe chaque action mécanique selon qu’elle agit par contact ou à distance.",
+              "items": [
+                [
+                  "Un aimant attire un trombone en fer sans le toucher",
+                  "Action à distance"
+                ],
+                [
+                  "La raquette frappe une balle de tennis",
+                  "Action de contact"
+                ],
+                [
+                  "La Terre attire un parachutiste en vol",
+                  "Action à distance"
+                ],
+                [
+                  "Le vent pousse la voile d’un bateau",
+                  "Action de contact"
+                ]
+              ],
+              "choices": [
+                "Action à distance",
+                "Action de contact"
+              ],
+              "answer": [
+                "Action à distance",
+                "Action de contact",
+                "Action à distance",
+                "Action de contact"
+              ],
+              "explanation": "L’attraction magnétique et la gravitation s’exercent à distance ; la raquette et l’air (le vent) touchent l’objet (contact).",
+              "tier": 2,
+              "notionId": "p.4.mvt_inter",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q6",
+              "type": "multi",
+              "prompt": "Quels sont les <b>effets possibles</b> d’une action mécanique exercée sur un objet ? Sélectionne toutes les bonnes réponses.",
+              "opts": [
+                "Mettre l’objet en mouvement ou modifier sa vitesse.",
+                "Modifier la trajectoire (direction) de l’objet.",
+                "Déformer l’objet (par exemple un ressort ou une pâte à modeler).",
+                "Changer la nature chimique des atomes de l’objet."
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Une action mécanique peut mettre en mouvement, modifier la vitesse ou la trajectoire (effet dynamique) ou déformer l’objet (effet statique), mais ne crée pas de nouveaux atomes.",
+              "tier": 2,
+              "notionId": "p.4.mvt_inter",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q7",
+              "type": "qcm",
+              "prompt": "Un livre est posé immobile sur une table horizontale (on néglige l’air). Combien d’objets interagissent directement avec le livre dans son DOI ?",
+              "opts": [
+                "2 objets : la table (contact) et la Terre (à distance).",
+                "1 seul objet : uniquement la Terre.",
+                "1 seul objet : uniquement la table.",
+                "3 objets : la table, la Terre et la Lune."
+              ],
+              "answer": 0,
+              "explanation": "Le livre est en contact avec la table (trait plein) et subit l’attraction à distance de la Terre (pointillés) : 2 interactions.",
+              "tier": 2,
+              "notionId": "p.4.mvt_inter",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q8",
+              "type": "tf",
+              "prompt": "Une action de contact peut être localisée (ex. pointe d’une aiguille ou fil) ou répartie sur une surface (ex. livre posé sur une table, vent sur une voile).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : on distingue les actions de contact localisées (en un point quasi ponctuel) et réparties (sur toute une surface).",
+              "tier": 2,
+              "notionId": "p.4.mvt_inter",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q9",
+              "section": "Partie 3 — Forces, caractéristiques et représentation à l’échelle",
+              "type": "text",
+              "prompt": "Quelle est l’<b>unité légale</b> de la valeur (intensité) d’une force dans le Système international (écris son nom complet) ?",
+              "answer": [
+                "newton",
+                "newtons",
+                "le newton"
+              ],
+              "explanation": "La valeur d’une force s’exprime en newtons (symbole N), mesurée avec un dynamomètre.",
+              "tier": 2,
+              "notionId": "p.4.mvt_force",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q10",
+              "type": "num",
+              "prompt": "Sur le schéma ci-dessous, une caisse est posée en <b>équilibre</b> sur un sol horizontal. L’action de la Terre (poids) a une valeur <b>P = 20 N</b>. Quelle est la valeur (en N) de la réaction <b>R</b> exercée par le sol ?",
+              "answer": 20,
+              "unit": "N",
+              "tolerance": 0.1,
+              "fig": {
+                "$fig": "FORCES_DOI",
+                "args": [
+                  {
+                    "mode": "forces",
+                    "p": "P = 20 N",
+                    "r": "R = ?",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Un solide immobile soumis à deux forces est en équilibre : les deux forces ont la même droite d’action (verticale), des sens opposés et la même valeur, donc R = P = 20 N.",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q11",
+              "type": "num",
+              "prompt": "On choisit l’échelle suivante pour représenter une force : <b>1 cm ↔ 5 N</b>. Quelle longueur de flèche (en <b>cm</b>) faut-il tracer pour représenter une force de <b>35 N</b> ?",
+              "answer": 7,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "Longueur = 35 ÷ 5 = 7 cm.",
+              "tier": 2,
+              "notionId": "p.4.mvt_force",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q12",
+              "type": "num",
+              "prompt": "Avec l’échelle <b>1 cm ↔ 4 N</b>, on trace un segment fléché de longueur <b>6,5 cm</b>. Quelle est la valeur (en <b>N</b>) de la force représentée ?",
+              "answer": 26,
+              "unit": "N",
+              "tolerance": 0.1,
+              "explanation": "F = 6,5 × 4 = 26 N.",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q13",
+              "type": "qcm",
+              "prompt": "Quelle est la <b>différence</b> entre la <b>direction</b> et le <b>sens</b> d’une force ?",
+              "opts": [
+                "La direction est la droite d’action (ex. verticale) ; le sens est l’orientation le long de cette droite (ex. vers le bas).",
+                "La direction s’exprime en newtons et le sens en centimètres.",
+                "Ce sont deux synonymes exacts en physique.",
+                "La direction correspond au point d’application et le sens à la masse."
+              ],
+              "answer": 0,
+              "explanation": "Une même direction (droite horizontale ou verticale) possède deux sens possibles (droite/gauche ou haut/bas).",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q14",
+              "type": "match",
+              "prompt": "On modélise l’action de la Terre sur un sac d’école suspendu à un dynamomètre qui indique 45 N. Associe chaque caractéristique.",
+              "items": [
+                [
+                  "Point d’application",
+                  "Centre de gravité G du sac"
+                ],
+                [
+                  "Direction",
+                  "Verticale"
+                ],
+                [
+                  "Sens",
+                  "Vers le bas (vers le centre de la Terre)"
+                ],
+                [
+                  "Valeur (intensité)",
+                  "45 N"
+                ]
+              ],
+              "choices": [
+                "Centre de gravité G du sac",
+                "Verticale",
+                "Vers le bas (vers le centre de la Terre)",
+                "45 N"
+              ],
+              "answer": [
+                "Centre de gravité G du sac",
+                "Verticale",
+                "Vers le bas (vers le centre de la Terre)",
+                "45 N"
+              ],
+              "explanation": "L’attraction gravitationnelle (poids) s’applique au centre de gravité G, selon la verticale, vers le bas, avec une valeur lue au dynamomètre en newtons.",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d1:q15",
+              "type": "order",
+              "prompt": "Remets dans l’ordre méthodique les 4 étapes pour modéliser les forces s’exerçant sur un système en physique.",
+              "items": [
+                "Définir précisément le système étudié (l’objet)",
+                "Construire le Diagramme Objet-Interaction (DOI) pour lister les interactions",
+                "Déterminer les 4 caractéristiques de chaque force (point, direction, sens, valeur)",
+                "Tracer chaque vecteur force à l’échelle choisie sur un schéma"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "On commence toujours par définir le système, puis faire le bilan des interactions (DOI), préciser les 4 caractéristiques et enfin tracer les flèches à l’échelle.",
+              "tier": 4,
+              "notionId": "p.4.mvt_force",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            }
+          ]
+        },
+        {
+          "id": "p4_mvt:dst2",
+          "chapterId": "p4_mvt",
+          "subjectId": "phys",
+          "title": "DST transversal — Bilan annuel Physique-Chimie 4e (matière, signaux, mouvements)",
+          "desc": "Sujet bilan transversal de fin d’année mobilisant atomes/combustions/masse volumique, signaux sonores et lumineux, vitesses, chronophotographies, DOI et forces.",
+          "minutes": 50,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "p4_mvt:d2:q0",
+              "section": "Partie 1 — Organisation et transformations de la matière",
+              "type": "num",
+              "prompt": "Observe le modèle de l’atome de <b>carbone</b> ci-dessous (Z = 6, électriquement neutre). Combien d’<b>électrons</b> gravitent au total autour de son noyau ?",
+              "answer": 6,
+              "tolerance": 0.01,
+              "fig": {
+                "$fig": "ATOME",
+                "args": [
+                  {
+                    "Z": 6,
+                    "sym": "C",
+                    "name": "Carbone",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Un atome neutre possède autant d’électrons (−) que de protons (+) : pour le carbone (Z = 6), il y a 6 électrons (2 sur K et 4 sur L).",
+              "tier": 2,
+              "notionId": "p.4.mat_atome",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q1",
+              "type": "qcm",
+              "prompt": "On écrit l’équation de la combustion complète du carbone : C + O₂ → CO₂. Quel réactif joue le rôle de <b>comburant</b> ?",
+              "opts": [
+                "Le dioxygène (O₂)",
+                "Le carbone (C)",
+                "Le dioxyde de carbone (CO₂)",
+                "Le diazote de l’air (N₂)"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "REACTION",
+                "args": [
+                  {
+                    "react": [
+                      "C",
+                      "O2"
+                    ],
+                    "prod": [
+                      "CO2"
+                    ],
+                    "rTxt": "C + O₂",
+                    "pTxt": "CO₂"
+                  }
+                ]
+              },
+              "explanation": "Dans toute combustion, le combustible brûle (ici le carbone) grâce au comburant (le dioxygène O₂).",
+              "tier": 2,
+              "notionId": "p.4.mat_comb",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q2",
+              "type": "num",
+              "prompt": "Un morceau de bois de chêne a une masse <b>m = 210 g</b> et un volume <b>V = 300 cm³</b>. Calcule sa <b>masse volumique ρ</b> en <b>g/cm³</b>.",
+              "answer": 0.7,
+              "unit": "g/cm³",
+              "tolerance": 0.01,
+              "explanation": "ρ = m / V = 210 / 300 = 0,7 g/cm³ (il flotte donc sur l’eau de ρ = 1 g/cm³).",
+              "tier": 2,
+              "notionId": "p.4.mat_rho",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q3",
+              "type": "qcm",
+              "prompt": "On verse 100 g de vinaigre sur 10 g de bicarbonate de soude dans un <b>flacon hermétiquement fermé</b> posé sur une balance. Un gaz (CO₂) se dégage à l’intérieur. Que devient la masse affichée par la balance ?",
+              "opts": [
+                "Elle reste exactement égale à 110 g (conservation de la masse en système fermé).",
+                "Elle diminue car un gaz est toujours sans masse.",
+                "Elle augmente car le gaz appuie sur les parois.",
+                "Elle tombe à 100 g car le bicarbonate disparaît."
+              ],
+              "answer": 0,
+              "explanation": "Dans un récipient fermé, aucun atome ne s’échappe : la masse totale des produits (y compris le gaz) reste rigoureusement égale à celle des réactifs (110 g).",
+              "tier": 3,
+              "notionId": "p.4.mat_transf",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q4",
+              "type": "num",
+              "prompt": "Une pièce métallique d’aluminium (ρ = <b>2,7 g/cm³</b>) a une masse de <b>135 g</b>. Quel est son <b>volume V</b> en <b>cm³</b> ?",
+              "answer": 50,
+              "unit": "cm³",
+              "tolerance": 0.2,
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Eau",
+                      1
+                    ],
+                    [
+                      "Aluminium",
+                      2.7
+                    ],
+                    [
+                      "Zinc",
+                      7.1
+                    ],
+                    [
+                      "Argent",
+                      10.5
+                    ]
+                  ],
+                  {
+                    "u": "g/cm³",
+                    "t": "Masse volumique de référence"
+                  }
+                ]
+              },
+              "explanation": "De ρ = m / V on tire V = m / ρ = 135 / 2,7 = 50 cm³.",
+              "tier": 3,
+              "notionId": "p.4.mat_rho",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q5",
+              "type": "qcm",
+              "prompt": "Combien d’atomes d’oxygène y a-t-il au total dans <b>3 molécules de dioxyde de carbone (3 CO₂)</b> ?",
+              "opts": [
+                "6 atomes d’oxygène",
+                "2 atomes d’oxygène",
+                "3 atomes d’oxygène",
+                "5 atomes d’oxygène"
+              ],
+              "answer": 0,
+              "explanation": "Chaque molécule de CO₂ contient 2 atomes d’oxygène : 3 × 2 = 6 atomes d’oxygène.",
+              "tier": 2,
+              "notionId": "p.4.mat_atome",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q6",
+              "section": "Partie 2 — Signaux pour observer et communiquer",
+              "type": "num",
+              "prompt": "Un haut-parleur émet un son périodique de période <b>T = 0,004 s</b>. Calcule sa <b>fréquence f</b> en <b>Hz</b>.",
+              "answer": 250,
+              "unit": "Hz",
+              "tolerance": 1,
+              "fig": {
+                "$fig": "ONDE",
+                "args": [
+                  {
+                    "cap": "Signal sonore périodique de période T"
+                  }
+                ]
+              },
+              "explanation": "f = 1 / T = 1 / 0,004 = 250 Hz.",
+              "tier": 3,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q7",
+              "type": "num",
+              "prompt": "Un randonneur crie face à une falaise et entend l’écho <b>1,5 s</b> plus tard (vitesse du son dans l’air : v = 340 m/s). À quelle distance (en <b>m</b>) se trouve la falaise ?",
+              "answer": 255,
+              "unit": "m",
+              "tolerance": 1,
+              "explanation": "Le son effectue l’aller-retour : d = (v × t) / 2 = (340 × 1,5) / 2 = 510 / 2 = 255 m.",
+              "tier": 3,
+              "notionId": "p.4.sig_calc",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q8",
+              "type": "qcm",
+              "prompt": "L’étoile Proxima du Centaure se situe à <b>4,2 années-lumière</b> de la Terre. Que signifie cette information ?",
+              "opts": [
+                "La lumière émise par cette étoile met 4,2 ans pour nous parvenir : nous la voyons telle qu’elle était il y a 4,2 ans.",
+                "Une fusée mettant 1 an à parcourir 1 km y arriverait en 4,2 ans.",
+                "L’étoile se situe à 4,2 millions de kilomètres de la Terre.",
+                "Le son émis par cette étoile nous parvient en 4,2 ans."
+              ],
+              "answer": 0,
+              "explanation": "Voir loin dans l’Univers, c’est voir dans le passé : à 4,2 a.l., la lumière met exactement 4,2 années pour parcourir la distance jusqu’à la Terre.",
+              "tier": 3,
+              "notionId": "p.4.sig_lum",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q9",
+              "type": "num",
+              "prompt": "Un signal radio (qui se propage à la vitesse de la lumière c = <b>300 000 km/s</b>) est envoyé vers une sonde sur Mars située à <b>90 000 000 km</b>. Combien de <b>minutes</b> met le signal pour arriver à la sonde ?",
+              "answer": 5,
+              "unit": "min",
+              "tolerance": 0.1,
+              "explanation": "t = d / c = 90 000 000 / 300 000 = 300 s. En minutes : 300 ÷ 60 = 5 min.",
+              "tier": 4,
+              "notionId": "p.4.sig_calc",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q10",
+              "type": "tf",
+              "prompt": "Les ultrasons (fréquence supérieure à 20 000 Hz) sont inaudibles pour l’oreille humaine mais se propagent dans l’air et dans l’eau.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : les ultrasons sont des ondes sonores mécaniques de fréquence > 20 kHz, inaudibles pour l’humain mais utilisées en échographie et par les sonars/chauves-souris.",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q11",
+              "type": "qcm",
+              "prompt": "Dans un film de science-fiction, on entend une gigantesque explosion d’un vaisseau spatial dans le vide interplanétaire. Pourquoi cette scène est-elle scientifiquement fausse ?",
+              "opts": [
+                "Parce que le son a besoin d’un milieu matériel pour se propager et ne peut pas traverser le vide.",
+                "Parce que le son se déplace trop vite dans le vide pour être entendu.",
+                "Parce que la lumière empêche le son d’avancer.",
+                "Parce que la température du vide bloque les ondes lumineuses."
+              ],
+              "answer": 0,
+              "explanation": "Contrairement à la lumière, le son est une onde mécanique qui nécessite de la matière (gaz, liquide ou solide) : il n’y a aucun son dans le vide spatial.",
+              "tier": 2,
+              "notionId": "p.4.sig_son",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q12",
+              "section": "Partie 3 — Mouvements, vitesses et interactions",
+              "type": "num",
+              "prompt": "Sur une chronophotographie de freinage d’un chariot (intervalle <b>Δt = 0,1 s</b>), la distance parcourue entre t₀ et t₁ vaut <b>40 cm</b> (0,40 m), puis entre t₄ et t₅ elle vaut <b>10 cm</b> (0,10 m). Quelle est la vitesse moyenne (en <b>m/s</b>) entre t₀ et t₁ ?",
+              "answer": 4,
+              "unit": "m/s",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "CHRONO",
+                "args": [
+                  {
+                    "cap": "Analyse des espacements d’une chronophotographie"
+                  }
+                ]
+              },
+              "explanation": "Entre t₀ et t₁ : v = 0,40 / 0,1 = 4 m/s (et entre t₄ et t₅ elle tombe à 1 m/s : mouvement ralenti).",
+              "tier": 3,
+              "notionId": "p.4.mvt_vit",
+              "points": 1.5,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q13",
+              "type": "num",
+              "prompt": "Convertis la vitesse d’un guépard lancé à <b>108 km/h</b> en <b>m/s</b>.",
+              "answer": 30,
+              "unit": "m/s",
+              "tolerance": 0.1,
+              "explanation": "108 ÷ 3,6 = 30 m/s.",
+              "tier": 2,
+              "notionId": "p.4.mvt_vit",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q14",
+              "type": "qcm",
+              "prompt": "Une bille en acier est accrochée à un fil et déviée sur le côté par un aimant proche (sans contact). Combien d’actions à distance s’exercent sur la bille ?",
+              "opts": [
+                "2 actions à distance : la Terre (gravitation) et l’aimant (magnétisme).",
+                "1 seule action à distance : le fil.",
+                "Aucune action à distance.",
+                "3 actions de contact uniquement."
+              ],
+              "answer": 0,
+              "explanation": "Le fil exerce une action de contact, tandis que la Terre (attraction gravitationnelle) et l’aimant (attraction magnétique) exercent deux actions à distance.",
+              "tier": 3,
+              "notionId": "p.4.mvt_inter",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q15",
+              "type": "num",
+              "prompt": "Un objet immobile posé sur un support horizontal subit un poids vertical vers le bas de <b>P = 15 N</b>. Quelle longueur (en <b>cm</b>) doit avoir la flèche représentant la réaction R du support à l’échelle <b>1 cm ↔ 3 N</b> ?",
+              "answer": 5,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "FORCES_DOI",
+                "args": [
+                  {
+                    "mode": "forces",
+                    "p": "P = 15 N",
+                    "r": "R = ?",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "À l’équilibre, R = P = 15 N. À l’échelle 1 cm ↔ 3 N, la longueur de la flèche vaut 15 ÷ 3 = 5 cm.",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q16",
+              "type": "match",
+              "prompt": "Associe chaque grandeur physique de 4e à sa formule de calcul.",
+              "items": [
+                [
+                  "Masse volumique (ρ)",
+                  "ρ = m / V"
+                ],
+                [
+                  "Vitesse moyenne (v)",
+                  "v = d / t"
+                ],
+                [
+                  "Fréquence d’un signal périodique (f)",
+                  "f = 1 / T"
+                ],
+                [
+                  "Distance par écho (aller-retour)",
+                  "d = (v × t) / 2"
+                ]
+              ],
+              "choices": [
+                "ρ = m / V",
+                "v = d / t",
+                "f = 1 / T",
+                "d = (v × t) / 2"
+              ],
+              "answer": [
+                "ρ = m / V",
+                "v = d / t",
+                "f = 1 / T",
+                "d = (v × t) / 2"
+              ],
+              "explanation": "Quatre relations fondamentales du programme de Physique-Chimie de 4e : ρ = m/V, v = d/t, f = 1/T et d = (v×t)/2 pour un écho.",
+              "tier": 3,
+              "notionId": "p.4.sig_calc",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            },
+            {
+              "id": "p4_mvt:d2:q17",
+              "type": "multi",
+              "prompt": "Parmi les affirmations suivantes du bilan annuel de 4e, sélectionne <b>toutes celles qui sont rigoureusement vraies</b>.",
+              "opts": [
+                "La lumière se propage dans le vide à environ 300 000 km/s.",
+                "Au cours d’une transformation chimique, les atomes se conservent.",
+                "Une force se mesure en kilogrammes avec une balance.",
+                "Le mouvement d’un objet dépend toujours du référentiel choisi."
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Attention au piège classique : la masse se mesure en kg avec une balance, mais une force se mesure en newtons (N) avec un dynamomètre !",
+              "tier": 3,
+              "notionId": "p.4.mvt_force",
+              "points": 1,
+              "chapterId": "p4_mvt",
+              "subjectId": "phys"
+            }
+          ]
+        }
+      ],
       "gen": [
         "gloss",
         "gldef",

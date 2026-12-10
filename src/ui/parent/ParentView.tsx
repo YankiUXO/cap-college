@@ -273,6 +273,127 @@ export const ParentView: React.FC = () => {
             </section>
           </div>
 
+          {/* 1c. F29: Per-subject breakdown across all 8 subjects */}
+          <section data-testid="parent-subject-breakdown" className="cap-card p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <h2 className="text-base font-extrabold m-0">
+                Ventilation par matière (8 matières de 4e)
+              </h2>
+              <span className="text-xs text-[var(--muted)]">
+                Maîtrise, notions &amp; repères Contrôles blancs
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {digest.subjectBreakdown.map((sub) => {
+                const scoreLabel =
+                  sub.bestDstScore20 !== null
+                    ? `${sub.bestDstScore20.toFixed(1)} / 20`
+                    : sub.estimatedScore20 !== null
+                      ? `${sub.estimatedScore20.toFixed(1)} / 20`
+                      : null;
+                return (
+                  <div
+                    key={sub.subjectId}
+                    data-testid={`parent-subject-card-${sub.subjectId}`}
+                    className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 space-y-2 min-w-0"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <strong className="text-sm font-bold text-[var(--ink)] truncate">
+                        {sub.subjectName}
+                      </strong>
+                      {scoreLabel ? (
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+                          {scoreLabel}
+                        </span>
+                      ) : (
+                        <span className="text-xs font-semibold text-[var(--muted)] shrink-0">
+                          —
+                        </span>
+                      )}
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-[var(--surface-3)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[var(--emerald)] transition-all"
+                        style={{
+                          width: `${sub.masteryPercent > 0 ? Math.max(6, sub.masteryPercent) : 0}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)] flex-wrap">
+                      <span>
+                        {sub.seenNotions}/{sub.totalNotions} notions · {sub.masteredNotions}{' '}
+                        maîtrisée{sub.masteredNotions > 1 ? 's' : ''}
+                      </span>
+                      <span>
+                        {sub.controleBlancCount > 0
+                          ? `${sub.controleBlancCount} DST`
+                          : sub.seenNotions > 0
+                            ? `${sub.masteryPercent} % maîtrise`
+                            : 'À découvrir'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 1d. F29: Contrôles blancs & Ateliers Langues unified summary */}
+          <section data-testid="parent-ateliers-dst-summary" className="cap-card p-5 space-y-3">
+            <h2 className="text-base font-extrabold m-0">
+              Contrôles blancs &amp; Ateliers Langues
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 space-y-1.5 min-w-0">
+                <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                  📝 Contrôles blancs (DST)
+                </div>
+                <div className="text-lg font-extrabold text-[var(--ink)]">
+                  {digest.controleBlancCount} contrôle{digest.controleBlancCount > 1 ? 's' : ''}{' '}
+                  blanc{digest.controleBlancCount > 1 ? 's' : ''}
+                </div>
+                {digest.recentControleBlancs.length > 0 ? (
+                  <ul className="list-none p-0 m-0 space-y-1 text-xs text-[var(--ink-soft)]">
+                    {digest.recentControleBlancs.slice(0, 3).map((r) => (
+                      <li key={r.id} className="flex items-center justify-between gap-2">
+                        <span className="truncate">{r.title}</span>
+                        <strong className="shrink-0 text-[var(--accent)]">
+                          {r.score20.toFixed(1)} / 20
+                        </strong>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-[var(--muted)] m-0">
+                    Aucun contrôle blanc complété pour l&apos;instant.
+                  </p>
+                )}
+              </div>
+
+              <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3.5 space-y-1.5 min-w-0">
+                <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                  🎧 Ateliers Langues (Anglais · Espagnol · Français)
+                </div>
+                <div className="text-lg font-extrabold text-[var(--indigo)]">
+                  {digest.languageSummary.totalExercises} exercice
+                  {digest.languageSummary.totalExercises > 1 ? 's' : ''}
+                </div>
+                <p className="text-xs text-[var(--muted)] m-0 leading-relaxed">
+                  Anglais : {digest.languageSummary.enIrrSeen} verbe
+                  {digest.languageSummary.enIrrSeen > 1 ? 's' : ''} irrégulier
+                  {digest.languageSummary.enIrrSeen > 1 ? 's' : ''} (
+                  {digest.languageSummary.enIrrMastered} maîtrisé
+                  {digest.languageSummary.enIrrMastered > 1 ? 's' : ''}) · Vocabulaire EN/ES :{' '}
+                  {digest.languageSummary.vocabEnSeen + digest.languageSummary.vocabEsSeen} cartes ·
+                  Grammaire : {digest.languageSummary.grammarRulesPracticed} règle
+                  {digest.languageSummary.grammarRulesPracticed > 1 ? 's' : ''} · Conjugaison FR/ES :{' '}
+                  {digest.languageSummary.conjFrAttempts + digest.languageSummary.conjEsAttempts}{' '}
+                  essais.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* 2. Upcoming Exam Readiness */}
           <section data-testid="parent-exam-readiness" className="cap-card p-5 space-y-3">
             <h2 className="text-base font-extrabold m-0">Préparation aux contrôles à venir</h2>

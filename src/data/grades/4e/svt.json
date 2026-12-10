@@ -469,7 +469,11 @@
             "Intestin grêle",
             "Gros intestin"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Suis le trajet mécanique et chimique des aliments depuis leur entrée dans le corps jusqu'à la fin du tube digestif.",
+            "Pense au rôle de chaque organe : le brassage acide précède l'absorption des nutriments, qui précède la réabsorption de l'eau."
+          ]
         },
         {
           "id": "s_5e:q5",
@@ -945,7 +949,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Deux grandeurs distinctes caractérisent un séisme : la magnitude (échelle de Richter) et l'intensité (échelle EMS).",
+            "Demande-toi laquelle mesure l'énergie libérée au foyer par un sismographe et laquelle évalue les dégâts constatés en surface."
+          ]
         },
         {
           "id": "s_geo:q2",
@@ -994,7 +1002,11 @@
           "chapterId": "s_geo",
           "subjectId": "svt",
           "unit": "km",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Calcule d'abord la distance totale parcourue en centimètres avec d = v × t (1 million = 1 000 000 d'années).",
+            "Convertis ensuite tes centimètres en kilomètres : comme 1 km = 100 000 cm, divise le nombre de cm par 100 000."
+          ]
         },
         {
           "id": "s_geo:q5",
@@ -1012,7 +1024,11 @@
             "aucun aléa",
             "un enjeu élevé"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Rappelle la formule du risque géologique : Risque = Aléa × Enjeux (les personnes et biens exposés).",
+            "Évalue séparément la présence du phénomène naturel (le volcan actif) et l'importance de la population exposée ici."
+          ]
         },
         {
           "id": "s_geo:q6",
@@ -1182,38 +1198,509 @@
           "chapterId": "s_geo",
           "subjectId": "svt",
           "title": "Contrôle bilan — Séismes, volcans et tectonique des plaques",
-          "minutes": 25,
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "s_geo:d0:q0",
               "type": "qcm",
-              "prompt": "Comment appelle-t-on le point en profondeur où se produit la rupture brutale des roches à l’origine d’un séisme ?",
+              "section": "Partie 1 — Structure interne du globe et mouvements des plaques",
+              "prompt": "Observe la coupe géologique ci-dessus. Que représente la « Zone 1 (?) » où deux plaques s’écartent et où du magma remonte pour créer un nouveau plancher océanique ?",
               "opts": [
-                "Le foyer (ou hypocentre)",
-                "L’épicentre",
-                "La dorsale océanique",
-                "Le cratère"
+                "Une dorsale océanique (zone de divergence)",
+                "Une fosse de subduction (zone de convergence)",
+                "Une chaîne de collision continentale",
+                "Un foyer sismique profond dans le noyau"
               ],
               "answer": 0,
-              "explanation": "Le foyer (hypocentre) est en profondeur ; l’épicentre est le point en surface situé à la verticale du foyer.",
+              "explanation": "Au niveau d’une dorsale océanique (Zone 1), deux plaques lithosphériques divergent : la remontée et la fusion partielle du manteau forment en continu de la nouvelle lithosphère océanique basaltique.",
               "tier": 2,
-              "notionId": "s.4.geo_seisme",
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "tectonique",
+                    "quiz": true,
+                    "cap": "Coupe schématique des mouvements aux frontières des plaques"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q1",
+              "type": "tf",
+              "prompt": "Les plaques lithosphériques rigides reposent sur l’asthénosphère, constituée de roches solides mais ductiles (déformables lentement), et non de magma liquide.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "L’asthénosphère est solide (péridotites) mais portée à plus de 1 300 °C : elle est ductile et se déforme très lentement sans casser, permettant le déplacement des plaques rigides au-dessus.",
+              "tier": 2,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q2",
+              "type": "num",
+              "context": "<b>Document 1 — Mesures géodésiques par satellites GPS (moyennes sur 10 ans) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Couple de stations GPS</th><th>Plaques concernées</th><th>Variation de distance</th></tr></thead><tbody><tr><td><b>Paris – Brest</b> (témoin)</td><td>Eurasie – Eurasie</td><td>0 cm/an</td></tr><tr><td><b>Brest – New York</b></td><td>Eurasie – Amérique du Nord</td><td>+2,4 cm/an (éloignement)</td></tr><tr><td><b>Île de Pâques – Santiago</b></td><td>Nazca – Amérique du Sud</td><td>−6,5 cm/an (rapprochement)</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 1, quelle distance (en km) séparera en plus Brest et New York au bout de 5 millions d’années si leur vitesse d’écartement reste constante à 2,4 cm/an ?",
+              "answer": 120,
+              "unit": "km",
+              "tolerance": 0,
+              "explanation": "Une vitesse de 2,4 cm/an correspond à 24 km par million d’années (2,4 × 10⁻⁵ km × 10⁶ = 24 km/Ma). En 5 millions d’années : 24 × 5 = 120 km.",
+              "tier": 3,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q3",
+              "type": "qcm",
+              "prompt": "Dans le protocole GPS du Document 1, quel est le rôle scientifique du couple témoin Paris – Brest (0 cm/an) ?",
+              "opts": [
+                "Vérifier que deux points situés sur une même plaque rigide ne se déplacent pas l’un par rapport à l’autre",
+                "Prouver que les satellites GPS ne fonctionnent qu’en Europe",
+                "Montrer que l’océan Atlantique se referme entre la France et les États-Unis",
+                "Calculer la profondeur du noyau liquide terrestre"
+              ],
+              "answer": 0,
+              "explanation": "En démarche scientifique, le couple témoin Paris – Brest (sur la même plaque Eurasie) montre une variation nulle : cela confirme que les variations mesurées entre plaques différentes traduisent bien un mouvement relatif aux frontières des plaques.",
+              "tier": 3,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q4",
+              "type": "match",
+              "prompt": "Associe chaque structure géologique au phénomène tectonique correspondant.",
+              "items": [
+                [
+                  "Dorsale médio-atlantique",
+                  "Divergence et création de lithosphère océanique"
+                ],
+                [
+                  "Fosse du Pérou-Chili",
+                  "Subduction d’une plaque océanique sous un continent"
+                ],
+                [
+                  "Chaîne des Alpes / Himalaya",
+                  "Collision entre deux lithosphères continentales"
+                ],
+                [
+                  "Désintégration radioactive du manteau",
+                  "Source de chaleur interne moteur des plaques"
+                ]
+              ],
+              "choices": [
+                "Divergence et création de lithosphère océanique",
+                "Subduction d’une plaque océanique sous un continent",
+                "Collision entre deux lithosphères continentales",
+                "Source de chaleur interne moteur des plaques"
+              ],
+              "answer": [
+                "Divergence et création de lithosphère océanique",
+                "Subduction d’une plaque océanique sous un continent",
+                "Collision entre deux lithosphères continentales",
+                "Source de chaleur interne moteur des plaques"
+              ],
+              "explanation": "Les dorsales créent le plancher océanique par divergence ; les fosses marquent la subduction ; les hautes chaînes continentales résultent d’une collision ; l’énergie thermique interne issue de la radioactivité naturelle entretient la convection mantellique.",
+              "tier": 3,
+              "notionId": "s.4.geo_plaques",
               "chapterId": "s_geo",
               "subjectId": "svt",
               "points": 2
             },
             {
-              "id": "s_geo:d0:q1",
+              "id": "s_geo:d0:q5",
               "type": "qcm",
-              "prompt": "Quel type d’éruption volcanique est caractérisé par un magma visqueux riche en gaz, des explosions violentes et des nuées ardentes ?",
+              "section": "Partie 2 — Étude d’un séisme et exploitation de relevés sismiques",
+              "prompt": "Sur la coupe sismique ci-dessus, comment nomme-t-on le « Point B (?) » situé en profondeur sur la faille où les roches cassent brutalement ?",
               "opts": [
-                "Le volcanisme explosif",
-                "Le volcanisme effusif",
-                "Le volcanisme de dorsale uniquement",
-                "Le volcanisme sédimentaire"
+                "Le foyer (ou hypocentre)",
+                "L’épicentre",
+                "La chambre magmatique",
+                "La dorsale sismique"
               ],
               "answer": 0,
-              "explanation": "Un magma visqueux retient les gaz sous pression → éruption explosive (ex. Montagne Pelée, Vésuve), contrairement au magma fluide des coulées effusives.",
+              "explanation": "Le foyer (Point B) est le lieu précis en profondeur où se produit la rupture brutale des roches le long de la faille et d’où partent les ondes sismiques dans toutes les directions.",
+              "tier": 2,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "seisme",
+                    "quiz": true,
+                    "cap": "Rupture de faille et propagation des ondes sismiques"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q6",
+              "type": "num",
+              "context": "<b>Document 2 — Relevés d’un séisme de magnitude 6,2 (foyer à 12 km de profondeur, vitesse moyenne des ondes P = 6 km/s) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Station</th><th>Distance au foyer</th><th>Durée de trajet des ondes P</th><th>Intensité locale (EMS)</th></tr></thead><tbody><tr><td>Station S1 (proche épicentre)</td><td>18 km</td><td>3 s</td><td>VII (dégâts importants)</td></tr><tr><td>Station S2</td><td>?</td><td>14 s</td><td>V (secousse forte)</td></tr><tr><td>Station S3</td><td>150 km</td><td>25 s</td><td>III (faiblement ressenti)</td></tr></tbody></table></div>",
+              "prompt": "En utilisant la vitesse des ondes P (6 km/s) et les données du Document 2, calcule la distance (en km) entre le foyer et la station S2.",
+              "answer": 84,
+              "unit": "km",
+              "tolerance": 0,
+              "explanation": "La distance parcourue par les ondes sismiques vaut d = v × t = 6 km/s × 14 s = 84 km.",
+              "tier": 3,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q7",
+              "type": "qcm",
+              "prompt": "D’après le Document 2, pourquoi l’intensité locale passe-t-elle de VII (station S1) à III (station S3) alors que la magnitude reste égale à 6,2 pour les trois stations ?",
+              "opts": [
+                "La magnitude mesure l’énergie unique libérée au foyer, tandis que l’intensité dépend des dégâts locaux qui diminuent avec la distance",
+                "La magnitude augmente avec la distance alors que l’intensité reste constante partout",
+                "Le sismomètre de la station S3 est tombé en panne pendant la secousse",
+                "Il y a eu trois séismes différents de magnitudes VII, V et III"
+              ],
+              "answer": 0,
+              "explanation": "Un séisme possède une seule magnitude (énergie libérée au foyer), mais plusieurs intensités en surface : plus on s’éloigne de l’épicentre, plus les ondes s’atténuent et moins les dégâts sont importants.",
+              "tier": 3,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q8",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes concernant la prévention face aux séismes.",
+              "opts": [
+                "Il est actuellement impossible de prédire avec précision le jour et l’heure d’un séisme",
+                "Les constructions parasismiques limitent l’effondrement des bâtiments en absorbant les secousses",
+                "On peut empêcher une faille de casser en injectant de l’eau froide dans le foyer",
+                "La carte d’aléa sismique repose sur l’étude des failles actives et des séismes historiques"
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Les séismes restent imprévisibles à court terme : la protection repose donc sur la cartographie de l’aléa (failles et archives historiques), les normes parasismiques et l’éducation aux gestes de sécurité.",
+              "tier": 3,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q9",
+              "type": "text",
+              "prompt": "Quel nom donne-t-on au tracé graphique enregistré par un sismomètre lors du passage des ondes sismiques ?",
+              "answer": [
+                "sismogramme",
+                "un sismogramme",
+                "le sismogramme"
+              ],
+              "explanation": "Le sismomètre (ou sismographe) est l’appareil de mesure ; le tracé obtenu en fonction du temps est le sismogramme.",
+              "tier": 2,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q10",
+              "type": "qcm",
+              "section": "Partie 3 — Volcanisme, démarche expérimentale et aléa géologique",
+              "prompt": "Observe le schéma comparatif des deux dynamismes volcaniques. Quel couple associe correctement un type de volcan, son magma et ses manifestations ?",
+              "opts": [
+                "Volcan explosif : magma visqueux riche en silice → dôme de lave, panache de cendres et nuées ardentes",
+                "Volcan effusif : magma très visqueux bloquant les gaz → nuées ardentes destructrices",
+                "Volcan explosif : magma très fluide pauvre en gaz → longues coulées de lave calmes",
+                "Volcan effusif : aucune émission de lave, uniquement de la vapeur d’eau froide"
+              ],
+              "answer": 0,
+              "explanation": "Un magma visqueux (riche en silice) empêche les gaz volcaniques de s’échapper facilement : la pression monte jusqu’à provoquer des explosions violentes, des dômes et des nuées ardentes.",
+              "tier": 2,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "volcan",
+                    "cap": "Dynamisme effusif versus dynamisme explosif"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q11",
+              "type": "qcm",
+              "context": "<b>Document 3 — Expérience de modélisation du dégazage magmatique au laboratoire :</b><br>On teste l’hypothèse que la <b>viscosité</b> du magma contrôle la violence d’une éruption en plaçant 1 comprimé effervescent (source de gaz identique) au fond de deux tubes :<div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Tube</th><th>Contenu (50 mL à 20 °C)</th><th>Comprimé effervescent</th><th>Observation après 30 s</th></tr></thead><tbody><tr><td><b>Tube A (témoin)</b></td><td>Purée très fluide (peu visqueuse)</td><td>1 comprimé entier</td><td>Bulles qui montent librement, débordement lent et régulier</td></tr><tr><td><b>Tube B (test)</b></td><td>Purée très épaisse (très visqueuse)</td><td>1 comprimé entier</td><td>Gaz piégés sous un bouchon, puis projection brutale de purée</td></tr></tbody></table></div>",
+              "prompt": "Quelle conclusion scientifique rigoureuse peut-on tirer de la comparaison entre le Tube A (témoin) et le Tube B (test) du Document 3 ?",
+              "opts": [
+                "À quantité de gaz égale, une forte viscosité piège les gaz et déclenche une éruption plus explosive",
+                "La température de l’eau est le seul facteur responsable des projections volcaniques",
+                "Un magma fluide provoque toujours des projections plus violentes qu’un magma visqueux",
+                "Les gaz ne jouent aucun rôle dans le déclenchement d’une éruption volcanique"
+              ],
+              "answer": 0,
+              "explanation": "Un seul paramètre varie entre A et B (la viscosité) ; le volume, la température et la dose de gaz sont maintenus constants. Les projections brutales n’ayant lieu que dans le tube B, l’hypothèse est validée : plus le magma est visqueux, plus les gaz piégés rendent l’éruption explosive.",
+              "tier": 3,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Basalte (effusif)",
+                      49
+                    ],
+                    [
+                      "Andésite (explosif)",
+                      60
+                    ],
+                    [
+                      "Rhyolite (explosif)",
+                      72
+                    ]
+                  ],
+                  {
+                    "u": "% SiO₂",
+                    "t": "Teneur en silice (facteur de viscosité) de trois magmas"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q12",
+              "type": "tf",
+              "prompt": "Si l’on avait mis 1 comprimé effervescent dans le Tube A (purée fluide) et 3 comprimés dans le Tube B (purée épaisse), l’expérience serait restée scientifiquement valide pour tester le rôle de la viscosité.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : dans une démarche expérimentale rigoureuse, un seul facteur doit varier entre le lot témoin et le lot test. Faire varier simultanément la viscosité ET la quantité de gaz rendrait impossible de savoir lequel cause les projections.",
+              "tier": 4,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q13",
+              "type": "order",
+              "prompt": "Remets dans l’ordre logique les quatre étapes qui mènent à la protection des populations sur un volcan explosif surveillé.",
+              "items": [
+                "Remontée du magma en profondeur dans l’édifice volcanique",
+                "Détection de signes précurseurs (essaims de microséismes, gonflement GPS, gaz)",
+                "Déclenchement de l’alerte par l’observatoire volcanologique et la préfecture",
+                "Évacuation préventive des habitants hors de la zone exposée aux nuées ardentes"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Contrairement aux séismes, la remontée du magma provoque des signes précurseurs mesurables qui permettent d’alerter puis d’évacuer les habitants avant le paroxysme éruptif.",
+              "tier": 3,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d0:q14",
+              "type": "num",
+              "prompt": "Lors d’une éruption explosive, une nuée ardente descend la vallée à 150 km/h (soit 2,5 km/min). Combien de minutes lui faut-il pour parcourir 10 km jusqu’à un port côtier ?",
+              "answer": 4,
+              "unit": "min",
+              "tolerance": 0,
+              "explanation": "t = d ÷ v = 10 km ÷ 2,5 km/min = 4 minutes. Une telle rapidité explique pourquoi l’évacuation doit avoir lieu avant l’éruption dès les signes précurseurs.",
+              "tier": 3,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d0:q15",
+              "type": "essay",
+              "section": "Partie 4 — Justification scientifique rédigée (démarche d’interprétation)",
+              "context": "<b>Document 4 — Bilan géophysique d’une région côtière peuplée (85 000 habitants à 12 km du sommet) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Indicateur mesuré</th><th>Valeur relevée</th></tr></thead><tbody><tr><td>Mouvement GPS des plaques</td><td>Convergence de 7 cm/an au bord d’une fosse océanique de 8 000 m</td></tr><tr><td>Profondeur des foyers sismiques</td><td>Répartis en plan incliné de 15 km à 420 km sous le continent</td></tr><tr><td>Magma analysé</td><td>Andésite contenant 62 % de silice (SiO₂) et riche en gaz</td></tr><tr><td>Surveillance récente (48 h)</td><td>+450 microséismes/jour et gonflement du flanc de +6 cm</td></tr></tbody></table></div>",
+              "prompt": "À partir des données chiffrées du Document 4, rédige un paragraphe scientifique structuré (60 à 150 mots) pour : 1) identifier le contexte tectonique de cette région, 2) déterminer le type de volcanisme attendu et le niveau de risque, 3) justifier la décision immédiate à prendre pour protéger la population.",
+              "answer": "Je vois dans le Document 4 une convergence de 7 cm/an près d’une fosse de 8 000 m avec des foyers sismiques alignés jusqu’à 420 km de profondeur. Or je sais que cet alignement profond caractérise la plongée d’une lithosphère océanique sous un continent : il s’agit donc d’une zone de subduction. De plus, le magma andésitique à 62 % de silice est visqueux et piège les gaz, ce qui annonce une éruption explosive dangereuse (nuées ardentes). Comme 85 000 habitants vivent à 12 km, le croisement d’un aléa fort et d’enjeux élevés crée un risque majeur. Face aux 450 microséismes quotidiens et au gonflement de 6 cm, signes précurseurs d’une remontée magmatique, les autorités doivent déclencher l’alerte et évacuer préventivement la zone.",
+              "explanation": "",
+              "model": "Je vois dans le Document 4 une convergence de 7 cm/an près d’une fosse de 8 000 m avec des foyers sismiques alignés jusqu’à 420 km de profondeur. Or je sais que cet alignement profond caractérise la plongée d’une lithosphère océanique sous un continent : il s’agit donc d’une zone de subduction. De plus, le magma andésitique à 62 % de silice est visqueux et piège les gaz, ce qui annonce une éruption explosive dangereuse (nuées ardentes). Comme 85 000 habitants vivent à 12 km, le croisement d’un aléa fort et d’enjeux élevés crée un risque majeur. Face aux 450 microséismes quotidiens et au gonflement de 6 cm, signes précurseurs d’une remontée magmatique, les autorités doivent déclencher l’alerte et évacuer préventivement la zone.",
+              "analysis": [
+                "Relevé de données chiffrées exactes : convergence 7 cm/an, fosse 8 000 m, foyers jusqu’à 420 km → identification correcte de la subduction.",
+                "Lien silice (62 %) → magma visqueux → gaz piégés → volcanisme explosif (nuées ardentes) + définition du risque (aléa × enjeux = 85 000 hab.).",
+                "Exploitation des signes précurseurs (450 microséismes/j, gonflement +6 cm) → décision adaptée d’alerte et d’évacuation préventive."
+              ],
+              "errors": [
+                "Ne pas confondre subduction (fosse océanique + foyers profonds) et dorsale (divergence).",
+                "Ne pas proposer d’attendre les coulées de lave ou de rester confiné face à des nuées ardentes : seule l’évacuation protège."
+              ],
+              "rubric": [
+                {
+                  "label": "Identification du contexte tectonique appuyée sur les chiffres",
+                  "max": 1,
+                  "detail": "0 : absent/faux ; 0,5 : subduction nommée sans chiffres ; 1 : subduction justifiée par convergence 7 cm/an, fosse et foyers jusqu’à 420 km."
+                },
+                {
+                  "label": "Lien viscosité du magma → volcanisme explosif et évaluation du risque",
+                  "max": 1,
+                  "detail": "0 : erreur de dynamisme ; 0,5 : explosif sans notion de risque ; 1 : lien 62 % silice/visqueux/explosif + risque majeur (aléa + 85 000 habitants)."
+                },
+                {
+                  "label": "Exploitation des signes précurseurs et mesure de protection justifiée",
+                  "max": 1,
+                  "detail": "0 : mesure inadaptée ; 0,5 : évacuation sans citer les signes ; 1 : microséismes + gonflement reliés à la décision d’évacuation préventive."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 150,
+              "tier": 4,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 3
+            }
+          ]
+        },
+        {
+          "id": "s_geo:dst1",
+          "chapterId": "s_geo",
+          "subjectId": "svt",
+          "title": "Contrôle court — Tectonique des plaques, séismes et volcanisme",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "s_geo:d1:q0",
+              "type": "qcm",
+              "section": "Questions rapides — Plaques lithosphériques et séismes",
+              "prompt": "Observe la coupe d’un séisme ci-dessus. Quel point correspond au « Point A (?) » situé en surface à la verticale exacte de la rupture ?",
+              "opts": [
+                "L’épicentre",
+                "Le foyer",
+                "La faille inverse",
+                "L’asthénosphère"
+              ],
+              "answer": 0,
+              "explanation": "L’épicentre (Point A) est le point de la surface terrestre situé à la verticale du foyer : c’est là que les ondes sismiques arrivent en premier et que les dégâts sont les plus forts.",
+              "tier": 2,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "seisme",
+                    "quiz": true,
+                    "cap": "Localisation du foyer et de l’épicentre"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_geo:d1:q1",
+              "type": "tf",
+              "prompt": "La lithosphère regroupe uniquement la croûte terrestre, sans aucune partie du manteau.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : la lithosphère rigide comprend la croûte (océanique ou continentale) PLUS la partie superficielle froide et cassante du manteau supérieur.",
+              "tier": 2,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d1:q2",
+              "type": "qcm",
+              "prompt": "Quelle preuve paléontologique Alfred Wegener (1912) a-t-il utilisée pour soutenir que l’Afrique et l’Amérique du Sud étaient autrefois réunies ?",
+              "opts": [
+                "La présence des mêmes fossiles terrestres (Mesosaurus, Glossopteris) sur les deux continents aujourd’hui séparés par l’Atlantique",
+                "Les mesures en temps réel des satellites GPS américains et européens",
+                "La découverte de volcans effusifs identiques sur Mars et Vénus",
+                "L’absence totale de séismes le long de la dorsale médio-atlantique"
+              ],
+              "answer": 0,
+              "explanation": "Des espèces terrestres incapables de traverser un océan de 5 000 km ont laissé des fossiles identiques de part et d’autre de l’Atlantique Sud, preuve que ces continents formaient autrefois un seul bloc.",
+              "tier": 2,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d1:q3",
+              "type": "text",
+              "prompt": "Quel terme géologique désigne l’enfoncement d’une plaque lithosphérique océanique dense dans le manteau au niveau d’une fosse ?",
+              "answer": [
+                "subduction",
+                "la subduction"
+              ],
+              "explanation": "La subduction est le plongement d’une lithosphère océanique devenue vieille, froide et dense sous une plaque chevauchante.",
+              "tier": 2,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_geo:d1:q4",
+              "type": "num",
+              "section": "Calculs, associations et analyse de risques",
+              "prompt": "Deux plaques divergent à la vitesse de 3,5 cm/an. De combien de kilomètres s’écartent-elles en 4 millions d’années ?",
+              "answer": 140,
+              "unit": "km",
+              "tolerance": 0,
+              "explanation": "3,5 cm/an équivaut à 35 km par million d’années. En 4 Ma : 35 × 4 = 140 km.",
+              "tier": 3,
+              "notionId": "s.4.geo_plaques",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d1:q5",
+              "type": "qcm",
+              "prompt": "Sur le Piton de la Fournaise (La Réunion), on observe des fontaines de lave fluide et de longues coulées rouges qui descendent les pentes sans nuées ardentes. Ce volcan est :",
+              "opts": [
+                "un volcan effusif à magma fluide pauvre en silice",
+                "un volcan explosif à magma visqueux bloquant les gaz",
+                "un volcan éteint situé au centre d’une collision continentale",
+                "un séisme sous-marin sans émission de roche en fusion"
+              ],
+              "answer": 0,
+              "explanation": "Le Piton de la Fournaise est l’exemple classique de volcan effusif : son magma basaltique fluide laisse les gaz s’échapper facilement et produit de longues coulées de lave.",
               "tier": 2,
               "notionId": "s.4.geo_volc_risq",
               "chapterId": "s_geo",
@@ -1221,65 +1708,134 @@
               "points": 2
             },
             {
-              "id": "s_geo:d0:q2",
-              "type": "num",
-              "prompt": "Deux plaques s’écartent à la vitesse de 4 cm/an. Quelle distance (en km) les sépare au bout de 1 million d’années ? (Rappel : 1 cm/an = 10 km/Ma)",
-              "answer": 40,
-              "explanation": "4 cm/an × 1 000 000 ans = 4 000 000 cm = 40 000 m = 40 km (astuce : 4 × 10 = 40 km/Ma).",
-              "tier": 2,
-              "notionId": "s.4.geo_plaques",
-              "chapterId": "s_geo",
-              "subjectId": "svt",
-              "points": 2,
-              "tolerance": 0,
-              "unit": "km"
-            },
-            {
-              "id": "s_geo:d0:q3",
+              "id": "s_geo:d1:q6",
               "type": "match",
-              "prompt": "Associe chaque structure géologique au mouvement des plaques correspondant.",
+              "prompt": "Associe chaque grandeur ou outil géologique à sa définition exacte.",
               "items": [
                 [
-                  "Dorsale océanique",
-                  "Divergence (écartement et création de lithosphère)"
+                  "Magnitude",
+                  "Mesure l’énergie libérée au foyer (unique pour un séisme)"
                 ],
                 [
-                  "Fosse océanique (subduction)",
-                  "Convergence (plongement d’une plaque sous une autre)"
+                  "Intensité (EMS)",
+                  "Évalue les dégâts locaux observés en surface"
                 ],
                 [
-                  "Chaîne de montagnes (collision)",
-                  "Convergence de deux plaques continentales"
+                  "Sismomètre",
+                  "Capteur qui enregistre les vibrations du sol"
+                ],
+                [
+                  "Aléa naturel",
+                  "Probabilité qu’un phénomène dangereux se produise dans une zone"
                 ]
               ],
               "choices": [
-                "Divergence (écartement et création de lithosphère)",
-                "Convergence (plongement d’une plaque sous une autre)",
-                "Convergence de deux plaques continentales"
+                "Mesure l’énergie libérée au foyer (unique pour un séisme)",
+                "Évalue les dégâts locaux observés en surface",
+                "Capteur qui enregistre les vibrations du sol",
+                "Probabilité qu’un phénomène dangereux se produise dans une zone"
               ],
               "answer": [
-                "Divergence (écartement et création de lithosphère)",
-                "Convergence (plongement d’une plaque sous une autre)",
-                "Convergence de deux plaques continentales"
+                "Mesure l’énergie libérée au foyer (unique pour un séisme)",
+                "Évalue les dégâts locaux observés en surface",
+                "Capteur qui enregistre les vibrations du sol",
+                "Probabilité qu’un phénomène dangereux se produise dans une zone"
               ],
-              "explanation": "Divergence aux dorsales ; convergence par subduction (fosse) ou collision (chaînes de montagnes comme l’Himalaya).",
-              "tier": 2,
+              "explanation": "Bien distinguer magnitude (énergie au foyer) et intensité (dégâts en surface), ainsi que le capteur (sismomètre) et l’aléa (probabilité du phénomène naturel).",
+              "tier": 3,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d1:q7",
+              "type": "multi",
+              "prompt": "Coche TOUS les signes précurseurs surveillés par un observatoire volcanologique pour anticiper une éruption.",
+              "opts": [
+                "Une augmentation brutale du nombre de microséismes sous le volcan",
+                "Le gonflement du volcan mesuré par balises GPS et inclinomètres",
+                "Des variations de température et de composition des gaz fumerolliens",
+                "La baisse de la salinité de l’eau de mer à 2 000 km de distance"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "La montée du magma fracture les roches (microséismes), déforme l’édifice (gonflement GPS) et modifie le dégazage en surface : ces trois paramètres permettent de prévoir l’éruption à court terme.",
+              "tier": 3,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d1:q8",
+              "type": "num",
+              "prompt": "Un séisme se déclenche à 72 km d’une station équipée d’un sismomètre. Les ondes P se propagent à 6 km/s. Combien de secondes mettent-elles pour atteindre la station ?",
+              "answer": 12,
+              "unit": "s",
+              "tolerance": 0,
+              "explanation": "t = d ÷ v = 72 km ÷ 6 km/s = 12 s.",
+              "tier": 3,
+              "notionId": "s.4.geo_seisme",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d1:q9",
+              "type": "order",
+              "prompt": "Range les enveloppes internes de la Terre de la surface vers le centre du globe.",
+              "items": [
+                "Lithosphère rigide (croûte + haut du manteau supérieur)",
+                "Asthénosphère ductile",
+                "Manteau inférieur solide",
+                "Noyau externe liquide puis noyau interne solide"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "De la surface (0 km) au centre (6 371 km), on traverse successivement la lithosphère, l’asthénosphère, le manteau inférieur, le noyau externe liquide et la graine interne solide.",
+              "tier": 3,
               "notionId": "s.4.geo_plaques",
               "chapterId": "s_geo",
               "subjectId": "svt",
-              "points": 3
+              "points": 2
             },
             {
-              "id": "s_geo:d0:q4",
+              "id": "s_geo:d1:q10",
+              "type": "qcm",
+              "prompt": "Une île volcanique inhabitée située au milieu de l’océan Pacifique entre violemment en éruption chaque année. Comment qualifie-t-on le risque volcanique sur cette île ?",
+              "opts": [
+                "Nul, car en l’absence d’enjeux humains (habitants, infrastructures), Risque = Aléa × Enjeux = 0",
+                "Maximal, car l’aléa volcanique y est très fréquent",
+                "Élevé uniquement pendant les éruptions effusives",
+                "Impossible à déterminer sans mesurer la magnitude d’un séisme"
+              ],
+              "answer": 0,
+              "explanation": "Le risque géologique naît uniquement de la rencontre entre un aléa naturel et des enjeux humains vulnérables. Sans population ni biens exposés, le risque est nul même si l’aléa est très fort.",
+              "tier": 4,
+              "notionId": "s.4.geo_volc_risq",
+              "chapterId": "s_geo",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_geo:d1:q11",
               "type": "tf",
-              "prompt": "La lithosphère rigide repose sur l’asthénosphère, qui est liquide comme de l’eau.",
+              "prompt": "Une chaîne de montagnes comme l’Himalaya se forme lorsque deux plaques continentales s’écartent l’une de l’autre.",
               "opts": [
                 "Vrai",
                 "Faux"
               ],
               "answer": 1,
-              "explanation": "Faux ! L’asthénosphère est SOLIDE mais ductile (déformable à haute température), jamais entièrement liquide.",
-              "tier": 1,
+              "explanation": "Faux : l’Himalaya résulte d’une convergence par collision entre la plaque indienne et la plaque eurasiatique, ce qui plisse et épaissit la croûte continentale.",
+              "tier": 2,
               "notionId": "s.4.geo_plaques",
               "chapterId": "s_geo",
               "subjectId": "svt",
@@ -1721,7 +2277,11 @@
           "notionId": "s.4.rep_cycle",
           "chapterId": "s_rep",
           "subjectId": "svt",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans un cycle de 28 jours, l'ovulation a lieu au 14ᵉ jour du cycle (14 jours avant le début des règles suivantes).",
+            "Attention au piège de comptage : le 3 mars est déjà le jour 1 (J1) du cycle, et non le jour 0 !"
+          ]
         },
         {
           "id": "s_rep:q5",
@@ -1773,7 +2333,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Rappelle-toi le rôle de la muqueuse utérine (endomètre) qui s'épaissit et se vascularise à chaque cycle.",
+            "Demande-toi ce que devient cette couche superficielle à la fin du cycle lorsqu'aucun embryon ne s'y implante."
+          ]
         },
         {
           "id": "s_rep:q8",
@@ -1881,89 +2445,634 @@
           "id": "s_rep:dst0",
           "chapterId": "s_rep",
           "subjectId": "svt",
-          "title": "Contrôle bilan — Puberté et reproduction humaine",
-          "minutes": 25,
+          "title": "Contrôle bilan — Puberté, hormones et reproduction humaine",
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "s_rep:d0:q0",
               "type": "qcm",
-              "prompt": "Quel organe situé à la base du cerveau libère des hormones dans le sang pour déclencher la puberté ?",
+              "section": "Partie 1 — Déclenchement hormonal de la puberté (démarche expérimentale)",
+              "context": "<b>Document 1 — Expériences historiques chez de jeunes rats femelles impubères :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Lot</th><th>Traitement appliqué</th><th>Résultat après 3 semaines</th></tr></thead><tbody><tr><td><b>Lot 1 (témoin)</b></td><td>Aucune opération</td><td>Développement normal des ovaires et de l’utérus à la puberté</td></tr><tr><td><b>Lot 2</b></td><td>Ablation de l’hypophyse (base du cerveau)</td><td>Ovaires et utérus restent infantiles (pas de puberté)</td></tr><tr><td><b>Lot 3</b></td><td>Ablation de l’hypophyse + injections sanguines d’extraits d’hypophyse</td><td>Développement normal des ovaires et de l’utérus restauré</td></tr></tbody></table></div>",
+              "prompt": "Que démontre rigoureusement la comparaison des Lots 1, 2 et 3 du Document 1 ?",
               "opts": [
-                "L’hypophyse",
-                "Le foie",
-                "L’estomac",
-                "La moelle épinière"
+                "L’hypophyse commande le développement des ovaires à distance grâce à des messagers chimiques (hormones) transportés par le sang",
+                "L’hypophyse commande les ovaires uniquement par des nerfs moteurs directs",
+                "Les ovaires déclenchent eux-mêmes la formation du cerveau à la puberté",
+                "La puberté dépend exclusivement de l’alimentation sans intervention hormonale"
               ],
               "answer": 0,
-              "explanation": "L’hypophyse sécrète des hormones cérébrales transportées par le sang qui stimulent les ovaires ou les testicules.",
+              "explanation": "L’ablation de l’hypophyse (Lot 2) empêche la puberté, mais l’injection d’extraits hypophysaires dans le sang (Lot 3) restaure un développement identique au témoin (Lot 1) : la communication est donc hormonale (par voie sanguine).",
+              "tier": 3,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q1",
+              "type": "qcm",
+              "prompt": "Comment s’appellent les deux hormones cérébrales sécrétées par l’hypophyse qui stimulent les testicules et les ovaires dès la puberté ?",
+              "opts": [
+                "FSH et LH",
+                "Insuline et adrénaline",
+                "Mélatonine et dopamine",
+                "Hémoglobine et amylase"
+              ],
+              "answer": 0,
+              "explanation": "À la puberté, l’hypophyse libère dans le sang des taux croissants de FSH et de LH, qui stimulent l’activité des gonades (ovaires et testicules).",
               "tier": 2,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q2",
+              "type": "tf",
+              "prompt": "Une hormone circule dans tout le sang, mais elle n’agit que sur les cellules cibles qui possèdent des récepteurs spécifiques à cette hormone.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : c’est la spécificité hormone-récepteur qui explique qu’une hormone transportée partout dans le sang ne modifie l’activité que de ses organes cibles.",
+              "tier": 2,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q3",
+              "type": "match",
+              "prompt": "Associe chaque hormone ou organe reproducteur à sa fonction précise.",
+              "items": [
+                [
+                  "Testostérone",
+                  "Hormone testiculaire responsable des caractères sexuels masculins"
+                ],
+                [
+                  "Œstrogènes et progestérone",
+                  "Hormones ovariennes préparant la muqueuse utérine"
+                ],
+                [
+                  "Épididyme et canaux déférents",
+                  "Maturation et acheminement des spermatozoïdes"
+                ],
+                [
+                  "Trompes de Fallope",
+                  "Lieu de rencontre entre l’ovule et le spermatozoïde"
+                ]
+              ],
+              "choices": [
+                "Hormone testiculaire responsable des caractères sexuels masculins",
+                "Hormones ovariennes préparant la muqueuse utérine",
+                "Maturation et acheminement des spermatozoïdes",
+                "Lieu de rencontre entre l’ovule et le spermatozoïde"
+              ],
+              "answer": [
+                "Hormone testiculaire responsable des caractères sexuels masculins",
+                "Hormones ovariennes préparant la muqueuse utérine",
+                "Maturation et acheminement des spermatozoïdes",
+                "Lieu de rencontre entre l’ovule et le spermatozoïde"
+              ],
+              "explanation": "Les gonades produisent à la fois les gamètes et les hormones sexuelles ; la fécondation a lieu dans le tiers supérieur des trompes de Fallope.",
+              "tier": 3,
               "notionId": "s.4.rep_pub",
               "chapterId": "s_rep",
               "subjectId": "svt",
               "points": 2
             },
             {
-              "id": "s_rep:d0:q1",
+              "id": "s_rep:d0:q4",
               "type": "qcm",
-              "prompt": "Dans quelle partie de l’appareil reproducteur féminin a lieu la fécondation ?",
+              "section": "Partie 2 — Cycle ovarien, cycle utérin et fécondation",
+              "prompt": "Observe le schéma du cycle féminin de 28 jours ci-dessus. Quel événement survient autour du 14ᵉ jour sous l’effet d’un pic de LH ?",
               "opts": [
-                "Dans les trompes de Fallope",
-                "Dans le vagin",
-                "Dans la vessie",
-                "À l’extérieur du corps"
+                "L’ovulation (libération d’un ovule par l’ovaire)",
+                "Le début des règles (élimination de la muqueuse utérine)",
+                "La nidation immédiate du fœtus dans l’ovaire",
+                "L’arrêt définitif de la production d’hormones ovariennes"
               ],
               "answer": 0,
-              "explanation": "La rencontre entre un spermatozoïde et un ovule (fécondation) se produit dans la trompe, avant la nidation dans l’utérus.",
+              "explanation": "Dans un cycle de 28 jours, le pic de LH déclenche l’ovulation vers J14. L’ovule survit environ 24 h tandis que les spermatozoïdes peuvent survivre 3 à 5 jours dans les voies génitales.",
               "tier": 2,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "cycle",
+                    "cap": "Synchronisation du cycle ovarien et du cycle utérin (28 jours)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q5",
+              "type": "num",
+              "prompt": "Une jeune femme possède un cycle régulier de 30 jours (la phase après ovulation dure toujours 14 jours). Si ses règles débutent le 2 avril (J1), autour de quel jour d’avril aura lieu son ovulation ?",
+              "answer": 17,
+              "tolerance": 0,
+              "explanation": "L’ovulation se produit 14 jours avant la fin du cycle, soit à J(30 − 14) = J16. Si J1 est le 2 avril, J16 tombe le 2 + 15 = 17 avril.",
+              "tier": 4,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q6",
+              "type": "qcm",
+              "prompt": "En l’absence de fécondation, quel signal hormonal provoque directement la dégradation de la muqueuse utérine (les règles) en fin de cycle ?",
+              "opts": [
+                "La chute brutale des taux d’œstrogènes et de progestérone en fin de cycle",
+                "Un pic maximal de testostérone vers J28",
+                "La montée brutale de progestérone au 28ᵉ jour",
+                "La rupture du cordon ombilical"
+              ],
+              "answer": 0,
+              "explanation": "Sans embryon implanté, la sécrétion ovarienne de progestérone et d’œstrogènes chute à la fin du cycle : la muqueuse utérine (endomètre) n’est plus maintenue et se détache, provoquant les règles.",
+              "tier": 3,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q7",
+              "type": "qcm",
+              "prompt": "Observe ce schéma de cellule animale : après la fécondation, la cellule-œuf possède un noyau unique (repère 2) issu de :",
+              "opts": [
+                "la fusion du noyau d’un spermatozoïde et du noyau d’un ovule",
+                "la division en deux d’une cellule musculaire utérine",
+                "la fusion de cent spermatozoïdes avec la paroi de l’ovaire",
+                "l’entrée d’une hormone hypophysaire dans un globule rouge"
+              ],
+              "answer": 0,
+              "explanation": "La fécondation est l’union d’un seul gamète mâle (spermatozoïde) et d’un gamète femelle (ovule) : la fusion de leurs deux noyaux forme la première cellule du nouvel individu, la cellule-œuf.",
+              "tier": 2,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "CELLULE",
+                "args": [
+                  {
+                    "mode": "animale",
+                    "quiz": true,
+                    "cap": "Organisation générale d’une cellule animale (repères 1, 2, 3)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q8",
+              "type": "order",
+              "prompt": "Remets dans l’ordre chronologique les étapes conduisant de l’ovulation à la naissance.",
+              "items": [
+                "Ovulation et rencontre des gamètes dans la trompe de Fallope (fécondation)",
+                "Divisions de la cellule-œuf en embryon durant sa descente vers l’utérus",
+                "Nidation (implantation) de l’embryon dans la muqueuse utérine vers le 7ᵉ jour",
+                "Développement du fœtus relié au placenta puis accouchement vers 9 mois"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Fécondation dans la trompe → premières divisions cellulaires → nidation dans l’endomètre (environ J7 après fécondation) → développement embryonnaire puis fœtal jusqu’à l’accouchement.",
+              "tier": 3,
               "notionId": "s.4.rep_fecond",
               "chapterId": "s_rep",
               "subjectId": "svt",
               "points": 2
             },
             {
-              "id": "s_rep:d0:q2",
-              "type": "qcm",
-              "prompt": "Quel moyen de protection empêche à la fois une grossesse non désirée ET les infections sexuellement transmissibles (IST) ?",
+              "id": "s_rep:d0:q9",
+              "type": "text",
+              "prompt": "Comment s’appelle l’implantation de l’embryon dans la paroi interne épaissie de l’utérus, environ 7 jours après la fécondation ?",
+              "answer": [
+                "nidation",
+                "la nidation"
+              ],
+              "explanation": "La nidation correspond à l’enfouissement de l’embryon dans l’endomètre richement vascularisé ; elle stoppe la chute hormonale et donc l’arrivée des règles.",
+              "tier": 2,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q10",
+              "type": "num",
+              "section": "Partie 3 — Échanges placentaires, santé fœtale et contraception",
+              "context": "<b>Document 2 — Dosages sanguins dans le cordon ombilical (pour 100 mL de sang fœtal) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Élément dosé</th><th>Sang arrivant au placenta (artères ombilicales)</th><th>Sang quittant le placenta vers le fœtus (veine ombilicale)</th></tr></thead><tbody><tr><td>Dioxygène (O₂)</td><td>8 mL</td><td>16 mL</td></tr><tr><td>Glucose</td><td>65 mg</td><td>85 mg</td></tr><tr><td>Dioxyde de carbone (CO₂)</td><td>56 mL</td><td>48 mL</td></tr><tr><td>Éthanol (si alcool consommé)</td><td>0 mg/L (mère témoin)</td><td>0,5 g/L (si mère à 0,5 g/L)</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 2, quelle quantité de glucose (en mg) gagne 100 mL de sang fœtal lors de son passage au niveau du placenta ?",
+              "answer": 20,
+              "unit": "mg",
+              "tolerance": 0,
+              "explanation": "La teneur en glucose passe de 65 mg à 85 mg pour 100 mL de sang fœtal, soit un enrichissement de 85 − 65 = 20 mg pour 100 mL.",
+              "tier": 3,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q11",
+              "type": "tf",
+              "prompt": "Au niveau du placenta, le sang de la mère et le sang du fœtus se mélangent directement dans une poche commune.",
               "opts": [
-                "Le préservatif (masculin ou féminin)",
-                "La pilule contraceptive seule",
-                "L’implant hormonal seul",
-                "Le stérilet au cuivre seul"
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : les deux circulations restent séparées par une membrane très fine et très étendue (~14 m²). Les échanges (O₂, nutriments, CO₂) se font par diffusion sans mélange des sangs.",
+              "tier": 2,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q12",
+              "type": "qcm",
+              "prompt": "Observe le graphique comparant l’efficacité théorique de plusieurs méthodes contraceptives et la protection contre les IST. Quelle méthode empêche à la fois une grossesse et la transmission d’IST (VIH, chlamydiose) ?",
+              "opts": [
+                "Le préservatif (externe ou interne)",
+                "La pilule œstroprogestative seule",
+                "Le dispositif intra-utérin (DIU / stérilet) au cuivre seul",
+                "L’implant contraceptif hormonal sous-cutané seul"
               ],
               "answer": 0,
-              "explanation": "Seul le préservatif constitue une barrière physique efficace contre les IST en plus de son rôle contraceptif.",
+              "explanation": "La pilule, l’implant et le DIU sont très efficaces contre les grossesses non désirées, mais seul le préservatif crée une barrière physique bloquant aussi les micro-organismes responsables des IST.",
               "tier": 2,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Implant",
+                      99.9
+                    ],
+                    [
+                      "DIU cuivre",
+                      99.2
+                    ],
+                    [
+                      "Pilule (parfait)",
+                      99.7
+                    ],
+                    [
+                      "Préservatif (parfait)",
+                      98
+                    ]
+                  ],
+                  {
+                    "u": "%",
+                    "max": 105,
+                    "t": "Efficacité contraceptive théorique (sans erreur d’usage)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q13",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes sur le mode d’action des contraceptifs et de la contraception d’urgence.",
+              "opts": [
+                "La pilule hormonale bloque l’ovulation en empêchant le pic de LH",
+                "Le préservatif empêche les spermatozoïdes d’atteindre les voies génitales féminines",
+                "La contraception d’urgence (pilule du lendemain) doit être prise le plus tôt possible après un rapport non protégé pour retarder l’ovulation",
+                "La contraception d’urgence remplace durablement une contraception régulière et protège du VIH"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "La pilule bloque l’ovulation, le préservatif bloque la fécondation et les IST, et la contraception d’urgence retarde l’ovulation en situation exceptionnelle mais ne protège jamais des IST.",
+              "tier": 3,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q14",
+              "type": "num",
+              "prompt": "Un couple utilise la pilule en oubliant régulièrement des comprimés (efficacité pratique : 91 % par an). Sur 100 couples dans cette situation pendant un an, combien connaîtront une grossesse non désirée ?",
+              "answer": 9,
+              "tolerance": 0,
+              "explanation": "Si l’efficacité pratique est de 91 %, 100 − 91 = 9 couples sur 100 connaissent une grossesse non désirée en un an. La régularité d’utilisation est essentielle.",
+              "tier": 3,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d0:q15",
+              "type": "essay",
+              "section": "Partie 4 — Justification scientifique rédigée (exploitation des dosages placentaires)",
+              "prompt": "En t’appuyant sur les valeurs chiffrées du Document 2, rédige un paragraphe scientifique structuré (60 à 150 mots) expliquant : 1) comment le placenta assure les besoins vitaux du fœtus, 2) pourquoi la consommation d’alcool est strictement déconseillée pendant la grossesse (« zéro alcool pendant la grossesse »).",
+              "answer": "Je vois dans le Document 2 qu’en traversant le placenta, 100 mL de sang fœtal s’enrichissent en dioxygène (de 8 mL à 16 mL, soit +8 mL) et en glucose (de 65 mg à 85 mg, soit +20 mg), tout en perdant du CO₂ (de 56 mL à 48 mL). Or je sais que le placenta forme une surface d’échange fine et richement vascularisée entre le sang maternel et le sang fœtal sans les mélanger. Donc le placenta approvisionne le fœtus en O₂ et nutriments pour sa croissance et évacue ses déchets. Cependant, le tableau montre aussi que si la mère a 0,5 g/L d’éthanol dans le sang, la même concentration passe dans le sang fœtal (contre 0 mg/L chez la mère témoin). L’alcool franchissant la barrière placentaire et perturbant le développement du cerveau fœtal, l’abstinence totale est indispensable.",
+              "explanation": "",
+              "model": "Je vois dans le Document 2 qu’en traversant le placenta, 100 mL de sang fœtal s’enrichissent en dioxygène (de 8 mL à 16 mL, soit +8 mL) et en glucose (de 65 mg à 85 mg, soit +20 mg), tout en perdant du CO₂ (de 56 mL à 48 mL). Or je sais que le placenta forme une surface d’échange fine et richement vascularisée entre le sang maternel et le sang fœtal sans les mélanger. Donc le placenta approvisionne le fœtus en O₂ et nutriments pour sa croissance et évacue ses déchets. Cependant, le tableau montre aussi que si la mère a 0,5 g/L d’éthanol dans le sang, la même concentration passe dans le sang fœtal (contre 0 mg/L chez la mère témoin). L’alcool franchissant la barrière placentaire et perturbant le développement du cerveau fœtal, l’abstinence totale est indispensable.",
+              "analysis": [
+                "Exploitation chiffrée des échanges bénéfiques : O₂ (8 → 16 mL), glucose (65 → 85 mg), CO₂ (56 → 48 mL) dans le cordon ombilical.",
+                "Rappel du rôle du placenta comme surface d’échange sans mélange des sangs.",
+                "Comparaison avec le témoin (0 mg/L vs 0,5 g/L d’éthanol) expliquant le passage de l’alcool vers le fœtus et sa toxicité neurologique."
+              ],
+              "errors": [
+                "Ne pas écrire que le placenta « bloque tous les produits toxiques » : l’alcool, la nicotine et certains virus le traversent.",
+                "Ne pas affirmer que le sang maternel se mélange au sang fœtal."
+              ],
+              "rubric": [
+                {
+                  "label": "Exploitation chiffrée des échanges O₂ / glucose / CO₂ au placenta",
+                  "max": 1,
+                  "detail": "0 : pas de chiffres ; 0,5 : 1 donnée ; 1 : variations exactes de O₂, glucose et CO₂ citées avec unités."
+                },
+                {
+                  "label": "Explication du rôle physiologique du placenta (sans mélange des sangs)",
+                  "max": 1,
+                  "detail": "0 : hors sujet/faux ; 0,5 : rôle partiel ; 1 : surface d’échange approvisionnant le fœtus et évacuant ses déchets sans mélange."
+                },
+                {
+                  "label": "Démonstration du danger de l’alcool par comparaison au témoin",
+                  "max": 1,
+                  "detail": "0 : non traité ; 0,5 : danger affirmé sans données ; 1 : passage de 0,5 g/L d’éthanol (vs 0 témoin) relié au risque pour le développement fœtal."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 150,
+              "tier": 4,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 3
+            }
+          ]
+        },
+        {
+          "id": "s_rep:dst1",
+          "chapterId": "s_rep",
+          "subjectId": "svt",
+          "title": "Contrôle court — Puberté, cycle féminin et contraception",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "s_rep:d1:q0",
+              "type": "qcm",
+              "section": "Puberté et fonctionnement des appareils reproducteurs",
+              "prompt": "À partir de la puberté, comment fonctionne la production de gamètes chez l’homme par rapport à la femme ?",
+              "opts": [
+                "Continue et abondante toute la vie chez l’homme ; cyclique (un ovule par cycle) jusqu’à la ménopause chez la femme",
+                "Cyclique chez l’homme et continue chez la femme",
+                "Arrêtée dès l’âge de 20 ans chez les deux sexes",
+                "Déclenchée uniquement lors de la nidation chez l’homme"
+              ],
+              "answer": 0,
+              "explanation": "Les testicules produisent des millions de spermatozoïdes en continu de la puberté jusqu’à un âge avancé ; les ovaires libèrent un ovule par cycle (~28 jours) jusqu’à la ménopause (~50 ans).",
+              "tier": 2,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d1:q1",
+              "type": "tf",
+              "prompt": "La puberté correspond uniquement à l’apparition des poils et à la mue de la voix, sans acquisition de la capacité à se reproduire.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : la puberté rend les organes reproducteurs fonctionnels (production de gamètes) en parallèle du développement des caractères sexuels secondaires.",
+              "tier": 2,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d1:q2",
+              "type": "text",
+              "prompt": "Quel nom porte la petite glande située à la base du cerveau qui sécrète les hormones FSH et LH ?",
+              "answer": [
+                "hypophyse",
+                "l’hypophyse",
+                "l'hypophyse"
+              ],
+              "explanation": "L’hypophyse (située sous le cerveau) libère FSH et LH dans le sang pour stimuler les ovaires et les testicules.",
+              "tier": 2,
+              "notionId": "s.4.rep_pub",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_rep:d1:q3",
+              "type": "qcm",
+              "prompt": "Observe le schéma du cycle de 28 jours ci-dessus. Pendant quelle période la muqueuse utérine s’épaissit-elle et se vascularise-t-elle pour accueillir un éventuel embryon ?",
+              "opts": [
+                "De J5 jusqu’à J28 (après la fin des règles)",
+                "Uniquement entre J1 et J5 pendant les règles",
+                "Uniquement pendant les 24 heures de J14",
+                "Elle ne change jamais d’épaisseur au cours du cycle"
+              ],
+              "answer": 0,
+              "explanation": "Après l’élimination des règles (J1–J5), la muqueuse utérine (endomètre) se reconstruit sous l’effet des œstrogènes puis s’enrichit en vaisseaux grâce à la progestérone jusqu’à J28.",
+              "tier": 2,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "cycle",
+                    "cap": "Évolution de la muqueuse utérine sur un cycle de 28 jours"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_rep:d1:q4",
+              "type": "num",
+              "section": "Cycle, fécondation et maîtrise de la reproduction",
+              "prompt": "Un cycle de 28 jours débute le 5 mai (J1 = 1er jour des règles). Quel jour de mai correspond à la date probable de l’ovulation (J14) ?",
+              "answer": 18,
+              "tolerance": 0,
+              "explanation": "Si J1 est le 5 mai, alors J14 correspond au 5 + (14 − 1) = 18 mai.",
+              "tier": 3,
               "notionId": "s.4.rep_cycle",
               "chapterId": "s_rep",
               "subjectId": "svt",
               "points": 2
             },
             {
-              "id": "s_rep:d0:q3",
-              "type": "num",
-              "prompt": "Dans un cycle féminin régulier de 28 jours, autour de quel jour se produit l’ovulation ?",
-              "answer": 14,
-              "explanation": "L’ovulation survient 14 jours avant les règles suivantes, soit vers le 14e jour pour un cycle de 28 jours.",
+              "id": "s_rep:d1:q5",
+              "type": "qcm",
+              "prompt": "Pourquoi la période de fécondité d’une femme s’étend-elle sur environ 5 à 6 jours autour de l’ovulation et non pas sur une seule journée ?",
+              "opts": [
+                "Parce que les spermatozoïdes peuvent survivre 3 à 5 jours dans les voies génitales féminines et l’ovule environ 24 h",
+                "Parce que l’ovaire libère un ovule tous les jours pendant une semaine",
+                "Parce que la fécondation a lieu pendant les règles",
+                "Parce que le placenta stocke les spermatozoïdes pendant un mois"
+              ],
+              "answer": 0,
+              "explanation": "Un rapport survenu 3 à 4 jours avant l’ovulation peut féconder l’ovule grâce à la survie des spermatozoïdes dans les trompes ; l’ovule reste fécondable environ 24 h après sa libération.",
+              "tier": 3,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_rep:d1:q6",
+              "type": "match",
+              "prompt": "Associe chaque moyen contraceptif à son mécanisme principal d’action.",
+              "items": [
+                [
+                  "Préservatif externe ou interne",
+                  "Bloque le passage des spermatozoïdes et protège des IST"
+                ],
+                [
+                  "Pilule œstroprogestative",
+                  "Empêche l’ovulation par apport hormonal quotidien"
+                ],
+                [
+                  "DIU (stérilet) au cuivre",
+                  "Rend les spermatozoïdes inactifs et empêche la nidation"
+                ],
+                [
+                  "Contraception d’urgence",
+                  "Retarde l’ovulation après un rapport à risque"
+                ]
+              ],
+              "choices": [
+                "Bloque le passage des spermatozoïdes et protège des IST",
+                "Empêche l’ovulation par apport hormonal quotidien",
+                "Rend les spermatozoïdes inactifs et empêche la nidation",
+                "Retarde l’ovulation après un rapport à risque"
+              ],
+              "answer": [
+                "Bloque le passage des spermatozoïdes et protège des IST",
+                "Empêche l’ovulation par apport hormonal quotidien",
+                "Rend les spermatozoïdes inactifs et empêche la nidation",
+                "Retarde l’ovulation après un rapport à risque"
+              ],
+              "explanation": "Chaque contraceptif agit sur une étape précise (ovulation, fécondation ou nidation) ; seul le préservatif protège des IST.",
+              "tier": 3,
+              "notionId": "s.4.rep_cycle",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_rep:d1:q7",
+              "type": "multi",
+              "prompt": "Coche TOUTES les substances ou agents capables de franchir la barrière placentaire et de nuire au fœtus.",
+              "opts": [
+                "L’alcool (éthanol)",
+                "La nicotine et le monoxyde de carbone du tabac",
+                "Certains virus (comme la rubéole ou le VIH)",
+                "Les globules rouges de la mère en grande quantité"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Les sangs maternel et fœtal ne se mélangent pas (les globules rouges ne passent pas), mais de petites molécules toxiques (alcool, nicotine, drogues) et certains virus franchissent le placenta.",
+              "tier": 3,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_rep:d1:q8",
+              "type": "order",
+              "prompt": "Ordonne le trajet des spermatozoïdes lors de la fécondation, de leur dépôt jusqu’à la rencontre avec l’ovule.",
+              "items": [
+                "Dépôt dans le vagin",
+                "Traversée du col de l’utérus",
+                "Remontée dans la cavité de l’utérus",
+                "Rencontre avec l’ovule dans la trompe de Fallope"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Les spermatozoïdes mobiles franchissent successivement le vagin, le col utérin, la cavité utérine puis la trompe de Fallope où a lieu la fécondation.",
+              "tier": 3,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_rep:d1:q9",
+              "type": "qcm",
+              "prompt": "Quel est le premier signe clinique habituel d’un début de grossesse chez une femme ayant des cycles réguliers ?",
+              "opts": [
+                "L’absence (arrêt) des règles due au maintien de la muqueuse utérine",
+                "L’apparition de règles deux fois plus abondantes à J14",
+                "La disparition de l’hypophyse",
+                "L’arrêt immédiat de la circulation sanguine dans le placenta"
+              ],
+              "answer": 0,
+              "explanation": "Après la nidation, l’embryon émet un signal hormonal (hCG, détecté par les tests de grossesse) qui maintient la progestérone et empêche la destruction de la muqueuse utérine : les règles ne surviennent plus.",
               "tier": 2,
               "notionId": "s.4.rep_fecond",
               "chapterId": "s_rep",
               "subjectId": "svt",
-              "points": 2,
-              "tolerance": 0,
-              "unit": "e jour"
+              "points": 2
             },
             {
-              "id": "s_rep:d0:q4",
+              "id": "s_rep:d1:q10",
+              "type": "num",
+              "prompt": "La fécondation a lieu le 10 juin. Combien de jours après (environ) se produit la nidation de l’embryon dans l’utérus, soit quel jour de juin ?",
+              "answer": 17,
+              "tolerance": 0,
+              "explanation": "La nidation survient environ 7 jours après la fécondation : 10 + 7 = 17 juin.",
+              "tier": 3,
+              "notionId": "s.4.rep_fecond",
+              "chapterId": "s_rep",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_rep:d1:q11",
               "type": "tf",
-              "prompt": "Chez la femme enceinte, le placenta assure les échanges de nutriments et de dioxygène entre le sang maternel et celui du fœtus sans mélange direct des deux sangs.",
+              "prompt": "Les infections sexuellement transmissibles (IST) comme la chlamydiose ou le VIH peuvent se transmettre même si le partenaire ne présente aucun symptôme visible.",
               "opts": [
                 "Vrai",
                 "Faux"
               ],
               "answer": 0,
-              "explanation": "Vrai ! Le placenta est une surface d’échange richement vascularisée reliée au fœtus par le cordon ombilical.",
-              "tier": 1,
-              "notionId": "s.4.rep_fecond",
+              "explanation": "Vrai : de nombreuses IST sont asymptomatiques pendant longtemps ; seuls le préservatif et le dépistage permettent de se protéger efficacement.",
+              "tier": 4,
+              "notionId": "s.4.rep_cycle",
               "chapterId": "s_rep",
               "subjectId": "svt",
               "points": 2
@@ -2369,7 +3478,11 @@
             "Nerf moteur",
             "Muscle"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Remonte la chaîne d'un mouvement volontaire depuis la détection du signal extérieur jusqu'à sa réalisation mécanique.",
+            "Distingue le nerf qui conduit le message vers le centre de commande de celui qui transmet l'ordre vers l'organe effecteur."
+          ]
         },
         {
           "id": "s_nerf:q1",
@@ -2504,7 +3617,11 @@
           "chapterId": "s_nerf",
           "subjectId": "svt",
           "unit": "s",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Relie la distance parcourue, la vitesse de propagation du message nerveux et la durée par v = d ÷ t.",
+            "Les unités sont déjà en mètres et m/s : isole t = d ÷ v en divisant 1,5 par 100."
+          ]
         },
         {
           "id": "s_nerf:q9",
@@ -2541,7 +3658,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pendant le temps de réaction, le conducteur n'a pas encore appuyé sur le frein : le véhicule avance à vitesse constante.",
+            "Calcule la distance de réaction avec d = v × t (v est déjà en m/s et t en secondes, aucune conversion à faire)."
+          ]
         },
         {
           "id": "s_nerf:q11",
@@ -2589,21 +3710,90 @@
           "id": "s_nerf:dst0",
           "chapterId": "s_nerf",
           "subjectId": "svt",
-          "title": "Contrôle bilan — Système nerveux et commande du mouvement",
-          "minutes": 25,
+          "title": "Contrôle bilan — Système nerveux, synapse et commande du mouvement",
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "s_nerf:d0:q0",
               "type": "qcm",
-              "prompt": "Quel est l’ordre correct du trajet de l’information lors d’un mouvement volontaire (ex. attraper une balle vue venir) ?",
+              "section": "Partie 1 — Commande du mouvement et expériences de section nerveuse",
+              "prompt": "Observe le schéma de la commande du mouvement ci-dessus. Quel élément assure la liaison entre l’organe sensoriel (récepteur) et le centre nerveux ?",
               "opts": [
-                "Organe sensoriel → nerf sensitif → cerveau → moelle épinière & nerf moteur → muscle",
-                "Muscle → nerf moteur → cerveau → organe sensoriel",
-                "Organe sensoriel → nerf moteur → muscle directement sans centre nerveux",
-                "Cerveau → nerf sensitif → organe sensoriel → muscle"
+                "Le nerf sensitif",
+                "Le nerf moteur",
+                "Le muscle effecteur",
+                "Le vaisseau lymphatique"
               ],
               "answer": 0,
-              "explanation": "Un récepteur sensoriel (œil) envoie un message sensitif au cerveau, qui élabore un message moteur transmis aux muscles effecteurs.",
+              "explanation": "Le nerf sensitif achemine le message nerveux né dans le récepteur sensoriel (œil, oreille, peau) jusqu’aux centres nerveux (cerveau et moelle épinière).",
+              "tier": 2,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "nerveux",
+                    "cap": "Chaîne fonctionnelle de la commande nerveuse du mouvement"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q1",
+              "type": "qcm",
+              "context": "<b>Document 1 — Expériences historiques de Magendie (1822) sur les nerfs d’une patte :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Lot</th><th>Intervention</th><th>Sensibilité de la patte au toucher</th><th>Motricité volontaire de la patte</th></tr></thead><tbody><tr><td><b>Lot A (témoin)</b></td><td>Nerfs intacts</td><td>Conservée</td><td>Conservée</td></tr><tr><td><b>Lot B</b></td><td>Section de la racine dorsale (fibres sensitives)</td><td>Perdue (anesthésie)</td><td>Conservée</td></tr><tr><td><b>Lot C</b></td><td>Section de la racine ventrale (fibres motrices)</td><td>Conservée</td><td>Perdue (paralysie)</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 1, que prouve la comparaison entre le Lot A (témoin) et le Lot C ?",
+              "opts": [
+                "La racine ventrale contient les fibres motrices qui conduisent les ordres du centre nerveux vers les muscles",
+                "La racine ventrale transporte les messages sensoriels de la peau vers le cerveau",
+                "Les muscles peuvent se contracter volontairement même sans nerf moteur",
+                "Le cerveau n’intervient pas dans la sensibilité au toucher"
+              ],
+              "answer": 0,
+              "explanation": "Dans le Lot C, la section de la racine ventrale paralyse la patte tout en conservant sa sensibilité par rapport au témoin (Lot A) : elle transporte donc exclusivement les messages nerveux moteurs.",
+              "tier": 3,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q2",
+              "type": "tf",
+              "prompt": "Une lésion complète de la moelle épinière dans le bas du dos empêche les messages moteurs issus du cerveau d’atteindre les muscles des jambes.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la moelle épinière relaie les messages entre le cerveau et les nerfs des membres ; une section médullaire interrompt la transmission et entraîne une paralysie sous la lésion.",
+              "tier": 2,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q3",
+              "type": "order",
+              "prompt": "Un gardien de but voit le ballon partir vers la lucarne et plonge pour l’arrêter. Remets les étapes de son action dans l’ordre chronologique.",
+              "items": [
+                "Stimulus lumineux capté par la rétine de l’œil (récepteur sensoriel)",
+                "Message nerveux sensitif conduit au cerveau par le nerf optique",
+                "Intégration visuelle et élaboration de la commande motrice par le cerveau puis la moelle épinière",
+                "Message moteur conduit par les nerfs moteurs jusqu’aux muscles qui se contractent"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Tout mouvement volontaire enchaîne : stimulus → récepteur sensoriel → nerf sensitif → centres nerveux → nerf moteur → muscle effecteur.",
               "tier": 2,
               "notionId": "s.4.nerf_trajet",
               "chapterId": "s_nerf",
@@ -2611,69 +3801,546 @@
               "points": 2
             },
             {
-              "id": "s_nerf:d0:q1",
+              "id": "s_nerf:d0:q4",
+              "type": "text",
+              "prompt": "Comment appelle-t-on la cellule spécialisée du système nerveux constituée d’un corps cellulaire, de dendrites et d’un long axone ?",
+              "answer": [
+                "neurone",
+                "un neurone",
+                "le neurone"
+              ],
+              "explanation": "Le neurone est la cellule nerveuse spécialisée dans la propagation rapide de messages nerveux électriques le long de son axone.",
+              "tier": 2,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q5",
               "type": "qcm",
-              "prompt": "Comment le message nerveux franchit-il l’espace appelé « synapse » entre deux neurones ?",
+              "section": "Partie 2 — Neurone, synapse et nature du message nerveux",
+              "prompt": "De quelle nature est le message nerveux le long de l’axone d’un neurone, puis au niveau de la fente synaptique qui sépare deux neurones ?",
               "opts": [
-                "Grâce à la libération de messagers chimiques (neurotransmetteurs)",
-                "Par un contact métallique direct",
-                "Par une bulle d’air comprimé",
-                "Par la circulation des globules rouges"
+                "Électrique le long de l’axone, puis chimique dans la fente synaptique (neurotransmetteurs)",
+                "Chimique le long de l’axone, puis électrique dans la fente synaptique",
+                "Uniquement mécanique grâce à la pression du sang",
+                "Uniquement hormonal transporté par les artères"
               ],
               "answer": 0,
-              "explanation": "Le message électrique déclenche la libération de neurotransmetteurs dans la fente synaptique, qui stimulent le neurone suivant.",
+              "explanation": "Un signal électrique parcourt rapidement l’axone ; à la synapse, il déclenche la libération de messagers chimiques (neurotransmetteurs) qui traversent la fente et se fixent sur des récepteurs du neurone suivant.",
               "tier": 2,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q6",
+              "type": "match",
+              "prompt": "Associe chaque structure cellulaire ou moléculaire à son rôle dans la transmission nerveuse.",
+              "items": [
+                [
+                  "Axone",
+                  "Prolongement long conduisant le message électrique"
+                ],
+                [
+                  "Fente synaptique",
+                  "Micro-espace séparant deux neurones sans contact direct"
+                ],
+                [
+                  "Neurotransmetteur",
+                  "Messager chimique libéré à l’extrémité du neurone émetteur"
+                ],
+                [
+                  "Récepteur synaptique",
+                  "Protéine du neurone cible qui capte le neurotransmetteur"
+                ]
+              ],
+              "choices": [
+                "Prolongement long conduisant le message électrique",
+                "Micro-espace séparant deux neurones sans contact direct",
+                "Messager chimique libéré à l’extrémité du neurone émetteur",
+                "Protéine du neurone cible qui capte le neurotransmetteur"
+              ],
+              "answer": [
+                "Prolongement long conduisant le message électrique",
+                "Micro-espace séparant deux neurones sans contact direct",
+                "Messager chimique libéré à l’extrémité du neurone émetteur",
+                "Protéine du neurone cible qui capte le neurotransmetteur"
+              ],
+              "explanation": "La transmission synaptique impose un sens unique : axone → libération de neurotransmetteurs dans la fente → fixation sur les récepteurs du neurone suivant.",
+              "tier": 3,
               "notionId": "s.4.nerf_syn",
               "chapterId": "s_nerf",
               "subjectId": "svt",
               "points": 2
             },
             {
-              "id": "s_nerf:d0:q2",
-              "type": "match",
-              "prompt": "Associe chaque élément du système nerveux à son rôle.",
-              "items": [
-                [
-                  "Organe récepteur (œil, peau)",
-                  "Capte le stimulus et crée le message sensitif"
-                ],
-                [
-                  "Centre nerveux (cerveau, moelle)",
-                  "Intègre les informations et élabore la commande"
-                ],
-                [
-                  "Organe effecteur (muscle)",
-                  "Réalise le mouvement en se contractant"
-                ]
+              "id": "s_nerf:d0:q7",
+              "type": "qcm",
+              "prompt": "Comme toute cellule animale (schéma ci-dessus), le corps cellulaire d’un neurone possède une membrane plasmique (1), un noyau (2) et un cytoplasme (3). Pourquoi le message nerveux ne peut-il franchir une synapse que dans un seul sens ?",
+              "opts": [
+                "Parce que seuls les boutons terminaux de l’axone libèrent les neurotransmetteurs et seul le neurone suivant porte les récepteurs correspondants",
+                "Parce que la gravité pousse les neurotransmetteurs uniquement vers le bas du corps",
+                "Parce que les neurones n’ont pas de membrane plasmique",
+                "Parce que le sang circule à sens unique à l’intérieur de l’axone"
               ],
-              "choices": [
-                "Capte le stimulus et crée le message sensitif",
-                "Intègre les informations et élabore la commande",
-                "Réalise le mouvement en se contractant"
-              ],
-              "answer": [
-                "Capte le stimulus et crée le message sensitif",
-                "Intègre les informations et élabore la commande",
-                "Réalise le mouvement en se contractant"
-              ],
-              "explanation": "Récepteur → Centre nerveux → Effecteur : c’est la chaîne de commande nerveuse.",
-              "tier": 2,
-              "notionId": "s.4.nerf_trajet",
+              "answer": 0,
+              "explanation": "L’asymétrie de la synapse (vésicules de neurotransmetteurs côté présynaptique, récepteurs spécifiques côté postsynaptique) impose la circulation à sens unique du message nerveux.",
+              "tier": 4,
+              "notionId": "s.4.nerf_syn",
               "chapterId": "s_nerf",
               "subjectId": "svt",
-              "points": 3
+              "fig": {
+                "$fig": "CELLULE",
+                "args": [
+                  {
+                    "mode": "animale",
+                    "quiz": true,
+                    "cap": "Structure de base d’une cellule animale (membrane, noyau, cytoplasme)"
+                  }
+                ]
+              },
+              "points": 1
             },
             {
-              "id": "s_nerf:d0:q3",
+              "id": "s_nerf:d0:q8",
+              "type": "num",
+              "prompt": "Un message nerveux se propage à 80 m/s le long d’un nerf moteur long de 0,80 m (de la moelle épinière au pied). Quelle est la durée de ce trajet en millisecondes (ms) ?",
+              "answer": 10,
+              "unit": "ms",
+              "tolerance": 0,
+              "explanation": "t = d ÷ v = 0,80 m ÷ 80 m/s = 0,01 s = 10 ms.",
+              "tier": 4,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q9",
               "type": "tf",
-              "prompt": "L’alcool, le cannabis et le manque de sommeil perturbent la transmission synaptique et allongent le temps de réaction.",
+              "prompt": "Une drogue comme le cannabis ou l’alcool modifie le comportement en perturbant la libération ou la fixation des neurotransmetteurs au niveau des synapses cérébrales.",
               "opts": [
                 "Vrai",
                 "Faux"
               ],
               "answer": 0,
-              "explanation": "Vrai ! Ces substances et la fatigue ralentissent le traitement de l’information nerveuse et augmentent le risque d’accident.",
-              "tier": 1,
+              "explanation": "Vrai : les substances psychoactives agissent directement sur la transmission chimique synaptique, ralentissant les réflexes, altérant le jugement et pouvant créer une dépendance.",
+              "tier": 2,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q10",
+              "type": "num",
+              "section": "Partie 3 — Temps de réaction, sécurité routière et hygiène du système nerveux",
+              "context": "<b>Document 2 — Mesure expérimentale du temps de réaction t<sub>R</sub> sur simulateur de conduite (voiture roulant à 20 m/s, soit 72 km/h) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Condition testée</th><th>Temps de réaction moyen t<sub>R</sub></th><th>Distance de réaction d<sub>R</sub> = v × t<sub>R</sub></th></tr></thead><tbody><tr><td><b>Conducteur reposé et sobre (témoin)</b></td><td>0,8 s</td><td>16 m</td></tr><tr><td><b>Privé de sommeil (nuit de 4 h)</b></td><td>1,4 s</td><td>28 m</td></tr><tr><td><b>Alcoolémie à 0,5 g/L</b></td><td>1,6 s</td><td>?</td></tr><tr><td><b>Lecture d’un SMS au volant</b></td><td>2,2 s</td><td>44 m</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 2 (v = 20 m/s), calcule la distance de réaction d_R (en mètres) parcourue avant de toucher la pédale de frein par le conducteur ayant une alcoolémie de 0,5 g/L (t_R = 1,6 s).",
+              "answer": 32,
+              "unit": "m",
+              "tolerance": 0,
+              "explanation": "d_R = v × t_R = 20 m/s × 1,6 s = 32 m, soit exactement le double de la distance du conducteur témoin (16 m).",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Sobre (témoin)",
+                      0.8
+                    ],
+                    [
+                      "Fatigué (4 h)",
+                      1.4
+                    ],
+                    [
+                      "Alcool 0,5 g/L",
+                      1.6
+                    ],
+                    [
+                      "SMS au volant",
+                      2.2
+                    ]
+                  ],
+                  {
+                    "u": "s",
+                    "t": "Temps de réaction tR selon l’état du conducteur"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q11",
+              "type": "num",
+              "prompt": "Sur le même simulateur (v = 20 m/s), un obstacle surgit à 38 m devant le véhicule. Combien de mètres supplémentaires parcourt le conducteur lisant un SMS (d_R = 44 m) par rapport au conducteur témoin (d_R = 16 m) avant même de commencer à freiner ?",
+              "answer": 28,
+              "unit": "m",
+              "tolerance": 0,
+              "explanation": "44 m − 16 m = 28 m parcourus en plus sans freiner : le conducteur lisant un SMS percute l’obstacle situé à 38 m avant même d’avoir appuyé sur la pédale de frein !",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q12",
+              "type": "qcm",
+              "prompt": "À partir de quel niveau sonore environ une exposition prolongée (casque audio, concert sans bouchons) détruit-elle définitivement les cellules sensorielles ciliées de l’oreille interne ?",
+              "opts": [
+                "À partir de 85 dB",
+                "À partir de 25 dB (un chuchotement)",
+                "Uniquement au-delà de 250 dB",
+                "Les cellules de l’oreille interne se régénèrent toujours en 24 heures"
+              ],
+              "answer": 0,
+              "explanation": "Au-delà de 85 dB (et très rapidement dès 100 dB), les vibrations détruisent de façon irréversible les cellules ciliées de la cochlée, entraînant acouphènes et perte auditive définitive.",
+              "tier": 2,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q13",
+              "type": "multi",
+              "prompt": "Coche TOUTES les habitudes qui préservent efficacement le fonctionnement du système nerveux chez un collégien.",
+              "opts": [
+                "Dormir environ 9 heures par nuit pour consolider la mémoire et récupérer",
+                "Éteindre les écrans au moins 1 heure avant le coucher pour ne pas freiner la mélatonine",
+                "Limiter le volume du casque audio et faire des pauses lors d’un concert",
+                "Consommer des boissons énergisantes tard le soir pour remplacer le sommeil"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Le sommeil (~9 h à l’adolescence), l’absence de lumière bleue le soir et la protection auditive préservent les neurones et récepteurs sensoriels ; les excitants masquent la fatigue sans restaurer le cerveau.",
+              "tier": 2,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q14",
+              "type": "qcm",
+              "prompt": "Quelle hormone favorisant l’endormissement est freinée par la lumière bleue des écrans de smartphone consultés tard le soir ?",
+              "opts": [
+                "La mélatonine",
+                "La testostérone",
+                "L’insuline",
+                "La progestérone"
+              ],
+              "answer": 0,
+              "explanation": "La lumière bleue reçue par la rétine envoie au cerveau un signal de « plein jour », retardant la sécrétion de mélatonine et donc l’endormissement.",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d0:q15",
+              "type": "essay",
+              "section": "Partie 4 — Justification scientifique rédigée (analyse de données expérimentales)",
+              "prompt": "À l’aide des valeurs chiffrées du Document 2 et de tes connaissances sur le système nerveux, rédige un paragraphe structuré (60 à 150 mots) expliquant pourquoi l’alcool (0,5 g/L), le manque de sommeil et la lecture d’un SMS augmentent fortement le risque d’accident de la route.",
+              "answer": "Je vois dans le Document 2 qu’à 20 m/s, le temps de réaction passe de 0,8 s chez le conducteur témoin reposé et sobre (distance de réaction de 16 m) à 1,4 s après 4 h de sommeil (28 m), 1,6 s avec 0,5 g/L d’alcool (32 m) et 2,2 s en lisant un SMS (44 m). Or je sais que freiner exige une chaîne nerveuse rapide : œil → nerf sensitif → cerveau → synapses → nerf moteur → muscle. L’alcool et la fatigue perturbent le fonctionnement des synapses et ralentissent le traitement cérébral, tandis que le SMS détourne l’attention visuelle du cerveau. Donc l’allongement du temps de réaction double ou presque triple la distance parcourue avant même de toucher le frein, augmentant gravement le risque de collision.",
+              "explanation": "",
+              "model": "Je vois dans le Document 2 qu’à 20 m/s, le temps de réaction passe de 0,8 s chez le conducteur témoin reposé et sobre (distance de réaction de 16 m) à 1,4 s après 4 h de sommeil (28 m), 1,6 s avec 0,5 g/L d’alcool (32 m) et 2,2 s en lisant un SMS (44 m). Or je sais que freiner exige une chaîne nerveuse rapide : œil → nerf sensitif → cerveau → synapses → nerf moteur → muscle. L’alcool et la fatigue perturbent le fonctionnement des synapses et ralentissent le traitement cérébral, tandis que le SMS détourne l’attention visuelle du cerveau. Donc l’allongement du temps de réaction double ou presque triple la distance parcourue avant même de toucher le frein, augmentant gravement le risque de collision.",
+              "analysis": [
+                "Comparaison chiffrée rigoureuse avec le conducteur témoin (0,8 s / 16 m vs 1,4 s / 28 m, 1,6 s / 32 m et 2,2 s / 44 m).",
+                "Explication biologique : perturbation des synapses / traitement cérébral (alcool, fatigue) et détournement de l’attention sensorielle (SMS).",
+                "Conclusion claire sur l’augmentation de la distance de réaction dR = v × tR avant même le début du freinage."
+              ],
+              "errors": [
+                "Ne pas confondre distance de réaction (avant d’appuyer sur le frein) et distance de freinage (pendant le ralentissement des freins).",
+                "Ne pas oublier de comparer explicitement au conducteur témoin avec des chiffres et unités."
+              ],
+              "rubric": [
+                {
+                  "label": "Exploitation chiffrée du tableau comparée au témoin",
+                  "max": 1,
+                  "detail": "0 : aucun chiffre ; 0,5 : valeurs partielles sans témoin ; 1 : temps et distances cités avec unités et comparés au témoin (0,8 s / 16 m)."
+                },
+                {
+                  "label": "Explication nerveuse (synapses, traitement cérébral, attention)",
+                  "max": 1,
+                  "detail": "0 : explication absente/fausse ; 0,5 : un seul mécanisme ; 1 : lien clair entre alcool/sommeil/SMS et perturbation synaptique/cérébrale."
+                },
+                {
+                  "label": "Conclusion argumentée sur le risque de collision (dR avant freinage)",
+                  "max": 1,
+                  "detail": "0 : conclusion absente ; 0,5 : lien vague ; 1 : hausse de la distance parcourue avant le freinage et conséquence sur le risque d’accident."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 150,
+              "tier": 4,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 3
+            }
+          ]
+        },
+        {
+          "id": "s_nerf:dst1",
+          "chapterId": "s_nerf",
+          "subjectId": "svt",
+          "title": "Contrôle court — Trajet nerveux, synapse et hygiène cérébrale",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "s_nerf:d1:q0",
+              "type": "qcm",
+              "section": "Organisation du système nerveux et synapses",
+              "prompt": "Observe le schéma ci-dessus. Quels organes constituent les deux centres nerveux du corps humain ?",
+              "opts": [
+                "Le cerveau (encéphale) et la moelle épinière",
+                "Les muscles et les os du squelette",
+                "Les yeux et les oreilles",
+                "Le cœur et les poumons"
+              ],
+              "answer": 0,
+              "explanation": "Le cerveau et la moelle épinière forment le système nerveux central (centres nerveux) qui intègre les messages sensitifs et élabore les commandes motrices.",
+              "tier": 2,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "nerveux",
+                    "cap": "Relations entre récepteur, centre nerveux et effecteur"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d1:q1",
+              "type": "tf",
+              "prompt": "Un nerf moteur transporte un message nerveux depuis un muscle vers le cerveau.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : un nerf moteur conduit la commande depuis un centre nerveux (cerveau / moelle épinière) VERS un organe effecteur (muscle). C’est le nerf sensitif qui remonte vers les centres nerveux.",
+              "tier": 2,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d1:q2",
+              "type": "text",
+              "prompt": "Comment s’appelle la zone de communication chimique entre deux neurones (ou entre un neurone et une fibre musculaire) ?",
+              "answer": [
+                "synapse",
+                "une synapse",
+                "la synapse"
+              ],
+              "explanation": "La synapse est la zone de jonction où le message électrique est converti en libération de neurotransmetteurs chimiques.",
+              "tier": 2,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d1:q3",
+              "type": "qcm",
+              "prompt": "Que libère l’extrémité d’un neurone dans la fente synaptique lorsqu’un message nerveux électrique y arrive ?",
+              "opts": [
+                "Des neurotransmetteurs (messagers chimiques)",
+                "Des globules blancs",
+                "Des bulles de dioxygène pur",
+                "Des enzymes digestives"
+              ],
+              "answer": 0,
+              "explanation": "L’arrivée du message électrique déclenche l’exocytose de neurotransmetteurs dans la fente synaptique, qui se fixent sur le neurone suivant.",
+              "tier": 2,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_nerf:d1:q4",
+              "type": "num",
+              "section": "Calculs, associations et hygiène du système nerveux",
+              "prompt": "Un cycliste roule à 10 m/s (36 km/h). Son temps de réaction face à un piéton est de 1,2 s. Quelle distance de réaction (en mètres) parcourt-il avant de commencer à freiner ?",
+              "answer": 12,
+              "unit": "m",
+              "tolerance": 0,
+              "explanation": "d_R = v × t_R = 10 m/s × 1,2 s = 12 m.",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q5",
+              "type": "match",
+              "prompt": "Associe chaque organe ou élément à son rôle lors du départ d’une course de 100 m au coup de pistolet.",
+              "items": [
+                [
+                  "Oreille interne",
+                  "Récepteur sensoriel qui capte le signal sonore"
+                ],
+                [
+                  "Nerf auditif",
+                  "Nerf sensitif reliant l’oreille au cerveau"
+                ],
+                [
+                  "Cerveau",
+                  "Centre nerveux analysant le son et décidant le départ"
+                ],
+                [
+                  "Muscles des jambes",
+                  "Organes effecteurs produisant le mouvement"
+                ]
+              ],
+              "choices": [
+                "Récepteur sensoriel qui capte le signal sonore",
+                "Nerf sensitif reliant l’oreille au cerveau",
+                "Centre nerveux analysant le son et décidant le départ",
+                "Organes effecteurs produisant le mouvement"
+              ],
+              "answer": [
+                "Récepteur sensoriel qui capte le signal sonore",
+                "Nerf sensitif reliant l’oreille au cerveau",
+                "Centre nerveux analysant le son et décidant le départ",
+                "Organes effecteurs produisant le mouvement"
+              ],
+              "explanation": "Le signal sonore est capté par l’oreille (récepteur), transmis par le nerf auditif (sensitif) au cerveau (centre nerveux), qui commande les muscles des jambes (effecteurs).",
+              "tier": 3,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q6",
+              "type": "qcm",
+              "prompt": "Si une personne subit une section du nerf optique gauche alors que son œil gauche et son cerveau sont intacts, quelle conséquence observe-t-on ?",
+              "opts": [
+                "Une perte de vision de l’œil gauche, car le message sensitif ne parvient plus au cerveau",
+                "Une paralysie des deux jambes mais une vision intacte",
+                "Une amélioration de la vision nocturne",
+                "Aucune conséquence car l’œil envoie ses images par le sang"
+              ],
+              "answer": 0,
+              "explanation": "Sans nerf optique fonctionnel, les messages électriques générés par la rétine ne peuvent plus atteindre l’aire visuelle du cerveau : la perception visuelle de cet œil disparaît.",
+              "tier": 3,
+              "notionId": "s.4.nerf_trajet",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q7",
+              "type": "multi",
+              "prompt": "Coche TOUS les effets prouvés d’un manque chronique de sommeil chez un adolescent.",
+              "opts": [
+                "Baisse de la mémorisation et de la concentration en classe",
+                "Allongement du temps de réaction et baisse de la vigilance",
+                "Irritabilité et troubles de l’humeur",
+                "Augmentation de la vitesse de propagation nerveuse dans les axones"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Le sommeil consolide les connexions synaptiques liées aux apprentissages et assure la récupération cérébrale : en manquer dégrade la mémoire, l’humeur et les réflexes.",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q8",
+              "type": "order",
+              "prompt": "Remets dans l’ordre les 4 étapes de la transmission d’un message nerveux au niveau d’une synapse.",
+              "items": [
+                "Arrivée du message nerveux électrique à l’extrémité de l’axone du neurone 1",
+                "Libération de neurotransmetteurs chimiques dans la fente synaptique",
+                "Fixation des neurotransmetteurs sur les récepteurs du neurone 2",
+                "Naissance d’un nouveau message nerveux électrique dans le neurone 2"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "La synapse réalise une conversion électrique → chimique → électrique qui assure le passage unidirectionnel de l’information.",
+              "tier": 3,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q9",
+              "type": "num",
+              "prompt": "Un message nerveux parcourt 1,2 m en 0,02 s le long d’une fibre nerveuse. Quelle est sa vitesse de propagation en m/s ?",
+              "answer": 60,
+              "unit": "m/s",
+              "tolerance": 0,
+              "explanation": "v = d ÷ t = 1,2 m ÷ 0,02 s = 60 m/s.",
+              "tier": 4,
+              "notionId": "s.4.nerf_syn",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q10",
+              "type": "qcm",
+              "prompt": "Un élève écoute de la musique à 102 dB dans son casque pendant 2 heures chaque soir. Quel risque majeur encourt-il ?",
+              "opts": [
+                "Des lésions irréversibles des cellules sensorielles de l’oreille interne (surdité partielle, acouphènes)",
+                "Une fracture immédiate de la moelle épinière",
+                "Une diminution définitive du nombre de muscles des bras",
+                "Aucun risque tant que la musique lui paraît agréable"
+              ],
+              "answer": 0,
+              "explanation": "Au-dessus de 85 dB, et plus encore à 100 dB, les cellules ciliées de la cochlée sont détruites définitivement : la douleur n’apparaît qu’à 120 dB, bien après le début des dégâts !",
+              "tier": 3,
+              "notionId": "s.4.nerf_hyg",
+              "chapterId": "s_nerf",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_nerf:d1:q11",
+              "type": "tf",
+              "prompt": "La consommation de cannabis chez un conducteur augmente son temps de réaction et multiplie le risque d’accident mortel.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : le THC contenu dans le cannabis perturbe les synapses cérébrales, altère l’évaluation des distances et allonge fortement le temps de réaction.",
+              "tier": 2,
               "notionId": "s.4.nerf_hyg",
               "chapterId": "s_nerf",
               "subjectId": "svt",
@@ -3172,7 +4839,11 @@
           "notionId": "s.4.imm_micro",
           "chapterId": "s_imm",
           "subjectId": "svt",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Convertis d'abord 2 heures en minutes pour déterminer combien de divisions successives de 20 minutes ont lieu.",
+            "L'effectif double à chaque division : après n divisions à partir d'une bactérie, calcule 2ⁿ."
+          ]
         },
         {
           "id": "s_imm:q7",
@@ -3229,7 +4900,11 @@
             "Parce qu’il est sucré",
             "Pour fabriquer des anticorps"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Un antibiotique élimine d'abord les bactéries les plus fragiles, tandis que les plus robustes survivent plus longtemps.",
+            "Réfléchis à ce qui se passe si l'on stoppe le traitement trop tôt et que ces survivantes se remettent à proliférer."
+          ]
         },
         {
           "id": "s_imm:q10",
@@ -3271,7 +4946,11 @@
             "l’antisepsie",
             "l’inflammation"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Quand une très grande part de la population est protégée par la vaccination, le microbe ne trouve presque plus d'hôtes.",
+            "Trouve le terme qui désigne cette protection indirecte offerte à tout le groupe par la coupure des chaînes de transmission."
+          ]
         },
         {
           "id": "s_imm:q12",
@@ -3293,7 +4972,658 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "s_imm:dst0",
+          "chapterId": "s_imm",
+          "subjectId": "svt",
+          "title": "Contrôle court — Micro-organismes, barrières et défenses immunitaires",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "s_imm:d0:q0",
+              "type": "qcm",
+              "section": "Micro-organismes, contamination et infection",
+              "prompt": "Quelle différence biologique majeure distingue une bactérie d’un virus ?",
+              "opts": [
+                "Une bactérie est une cellule autonome capable de se diviser seule, alors qu’un virus doit infecter une cellule hôte pour se multiplier",
+                "Un virus est une grosse cellule visible à l’œil nu alors qu’une bactérie est microscopique",
+                "Toutes les bactéries sont mortelles alors que tous les virus sont utiles",
+                "Les bactéries ne possèdent pas de matériel génétique contrairement aux virus"
+              ],
+              "answer": 0,
+              "explanation": "La bactérie est un être vivant unicellulaire autonome (sensible aux antibiotiques) ; le virus est un parasite intracellulaire obligatoire beaucoup plus petit, insensible aux antibiotiques.",
+              "tier": 2,
+              "notionId": "s.4.imm_micro",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d0:q1",
+              "type": "tf",
+              "prompt": "La contamination désigne l’entrée de micro-organismes dans l’organisme, tandis que l’infection désigne leur multiplication à l’intérieur du corps.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la contamination est le franchissement de la peau ou des muqueuses ; l’infection commence lorsque les micro-organismes pathogènes se multiplient dans l’organisme.",
+              "tier": 2,
+              "notionId": "s.4.imm_micro",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d0:q2",
+              "type": "text",
+              "prompt": "Comment appelle-t-on l’ensemble des milliards de micro-organismes non pathogènes vivant sur notre peau et dans notre intestin qui nous protègent contre les microbes dangereux ?",
+              "answer": [
+                "microbiote",
+                "le microbiote",
+                "flore intestinale",
+                "microbiote intestinal"
+              ],
+              "explanation": "Le microbiote (intestinal, cutané…) est un allié précieux : il occupe la place, aide à la digestion et stimule nos défenses contre les pathogènes.",
+              "tier": 2,
+              "notionId": "s.4.imm_micro",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d0:q3",
+              "type": "qcm",
+              "prompt": "Observe la courbe de production d’anticorps ci-dessus. Que montre le pic obtenu lors du 2ᵉ contact avec le même antigène par rapport au 1er contact ?",
+              "opts": [
+                "La réponse immunitaire secondaire est beaucoup plus rapide et nettement plus intense grâce aux lymphocytes mémoire",
+                "L’organisme ne fabrique plus aucun anticorps lors du 2ᵉ contact",
+                "La réponse secondaire est deux fois plus lente que la réponse primaire",
+                "Les anticorps disparaissent immédiatement dès la première piqûre"
+              ],
+              "answer": 0,
+              "explanation": "Les lymphocytes mémoire formés lors du 1er contact (ou d’une vaccination) réagissent immédiatement lors d’une nouvelle rencontre avec le même antigène, produisant massivement des anticorps.",
+              "tier": 2,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "immunite",
+                    "cap": "Évolution du taux d’anticorps lors d’un 1er puis d’un 2ᵉ contact"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_imm:d0:q4",
+              "type": "match",
+              "section": "Défenses innées, adaptatives et aides médicales",
+              "prompt": "Associe chaque cellule ou molécule immunitaire à son mode d’action.",
+              "items": [
+                [
+                  "Phagocyte",
+                  "Ingère et digère immédiatement tout intrus (réponse non spécifique)"
+                ],
+                [
+                  "Lymphocyte B",
+                  "Produit des anticorps spécifiques qui neutralisent un antigène précis"
+                ],
+                [
+                  "Lymphocyte T",
+                  "Détruit par contact les cellules infectées par un virus"
+                ],
+                [
+                  "Antigène",
+                  "Molécule étrangère portée par un microbe reconnue par le système immunitaire"
+                ]
+              ],
+              "choices": [
+                "Ingère et digère immédiatement tout intrus (réponse non spécifique)",
+                "Produit des anticorps spécifiques qui neutralisent un antigène précis",
+                "Détruit par contact les cellules infectées par un virus",
+                "Molécule étrangère portée par un microbe reconnue par le système immunitaire"
+              ],
+              "answer": [
+                "Ingère et digère immédiatement tout intrus (réponse non spécifique)",
+                "Produit des anticorps spécifiques qui neutralisent un antigène précis",
+                "Détruit par contact les cellules infectées par un virus",
+                "Molécule étrangère portée par un microbe reconnue par le système immunitaire"
+              ],
+              "explanation": "La phagocytose est rapide et non spécifique ; les lymphocytes B (anticorps) et T (lyse des cellules infectées) assurent la défense adaptative spécifique d’un antigène.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q5",
+              "type": "order",
+              "prompt": "Remets dans l’ordre chronologique les quatre étapes de la phagocytose d’une bactérie.",
+              "items": [
+                "Accolement du phagocyte à la bactérie étrangère",
+                "Absorption (ingestion) de la bactérie dans une vésicule interne",
+                "Digestion enzymatique de la bactérie à l’intérieur du phagocyte",
+                "Rejet des débris cellulaires digérés hors du phagocyte"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Accolement → ingestion → digestion → rejet des débris : ce mécanisme rapide suffit le plus souvent à stopper une petite infection locale.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q6",
+              "type": "qcm",
+              "prompt": "Dans un bloc opératoire, le chirurgien porte des gants stériles et utilise des instruments stérilisés pour empêcher tout microbe d’entrer dans la plaie. De quelle méthode s’agit-il ?",
+              "opts": [
+                "L’asepsie (méthode préventive évitant la contamination)",
+                "L’antisepsie (application locale après une coupure déjà contaminée)",
+                "La phagocytose artificielle",
+                "L’antibiothérapie antivirale"
+              ],
+              "answer": 0,
+              "explanation": "L’asepsie prévient la contamination (matériel stérile, lavage des mains, préservatif) ; l’antisepsie élimine localement les microbes déjà présents sur une plaie.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q7",
+              "type": "num",
+              "prompt": "Dans un milieu favorable, une bactérie se divise en deux toutes les 30 minutes. À partir d’une seule bactérie au départ (t = 0), combien y aura-t-il de bactéries au bout de 3 heures ?",
+              "answer": 64,
+              "tolerance": 0,
+              "explanation": "3 heures = 180 minutes, soit 180 ÷ 30 = 6 divisions successives. 2⁶ = 64 bactéries.",
+              "tier": 3,
+              "notionId": "s.4.imm_micro",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q8",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes concernant les antibiotiques.",
+              "opts": [
+                "Ils détruisent ou bloquent uniquement les bactéries",
+                "Ils sont totalement inefficaces contre la grippe, le rhume ou la rougeole (maladies virales)",
+                "Un antibiogramme permet au laboratoire de choisir l’antibiotique le plus efficace contre une bactérie donnée",
+                "Il faut arrêter son antibiotique dès le lendemain si l’on se sent mieux"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Les antibiotiques ne ciblent que les bactéries, se choisissent par antibiogramme si nécessaire, et doivent être pris sur toute la durée prescrite pour ne pas sélectionner de bactéries résistantes.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q9",
+              "type": "qcm",
+              "prompt": "Un médecin réalise un test rapide d’orientation diagnostique (TROD) sur une angine et constate qu’elle est d’origine virale. Quelle prescription est médicalement justifiée ?",
+              "opts": [
+                "Aucun antibiotique : repos et traitement pour soulager la fièvre et la douleur",
+                "Deux antibiotiques différents à forte dose pendant 15 jours",
+                "Un vaccin contre le tétanos pour guérir l’angine dans l’heure",
+                "Un antiseptique injecté directement dans les artères"
+              ],
+              "answer": 0,
+              "explanation": "Les antibiotiques étant sans effet sur les virus, en prescrire pour une angine virale serait inutile et favoriserait l’antibiorésistance.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q10",
+              "type": "qcm",
+              "prompt": "Pourquoi la vaccination d’une très large majorité de la population (ex. > 95 % contre la rougeole) protège-t-elle aussi les nourrissons trop jeunes pour être vaccinés ?",
+              "opts": [
+                "Grâce à l’immunité collective : le microbe ne trouve presque plus d’hôtes pour circuler et les chaînes de transmission s’interrompent",
+                "Parce que le vaccin passe dans l’air respiré par les nourrissons",
+                "Parce que les antibiotiques des adultes protègent les enfants à distance",
+                "Parce que la rougeole est causée par une carence en vitamines"
+              ],
+              "answer": 0,
+              "explanation": "L’immunité de groupe (collective) bloque la circulation de l’agent pathogène dans la population, réduisant drastiquement le risque de contamination des personnes fragiles non vaccinables.",
+              "tier": 4,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d0:q11",
+              "type": "tf",
+              "prompt": "Un anticorps fabriqué contre le virus de la grippe peut également neutraliser efficacement la bactérie du tétanos.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : chaque anticorps est strictement spécifique d’un seul antigène (complémentarité de forme clé-serrure). Un anticorps anti-grippe est inactif contre le tétanos.",
+              "tier": 2,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "s_imm:dst1",
+          "chapterId": "s_imm",
+          "subjectId": "svt",
+          "title": "Contrôle bilan — Immunité, antibiogramme et vaccination",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "s_imm:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Expériences historiques sur la spécificité des anticorps",
+              "context": "<b>Document 1 — Expériences historiques de Behring (1890) sur le tétanos et la diphtérie chez la souris :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Lot de souris</th><th>Traitement injecté</th><th>Résultat après 48 h</th></tr></thead><tbody><tr><td><b>Lot 1 (témoin)</b></td><td>Toxine tétanique seule</td><td>Mort de la souris</td></tr><tr><td><b>Lot 2</b></td><td>Sérum de souris guérie du tétanos + toxine tétanique</td><td>Survie de la souris</td></tr><tr><td><b>Lot 3</b></td><td>Sérum de souris guérie du tétanos + toxine diphtérique</td><td>Mort de la souris</td></tr></tbody></table></div>",
+              "prompt": "Que démontre la comparaison des Lots 1 et 2 du Document 1 ?",
+              "opts": [
+                "Le sérum (partie liquide du sang) d’un individu immunisé contient des molécules protectrices (anticorps) capables de neutraliser la toxine tétanique",
+                "Seule la peau intacte empêche l’action de la toxine tétanique",
+                "La toxine tétanique est inoffensive pour la souris",
+                "Les globules rouges détruisent directement la toxine tétanique"
+              ],
+              "answer": 0,
+              "explanation": "Alors que la toxine tétanique tue le lot témoin (Lot 1), l’ajout du sérum d’une souris immunisée contre le tétanos permet la survie (Lot 2) : le sérum contient donc des anticorps neutralisants.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q1",
+              "type": "qcm",
+              "prompt": "En comparant maintenant le Lot 2 (survie) et le Lot 3 (mort) du Document 1, quelle propriété fondamentale des anticorps est mise en évidence ?",
+              "opts": [
+                "Leur spécificité : les anticorps anti-tétanos neutralisent uniquement la toxine tétanique et restent inactifs contre la toxine diphtérique",
+                "Leur action universelle contre toutes les bactéries et tous les virus",
+                "Leur capacité à remplacer définitivement les lymphocytes T",
+                "Le fait que les anticorps deviennent toxiques après 48 heures"
+              ],
+              "answer": 0,
+              "explanation": "Le même sérum anti-tétanique protège contre le tétanos (Lot 2) mais pas contre la diphtérie (Lot 3) : la défense adaptative par anticorps est spécifique d’un antigène précis.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q2",
+              "type": "tf",
+              "prompt": "La réaction inflammatoire locale (rougeur, chaleur, gonflement, douleur) qui suit une écharde est une défense adaptative lente mettant 10 jours à apparaître.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : la réaction inflammatoire et la phagocytose constituent la défense innée, immédiate (quelques minutes/heures) et non spécifique.",
+              "tier": 2,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q3",
+              "type": "qcm",
+              "prompt": "Sur le schéma de cellule animale ci-dessus, lorsqu’un virus pénètre dans une cellule cible de l’organisme pour la détourner et fabriquer des milliers de copies virales, quelles cellules immunitaires spécialisées détruisent par contact cette cellule infectée ?",
+              "opts": [
+                "Les lymphocytes T",
+                "Les globules rouges",
+                "Les plaquettes sanguines",
+                "Les cellules musculaires"
+              ],
+              "answer": 0,
+              "explanation": "Les anticorps circulent hors des cellules ; pour éliminer les virus cachés à l’intérieur des cellules infectées, les lymphocytes T reconnaissent et détruisent ces cellules par contact.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "CELLULE",
+                "args": [
+                  {
+                    "mode": "animale",
+                    "cap": "Une cellule hôte animale pouvant être parasitée par un virus"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q4",
+              "type": "text",
+              "prompt": "Comment appelle-t-on le résultat positif d’une prise de sang montrant qu’une personne possède des anticorps spécifiques contre un microbe donné (ex. VIH) ?",
+              "answer": [
+                "séropositivité",
+                "seropositivite",
+                "séropositif",
+                "seropositif",
+                "la séropositivité"
+              ],
+              "explanation": "On dit qu’un individu est séropositif pour un antigène donné lorsque son sérum contient des anticorps spécifiques dirigés contre cet antigène.",
+              "tier": 3,
+              "notionId": "s.4.imm_def",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q5",
+              "type": "qcm",
+              "section": "Partie 2 — Mémoire immunitaire et vaccination",
+              "prompt": "Observe le graphique de la réponse immunitaire ci-dessus. Pourquoi effectue-t-on souvent un ou plusieurs rappels vaccinaux quelques mois ou années après la première injection ?",
+              "opts": [
+                "Pour réactiver les lymphocytes mémoire et maintenir durablement un taux élevé d’anticorps protecteurs",
+                "Parce que la première injection contenait uniquement de l’eau distillée",
+                "Pour tuer les bactéries du microbiote intestinal",
+                "Pour remplacer les lymphocytes B par des antibiotiques"
+              ],
+              "answer": 0,
+              "explanation": "Chaque rappel déclenche une réponse secondaire rapide et intense qui amplifie le stock de lymphocytes mémoire et prolonge la protection sur de longues années.",
+              "tier": 2,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHYSIO",
+                "args": [
+                  {
+                    "mode": "immunite",
+                    "cap": "Réponse primaire (1er contact) vs réponse secondaire (mémoire)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q6",
+              "type": "order",
+              "prompt": "Remets dans l’ordre chronologique les quatre étapes expliquant l’efficacité préventive d’un vaccin.",
+              "items": [
+                "Injection préventive d’antigènes rendus inoffensifs (microbe tué, atténué ou fragment)",
+                "Reconnaissance par des lymphocytes B et T spécifiques et réponse primaire modérée",
+                "Formation et persistance de lymphocytes mémoire dans l’organisme",
+                "Lors d’une vraie contamination future, réponse secondaire ultra-rapide et massive qui empêche la maladie"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "La vaccination entraîne le système immunitaire sans déclencher la maladie grave, afin qu’une mémoire spécifique neutralise immédiatement le vrai microbe en cas de contact ultérieur.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d1:q7",
+              "type": "num",
+              "prompt": "Dans un collège de 600 élèves, 95 % des élèves sont vaccinés contre la rougeole. Combien d’élèves de ce collège sont vaccinés ?",
+              "answer": 570,
+              "tolerance": 0,
+              "explanation": "600 × 0,95 = 570 élèves vaccinés (il reste 30 élèves non vaccinés, protégés indirectement par l’immunité collective).",
+              "tier": 2,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q8",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes sur les barrières naturelles et les gestes d’hygiène.",
+              "opts": [
+                "La peau intacte et les muqueuses constituent la première ligne de défense contre la contamination",
+                "Le lavage des mains au savon réduit fortement la transmission des gastro-entérites et virus respiratoires",
+                "Appliquer un antiseptique sur une écorchure permet d’éliminer localement les microbes entrés au niveau de la plaie",
+                "Les muqueuses respiratoires sont totalement imperméables à tous les virus"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "La peau et les muqueuses bloquent la majorité des microbes, complétées par le lavage des mains (asepsie) et la désinfection des plaies (antisepsie) ; les muqueuses restent toutefois des portes d’entrée possibles pour les virus respiratoires.",
+              "tier": 2,
+              "notionId": "s.4.imm_micro",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q9",
+              "type": "match",
+              "prompt": "Associe chaque pratique médicale ou biologique à son objectif exact.",
+              "items": [
+                [
+                  "Asepsie",
+                  "Empêcher les micro-organismes d’entrer en contact avec le corps"
+                ],
+                [
+                  "Antisepsie",
+                  "Éliminer localement les microbes sur une peau ou plaie contaminée"
+                ],
+                [
+                  "Vaccination",
+                  "Installer préventivement une mémoire immunitaire spécifique"
+                ],
+                [
+                  "Antibiothérapie",
+                  "Éliminer une infection bactérienne déjà installée"
+                ]
+              ],
+              "choices": [
+                "Empêcher les micro-organismes d’entrer en contact avec le corps",
+                "Éliminer localement les microbes sur une peau ou plaie contaminée",
+                "Installer préventivement une mémoire immunitaire spécifique",
+                "Éliminer une infection bactérienne déjà installée"
+              ],
+              "answer": [
+                "Empêcher les micro-organismes d’entrer en contact avec le corps",
+                "Éliminer localement les microbes sur une peau ou plaie contaminée",
+                "Installer préventivement une mémoire immunitaire spécifique",
+                "Éliminer une infection bactérienne déjà installée"
+              ],
+              "explanation": "Prévenir la contamination (asepsie), désinfecter localement (antisepsie), prévenir la maladie par mémoire (vaccin) et soigner une infection bactérienne déclarée (antibiotique) sont quatre armes distinctes et complémentaires.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s_imm:d1:q10",
+              "type": "qcm",
+              "section": "Partie 3 — Exploitation expérimentale d’un antibiogramme",
+              "context": "<b>Document 2 — Antibiogramme réalisé sur une souche bactérienne responsable d’une infection urinaire :</b><br>On ensemence une boîte de Petri de bactéries puis on dépose 4 pastilles imbibées (une témoin d’eau stérile et trois antibiotiques A, B, C). Après 24 h à 37 °C, on mesure le diamètre de la zone claire sans bactéries (auréole d’inhibition) :<div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Pastille déposée</th><th>Diamètre d’inhibition</th><th>Seuil d’efficacité clinique</th></tr></thead><tbody><tr><td><b>Témoin (eau stérile)</b></td><td>0 mm (bactéries partout)</td><td>—</td></tr><tr><td><b>Antibiotique A</b></td><td>8 mm</td><td>Efficace si ≥ 18 mm</td></tr><tr><td><b>Antibiotique B</b></td><td>26 mm</td><td>Efficace si ≥ 18 mm</td></tr><tr><td><b>Antibiotique C</b></td><td>14 mm</td><td>Efficace si ≥ 18 mm</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 2 et le graphique ci-dessus, quel antibiotique le médecin doit-il prescrire à ce patient ?",
+              "opts": [
+                "L’antibiotique B uniquement (auréole de 26 mm ≥ 18 mm)",
+                "L’antibiotique A car son auréole est la plus petite",
+                "La pastille témoin d’eau stérile",
+                "L’antibiotique C car 14 mm est inférieur à 18 mm"
+              ],
+              "answer": 0,
+              "explanation": "Plus le diamètre de la zone claire sans bactéries est grand, plus l’antibiotique détruit efficacement la souche. Seul l’antibiotique B (26 mm) dépasse nettement le seuil clinique de 18 mm.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Témoin",
+                      0
+                    ],
+                    [
+                      "Antibio A",
+                      8
+                    ],
+                    [
+                      "Antibio B",
+                      26
+                    ],
+                    [
+                      "Antibio C",
+                      14
+                    ]
+                  ],
+                  {
+                    "u": "mm",
+                    "t": "Diamètre d’inhibition sur l’antibiogramme (seuil = 18 mm)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q11",
+              "type": "qcm",
+              "prompt": "Quel est le rôle expérimental de la pastille témoin imbibée d’eau stérile (0 mm) sur la boîte de Petri du Document 2 ?",
+              "opts": [
+                "Vérifier que la pastille de papier seule ne tue pas les bactéries et que la zone claire autour de B est bien due à l’antibiotique",
+                "Accélérer la croissance des virus sur la gélose",
+                "Remplacer l’antibiotique B si celui-ci n’est plus en stock",
+                "Mesurer la température de l’étuve à 37 °C"
+              ],
+              "answer": 0,
+              "explanation": "Le témoin (0 mm) prouve que ni le papier buvard ni l’eau n’empêchent le développement bactérien : l’auréole d’inhibition est donc bien causée par la substance active de l’antibiotique.",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q12",
+              "type": "num",
+              "prompt": "De combien de millimètres le diamètre d’inhibition de l’antibiotique B (26 mm) dépasse-t-il le seuil clinique minimal de 18 mm ?",
+              "answer": 8,
+              "unit": "mm",
+              "tolerance": 0,
+              "explanation": "26 mm − 18 mm = 8 mm au-dessus du seuil d’efficacité.",
+              "tier": 2,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q13",
+              "type": "tf",
+              "prompt": "Si le patient du Document 2 avait été infecté par un virus, l’antibiotique B aurait tout de même formé une auréole d’inhibition de 26 mm autour de sa pastille.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : les antibiotiques n’ont aucune action sur les virus (et les virus ne se cultivent pas seuls sur une gélose nutritive sans cellules hôtes).",
+              "tier": 3,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q14",
+              "type": "qcm",
+              "prompt": "Pourquoi un mauvais usage des antibiotiques (traitement trop court ou pris sans infection bactérienne) aggrave-t-il le problème mondial de l’antibiorésistance ?",
+              "opts": [
+                "Il élimine les bactéries sensibles et laisse survivre et se multiplier les bactéries porteuses de résistances",
+                "Il transforme les virus en bactéries géantes",
+                "Il empêche le microbiote de fabriquer des globules rouges",
+                "Il détruit les anticorps produits par les vaccins"
+              ],
+              "answer": 0,
+              "explanation": "Un traitement inadapté ou interrompu trop tôt ne tue pas les bactéries les moins sensibles : celles-ci survivent, se multiplient et transmettent leur résistance, rendant les futures infections difficiles à soigner.",
+              "tier": 4,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s_imm:d1:q15",
+              "type": "essay",
+              "section": "Partie 4 — Justification scientifique rédigée (prescription raisonnée)",
+              "prompt": "À partir des données de l’antibiogramme (Document 2), rédige un paragraphe scientifique structuré (60 à 150 mots) pour : 1) justifier le choix de l’antibiotique à prescrire en comparant au témoin et aux autres pastilles, 2) expliquer deux règles essentielles à respecter lors de la prise d’antibiotiques pour éviter l’antibiorésistance.",
+              "answer": "Je vois sur l’antibiogramme du Document 2 que la pastille témoin d’eau stérile présente un diamètre d’inhibition nul (0 mm), ce qui prouve que les bactéries poussent normalement en l’absence d’antibiotique. Autour des antibiotiques A (8 mm) et C (14 mm), les zones claires restent inférieures au seuil d’efficacité de 18 mm : cette souche bactérienne y est résistante. En revanche, l’antibiotique B crée une auréole de 26 mm (supérieure à 18 mm) : c’est donc le seul traitement efficace à prescrire. Pour éviter de sélectionner des bactéries antibiorésistantes, le patient doit respecter strictement la dose et toute la durée prescrite même si les symptômes diminuent, et ne jamais utiliser d’antibiotiques sans avis médical ni contre une infection virale.",
+              "explanation": "",
+              "model": "Je vois sur l’antibiogramme du Document 2 que la pastille témoin d’eau stérile présente un diamètre d’inhibition nul (0 mm), ce qui prouve que les bactéries poussent normalement en l’absence d’antibiotique. Autour des antibiotiques A (8 mm) et C (14 mm), les zones claires restent inférieures au seuil d’efficacité de 18 mm : cette souche bactérienne y est résistante. En revanche, l’antibiotique B crée une auréole de 26 mm (supérieure à 18 mm) : c’est donc le seul traitement efficace à prescrire. Pour éviter de sélectionner des bactéries antibiorésistantes, le patient doit respecter strictement la dose et toute la durée prescrite même si les symptômes diminuent, et ne jamais utiliser d’antibiotiques sans avis médical ni contre une infection virale.",
+              "analysis": [
+                "Référence au témoin (0 mm) validant le protocole expérimental.",
+                "Comparaison chiffrée de A (8 mm), C (14 mm) et B (26 mm) par rapport au seuil clinique (18 mm) → conclusion pour B.",
+                "Deux règles d’usage raisonné (aller au bout du traitement prescrit ; ne pas prendre d’antibiotiques contre un virus / sans ordonnance) reliées à la lutte contre l’antibiorésistance."
+              ],
+              "errors": [
+                "Ne pas choisir l’antibiotique ayant la plus petite auréole : plus le diamètre sans bactéries est grand, plus l’antibiotique est efficace.",
+                "Ne pas oublier de citer les valeurs chiffrées en millimètres et le seuil de 18 mm."
+              ],
+              "rubric": [
+                {
+                  "label": "Interprétation chiffrée de l’antibiogramme avec le témoin",
+                  "max": 1,
+                  "detail": "0 : pas de chiffres ou erreur ; 0,5 : B choisi sans témoin/seuil ; 1 : témoin (0 mm), A (8 mm), C (14 mm), B (26 mm) comparés au seuil (18 mm)."
+                },
+                {
+                  "label": "Conclusion thérapeutique rigoureuse",
+                  "max": 1,
+                  "detail": "0 : mauvais choix ; 0,5 : choix de B peu justifié ; 1 : choix de B relié à la sensibilité bactérienne et à la résistance vis-à-vis de A et C."
+                },
+                {
+                  "label": "Deux règles de bon usage reliées à l’antibiorésistance",
+                  "max": 1,
+                  "detail": "0 : aucune règle ; 0,5 : une seule règle ; 1 : durée complète du traitement + inutilité contre les virus/automédication reliées à la sélection de bactéries résistantes."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 150,
+              "tier": 4,
+              "notionId": "s.4.imm_aide",
+              "chapterId": "s_imm",
+              "subjectId": "svt",
+              "points": 3
+            }
+          ]
+        }
+      ],
       "gen": [
         "gloss",
         "gldef"
@@ -3796,7 +6126,11 @@
             "Les ondes sismiques s'arrêtent devant les grandes villes",
             "La ville B n'avait aucun habitant"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Les deux villes ont subi exactement la même magnitude : le phénomène naturel (aléa) est donc identique.",
+            "Cherche ce qui varie entre les deux villes dans la formule du risque : la solidité et la protection des constructions exposées."
+          ]
         },
         {
           "id": "s4_risques:q7",
@@ -3814,7 +6148,11 @@
             "L'urbanisation supprime les nuages d'orage",
             "Le débit de la rivière diminue lors des pluies"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Compare le comportement de l'eau de pluie sur un sol naturel végétalisé et sur une surface artificielle couverte de bitume.",
+            "Trace le trajet de la pluie qui ne peut plus pénétrer dans le sous-sol : comment cela modifie-t-il l'arrivée d'eau dans la rivière ?"
+          ]
         },
         {
           "id": "s4_risques:q8",
@@ -3830,7 +6168,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Analyse les deux effets de l'abattage et du brûlage d'une forêt sur le cycle du carbone atmosphérique.",
+            "Pense à la fois au carbone stocké dans le bois qui est libéré et au rôle actif des arbres vivants en tant que puits de CO₂."
+          ]
         },
         {
           "id": "s4_risques:q9",
@@ -3842,7 +6184,11 @@
           "notionId": "s.4.risq_biodiv",
           "chapterId": "s4_risques",
           "subjectId": "svt",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "La masse annuelle de CO₂ absorbée est directement proportionnelle à la surface de la forêt en hectares.",
+            "Multiplie la surface du massif (250 ha) par la quantité absorbée par un hectare chaque année (6 t/ha)."
+          ]
         },
         {
           "id": "s4_risques:q10",
@@ -3860,7 +6206,11 @@
             "Le réchauffement océanique transforme le corail en lave",
             "Les micro-algues ne réalisent jamais la photosynthèse"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Observe la réaction en chaîne dans le récif : le stress thermique touche d'abord l'association entre le corail et ses micro-algues.",
+            "Relie la disparition du corail vivant à la chute des poissons récifaux : le récif leur sert à la fois d'habitat et de source de nourriture."
+          ]
         },
         {
           "id": "s4_risques:q11",
@@ -3878,10 +6228,655 @@
             "Arrêter de surveiller les marées et les tempêtes",
             "Arracher les végétaux (oyats) qui fixent le sable des dunes"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Pour réduire durablement un risque littoral, il faut combiner protection naturelle contre les vagues et diminution des enjeux exposés.",
+            "Écarte les options qui augmentent les constructions en zone menacée ou détruisent les défenses naturelles du rivage."
+          ]
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "s4_risques:dst0",
+          "chapterId": "s4_risques",
+          "subjectId": "svt",
+          "title": "Contrôle court — Risques naturels, climat et biodiversité",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "s4_risques:d0:q0",
+              "type": "qcm",
+              "section": "Effet de serre, climat et risques naturels",
+              "prompt": "Observe le schéma de l’effet de serre ci-dessus. Quel rayonnement émis par la surface terrestre réchauffée est partiellement piégé par les gaz à effet de serre (CO₂, CH₄, H₂O) ?",
+              "opts": [
+                "Le rayonnement infrarouge (chaleur)",
+                "Les ondes sismiques P et S",
+                "Les rayons X issus du noyau terrestre",
+                "Les courants marins profonds"
+              ],
+              "answer": 0,
+              "explanation": "La surface terrestre chauffée par le Soleil réémet un rayonnement infrarouge (IR) dont une partie est absorbée puis renvoyée vers le sol par les gaz à effet de serre.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "serre",
+                    "cap": "Mécanisme physique de l’effet de serre atmosphérique"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d0:q1",
+              "type": "tf",
+              "prompt": "Une semaine particulièrement fraîche en juillet dans une région de France prouve que le réchauffement climatique mondial s’est arrêté.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : une semaine de temps local relève de la météorologie, alors que le climat s’étudie à l’échelle de moyennes globales sur au moins 30 ans.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d0:q2",
+              "type": "text",
+              "prompt": "Quel nom donne-t-on à la discipline scientifique qui étudie les moyennes atmosphériques sur de longues durées (au moins 30 ans), par opposition à la météorologie ?",
+              "answer": [
+                "climatologie",
+                "la climatologie"
+              ],
+              "explanation": "La météorologie prévoit le temps à quelques jours ; la climatologie analyse les tendances moyennes de température et de précipitations sur au moins 30 ans.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d0:q3",
+              "type": "qcm",
+              "prompt": "Quel outil réglementaire interdit ou encadre les constructions dans une plaine inondable ou sur une pente menacée par des glissements de terrain ?",
+              "opts": [
+                "Le Plan de Prévention des Risques (PPR)",
+                "Le sismogramme quotidien",
+                "L’antibiogramme communal",
+                "Le bilan sanguin de la commune"
+              ],
+              "answer": 0,
+              "explanation": "Le PPR (Plan de Prévention des Risques) cartographie les zones d’aléa et y limite l’urbanisation afin de réduire les enjeux humains exposés.",
+              "tier": 2,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d0:q4",
+              "type": "match",
+              "section": "Interactions humaines, climat et préservation de la biodiversité",
+              "prompt": "Associe chaque pression humaine sur la biodiversité à son exemple concret.",
+              "items": [
+                [
+                  "Fragmentation des habitats",
+                  "Autoroute coupant une forêt en deux sans passage à faune"
+                ],
+                [
+                  "Surexploitation des ressources",
+                  "Surpêche dépassant le renouvellement naturel d’un stock de poissons"
+                ],
+                [
+                  "Espèce exotique envahissante",
+                  "Frelon asiatique décimant les colonies d’abeilles locales"
+                ],
+                [
+                  "Changement climatique",
+                  "Blanchissement des récifs coralliens dû au réchauffement marin"
+                ]
+              ],
+              "choices": [
+                "Autoroute coupant une forêt en deux sans passage à faune",
+                "Surpêche dépassant le renouvellement naturel d’un stock de poissons",
+                "Frelon asiatique décimant les colonies d’abeilles locales",
+                "Blanchissement des récifs coralliens dû au réchauffement marin"
+              ],
+              "answer": [
+                "Autoroute coupant une forêt en deux sans passage à faune",
+                "Surpêche dépassant le renouvellement naturel d’un stock de poissons",
+                "Frelon asiatique décimant les colonies d’abeilles locales",
+                "Blanchissement des récifs coralliens dû au réchauffement marin"
+              ],
+              "explanation": "L’érosion de la biodiversité résulte de cinq grands facteurs humains : destruction/fragmentation des habitats, surexploitation, pollutions, espèces invasives et réchauffement climatique.",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q5",
+              "type": "num",
+              "prompt": "La concentration atmosphérique en CO₂ est passée d’environ 280 ppm en 1850 à 420 ppm aujourd’hui. De quel pourcentage (en %) a-t-elle augmenté par rapport à 1850 ?",
+              "answer": 50,
+              "unit": "%",
+              "tolerance": 0,
+              "explanation": "Hausse absolue : 420 − 280 = 140 ppm. Pourcentage d’augmentation : (140 ÷ 280) × 100 = 50 %.",
+              "tier": 4,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q6",
+              "type": "qcm",
+              "prompt": "Pourquoi la préservation des forêts et des océans est-elle décisive pour limiter le réchauffement climatique ?",
+              "opts": [
+                "Ce sont des puits de carbone majeurs qui absorbent une grande part du CO₂ émis par les activités humaines",
+                "Ils produisent du pétrole utilisable immédiatement",
+                "Ils empêchent la tectonique des plaques de déplacer les continents",
+                "Ils bloquent complètement les rayons lumineux du Soleil"
+              ],
+              "answer": 0,
+              "explanation": "Les forêts absorbent le CO₂ par photosynthèse et les océans en dissolvent une grande quantité : détruire ces puits accélère l’accumulation de CO₂ dans l’atmosphère.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q7",
+              "type": "multi",
+              "prompt": "Coche TOUTES les actions qui réduisent directement le risque d’inondation dans une commune située dans une vallée.",
+              "opts": [
+                "Désimperméabiliser les cours et parkings (sols perméables, espaces verts) pour favoriser l’infiltration",
+                "Interdire de construire de nouveaux logements en zone inondable grâce au PPR",
+                "Conserver les zones humides et prairies en amont qui jouent le rôle d’éponges naturelles",
+                "Bitumer les berges et canaliser tout le cours d’eau dans un tunnel en béton étroit"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "L’infiltration par les sols végétalisés, les zones humides tampons et l’absence de constructions en zone inondable limitent à la fois l’aléa (ruissellement) et les enjeux exposés.",
+              "tier": 3,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q8",
+              "type": "order",
+              "prompt": "Remets dans l’ordre logique la chaîne de causalité expliquant l’élévation actuelle du niveau moyen des océans.",
+              "items": [
+                "Combustion massive de charbon, pétrole et gaz naturel + déforestation",
+                "Accumulation de gaz à effet de serre (CO₂, CH₄) dans l’atmosphère",
+                "Renforcement de l’effet de serre et réchauffement de l’atmosphère et des océans",
+                "Dilatation thermique de l’eau de mer et fonte des glaciers continentaux faisant monter le niveau marin"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Les émissions anthropiques renforcent l’effet de serre additionnel, ce qui réchauffe les océans (dilatation thermique) et fait fondre les glaces continentales (glaciers, calottes).",
+              "tier": 3,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q9",
+              "type": "num",
+              "prompt": "Un parc naturel replante 15 km de haies bocagères abritant en moyenne 40 espèces d’insectes pollinisateurs par km. Mais chaque km de haie stocke aussi 8 tonnes de carbone. Combien de tonnes de carbone sont stockées par ces 15 km de haies ?",
+              "answer": 120,
+              "unit": "t",
+              "tolerance": 0,
+              "explanation": "15 km × 8 t/km = 120 tonnes de carbone stockées (tout en créant un corridor écologique pour la faune).",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q10",
+              "type": "qcm",
+              "prompt": "À quoi sert concrètement un « écoduc » (pont végétalisé au-dessus d’une autoroute) dans une politique de préservation de la biodiversité ?",
+              "opts": [
+                "Rétablir un corridor écologique permettant aux animaux de se déplacer, se nourrir et se reproduire entre deux massifs forestiers",
+                "Accélérer le trafic automobile en réduisant les péages",
+                "Empêcher l’eau de pluie de s’infiltrer dans le sol forestier",
+                "Introduire des espèces exotiques invasives dans les parcs nationaux"
+              ],
+              "answer": 0,
+              "explanation": "Un écoduc réduit la fragmentation des habitats : il reconnecte les populations animales isolées, limite les collisions routières et préserve la diversité génétique.",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d0:q11",
+              "type": "tf",
+              "prompt": "Sans aucun effet de serre naturel sur Terre, la température moyenne en surface serait d’environ −18 °C au lieu de +15 °C.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : l’effet de serre naturel est indispensable à la vie sur Terre (+33 °C de gain) ; le problème actuel vient de l’effet de serre ADDITIONNEL provoqué par les activités humaines.",
+              "tier": 3,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "s4_risques:dst1",
+          "chapterId": "s4_risques",
+          "subjectId": "svt",
+          "title": "Contrôle bilan — Risques naturels, climat et enjeux de la biodiversité",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "s4_risques:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Expérience sur le ruissellement et risque d’inondation",
+              "context": "<b>Document 1 — Expérience de simulation d’un orage (500 mL d’eau versés en 1 min sur deux bacs inclinés de même surface) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Dispositif</th><th>Type de surface</th><th>Eau infiltrée dans le sol</th><th>Eau ruisselée en surface (crue)</th><th>Temps d’arrivée au bas de la pente</th></tr></thead><tbody><tr><td><b>Bac A (témoin)</b></td><td>Terre végétalisée (prairie)</td><td>390 mL (78 %)</td><td>110 mL (22 %)</td><td>42 s</td></tr><tr><td><b>Bac B (test)</b></td><td>Sol recouvert de bitume imperméable</td><td>25 mL (5 %)</td><td>475 mL (95 %)</td><td>9 s</td></tr></tbody></table></div>",
+              "prompt": "D’après le Document 1 et le graphique ci-dessus, quel effet direct produit l’imperméabilisation des sols (Bac B vs témoin Bac A) lors d’un fort orage ?",
+              "opts": [
+                "Elle multiplie par plus de 4 le volume d’eau qui ruisselle rapidement en surface, aggravant la violence et la rapidité des crues",
+                "Elle augmente la quantité d’eau qui recharge les nappes phréatiques souterraines",
+                "Elle divise par 4 le volume d’eau arrivant au bas de la pente",
+                "Elle supprime totalement le risque d’inondation en aval"
+              ],
+              "answer": 0,
+              "explanation": "Sur sol bitumé (Bac B), 475 mL ruissellent en seulement 9 s contre 110 mL en 42 s sur le sol végétalisé témoin (Bac A) : l’urbanisation imperméable amplifie brutalement les crues éclair.",
+              "tier": 3,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Infiltrée (prairie)",
+                      390
+                    ],
+                    [
+                      "Ruisselée (prairie)",
+                      110
+                    ],
+                    [
+                      "Infiltrée (bitume)",
+                      25
+                    ],
+                    [
+                      "Ruisselée (bitume)",
+                      475
+                    ]
+                  ],
+                  {
+                    "u": "mL",
+                    "t": "Devenir de 500 mL de pluie sur prairie vs sol bitumé"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q1",
+              "type": "num",
+              "prompt": "D’après le Document 1, combien de millilitres d’eau supplémentaires ruissellent en surface dans le Bac B (bitume) par rapport au Bac A (prairie témoin) ?",
+              "answer": 365,
+              "unit": "mL",
+              "tolerance": 0,
+              "explanation": "475 mL − 110 mL = 365 mL d’eau de ruissellement en plus pour une même pluie de 500 mL.",
+              "tier": 2,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q2",
+              "type": "tf",
+              "prompt": "Pour que l’expérience du Document 1 reste scientifiquement rigoureuse, la pente des bacs, leur surface et le volume d’eau versé (500 mL en 1 min) doivent être strictement identiques entre le Bac A et le Bac B.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : en ne faisant varier qu’un seul facteur (la perméabilité de la surface), on prouve que la différence de ruissellement est uniquement due à l’imperméabilisation.",
+              "tier": 3,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q3",
+              "type": "qcm",
+              "prompt": "Un cyclone tropical se forme au-dessus d’un océan chaud (T > 26,5 °C). Quelle différence distingue sa gestion de crise de celle d’un séisme ?",
+              "opts": [
+                "La trajectoire d’un cyclone est suivie plusieurs jours à l’avance par satellites (alerte et mise à l’abri possibles), alors qu’un séisme frappe sans préavis",
+                "Un séisme se prévoit 5 jours à l’avance par satellite météo contrairement au cyclone",
+                "Les deux phénomènes sont entièrement causés par la tectonique des plaques",
+                "Aucune alerte ni aucune construction adaptée n’existe contre les cyclones"
+              ],
+              "answer": 0,
+              "explanation": "Les aléas météorologiques (cyclones, tempêtes, crues) sont suivis par satellites et radars, permettant une alerte précoce ; pour les séismes, la prévention parasismique reste la protection principale.",
+              "tier": 2,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q4",
+              "type": "match",
+              "prompt": "Associe chaque aléa naturel à la mesure de prévention ou de prévision la plus adaptée.",
+              "items": [
+                [
+                  "Séisme en zone urbaine",
+                  "Construction aux normes parasismiques et exercices de mise à l’abri"
+                ],
+                [
+                  "Éruption volcanique explosive",
+                  "Surveillance des microséismes/GPS et évacuation préventive"
+                ],
+                [
+                  "Crue d’une rivière",
+                  "PPR inondation, zones humides tampons et désimperméabilisation"
+                ],
+                [
+                  "Cyclone tropical",
+                  "Suivi satellitaire, vigilance rouge et confinement en abri sûr"
+                ]
+              ],
+              "choices": [
+                "Construction aux normes parasismiques et exercices de mise à l’abri",
+                "Surveillance des microséismes/GPS et évacuation préventive",
+                "PPR inondation, zones humides tampons et désimperméabilisation",
+                "Suivi satellitaire, vigilance rouge et confinement en abri sûr"
+              ],
+              "answer": [
+                "Construction aux normes parasismiques et exercices de mise à l’abri",
+                "Surveillance des microséismes/GPS et évacuation préventive",
+                "PPR inondation, zones humides tampons et désimperméabilisation",
+                "Suivi satellitaire, vigilance rouge et confinement en abri sûr"
+              ],
+              "explanation": "Chaque aléa requiert des mesures spécifiques combinant prévention (réduire la vulnérabilité des enjeux) et, lorsque le phénomène est prévisible, surveillance + alerte.",
+              "tier": 3,
+              "notionId": "s.4.risq_geo",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d1:q5",
+              "type": "qcm",
+              "section": "Partie 2 — Changement climatique, effet de serre et puits de carbone",
+              "context": "<b>Document 2 — Évolution comparée du CO₂ atmosphérique et de l’anomalie de température mondiale (moyennes par période) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Période</th><th>CO₂ atmosphérique moyen</th><th>Écart de température vs 1850–1900</th><th>Surface forestière tropicale (indice)</th></tr></thead><tbody><tr><td>1850–1900</td><td>285 ppm</td><td>0,0 °C</td><td>100</td></tr><tr><td>1960–1980</td><td>325 ppm</td><td>+0,3 °C</td><td>86</td></tr><tr><td>2015–2024</td><td>415 ppm</td><td>+1,2 °C</td><td>68</td></tr></tbody></table></div>",
+              "prompt": "Observe le schéma de l’effet de serre ci-dessus et le Document 2. Quelle est la principale cause humaine de la hausse du CO₂ de 285 ppm à 415 ppm depuis 1850 ?",
+              "opts": [
+                "La combustion massive des énergies fossiles (charbon, pétrole, gaz) combinée à la déforestation",
+                "L’utilisation d’éoliennes et de panneaux solaires photovoltaïques",
+                "L’augmentation naturelle de la distance entre la Terre et le Soleil",
+                "La mise en place de corridors écologiques dans les campagnes"
+              ],
+              "answer": 0,
+              "explanation": "Brûler des combustibles fossiles libère en quelques décennies du carbone stocké depuis des millions d’années, tandis que la déforestation (indice 100 → 68) réduit l’absorption de CO₂.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "GEOLOGIE",
+                "args": [
+                  {
+                    "mode": "serre",
+                    "cap": "Piégeage du rayonnement infrarouge par les gaz à effet de serre"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q6",
+              "type": "num",
+              "prompt": "D’après le Document 2, de combien de ppm la teneur moyenne en CO₂ a-t-elle augmenté entre 1850–1900 et 2015–2024 ?",
+              "answer": 130,
+              "unit": "ppm",
+              "tolerance": 0,
+              "explanation": "415 ppm − 285 ppm = 130 ppm de CO₂ supplémentaires dans l’atmosphère.",
+              "tier": 2,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q7",
+              "type": "qcm",
+              "prompt": "Observe le schéma de la photosynthèse ci-dessus. Pourquoi une forêt en croissance est-elle qualifiée de « puits de carbone » ?",
+              "opts": [
+                "Parce que les feuilles chlorophylliennes absorbent du CO₂ atmosphérique à la lumière pour fabriquer de la matière organique (bois, glucides)",
+                "Parce que les racines rejettent du méthane dans l’atmosphère",
+                "Parce que les arbres transforment le CO₂ en pétrole en une journée",
+                "Parce que la photosynthèse a lieu uniquement la nuit dans l’obscurité"
+              ],
+              "answer": 0,
+              "explanation": "Grâce à l’énergie lumineuse, les végétaux chlorophylliens prélèvent le CO₂ de l’air et le fixent durablement dans la matière organique (troncs, racines, sols forestiers).",
+              "tier": 3,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "fig": {
+                "$fig": "PHOTOSYNTH",
+                "args": [
+                  {
+                    "cap": "Absorption de CO₂ et production de matière organique par les végétaux chlorophylliens"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q8",
+              "type": "multi",
+              "prompt": "Coche TOUTES les conséquences déjà mesurées ou attendues du réchauffement climatique actuel.",
+              "opts": [
+                "Recul des glaciers continentaux et élévation du niveau moyen des mers",
+                "Multiplication des vagues de chaleur, sécheresses et incendies de forêt",
+                "Déplacement de l’aire de répartition de nombreuses espèces animales et végétales",
+                "Arrêt complet des éruptions volcaniques dans la ceinture de feu du Pacifique"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Le réchauffement affecte la cryosphère, les océans, les événements climatiques extrêmes et la biodiversité ; il n’arrête en rien la dynamique interne du globe (volcans, séismes).",
+              "tier": 3,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q9",
+              "type": "text",
+              "prompt": "Quel gaz à effet de serre, de formule CH₄, est émis notamment par l’élevage de ruminants, les rizières et les fuites de gaz naturel ?",
+              "answer": [
+                "méthane",
+                "le méthane",
+                "methane",
+                "le methane"
+              ],
+              "explanation": "Le méthane (CH₄) a un pouvoir réchauffant bien plus élevé que le CO₂ à masse égale ; réduire ses émissions agit rapidement sur le climat.",
+              "tier": 3,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q10",
+              "type": "qcm",
+              "section": "Partie 3 — Biodiversité, corridors écologiques et gestion durable",
+              "context": "<b>Document 3 — Suivi de la biodiversité sur 5 ans autour d’une autoroute coupant un massif forestier :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Zone suivie</th><th>Aménagement</th><th>Nombre moyen d’espèces de mammifères traversant/an</th><th>Collisions routières recensées/an</th></tr></thead><tbody><tr><td><b>Tronçon 1 (témoin)</b></td><td>Autoroute sans passage à faune</td><td>2 espèces</td><td>48 collisions</td></tr><tr><td><b>Tronçon 2 (aménagé)</b></td><td>Autoroute équipée d’un écoduc végétalisé + clôtures</td><td>19 espèces</td><td>5 collisions</td></tr></tbody></table></div>",
+              "prompt": "Que démontre la comparaison entre le Tronçon 1 (témoin) et le Tronçon 2 (aménagé) du Document 3 ?",
+              "opts": [
+                "L’écoduc rétablit la circulation des espèces entre les deux parties de la forêt tout en réduisant fortement la mortalité routière",
+                "L’écoduc empêche les animaux de se déplacer et augmente les accidents routiers",
+                "Les clôtures suffisent seules à reconnecter deux forêts séparées",
+                "Les autoroutes n’ont aucun effet sur le déplacement de la faune sauvage"
+              ],
+              "answer": 0,
+              "explanation": "Par rapport au tronçon témoin (2 espèces, 48 collisions), l’écoduc multiplie presque par 10 le nombre d’espèces qui traversent (19) et divise presque par 10 les collisions (5).",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q11",
+              "type": "num",
+              "prompt": "D’après le Document 3, combien de collisions routières avec la faune sauvage sont évitées en moyenne chaque année grâce à l’écoduc du Tronçon 2 par rapport au Tronçon 1 ?",
+              "answer": 43,
+              "tolerance": 0,
+              "explanation": "48 − 5 = 43 collisions évitées par an, protégeant à la fois la biodiversité et les automobilistes.",
+              "tier": 2,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q12",
+              "type": "order",
+              "prompt": "Remets dans l’ordre logique la démarche de gestion durable d’une ressource halieutique (pêche en mer).",
+              "items": [
+                "Évaluation scientifique de l’état du stock de poissons et de son rythme de reproduction",
+                "Fixation de quotas de pêche annuels et de tailles minimales de capture",
+                "Respect des périodes de repos biologique et création d’aires marines protégées",
+                "Renouvellement durable du stock permettant de pêcher à long terme sans effondrement"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Une exploitation durable repose sur la connaissance scientifique du renouvellement des populations, l’encadrement (quotas, aires protégées) et le maintien de la capacité de reproduction.",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 2
+            },
+            {
+              "id": "s4_risques:d1:q13",
+              "type": "tf",
+              "prompt": "La disparition des insectes pollinisateurs (abeilles, bourdons, papillons) due aux pesticides et à la perte d’habitats menace directement la reproduction de nombreuses plantes cultivées (arbres fruitiers, légumes).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la biodiversité rend des services écosystémiques essentiels (pollinisation, fertilité des sols, épuration de l’eau) dont dépend notre alimentation.",
+              "tier": 2,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q14",
+              "type": "qcm",
+              "prompt": "Quelle combinaison d’actions agit simultanément en faveur du climat ET de la biodiversité ?",
+              "opts": [
+                "Stopper la déforestation, restaurer des forêts et zones humides, réduire l’usage des énergies fossiles et des pesticides",
+                "Remplacer toutes les prairies humides par des parkings bitumés",
+                "Doubler les prélèvements de poissons dans les récifs coralliens",
+                "Augmenter la consommation de charbon pour chauffer des serres"
+              ],
+              "answer": 0,
+              "explanation": "Protéger et restaurer les écosystèmes naturels (forêts, zones humides, haies) stocke du carbone, limite les inondations et offre des habitats à la biodiversité.",
+              "tier": 3,
+              "notionId": "s.4.risq_biodiv",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 1
+            },
+            {
+              "id": "s4_risques:d1:q15",
+              "type": "essay",
+              "section": "Partie 4 — Justification scientifique rédigée (synthèse climat, risques et biodiversité)",
+              "prompt": "En mobilisant des valeurs chiffrées des Documents 1 et 2, rédige un paragraphe scientifique structuré (60 à 150 mots) expliquant : 1) le lien entre activités humaines, CO₂ et réchauffement climatique, 2) pourquoi protéger les forêts et les sols végétalisés permet à la fois de limiter le changement climatique et de réduire le risque d’inondation.",
+              "answer": "Je vois dans le Document 2 que le CO₂ atmosphérique est passé de 285 ppm (1850–1900) à 415 ppm (2015–2024) tandis que la température mondiale a augmenté de +1,2 °C et que l’indice forestier tropical a chuté de 100 à 68. Or je sais que la combustion des énergies fossiles et la déforestation renforcent l’effet de serre additionnel en piégeant davantage de rayonnement infrarouge. De plus, le Document 1 montre qu’un sol végétalisé infiltre 78 % de l’eau de pluie (390 mL) contre seulement 5 % (25 mL) sur bitume, où 95 % ruisselle en 9 s. Donc préserver les forêts (puits de carbone par photosynthèse) et désimperméabiliser les sols agit à la fois contre le réchauffement climatique et contre la violence des inondations.",
+              "explanation": "",
+              "model": "Je vois dans le Document 2 que le CO₂ atmosphérique est passé de 285 ppm (1850–1900) à 415 ppm (2015–2024) tandis que la température mondiale a augmenté de +1,2 °C et que l’indice forestier tropical a chuté de 100 à 68. Or je sais que la combustion des énergies fossiles et la déforestation renforcent l’effet de serre additionnel en piégeant davantage de rayonnement infrarouge. De plus, le Document 1 montre qu’un sol végétalisé infiltre 78 % de l’eau de pluie (390 mL) contre seulement 5 % (25 mL) sur bitume, où 95 % ruisselle en 9 s. Donc préserver les forêts (puits de carbone par photosynthèse) et désimperméabiliser les sols agit à la fois contre le réchauffement climatique et contre la violence des inondations.",
+              "analysis": [
+                "Relevé chiffré du Document 2 : CO₂ (285 → 415 ppm), température (+1,2 °C), recul forestier (100 → 68) reliés aux fossiles et à l’effet de serre additionnel.",
+                "Relevé chiffré du Document 1 : infiltration prairie (390 mL / 78 %) vs bitume (25 mL / 5 % et 475 mL ruisselés en 9 s).",
+                "Double conclusion cohérente : les forêts absorbent le CO₂ (photosynthèse) et les sols végétalisés réduisent le ruissellement et les crues."
+              ],
+              "errors": [
+                "Ne pas confondre effet de serre naturel et effet de serre additionnel d’origine humaine.",
+                "Ne pas oublier d’exploiter LES DEUX documents avec leurs chiffres précis."
+              ],
+              "rubric": [
+                {
+                  "label": "Lien chiffré activités humaines → CO₂ → réchauffement (Doc. 2)",
+                  "max": 1,
+                  "detail": "0 : pas de données ; 0,5 : lien sans chiffres ; 1 : hausse CO₂ (285 → 415 ppm), +1,2 °C et effet de serre additionnel expliqués."
+                },
+                {
+                  "label": "Exploitation chiffrée de l’expérience d’infiltration (Doc. 1)",
+                  "max": 1,
+                  "detail": "0 : doc 1 ignoré ; 0,5 : mention sans chiffres ; 1 : comparaison prairie (78 % infiltré) vs bitume (95 % ruisselé) reliée aux crues."
+                },
+                {
+                  "label": "Synthèse sur le double bénéfice forêts + sols végétalisés",
+                  "max": 1,
+                  "detail": "0 : absent ; 0,5 : un seul bénéfice ; 1 : double rôle clairement relié (puits de carbone par photosynthèse + limitation du ruissellement)."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 150,
+              "tier": 4,
+              "notionId": "s.4.risq_clim",
+              "chapterId": "s4_risques",
+              "subjectId": "svt",
+              "points": 3
+            }
+          ]
+        }
+      ],
       "gen": [
         "gloss",
         "gldef"

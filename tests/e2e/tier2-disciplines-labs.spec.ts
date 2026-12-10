@@ -19,6 +19,11 @@ import {
 } from './helpers/network';
 import type { ZeroExternalNetworkGuard } from './helpers/network';
 import { interactWithCurrentCard } from './helpers/session-driver';
+import {
+  HIDDEN_LANGUAGE_TABS,
+  VISIBLE_LANGUAGE_TABS,
+} from './helpers/overhaul-helpers';
+import type { LanguageCode, LanguageTabId } from './helpers/overhaul-helpers';
 
 const LAB_SCAN_SUBJECT_ORDER: readonly SubjectId[] = [
   'maths',
@@ -39,14 +44,27 @@ const SVG_SCAN_SUBJECT_ORDER: readonly SubjectId[] = [
   'tech',
 ];
 
-const ALL_LANG_TABS = [
-  'lang-tab-verbs',
-  'lang-tab-grammar',
-  'lang-tab-conjugation',
-  'lang-tab-vocab',
-  'lang-tab-audio',
-  'lang-tab-writing',
-] as const;
+const LANGUAGE_BUTTON_REGEX: Readonly<Record<LanguageCode, RegExp>> = {
+  en: /anglais/i,
+  es: /espagnol/i,
+  fr: /fran[çc]ais/i,
+};
+
+async function selectAtelierLanguage(
+  languesView: Locator,
+  lang: LanguageCode,
+): Promise<void> {
+  const langSwitcher = languesView.getByRole('group', { name: /choisir la langue/i });
+  const langBtn = (
+    (await langSwitcher.count()) > 0
+      ? langSwitcher.getByRole('button', { name: LANGUAGE_BUTTON_REGEX[lang] })
+      : languesView.getByRole('button', { name: LANGUAGE_BUTTON_REGEX[lang] })
+  ).first();
+  await langBtn.scrollIntoViewIfNeeded();
+  await expect(langBtn).toBeVisible();
+  await langBtn.click();
+  await expect(langBtn).toHaveAttribute('aria-pressed', 'true');
+}
 
 interface SelectExplorerSubjectOptions {
   ensureChapterList?: boolean;
@@ -276,17 +294,35 @@ async function submitControleBlanc(page: Page): Promise<string> {
   const submitBtn = page.getByTestId('controle-blanc-submit-btn');
   await expect(submitBtn).toBeVisible();
 
+  const scoreEl = page.getByTestId('controle-blanc-score20');
+  const confirmSubmitBtn = page.getByTestId('controle-blanc-confirm-submit');
+
   const onDialog = (dialog: Dialog): void => {
-    void dialog.accept();
+    void dialog.accept().catch(() => undefined);
   };
   page.on('dialog', onDialog);
   try {
     await submitBtn.click();
+    await expect
+      .poll(
+        async () => {
+          if (await scoreEl.isVisible().catch(() => false)) return 'scored';
+          if (await confirmSubmitBtn.isVisible().catch(() => false)) return 'confirm';
+          return 'pending';
+        },
+        { timeout: 10_000 },
+      )
+      .not.toBe('pending');
+    if (
+      !(await scoreEl.isVisible().catch(() => false)) &&
+      (await confirmSubmitBtn.isVisible().catch(() => false))
+    ) {
+      await confirmSubmitBtn.click();
+    }
   } finally {
     page.off('dialog', onDialog);
   }
 
-  const scoreEl = page.getByTestId('controle-blanc-score20');
   await expect(scoreEl).toBeVisible();
   return (await scoreEl.innerText()).trim();
 }
@@ -811,19 +847,25 @@ test.describe('Tier 2 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
     try {
       netGuard = await openApp(page, ROUTES.langues, { resetData: true });
 
-      const drillTabs = [
-        'lang-tab-verbs',
-        'lang-tab-grammar',
-        'lang-tab-writing',
-        'lang-tab-conjugation',
-        'lang-tab-vocab',
-      ] as const;
+      const drillSteps: ReadonlyArray<{ lang: LanguageCode; tabId: LanguageTabId }> = [
+        { lang: 'en', tabId: 'verbs' },
+        { lang: 'en', tabId: 'grammar' },
+        { lang: 'en', tabId: 'writing' },
+        // F09: lang-tab-conjugation is visible in FR/ES (hidden on default EN)
+        { lang: 'fr', tabId: 'conjugation' },
+        { lang: 'en', tabId: 'vocab' },
+      ];
 
       const languesView = page.getByTestId('langues-view');
+      let currentLang: LanguageCode = 'en';
       let testedEmptyDrillCount = 0;
 
-      for (const tabTestId of drillTabs) {
-        const tab = page.getByTestId(tabTestId);
+      for (const { lang, tabId } of drillSteps) {
+        if (lang !== currentLang) {
+          await selectAtelierLanguage(languesView, lang);
+          currentLang = lang;
+        }
+        const tab = page.getByTestId(`lang-tab-${tabId}`);
         await tab.scrollIntoViewIfNeeded();
         await expect(tab).toBeVisible();
         await tab.click();
@@ -892,7 +934,7 @@ test.describe('Tier 2 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
     }
   });
 
-  test('FA09-T2-04: rapid cycling across all 6 language tabs keeps UI responsive with 0 errors', async ({
+  test('FA09-T2-04: rapid cycling across per-language visible atelier tabs (EN/ES/FR) keeps UI responsive with 0 errors', async ({
     page,
   }) => {
     const runtimeGuard = attachRuntimeErrorGuard(page);
@@ -900,17 +942,35 @@ test.describe('Tier 2 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
 
     try {
       netGuard = await openApp(page, ROUTES.langues, { resetData: true });
+      const languesView = page.getByTestId('langues-view');
+      await expect(languesView).toBeVisible();
 
-      const reverseTabs = [...ALL_LANG_TABS].reverse();
-      for (const tabId of [...ALL_LANG_TABS, ...reverseTabs]) {
-        const tab = page.getByTestId(tabId);
-        await tab.scrollIntoViewIfNeeded();
-        await expect(tab).toBeVisible();
-        await tab.click();
+      // F09: cycle per-language visible tabs across EN (5), ES (5), and FR (4)
+      for (const lang of ['en', 'es', 'fr'] as const) {
+        await selectAtelierLanguage(languesView, lang);
+
+        for (const hiddenTabId of HIDDEN_LANGUAGE_TABS[lang]) {
+          await expect(page.getByTestId(`lang-tab-${hiddenTabId}`)).toHaveCount(0);
+        }
+
+        const visibleTabs = VISIBLE_LANGUAGE_TABS[lang];
+        const reverseTabs = [...visibleTabs].reverse();
+        for (const tabId of [...visibleTabs, ...reverseTabs]) {
+          const tab = page.getByTestId(`lang-tab-${tabId}`);
+          await tab.scrollIntoViewIfNeeded();
+          await expect(tab).toBeVisible();
+          await tab.click();
+          await expect(tab).toHaveAttribute('aria-pressed', 'true');
+        }
       }
+
+      // Return to EN for audio (transcript + IPA) and irregular verbs checks
+      await selectAtelierLanguage(languesView, 'en');
+      await expect(page.getByTestId('lang-tab-conjugation')).toHaveCount(0);
 
       const audioTab = page.getByTestId('lang-tab-audio');
       await audioTab.scrollIntoViewIfNeeded();
+      await expect(audioTab).toBeVisible();
       await audioTab.click();
       const transcript = page.getByTestId('audio-transcript').first();
       const ipa = page.getByTestId('audio-ipa').first();
@@ -921,8 +981,9 @@ test.describe('Tier 2 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
 
       const verbsTab = page.getByTestId('lang-tab-verbs');
       await verbsTab.scrollIntoViewIfNeeded();
+      await expect(verbsTab).toBeVisible();
       await verbsTab.click();
-      expect((await page.getByTestId('langues-view').innerText()).trim().length).toBeGreaterThan(0);
+      expect((await languesView.innerText()).trim().length).toBeGreaterThan(0);
 
       await assertNoHorizontalOverflow(page);
       netGuard?.assertZeroExternalRequests();

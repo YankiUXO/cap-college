@@ -1,4 +1,4 @@
-import type { CardPhase, NotionProgress } from '../core/types';
+import type { CardPhase, NotionProgress, StudyPace } from '../core/types';
 
 export const GUIDED_PHASES: readonly CardPhase[] = [
   'amorce',
@@ -23,10 +23,26 @@ export const PHASE_LABELS: Readonly<Record<CardPhase, string>> = {
 
 /**
  * Determines the starting phase for a notion:
- * - Unseen or fragile (`!seen || masteryScore < 45`) -> `'amorce'` (problem-first, never cold flashcard)
- * - Already seen & solidifying -> `'autonomy'` directly
+ * - Standard pace: unseen or fragile (`!seen || masteryScore < 45`) -> `'amorce'` (problem-first, never cold flashcard);
+ *   already seen & solidifying -> `'autonomy'` directly.
+ * - Fast pace (« Bon élève / Défi »): unseen notion -> `'autonomy'` (direct positioning test);
+ *   if a previous attempt failed and mastery remains `< 45` -> falls back to `'amorce'` (guided support);
+ *   otherwise -> `'autonomy'`.
  */
-export function getInitialPhase(progress?: NotionProgress | null): CardPhase {
+export function getInitialPhase(
+  progress?: NotionProgress | null,
+  pace: StudyPace = 'standard',
+): CardPhase {
+  if (pace === 'fast') {
+    if (!progress || !progress.seen) {
+      return 'autonomy';
+    }
+    const hadFailure = progress.attempts > 0 && progress.correct < progress.attempts;
+    if (hadFailure && progress.masteryScore < 45) {
+      return 'amorce';
+    }
+    return 'autonomy';
+  }
   if (!progress || !progress.seen || progress.masteryScore < 45) {
     return 'amorce';
   }
@@ -80,6 +96,8 @@ export function getNextGuidedPhase(
 /**
  * Updates NotionProgress after completing a card.
  * Enforces that any unseen notion becomes `seen = true` once viewed/completed.
+ * In `pace === 'fast'`, strong autonomy/positioning wins accelerate mastery and Tier 3–4 progression,
+ * while a failed positioning test keeps mastery below 45 to trigger guided fallback.
  */
 export function applyCardOutcomeToNotion(
   prev: NotionProgress | undefined,
@@ -91,10 +109,13 @@ export function applyCardOutcomeToNotion(
     correct?: boolean;
     selfCheckPassedCount?: number;
     skippedToTest?: boolean;
+    pace?: StudyPace;
   },
   todayIso: string,
   now = Date.now(),
 ): NotionProgress {
+  const pace: StudyPace = meta.pace ?? 'standard';
+  const wasUnseen = !prev || !prev.seen || prev.attempts === 0;
   const base: NotionProgress = prev
     ? { ...prev }
     : {
@@ -122,9 +143,28 @@ export function applyCardOutcomeToNotion(
     const passed = Math.max(0, Math.min(3, meta.selfCheckPassedCount ?? 0));
     base.attempts += 1;
     if (passed >= 2) base.correct += 1;
-    const delta = passed === 3 ? 20 : passed === 2 ? 12 : -5;
+    const delta =
+      pace === 'fast'
+        ? passed === 3
+          ? 24
+          : passed === 2
+            ? 16
+            : -5
+        : passed === 3
+          ? 20
+          : passed === 2
+            ? 12
+            : -5;
     base.masteryScore = Math.max(10, Math.min(100, base.masteryScore + delta));
-    if (base.masteryScore >= 75 && base.currentTier < 4) {
+    if (pace === 'fast') {
+      if (base.masteryScore >= 82) {
+        base.currentTier = 4;
+      } else if (base.masteryScore >= 60 && base.currentTier < 3) {
+        base.currentTier = 3;
+      } else if (base.masteryScore >= 40 && base.currentTier < 2) {
+        base.currentTier = 2;
+      }
+    } else if (base.masteryScore >= 75 && base.currentTier < 4) {
       base.currentTier = (base.currentTier + 1) as 1 | 2 | 3 | 4;
     }
     return base;
@@ -134,16 +174,41 @@ export function applyCardOutcomeToNotion(
     base.attempts += 1;
     if (meta.correct) {
       base.correct += 1;
-      const gain = meta.phase === 'autonomy' ? 18 : meta.phase === 'fading' ? 14 : 10;
-      base.masteryScore = Math.min(100, base.masteryScore + gain);
-      if (base.masteryScore >= 75 && base.currentTier < 4) {
-        base.currentTier = (base.currentTier + 1) as 1 | 2 | 3 | 4;
-      } else if (base.masteryScore >= 45 && base.currentTier < 2) {
-        base.currentTier = 2;
+      if (pace === 'fast') {
+        if (meta.phase === 'autonomy' && wasUnseen) {
+          // Passed direct positioning test -> skip guided phase and jump directly to Tier 3!
+          base.masteryScore = Math.min(100, Math.max(base.masteryScore + 28, 60));
+        } else {
+          const fastGain = meta.phase === 'autonomy' ? 24 : meta.phase === 'fading' ? 16 : 12;
+          base.masteryScore = Math.min(100, base.masteryScore + fastGain);
+        }
+        if (base.masteryScore >= 82) {
+          base.currentTier = 4;
+        } else if (base.masteryScore >= 60 && base.currentTier < 3) {
+          base.currentTier = 3;
+        } else if (base.masteryScore >= 40 && base.currentTier < 2) {
+          base.currentTier = 2;
+        }
+      } else {
+        const gain = meta.phase === 'autonomy' ? 18 : meta.phase === 'fading' ? 14 : 10;
+        base.masteryScore = Math.min(100, base.masteryScore + gain);
+        if (meta.skippedToTest) {
+          base.masteryScore = Math.max(base.masteryScore, 55);
+          if (base.currentTier < 2) base.currentTier = 2;
+        }
+        if (base.masteryScore >= 75 && base.currentTier < 4) {
+          base.currentTier = (base.currentTier + 1) as 1 | 2 | 3 | 4;
+        } else if (base.masteryScore >= 45 && base.currentTier < 2) {
+          base.currentTier = 2;
+        }
       }
     } else {
       const drop = meta.phase === 'amorce' ? 0 : 10;
       base.masteryScore = Math.max(15, base.masteryScore - drop);
+      if (pace === 'fast' && wasUnseen) {
+        // Failed positioning test -> keep mastery low so guided support activates cleanly
+        base.masteryScore = Math.min(base.masteryScore, 20);
+      }
     }
   }
 

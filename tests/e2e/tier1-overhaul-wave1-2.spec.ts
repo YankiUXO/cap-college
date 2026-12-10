@@ -16,6 +16,7 @@ import {
   FR_CONJ_TENSE_REGEX,
   NON_EN_GRAMMAR_BLEED_REGEX,
   VALEURS_DRILL_PROMPT_REGEX,
+  VISIBLE_LANGUAGE_TABS,
   VOCAB_REVEAL_BTN_REGEX,
   VOCAB_SRS_RATE_BTN_REGEX,
   WORD_COUNT_OK_REGEX,
@@ -523,8 +524,8 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     );
     await expect(loupCard).toBeVisible();
     const loupCardText = await loupCard.innerText();
-    // Catalog card renders abbreviated "1 q." or "1 question", never "1 questions"
-    expect(loupCardText).toMatch(/\b1\s+(?:q\.|question\b)/i);
+    // Upgraded M4 (F23/F30) DNB Bilan renders plural multi-question count (12 questions / 12 q.), never "1 questions"
+    expect(loupCardText).toMatch(/\b1[0-9]\s+(?:q\.|questions\b)/i);
     expect(loupCardText).not.toMatch(/\b1\s+questions\b/i);
 
     // Clear search and test q.context on m4_annales_dst:dst0
@@ -538,10 +539,10 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     // Optional timer control exists and starts a live MM:SS countdown or running state
     await assertControleBlancTimerActivates(view);
 
-    // Open FR essay DST (Le Loup et l'Agneau) — active DST header must say singular "1 question"
+    // Open FR DNB Bilan DST (Le Loup et l'Agneau) — active DST header renders upgraded plural count (12 questions)
     await openControleBlancById(page, 'f_paragraphe_argumente_202611:dst0');
     const essayViewText = await view.innerText();
-    expect(essayViewText).toMatch(/\b1\s+question\b/i);
+    expect(essayViewText).toMatch(/\b1[0-9]\s+questions\b/i);
     expect(essayViewText).not.toMatch(/\b1\s+questions\b/i);
     expect(essayViewText).toMatch(/raison du plus fort/i);
 
@@ -825,12 +826,15 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     // 3. Method targeting: clicking "Pratiquer cette méthode →" on method #2 targets that exact method
     const pythDetail = await openExplorerChapter(page, 'maths', 'm_pyth');
     await clickExplorerTab(pythDetail, EXPLORER_TAB_METHODS);
+    await expect(
+      pythDetail.getByTestId('explorer-chapter-practice-btn'),
+    ).toBeVisible();
     const practiceBtns = pythDetail.getByTestId('explorer-method-practice-btn');
     const btnCount = await practiceBtns.count();
-    expect(btnCount).toBeGreaterThanOrEqual(3); // 1 header + >= 2 method buttons
+    expect(btnCount).toBeGreaterThanOrEqual(2); // >= 2 per-method practice buttons
 
-    // index 0 is header CTA, index 1 is method #1, index 2 is method #2 (m_pyth:m1)
-    const method2Btn = practiceBtns.nth(2);
+    // index 0 is method #1 (m_pyth:m0), index 1 is method #2 (m_pyth:m1)
+    const method2Btn = practiceBtns.nth(1);
     const method2ContainerText = await method2Btn
       .locator(
         'xpath=ancestor::*[self::article or self::div][string-length(normalize-space(.)) > 40][1]',
@@ -1161,13 +1165,17 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
       /invariables|alternance|terminaison|pr[ée]t[ée]rit\s*=\s*participe|piliers|A-A-A|A-B-B|A-B-C|F[1-8]/i,
     );
 
-    // Switching to ES on verbs tab must mount ZERO irregular-verb drill inputs and show EN-only guard
-    await switchLanguageAtelier(page, 'es', 'verbs');
-    await expect(getAtelierDrillTextInputs(view)).toHaveCount(0);
-    const esVerbsPanelText = await getLanguageTabPanelText(view);
-    expect(esVerbsPanelText).toMatch(
-      /(?:uniquement|sp[ée]cifique|r[ée]serv[ée]|disponible|concerne)[\s\S]{0,30}anglais|(?:passer|basculer|ouvrir|aller)[\s\S]{0,20}anglais/i,
-    );
+    // F09: Switching from EN (verbs tab) to ES hides lang-tab-verbs and auto-falls back to a valid ES tab
+    await view.getByRole('button', { name: /espagnol/i }).first().click();
+    await expect(page.getByTestId('lang-tab-verbs')).toHaveCount(0);
+    for (const esTab of VISIBLE_LANGUAGE_TABS.es) {
+      await expect(page.getByTestId(`lang-tab-${esTab}`)).toBeVisible();
+    }
+    const activeEsTab = view.locator('[data-testid^="lang-tab-"][aria-pressed="true"]');
+    await expect(activeEsTab).toHaveCount(1);
+    const esFallbackPanelText = await getLanguageTabPanelText(view);
+    expect(esFallbackPanelText.trim().length).toBeGreaterThan(20);
+    expect(esFallbackPanelText).not.toMatch(/base\s*→\s*pr[ée]t[ée]rit/i);
 
     networkGuard.assertZeroExternalRequests();
     runtimeGuard.assertZeroRuntimeErrors();
@@ -1432,6 +1440,9 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
       }
     }
     expect(frVocabPanelText).toMatch(FR_CONNECTORS_REGEX);
+    await expect(
+      view.getByRole('tab', { name: /vocabulaire\s+srs|faux[- ]?amis/i }),
+    ).toHaveCount(0);
 
     networkGuard.assertZeroExternalRequests();
     runtimeGuard.assertZeroRuntimeErrors();
@@ -1623,14 +1634,17 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     expect(esConjPanel).not.toMatch(FR_CONJ_TENSE_REGEX);
     expect(esConjPanel).toMatch(ES_CONJ_CONTENT_REGEX);
 
-    // EN conjugation must mount ZERO FR conjugation drill inputs and display explicit guard
-    await switchLanguageAtelier(page, 'en', 'conjugation');
-    await expect(getAtelierDrillTextInputs(view)).toHaveCount(0);
-    const enConjPanel = await getLanguageTabPanelText(view);
-    expect(enConjPanel).not.toMatch(/Conjugue\s*«/i);
-    expect(enConjPanel).toMatch(
-      /(?:fran[çc]ais|espagnol)[\s\S]{0,40}(?:espagnol|fran[çc]ais)|(?:choisir|s[ée]lectionne|basculer|passer|disponible|uniquement|r[ée]serv[ée]|diriger|voir)[\s\S]{0,40}(?:fran[çc]ais|espagnol|verbes\s+irr[ée]guliers)/i,
-    );
+    // F09: Switching from ES (conjugation tab) to EN hides lang-tab-conjugation, auto-falls back to a valid EN tab, and shows zero FR conjugation bleed
+    await view.getByRole('button', { name: /anglais/i }).first().click();
+    await expect(page.getByTestId('lang-tab-conjugation')).toHaveCount(0);
+    for (const enTab of VISIBLE_LANGUAGE_TABS.en) {
+      await expect(page.getByTestId(`lang-tab-${enTab}`)).toBeVisible();
+    }
+    const activeEnTab = view.locator('[data-testid^="lang-tab-"][aria-pressed="true"]');
+    await expect(activeEnTab).toHaveCount(1);
+    const enFallbackPanel = await getLanguageTabPanelText(view);
+    expect(enFallbackPanel).not.toMatch(/Conjugue\s*«/i);
+    expect(enFallbackPanel).not.toMatch(FR_CONJ_TENSE_REGEX);
 
     networkGuard.assertZeroExternalRequests();
     runtimeGuard.assertZeroRuntimeErrors();

@@ -1,8 +1,238 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { SubjectId } from '../../core/types';
 import { plainTitle } from '../../core/sanitize';
 import { addDaysIso, isoToday } from '../../engines/fsrs';
 import { useApp } from '../state/AppContext';
+
+export interface ReadonlyElRef {
+  readonly current: HTMLElement | null;
+}
+
+export interface UseDialogA11yOptions {
+  open: boolean;
+  onClose: () => void;
+  panelRef: ReadonlyElRef;
+  initialFocusRef?: ReadonlyElRef;
+}
+
+export interface UseDialogA11yResult {
+  backdropProps: {
+    onMouseDown: (e: React.MouseEvent<HTMLDivElement>) => void;
+    onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+  };
+}
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  'details > summary:first-of-type',
+  '[contenteditable="true"]',
+  '[contenteditable=""]',
+  '[tabindex]',
+].join(', ');
+
+function isFocusableElement(el: HTMLElement, container: HTMLElement): boolean {
+  const rawTabIndex = el.getAttribute('tabindex');
+  if (rawTabIndex !== null) {
+    const parsed = Number.parseInt(rawTabIndex, 10);
+    if (Number.isNaN(parsed) || parsed < 0) return false;
+  }
+
+  if (el.hasAttribute('disabled')) return false;
+  if ('disabled' in el && Boolean((el as HTMLButtonElement).disabled)) return false;
+
+  let anc: HTMLElement | null = el.parentElement;
+  while (anc && anc !== container.parentElement) {
+    if (anc.tagName === 'FIELDSET' && anc.hasAttribute('disabled')) {
+      const firstLegend = Array.from(anc.children).find((c) => c.tagName === 'LEGEND');
+      if (!firstLegend || !firstLegend.contains(el)) return false;
+    }
+    if (anc.tagName === 'DETAILS' && !anc.hasAttribute('open')) {
+      const firstSummary = Array.from(anc.children).find((c) => c.tagName === 'SUMMARY');
+      if (!firstSummary || !firstSummary.contains(el)) return false;
+    }
+    if (anc === container) break;
+    anc = anc.parentElement;
+  }
+
+  let curr: HTMLElement | null = el;
+  while (curr && curr !== container.parentElement) {
+    if (curr.hidden || curr.hasAttribute('hidden') || curr.hasAttribute('inert')) {
+      return false;
+    }
+    const style = window.getComputedStyle(curr);
+    if (
+      style.display === 'none' ||
+      style.visibility === 'hidden' ||
+      style.visibility === 'collapse'
+    ) {
+      return false;
+    }
+    if (curr === container) break;
+    curr = curr.parentElement;
+  }
+
+  return true;
+}
+
+/**
+ * Returns focusable elements inside `container` in DOM order.
+ * Safe in both real Chromium and Vitest/jsdom (never depends on offsetParent or getBoundingClientRect).
+ */
+export function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const nodes = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+  return nodes.filter((el) => isFocusableElement(el, container));
+}
+
+/**
+ * Shared accessible dialog hook: Escape dismissal, drag-safe backdrop dismissal,
+ * Tab/Shift+Tab focus trap, initial focus placement, and focus restoration on close/unmount.
+ */
+export function useDialogA11y({
+  open,
+  onClose,
+  panelRef,
+  initialFocusRef,
+}: UseDialogA11yOptions): UseDialogA11yResult {
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  const initialFocusRefHolder = useRef(initialFocusRef);
+  useEffect(() => {
+    initialFocusRefHolder.current = initialFocusRef;
+  }, [initialFocusRef]);
+
+  const startedOnBackdropRef = useRef(true);
+
+  useEffect(() => {
+    if (!open) return;
+
+    startedOnBackdropRef.current = true;
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const activeBeforeOpen =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previouslyFocused =
+      activeBeforeOpen &&
+      activeBeforeOpen !== document.body &&
+      !panel.contains(activeBeforeOpen)
+        ? activeBeforeOpen
+        : null;
+
+    const preferred = initialFocusRefHolder.current?.current ?? null;
+    const focusablesOnOpen = getFocusableElements(panel);
+    if (preferred && panel.contains(preferred) && focusablesOnOpen.includes(preferred)) {
+      preferred.focus();
+    } else if (focusablesOnOpen[0]) {
+      focusablesOnOpen[0].focus();
+    } else {
+      panel.focus();
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (event.isComposing || event.defaultPrevented) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+
+      const focusables = getFocusableElements(panel);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) return;
+
+      if (focusables.length === 1) {
+        event.preventDefault();
+        first.focus();
+        return;
+      }
+
+      const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const activeIndex = active ? focusables.indexOf(active) : -1;
+
+      if (activeIndex === -1) {
+        event.preventDefault();
+        if (active && panel.contains(active) && active !== panel) {
+          if (event.shiftKey) {
+            const prev = [...focusables]
+              .reverse()
+              .find((el) =>
+                Boolean(el.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING),
+              );
+            (prev ?? last).focus();
+          } else {
+            const next = focusables.find((el) =>
+              Boolean(active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+            );
+            (next ?? first).focus();
+          }
+        } else {
+          (event.shiftKey ? last : first).focus();
+        }
+        return;
+      }
+
+      if (event.shiftKey) {
+        if (active === first) {
+          event.preventDefault();
+          last.focus();
+        }
+        return;
+      }
+
+      if (active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [open, panelRef]);
+
+  const handleBackdropMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    startedOnBackdropRef.current = e.target === e.currentTarget;
+  };
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const allowClose = startedOnBackdropRef.current;
+    startedOnBackdropRef.current = true;
+    if (allowClose && e.target === e.currentTarget) {
+      onCloseRef.current();
+    }
+  };
+
+  return {
+    backdropProps: {
+      onMouseDown: handleBackdropMouseDown,
+      onClick: handleBackdropClick,
+    },
+  };
+}
 
 interface ExamModalProps {
   open: boolean;
@@ -28,6 +258,19 @@ export const ExamModal: React.FC<ExamModalProps> = ({ open, onClose }) => {
   const [examDate, setExamDate] = useState(() => addDaysIso(isoToday(), 5));
   const [title, setTitle] = useState('');
   const [validationError, setValidationError] = useState('');
+
+  useEffect(() => {
+    setValidationError('');
+  }, [open]);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const subjectSelectRef = useRef<HTMLSelectElement>(null);
+  const { backdropProps } = useDialogA11y({
+    open,
+    onClose,
+    panelRef,
+    initialFocusRef: subjectSelectRef,
+  });
 
   const chapters = useMemo(() => {
     const list = contentIndex.getChapters({ subjectId, level: '4e' });
@@ -90,14 +333,18 @@ export const ExamModal: React.FC<ExamModalProps> = ({ open, onClose }) => {
 
   return (
     <div
+      data-testid="exam-modal-backdrop"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exam-modal-title"
+      {...backdropProps}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         data-testid="exam-modal"
-        className="cap-card-elevated w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 cap-fade-in"
+        className="cap-card-elevated w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 cap-fade-in focus:outline-none"
       >
         <div className="flex items-center justify-between gap-3 mb-4">
           <div>
@@ -125,6 +372,7 @@ export const ExamModal: React.FC<ExamModalProps> = ({ open, onClose }) => {
                 Matière
               </span>
               <select
+                ref={subjectSelectRef}
                 data-testid="exam-subject-select"
                 value={subjectId}
                 onChange={(e) => handleSubjectChange(e.target.value as SubjectId)}

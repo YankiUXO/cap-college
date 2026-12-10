@@ -1004,7 +1004,11 @@
             "prefieran",
             "preferimos"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Identifie d'abord le sujet (« Mis padres » = 3e personne du pluriel) et la famille du verbe « preferir ».",
+            "« Preferir » est un verbe à diphtongue (e → ie) : la voyelle se transforme à toutes les personnes sauf nosotros et vosotros."
+          ]
         },
         {
           "id": "e_pres:q12",
@@ -1029,7 +1033,760 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "e_pres:dst0",
+          "chapterId": "e_pres",
+          "subjectId": "es",
+          "title": "Contrôle court — La rutina y las tareas en casa (Présent régulier & diphtongues)",
+          "desc": "Compréhension orale, présent de l’indicatif (réguliers et diphtongues), maison et tâches ménagères, cloze et expression courte (20 min).",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "e_pres:d0:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Écoute le message vocal de Lucía (Valence). Quelle tâche ménagère fait-elle après le dîner ?",
+              "audio": {
+                "text": "¡Hola! Soy Lucía y vivo en un piso luminoso en Valencia con mis padres y mi hermano Mateo. Por la mañana, me despierto a las siete y cuarto y hago mi cama antes de desayunar. Por la tarde, cuando volvemos del instituto, Mateo saca la basura y yo ordeno mi dormitorio. Después de cenar, siempre pongo la mesa para el desayuno y friego los platos mientras escuchamos música.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Elle sort les poubelles dans la cour",
+                "Elle met la table du petit-déjeuner et fait la vaisselle",
+                "Elle passe l’aspirateur dans le salon",
+                "Elle prépare le dîner avec son frère"
+              ],
+              "answer": 1,
+              "explanation": "Lucía dit : « Después de cenar, siempre pongo la mesa para el desayuno y friego los platos » (fregar los platos = faire la vaisselle).",
+              "tier": 2,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q1",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "D’après l’enregistrement, Lucía et sa famille habitent dans une grande maison individuelle à la campagne.",
+              "audio": {
+                "text": "¡Hola! Soy Lucía y vivo en un piso luminoso en Valencia con mis padres y mi hermano Mateo. Por la mañana, me despierto a las siete y cuarto y hago mi cama antes de desayunar. Por la tarde, cuando volvemos del instituto, Mateo saca la basura y yo ordeno mi dormitorio. Después de cenar, siempre pongo la mesa para el desayuno y friego los platos mientras escuchamos música.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : elle dit « vivo en un piso luminoso en Valencia » (« un piso » = un appartement).",
+              "tier": 2,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q2",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Conjugue le verbe à diphtongue (o→ue) au présent avec « nosotros » : « Nosotros ___ (volver) del colegio a las cinco de la tarde. »",
+              "opts": [
+                "vuelvemos",
+                "volvemos",
+                "volvamos",
+                "vuelven"
+              ],
+              "answer": 1,
+              "explanation": "Règle de la botte : il n’y a PAS de diphtongue à nosotros/vosotros → « nosotros volvemos » (et non *vuelvemos).",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q3",
+              "type": "text",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Conjugue le verbe à diphtongue (e→ie) au présent : « Todos los días, yo ___ (empezar) los deberes a las seis. »",
+              "answer": [
+                "empiezo"
+              ],
+              "explanation": "empezar (e→ie) à la 1re personne du singulier → « empiezo ».",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q4",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Choisis la forme correcte du verbe à la 1re personne irrégulière : « Cada noche, yo ___ la mesa antes de cenar. » (poner)",
+              "opts": [
+                "pono",
+                "pongo",
+                "pone",
+                "ponemos"
+              ],
+              "answer": 1,
+              "explanation": "« poner » a une 1re personne en -go : « yo pongo » (comme hacer → hago, salir → salgo, tener → tengo).",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q5",
+              "type": "text",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Conjugue le verbe réfléchi « levantarse » à la 2e personne du singulier (tú) : « ¿A qué hora ___ (levantarse, tú) los sábados? »",
+              "answer": [
+                "te levantas"
+              ],
+              "explanation": "Avec « tú », le pronom réfléchi est « te » et le verbe en -ar prend -as → « te levantas ».",
+              "tier": 2,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q6",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Quelle terminaison correspond au sujet « vosotros » pour le verbe régulier « comer » (manger) ?",
+              "opts": [
+                "comemos",
+                "coméis",
+                "comen",
+                "comes"
+              ],
+              "answer": 1,
+              "explanation": "Les verbes réguliers en -er prennent « -éis » avec vosotros : « vosotros coméis » (avec accent écrit sur le é).",
+              "tier": 2,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d0:q7",
+              "type": "match",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Associe chaque pièce ou tâche de la maison en espagnol à sa traduction française.",
+              "items": [
+                [
+                  "la cocina",
+                  "la cuisine"
+                ],
+                [
+                  "el cuarto de baño",
+                  "la salle de bains"
+                ],
+                [
+                  "sacar la basura",
+                  "sortir les poubelles"
+                ],
+                [
+                  "pasar la aspiradora",
+                  "passer l’aspirateur"
+                ]
+              ],
+              "choices": [
+                "la cuisine",
+                "la salle de bains",
+                "sortir les poubelles",
+                "passer l’aspirateur"
+              ],
+              "answer": [
+                "la cuisine",
+                "la salle de bains",
+                "sortir les poubelles",
+                "passer l’aspirateur"
+              ],
+              "explanation": "Vocabulaire indispensable de la maison et des tâches domestiques en 4e.",
+              "tier": 2,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pres:d0:q8",
+              "type": "order",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Remets dans l’ordre les 4 étapes logiques de la routine matinale de Diego.",
+              "items": [
+                "Me despierto a las siete",
+                "Me ducho en el baño",
+                "Desayuno en la cocina",
+                "Salgo de casa para ir al instituto"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Suite chronologique logique : se réveiller → se doucher → prendre le petit-déjeuner → quitter la maison.",
+              "tier": 3,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pres:d0:q9",
+              "type": "multi",
+              "section": "Partie 2 — Conjugaison en contexte & Lexique de la maison",
+              "prompt": "Coche TOUTES les conjugaisons exactes au présent de l’indicatif.",
+              "opts": [
+                "tú juegas (jugar)",
+                "nosotros queremos (querer)",
+                "yo teno (tener)",
+                "ellos duermen (dormir)"
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "« tener » fait « yo tengo » (et non *teno). « juegas » (u→ue), « queremos » (pas de diphtongue à nosotros) et « duermen » (o→ue) sont exacts.",
+              "tier": 3,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pres:d0:q10",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète cette description de la vie quotidienne de Javier avec les 6 formes verbales de la banque.",
+              "text": "De lunes a viernes, Javier {{1}} muy temprano porque su instituto está lejos. Primero {{2}} su cama y luego desayuna en la cocina con su madre. Sus hermanos pequeños todavía {{3}} hasta las siete y media. Por la tarde, Javier {{4}} a casa en autobús y siempre {{5}} sus deberes en el salón. Antes de cenar, nosotros {{6}} la mesa juntos.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "se despierta"
+                  ],
+                  "entry": "despertarse (él, e→ie)",
+                  "explanation": "Verbe réfléchi à diphtongue e→ie à la 3e pers. sg. : se despierta."
+                },
+                "2": {
+                  "answer": [
+                    "hace"
+                  ],
+                  "entry": "hacer (él)",
+                  "explanation": "hacer à la 3e pers. sg. : hace."
+                },
+                "3": {
+                  "answer": [
+                    "duermen"
+                  ],
+                  "entry": "dormir (ellos, o→ue)",
+                  "explanation": "dormir à diphtongue o→ue à la 3e pers. pl. : duermen."
+                },
+                "4": {
+                  "answer": [
+                    "vuelve"
+                  ],
+                  "entry": "volver (él, o→ue)",
+                  "explanation": "volver à diphtongue o→ue à la 3e pers. sg. : vuelve."
+                },
+                "5": {
+                  "answer": [
+                    "empieza"
+                  ],
+                  "entry": "empezar (él, e→ie)",
+                  "explanation": "empezar à diphtongue e→ie à la 3e pers. sg. : empieza."
+                },
+                "6": {
+                  "answer": [
+                    "ponemos"
+                  ],
+                  "entry": "poner (nosotros)",
+                  "explanation": "poner est régulier à nosotros : ponemos."
+                }
+              },
+              "wordBank": [
+                "duermen",
+                "ponemos",
+                "se despierta",
+                "vuelve",
+                "hace",
+                "empieza"
+              ],
+              "answer": null,
+              "explanation": "Réponses : se despierta (1), hace (2), duermen (3), vuelve (4), empieza (5), ponemos (6).",
+              "tier": 3,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e_pres:d0:q11",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite courte (Expresión escrita)",
+              "prompt": "Rédige un court paragraphe en espagnol (50 à 95 mots) pour décrire ta journée type à la maison : à quelle heure tu te lèves, les pièces que tu utilises, deux tâches ménagères que tu fais et comment ta famille s’organise le soir (utilise au moins deux verbes à diphtongue ou réfléchis).",
+              "answer": "¡Hola! Vivo en una casa pequeña con mi familia. De lunes a viernes, me despierto a las siete, me ducho en el cuarto de baño y desayuno en la cocina. Cuando vuelvo del colegio a las cinco, ordeno mi dormitorio y empiezo mis deberes en el escritorio. En casa todos ayudamos: yo pongo la mesa antes de cenar y mi hermano saca la basura. Después de cenar, vemos una serie en el salón y me acuesto a las diez.",
+              "model": "¡Hola! Vivo en una casa pequeña con mi familia. De lunes a viernes, me despierto a las siete, me ducho en el cuarto de baño y desayuno en la cocina. Cuando vuelvo del colegio a las cinco, ordeno mi dormitorio y empiezo mis deberes en el escritorio. En casa todos ayudamos: yo pongo la mesa antes de cenar y mi hermano saca la basura. Después de cenar, vemos una serie en el salón y me acuesto a las diez.",
+              "explanation": "",
+              "analysis": [
+                "Emploi exact des verbes réfléchis et à diphtongue : me despierto (e→ie), me ducho, vuelvo (o→ue), empiezo (e→ie), me acuesto (o→ue).",
+                "Irrégulier à la 1re personne exact : « yo pongo la mesa ».",
+                "Lexique varié des pièces et des tâches domestiques : cuarto de baño, cocina, dormitorio, salón, ordeno, pongo la mesa, saca la basura."
+              ],
+              "errors": [
+                "Ne pas oublier le pronom réfléchi « me » devant despierto, ducho, acuesto.",
+                "Éviter *pono (poner → pongo) et *volvo (volver → vuelvo)."
+              ],
+              "rubric": [
+                {
+                  "label": "Respect de la consigne et volume (50–95 mots)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: partiel; 1: routine, pièces et 2 tâches bien présentées."
+                },
+                {
+                  "label": "Maîtrise du présent (réguliers, réfléchis, diphtongues)",
+                  "max": 1,
+                  "detail": "0: erreurs majeures; 0.5: 1-2 fautes; 1: conjugaisons exactes."
+                },
+                {
+                  "label": "Lexique de la maison et des tâches ménagères",
+                  "max": 1,
+                  "detail": "0: pauvre; 0.5: basique; 1: vocabulaire précis et varié."
+                },
+                {
+                  "label": "Cohérence, connecteurs et orthographe",
+                  "max": 1,
+                  "detail": "0: confus; 0.5: lisible; 1: connecteurs (Cuando, Después de) et accents soignés."
+                }
+              ],
+              "minWords": 50,
+              "maxWords": 95,
+              "tier": 4,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        },
+        {
+          "id": "e_pres:dst1",
+          "chapterId": "e_pres",
+          "subjectId": "es",
+          "title": "Contrôle bilan — Mi casa y mi semana (Présent complet, réfléchis & irréguliers)",
+          "desc": "Compréhension orale, tutoiement/vouvoiement (tú/usted), verbes mixtes et irréguliers, cloze et rédaction (45 min).",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "e_pres:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Écoute l’interview de Pablo (Séville) sur son week-end. Que fait-il le samedi matin ?",
+              "audio": {
+                "text": "Periodista: Buenos días, Pablo. ¿Cómo organizas tu fin de semana en Sevilla? Pablo: Los sábados no voy al instituto, así que duermo hasta las nueve. Luego ayudo a mi abuelo en el jardín y regamos las plantas del patio. Por la tarde, quedo con mis amigos en la plaza y jugamos al baloncesto. Los domingos son más tranquilos: mi familia y yo comemos paella en casa de mis tíos y por la noche preparo mi mochila para el lunes.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Il va au collège pour un cours de sport",
+                "Il dort jusqu’à 9 h puis aide son grand-père dans le jardin",
+                "Il mange une paella chez son oncle et sa tante",
+                "Il joue au basket sur la place dès le matin"
+              ],
+              "answer": 1,
+              "explanation": "Pablo dit : « duermo hasta las nueve. Luego ayudo a mi abuelo en el jardín y regamos las plantas del patio ».",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q1",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Où Pablo et sa famille déjeunent-ils le dimanche ?",
+              "audio": {
+                "text": "Periodista: Buenos días, Pablo. ¿Cómo organizas tu fin de semana en Sevilla? Pablo: Los sábados no voy al instituto, así que duermo hasta las nueve. Luego ayudo a mi abuelo en el jardín y regamos las plantas del patio. Por la tarde, quedo con mis amigos en la plaza y jugamos al baloncesto. Los domingos son más tranquilos: mi familia y yo comemos paella en casa de mis tíos y por la noche preparo mi mochila para el lunes.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Dans un restaurant du centre-ville",
+                "Chez son oncle et sa tante (« en casa de mis tíos »)",
+                "Dans le patio de son grand-père",
+                "Sur la place principale"
+              ],
+              "answer": 1,
+              "explanation": "« Los domingos... mi familia y yo comemos paella en casa de mis tíos ».",
+              "tier": 2,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q2",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "D’après l’interview, Pablo prépare son sac à dos le lundi matin au dernier moment.",
+              "audio": {
+                "text": "Periodista: Buenos días, Pablo. ¿Cómo organizas tu fin de semana en Sevilla? Pablo: Los sábados no voy al instituto, así que duermo hasta las nueve. Luego ayudo a mi abuelo en el jardín y regamos las plantas del patio. Por la tarde, quedo con mis amigos en la plaza y jugamos al baloncesto. Los domingos son más tranquilos: mi familia y yo comemos paella en casa de mis tíos y por la noche preparo mi mochila para el lunes.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : il prépare son sac le dimanche soir (« y por la noche preparo mi mochila para el lunes »).",
+              "tier": 2,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Comment vouvoie-t-on poliment une directrice de collège (usted) avec le verbe « vivir » ?",
+              "opts": [
+                "¿Dónde vives usted?",
+                "¿Dónde vive usted?",
+                "¿Dónde vivís usted?",
+                "¿Dónde viven usted?"
+              ],
+              "answer": 1,
+              "explanation": "Le pronom de politesse singulier « usted » se conjugue TOUJOURS à la 3e personne du singulier : « ¿Dónde vive usted? ».",
+              "tier": 2,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q4",
+              "type": "text",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Conjugue le verbe à affaiblissement (e→i) « pedir » (demander) : « Cuando no entiendo un ejercicio, siempre ___ (pedir, yo) ayuda al profesor. »",
+              "answer": [
+                "pido"
+              ],
+              "explanation": "pedir (e→i) à la 1re personne du singulier → « pido ».",
+              "tier": 3,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q5",
+              "type": "qcm",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Choisis la forme juste du verbe mixte « decir » (dire) à la 1re personne du singulier (yo) :",
+              "opts": [
+                "dezo",
+                "dico",
+                "digo",
+                "dice"
+              ],
+              "answer": 2,
+              "explanation": "« decir » est un verbe mixte (yo en -go + affaiblissement e→i) : digo, dices, dice, decimos, decís, dicen.",
+              "tier": 3,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q6",
+              "type": "text",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Conjugue le verbe totalement irrégulier « ir » (aller) avec « nosotros » : « Los miércoles, mis compañeros y yo ___ a la biblioteca municipal. »",
+              "answer": [
+                "vamos"
+              ],
+              "explanation": "Présent du verbe « ir » : voy, vas, va, vamos, vais, van → « vamos ».",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q7",
+              "type": "qcm",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Quel verbe complète correctement « Mi madre ___ (salir) de casa a las ocho y media » ?",
+              "opts": [
+                "salgo",
+                "sale",
+                "salen",
+                "salió"
+              ],
+              "answer": 1,
+              "explanation": "« salir » n’est irrégulier qu’à la 1re personne (salgo) ; à la 3e pers. sg., il est régulier : « sale ».",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q8",
+              "type": "tf",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "En espagnol, le verbe « venir » fait « yo vengo » mais « tú vienes » (verbe mixte : -go à yo + diphtongue e→ie).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai ! Comme « tener » (tengo / tienes), « venir » combine « yo vengo » et la diphtongue « tú vienes, él viene, ellos vienen ».",
+              "tier": 3,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q9",
+              "type": "qcm",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Que signifie l’expression « quitar el polvo » dans les tâches ménagères ?",
+              "opts": [
+                "Arroser les plantes",
+                "Faire la poussière",
+                "Étendre le linge",
+                "Balayer le sol"
+              ],
+              "answer": 1,
+              "explanation": "« el polvo » = la poussière ; « quitar el polvo » = faire la poussière.",
+              "tier": 3,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q10",
+              "type": "match",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Associe chaque meuble ou objet de la chambre à son sens en français.",
+              "items": [
+                [
+                  "la estantería",
+                  "l’étagère / la bibliothèque"
+                ],
+                [
+                  "el armario",
+                  "l’armoire / le placard"
+                ],
+                [
+                  "el escritorio",
+                  "le bureau"
+                ],
+                [
+                  "la lámpara",
+                  "la lampe"
+                ]
+              ],
+              "choices": [
+                "l’étagère / la bibliothèque",
+                "l’armoire / le placard",
+                "le bureau",
+                "la lampe"
+              ],
+              "answer": [
+                "l’étagère / la bibliothèque",
+                "l’armoire / le placard",
+                "le bureau",
+                "la lampe"
+              ],
+              "explanation": "Vocabulaire de la chambre (el dormitorio) : estantería, armario, escritorio, lámpara.",
+              "tier": 2,
+              "notionId": "es.4.vocab_casa",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q11",
+              "type": "order",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Reconstruis cette phrase sur la répartition des tâches dans la famille.",
+              "items": [
+                "En mi casa,",
+                "todos los miembros",
+                "comparten las tareas",
+                "durante el fin de semana."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Complément de lieu + sujet pluriel + verbe conjugué (« comparten ») + complément de temps.",
+              "tier": 2,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q12",
+              "type": "multi",
+              "section": "Partie 2 — Présent complet, Pronoms & Maison",
+              "prompt": "Sélectionne TOUTES les phrases parfaitement exactes au présent.",
+              "opts": [
+                "Vosotros vais al polideportivo los jueves.",
+                "Yo salo de casa a las ocho menos cuarto.",
+                "Ustedes tienen un jardín muy bonito.",
+                "Nosotros jugamos al ajedrez en el salón."
+              ],
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "explanation": "« salir » fait « yo salgo » (et non *salo). « vais » (ir), « ustedes tienen » (3e pl.) et « jugamos » (pas de diphtongue à nosotros) sont justes.",
+              "tier": 4,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pres:d1:q13",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète ce courriel d’Elena décrivant son appartement et sa semaine avec les 6 mots de la banque.",
+              "text": "Mi piso tiene tres habitaciones, un salón luminoso y una {{1}} moderna donde cocinamos juntos. Yo {{2}} mi dormitorio con mi hermana pequeña, así que siempre {{3}} nuestros libros en la estantería. Los martes y jueves {{4}} a clases de natación, y mi padre {{5}} a buscarnos en coche. Los domingos, cuando hace buen tiempo, nosotros {{6}} el desayuno en la terraza.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "cocina"
+                  ],
+                  "entry": "cuisine",
+                  "explanation": "« la cocina » = la cuisine."
+                },
+                "2": {
+                  "answer": [
+                    "comparto"
+                  ],
+                  "entry": "compartir (yo)",
+                  "explanation": "Verbe régulier en -ir à la 1re pers. sg. : comparto."
+                },
+                "3": {
+                  "answer": [
+                    "ordenamos"
+                  ],
+                  "entry": "ordenar (nosotros/nosotras)",
+                  "explanation": "ordenar à la 1re pers. pl. : ordenamos."
+                },
+                "4": {
+                  "answer": [
+                    "voy"
+                  ],
+                  "entry": "ir (yo)",
+                  "explanation": "Présent irrégulier de « ir » (yo) : voy."
+                },
+                "5": {
+                  "answer": [
+                    "viene"
+                  ],
+                  "entry": "venir (él, e→ie)",
+                  "explanation": "venir à la 3e pers. sg. (diphtongue) : viene."
+                },
+                "6": {
+                  "answer": [
+                    "preparamos"
+                  ],
+                  "entry": "preparar (nosotros)",
+                  "explanation": "preparar à la 1re pers. pl. : preparamos."
+                }
+              },
+              "wordBank": [
+                "voy",
+                "preparamos",
+                "cocina",
+                "viene",
+                "comparto",
+                "ordenamos"
+              ],
+              "answer": null,
+              "explanation": "Réponses : cocina (1), comparto (2), ordenamos (3), voy (4), viene (5), preparamos (6).",
+              "tier": 3,
+              "notionId": "es.4.pres_reg_pron",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e_pres:d1:q14",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite (Expresión escrita)",
+              "prompt": "Rédige un e-mail (60 à 110 mots) à ton correspondant espagnol pour lui présenter ton logement (pièces, ta chambre) et lui raconter ce que ta famille et toi faites pendant le week-end. Utilise des verbes réguliers, réfléchis, à diphtongue et au moins deux irréguliers (ir, hacer, tener, poner, salir).",
+              "answer": "¡Hola Sofía! ¿Qué tal? Te escribo para presentarte mi casa y mi fin de semana. Vivo en un piso muy cómodo en Lyon. Tiene una cocina grande, un salón, dos cuartos de baño y tres dormitorios. En mi habitación tengo un escritorio, una estantería con cómics y un armario azul. Los sábados me levanto a las nueve, hago mi cama y salgo a pasear con mi perro. Por la tarde, voy al parque y juego al fútbol con mis amigos. Los domingos nosotros comemos juntos y por la noche yo pongo la mesa. ¿Cómo es tu casa? ¡Un abrazo!",
+              "model": "¡Hola Sofía! ¿Qué tal? Te escribo para presentarte mi casa y mi fin de semana. Vivo en un piso muy cómodo en Lyon. Tiene una cocina grande, un salón, dos cuartos de baño y tres dormitorios. En mi habitación tengo un escritorio, una estantería con cómics y un armario azul. Los sábados me levanto a las nueve, hago mi cama y salgo a pasear con mi perro. Por la tarde, voy al parque y juego al fútbol con mis amigos. Los domingos nosotros comemos juntos y por la noche yo pongo la mesa. ¿Cómo es tu casa? ¡Un abrazo!",
+              "explanation": "",
+              "analysis": [
+                "Cinq verbes irréguliers/mixtes exacts : tiene, tengo, hago, salgo, voy, pongo + diphtongue « juego » et réfléchi « me levanto ».",
+                "Description complète du logement et de la chambre avec un lexique riche et précis.",
+                "Forme authentique de l’e-mail amical en espagnol (« ¡Hola...! ¿Qué tal? ... ¡Un abrazo! »)."
+              ],
+              "errors": [
+                "Ne pas oublier les points d’exclamation/interrogation inversés en début de phrase (¡ ... ! / ¿ ... ?).",
+                "Ne pas écrire *jugo (jugar → juego) ni *hazo (hacer → hago)."
+              ],
+              "rubric": [
+                {
+                  "label": "Contenu complet (logement, chambre, week-end)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: partiel; 1: description + activités du week-end dans le format e-mail."
+                },
+                {
+                  "label": "Conjugaison du présent (réguliers, réfléchis, diphtongues)",
+                  "max": 1,
+                  "detail": "0: erreurs constantes; 0.5: 1-2 erreurs; 1: conjugaisons exactes."
+                },
+                {
+                  "label": "Emploi correct des irréguliers (ir, hacer, tener, poner, salir)",
+                  "max": 1,
+                  "detail": "0: aucun ou faux; 0.5: 1 juste; 1: 2+ irréguliers maîtrisés."
+                },
+                {
+                  "label": "Lexique de la maison et orthographe/ponctuation",
+                  "max": 1,
+                  "detail": "0: très limité; 0.5: basique; 1: lexique précis, accents et ¿/¡ soignés."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 110,
+              "tier": 4,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e_pres",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        }
+      ],
       "gen": [
         "esconj:presente",
         "esconj:presente",
@@ -1625,7 +2382,11 @@
             "dolen",
             "duelo"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Comme « gustar », le verbe « doler » ne s'accorde pas avec le pronom « Me », mais avec ce qui fait mal.",
+            "Vérifie le nombre de « los pies » (singulier ou pluriel ?) et n'oublie pas la diphtongue o → ue du verbe « doler »."
+          ]
         },
         {
           "id": "e_ser:q10",
@@ -1728,66 +2489,152 @@
           "id": "e_ser:dst0",
           "chapterId": "e_ser",
           "subjectId": "es",
-          "title": "Contrôle bilan — Ser, estar, hay, gustar et le corps humain",
-          "minutes": 25,
+          "title": "Contrôle bilan — Ser, estar, hay, gustar et la santé (Audio, Grammaire & Expression)",
+          "desc": "Compréhension orale, distinction ser/estar/hay, verbes affectifs (gustar, encantar, doler), corps humain, cloze et rédaction (45 min).",
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "e_ser:d0:q0",
               "type": "qcm",
-              "prompt": "Complète correctement pour situer une ville : « Sevilla ___ en Andalucía. »",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Écoute la conversation entre Álvaro et l’infirmière scolaire. Pourquoi Álvaro va-t-il à l’infirmerie aujourd’hui ?",
+              "audio": {
+                "text": "Enfermera: Hola Álvaro, ¿qué te pasa? Estás muy pálido hoy. Álvaro: Hola, es que no me encuentro bien desde esta mañana. Me duele mucho la garganta y también me duelen los ojos. Además estoy muy cansado. Enfermera: A ver... tienes un poco de fiebre. ¿Dónde están tus padres ahora? Álvaro: Mi madre es farmacéutica, pero hoy está en una reunión en el centro. Mi padre está en casa. Enfermera: Perfecto, voy a llamarlo. Mientras tanto, hay agua fresca en la mesa: bebe un vaso y descansa.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
               "opts": [
-                "está",
+                "Il s’est tordu la cheville pendant le cours de sport",
+                "Il a mal à la gorge, mal aux yeux, il est fatigué et a un peu de fièvre",
+                "Il a oublié ses lunettes chez sa mère",
+                "Il a mal au ventre après la cantine"
+              ],
+              "answer": 1,
+              "explanation": "Álvaro dit : « Me duele mucho la garganta y también me duelen los ojos. Además estoy muy cansado », et l’infirmière ajoute « tienes un poco de fiebre ».",
+              "tier": 2,
+              "notionId": "es.4.vocab_cuerpo",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q1",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Quel est le métier de la mère d’Álvaro, et où se trouve-t-elle en ce moment ?",
+              "audio": {
+                "text": "Enfermera: Hola Álvaro, ¿qué te pasa? Estás muy pálido hoy. Álvaro: Hola, es que no me encuentro bien desde esta mañana. Me duele mucho la garganta y también me duelen los ojos. Además estoy muy cansado. Enfermera: A ver... tienes un poco de fiebre. ¿Dónde están tus padres ahora? Álvaro: Mi madre es farmacéutica, pero hoy está en una reunión en el centro. Mi padre está en casa. Enfermera: Perfecto, voy a llamarlo. Mientras tanto, hay agua fresca en la mesa: bebe un vaso y descansa.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Elle est médecin et elle est à la maison",
+                "Elle est pharmacienne et elle est en réunion dans le centre-ville",
+                "Elle est professeure et elle est au collège",
+                "Elle est infirmière et elle est à l’hôpital"
+              ],
+              "answer": 1,
+              "explanation": "« Mi madre es farmacéutica » (métier → ser), « pero hoy está en una reunión en el centro » (lieu → estar).",
+              "tier": 2,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q2",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "D’après le dialogue, le père d’Álvaro est à la maison et l’infirmière va l’appeler.",
+              "audio": {
+                "text": "Enfermera: Hola Álvaro, ¿qué te pasa? Estás muy pálido hoy. Álvaro: Hola, es que no me encuentro bien desde esta mañana. Me duele mucho la garganta y también me duelen los ojos. Además estoy muy cansado. Enfermera: A ver... tienes un poco de fiebre. ¿Dónde están tus padres ahora? Álvaro: Mi madre es farmacéutica, pero hoy está en una reunión en el centro. Mi padre está en casa. Enfermera: Perfecto, voy a llamarlo. Mientras tanto, hay agua fresca en la mesa: bebe un vaso y descansa.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : « Mi padre está en casa » puis « Perfecto, voy a llamarlo ».",
+              "tier": 2,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "Appuie-toi sur le schéma ci-dessus puis complète pour situer une ville : « Sevilla ___ en Andalucía. »",
+              "fig": {
+                "$fig": "SYNTAX_LANG",
+                "args": [
+                  {
+                    "mode": "es_ser_estar",
+                    "quiz": true,
+                    "cap": "Choisir entre SER, ESTAR et HAY"
+                  }
+                ]
+              },
+              "opts": [
                 "es",
+                "está",
                 "hay",
                 "son"
               ],
-              "answer": 0,
+              "answer": 1,
               "explanation": "Pour localiser un lieu, une ville ou une personne dans l’espace, on emploie TOUJOURS « estar » (Sevilla está en Andalucía).",
               "tier": 2,
               "notionId": "es.4.ser_estar_hay",
               "chapterId": "e_ser",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e_ser:d0:q1",
+              "id": "e_ser:d0:q4",
               "type": "qcm",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
               "prompt": "Choisis le bon verbe devant un article indéfini : « En mi barrio ___ muchos parques. »",
               "opts": [
-                "hay",
                 "están",
+                "hay",
                 "son",
                 "está"
               ],
-              "answer": 0,
+              "answer": 1,
               "explanation": "Devant un indéfini (un, una, muchos, un chiffre), on emploie « hay » (invariable même au pluriel).",
               "tier": 2,
               "notionId": "es.4.ser_estar_hay",
               "chapterId": "e_ser",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e_ser:d0:q2",
+              "id": "e_ser:d0:q5",
               "type": "qcm",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
               "prompt": "Accorde « gustar » correctement : « A nosotros nos ___ las películas de aventuras. »",
               "opts": [
-                "gustan",
                 "gusta",
                 "gustamos",
+                "gustan",
                 "gusto"
               ],
-              "answer": 0,
+              "answer": 2,
               "explanation": "« Gustar » s’accorde avec ce qui plaît : « las películas » (pluriel) → « gustan ».",
               "tier": 2,
               "notionId": "es.4.gustar_doler",
               "chapterId": "e_ser",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e_ser:d0:q3",
+              "id": "e_ser:d0:q6",
               "type": "text",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
               "prompt": "Complète avec « duele » ou « duelen » : « Me ___ la cabeza desde esta mañana. »",
               "answer": [
                 "duele"
@@ -1797,11 +2644,64 @@
               "notionId": "es.4.gustar_doler",
               "chapterId": "e_ser",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e_ser:d0:q4",
+              "id": "e_ser:d0:q7",
+              "type": "text",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "Complète avec « está » ou « hay » (attention à l’article défini « la ») : « ¿Sabes dónde ___ la farmacia más cercana? »",
+              "answer": [
+                "está",
+                "esta"
+              ],
+              "explanation": "Devant un nom défini (« la farmacia »), on n’emploie jamais « hay » mais « estar » : « ¿Dónde está la farmacia? ».",
+              "tier": 3,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q8",
+              "type": "qcm",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "Complète cette phrase sur l’heure : « Ya ___ las ocho y media de la noche. »",
+              "opts": [
+                "están",
+                "hay",
+                "son",
+                "es"
+              ],
+              "answer": 2,
+              "explanation": "Pour dire l’heure, on emploie toujours « ser » : « es la una » (1 h) et « son las... » (de 2 h à 12 h).",
+              "tier": 2,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q9",
+              "type": "tf",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "La phrase « A mí me encantan nadar y correr » est grammaticalement correcte.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! Devant un ou plusieurs verbes à l’infinitif, les verbes affectifs (gustar, encantar) restent au singulier : « Me encanta nadar y correr ».",
+              "tier": 3,
+              "notionId": "es.4.gustar_doler",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q10",
               "type": "match",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
               "prompt": "Associe chaque phrase espagnole à son sens en français.",
               "items": [
                 [
@@ -1838,7 +2738,168 @@
               "notionId": "es.4.vocab_cuerpo",
               "chapterId": "e_ser",
               "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q11",
+              "type": "order",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "Reconstruis cette phrase affective emphatique avec « interesar ».",
+              "items": [
+                "A mis amigos",
+                "les interesan",
+                "mucho",
+                "los deportes acuáticos."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Renforcement (A mis amigos) + pronom COI (les) + verbe accordé au pluriel (interesan) + sujet inversé (los deportes acuáticos).",
+              "tier": 3,
+              "notionId": "es.4.gustar_doler",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q12",
+              "type": "multi",
+              "section": "Partie 2 — Ser, Estar, Hay & Tournure affective (Gustar / Doler)",
+              "prompt": "Coche TOUTES les phrases parfaitement exactes en espagnol.",
+              "opts": [
+                "En el gimnasio hay treinta alumnos.",
+                "Mi abuelo está de Galicia.",
+                "A Lucía le duele la espalda después del partido.",
+                "Los libros están encima de la mesa."
+              ],
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "explanation": "L’origine géographique demande toujours « ser » (« Mi abuelo es de Galicia », jamais *está de). Les trois autres phrases sont exactes.",
+              "tier": 4,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_ser:d0:q13",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète ce message d’un jeune sportif espagnol avec les 6 mots de la banque.",
+              "text": "¡Hola! Me llamo Hugo y {{1}} de Bilbao, una ciudad que {{2}} en el norte de España. En mi barrio {{3}} un polideportivo moderno donde entreno los martes. A mí me {{4}} mucho los deportes de equipo, especialmente el baloncesto. Sin embargo, hoy {{5}} un poco resfriado y me {{6}} las piernas después de correr diez kilómetros.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "soy"
+                  ],
+                  "entry": "ser (origine, yo)",
+                  "explanation": "Origine géographique → ser (yo soy)."
+                },
+                "2": {
+                  "answer": [
+                    "está",
+                    "esta"
+                  ],
+                  "entry": "estar (localisation)",
+                  "explanation": "Localisation d’une ville → estar (está)."
+                },
+                "3": {
+                  "answer": [
+                    "hay"
+                  ],
+                  "entry": "il y a (+ un)",
+                  "explanation": "Devant l’article indéfini « un » → hay."
+                },
+                "4": {
+                  "answer": [
+                    "gustan"
+                  ],
+                  "entry": "gustar (+ pluriel)",
+                  "explanation": "Sujet pluriel (« los deportes ») → gustan."
+                },
+                "5": {
+                  "answer": [
+                    "estoy"
+                  ],
+                  "entry": "estar (état de santé, yo)",
+                  "explanation": "État temporaire (enrhumé) → estoy."
+                },
+                "6": {
+                  "answer": [
+                    "duelen"
+                  ],
+                  "entry": "doler (+ pluriel)",
+                  "explanation": "« las piernas » (pluriel) → duelen."
+                }
+              },
+              "wordBank": [
+                "estoy",
+                "hay",
+                "duelen",
+                "soy",
+                "está",
+                "gustan"
+              ],
+              "answer": null,
+              "explanation": "Réponses : soy (1), está (2), hay (3), gustan (4), estoy (5), duelen (6).",
+              "tier": 3,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e_ser",
+              "subjectId": "es",
               "points": 3
+            },
+            {
+              "id": "e_ser:d0:q14",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite (Expresión escrita)",
+              "prompt": "Rédige une courte présentation (60 à 110 mots) en espagnol pour un nouveau correspondant : indique ton origine et ton caractère (ser), où se trouve ta ville et ce qu’il y a dans ton quartier (estar / hay), tes goûts (gustar / encantar), puis explique que tu es un peu malade aujourd’hui en nommant deux parties du corps (doler / estar).",
+              "answer": "¡Hola! Me llamo Clara, soy francesa y soy una chica alegre y deportista. Mi ciudad está en el este de Francia y en mi barrio hay un parque muy bonito y una piscina. A mí me encanta nadar y también me gustan mucho los libros de misterio. Sin embargo, hoy no estoy en forma porque tengo un resfriado. Me duele la garganta y me duelen los oídos, así que estoy descansando en el sofá con una infusión caliente. ¡Espero estar mejor mañana!",
+              "model": "¡Hola! Me llamo Clara, soy francesa y soy una chica alegre y deportista. Mi ciudad está en el este de Francia y en mi barrio hay un parque muy bonito y una piscina. A mí me encanta nadar y también me gustan mucho los libros de misterio. Sin embargo, hoy no estoy en forma porque tengo un resfriado. Me duele la garganta y me duelen los oídos, así que estoy descansando en el sofá con una infusión caliente. ¡Espero estar mejor mañana!",
+              "explanation": "",
+              "analysis": [
+                "Opposition maîtrisée entre ser (« soy francesa y soy... »), estar (« está en el este », « no estoy en forma », « estoy descansando ») et hay (« hay un parque »).",
+                "Tournures affectives accordées avec exactitude : « me encanta nadar » (infinitif → sg.), « me gustan los libros » (pluriel), « me duele la garganta » (sg.), « me duelen los oídos » (pluriel).",
+                "Lexique précis du corps humain et de la santé (resfriado, garganta, oídos, descansando)."
+              ],
+              "errors": [
+                "Ne pas utiliser « ser » pour situer une ville (*Mi ciudad es en Francia → está en Francia).",
+                "Ne pas conjuguer gustar/doler avec le pronom sujet (*Yo gusto / *Me duelo → Me gusta / Me duele)."
+              ],
+              "rubric": [
+                {
+                  "label": "Respect des quatre points de la consigne",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: 2-3 points; 1: présentation, quartier, goûts et santé réunis."
+                },
+                {
+                  "label": "Maîtrise de ser, estar et hay",
+                  "max": 1,
+                  "detail": "0: confusions graves; 0.5: 1-2 erreurs; 1: emplois exacts."
+                },
+                {
+                  "label": "Accord de gustar / encantar / doler + vocabulaire du corps",
+                  "max": 1,
+                  "detail": "0: accords faux; 0.5: partiel; 1: singulier/pluriel exacts + 2 parties du corps."
+                },
+                {
+                  "label": "Clarté, connecteurs et orthographe (accents)",
+                  "max": 1,
+                  "detail": "0: difficile à lire; 0.5: correct; 1: fluide, naturel et accents soignés."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 110,
+              "tier": 4,
+              "notionId": "es.4.gustar_doler",
+              "chapterId": "e_ser",
+              "subjectId": "es",
+              "points": 4
             }
           ]
         }
@@ -2284,7 +3345,11 @@
           "chapterId": "e_pret",
           "subjectId": "es",
           "prefix": "yo",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "« Llegar » est un verbe régulier en -ar au pretérito indefinido (1re personne du singulier), qui prend donc un accent écrit sur la finale.",
+            "Pour conserver le son dur /g/ devant la terminaison « -é », applique la modification orthographique propre aux verbes en -gar."
+          ]
         },
         {
           "id": "e_pret:q5",
@@ -2349,7 +3414,11 @@
             "decieron",
             "dicen"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "« Decir » a un radical fort irrégulier en « j » au pretérito indefinido ; le sujet est « ellos » (3e personne du pluriel).",
+            "Attention à la règle d'orthographe espagnole : après un radical terminé par « j », le « i » de la terminaison « -ieron » disparaît."
+          ]
         },
         {
           "id": "e_pret:q9",
@@ -2437,7 +3506,798 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "e_pret:dst0",
+          "chapterId": "e_pret",
+          "subjectId": "es",
+          "title": "Contrôle court — Un fin de semana inolvidable (Pretérito indefinido régulier & irrégulier)",
+          "desc": "Compréhension orale, passé simple espagnol (réguliers avec accents + irréguliers forts), cloze et récit court (20 min).",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "e_pret:d0:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Écoute le message vocal de Mateo sur son week-end à Grenade. Qu’a-t-il visité le samedi matin ?",
+              "audio": {
+                "text": "¡Hola Ana! El fin de semana pasado fui a Granada con mis padres y mi prima Marta. El sábado por la mañana visitamos la Alhambra y sacamos muchísimas fotos de los jardines. Al mediodía comimos tapas en una plaza pequeña cerca del centro. Por la tarde hicimos un paseo por el barrio del Albaicín y vimos una puesta de sol espectacular. ¡Lo pasamos fenomenal!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Le musée du Prado",
+                "L’Alhambra et ses jardins",
+                "Le port maritime de Grenade",
+                "Un parc d’attractions moderne"
+              ],
+              "answer": 1,
+              "explanation": "Mateo raconte : « El sábado por la mañana visitamos la Alhambra y sacamos muchísimas fotos de los jardines ».",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q1",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "D’après l’enregistrement, Mateo a déjeuné des tapas sur une petite place près du centre-ville.",
+              "audio": {
+                "text": "¡Hola Ana! El fin de semana pasado fui a Granada con mis padres y mi prima Marta. El sábado por la mañana visitamos la Alhambra y sacamos muchísimas fotos de los jardines. Al mediodía comimos tapas en una plaza pequeña cerca del centro. Por la tarde hicimos un paseo por el barrio del Albaicín y vimos una puesta de sol espectacular. ¡Lo pasamos fenomenal!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : « Al mediodía comimos tapas en una plaza pequeña cerca del centro ».",
+              "tier": 2,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q2",
+              "type": "qcm",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Conjugue le verbe régulier « visitar » à la 3e personne du singulier : « Ayer mi prima ___ el palacio real. »",
+              "opts": [
+                "visito",
+                "visitó",
+                "visité",
+                "visitaba"
+              ],
+              "answer": 1,
+              "explanation": "Au pretérito indefinido, la 3e pers. sg. des verbes en -ar porte OBLIGATOIREMENT un accent sur le ó final : « visitó » (sans accent, « visito » est le présent 1re pers.!).",
+              "tier": 2,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q3",
+              "type": "text",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Conjugue le verbe irrégulier « ir » (aller) au pretérito indefinido avec « yo » : « El sábado pasado ___ a Granada en tren. »",
+              "answer": [
+                "fui"
+              ],
+              "explanation": "Les verbes « ir » et « ser » partagent le même prétérit irrégulier sans accent écrit : fui, fuiste, fue, fuimos, fuisteis, fueron.",
+              "tier": 2,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q4",
+              "type": "qcm",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Quelle est la forme exacte de « hacer » au pretérito indefinido à la 3e personne du singulier (él/ella) ?",
+              "opts": [
+                "hació",
+                "hico",
+                "hizo",
+                "hacía"
+              ],
+              "answer": 2,
+              "explanation": "Prétérit fort de « hacer » : hice, hiciste, hizo (c→z devant o pour garder le son [θ]), hicimos, hicisteis, hicieron.",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q5",
+              "type": "text",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Conjugue le verbe régulier « beber » (boire) au pretérito indefinido avec « ellos » : « Después de caminar, ellos ___ zumo de naranja. »",
+              "answer": [
+                "bebieron"
+              ],
+              "explanation": "Terminaison de la 3e personne du pluriel pour les verbes en -er / -ir : -ieron → « bebieron ».",
+              "tier": 2,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q6",
+              "type": "qcm",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Attention à l’orthographe des verbes en -car (sacar → prendre une photo) à la 1re personne (yo) au prétérit :",
+              "opts": [
+                "yo sacé",
+                "yo saqué",
+                "yo sacó",
+                "yo saquí"
+              ],
+              "answer": 1,
+              "explanation": "Devant -é, le « c » devient « qu » pour conserver le son [k] : « yo saqué muchas fotos » (même règle pour buscar → busqué, tocar → toqué).",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d0:q7",
+              "type": "match",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Associe chaque verbe irrégulier à sa 1re personne (yo) au pretérito indefinido.",
+              "items": [
+                [
+                  "tener",
+                  "tuve"
+                ],
+                [
+                  "estar",
+                  "estuve"
+                ],
+                [
+                  "poder",
+                  "pude"
+                ],
+                [
+                  "decir",
+                  "dije"
+                ]
+              ],
+              "choices": [
+                "tuve",
+                "estuve",
+                "pude",
+                "dije"
+              ],
+              "answer": [
+                "tuve",
+                "estuve",
+                "pude",
+                "dije"
+              ],
+              "explanation": "Prétérits forts sans accent écrit : tener → tuve, estar → estuve, poder → pude, decir → dije.",
+              "tier": 2,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pret:d0:q8",
+              "type": "order",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Ordonne ces 4 moments d’une excursion d’une journée au passé.",
+              "items": [
+                "Salimos temprano en autobús",
+                "Llegamos a Toledo a las diez",
+                "Comimos en una terraza soleada",
+                "Volvimos a Madrid al anochecer"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Progression chronologique au pretérito indefinido : départ → arrivée → déjeuner → retour.",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pret:d0:q9",
+              "type": "multi",
+              "section": "Partie 2 — Pretérito indefinido (Réguliers & Irréguliers)",
+              "prompt": "Sélectionne TOUTES les formes EXACTES au pretérito indefinido (sans accent superflu sur les prétérits forts).",
+              "opts": [
+                "nosotros fuimos",
+                "yo tuviste",
+                "ellos dijeron",
+                "ella comió"
+              ],
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "explanation": "« yo tuviste » est faux (yo tuve / tú tuviste). « fuimos », « dijeron » (decir → -eron sans i après j) et « comió » sont exacts.",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_pret:d0:q10",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète ce récit d’un week-end à Barcelone avec les 6 verbes au pretérito indefinido de la banque.",
+              "text": "El domingo pasado, mi hermana y yo {{1}} a Barcelona para ver un partido. Primero {{2}} por Las Ramblas y yo {{3}} unas postales preciosas. Al mediodía {{4}} en un pequeño mercado y {{5}} una paella riquísima. Por la tarde, mi hermana {{6}} un gol increíble desde la grada.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "fuimos"
+                  ],
+                  "entry": "ir (nosotros)",
+                  "explanation": "ir au prétérit (nosotros) : fuimos."
+                },
+                "2": {
+                  "answer": [
+                    "paseamos"
+                  ],
+                  "entry": "pasear (nosotros)",
+                  "explanation": "Verbe en -ar au prétérit (nosotros) : paseamos."
+                },
+                "3": {
+                  "answer": [
+                    "compré",
+                    "compre"
+                  ],
+                  "entry": "comprar (yo)",
+                  "explanation": "Verbe en -ar au prétérit (yo) : compré."
+                },
+                "4": {
+                  "answer": [
+                    "estuvimos"
+                  ],
+                  "entry": "estar (nosotros)",
+                  "explanation": "Prétérit fort de estar (nosotros) : estuvimos."
+                },
+                "5": {
+                  "answer": [
+                    "comimos"
+                  ],
+                  "entry": "comer (nosotros)",
+                  "explanation": "Verbe en -er au prétérit (nosotros) : comimos."
+                },
+                "6": {
+                  "answer": [
+                    "vio"
+                  ],
+                  "entry": "ver (ella)",
+                  "explanation": "Monosyllabe « ver » sans accent écrit : vi, viste, vio."
+                }
+              },
+              "wordBank": [
+                "comimos",
+                "vio",
+                "fuimos",
+                "estuvimos",
+                "compré",
+                "paseamos"
+              ],
+              "answer": null,
+              "explanation": "Réponses : fuimos (1), paseamos (2), compré (3), estuvimos (4), comimos (5), vio (6).",
+              "tier": 3,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e_pret:d0:q11",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite courte (Expresión escrita)",
+              "prompt": "Raconte en espagnol (50 à 95 mots) un week-end ou une sortie récente que tu as aimée. Emploie le pretérito indefinido avec au moins trois verbes réguliers et deux verbes irréguliers (ir, hacer, tener, estar, ver) ainsi que des marqueurs temporels (el sábado pasado, primero, luego, por la tarde).",
+              "answer": "El fin de semana pasado fui a la montaña con mi familia y lo pasamos genial. El sábado por la mañana salimos temprano y llegamos a un pueblo muy tranquilo. Primero hicimos una excursión cerca de un lago y saqué muchas fotos del paisaje. Al mediodía comimos bocadillos al sol y tuvimos mucha suerte con el tiempo. Por la tarde visitamos una granja local y vimos cabras y caballos. ¡Fue un fin de semana inolvidable!",
+              "model": "El fin de semana pasado fui a la montaña con mi familia y lo pasamos genial. El sábado por la mañana salimos temprano y llegamos a un pueblo muy tranquilo. Primero hicimos una excursión cerca de un lago y saqué muchas fotos del paisaje. Al mediodía comimos bocadillos al sol y tuvimos mucha suerte con el tiempo. Por la tarde visitamos una granja local y vimos cabras y caballos. ¡Fue un fin de semana inolvidable!",
+              "explanation": "",
+              "analysis": [
+                "Emploi exact des irréguliers : fui, hicimos, tuvimos, vimos, fue, plus la modification orthographique « saqué » (sacar).",
+                "Réguliers au pretérito indefinido : pasamos, salimos, llegamos, comimos, visitamos.",
+                "Connecteurs chronologiques clairs : El fin de semana pasado, El sábado por la mañana, Primero, Al mediodía, Por la tarde."
+              ],
+              "errors": [
+                "Ne pas mettre d’accent écrit sur les monosyllabes « fui / fue / vio » ni sur les prétérits forts (tuve, hice).",
+                "Ne pas oublier l’orthographe « saqué » (et non *sacé) pour sacar à la 1re personne."
+              ],
+              "rubric": [
+                {
+                  "label": "Récit cohérent et respect du volume (50–95 mots)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: trop court; 1: sortie claire et structurée."
+                },
+                {
+                  "label": "Maîtrise du pretérito indefinido régulier",
+                  "max": 1,
+                  "detail": "0: erreurs majeures; 0.5: 1-2 fautes; 1: terminaisons et accents exacts."
+                },
+                {
+                  "label": "Maîtrise des prétérits irréguliers (2+ verbes)",
+                  "max": 1,
+                  "detail": "0: absents ou faux; 0.5: 1 juste; 1: 2+ irréguliers exacts."
+                },
+                {
+                  "label": "Lexique des sorties et connecteurs temporels",
+                  "max": 1,
+                  "detail": "0: pauvre; 0.5: basique; 1: connecteurs variés et vocabulaire précis."
+                }
+              ],
+              "minWords": 50,
+              "maxWords": 95,
+              "tier": 4,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        },
+        {
+          "id": "e_pret:dst1",
+          "chapterId": "e_pret",
+          "subjectId": "es",
+          "title": "Contrôle bilan — Vacaciones en España y América Latina (Pretérito indefinido & récit)",
+          "desc": "Compréhension orale, prétérit régulier et irrégulier complet, orthographe (-car/-gar/-zar), culture hispanique, cloze et rédaction (45 min).",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "e_pret:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio — Viaje a Perú)",
+              "prompt": "Écoute le carnet de voyage audio de Carmen au Pérou. Comment sa famille a-t-elle rejoint Cuzco depuis Lima ?",
+              "audio": {
+                "text": "El verano pasado viajé a Perú con mis padres y mi hermano mayor. Primero llegamos a Lima, donde probamos el ceviche y paseamos frente al océano Pacífico. Dos días después tomamos un avión a Cuzco y conocimos a un guía muy simpático que nos explicó la historia de los incas. Al día siguiente subimos en tren hacia Machu Picchu. No tuvimos lluvia y pudimos contemplar las montañas durante tres horas. ¡Compré una pulsera artesanal de recuerdo!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "En bus de nuit",
+                "En avion depuis Lima",
+                "En train à grande vitesse",
+                "En voiture de location"
+              ],
+              "answer": 1,
+              "explanation": "Carmen précise : « Dos días después tomamos un avión a Cuzco » (c’est ensuite qu’ils prennent le train vers le Machu Picchu).",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q1",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio — Viaje a Perú)",
+              "prompt": "Qu’a acheté Carmen comme souvenir de son voyage ?",
+              "audio": {
+                "text": "El verano pasado viajé a Perú con mis padres y mi hermano mayor. Primero llegamos a Lima, donde probamos el ceviche y paseamos frente al océano Pacífico. Dos días después tomamos un avión a Cuzco y conocimos a un guía muy simpático que nos explicó la historia de los incas. Al día siguiente subimos en tren hacia Machu Picchu. No tuvimos lluvia y pudimos contemplar las montañas durante tres horas. ¡Compré una pulsera artesanal de recuerdo!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Un poncho en laine d’alpaga",
+                "Un bracelet artisanal (« una pulsera artesanal »)",
+                "Un livre sur les Incas",
+                "Une carte postale de Lima"
+              ],
+              "answer": 1,
+              "explanation": "Elle termine par : « ¡Compré una pulsera artesanal de recuerdo! ».",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q2",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio — Viaje a Perú)",
+              "prompt": "D’après l’enregistrement, il a plu pendant toute leur visite du Machu Picchu.",
+              "audio": {
+                "text": "El verano pasado viajé a Perú con mis padres y mi hermano mayor. Primero llegamos a Lima, donde probamos el ceviche y paseamos frente al océano Pacífico. Dos días después tomamos un avión a Cuzco y conocimos a un guía muy simpático que nos explicó la historia de los incas. Al día siguiente subimos en tren hacia Machu Picchu. No tuvimos lluvia y pudimos contemplar las montañas durante tres horas. ¡Compré una pulsera artesanal de recuerdo!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : Carmen dit « No tuvimos lluvia y pudimos contemplar las montañas durante tres horas ».",
+              "tier": 2,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Observe la carte du monde hispanophone ci-dessus. Dans quelle région géographique se situe le Pérou (Perú) ?",
+              "fig": {
+                "$fig": "MAP_CULTURE",
+                "args": [
+                  {
+                    "lang": "es",
+                    "cap": "Repères culturels du monde hispanophone"
+                  }
+                ]
+              },
+              "opts": [
+                "En Amérique centrale / Antilles",
+                "Dans la région des Andes en Amérique du Sud",
+                "Dans la péninsule Ibérique",
+                "En Amérique du Nord"
+              ],
+              "answer": 1,
+              "explanation": "La carte situe la Colombie et le Pérou dans la cordillère des Andes (« Andes ») en Amérique du Sud.",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q4",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Observe l’axe des temps du passé ci-dessus puis complète avec le pretérito indefinido : « El año pasado, mis abuelos ___ (viajar) a México. »",
+              "fig": {
+                "$fig": "TENSE_AXIS",
+                "args": [
+                  {
+                    "mode": "es_passe",
+                    "quiz": true,
+                    "cap": "Action ponctuelle et révolue dans le passé"
+                  }
+                ]
+              },
+              "opts": [
+                "viajaban",
+                "viajaron",
+                "viajan",
+                "viajasteis"
+              ],
+              "answer": 1,
+              "explanation": "« El año pasado » indique une action achevée et datée → pretérito indefinido, 3e pers. pl. : « viajaron ».",
+              "tier": 2,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q5",
+              "type": "text",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Attention à l’orthographe (-gar → -gué) : conjugue « llegar » (arriver) à la 1re personne (yo) au pretérito indefinido : « Anoche ___ tarde al hotel. »",
+              "answer": [
+                "llegué",
+                "llegue"
+              ],
+              "explanation": "Les verbes en -gar ajoutent un « u » devant -é pour garder le son [g] : llegar → « llegué » (comme jugar → jugué, pagar → pagué).",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q6",
+              "type": "text",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Conjugue le prétérit fort « venir » avec « ellos » : « Mis primos ___ (venir) desde Buenos Aires el mes pasado. »",
+              "answer": [
+                "vinieron"
+              ],
+              "explanation": "Prétérit fort de « venir » (radical vin-) : vine, viniste, vino, vinimos, vinisteis, « vinieron ».",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q7",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Quelle forme correspond à « empezar » (verbe en -zar) à la 1re personne (yo) au pretérito indefinido ?",
+              "opts": [
+                "empezé",
+                "empecé",
+                "empezo",
+                "empecié"
+              ],
+              "answer": 1,
+              "explanation": "En espagnol, le « z » devient « c » devant e/i : empezar → « empecé » (comme cruzar → crucé).",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q8",
+              "type": "qcm",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Conjugue « poner » au pretérito indefinido avec « nosotros » : « Antes de embarcar, nosotros ___ las maletas en la báscula. »",
+              "opts": [
+                "ponimos",
+                "pusimos",
+                "ponemos",
+                "pusieron"
+              ],
+              "answer": 1,
+              "explanation": "Prétérit fort de « poner » (radical pus-) : puse, pusiste, puso, « pusimos ».",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q9",
+              "type": "tf",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Pour les verbes réguliers en -ar et en -ir, la forme de « nosotros » (ex. hablamos, vivimos) est identique au présent et au pretérito indefinido.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai ! C’est le contexte ou le marqueur temporel (« ayer hablamos » vs « hoy hablamos ») qui indique le temps.",
+              "tier": 3,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e_pret:d1:q10",
+              "type": "tf",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Au pretérito indefinido, la forme « fue » peut venir aussi bien du verbe « ir » (aller) que du verbe « ser » (être).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai ! « Fue a Madrid » (il alla / est allé à Madrid) et « Fue un viaje increíble » (ce fut un voyage incroyable).",
+              "tier": 2,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e_pret:d1:q11",
+              "type": "match",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Associe chaque mot du voyage en espagnol à sa traduction française.",
+              "items": [
+                [
+                  "el billete de ida y vuelta",
+                  "le billet aller-retour"
+                ],
+                [
+                  "la maleta",
+                  "la valise"
+                ],
+                [
+                  "el albergue juvenil",
+                  "l’auberge de jeunesse"
+                ],
+                [
+                  "el paisaje",
+                  "le paysage"
+                ]
+              ],
+              "choices": [
+                "le billet aller-retour",
+                "la valise",
+                "l’auberge de jeunesse",
+                "le paysage"
+              ],
+              "answer": [
+                "le billet aller-retour",
+                "la valise",
+                "l’auberge de jeunesse",
+                "le paysage"
+              ],
+              "explanation": "Lexique clé des vacances et des transports en espagnol.",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q12",
+              "type": "order",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Remets dans l’ordre cette phrase au passé avec un marqueur temporel en tête.",
+              "items": [
+                "El verano pasado,",
+                "mi clase",
+                "hizo un intercambio",
+                "con un instituto de Salamanca."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Marqueur passé + sujet + verbe irrégulier (« hizo ») + complément.",
+              "tier": 2,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q13",
+              "type": "multi",
+              "section": "Partie 2 — Conjugaison au passé, Culture & Vocabulaire",
+              "prompt": "Coche TOUTES les expressions temporelles qui déclenchent le pretérito indefinido (passé révolu).",
+              "opts": [
+                "ayer (hier)",
+                "la semana pasada (la semaine dernière)",
+                "mañana por la tarde (demain après-midi)",
+                "en 2022 (en 2022)"
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "« ayer », « la semana pasada » et « en 2022 » situent un fait achevé dans le passé ; « mañana » renvoie au futur.",
+              "tier": 2,
+              "notionId": "es.4.pret_reg",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_pret:d1:q14",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète cette carte postale envoyée depuis l’Argentine avec les 6 formes au pretérito indefinido de la banque.",
+              "text": "En agosto pasado, mis tíos y yo {{1}} a Buenos Aires. El primer día {{2}} a un barrio muy colorido llamado La Boca y yo {{3}} un espectáculo de tango en la calle. Luego {{4}} empanadas deliciosas en un mercado local. También {{5}} la oportunidad de visitar las cataratas de Iguazú: ¡{{6}} el viaje más emocionante de mi vida!",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "viajamos"
+                  ],
+                  "entry": "viajar (nosotros)",
+                  "explanation": "Verbe en -ar au prétérit (nosotros) : viajamos."
+                },
+                "2": {
+                  "answer": [
+                    "fuimos"
+                  ],
+                  "entry": "ir (nosotros)",
+                  "explanation": "ir au prétérit (nosotros) : fuimos."
+                },
+                "3": {
+                  "answer": [
+                    "vi"
+                  ],
+                  "entry": "ver (yo)",
+                  "explanation": "ver au prétérit (yo), monosyllabe sans accent : vi."
+                },
+                "4": {
+                  "answer": [
+                    "probamos"
+                  ],
+                  "entry": "probar (nosotros)",
+                  "explanation": "probar (goûter) au prétérit (nosotros) : probamos."
+                },
+                "5": {
+                  "answer": [
+                    "tuvimos"
+                  ],
+                  "entry": "tener (nosotros)",
+                  "explanation": "tener au prétérit fort (nosotros) : tuvimos."
+                },
+                "6": {
+                  "answer": [
+                    "fue"
+                  ],
+                  "entry": "ser (3e pers. sg.)",
+                  "explanation": "ser au prétérit (3e pers. sg.) sans accent : fue."
+                }
+              },
+              "wordBank": [
+                "tuvimos",
+                "vi",
+                "fue",
+                "viajamos",
+                "probamos",
+                "fuimos"
+              ],
+              "answer": null,
+              "explanation": "Réponses : viajamos (1), fuimos (2), vi (3), probamos (4), tuvimos (5), fue (6).",
+              "tier": 3,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e_pret:d1:q15",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite (Expresión escrita)",
+              "prompt": "Rédige une page de carnet de voyage en espagnol (60 à 110 mots) racontant des vacances (réelles ou imaginaires) dans un pays ou une ville hispanophone (ex. Madrid, Barcelone, Séville, Mexique, Pérou). Emploie le pretérito indefinido (verbes réguliers + irréguliers + 1 verbe en -car/-gar/-zar), décris deux activités et conclus par ton avis.",
+              "answer": "El verano pasado viajé a Valencia con mis padres y mi hermana. El lunes llegué muy ilusionado y dejamos las maletas en un hotel cerca de la playa. Primero visitamos la Ciudad de las Artes y las Ciencias, donde saqué muchísimas fotos. Al día siguiente fuimos al mercado central, probamos una horchata fresca y comimos una paella valenciana increíble. También hicimos un paseo en bicicleta por los jardines del Turia y vimos un atardecer precioso. Tuvimos un tiempo soleado toda la semana. ¡Fue una experiencia maravillosa!",
+              "model": "El verano pasado viajé a Valencia con mis padres y mi hermana. El lunes llegué muy ilusionado y dejamos las maletas en un hotel cerca de la playa. Primero visitamos la Ciudad de las Artes y las Ciencias, donde saqué muchísimas fotos. Al día siguiente fuimos al mercado central, probamos una horchata fresca y comimos una paella valenciana increíble. También hicimos un paseo en bicicleta por los jardines del Turia y vimos un atardecer precioso. Tuvimos un tiempo soleado toda la semana. ¡Fue una experiencia maravillosa!",
+              "explanation": "",
+              "analysis": [
+                "Richesse des verbes au pretérito indefinido : réguliers (viajé, dejamos, visitamos, probamos, comimos), irréguliers (fuimos, hicimos, vimos, tuvimos, fue) et modifications orthographiques (llegué, saqué).",
+                "Ancrage culturel authentique sur Valence (Ciudad de las Artes, horchata, paella valenciana, jardines del Turia).",
+                "Enchaînement chronologique fluide et conclusion personnelle enthousiaste."
+              ],
+              "errors": [
+                "Ne pas oublier l’accent écrit sur la 1re et la 3e pers. sg. des réguliers (viajé, comió), mais ZÉRO accent sur les irréguliers forts (fue, tuvimos, hicimos).",
+                "Écrire « llegué » et « saqué » (jamais *llegé ni *sacé)."
+              ],
+              "rubric": [
+                {
+                  "label": "Contenu narratif et ancrage culturel hispanophone",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: vague; 1: lieu précis, 2+ activités et bilan personnel."
+                },
+                {
+                  "label": "Pretérito indefinido régulier et accents toniques",
+                  "max": 1,
+                  "detail": "0: erreurs majeures; 0.5: 1-2 oublis; 1: terminaisons et accents exacts."
+                },
+                {
+                  "label": "Prétérits irréguliers et orthographe (-car/-gar/-zar)",
+                  "max": 1,
+                  "detail": "0: absents ou faux; 0.5: partiel; 1: irréguliers + modification maîtrisés."
+                },
+                {
+                  "label": "Lexique des vacances et cohérence du récit",
+                  "max": 1,
+                  "detail": "0: pauvre; 0.5: simple; 1: connecteurs variés et vocabulaire riche."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 110,
+              "tier": 4,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e_pret",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        }
+      ],
       "gen": [
         "esconj:indefinido",
         "esconj:indefinido",
@@ -2934,7 +4794,11 @@
             "Je dis",
             "Dimanche"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Décompose le mot en deux éléments soudés : un impératif affirmatif irrégulier très court suivi du pronom « me ».",
+            "Retrouve de quel verbe irrégulier vient l'impératif monosyllabique « di » (ne le confonds pas avec « dar » = donner)."
+          ]
         },
         {
           "id": "e_obl:q9",
@@ -3022,7 +4886,355 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "e_obl:dst0",
+          "chapterId": "e_obl",
+          "subjectId": "es",
+          "title": "Contrôle court — Una ciudad sostenible (Obligation, futur proche & impératif)",
+          "desc": "Compréhension orale, hay que / tener que, ir a + infinitif, impératif (tú) et enclise, ville durable, cloze et rédaction (20 min).",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "e_obl:d0:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "Écoute l’annonce de la journée écologique au collège de Saragosse. Que vont faire les élèves demain matin ?",
+              "audio": {
+                "text": "¡Atención, estudiantes! Mañana por la mañana vamos a celebrar el Día de la Ciudad Sostenible en nuestro instituto. Para participar, tenéis que traer una botella reutilizable y venir en bicicleta o a pie si es posible. Primero vamos a plantar quince árboles cerca del patio y luego vamos a recoger residuos en el parque vecino. Recuerda: ¡recicla el plástico, apaga las luces y haz un gesto por el planeta! Hay que proteger nuestro medio ambiente cada día.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Ils vont visiter une usine de voitures",
+                "Ils vont planter quinze arbres près de la cour et ramasser des déchets dans le parc voisin",
+                "Ils vont repeindre toutes les salles de classe",
+                "Ils vont organiser une brocante de livres anciens"
+              ],
+              "answer": 1,
+              "explanation": "« Primero vamos a plantar quince árboles cerca del patio y luego vamos a recoger residuos en el parque vecino ».",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q1",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio)",
+              "prompt": "D’après l’annonce, les élèves doivent apporter une gourde/bouteille réutilisable (« una botella reutilizable »).",
+              "audio": {
+                "text": "¡Atención, estudiantes! Mañana por la mañana vamos a celebrar el Día de la Ciudad Sostenible en nuestro instituto. Para participar, tenéis que traer una botella reutilizable y venir en bicicleta o a pie si es posible. Primero vamos a plantar quince árboles cerca del patio y luego vamos a recoger residuos en el parque vecino. Recuerda: ¡recicla el plástico, apaga las luces y haz un gesto por el planeta! Hay que proteger nuestro medio ambiente cada día.",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : « tenéis que traer una botella reutilizable » (tener que + infinitif = obligation personnelle).",
+              "tier": 2,
+              "notionId": "es.4.vocab_env",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q2",
+              "type": "qcm",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Conjugue au futur proche (ir + a + infinitif) : « El sábado, mis amigos y yo ___ (limpiar) las orillas del río. »",
+              "opts": [
+                "vamos limpiar",
+                "vamos a limpiar",
+                "voy a limpiar",
+                "van a limpiamos"
+              ],
+              "answer": 1,
+              "explanation": "Futur proche = « ir » au présent + préposition « a » + infinitif : « nosotros vamos a limpiar » (ne jamais oublier le « a » !).",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Quelle structure exprime une obligation IMPERSONNELLE (« Il faut économiser l’eau ») ?",
+              "opts": [
+                "Tienes que ahorrar agua.",
+                "Hay que ahorrar agua.",
+                "Tenemos ahorrar agua.",
+                "Hay ahorrar agua."
+              ],
+              "answer": 1,
+              "explanation": "« Hay que + infinitif » = obligation impersonnelle (« il faut ») ; « tener que + infinitif » = obligation personnelle (« tu dois / nous devons »).",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q4",
+              "type": "text",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Donne l’impératif affirmatif irrégulier (tú) du verbe « hacer » : « ¡___ (hacer) un esfuerzo para reciclar más! »",
+              "answer": [
+                "haz"
+              ],
+              "explanation": "Impératifs irréguliers essentiels à tú : hacer → « haz », venir → « ven », decir → « di », poner → « pon », salir → « sal », tener → « ten ».",
+              "tier": 3,
+              "notionId": "es.4.imp_tu",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q5",
+              "type": "text",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Complète avec l’impératif affirmatif (tú) de « poner » (mettre) : « ¡___ el vidrio en el contenedor verde! »",
+              "answer": [
+                "pon"
+              ],
+              "explanation": "Impératif irrégulier (tú) de « poner » → « pon ».",
+              "tier": 3,
+              "notionId": "es.4.imp_tu",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q6",
+              "type": "qcm",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Attention à l’enclise à l’impératif affirmatif ! Comment dit-on « Lave-toi les mains » (lavarse, tú) ?",
+              "opts": [
+                "Te lava las manos.",
+                "Lávate las manos.",
+                "Lavate tú las manos.",
+                "Se lava las manos."
+              ],
+              "answer": 1,
+              "explanation": "À l’impératif affirmatif, le pronom réfléchi se soude À LA FIN du verbe (enclise) et on ajoute un accent pour conserver la syllabe tonique : « Lávate ».",
+              "tier": 3,
+              "notionId": "es.4.imp_tu",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e_obl:d0:q7",
+              "type": "match",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Associe chaque terme de la ville durable en espagnol à son sens en français (attention au faux-ami !).",
+              "items": [
+                [
+                  "la contaminación",
+                  "la pollution"
+                ],
+                [
+                  "el carril bici",
+                  "la piste cyclable"
+                ],
+                [
+                  "ahorrar energía",
+                  "économiser l’énergie"
+                ],
+                [
+                  "el transporte público",
+                  "les transports en commun"
+                ]
+              ],
+              "choices": [
+                "la pollution",
+                "la piste cyclable",
+                "économiser l’énergie",
+                "les transports en commun"
+              ],
+              "answer": [
+                "la pollution",
+                "la piste cyclable",
+                "économiser l’énergie",
+                "les transports en commun"
+              ],
+              "explanation": "Attention au faux-ami : « la contaminación » signifie « la pollution » en espagnol courant (« polución » est rare).",
+              "tier": 2,
+              "notionId": "es.4.vocab_env",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_obl:d0:q8",
+              "type": "order",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Remets dans l’ordre cette phrase au futur proche expliquant un projet écologique.",
+              "items": [
+                "El mes próximo,",
+                "nuestro colegio",
+                "va a instalar",
+                "paneles solares en el tejado."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Marqueur futur + sujet + « va a » + infinitif + complément.",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_obl:d0:q9",
+              "type": "multi",
+              "section": "Partie 2 — Obligation, Futur proche & Impératif (tú)",
+              "prompt": "Sélectionne TOUTES les formes EXACTES d’impératif affirmatif à la 2e personne (tú).",
+              "opts": [
+                "¡Ven aquí! (venir)",
+                "¡Di la verdad! (decir)",
+                "¡Haces tus deberes! (hacer)",
+                "¡Recicla el papel! (reciclar)"
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "« hacer » à l’impératif (tú) est irrégulier : « ¡Haz! » (jamais *haces). « Ven », « Di » et « Recicla » sont exacts.",
+              "tier": 3,
+              "notionId": "es.4.imp_tu",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 2
+            },
+            {
+              "id": "e_obl:d0:q10",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète cette affiche citoyenne pour une ville plus verte avec les 6 mots de la banque.",
+              "text": "Para reducir la {{1}} en nuestra ciudad, {{2}} cambiar algunos hábitos diarios. Primero, los ciudadanos {{3}} usar más el carril bici y el metro. Esta semana, nuestro instituto {{4}} organizar un taller de reciclaje. ¡{{5}} con tus amigos el viernes y {{6}} tu propia bolsa de tela para no usar plástico!",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "contaminación",
+                    "contaminacion"
+                  ],
+                  "entry": "pollution",
+                  "explanation": "« la contaminación » = la pollution."
+                },
+                "2": {
+                  "answer": [
+                    "hay que"
+                  ],
+                  "entry": "il faut (impersonnel)",
+                  "explanation": "Obligation impersonnelle : « hay que + infinitif »."
+                },
+                "3": {
+                  "answer": [
+                    "tienen que"
+                  ],
+                  "entry": "doivent (obligation, ellos)",
+                  "explanation": "Obligation personnelle au pluriel : « tienen que + infinitif »."
+                },
+                "4": {
+                  "answer": [
+                    "va a"
+                  ],
+                  "entry": "futur proche (el instituto)",
+                  "explanation": "ir a + infinitif à la 3e pers. sg. : « va a »."
+                },
+                "5": {
+                  "answer": [
+                    "ven"
+                  ],
+                  "entry": "venir (impératif tú)",
+                  "explanation": "Impératif irrégulier (tú) de venir : « Ven »."
+                },
+                "6": {
+                  "answer": [
+                    "trae"
+                  ],
+                  "entry": "traer (impératif tú)",
+                  "explanation": "Impératif régulier (3e pers. sg. du présent) de traer : « trae »."
+                }
+              },
+              "wordBank": [
+                "va a",
+                "tienen que",
+                "ven",
+                "contaminación",
+                "trae",
+                "hay que"
+              ],
+              "answer": null,
+              "explanation": "Réponses : contaminación (1), hay que (2), tienen que (3), va a (4), ven (5), trae (6).",
+              "tier": 3,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e_obl:d0:q11",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite courte (Expresión escrita)",
+              "prompt": "Rédige une courte affiche ou un petit message citoyen en espagnol (50 à 95 mots) intitulé « ¡Cuidemos nuestra ciudad! ». Donne au moins deux conseils à l’impératif (tú), une obligation avec « hay que » ou « tener que », et annonce deux projets écologiques de ton collège au futur proche (ir a + infinitif).",
+              "answer": "¡Cuidemos nuestra ciudad! Para luchar contra la contaminación, hay que actuar todos los días. Primero, usa el transporte público o el carril bici y apaga las luces cuando sales de tu habitación. También haz un esfuerzo para separar el papel y el vidrio: todos tenemos que reducir los residuos. La semana próxima, nuestra clase va a limpiar el parque municipal y vamos a plantar flores en el patio del colegio. ¡Ven con nosotros y protege el planeta!",
+              "model": "¡Cuidemos nuestra ciudad! Para luchar contra la contaminación, hay que actuar todos los días. Primero, usa el transporte público o el carril bici y apaga las luces cuando sales de tu habitación. También haz un esfuerzo para separar el papel y el vidrio: todos tenemos que reducir los residuos. La semana próxima, nuestra clase va a limpiar el parque municipal y vamos a plantar flores en el patio del colegio. ¡Ven con nosotros y protege el planeta!",
+              "explanation": "",
+              "analysis": [
+                "Cinq impératifs à tú dont deux irréguliers : usa, apaga, haz, ven, protege.",
+                "Deux obligations bien différenciées : impersonnelle (« hay que actuar ») et personnelle (« todos tenemos que reducir »).",
+                "Deux projets au futur proche : « va a limpiar » et « vamos a plantar », avec lexique précis (contaminación, carril bici, residuos)."
+              ],
+              "errors": [
+                "Ne pas oublier le « a » dans le futur proche (*vamos plantar → vamos a plantar).",
+                "Ne pas oublier « que » après « hay » ou « tener » (*hay reciclar → hay que reciclar)."
+              ],
+              "rubric": [
+                {
+                  "label": "Respect de la consigne et ton engagé (50–95 mots)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: partiel; 1: conseils + obligation + 2 projets clairs."
+                },
+                {
+                  "label": "Maîtrise de l’impératif affirmatif (tú)",
+                  "max": 1,
+                  "detail": "0: absent ou faux; 0.5: 1 seul juste; 1: 2+ impératifs exacts (dont irrégulier)."
+                },
+                {
+                  "label": "Maîtrise de l’obligation (hay que / tener que) et futur proche",
+                  "max": 1,
+                  "detail": "0: erreurs majeures; 0.5: oubli de que/a; 1: constructions exactes."
+                },
+                {
+                  "label": "Lexique de la ville durable et orthographe",
+                  "max": 1,
+                  "detail": "0: pauvre; 0.5: basique; 1: vocabulaire précis (contaminación, residuos) et accents."
+                }
+              ],
+              "minWords": 50,
+              "maxWords": 95,
+              "tier": 4,
+              "notionId": "es.4.vocab_env",
+              "chapterId": "e_obl",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        }
+      ],
       "gen": [
         "esconj:futuro_proximo",
         "vocab:es.La ciudad",
@@ -3542,7 +5754,11 @@
             "Este tren sale por Sevilla.",
             "Compré estas zapatillas por cuarenta euros."
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour chaque phrase, identifie la valeur exprimée : moment de la journée, remerciement, prix ou direction géographique.",
+            "Rappelle-toi que « por » exprime la cause, l'échange ou un cadre temporel vague, alors que l'autre préposition introduit un objectif ou une direction."
+          ]
         },
         {
           "id": "e4_imp_por:q8",
@@ -3556,7 +5772,11 @@
           "notionId": "es.4.comp_sup",
           "chapterId": "e4_imp_por",
           "subjectId": "es",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère ce qui suit le blanc : il s'agit d'une quantité chiffrée (« veinticinco ») après « más ».",
+            "En espagnol, devant un nombre, « plus » ne se construit jamais avec « que » : utilise la petite préposition à deux lettres qui marque la quantité."
+          ]
         },
         {
           "id": "e4_imp_por:q9",
@@ -3597,7 +5817,11 @@
             "imperfecto (tenía)",
             "indefinido (visité)"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Distinguons deux valeurs du passé : habitude ou cadre durable d'un côté, événement daté et achevé de l'autre.",
+            "Classe chaque marqueur temporel (« Todos los veranos », « Antes » vs « Ayer », « El año pasado ») dans sa catégorie avant d'associer."
+          ]
         },
         {
           "id": "e4_imp_por:q10",
@@ -3612,7 +5836,11 @@
           "notionId": "es.4.por_para",
           "chapterId": "e4_imp_por",
           "subjectId": "es",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Identifie la fonction exprimée par « ___ mí » en tête de phrase : il s'agit d'introduire un point de vue personnel (« selon moi »).",
+            "Entre les deux prépositions proposées, retiens celle qui sert à exprimer l'opinion, le destinataire et le but."
+          ]
         },
         {
           "id": "e4_imp_por:q11",
@@ -3630,7 +5858,11 @@
             "Mi hermana es más buena que yo en matemáticas y tiene tan amigas como yo.",
             "Mi hermana es mejor de yo y es la más inteligente de su clase."
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Contrôle deux pièges classiques : les comparatifs irréguliers (âge, qualité) ne se cumulent jamais avec « más », et le superlatif a sa propre préposition.",
+            "Vérifie trois points dans chaque phrase : aucun comparatif irrégulier doublé, le bon mot introducteur après le comparatif, et la préposition du superlatif."
+          ]
         },
         {
           "id": "e4_imp_por:q12",
@@ -3653,7 +5885,11 @@
             "Entramos corriendo en una cafetería pequeña.",
             "Al final, tomamos un chocolate caliente y nos reímos mucho."
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Un récit au passé commence par planter le décor à l'imparfait, puis enchaîne les actions soudaines au prétérit.",
+            "Appuie-toi sur les connecteurs temporels (élément déclencheur soudain, réaction logique, conclusion du récit) pour vérifier l'enchaînement."
+          ]
         },
         {
           "id": "e4_imp_por:q13",
@@ -3671,7 +5907,11 @@
             "(1) Au passé; (2) Au futur",
             "Les deux phrases ont exactement le même sens"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Relie chaque préposition à son sens fondamental : l'une exprime l'échange ou le remplacement, l'autre vise la personne destinataire.",
+            "Demande-toi laquelle des deux prépositions vise la personne qui reçoit un présent et laquelle traduit une substitution."
+          ]
         }
       ],
       "dsts": [
@@ -3679,47 +5919,142 @@
           "id": "e4_imp_por:dst0",
           "chapterId": "e4_imp_por",
           "subjectId": "es",
-          "title": "Contrôle bilan — Imparfait / Prétérit, por / para et comparatifs",
-          "minutes": 25,
+          "title": "Contrôle bilan — Imparfait / Prétérit, por / para et comparatifs (Récit & nuances)",
+          "desc": "Compréhension orale, alternance imperfecto / indefinido, distinction por / para, comparatifs/superlatifs, cloze et rédaction (45 min).",
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "e4_imp_por:d0:q0",
               "type": "qcm",
-              "prompt": "Choisis les bons temps du passé : « Cuando ___ (ser) pequeño, todos los veranos ___ (ir) a Valencia. »",
+              "section": "Partie 1 — Compréhension orale (Audio — Recuerdos de infancia)",
+              "prompt": "Écoute le témoignage de Teresa sur son enfance dans un village de Galice. Que faisait-elle tous les étés chez ses grands-parents ?",
+              "audio": {
+                "text": "Cuando era pequeña, todos los veranos iba a la aldea de mis abuelos en Galicia. El pueblo era más tranquilo que la ciudad, y el aire parecía tan limpio como en la montaña. Cada tarde paseaba por el bosque con mi abuelo para buscar moras. Un día de agosto, mientras caminábamos cerca del río, empezó a llover muy fuerte y corrimos hacia un molino antiguo. Aquella tarde bebimos leche caliente junto al fuego: ¡para mí fue el mejor verano de mi infancia!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
               "opts": [
-                "era / iba",
+                "Elle allait à la plage tous les matins en métro",
+                "Elle se promenait l’après-midi dans la forêt avec son grand-père pour chercher des mûres",
+                "Elle travaillait dans un musée moderne",
+                "Elle visitait des capitales européennes en avion"
+              ],
+              "answer": 1,
+              "explanation": "Teresa raconte à l’imparfait d’habitude : « Cada tarde paseaba por el bosque con mi abuelo para buscar moras ».",
+              "tier": 2,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q1",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio — Recuerdos de infancia)",
+              "prompt": "Quel événement soudain a interrompu leur promenade près de la rivière un jour d’août ?",
+              "audio": {
+                "text": "Cuando era pequeña, todos los veranos iba a la aldea de mis abuelos en Galicia. El pueblo era más tranquilo que la ciudad, y el aire parecía tan limpio como en la montaña. Cada tarde paseaba por el bosque con mi abuelo para buscar moras. Un día de agosto, mientras caminábamos cerca del río, empezó a llover muy fuerte y corrimos hacia un molino antiguo. Aquella tarde bebimos leche caliente junto al fuego: ¡para mí fue el mejor verano de mi infancia!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Un orage de grêle a cassé leur vélo",
+                "Il s’est mis à pleuvoir très fort, alors ils ont couru vers un vieux moulin",
+                "Ils ont perdu leur panier de mûres dans l’eau",
+                "Ils ont rencontré un troupeau de moutons"
+              ],
+              "answer": 1,
+              "explanation": "Alternance imparfait/prétérit : « mientras caminábamos cerca del río, empezó a llover muy fuerte y corrimos hacia un molino antiguo ».",
+              "tier": 2,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q2",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio — Recuerdos de infancia)",
+              "prompt": "D’après l’audio, le village des grands-parents était plus bruyant que la ville.",
+              "audio": {
+                "text": "Cuando era pequeña, todos los veranos iba a la aldea de mis abuelos en Galicia. El pueblo era más tranquilo que la ciudad, y el aire parecía tan limpio como en la montaña. Cada tarde paseaba por el bosque con mi abuelo para buscar moras. Un día de agosto, mientras caminábamos cerca del río, empezó a llover muy fuerte y corrimos hacia un molino antiguo. Aquella tarde bebimos leche caliente junto al fuego: ¡para mí fue el mejor verano de mi infancia!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : Teresa dit « El pueblo era más tranquilo que la ciudad » (plus calme que la ville).",
+              "tier": 2,
+              "notionId": "es.4.comp_sup",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Appuie-toi sur l’axe des temps du passé ci-dessus puis choisis les bons temps : « Cuando ___ (ser) pequeño, todos los veranos ___ (ir) a Valencia. »",
+              "fig": {
+                "$fig": "TENSE_AXIS",
+                "args": [
+                  {
+                    "mode": "es_passe",
+                    "quiz": true,
+                    "cap": "Imparfait (habitude/décor) vs Pretérito indefinido (fait ponctuel)"
+                  }
+                ]
+              },
+              "opts": [
                 "fui / fue",
+                "era / iba",
                 "era / fui",
                 "soy / voy"
               ],
-              "answer": 0,
+              "answer": 1,
               "explanation": "Habitude et description dans le passé (« todos los veranos ») → imparfait irrégulier : « era » (ser) et « iba » (ir).",
               "tier": 2,
               "notionId": "es.4.indef_imp",
               "chapterId": "e4_imp_por",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e4_imp_por:d0:q1",
+              "id": "e4_imp_por:d0:q4",
               "type": "qcm",
-              "prompt": "Choisis entre « por » et « para » (but / objectif) : « Estudio español ___ viajar a México. »",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Observe le schéma por / para ci-dessus puis choisis (but / objectif) : « Estudio español ___ viajar a México. »",
+              "fig": {
+                "$fig": "SYNTAX_LANG",
+                "args": [
+                  {
+                    "mode": "es_por_para",
+                    "quiz": true,
+                    "cap": "Choisir entre POR et PARA"
+                  }
+                ]
+              },
               "opts": [
-                "para",
-                "por"
+                "por",
+                "para"
               ],
-              "answer": 0,
+              "answer": 1,
               "explanation": "Pour exprimer un but (« afin de » + infinitif) ou un destinataire, on emploie « para ».",
               "tier": 2,
               "notionId": "es.4.por_para",
               "chapterId": "e4_imp_por",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e4_imp_por:d0:q2",
+              "id": "e4_imp_por:d0:q5",
               "type": "qcm",
-              "prompt": "Choisis entre « por » et « para » (cause / lieu de passage) : « Paseamos ___ el parque ayer. »",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Choisis entre « por » et « para » (lieu de passage) : « Paseamos ___ el parque ayer. »",
               "opts": [
                 "por",
                 "para"
@@ -3730,12 +6065,13 @@
               "notionId": "es.4.por_para",
               "chapterId": "e4_imp_por",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e4_imp_por:d0:q3",
+              "id": "e4_imp_por:d0:q6",
               "type": "text",
-              "prompt": "Complète le comparatif d’égalité (adjectif) : « Madrid es ___ grande como Barcelona. »",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Complète le comparatif d’égalité devant un adjectif : « Madrid es ___ grande como Barcelona. »",
               "answer": [
                 "tan"
               ],
@@ -3744,25 +6080,724 @@
               "notionId": "es.4.comp_sup",
               "chapterId": "e4_imp_por",
               "subjectId": "es",
-              "points": 2
+              "points": 1
             },
             {
-              "id": "e4_imp_por:d0:q4",
+              "id": "e4_imp_por:d0:q7",
               "type": "qcm",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
               "prompt": "Quel est le comparatif irrégulier correct de « bueno » (meilleur que) ?",
               "opts": [
-                "mejor que",
                 "más bueno que",
+                "mejor que",
                 "mayor que",
                 "peor que"
               ],
-              "answer": 0,
+              "answer": 1,
               "explanation": "Comparatifs irréguliers : bueno → mejor (meilleur), malo → peor (pire), grande → mayor (plus âgé/grand).",
               "tier": 2,
               "notionId": "es.4.comp_sup",
               "chapterId": "e4_imp_por",
               "subjectId": "es",
-              "points": 2
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q8",
+              "type": "text",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Conjugue « vivir » à l’imparfait (pretérito imperfecto) avec « nosotros » : « Antes nosotros ___ en un pueblo cerca de León. »",
+              "answer": [
+                "vivíamos",
+                "viviamos"
+              ],
+              "explanation": "Imparfait des verbes en -er / -ir : -ía, -ías, -ía, « -íamos », -íais, -ían (toutes les personnes portent un accent sur le í !).",
+              "tier": 3,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q9",
+              "type": "tf",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "En espagnol, il n’existe que trois verbes irréguliers à l’imparfait de l’indicatif : ser (era), ir (iba) et ver (veía).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai ! L’imparfait espagnol est extrêmement régulier : seuls « ser », « ir » et « ver » sont irréguliers.",
+              "tier": 2,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e4_imp_por:d0:q10",
+              "type": "tf",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Pour exprimer la gratitude (« Merci pour ton aide »), on écrit « Gracias para tu ayuda ».",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! La cause / raison demande toujours « por » : « Gracias por tu ayuda ».",
+              "tier": 3,
+              "notionId": "es.4.por_para",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e4_imp_por:d0:q11",
+              "type": "match",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Associe chaque phrase à la préposition exacte et à sa valeur.",
+              "items": [
+                [
+                  "Este regalo es ___ ti.",
+                  "para (destinataire)"
+                ],
+                [
+                  "El proyecto es ___ el viernes.",
+                  "para (date limite)"
+                ],
+                [
+                  "Hablamos ___ teléfono.",
+                  "por (moyen de communication)"
+                ],
+                [
+                  "Cancelaron el partido ___ la lluvia.",
+                  "por (cause)"
+                ]
+              ],
+              "choices": [
+                "para (destinataire)",
+                "para (date limite)",
+                "por (moyen de communication)",
+                "por (cause)"
+              ],
+              "answer": [
+                "para (destinataire)",
+                "para (date limite)",
+                "por (moyen de communication)",
+                "por (cause)"
+              ],
+              "explanation": "Boussole por / para : para = destinataire, but, échéance ; por = cause, moyen, lieu de passage, moment de la journée.",
+              "tier": 3,
+              "notionId": "es.4.por_para",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q12",
+              "type": "order",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Reconstruis cette phrase combinant décor à l’imparfait et événement soudain au prétérit.",
+              "items": [
+                "Mientras yo leía",
+                "en el jardín,",
+                "sonó el teléfono",
+                "de repente."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "« Mientras » + imparfait (action en cours en arrière-plan), puis prétérit (« sonó ») pour l’irruption soudaine.",
+              "tier": 3,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q13",
+              "type": "multi",
+              "section": "Partie 2 — Imparfait / Prétérit, Por / Para & Comparatifs",
+              "prompt": "Coche TOUTES les phrases parfaitement exactes (comparatifs et superlatifs).",
+              "opts": [
+                "Mi hermana tiene tantos libros como yo.",
+                "Este museo es el más interesante de la ciudad.",
+                "El invierno aquí es tan frío que en Canadá.",
+                "Tu nota de español es mejor que el trimestre pasado."
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Dans la 3e phrase, le comparatif d’égalité utilise « como », jamais « que » (*tan frío que → tan frío como).",
+              "tier": 4,
+              "notionId": "es.4.comp_sup",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d0:q14",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous (Cloze)",
+              "prompt": "Complète ce récit d’enfance en choisissant les 6 formes exactes de la banque.",
+              "text": "Cuando tenía diez años, mi familia {{1}} en una casa pequeña cerca del mar. La playa era {{2}} tranquila como un lago {{3}} la mañana. Todos los domingos yo {{4}} con mis primos al puerto {{5}} ver los barcos de pesca. Un día, mientras mirábamos las olas, un delfín {{6}} justo delante de nosotros.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "vivía",
+                    "vivia"
+                  ],
+                  "entry": "vivir (imparfait, décor)",
+                  "explanation": "Situation durable dans le passé → imparfait : vivía."
+                },
+                "2": {
+                  "answer": [
+                    "tan"
+                  ],
+                  "entry": "aussi (+ adjectif)",
+                  "explanation": "Égalité devant un adjectif : « tan tranquila como »."
+                },
+                "3": {
+                  "answer": [
+                    "por"
+                  ],
+                  "entry": "moment de la journée",
+                  "explanation": "Moment de la journée : « por la mañana »."
+                },
+                "4": {
+                  "answer": [
+                    "iba"
+                  ],
+                  "entry": "ir (imparfait irrégulier, yo)",
+                  "explanation": "Habitude passée (« Todos los domingos ») → imparfait irrégulier : iba."
+                },
+                "5": {
+                  "answer": [
+                    "para"
+                  ],
+                  "entry": "but (afin de)",
+                  "explanation": "But devant infinitif : « para ver »."
+                },
+                "6": {
+                  "answer": [
+                    "saltó",
+                    "salto"
+                  ],
+                  "entry": "saltar (prétérit ponctuel)",
+                  "explanation": "Action soudaine interrompant le décor → prétérit : saltó."
+                }
+              },
+              "wordBank": [
+                "para",
+                "saltó",
+                "vivía",
+                "por",
+                "iba",
+                "tan"
+              ],
+              "answer": null,
+              "explanation": "Réponses : vivía (1), tan (2), por (3), iba (4), para (5), saltó (6).",
+              "tier": 3,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e4_imp_por:d0:q15",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite (Expresión escrita)",
+              "prompt": "Raconte en espagnol (60 à 110 mots) un souvenir d’enfance marquant (en vacances ou à l’école). Compare ce lieu avec aujourd’hui (au moins deux comparatifs/superlatifs), alterne l’imparfait (décor/habitudes) et le pretérito indefinido (fait précis), et emploie au moins une fois « por » et une fois « para ».",
+              "answer": "Cuando era pequeño, pasaba todos los veranos en casa de mi abuela en el campo. Su jardín era más grande que nuestro patio actual y parecía tan mágico como un bosque. Por la mañana, yo iba en bicicleta con mi abuelo para comprar pan fresco en la panadería del pueblo. Un día de julio, mientras caminábamos por un sendero estrecho, encontramos un pequeño erizo herido. Lo llevamos con cuidado a un centro de animales para curarlo. ¡Para mí fue el mejor recuerdo de mi infancia!",
+              "model": "Cuando era pequeño, pasaba todos los veranos en casa de mi abuela en el campo. Su jardín era más grande que nuestro patio actual y parecía tan mágico como un bosque. Por la mañana, yo iba en bicicleta con mi abuelo para comprar pan fresco en la panadería del pueblo. Un día de julio, mientras caminábamos por un sendero estrecho, encontramos un pequeño erizo herido. Lo llevamos con cuidado a un centro de animales para curarlo. ¡Para mí fue el mejor recuerdo de mi infancia!",
+              "explanation": "",
+              "analysis": [
+                "Alternance imparfait (« era », « pasaba », « parecía », « iba », « caminábamos ») et prétérit (« encontramos », « llevamos », « fue ») parfaitement articulée.",
+                "Comparatifs variés : supériorité (« más grande que »), égalité (« tan mágico como »), superlatif irrégulier (« el mejor recuerdo »).",
+                "Emplois exacts de « por » (moment « Por la mañana », passage « por un sendero ») et « para » (but « para comprar », « para curarlo », opinion « Para mí »)."
+              ],
+              "errors": [
+                "Ne pas confondre « tan + adjectif + como » et « más + adjectif + que ».",
+                "Éviter d’employer l’imparfait pour l’événement ponctuel déclenché par « Un día... »."
+              ],
+              "rubric": [
+                {
+                  "label": "Souvenir structuré et respect du volume (60–110 mots)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: partiel; 1: décor, fait précis et conclusion clairs."
+                },
+                {
+                  "label": "Alternance imperfecto / pretérito indefinido",
+                  "max": 1,
+                  "detail": "0: temps confondus; 0.5: 1-2 erreurs; 1: opposition décor/événement maîtrisée."
+                },
+                {
+                  "label": "Distinction por / para",
+                  "max": 1,
+                  "detail": "0: absente ou fausse; 0.5: 1 seul juste; 1: por et para employés à bon escient."
+                },
+                {
+                  "label": "Comparatifs/superlatifs et correction orthographique",
+                  "max": 1,
+                  "detail": "0: erreurs majeures; 0.5: basique; 1: comparaisons exactes et accents soignés."
+                }
+              ],
+              "minWords": 60,
+              "maxWords": 110,
+              "tier": 4,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 4
+            }
+          ]
+        },
+        {
+          "id": "e4_imp_por:dst1",
+          "chapterId": "e4_imp_por",
+          "subjectId": "es",
+          "title": "Contrôle bilan transversal 4e — Espagnol LV2 A1+/A2 (Présent, Passés, Projets & Culture)",
+          "desc": "Grand contrôle bilan transversal 4e réunissant présent, ser/estar/gustar, passés (indefinido/imperfecto), obligation/impératif/futur proche, por/para, comparatifs et rédaction (50 min).",
+          "minutes": 50,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "e4_imp_por:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio — Intercambio escolar en Madrid)",
+              "prompt": "Écoute le message de Javier à propos de l’échange scolaire entre Toulouse et Madrid. Quel temps faisait-il hier pendant la visite du parc du Retiro ?",
+              "audio": {
+                "text": "¡Hola a todos desde Madrid! Me llamo Javier y estoy muy contento con el intercambio escolar. Madrid es una capital enorme que está en el centro de España, y aquí hay museos tan famosos como el Prado. A nuestros amigos franceses les encantan los churros y pasear por el barrio antiguo. Ayer fuimos al parque del Retiro: hacía mucho sol y remamos en las barcas del estanque. Mañana vamos a ir en tren a Segovia para ver el acueducto romano. ¡No olvidéis la cámara y venid puntuales a las ocho: tenemos que salir temprano!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Il pleuvait très fort toute la journée",
+                "Il faisait beaucoup de soleil (« hacía mucho sol »)",
+                "Il neigeait sur le parc",
+                "Il y avait un épais brouillard"
+              ],
+              "answer": 1,
+              "explanation": "Javier décrit le décor météorologique à l’imparfait : « hacía mucho sol y remamos en las barcas del estanque ».",
+              "tier": 2,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q1",
+              "type": "qcm",
+              "section": "Partie 1 — Compréhension orale (Audio — Intercambio escolar en Madrid)",
+              "prompt": "Pourquoi le groupe va-t-il à Ségovie (« Segovia ») demain en train ?",
+              "audio": {
+                "text": "¡Hola a todos desde Madrid! Me llamo Javier y estoy muy contento con el intercambio escolar. Madrid es una capital enorme que está en el centro de España, y aquí hay museos tan famosos como el Prado. A nuestros amigos franceses les encantan los churros y pasear por el barrio antiguo. Ayer fuimos al parque del Retiro: hacía mucho sol y remamos en las barcas del estanque. Mañana vamos a ir en tren a Segovia para ver el acueducto romano. ¡No olvidéis la cámara y venid puntuales a las ocho: tenemos que salir temprano!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Pour manger des churros sur la plage",
+                "Pour voir l’aqueduc romain",
+                "Pour assister à un match de football",
+                "Pour visiter un collège partenaire"
+              ],
+              "answer": 1,
+              "explanation": "Futur proche + « para » (but) : « Mañana vamos a ir en tren a Segovia para ver el acueducto romano ».",
+              "tier": 2,
+              "notionId": "es.4.por_para",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q2",
+              "type": "tf",
+              "section": "Partie 1 — Compréhension orale (Audio — Intercambio escolar en Madrid)",
+              "prompt": "D’après l’enregistrement, les élèves doivent être ponctuels à 8 h car ils doivent partir tôt.",
+              "audio": {
+                "text": "¡Hola a todos desde Madrid! Me llamo Javier y estoy muy contento con el intercambio escolar. Madrid es una capital enorme que está en el centro de España, y aquí hay museos tan famosos como el Prado. A nuestros amigos franceses les encantan los churros y pasear por el barrio antiguo. Ayer fuimos al parque del Retiro: hacía mucho sol y remamos en las barcas del estanque. Mañana vamos a ir en tren a Segovia para ver el acueducto romano. ¡No olvidéis la cámara y venid puntuales a las ocho: tenemos que salir temprano!",
+                "lang": "es",
+                "locale": "es-ES"
+              },
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : « venid puntuales a las ocho: tenemos que salir temprano ».",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q3",
+              "type": "qcm",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Repères culturels du monde hispanophone : quelle est la capitale de l’Argentine, l’un des grands pays du Cône Sud illustrés sur la carte ci-dessus ?",
+              "fig": {
+                "$fig": "MAP_CULTURE",
+                "args": [
+                  {
+                    "lang": "es",
+                    "cap": "Repères culturels du monde hispanophone"
+                  }
+                ]
+              },
+              "opts": [
+                "Lima",
+                "Buenos Aires",
+                "Bogotá",
+                "La Habana"
+              ],
+              "answer": 1,
+              "explanation": "Buenos Aires est la capitale de l’Argentine (Cône Sud). Lima est la capitale du Pérou, Bogotá celle de la Colombie et La Habana (La Havane) celle de Cuba.",
+              "tier": 2,
+              "notionId": "es.4.vocab_vac",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e4_imp_por:d1:q4",
+              "type": "qcm",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Présent (diphtongues) : « En clase de español, nosotros siempre ___ (entender) las canciones, pero yo ___ (querer) hablar más rápido. »",
+              "opts": [
+                "entiendemos / quero",
+                "entendemos / quiero",
+                "entendemos / quero",
+                "entiendemos / quiero"
+              ],
+              "answer": 1,
+              "explanation": "Pas de diphtongue à nosotros (« entendemos »), mais diphtongue e→ie à yo (« quiero »).",
+              "tier": 2,
+              "notionId": "es.4.pres_dipt_irr",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q5",
+              "type": "qcm",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Ser / Estar / Hay : « Toledo ___ muy cerca de Madrid y en su casco antiguo ___ muchos monumentos históricos. »",
+              "opts": [
+                "es / están",
+                "está / hay",
+                "hay / está",
+                "está / son"
+              ],
+              "answer": 1,
+              "explanation": "Localisation d’une ville → « está » ; existence devant un indéfini (« muchos monumentos ») → « hay ».",
+              "tier": 2,
+              "notionId": "es.4.ser_estar_hay",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q6",
+              "type": "text",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Accorde le verbe affectif « encantar » : « A mis padres les ___ las ciudades históricas de Andalucía. »",
+              "answer": [
+                "encantan"
+              ],
+              "explanation": "Sujet inversé au pluriel (« las ciudades históricas ») → « encantan ».",
+              "tier": 2,
+              "notionId": "es.4.gustar_doler",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q7",
+              "type": "qcm",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Alternance des passés : « Mientras nosotros ___ (cenar) en la plaza, un grupo de músicos ___ (empezar) a tocar la guitarra. »",
+              "opts": [
+                "cenamos / empezaba",
+                "cenábamos / empezó",
+                "cenábamos / empezaba",
+                "cenamos / empezó"
+              ],
+              "answer": 1,
+              "explanation": "Action en cours en arrière-plan (« Mientras ») → imparfait (« cenábamos ») ; fait ponctuel qui survient → prétérit (« empezó »).",
+              "tier": 3,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q8",
+              "type": "qcm",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Observe la boussole por / para ci-dessus puis complète : « Compramos unos abanicos en Sevilla ___ nuestros abuelos, y volvimos ___ tren. »",
+              "fig": {
+                "$fig": "SYNTAX_LANG",
+                "args": [
+                  {
+                    "mode": "es_por_para",
+                    "quiz": true,
+                    "cap": "Choisir la bonne préposition en contexte (por / para / en)"
+                  }
+                ]
+              },
+              "opts": [
+                "por / para",
+                "para / por",
+                "para / en",
+                "por / por"
+              ],
+              "answer": 2,
+              "explanation": "Destinataire → « para nuestros abuelos » ; moyen de transport → « en tren » (attention : « en coche / en tren / en avión », tandis que « por » sert pour « por correo / por teléfono » !).",
+              "tier": 4,
+              "notionId": "es.4.por_para",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q9",
+              "type": "text",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Impératif irrégulier (tú) de « salir » : « ¡___ (salir) pronto de casa para no perder el autobús! »",
+              "answer": [
+                "sal"
+              ],
+              "explanation": "Impératif irrégulier (tú) de « salir » → « sal ».",
+              "tier": 3,
+              "notionId": "es.4.imp_tu",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q10",
+              "type": "tf",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Pour exprimer un projet proche avec « tú », on écrit « Vas a descubrir una ciudad fascinante ».",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai ! Futur proche = « ir » au présent (vas) + « a » + infinitif (descubrir).",
+              "tier": 2,
+              "notionId": "es.4.obl_fut",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 0.5
+            },
+            {
+              "id": "e4_imp_por:d1:q11",
+              "type": "match",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Associe chaque temps ou structure espagnole à son exemple exact.",
+              "items": [
+                [
+                  "Pretérito indefinido irrégulier",
+                  "Ayer tuve un examen fácil."
+                ],
+                [
+                  "Pretérito imperfecto",
+                  "De niño veía dibujos animados."
+                ],
+                [
+                  "Obligation impersonnelle",
+                  "Hay que cuidar el planeta."
+                ],
+                [
+                  "Comparatif d’égalité (nom)",
+                  "Tengo tantos amigos como tú."
+                ]
+              ],
+              "choices": [
+                "Ayer tuve un examen fácil.",
+                "De niño veía dibujos animados.",
+                "Hay que cuidar el planeta.",
+                "Tengo tantos amigos como tú."
+              ],
+              "answer": [
+                "Ayer tuve un examen fácil.",
+                "De niño veía dibujos animados.",
+                "Hay que cuidar el planeta.",
+                "Tengo tantos amigos como tú."
+              ],
+              "explanation": "Synthèse des grands piliers grammaticaux d’espagnol LV2 en 4e.",
+              "tier": 3,
+              "notionId": "es.4.comp_sup",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q12",
+              "type": "order",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Reconstruis cette phrase qui combine obligation personnelle et écologie.",
+              "items": [
+                "Todos nosotros",
+                "tenemos que",
+                "reducir el consumo",
+                "de plástico en la escuela."
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Sujet + « tener que » conjugué (« tenemos que ») + infinitif (« reducir ») + complément.",
+              "tier": 2,
+              "notionId": "es.4.vocab_env",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q13",
+              "type": "multi",
+              "section": "Partie 2 — Bilan transversal Langue & Culture 4e",
+              "prompt": "Sélectionne TOUTES les phrases parfaitement exactes en espagnol.",
+              "opts": [
+                "Barcelona es tan dinámica como Madrid.",
+                "El año pasado nosotros hicimos un viaje a Córdoba.",
+                "Me duelen la cabeza después de estudiar.",
+                "Estudio mucho para sacar una buena nota."
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "« la cabeza » est singulier → « Me duele la cabeza » (et non *duelen). Les trois autres phrases sont exactes.",
+              "tier": 4,
+              "notionId": "es.4.pret_irr",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 1
+            },
+            {
+              "id": "e4_imp_por:d1:q14",
+              "type": "cloze",
+              "section": "Partie 3 — Texte à trous transversal (Cloze)",
+              "prompt": "Complète ce bilan de fin d’année en espagnol 4e avec les 6 mots exacts de la banque.",
+              "text": "Este año en clase de español hemos aprendido muchísimo. Antes yo no {{1}} hablar en pasado, pero en marzo nuestra clase {{2}} un proyecto sobre México {{3}} conocer su cultura. Me {{4}} las tradiciones y los paisajes de América Latina, que son {{5}} impresionantes como los de España. El verano próximo {{6}} practicar español durante nuestras vacaciones en Andalucía.",
+              "gaps": {
+                "1": {
+                  "answer": [
+                    "sabía",
+                    "sabia"
+                  ],
+                  "entry": "saber (imparfait, yo)",
+                  "explanation": "État passé (« Antes ») → imparfait : sabía."
+                },
+                "2": {
+                  "answer": [
+                    "hizo"
+                  ],
+                  "entry": "hacer (prétérit, 3e sg.)",
+                  "explanation": "Fait daté (« en marzo ») → prétérit irrégulier : hizo."
+                },
+                "3": {
+                  "answer": [
+                    "para"
+                  ],
+                  "entry": "but (afin de)",
+                  "explanation": "But devant infinitif : « para conocer »."
+                },
+                "4": {
+                  "answer": [
+                    "encantan"
+                  ],
+                  "entry": "encantar (+ pluriel)",
+                  "explanation": "Sujet pluriel (« las tradiciones y los paisajes ») → encantan."
+                },
+                "5": {
+                  "answer": [
+                    "tan"
+                  ],
+                  "entry": "aussi (+ adjectif)",
+                  "explanation": "Comparatif d’égalité : « tan impresionantes como »."
+                },
+                "6": {
+                  "answer": [
+                    "voy a"
+                  ],
+                  "entry": "futur proche (yo)",
+                  "explanation": "Projet futur (« El verano próximo ») → « voy a + infinitif »."
+                }
+              },
+              "wordBank": [
+                "para",
+                "voy a",
+                "encantan",
+                "hizo",
+                "tan",
+                "sabía"
+              ],
+              "answer": null,
+              "explanation": "Réponses : sabía (1), hizo (2), para (3), encantan (4), tan (5), voy a (6).",
+              "tier": 4,
+              "notionId": "es.4.indef_imp",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 3
+            },
+            {
+              "id": "e4_imp_por:d1:q15",
+              "type": "essay",
+              "section": "Partie 4 — Expression écrite transversale (Expresión escrita)",
+              "prompt": "Rédige une lettre ou un article de blog en espagnol (70 à 120 mots) pour un correspondant hispanophone : présente ce que tu aimes (gustar/encantar), raconte un souvenir passé en alternant imparfait et pretérito indefinido, fais une comparaison (más... que / tan... como / mejor) avec por ou para, et présente tes projets de vacances au futur proche (ir a + infinitif) avec une recommandation à l’impératif ou avec hay que.",
+              "answer": "¡Hola Diego! Te escribo para contarte mis últimos recuerdos y mis planes de verano. A mí me encantan los viajes culturales y la naturaleza. El verano pasado fui a Santander con mi familia: la costa era tan verde como los paisajes de Bretaña, pero el clima fue más soleado. Mientras paseábamos por la playa, vimos un barco antiguo entrando en el puerto. Para mí fue el mejor día del viaje. El próximo mes voy a viajar a Barcelona con mi colegio para descubrir las obras de Gaudí. Hay que preparar bien la maleta: ¡ven a visitarme en Francia pronto!",
+              "model": "¡Hola Diego! Te escribo para contarte mis últimos recuerdos y mis planes de verano. A mí me encantan los viajes culturales y la naturaleza. El verano pasado fui a Santander con mi familia: la costa era tan verde como los paisajes de Bretaña, pero el clima fue más soleado. Mientras paseábamos por la playa, vimos un barco antiguo entrando en el puerto. Para mí fue el mejor día del viaje. El próximo mes voy a viajar a Barcelona con mi colegio para descubrir las obras de Gaudí. Hay que preparar bien la maleta: ¡ven a visitarme en Francia pronto!",
+              "explanation": "",
+              "analysis": [
+                "Synthèse complète du niveau A1+/A2 de 4e : tournure affective (« me encantan los viajes »), alternance imparfait/prétérit (« era », « paseábamos » vs « fui », « fue », « vimos »), comparatifs et superlatif (« tan verde como », « más soleado », « el mejor día »), por et para (« por la playa », « para contarte », « Para mí », « para descubrir »), futur proche (« voy a viajar »), obligation (« Hay que preparar ») et impératif irrégulier (« ¡ven! »).",
+                "Références culturelles concrètes (Santander, Barcelona, Gaudí) et ponctuation espagnole irréprochable."
+              ],
+              "errors": [
+                "Ne pas mélanger « por » (passage : por la playa) et « para » (but : para descubrir).",
+                "Ne pas oublier l’accord au pluriel de « me encantan » devant « los viajes »."
+              ],
+              "rubric": [
+                {
+                  "label": "Richesse du message et respect des consignes (70–120 mots)",
+                  "max": 1,
+                  "detail": "0: hors sujet; 0.5: partiel; 1: goûts, passé, comparaison, projets et conseil réunis."
+                },
+                {
+                  "label": "Maîtrise des passés (imperfecto + indefinido)",
+                  "max": 1,
+                  "detail": "0: temps erronés; 0.5: 1-2 erreurs; 1: alternance et irréguliers exacts."
+                },
+                {
+                  "label": "Maîtrise des autres outils 4e (gustar, por/para, comparatifs, futur proche/impératif)",
+                  "max": 1,
+                  "detail": "0: <2 outils justes; 0.5: 2-3 outils; 1: 4+ outils maîtrisés."
+                },
+                {
+                  "label": "Orthographe, accents, ponctuation (¡/¿) et fluidité",
+                  "max": 1,
+                  "detail": "0: difficile à lire; 0.5: compréhensible; 1: naturel et soigné."
+                }
+              ],
+              "minWords": 70,
+              "maxWords": 120,
+              "tier": 4,
+              "notionId": "es.4.comp_sup",
+              "chapterId": "e4_imp_por",
+              "subjectId": "es",
+              "points": 4
             }
           ]
         }

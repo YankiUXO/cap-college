@@ -2,6 +2,9 @@ import 'fake-indexeddb/auto';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, beforeEach } from 'vitest';
 import { buildSocraticPrompt, askOptionalAi, createDefaultAiConfig } from '../../src/core/ai-connector';
+import { normalizeQuestion, prepareQuestion } from '../../src/core/grading';
+import { getDstFormat } from '../../src/core/types';
+import type { ControleBlancResult, DstExam } from '../../src/core/types';
 import {
   DB_NAME,
   DB_VERSION,
@@ -12,8 +15,10 @@ import {
   saveDatabase,
   resetMemoryFallback,
   dbToSyncPayload,
+  normalizeControleBlancResults,
   normalizeLangSRS,
   normalizeLangStats,
+  normalizeStudyPace,
   hashPin,
   verifyPin,
 } from '../../src/storage/db';
@@ -614,5 +619,423 @@ describe('M2 — IndexedDB, Sync JSON/QR, Legacy V5–V10 & Pack Import, AI Conn
       ko: 2,
       lastReview: '2026-12-07',
     });
+  });
+
+  it('normalizes controleBlancResults safely (prototype pollution, malformed items, invalid dates, NaN/Infinity/Symbol/over-total clamping, deterministic dedup & sort)', () => {
+    expect(normalizeControleBlancResults(null)).toEqual([]);
+    expect(normalizeControleBlancResults(undefined)).toEqual([]);
+    expect(normalizeControleBlancResults('bad')).toEqual([]);
+    expect(normalizeControleBlancResults({ id: 'x' })).toEqual([]);
+
+    const rawMixed: unknown[] = [
+      null,
+      42,
+      [],
+      // Forbidden prototype keys must be dropped
+      { id: '__proto__', dstId: 'dst1', score20: 15, earned: 15, total: 20, updatedAt: 1000 },
+      { id: 'constructor', dstId: 'dst1', score20: 15, earned: 15, total: 20, updatedAt: 1000 },
+      { id: 'prototype', dstId: 'dst1', score20: 15, earned: 15, total: 20, updatedAt: 1000 },
+      { id: 'cb_bad_dst', dstId: '__proto__', score20: 15, earned: 15, total: 20, updatedAt: 1000 },
+      // Missing / empty id or dstId must be dropped
+      { id: '   ', dstId: 'dst1', score20: 10, earned: 10, total: 20, updatedAt: 1000 },
+      { id: 'cb_no_dst', dstId: '', score20: 10, earned: 10, total: 20, updatedAt: 1000 },
+      { id: Symbol('id'), dstId: 'dst1', score20: 10, earned: 10, total: 20, updatedAt: 1000 },
+      // Valid record with numeric clamping, -0 normalization, invalid date & non-string fields
+      {
+        id: '  cb_clamp  ',
+        dstId: '  m_pyth:dst0  ',
+        chapterId: Symbol('ch'),
+        subjectId: ['maths'],
+        title: '  Pythagore  ',
+        date: '2026-02-30',
+        score20: 27.86,
+        earned: 99,
+        total: 20,
+        updatedAt: 3000.9,
+      },
+      // NaN / Infinity / Symbol / negative values default safely to 0 without throwing
+      {
+        id: 'cb_nan',
+        dstId: 'f_conj:dst0',
+        chapterId: 'f_conj',
+        subjectId: 'fr',
+        title: 'Conjugaison',
+        date: '2024-02-29',
+        score20: Number.NaN,
+        earned: -0,
+        total: Number.POSITIVE_INFINITY,
+        updatedAt: Symbol('ts'),
+      },
+      // Duplicate id: lower updatedAt should lose
+      {
+        id: 'cb_dup',
+        dstId: 'p_tens:dst0',
+        chapterId: 'p_tens',
+        subjectId: 'phys',
+        title: 'Ancien',
+        date: '2026-12-01',
+        score20: 19,
+        earned: 19,
+        total: 20,
+        updatedAt: 1000,
+      },
+      {
+        id: 'cb_dup',
+        dstId: 'p_tens:dst0',
+        chapterId: 'p_tens',
+        subjectId: 'phys',
+        title: 'Récent',
+        date: '2026-12-05',
+        score20: 14.26,
+        earned: 14.25,
+        total: 20,
+        updatedAt: 2000,
+      },
+      // Equal updatedAt tie-break: higher score20 wins deterministically
+      {
+        id: 'cb_tie',
+        dstId: 's_geo:dst0',
+        chapterId: 's_geo',
+        subjectId: 'svt',
+        title: 'Tie A',
+        date: '2026-12-06',
+        score20: 12.5,
+        earned: 12.5,
+        total: 20,
+        updatedAt: 2500,
+      },
+      {
+        id: 'cb_tie',
+        dstId: 's_geo:dst0',
+        chapterId: 's_geo',
+        subjectId: 'svt',
+        title: 'Tie B',
+        date: '2026-12-06',
+        score20: 16.0,
+        earned: 16,
+        total: 20,
+        updatedAt: 2500,
+      },
+    ];
+
+    const normalized = normalizeControleBlancResults(rawMixed);
+    expect(normalized.map((r) => r.id)).toEqual(['cb_nan', 'cb_dup', 'cb_tie', 'cb_clamp']);
+    expect(normalized[0]).toEqual({
+      id: 'cb_nan',
+      dstId: 'f_conj:dst0',
+      chapterId: 'f_conj',
+      subjectId: 'fr',
+      title: 'Conjugaison',
+      date: '2024-02-29',
+      score20: 0,
+      earned: 0,
+      total: 0,
+      updatedAt: 0,
+    });
+    expect(Object.is(normalized[0]?.earned, -0)).toBe(false);
+    expect(normalized[1]).toEqual({
+      id: 'cb_dup',
+      dstId: 'p_tens:dst0',
+      chapterId: 'p_tens',
+      subjectId: 'phys',
+      title: 'Récent',
+      date: '2026-12-05',
+      score20: 14.3,
+      earned: 14.25,
+      total: 20,
+      updatedAt: 2000,
+    });
+    expect(normalized[2]?.score20).toBe(16);
+    expect(normalized[2]?.title).toBe('Tie B');
+    expect(normalized[3]).toEqual({
+      id: 'cb_clamp',
+      dstId: 'm_pyth:dst0',
+      chapterId: '',
+      subjectId: '',
+      title: 'Pythagore',
+      date: '',
+      score20: 20,
+      earned: 20,
+      total: 20,
+      updatedAt: 3000,
+    });
+    expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+  });
+
+  it('persists and sanitizes controleBlancResults and studyPace in IndexedDB while keeping DB_VERSION = 1', async () => {
+    expect(DB_VERSION).toBe(1);
+    const db = createEmptyDatabase(1000);
+    expect(db.settings.studyPace).toBe('standard');
+
+    db.settings.studyPace = 'fast';
+    db.controleBlancResults.push(
+      {
+        id: 'cb_1',
+        dstId: 'm_pyth:dst0',
+        chapterId: 'm_pyth',
+        subjectId: 'maths',
+        title: 'DST Pythagore',
+        date: '2026-12-07',
+        score20: 16.5,
+        earned: 16.5,
+        total: 20,
+        updatedAt: 1500,
+      },
+      {
+        id: '__proto__',
+        dstId: 'bad',
+        chapterId: 'bad',
+        subjectId: 'maths',
+        title: 'Malicious',
+        date: '2026-12-07',
+        score20: 20,
+        earned: 20,
+        total: 20,
+        updatedAt: 9999,
+      },
+    );
+
+    await saveDatabase(db);
+    resetMemoryFallback();
+    const reloaded = await loadDatabase();
+    expect(reloaded.settings.studyPace).toBe('fast');
+    expect(reloaded.controleBlancResults).toHaveLength(1);
+    expect(reloaded.controleBlancResults[0]?.id).toBe('cb_1');
+
+    // Corrupt meta.controleBlancResults and settings.studyPace directly in IDB -> loadDatabase sanitizes cleanly
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onsuccess = () => {
+        const idb = req.result;
+        const tx = idb.transaction(['meta', 'settings'], 'readwrite');
+        tx.objectStore('meta').put({
+          key: 'controleBlancResults',
+          value: [
+            {
+              id: 'cb_corrupt',
+              dstId: 'm_rel:dst0',
+              chapterId: 'm_rel',
+              subjectId: 'maths',
+              title: 'Relatifs',
+              date: '2026-99-99',
+              score20: 99,
+              earned: 50,
+              total: 20,
+              updatedAt: 2200,
+            },
+            { id: '', dstId: 'x' },
+          ],
+        });
+        tx.objectStore('settings').put({
+          key: 'userSettings',
+          value: { ...reloaded.settings, studyPace: 'turbo' },
+        });
+        tx.oncomplete = () => {
+          idb.close();
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error);
+      };
+      req.onerror = () => reject(req.error);
+    });
+
+    resetMemoryFallback();
+    const sanitized = await loadDatabase();
+    expect(sanitized.settings.studyPace).toBe('standard');
+    expect(sanitized.controleBlancResults).toEqual([
+      {
+        id: 'cb_corrupt',
+        dstId: 'm_rel:dst0',
+        chapterId: 'm_rel',
+        subjectId: 'maths',
+        title: 'Relatifs',
+        date: '',
+        score20: 20,
+        earned: 20,
+        total: 20,
+        updatedAt: 2200,
+      },
+    ]);
+  });
+
+  it('syncs controleBlancResults and studyPace across devices (CAP4E1/JSON round-trip, legacy compatibility, commutativity, idempotence, 3-device associativity)', () => {
+    const mkResult = (overrides: Partial<ControleBlancResult>): ControleBlancResult => ({
+      id: 'cb_shared',
+      dstId: 'm_pyth:dst0',
+      chapterId: 'm_pyth',
+      subjectId: 'maths',
+      title: 'DST Pythagore',
+      date: '2026-12-06',
+      score20: 14,
+      earned: 14,
+      total: 20,
+      updatedAt: 2000,
+      ...overrides,
+    });
+
+    const dbA = createEmptyDatabase(1000);
+    dbA.deviceId = 'dev_A';
+    dbA.settings.studyPace = 'fast';
+    dbA.settings.updatedAt = 2000;
+    dbA.controleBlancResults = [
+      mkResult({ id: 'cb_a_only', dstId: 'f_conj:dst0', subjectId: 'fr', score20: 15.5, earned: 15.5, updatedAt: 1500 }),
+      mkResult({ id: 'cb_shared', score20: 12, earned: 12, updatedAt: 2000 }),
+      mkResult({ id: 'cb_tie', score20: 13.5, earned: 13.5, updatedAt: 3000 }),
+    ];
+
+    const dbB = createEmptyDatabase(1000);
+    dbB.deviceId = 'dev_B';
+    dbB.settings.studyPace = 'standard';
+    dbB.settings.updatedAt = 1500;
+    dbB.controleBlancResults = [
+      mkResult({ id: 'cb_b_only', dstId: 'p_tens:dst0', subjectId: 'phys', score20: 17, earned: 17, updatedAt: 1800 }),
+      mkResult({ id: 'cb_shared', score20: 18, earned: 18, updatedAt: 2500 }),
+      mkResult({ id: 'cb_tie', score20: 16.5, earned: 16.5, updatedAt: 3000 }),
+    ];
+
+    const dbC = createEmptyDatabase(1000);
+    dbC.deviceId = 'dev_C';
+    dbC.settings.studyPace = 'standard';
+    dbC.settings.updatedAt = 2600;
+    dbC.controleBlancResults = [
+      mkResult({ id: 'cb_c_only', dstId: 's_geo:dst0', subjectId: 'svt', score20: 19, earned: 19, updatedAt: 2700 }),
+      mkResult({ id: 'cb_tie', score20: 16.5, earned: 17, updatedAt: 3000 }),
+    ];
+
+    const pA = dbToSyncPayload(dbA, 3000);
+    const pB = dbToSyncPayload(dbB, 3000);
+    const pC = dbToSyncPayload(dbC, 3000);
+
+    // CAP4E1 and JSON round-trip
+    const decodedCode = decodeSyncCode(encodeSyncCode(pA));
+    expect(decodedCode.controleBlancResults).toEqual(pA.controleBlancResults);
+    expect(decodedCode.settings.studyPace).toBe('fast');
+    const decodedJson = validateSyncPayload(JSON.parse(JSON.stringify(pA)));
+    expect(decodedJson.controleBlancResults).toEqual(pA.controleBlancResults);
+    expect(decodedJson.settings.studyPace).toBe('fast');
+
+    // Legacy payload omitting controleBlancResults and studyPace
+    const legacyRaw = structuredClone(pB) as unknown as Record<string, unknown>;
+    delete legacyRaw['controleBlancResults'];
+    const legacySettings = { ...(legacyRaw['settings'] as Record<string, unknown>) };
+    delete legacySettings['studyPace'];
+    legacyRaw['settings'] = legacySettings;
+
+    const validatedLegacy = validateSyncPayload(legacyRaw);
+    expect(validatedLegacy.controleBlancResults).toBeUndefined();
+    expect(validatedLegacy.settings.studyPace).toBe('standard');
+
+    // Legacy + legacy stays undefined; legacy + modern preserves modern
+    expect(mergeSyncPayloads(validatedLegacy, validatedLegacy).controleBlancResults).toBeUndefined();
+    expect(mergeSyncPayloads(validatedLegacy, pA).controleBlancResults).toEqual(pA.controleBlancResults);
+    expect(mergeSyncPayloads(pA, validatedLegacy).controleBlancResults).toEqual(pA.controleBlancResults);
+
+    // Applying a legacy payload to a local DB preserves local controleBlancResults
+    const appliedLegacy = applySyncPayloadToDb(dbA, validatedLegacy);
+    expect(appliedLegacy.controleBlancResults).toEqual(normalizeControleBlancResults(dbA.controleBlancResults));
+
+    // Explicit invalid/undefined studyPace in incoming payload defaults safely to 'standard'
+    const badPacePayload = validateSyncPayload({
+      ...pB,
+      settings: { ...pB.settings, studyPace: 'invalid-pace' },
+    });
+    expect(badPacePayload.settings.studyPace).toBe('standard');
+    expect(normalizeStudyPace(undefined)).toBe('standard');
+    expect(normalizeStudyPace('fast')).toBe('fast');
+
+    // Commutativity & idempotence
+    const mergedAB = mergeSyncPayloads(pA, pB);
+    const mergedBA = mergeSyncPayloads(pB, pA);
+    const mergedAA = mergeSyncPayloads(pA, pA);
+    expect(mergedAB.controleBlancResults).toEqual(mergedBA.controleBlancResults);
+    expect(mergedAA.controleBlancResults).toEqual(pA.controleBlancResults);
+    expect(mergedAB.settings.studyPace).toBe('fast');
+    expect(mergedBA.settings.studyPace).toBe('fast');
+
+    // 3-device associativity (including equal-updatedAt ties & mixed legacy/modern)
+    const leftAssoc = mergeSyncPayloads(mergeSyncPayloads(pA, pB), pC);
+    const rightAssoc = mergeSyncPayloads(pA, mergeSyncPayloads(pB, pC));
+    const permuted = mergeSyncPayloads(mergeSyncPayloads(pC, pA), pB);
+    expect(leftAssoc.controleBlancResults).toEqual(rightAssoc.controleBlancResults);
+    expect(leftAssoc.controleBlancResults).toEqual(permuted.controleBlancResults);
+    expect(leftAssoc.controleBlancResults?.find((r) => r.id === 'cb_shared')?.score20).toBe(18);
+    expect(leftAssoc.controleBlancResults?.find((r) => r.id === 'cb_tie')?.earned).toBe(17);
+    expect(leftAssoc.settings.studyPace).toBe('standard'); // pC has newest updatedAt = 2600
+    expect(rightAssoc.settings.studyPace).toBe('standard');
+    expect(permuted.settings.studyPace).toBe('standard');
+
+    // Associativity with legacy payload mixed in
+    const legLeft = mergeSyncPayloads(mergeSyncPayloads(validatedLegacy, pA), pB);
+    const legRight = mergeSyncPayloads(validatedLegacy, mergeSyncPayloads(pA, pB));
+    expect(legLeft.controleBlancResults).toEqual(legRight.controleBlancResults);
+
+    // applySyncPayloadToDb applies merged results cleanly
+    const applied = applySyncPayloadToDb(dbA, pB);
+    expect(applied.controleBlancResults).toEqual(mergedAB.controleBlancResults);
+  });
+
+  it('classifies DstExam formats with getDstFormat and normalizes question hints/hint idempotently', () => {
+    const mkQuestions = (n: number): DstExam['questions'] =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `q_${i}`,
+        type: 'num',
+        prompt: `Q${i}`,
+        answer: i,
+        explanation: 'Exp',
+        tier: 2,
+        notionId: 'm.4.pyth_hyp',
+        chapterId: 'm_pyth',
+        subjectId: 'maths',
+      }));
+
+    // Boundary checks
+    expect(getDstFormat({ minutes: 25, questions: mkQuestions(13) })).toBe('court');
+    expect(getDstFormat({ minutes: 20, questions: mkQuestions(10) })).toBe('court');
+    expect(getDstFormat({ minutes: 26, questions: mkQuestions(13) })).toBe('bilan');
+    expect(getDstFormat({ minutes: 25, questions: mkQuestions(14) })).toBe('bilan');
+    expect(getDstFormat({ minutes: Number.NaN, questions: mkQuestions(10) })).toBe('bilan');
+    // Explicit override always wins
+    expect(getDstFormat({ format: 'court', minutes: 55, questions: mkQuestions(20) })).toBe('court');
+    expect(getDstFormat({ format: 'bilan', minutes: 15, questions: mkQuestions(10) })).toBe('bilan');
+
+    // normalizeQuestion hints/hint sanitization, deduplication, non-mutation & idempotence
+    const rawHints = ['  Commence par repérer l’hypoténuse.  ', '', '   ', 'Commence par repérer l’hypoténuse.', 'Écris AB² + AC² = BC².'];
+    const rawQ = {
+      id: 'q_hint_1',
+      type: 'num' as const,
+      prompt: 'Calcule BC.',
+      answer: 5,
+      explanation: '3² + 4² = 25 donc BC = 5.',
+      tier: 3 as const,
+      notionId: 'm.4.pyth_hyp',
+      hints: rawHints,
+      hint: '  Pense à prendre la racine carrée à la fin.  ',
+    };
+    const norm1 = normalizeQuestion(rawQ);
+    expect(norm1.hints).toEqual([
+      'Commence par repérer l’hypoténuse.',
+      'Écris AB² + AC² = BC².',
+      'Pense à prendre la racine carrée à la fin.',
+    ]);
+    // Input array untouched
+    expect(rawHints).toHaveLength(5);
+    // Strict idempotence
+    expect(normalizeQuestion(norm1)).toEqual(norm1);
+    // Propagates through prepareQuestion
+    const prep = prepareQuestion(rawQ, 'hint-seed');
+    expect(prep.hints).toEqual(norm1.hints);
+
+    // Blank / non-string hints produce undefined (no empty array key)
+    const blankNorm = normalizeQuestion({
+      id: 'q_hint_blank',
+      type: 'num',
+      prompt: 'Test',
+      answer: 1,
+      explanation: 'Exp',
+      hints: ['   ', '', null as unknown as string, 42 as unknown as string],
+      hint: '   ',
+    });
+    expect(blankNorm.hints).toBeUndefined();
+    expect('hints' in blankNorm).toBe(false);
   });
 });

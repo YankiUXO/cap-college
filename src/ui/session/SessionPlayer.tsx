@@ -6,6 +6,7 @@ import {
   parseNumericInput,
   prepareQuestion,
 } from '../../core/grading';
+import { stripHtml } from '../../core/sanitize';
 import { speakText, stopSpeech } from '../../core/speech';
 import type { ConfidenceLevel, SvgAstNode } from '../../core/types';
 import {
@@ -13,6 +14,7 @@ import {
   canSkipToDirectTest,
   requiresConfidenceCalibration,
 } from '../../engines/card-flow';
+import { resolveProgressiveHints } from '../../engines/progressive-hints';
 import type { AtomicSessionCard } from '../../engines/session-orchestrator';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
@@ -40,6 +42,18 @@ function scrollWindowToTop(): void {
       // jsdom or restricted environment
     }
   }
+}
+
+function normalizeFeedbackForDedup(html?: string): string {
+  if (!html) return '';
+  return normalizeText(stripHtml(html));
+}
+
+function pickNonEmptyFeedback(...candidates: Array<string | undefined>): string | undefined {
+  for (const c of candidates) {
+    if (c && stripHtml(c).trim().length > 0) return c;
+  }
+  return undefined;
 }
 
 export const SessionPlayer: React.FC = () => {
@@ -70,9 +84,34 @@ export const SessionPlayer: React.FC = () => {
     return prepareQuestion(card.question, `${cardKey}:${card.question.id}`);
   }, [cardKey, card?.question]);
 
+  const isDefiCard = Boolean(
+    card &&
+      (card.isChallenge ||
+        activeSession?.built.mode === 'challenge' ||
+        (card.question && card.question.tier >= 3)),
+  );
+
+  const questionHints = useMemo(() => {
+    if (!card?.question || !preparedQuestion) return [];
+    const ch = contentIndex.getChapter(card.chapterId);
+    const method = card.methodId ? contentIndex.getMethod(card.methodId) : undefined;
+    return resolveProgressiveHints(
+      {
+        ...card.question,
+        hints: preparedQuestion.hints ?? card.question.hints,
+      },
+      {
+        chapter: ch,
+        method,
+        ensureTwoLevels: isDefiCard,
+      },
+    );
+  }, [card, preparedQuestion, contentIndex, isDefiCard]);
+
   const [answer, setAnswer] = useState<unknown>(null);
   const [fadingInputs, setFadingInputs] = useState<Record<string, string>>({});
   const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>({});
+  const [questionHintLevel, setQuestionHintLevel] = useState<number>(0);
   const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
@@ -84,18 +123,24 @@ export const SessionPlayer: React.FC = () => {
   const [flashFlipped, setFlashFlipped] = useState(false);
 
   const cardStartRef = useRef<number>(Date.now());
+  const submittedCardKeyRef = useRef<string | null>(null);
+  const advancedCardKeyRef = useRef<string | null>(null);
+  const enterHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
 
   // Reset per-card interaction state whenever cardKey changes
   useEffect(() => {
     setAnswer(null);
     setFadingInputs({});
     setRevealedHints({});
+    setQuestionHintLevel(0);
     setConfidence(null);
     setFeedback(null);
     setPaperRevealed(false);
     setSelfChecks([false, false, false]);
     setFlashFlipped(false);
     cardStartRef.current = Date.now();
+    submittedCardKeyRef.current = null;
+    advancedCardKeyRef.current = null;
   }, [cardKey]);
 
   // Reset scroll to top and stop any playing audio on every card change AND recap transition
@@ -109,6 +154,17 @@ export const SessionPlayer: React.FC = () => {
   useEffect(() => {
     return () => {
       stopSpeech();
+    };
+  }, []);
+
+  // Register a single stable window keydown listener for the Enter shortcut (F07)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      enterHandlerRef.current(e);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
@@ -129,6 +185,9 @@ export const SessionPlayer: React.FC = () => {
       return m?.ifAsked || n?.label || id;
     });
   }, [activeSession, contentIndex]);
+
+  // Clear handler before early returns so loading/recap never hold a stale card callback
+  enterHandlerRef.current = () => {};
 
   if (!activeSession) {
     return (
@@ -250,7 +309,8 @@ export const SessionPlayer: React.FC = () => {
 
   // Submit handler for amorce / autonomy / fading
   const handleSubmit = () => {
-    if (feedback) return;
+    if (feedback || submittedCardKeyRef.current === cardKey) return;
+    submittedCardKeyRef.current = cardKey;
 
     // 1. Fading guided fill-in-the-blank card
     if (card.phase === 'fading' && card.fadingCard) {
@@ -341,12 +401,13 @@ export const SessionPlayer: React.FC = () => {
 
       let diagnosticMsg: string | undefined;
       if (!isCorrect) {
-        diagnosticMsg =
-          res.diagnostic ||
-          res.diagnosticDetail?.message ||
-          res.note ||
-          card.question.explanation ||
-          'Regarde bien la méthode ci-dessus pour repérer où le raisonnement a bifurqué.';
+        diagnosticMsg = pickNonEmptyFeedback(
+          res.diagnostic,
+          res.diagnosticDetail?.message,
+          res.note,
+          card.question.explanation,
+          'Regarde bien la méthode ci-dessus pour repérer où le raisonnement a bifurqué.',
+        );
       }
 
       const expectedDisplay =
@@ -358,14 +419,14 @@ export const SessionPlayer: React.FC = () => {
         card,
         correct: isCorrect,
         confidence: chosenConf,
+        skippedToTest: Boolean(card.isSkippedToTest),
         durationSec: elapsedSec(),
       });
 
       setFeedback({
         correct: isCorrect,
         explanation:
-          card.question.explanation ||
-          (isCorrect ? 'Bonne réponse !' : 'Voici le point clé à retenir.'),
+          pickNonEmptyFeedback(card.question.explanation) ?? (isCorrect ? 'Bonne réponse !' : ''),
         diagnostic: diagnosticMsg,
         expectedDisplay,
         expectedInlineFigs: card.question.inlineFigs,
@@ -375,14 +436,25 @@ export const SessionPlayer: React.FC = () => {
     }
   };
 
+  // Guarded card advance (prevents double-skip via rapid clicks or repeated Enter)
+  const handleAdvanceCard = () => {
+    if (advancedCardKeyRef.current === cardKey) return;
+    advancedCardKeyRef.current = cardKey;
+    advanceSessionCard();
+  };
+
   // Worked example quick advance
   const handleWorkedExampleContinue = () => {
+    if (advancedCardKeyRef.current === cardKey) return;
+    advancedCardKeyRef.current = cardKey;
     recordCardCompletion({ card, correct: true, durationSec: elapsedSec() });
     advanceSessionCard();
   };
 
   // Paper-pencil complete handler
   const handlePaperComplete = () => {
+    if (advancedCardKeyRef.current === cardKey) return;
+    advancedCardKeyRef.current = cardKey;
     const passed = selfChecks.filter(Boolean).length;
     recordCardCompletion({
       card,
@@ -396,6 +468,8 @@ export const SessionPlayer: React.FC = () => {
   // Flashcard rate handler
   const handleFlashRate = (rating: 'good' | 'again') => {
     if (confidence === null) return;
+    if (advancedCardKeyRef.current === cardKey) return;
+    advancedCardKeyRef.current = cardKey;
     const isGood = rating === 'good';
     recordCardCompletion({
       card,
@@ -408,6 +482,118 @@ export const SessionPlayer: React.FC = () => {
 
   const canSubmitQuestion =
     hasAnswerInput() && (!needsConfidence || confidence !== null);
+
+  // Enter key shortcut handler for the active card (F07)
+  enterHandlerRef.current = (e: KeyboardEvent) => {
+    if (
+      e.key !== 'Enter' ||
+      e.repeat ||
+      e.isComposing ||
+      e.keyCode === 229 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.shiftKey ||
+      e.defaultPrevented
+    ) {
+      return;
+    }
+
+    if (
+      typeof document !== 'undefined' &&
+      document.querySelector('[role="dialog"][aria-modal="true"]')
+    ) {
+      return;
+    }
+
+    const targetEl =
+      e.target instanceof Element
+        ? e.target
+        : typeof document !== 'undefined' && document.activeElement instanceof Element
+          ? document.activeElement
+          : null;
+
+    if (targetEl) {
+      if (
+        targetEl.closest(
+          'textarea:not(:disabled), select:not(:disabled), a[href], summary, [contenteditable="true"], [contenteditable=""], [role="link"], [role="combobox"], [role="listbox"]',
+        ) ||
+        (targetEl instanceof HTMLElement && targetEl.isContentEditable)
+      ) {
+        return;
+      }
+
+      const interactiveBtn = targetEl.closest(
+        'button:not(:disabled), [role="button"]:not(:disabled):not([aria-disabled="true"])',
+      );
+      if (interactiveBtn) {
+        const testId = interactiveBtn.getAttribute('data-testid') ?? '';
+        const isAlreadySelectedChoiceOrConfidence =
+          interactiveBtn.getAttribute('aria-pressed') === 'true' &&
+          interactiveBtn.getAttribute('role') !== 'checkbox' &&
+          (testId.startsWith('confidence-') || testId.startsWith('card-option-'));
+        const primaryReadyForChoiceCarveOut =
+          ((card.phase === 'amorce' || card.phase === 'autonomy') &&
+            !feedback &&
+            canSubmitQuestion) ||
+          (card.phase === 'flashcard_recall' && !flashFlipped && confidence !== null);
+
+        if (!(isAlreadySelectedChoiceOrConfidence && primaryReadyForChoiceCarveOut)) {
+          return;
+        }
+      }
+    }
+
+    if (card.phase === 'worked_example' && card.workedExample) {
+      e.preventDefault();
+      handleWorkedExampleContinue();
+      return;
+    }
+
+    if (card.phase === 'fading' && card.fadingCard) {
+      if (!feedback) {
+        if (hasAnswerInput()) {
+          e.preventDefault();
+          handleSubmit();
+        }
+      } else {
+        e.preventDefault();
+        handleAdvanceCard();
+      }
+      return;
+    }
+
+    if (card.phase === 'amorce' || card.phase === 'autonomy') {
+      if (!feedback) {
+        if (canSubmitQuestion) {
+          e.preventDefault();
+          handleSubmit();
+        }
+      } else {
+        e.preventDefault();
+        handleAdvanceCard();
+      }
+      return;
+    }
+
+    if (card.phase === 'paper_pencil' && card.paperPencilCard) {
+      if (!paperRevealed) {
+        e.preventDefault();
+        setPaperRevealed(true);
+      } else {
+        e.preventDefault();
+        handlePaperComplete();
+      }
+      return;
+    }
+
+    if (card.phase === 'flashcard_recall' && card.flashcard) {
+      if (!flashFlipped && confidence !== null) {
+        e.preventDefault();
+        setFlashFlipped(true);
+      }
+    }
+  };
 
   return (
     <div data-testid="session-player" className="max-w-2xl mx-auto space-y-4 cap-fade-in">
@@ -479,6 +665,16 @@ export const SessionPlayer: React.FC = () => {
             >
               {PHASE_LABELS[card.phase]}
             </span>
+            {isDefiCard && (
+              <span
+                data-testid="card-defi-badge"
+                className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30"
+              >
+                {card.isChallenge || activeSession.built.mode === 'challenge'
+                  ? '🏆 Défi transversal'
+                  : `🏆 Défi · Niv. ${card.question?.tier ?? 3}`}
+              </span>
+            )}
           </div>
 
           {showSkipBtn && (
@@ -675,7 +871,7 @@ export const SessionPlayer: React.FC = () => {
                 Vérifier mon étape
               </button>
             ) : (
-              <FeedbackSection feedback={feedback} onNext={advanceSessionCard} />
+              <FeedbackSection feedback={feedback} onNext={handleAdvanceCard} />
             )}
           </div>
         )}
@@ -892,6 +1088,43 @@ export const SessionPlayer: React.FC = () => {
               disabled={Boolean(feedback)}
             />
 
+            {/* F28: 2-level progressive hints (level 1 strategy cue -> level 2 formula/key step) */}
+            {!feedback && questionHints.length > 0 && (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  data-testid="card-hint-btn"
+                  disabled={questionHintLevel >= questionHints.length}
+                  onClick={() =>
+                    setQuestionHintLevel((lvl) => Math.min(questionHints.length, lvl + 1))
+                  }
+                  className="text-xs font-bold px-3 py-1.5 rounded-xl border border-[var(--indigo)]/35 bg-[var(--indigo-soft)]/60 text-[var(--indigo)] hover:bg-[var(--indigo-soft)] disabled:opacity-60 disabled:cursor-default cursor-pointer transition-colors"
+                >
+                  {questionHintLevel === 0
+                    ? `💡 Indice (1/${questionHints.length})`
+                    : questionHintLevel < questionHints.length
+                      ? `💡 Indice suivant (${questionHintLevel + 1}/${questionHints.length})`
+                      : `💡 Indices affichés (${questionHints.length}/${questionHints.length})`}
+                </button>
+
+                {questionHintLevel > 0 && (
+                  <div
+                    data-testid="card-hint-box"
+                    className="rounded-xl bg-[var(--surface-2)] border border-[var(--indigo)]/25 p-3 space-y-2 text-xs sm:text-sm text-[var(--ink-soft)]"
+                  >
+                    {questionHints.slice(0, questionHintLevel).map((hintText, idx) => (
+                      <div key={idx} className="leading-relaxed">
+                        <strong className="text-[var(--indigo)] mr-1">
+                          Indice {idx + 1}/{questionHints.length} :
+                        </strong>
+                        <RichText as="span" html={hintText} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* HARD INVARIANT: Confidence calibration rendered ONLY on autonomy & flashcard_recall */}
             {needsConfidence && !feedback && (
               <ConfidenceBar value={confidence} onChange={setConfidence} />
@@ -908,7 +1141,7 @@ export const SessionPlayer: React.FC = () => {
                 {card.phase === 'amorce' ? 'Tester mon intuition' : 'Valider ma réponse'}
               </button>
             ) : (
-              <FeedbackSection feedback={feedback} onNext={advanceSessionCard} />
+              <FeedbackSection feedback={feedback} onNext={handleAdvanceCard} />
             )}
           </div>
         )}
@@ -970,6 +1203,15 @@ const FeedbackSection: React.FC<{
   feedback: FeedbackState;
   onNext: () => void;
 }> = ({ feedback, onNext }) => {
+  const normExplanation = normalizeFeedbackForDedup(feedback.explanation);
+  const normDiagnostic =
+    !feedback.correct && feedback.diagnostic
+      ? normalizeFeedbackForDedup(feedback.diagnostic)
+      : '';
+  const showExplanation =
+    normExplanation.length > 0 &&
+    (feedback.correct || !normDiagnostic || normExplanation !== normDiagnostic);
+
   return (
     <div className="space-y-3 cap-fade-in">
       <div
@@ -1014,19 +1256,22 @@ const FeedbackSection: React.FC<{
           </div>
         )}
 
-        {!feedback.correct && feedback.diagnostic && (
-          <div
-            data-testid="card-diagnostic"
-            className="text-sm rounded-xl bg-[var(--surface)]/85 border border-[var(--border)] p-3 text-[var(--ink)]"
-          >
-            <strong className="block text-xs uppercase tracking-wide text-[var(--amber)] mb-0.5">
-              Diagnostic ciblé
-            </strong>
-            <RichText html={feedback.diagnostic} />
-          </div>
-        )}
+        {!feedback.correct &&
+          Boolean(feedback.diagnostic && stripHtml(feedback.diagnostic).trim().length > 0) && (
+            <div
+              data-testid="card-diagnostic"
+              className="text-sm rounded-xl bg-[var(--surface)]/85 border border-[var(--border)] p-3 text-[var(--ink)]"
+            >
+              <strong className="block text-xs uppercase tracking-wide text-[var(--amber)] mb-0.5">
+                Diagnostic ciblé
+              </strong>
+              <RichText html={feedback.diagnostic!} />
+            </div>
+          )}
 
-        <RichText html={feedback.explanation} className="text-sm text-[var(--ink-soft)]" />
+        {showExplanation && (
+          <RichText html={feedback.explanation} className="text-sm text-[var(--ink-soft)]" />
+        )}
       </div>
 
       <button

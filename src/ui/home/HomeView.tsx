@@ -24,6 +24,7 @@ export const HomeView: React.FC = () => {
     previewSession,
     launchDailySession,
     toggleNotebook,
+    updateSettings,
     deleteExam,
     navigate,
   } = useApp();
@@ -33,6 +34,7 @@ export const HomeView: React.FC = () => {
 
   const today = isoToday();
   const hasNotebook = db.settings.hasNotebook;
+  const studyPace = db.settings.studyPace === 'fast' ? 'fast' : 'standard';
 
   const upcomingExams = useMemo(() => {
     return Object.values(db.exams)
@@ -60,9 +62,9 @@ export const HomeView: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-5 cap-fade-in">
       {/* Main 1-tap Launchpad Card — Zero wizard, zero /20, calm warm paper */}
-      <section className="cap-card-elevated p-6 sm:p-8 space-y-6">
+      <section className="cap-card-elevated p-5 sm:p-8 space-y-5 sm:space-y-6">
         <div className="flex items-start justify-between gap-3 flex-wrap">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] m-0 mb-1">
               Ta séance du jour · 4e
             </p>
@@ -74,53 +76,88 @@ export const HomeView: React.FC = () => {
             </p>
           </div>
 
-          <button
-            type="button"
-            data-testid="home-notebook-toggle"
-            aria-pressed={hasNotebook}
-            onClick={toggleNotebook}
-            className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-              hasNotebook
-                ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/30'
-                : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)]'
-            }`}
-          >
-            {hasNotebook ? '📓 Avec cahier' : '📱 Sans cahier'}
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              data-testid="home-rhythm-toggle"
+              aria-pressed={studyPace === 'fast'}
+              onClick={() =>
+                updateSettings({
+                  studyPace: studyPace === 'fast' ? 'standard' : 'fast',
+                })
+              }
+              className={`px-3 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+                studyPace === 'fast'
+                  ? 'bg-[var(--indigo-soft)] text-[var(--indigo)] border-[var(--indigo)]/35'
+                  : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)]'
+              }`}
+            >
+              {studyPace === 'fast' ? '⚡ Rythme rapide / Défi' : '🧭 Rythme standard'}
+            </button>
+
+            <button
+              type="button"
+              data-testid="home-notebook-toggle"
+              aria-pressed={hasNotebook}
+              onClick={toggleNotebook}
+              className={`px-3 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+                hasNotebook
+                  ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/30'
+                  : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)]'
+              }`}
+            >
+              {hasNotebook ? '📓 Avec cahier' : '📱 Sans cahier'}
+            </button>
+          </div>
         </div>
 
         <div
           data-testid="home-session-preview"
           className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div className="space-y-0.5">
+          <div className="space-y-0.5 min-w-0">
             <div className="text-sm font-bold text-[var(--ink)]">
               ~{previewSession.estimatedMinutes} min · {previewSession.cards.length} cartes rythmées
             </div>
             <div className="text-xs text-[var(--muted)]">
               {subjectTags}
+              {studyPace === 'fast' ? ' · positionnement rapide' : ''}
               {hasNotebook ? ' · inclut 1 pause cahier' : ' · 100 % sur écran'}
             </div>
           </div>
           {upcomingExams[0] && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)] self-start sm:self-center">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)] self-start sm:self-center max-w-full truncate">
               Priorité : {upcomingExams[0].exam.title}
             </span>
           )}
         </div>
 
-        <button
-          type="button"
-          data-testid="home-launch-btn"
-          onClick={() => launchDailySession()}
-          className="cap-btn-primary w-full py-4 px-6 text-base sm:text-lg"
-        >
-          <span>Lancer ma séance</span>
-          <span className="text-sm font-semibold opacity-90">
-            (~{previewSession.estimatedMinutes} min)
-          </span>
-          <span aria-hidden="true">→</span>
-        </button>
+        <div className="space-y-2.5">
+          <button
+            type="button"
+            data-testid="home-launch-btn"
+            onClick={() => launchDailySession()}
+            className="cap-btn-primary w-full py-3.5 sm:py-4 px-4 sm:px-6 text-[15px] sm:text-lg whitespace-nowrap"
+          >
+            <span>Lancer ma séance</span>
+            <span className="text-xs sm:text-sm font-semibold opacity-90">
+              (~{previewSession.estimatedMinutes} min)
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="home-challenge-btn"
+            onClick={() => launchDailySession({ mode: 'challenge', studyPace: 'fast' })}
+            className="w-full rounded-2xl border border-[var(--indigo)]/35 bg-[var(--indigo-soft)]/70 hover:bg-[var(--indigo-soft)] text-[var(--indigo)] px-4 py-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-between gap-2 text-left"
+          >
+            <span className="min-w-0">
+              🏆 Mode Défi transversal · Problèmes avancés multi-matières avec indices progressifs
+            </span>
+            <span aria-hidden="true" className="shrink-0">→</span>
+          </button>
+        </div>
 
         {/* Direct shortcuts (2x2 calm launchpad grid, zero /20) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -133,7 +170,7 @@ export const HomeView: React.FC = () => {
             <span className="w-10 h-10 rounded-xl bg-[var(--amber-soft)] text-[var(--amber)] flex items-center justify-center text-lg shrink-0">
               📅
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="font-bold text-sm text-[var(--ink)]">J&apos;ai un contrôle bientôt</div>
               <div className="text-xs text-[var(--muted)]">Caler la séance sur le bon chapitre</div>
             </div>
@@ -148,7 +185,7 @@ export const HomeView: React.FC = () => {
             <span className="w-10 h-10 rounded-xl bg-[var(--indigo-soft)] text-[var(--indigo)] flex items-center justify-center text-lg shrink-0">
               🧩
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="font-bold text-sm text-[var(--ink)]">Je bloque sur un devoir</div>
               <div className="text-xs text-[var(--muted)]">{'Méthode express + exemple en 30\u00A0s'}</div>
             </div>
@@ -163,7 +200,7 @@ export const HomeView: React.FC = () => {
             <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center text-lg shrink-0">
               🎧
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="font-bold text-sm text-[var(--ink)]">Ateliers Langues</div>
               <div className="text-xs text-[var(--muted)]">FR / EN / ES · Verbes, grammaire &amp; audio</div>
             </div>
@@ -178,7 +215,7 @@ export const HomeView: React.FC = () => {
             <span className="w-10 h-10 rounded-xl bg-[var(--emerald-soft)] text-[var(--emerald)] flex items-center justify-center text-lg shrink-0">
               📝
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="font-bold text-sm text-[var(--ink)]">Contrôle blanc</div>
               <div className="text-xs text-[var(--muted)]">Sujets de 4e pour s&apos;entraîner en conditions réelles</div>
             </div>

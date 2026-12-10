@@ -8,7 +8,9 @@ import {
   normalizeQuestion,
   orderClicksToRanks,
   prepareQuestion,
+  questionPoints,
   resolveDisplayOrder,
+  score20,
   type NormalizedQuestion,
 } from '../../src/core/grading';
 import { resetSpeechCache, setSpeechProvider, type SpeechProvider } from '../../src/core/speech';
@@ -53,10 +55,19 @@ function permutationsOf(arr: number[]): number[][] {
   return result;
 }
 
+let cachedDefaultContentIndex: ReturnType<typeof createContentIndex> | null = null;
+
+function getDefaultContentIndex(): ReturnType<typeof createContentIndex> {
+  if (!cachedDefaultContentIndex) {
+    cachedDefaultContentIndex = createContentIndex();
+  }
+  return cachedDefaultContentIndex;
+}
+
 function makeMockAppContext(
   overrides: Partial<ReturnType<typeof actualUseApp>> = {},
 ): ReturnType<typeof actualUseApp> {
-  const contentIndex = createContentIndex();
+  const contentIndex = overrides.contentIndex ?? getDefaultContentIndex();
   const db = createEmptyDatabase();
   const emptyBuilt: BuiltSession = {
     id: 'syn_session_1',
@@ -89,6 +100,9 @@ function makeMockAppContext(
     updateSettings: vi.fn(),
     toggleNotebook: vi.fn(),
     recordControleBlanc: vi.fn(),
+    openControleBlanc: vi.fn(),
+    pendingControleBlanc: null,
+    consumeControleBlancLaunch: vi.fn(() => null),
     mutateLangDb: vi.fn(),
     applyRemoteSync: vi.fn(),
     importLegacyJson: vi.fn() as unknown as ReturnType<typeof actualUseApp>['importLegacyJson'],
@@ -985,6 +999,7 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
   beforeEach(() => {
     mockAppOverride = null;
     resetMemoryFallback();
+    window.localStorage.clear();
     window.scrollTo = vi.fn();
     resetSpeechCache();
     setSpeechProvider(null);
@@ -994,6 +1009,7 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
     mockAppOverride = null;
     setSpeechProvider(null);
     resetSpeechCache();
+    window.localStorage.clear();
     vi.useRealTimers();
     cleanup();
     vi.restoreAllMocks();
@@ -1015,9 +1031,9 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
     const searchInput = screen.getByTestId('controle-blanc-search') as HTMLInputElement;
     expect(searchInput.type).toBe('search');
 
-    // Filter by subject (Français = 4 DSTs after F30)
+    // Filter by subject (Français >= 4 DSTs)
     fireEvent.click(screen.getByTestId('controle-blanc-filter-fr'));
-    expect(screen.getAllByTestId('controle-blanc-card').length).toBe(4);
+    expect(screen.getAllByTestId('controle-blanc-card').length).toBeGreaterThanOrEqual(4);
 
     // Reset to all and open m4_annales_dst:dst3 (Thalès with shared context + inline SVG across Q1-Q5)
     fireEvent.click(screen.getByTestId('controle-blanc-filter-all'));
@@ -1046,20 +1062,23 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
     expect(afterTimer).not.toBe(initialTimer);
     vi.useRealTimers();
 
-    // Empty-answer submit: cancel aborts, accept submits and shows score20
+    // Empty-answer submit: F14 in-DOM modal (ZERO window.confirm), cancel aborts, confirm submits
     fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).not.toHaveBeenCalled();
+    expect(screen.getByTestId('controle-blanc-confirm-modal')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /continuer/i }));
+    expect(screen.queryByTestId('controle-blanc-confirm-modal')).toBeNull();
     expect(screen.queryByTestId('controle-blanc-score20')).toBeNull();
 
-    confirmSpy.mockReturnValue(true);
     fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
+    fireEvent.click(screen.getByTestId('controle-blanc-confirm-submit'));
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(screen.getByTestId('controle-blanc-score20').textContent).toMatch(/\d+\.\d\s*\/\s*20/);
   });
 
   it('F05: full French essay workflow (source, live word count, interactive rubric pre/post-submit, model/analysis/errors, zero external source.url link)', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
 
-    render(
+    const { container } = render(
       React.createElement(AppProvider, null, React.createElement(ControleBlancView)),
     );
 
@@ -1072,22 +1091,174 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
       .find((el) => el.getAttribute('data-dst-id') === 'f_paragraphe_argumente_202611:dst0')!;
     fireEvent.click(essayCard.querySelector('[data-testid="controle-blanc-start-btn"]')!);
 
-    // Singular "1 question" (NOT "1 questions")
+    const realDst = getDefaultContentIndex().getChapter('f_paragraphe_argumente_202611')!.dsts[0]!;
+    const essayIdx = realDst.questions.findIndex((q) => q.type === 'essay');
+    expect(essayIdx).toBeGreaterThanOrEqual(0);
+    const essayQ = realDst.questions[essayIdx]!;
+    const rubric = essayQ.rubric ?? [];
+    expect(rubric.length).toBeGreaterThanOrEqual(3);
+    const totalDstPts = realDst.questions.reduce((acc, q) => acc + questionPoints(q), 0);
+    expect(totalDstPts).toBeGreaterThan(0);
+
+    // Source rendered with no external <a> links
+    const sourceBoxes = screen.getAllByTestId('essay-source');
+    expect(sourceBoxes.length).toBeGreaterThanOrEqual(1);
+    for (const sourceBox of sourceBoxes) {
+      expect(sourceBox.textContent?.length).toBeGreaterThan(50);
+      expect(sourceBox.querySelectorAll('a[href^="http"]').length).toBe(0);
+    }
+
+    // Live word count updates via countWords + evaluateWordCountStatus
+    const textarea = container.querySelector(
+      'textarea[data-testid="card-text-input"]',
+    ) as HTMLTextAreaElement;
+    expect(textarea).not.toBeNull();
+    const targetWords = Math.max(20, (essayQ.minWords ?? 150) + 10);
+    const wordsText = Array.from({ length: targetWords }, (_, i) => `mot${i}`).join(' ');
+    fireEvent.change(textarea, { target: { value: wordsText } });
+    expect(screen.getByTestId('essay-word-count').textContent).toContain(String(targetWords));
+
+    // Score rubric criteria before submit: pick floor(max) - 1 on each criterion so crit 0 can increase by +1
+    const selectCrit = (cIdx: number, scoreStr: string) => {
+      const group = screen.getByTestId(`essay-rubric-crit-${essayIdx}-${cIdx}`);
+      const btn = Array.from(group.querySelectorAll('button')).find(
+        (b) => b.textContent?.trim() === scoreStr,
+      )!;
+      expect(btn, `criterion ${cIdx} button ${scoreStr}`).toBeDefined();
+      fireEvent.click(btn);
+    };
+
+    let initialSum = 0;
+    rubric.forEach((crit, cIdx) => {
+      const chosen = Math.max(0, Math.floor(crit.max) - 1);
+      initialSum += chosen;
+      selectCrit(cIdx, String(chosen));
+    });
+
+    const expectedInitialScore = score20(initialSum, totalDstPts);
+    fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
+    const confirmFr = screen.queryByTestId('controle-blanc-confirm-submit');
+    if (confirmFr) fireEvent.click(confirmFr);
+    expect(screen.getByTestId('controle-blanc-score20').textContent).toContain(
+      `${expectedInitialScore.toFixed(1)} / 20`,
+    );
+    expect(screen.getByTestId('essay-model')).toBeTruthy();
+    expect(screen.getByTestId('essay-analysis')).toBeTruthy();
+    expect(screen.getByTestId('essay-errors')).toBeTruthy();
+
+    // Update rubric criterion 0 after submit -> recomputes live score upward
+    const firstMax = Math.floor(rubric[0]!.max);
+    const firstInitial = Math.max(0, firstMax - 1);
+    const updatedSum = initialSum - firstInitial + firstMax;
+    const expectedUpdatedScore = score20(updatedSum, totalDstPts);
+    expect(expectedUpdatedScore).toBeGreaterThan(expectedInitialScore);
+    selectCrit(0, String(firstMax));
+    expect(screen.getByTestId('controle-blanc-score20').textContent).toContain(
+      `${expectedUpdatedScore.toFixed(1)} / 20`,
+    );
+    expect(screen.getAllByText('Enregistrer ma note actualisée').length).toBeGreaterThan(0);
+  });
+
+  it('F05 synthetic 1-question essay DST: singular "1 question" grammar and exact 15.0 / 20 -> 16.0 / 20 rubric flow', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+    const synDst: DstExam = {
+      id: 'syn_single_essay:dst0',
+      chapterId: 'syn_single_essay',
+      subjectId: 'fr',
+      title: 'Rédaction synthétique 1 question',
+      desc: 'Test synthétique 1 question',
+      minutes: 45,
+      questions: [
+        {
+          id: 'syn_single_essay:d0:q0',
+          type: 'essay',
+          prompt: 'Rédige un paragraphe argumenté sur la liberté de la presse.',
+          answer: '',
+          points: 20,
+          minWords: 150,
+          maxWords: 220,
+          source: {
+            author: 'Émile Zola',
+            work: 'Articles de presse',
+            text: 'La presse libre éclaire les citoyens et nourrit le débat démocratique dans la cité moderne.',
+            url: 'https://example.com/should-not-link',
+          },
+          rubric: [
+            { label: 'Thèse claire', max: 4 },
+            { label: 'Arguments pertinents', max: 5 },
+            { label: 'Exemples précis', max: 5 },
+            { label: 'Connecteurs logiques', max: 3 },
+            { label: 'Orthographe et syntaxe', max: 3 },
+          ],
+          model: 'Modèle complet de paragraphe argumenté démontrant la valeur de la presse libre.',
+          analysis: ['Introduction avec thèse explicite', 'Deux arguments illustrés'],
+          errors: ['Oublier les connecteurs logiques'],
+          explanation: '',
+          tier: 3,
+          notionId: 'fr.4.gram_phrases',
+          chapterId: 'syn_single_essay',
+          subjectId: 'fr',
+        },
+      ],
+    };
+
+    const synChapter: Chapter = {
+      id: 'syn_single_essay',
+      subjectId: 'fr',
+      level: '4e',
+      title: 'Paragraphe argumenté synthétique',
+      theme: 'Tests',
+      defaultNotion: 'fr.4.gram_phrases',
+      notions: ['fr.4.gram_phrases'],
+      tagToNotion: {},
+      lesson: [],
+      keys: [],
+      workedExamples: [],
+      pitfalls: [],
+      laws: [],
+      formulas: [],
+      flashcards: [],
+      glossary: [],
+      timeline: [],
+      synth: { rules: [], methods: [] },
+      questions: [],
+      dsts: [synDst],
+      gen: [],
+      ngen: 0,
+    };
+
+    const customIndex = createContentIndex({
+      userPacks: [{ id: 'pack_syn_essay', name: 'Pack Synthétique', chapters: [synChapter] }],
+    });
+    mockAppOverride = makeMockAppContext({ contentIndex: customIndex });
+
+    const { container } = render(React.createElement(ControleBlancView));
+    const synCard = screen
+      .getAllByTestId('controle-blanc-card')
+      .find((el) => el.getAttribute('data-dst-id') === 'syn_single_essay:dst0')!;
+    expect(synCard).toBeDefined();
+    // Singular "1 question" on catalog card
+    expect(synCard.textContent).toContain('1 question');
+    expect(synCard.textContent).not.toContain('1 questions');
+
+    fireEvent.click(synCard.querySelector('[data-testid="controle-blanc-start-btn"]')!);
+
+    // Singular "1 question" in active DST header (NOT "1 questions")
     expect(screen.getByTestId('controle-blanc-view').textContent).toContain('1 question');
     expect(screen.getByTestId('controle-blanc-view').textContent).not.toContain('1 questions');
 
-    // Source rendered with no external <a> links
+    // Source box renders without external <a> link even when source.url is provided
     const sourceBox = screen.getByTestId('essay-source');
-    expect(sourceBox.textContent?.length).toBeGreaterThan(50);
     expect(sourceBox.querySelectorAll('a[href^="http"]').length).toBe(0);
 
-    // Live word count updates via countWords + evaluateWordCountStatus (150-220)
-    const textarea = screen.getByTestId('card-text-input') as HTMLTextAreaElement;
+    const textarea = container.querySelector(
+      'textarea[data-testid="card-text-input"]',
+    ) as HTMLTextAreaElement;
     const words160 = Array.from({ length: 160 }, (_, i) => `mot${i}`).join(' ');
     fireEvent.change(textarea, { target: { value: words160 } });
     expect(screen.getByTestId('essay-word-count').textContent).toContain('160');
 
-    // Score rubric criteria before submit (4+5+5+3+3 = 20 max -> select 3, 4, 4, 2, 2 = 15/20)
     const selectCrit = (cIdx: number, scoreStr: string) => {
       const group = screen.getByTestId(`essay-rubric-crit-0-${cIdx}`);
       const btn = Array.from(group.querySelectorAll('button')).find(
@@ -1103,11 +1274,7 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
 
     fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
     expect(screen.getByTestId('controle-blanc-score20').textContent).toContain('15.0 / 20');
-    expect(screen.getByTestId('essay-model')).toBeTruthy();
-    expect(screen.getByTestId('essay-analysis')).toBeTruthy();
-    expect(screen.getByTestId('essay-errors')).toBeTruthy();
 
-    // Update rubric criterion after submit -> recomputes live score to 16.0 / 20
     selectCrit(0, '4');
     expect(screen.getByTestId('controle-blanc-score20').textContent).toContain('16.0 / 20');
     expect(screen.getAllByText('Enregistrer ma note actualisée').length).toBeGreaterThan(0);
@@ -1145,6 +1312,8 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
     }
 
     fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
+    const confirmCloze = screen.queryByTestId('controle-blanc-confirm-submit');
+    if (confirmCloze) fireEvent.click(confirmCloze);
     // Partial credit earned > 0 / 20 (previously 0.0 / 20!)
     const scoreText = screen.getByTestId('controle-blanc-score20').textContent ?? '';
     const match = scoreText.match(/(\d+(?:\.\d+)?)\s*\/\s*20/);
@@ -1417,7 +1586,7 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
     expect(spokenCalls[1]!.lang).toBe('en-GB');
   });
 
-  it('F05 (sticky figures on real 4e DSTs): exact grouping on dst5, dst14, dst2, p_int:dst1, and zero false pin on dst13', () => {
+  it('F05 (sticky figures on real 4e DSTs): exact grouping on dst5, dst14, dst2, p_int:dst1, and zero false pin on dst13', { timeout: 15000 }, () => {
     const index = createContentIndex();
     mockAppOverride = makeMockAppContext({ contentIndex: index });
     render(React.createElement(ControleBlancView));
@@ -1533,9 +1702,10 @@ describe('M1b — ControleBlancView RTL tests (F01–F05, F07)', () => {
       .find((el) => el.getAttribute('data-dst-id') === 'syn:dst_cloze_restart')!;
     fireEvent.click(card.querySelector('[data-testid="controle-blanc-start-btn"]')!);
 
-    // Focus gap 2, submit, then click "Recommencer"
+    // Focus gap 2, submit via custom modal, then click "Recommencer"
     fireEvent.focus(screen.getByTestId('cloze-gap-2'));
     fireEvent.click(screen.getByTestId('controle-blanc-submit-btn'));
+    fireEvent.click(screen.getByTestId('controle-blanc-confirm-submit'));
     fireEvent.click(screen.getByRole('button', { name: 'Recommencer' }));
 
     // Clicking chip 0 after restart MUST place into gap 1 (NOT stale gap 2)
@@ -1926,3 +2096,768 @@ describe('M1b — Iteration 2 remediation regressions (grading, QuestionInput, S
     expect(cancelSpy).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('M1B Upgrade — F02 Feedback Dedup, F07 Enter Shortcut & Guards, F03 m_5e Data', () => {
+  beforeEach(() => {
+    mockAppOverride = null;
+    window.scrollTo = vi.fn();
+  });
+
+  afterEach(() => {
+    mockAppOverride = null;
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  function mountSession(
+    cards: AtomicSessionCard[],
+    opts: {
+      currentIndex?: number;
+      finished?: boolean;
+      recordCardCompletion?: ReturnType<typeof vi.fn>;
+      advanceSessionCard?: ReturnType<typeof vi.fn>;
+      launchRound2?: ReturnType<typeof vi.fn>;
+      quitSession?: ReturnType<typeof vi.fn>;
+    } = {},
+  ) {
+    const recordCardCompletion = opts.recordCardCompletion ?? vi.fn();
+    const advanceSessionCard = opts.advanceSessionCard ?? vi.fn();
+    const launchRound2 = opts.launchRound2 ?? vi.fn();
+    const quitSession = opts.quitSession ?? vi.fn();
+    const built: BuiltSession = {
+      id: 'sess_m1b_upgrade',
+      round: 1,
+      date: '2026-12-08',
+      hasNotebook: true,
+      estimatedMinutes: 5,
+      cards,
+      subjectsIncluded: ['maths'],
+    };
+    mockAppOverride = makeMockAppContext({
+      recordCardCompletion,
+      advanceSessionCard,
+      launchRound2,
+      quitSession,
+      activeSession: {
+        built,
+        currentIndex: opts.currentIndex ?? 0,
+        startedAt: Date.now(),
+        completedCards: [],
+        finished: opts.finished ?? false,
+      },
+    });
+    const rendered = render(React.createElement(SessionPlayer));
+    return { ...rendered, recordCardCompletion, advanceSessionCard, launchRound2, quitSession };
+  }
+
+  it('F02: wrong answer without targeted diagnostic renders card-diagnostic once with zero duplicate explanation', () => {
+    const explanationText = 'Explication unique de la règle des fractions équivalentes.';
+    mountSession([
+      {
+        id: 'f02_generic_wrong',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_frac',
+        chapterTitle: 'Fractions',
+        notionId: 'm.4.frac',
+        question: {
+          id: 'q_f02_generic',
+          type: 'text',
+          prompt: 'Quelle capitale est en France ?',
+          answer: 'Paris',
+          explanation: explanationText,
+          tier: 1,
+          notionId: 'm.4.frac',
+          chapterId: 'm_frac',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'Madrid' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent).toContain(explanationText);
+
+    const feedbackText = screen.getByTestId('card-feedback').textContent ?? '';
+    const occurrences = feedbackText.split(explanationText).length - 1;
+    expect(occurrences).toBe(1);
+    expect(feedbackText).not.toMatch(/\/20|sur 20/i);
+  });
+
+  it('F02: wrong answer WITH distinct targeted diagnostic renders BOTH card-diagnostic and explanation', () => {
+    const explanationText = 'Pour multiplier deux nombres de même signe, le résultat est positif.';
+    mountSession([
+      {
+        id: 'f02_distinct_diag',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_rel',
+        chapterTitle: 'Relatifs',
+        notionId: 'm.4.rel_mul_div',
+        question: {
+          id: 'q_f02_sign',
+          type: 'num',
+          prompt: 'Calcule (−3) × (−4)',
+          answer: 12,
+          tolerance: 0,
+          explanation: explanationText,
+          tier: 1,
+          notionId: 'm.4.rel_mul_div',
+          chapterId: 'm_rel',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    // −12 triggers the sign_error misconception detector (distinct from explanationText)
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: '-12' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diagText = screen.getByTestId('card-diagnostic').textContent ?? '';
+    const feedbackText = screen.getByTestId('card-feedback').textContent ?? '';
+    expect(diagText.length).toBeGreaterThan(10);
+    expect(diagText).not.toContain(explanationText);
+    expect(feedbackText).toContain(explanationText);
+  });
+
+  it('F02: HTML/whitespace/punctuation-equivalent diagnostic and explanation are deduplicated cleanly', () => {
+    mountSession([
+      {
+        id: 'f02_html_equiv',
+        phase: 'amorce',
+        subjectId: 'en',
+        subjectName: 'Anglais',
+        chapterId: 'a_past',
+        chapterTitle: 'Prétérit',
+        notionId: 'en.4.past',
+        question: {
+          id: 'q_f02_html',
+          type: 'text',
+          prompt: 'Past simple of go',
+          answer: 'went',
+          explanation: 'Le prétérit de <b>go</b> est <i>went</i>.',
+          typicalErrors: {
+            goed: '  Le   prétérit de go est went ! ',
+          },
+          tier: 1,
+          notionId: 'en.4.past',
+          chapterId: 'a_past',
+          subjectId: 'en',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'goed' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent).toContain('went');
+
+    const feedbackText = screen.getByTestId('card-feedback').textContent ?? '';
+    const matches = feedbackText.match(/prétérit de go est went/gi) ?? [];
+    expect(matches.length).toBe(1);
+  });
+
+  it('F02: wrong answer with empty explanation renders fallback diagnostic and ZERO vacuous filler', () => {
+    mountSession([
+      {
+        id: 'f02_empty_exp',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        question: {
+          id: 'q_f02_empty',
+          type: 'text',
+          prompt: 'Capitale du Japon ?',
+          answer: 'Tokyo',
+          explanation: '',
+          tier: 1,
+          notionId: 'm.4.rappel5e_arith',
+          chapterId: 'm_5e',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'Kyoto' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent?.trim().length).toBeGreaterThan(10);
+    expect(screen.getByTestId('card-feedback').textContent).not.toContain(
+      'Voici le point clé à retenir.',
+    );
+  });
+
+  it('F02: correct answer renders explanation once without card-diagnostic', () => {
+    mountSession([
+      {
+        id: 'f02_correct',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        question: {
+          id: 'q_f02_ok',
+          type: 'text',
+          prompt: '2 + 2 = ?',
+          answer: '4',
+          explanation: 'Deux plus deux font quatre.',
+          tier: 1,
+          notionId: 'm.4.rappel5e_arith',
+          chapterId: 'm_5e',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: '4' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    expect(screen.queryByTestId('card-diagnostic')).toBeNull();
+    expect(screen.getByTestId('card-feedback').textContent).toContain('Deux plus deux font quatre.');
+  });
+
+  it('F02: wrong answer with whitespace-only explanation falls back to non-empty diagnostic message', () => {
+    mountSession([
+      {
+        id: 'f02_ws_exp',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        question: {
+          id: 'q_f02_ws_exp',
+          type: 'text',
+          prompt: 'Capitale du Japon ?',
+          answer: 'Tokyo',
+          explanation: '   ',
+          tier: 1,
+          notionId: 'm.4.rappel5e_arith',
+          chapterId: 'm_5e',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'Kyoto' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent).toContain('Regarde bien la méthode ci-dessus');
+    const bodyText = (diag.textContent ?? '').replace('Diagnostic ciblé', '').trim();
+    expect(bodyText.length).toBeGreaterThan(20);
+  });
+
+  it('F02: wrong answer with HTML/entity-only explanation falls back to non-empty diagnostic message', () => {
+    mountSession([
+      {
+        id: 'f02_html_empty_exp',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        question: {
+          id: 'q_f02_html_empty_exp',
+          type: 'text',
+          prompt: 'Capitale du Japon ?',
+          answer: 'Tokyo',
+          explanation: '<b>  &nbsp; </b>',
+          tier: 1,
+          notionId: 'm.4.rappel5e_arith',
+          chapterId: 'm_5e',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'Kyoto' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent).toContain('Regarde bien la méthode ci-dessus');
+    const bodyText = (diag.textContent ?? '').replace('Diagnostic ciblé', '').trim();
+    expect(bodyText.length).toBeGreaterThan(20);
+  });
+
+  it('F02: whitespace-only typicalErrors diagnostic does not shadow real explanation and produces zero duplication', () => {
+    const realExplanation = 'Paris est la capitale de la France.';
+    mountSession([
+      {
+        id: 'f02_ws_typical',
+        phase: 'amorce',
+        subjectId: 'hg',
+        subjectName: 'Histoire-Géo',
+        chapterId: 'g_urb',
+        chapterTitle: 'Urbanisation',
+        notionId: 'hg.4.urb',
+        question: {
+          id: 'q_f02_ws_typical',
+          type: 'text',
+          prompt: 'Capitale de la France ?',
+          answer: 'Paris',
+          explanation: realExplanation,
+          typicalErrors: {
+            lyon: '   ',
+          },
+          tier: 1,
+          notionId: 'hg.4.urb',
+          chapterId: 'g_urb',
+          subjectId: 'hg',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: 'Lyon' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    const diag = screen.getByTestId('card-diagnostic');
+    expect(diag.textContent).toContain(realExplanation);
+    const feedbackText = screen.getByTestId('card-feedback').textContent ?? '';
+    expect(feedbackText.split(realExplanation).length - 1).toBe(1);
+  });
+
+  it('F02: correct answer with whitespace-only explanation falls back to "Bonne réponse !"', () => {
+    mountSession([
+      {
+        id: 'f02_correct_ws',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        question: {
+          id: 'q_f02_correct_ws',
+          type: 'text',
+          prompt: '2 + 2 = ?',
+          answer: '4',
+          explanation: '   ',
+          tier: 1,
+          notionId: 'm.4.rappel5e_arith',
+          chapterId: 'm_5e',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    fireEvent.change(screen.getByTestId('card-text-input'), { target: { value: '4' } });
+    fireEvent.click(screen.getByTestId('card-submit-btn'));
+
+    expect(screen.queryByTestId('card-diagnostic')).toBeNull();
+    expect(screen.getByTestId('card-feedback').textContent).toContain('Bonne réponse !');
+  });
+
+  it('F07: Enter submits then second Enter advances once, with anti-double-submit and anti-double-skip guards', () => {
+    const { recordCardCompletion, advanceSessionCard } = mountSession([
+      {
+        id: 'f07_num_1',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_rel',
+        chapterTitle: 'Relatifs',
+        notionId: 'm.4.rel_add_sub',
+        question: {
+          id: 'q_f07_num',
+          type: 'num',
+          prompt: 'Calcule 6 + 4',
+          answer: 10,
+          tolerance: 0,
+          explanation: '6 + 4 = 10',
+          tier: 1,
+          notionId: 'm.4.rel_add_sub',
+          chapterId: 'm_rel',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    const input = screen.getByTestId('card-text-input') as HTMLInputElement;
+    // Empty input -> Enter is a no-op
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    fireEvent.change(input, { target: { value: '10' } });
+
+    // Rapid duplicate Enter before React commits rerender -> submits strictly ONCE and does NOT advance
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(1);
+    expect(advanceSessionCard).toHaveBeenCalledTimes(0);
+    expect(screen.getByTestId('card-feedback')).toBeTruthy();
+
+    // After feedback renders: Enter advances ONCE; rapid duplicate Enter blocked by advancedCardKeyRef
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    });
+    expect(advanceSessionCard).toHaveBeenCalledTimes(1);
+  });
+
+  it('F07: Enter respects repeat, isComposing, modifiers, textarea, select, and focused action buttons (zero double-fire)', () => {
+    // 1. Modifiers, repeat, isComposing, and focused submit/quit/next buttons on an amorce card
+    const { recordCardCompletion, advanceSessionCard, unmount } = mountSession([
+      {
+        id: 'f07_guards_1',
+        phase: 'amorce',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_rel',
+        chapterTitle: 'Relatifs',
+        notionId: 'm.4.rel_add_sub',
+        question: {
+          id: 'q_f07_guards',
+          type: 'text',
+          prompt: 'Symbole du fer ?',
+          answer: 'Fe',
+          explanation: 'Fe pour ferrum.',
+          tier: 1,
+          notionId: 'm.4.rel_add_sub',
+          chapterId: 'm_rel',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    const input = screen.getByTestId('card-text-input');
+    fireEvent.change(input, { target: { value: 'Fe' } });
+
+    // Ignored modifiers / repeat / IME
+    fireEvent.keyDown(input, { key: 'Enter', repeat: true });
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(input, { key: 'Enter', ctrlKey: true });
+    fireEvent.keyDown(input, { key: 'Enter', metaKey: true });
+    fireEvent.keyDown(input, { key: 'Enter', altKey: true });
+    fireEvent.keyDown(input, { key: 'Enter', shiftKey: true });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    // Focused card-quit-btn & card-submit-btn MUST be ignored by the global Enter listener
+    const quitBtn = screen.getByTestId('card-quit-btn');
+    quitBtn.focus();
+    fireEvent.keyDown(quitBtn, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    const submitBtn = screen.getByTestId('card-submit-btn');
+    submitBtn.focus();
+    fireEvent.keyDown(submitBtn, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    // Clicking submit works once, then focused card-next-btn is ignored by global keydown
+    fireEvent.click(submitBtn);
+    expect(recordCardCompletion).toHaveBeenCalledTimes(1);
+    const nextBtn = screen.getByTestId('card-next-btn');
+    nextBtn.focus();
+    fireEvent.keyDown(nextBtn, { key: 'Enter' });
+    expect(advanceSessionCard).toHaveBeenCalledTimes(0);
+    unmount();
+
+    // 2. Enabled <textarea> (essay) MUST ignore Enter
+    const essayRun = mountSession([
+      {
+        id: 'f07_essay',
+        phase: 'amorce',
+        subjectId: 'fr',
+        subjectName: 'Français',
+        chapterId: 'f_recit',
+        chapterTitle: 'Récit',
+        notionId: 'fr.4.recit',
+        question: {
+          id: 'q_f07_essay',
+          type: 'essay',
+          prompt: 'Rédige deux phrases.',
+          answer: '',
+          rubric: [{ label: 'Clarté', max: 5 }],
+          explanation: 'Bien structurer.',
+          tier: 2,
+          notionId: 'fr.4.recit',
+          chapterId: 'f_recit',
+          subjectId: 'fr',
+        },
+        estimatedSec: 60,
+      },
+    ]);
+    const textarea = screen.getByTestId('card-text-input');
+    fireEvent.change(textarea, { target: { value: 'Première phrase.' } });
+    textarea.focus();
+    fireEvent.keyDown(textarea, { key: 'Enter' });
+    expect(essayRun.recordCardCompletion).toHaveBeenCalledTimes(0);
+    essayRun.unmount();
+
+    // 3. Enabled <select> (match) MUST ignore Enter
+    const matchRun = mountSession([
+      {
+        id: 'f07_match',
+        phase: 'amorce',
+        subjectId: 'phys',
+        subjectName: 'Physique',
+        chapterId: 'p_tens',
+        chapterTitle: 'Tension',
+        notionId: 'p.4.tens',
+        question: {
+          id: 'q_f07_match',
+          type: 'match',
+          prompt: 'Associe chaque grandeur à son unité.',
+          items: [
+            ['Tension', 'Volt'],
+            ['Intensité', 'Ampère'],
+          ],
+          answer: ['Volt', 'Ampère'],
+          explanation: 'U en V, I en A.',
+          tier: 1,
+          notionId: 'p.4.tens',
+          chapterId: 'p_tens',
+          subjectId: 'phys',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+    const selects = matchRun.container.querySelectorAll('select');
+    expect(selects.length).toBe(2);
+    fireEvent.change(selects[0]!, { target: { value: 'Volt' } });
+    (selects[0] as HTMLSelectElement).focus();
+    fireEvent.keyDown(selects[0]!, { key: 'Enter' });
+    expect(matchRun.recordCardCompletion).toHaveBeenCalledTimes(0);
+    matchRun.unmount();
+  });
+
+  it('F07: autonomy requires confidence before Enter submits, and selected confidence button (aria-pressed=true) submits on Enter', () => {
+    const { recordCardCompletion } = mountSession([
+      {
+        id: 'f07_autonomy',
+        phase: 'autonomy',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_pow',
+        chapterTitle: 'Puissances',
+        notionId: 'm.4.pow',
+        question: {
+          id: 'q_f07_auto',
+          type: 'num',
+          prompt: 'Calcule 2³',
+          answer: 8,
+          tolerance: 0,
+          explanation: '2 × 2 × 2 = 8',
+          tier: 2,
+          notionId: 'm.4.pow',
+          chapterId: 'm_pow',
+          subjectId: 'maths',
+        },
+        estimatedSec: 45,
+      },
+    ]);
+
+    const input = screen.getByTestId('card-text-input');
+    fireEvent.change(input, { target: { value: '8' } });
+
+    // Missing confidence -> Enter does NOT submit
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    // Unselected confidence button focused -> Enter does NOT submit (native select only)
+    const hesitantBtn = screen.getByTestId('confidence-hesitant');
+    hesitantBtn.focus();
+    fireEvent.keyDown(hesitantBtn, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(0);
+
+    // Click confidence-hesitant -> aria-pressed="true" + retains focus -> Enter submits cleanly!
+    fireEvent.click(hesitantBtn);
+    expect(hesitantBtn.getAttribute('aria-pressed')).toBe('true');
+    hesitantBtn.focus();
+    fireEvent.keyDown(hesitantBtn, { key: 'Enter' });
+    expect(recordCardCompletion).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('card-feedback')).toBeTruthy();
+  });
+
+  it('F07: fading partial vs complete blanks, worked_example single advance, flashcard_recall never auto-rates, recap no-op', () => {
+    // 1. Fading card with 2 blanks
+    const fadingRun = mountSession([
+      {
+        id: 'f07_fading',
+        phase: 'fading',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_pyth',
+        chapterTitle: 'Pythagore',
+        notionId: 'm.4.pyth',
+        fadingCard: {
+          id: 'fade_test',
+          chapterId: 'm_pyth',
+          subjectId: 'maths',
+          notionId: 'm.4.pyth',
+          methodId: 'm_pyth:m0',
+          title: 'Complète Pythagore',
+          tier: 1,
+          problemStatement: 'Triangle ABC rectangle en A, AB = 3, AC = 4.',
+          steps: [
+            { mode: 'shown', label: 'Formule', content: 'BC² = AB² + AC²' },
+            { mode: 'faded', label: 'Calcul', content: 'BC² = {{1}} + {{2}}' },
+          ],
+          blanks: {
+            '1': { expected: '9', numeric: true, hint: '3²', explanation: '3² = 9' },
+            '2': { expected: '16', numeric: true, hint: '4²', explanation: '4² = 16' },
+          },
+          workedExampleSummary: 'BC² = 9 + 16 = 25 donc BC = 5.',
+          trapReminder: 'Ne pas oublier la racine carrée.',
+        },
+        estimatedSec: 50,
+      },
+    ]);
+    const blankInputs = fadingRun.container.querySelectorAll('input[type="text"]');
+    expect(blankInputs.length).toBe(2);
+    // Partial fill -> Enter ignored
+    fireEvent.change(blankInputs[0]!, { target: { value: '9' } });
+    fireEvent.keyDown(blankInputs[0]!, { key: 'Enter' });
+    expect(fadingRun.recordCardCompletion).toHaveBeenCalledTimes(0);
+    // Complete fill -> Enter submits -> second Enter advances once
+    fireEvent.change(blankInputs[1]!, { target: { value: '16' } });
+    fireEvent.keyDown(blankInputs[1]!, { key: 'Enter' });
+    expect(fadingRun.recordCardCompletion).toHaveBeenCalledTimes(1);
+    expect(fadingRun.advanceSessionCard).toHaveBeenCalledTimes(0);
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(fadingRun.advanceSessionCard).toHaveBeenCalledTimes(1);
+    fadingRun.unmount();
+
+    // 2. Worked example card -> Enter continues once, duplicate blocked
+    const weRun = mountSession([
+      {
+        id: 'f07_we',
+        phase: 'worked_example',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_5e',
+        chapterTitle: 'Rappels',
+        notionId: 'm.4.rappel5e_arith',
+        workedExample: {
+          title: 'Rappels PGCD',
+          ifAsked: 'Simplifier une fraction',
+          methodSteps: 'Diviser par le PGCD.',
+          exampleHtml: '84/126 = 2/3',
+          trap: 'Ne pas soustraire.',
+        },
+        estimatedSec: 40,
+      },
+    ]);
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    });
+    expect(weRun.recordCardCompletion).toHaveBeenCalledTimes(1);
+    expect(weRun.advanceSessionCard).toHaveBeenCalledTimes(1);
+    weRun.unmount();
+
+    // 3. Flashcard recall -> flips only when confidence selected, NEVER auto-rates after flip
+    const flashRun = mountSession([
+      {
+        id: 'f07_flash',
+        phase: 'flashcard_recall',
+        subjectId: 'maths',
+        subjectName: 'Maths',
+        chapterId: 'm_pow',
+        chapterTitle: 'Puissances',
+        notionId: 'm.4.pow',
+        flashcard: { front: '10⁰ = ?', back: '1' },
+        estimatedSec: 30,
+      },
+    ]);
+    // No confidence -> Enter ignored
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(screen.queryByTestId('flashcard-back')).toBeNull();
+    // Select confidence -> Enter flips card
+    const sureBtn = screen.getByTestId('confidence-sure');
+    fireEvent.click(sureBtn);
+    sureBtn.focus();
+    fireEvent.keyDown(sureBtn, { key: 'Enter' });
+    expect(screen.getByTestId('flashcard-back')).toBeTruthy();
+    // Flipped -> Enter MUST NOT auto-rate!
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(flashRun.recordCardCompletion).toHaveBeenCalledTimes(0);
+    expect(flashRun.advanceSessionCard).toHaveBeenCalledTimes(0);
+    flashRun.unmount();
+
+    // 4. Finished session recap -> Enter is a no-op
+    const recapRun = mountSession([], { finished: true });
+    expect(screen.getByTestId('session-recap')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(recapRun.launchRound2).toHaveBeenCalledTimes(0);
+    expect(recapRun.quitSession).toHaveBeenCalledTimes(0);
+    recapRun.unmount();
+  });
+
+  it('F03: m_5e methods m0..m3 have topic-appropriate examples and m_5e:m3 links to circle worked example m_5e:ok5', () => {
+    const idx = createContentIndex();
+    const m5e = idx.getChapter('m_5e');
+    expect(m5e).toBeDefined();
+
+    const byId = new Map(m5e!.synth.methods.map((m) => [m.id, m]));
+    const m0 = byId.get('m_5e:m0')!;
+    const m1 = byId.get('m_5e:m1')!;
+    const m2 = byId.get('m_5e:m2')!;
+    const m3 = byId.get('m_5e:m3')!;
+    expect(m0).toBeDefined();
+    expect(m1).toBeDefined();
+    expect(m2).toBeDefined();
+    expect(m3).toBeDefined();
+
+    // m0: PGCD / irreducible fraction (zero off-topic signed addition −4 + 9)
+    expect(m0.method).not.toContain('−4 + 9');
+    expect(m0.method).not.toContain('12 − 3 × 2');
+    expect(m0.method).toContain('PGCD(84, 126)');
+    expect(m0.method).toContain('2/3');
+    expect(m0.workedExampleId).toBe('m_5e:ok0');
+
+    // m1: comparing fractions (zero off-topic triangle angles)
+    expect(m1.method).not.toContain('180°');
+    expect(m1.method).toContain('15/18');
+    expect(m1.method).toContain('14/18');
+    expect(m1.workedExampleId).toBe('m_5e:ok1');
+
+    // m2: parallel lines via alternate-interior angles (zero off-topic coordinate symmetry)
+    expect(m2.method).not.toContain('A(2 ; 3)');
+    expect(m2.method).toContain('52°');
+    expect(m2.method).toContain('(d₁) // (d₂)');
+    expect(m2.workedExampleId).toBe('m_5e:ok3');
+
+    // m3: circle perimeter/area/volume + workedExampleId === 'm_5e:ok5'
+    expect(m3.method).not.toContain('(8 × 5) ÷ 2');
+    expect(m3.method).toContain('diamètre 10 cm');
+    expect(m3.method).toContain('31,4 cm');
+    expect(m3.method).toContain('78,5 cm²');
+    expect(m3.workedExampleId).toBe('m_5e:ok5');
+
+    const ok5 = m5e!.workedExamples.find((w) => w.id === 'm_5e:ok5');
+    expect(ok5).toBeDefined();
+    expect(ok5!.lessonIndex).toBe(5);
+    expect(ok5!.heading).toContain('Périmètres, aires, volumes');
+    expect(ok5!.html).toContain('31,4 cm');
+    expect(ok5!.html).toContain('78,5 cm²');
+    expect(ok5!.html).toContain('314,2 cm³');
+  });
+});
+

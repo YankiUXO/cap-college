@@ -173,6 +173,14 @@
           "lessonIndex": 4,
           "heading": "Symétrie centrale et parallélogramme",
           "html": "<b>Rédaction attendue au DST.</b> ABCD est un quadrilatère dont les diagonales [AC] et [BD] se coupent en I, avec IA = IC et IB = ID. On donne AB = 5 cm.<br>I est le milieu de [AC] et de [BD]: les diagonales de ABCD se coupent en leur milieu. Or un quadrilatère dont les diagonales se coupent en leur milieu est un parallélogramme. Donc ABCD est un parallélogramme. Ses côtés opposés ont la même longueur, donc <b>CD = AB = 5 cm</b>."
+        },
+        {
+          "id": "m_5e:ok5",
+          "kind": "worked_example",
+          "chapterId": "m_5e",
+          "lessonIndex": 5,
+          "heading": "Périmètres, aires, volumes et conversions",
+          "html": "<b>Rédaction attendue au DST.</b> Un disque a un diamètre d = 10 cm. Calculer son périmètre et son aire (arrondis au dixième), puis le volume d’un cylindre de même base et de hauteur 4 cm.<br>1) Rayon : r = d ÷ 2 = 10 ÷ 2 = <b>5 cm</b>.<br>2) Périmètre : P = 2 × π × 5 = 10π ≈ <b>31,4 cm</b>.<br>3) Aire du disque : A = π × 5² = 25π ≈ <b>78,5 cm²</b>.<br>4) Volume du cylindre : V = π × 5² × 4 = 100π ≈ <b>314,2 cm³</b> (soit environ 0,314 L)."
         }
       ],
       "pitfalls": [
@@ -377,7 +385,7 @@
             "chapterId": "m_5e",
             "subjectId": "maths",
             "ifAsked": "Rendre une fraction irréductible ou trouver un nombre maximal de lots identiques",
-            "method": "Décomposer les deux nombres en produits de facteurs premiers, garder les facteurs communs (Plus Grand Commun Diviseur (PGCD)) puis diviser numérateur et dénominateur, ou les quantités, par ce PGCD. <br><i>Ex. : −4 + 9 = +5 ; 12 − 3 × 2 = 12 − 6 = 6 (multiplication prioritaire).</i>",
+            "method": "Décomposer les deux nombres en produits de facteurs premiers, garder les facteurs communs (Plus Grand Commun Diviseur (PGCD)) puis diviser numérateur et dénominateur, ou les quantités, par ce PGCD. <br><i>Ex. : 84 = 2² × 3 × 7 et 126 = 2 × 3² × 7, donc PGCD(84, 126) = 2 × 3 × 7 = 42 et 84/126 = 2/3 (irréductible).</i>",
             "trap": "Ne jamais compter 1 comme facteur premier et ne jamais soustraire un même nombre en haut et en bas.",
             "notionId": "m.4.rappel5e_arith",
             "workedExampleId": "m_5e:ok0"
@@ -387,7 +395,7 @@
             "chapterId": "m_5e",
             "subjectId": "maths",
             "ifAsked": "Comparer ou ranger des fractions de dénominateurs différents",
-            "method": "Chercher un multiple commun des dénominateurs, écrire chaque fraction avec ce dénominateur, puis comparer les numérateurs. <br><i>Ex. : dans un triangle ABC, si Â = 50° et B̂ = 70°, alors Ĉ = 180° − 120° = 60°.</i>",
+            "method": "Chercher un multiple commun des dénominateurs, écrire chaque fraction avec ce dénominateur, puis comparer les numérateurs. <br><i>Ex. : 5/6 = 15/18 et 7/9 = 14/18 ; comme 15 &gt; 14, on a 5/6 &gt; 7/9.</i>",
             "trap": "Penser à multiplier aussi le numérateur: 5/6 = 15/18 et non 5/18.",
             "notionId": "m.4.rappel5e_arith",
             "workedExampleId": "m_5e:ok1"
@@ -397,7 +405,7 @@
             "chapterId": "m_5e",
             "subjectId": "maths",
             "ifAsked": "Démontrer que deux droites sont parallèles avec des angles",
-            "method": "Nommer la sécante et la paire d’angles (alternes-internes ou correspondants), constater qu’ils ont la même mesure, citer la propriété <b>réciproque</b> et conclure. <br><i>Ex. : le symétrique de A(2 ; 3) par rapport à O(0 ; 0) est A′(−2 ; −3).</i>",
+            "method": "Nommer la sécante et la paire d’angles (alternes-internes ou correspondants), constater qu’ils ont la même mesure, citer la propriété <b>réciproque</b> et conclure. <br><i>Ex. : deux droites (d₁) et (d₂) coupées par une sécante forment deux angles alternes-internes de 52° ; d’après la réciproque, (d₁) // (d₂).</i>",
             "trap": "Utiliser la propriété directe (qui suppose déjà le parallélisme) revient à admettre ce qu’on veut prouver.",
             "notionId": "m.4.rappel5e_geo",
             "workedExampleId": "m_5e:ok3"
@@ -407,10 +415,10 @@
             "chapterId": "m_5e",
             "subjectId": "maths",
             "ifAsked": "Calculer le périmètre, l’aire ou le volume d’une figure avec un cercle",
-            "method": "Convertir toutes les longueurs dans la même unité, diviser le diamètre par 2 pour obtenir r, puis appliquer 2 × π × r, π × r² ou π × r² × h; arrondir seulement à la fin. <br><i>Ex. : aire d’un triangle de base 8 cm et hauteur 5 cm : (8 × 5) ÷ 2 = 20 cm².</i>",
+            "method": "Convertir toutes les longueurs dans la même unité, diviser le diamètre par 2 pour obtenir r, puis appliquer 2 × π × r, π × r² ou π × r² × h; arrondir seulement à la fin. <br><i>Ex. : pour un disque de diamètre 10 cm, r = 10 ÷ 2 = 5 cm ; périmètre = 2 × π × 5 ≈ 31,4 cm et aire = π × 5² ≈ 78,5 cm².</i>",
             "trap": "Aires: 2 rangs par unité (1 m² = 10 000 cm²); volumes: 3 rangs (1 m³ = 1 000 L).",
             "notionId": "m.4.rappel5e_aires",
-            "workedExampleId": "m_5e:ok3"
+            "workedExampleId": "m_5e:ok5"
           }
         ],
         "fig": {
@@ -550,7 +558,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tolerance": 0.051,
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Identifie la grandeur demandée : le périmètre (longueur du contour) d'un cercle à partir de son rayon r.",
+            "Applique P = 2 × π × r (ne confonds pas avec l'aire π × r²) puis arrondis le résultat au dixième."
+          ]
         },
         {
           "id": "m_5e:q8",
@@ -562,7 +574,11 @@
           "notionId": "m.4.rappel5e_arith",
           "chapterId": "m_5e",
           "subjectId": "maths",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Le nombre maximal de lots identiques sans reste est le plus grand diviseur commun (PGCD) de 24 et 36.",
+            "Liste les diviseurs communs (ou décompose 24 et 36 en facteurs premiers) et garde le plus grand diviseur partagé."
+          ]
         },
         {
           "id": "m_5e:q9",
@@ -593,7 +609,11 @@
             "Elles sont sécantes",
             "On ne peut rien dire"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Observe la position des deux angles de 52° par rapport à la sécante : ils sont alternes-internes et de même mesure.",
+            "Rappelle-toi la propriété réciproque sur deux droites coupées par une sécante qui forment des angles alternes-internes égaux."
+          ]
         }
       ],
       "dsts": [],
@@ -1129,7 +1149,11 @@
           "notionId": "m.4.rel_prio",
           "chapterId": "m_rel",
           "subjectId": "maths",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Respecte strictement les priorités opératoires : commence par le calcul à l'intérieur des parenthèses, puis la multiplication.",
+            "Attention aux signes : soustraire un nombre négatif revient à ajouter son opposé (a − (−b) = a + b)."
+          ]
         },
         {
           "id": "m_rel:q4",
@@ -1238,7 +1262,11 @@
             "−1/2",
             "1/3"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère l'ordre des priorités : la multiplication de fractions passe avant la soustraction.",
+            "Multiplie les deux fractions et simplifie au maximum, puis transforme 1 en fraction de même dénominateur pour soustraire."
+          ]
         },
         {
           "id": "m_rel:q11",
@@ -1302,7 +1330,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Un écart d'altitude se calcule en soustrayant l'altitude la plus basse à l'altitude la plus élevée.",
+            "Pose altitude_max − altitude_min en prenant soin des parenthèses autour de −430 : soustraire un négatif revient à additionner."
+          ]
         },
         {
           "id": "m_rel:q15",
@@ -1319,7 +1351,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Prendre une fraction d'une quantité revient à multiplier cette quantité par la fraction.",
+            "Calcule (250 × 3) ÷ 4 (ou divise d'abord 250 par 4 pour obtenir un quart, puis multiplie par 3)."
+          ]
         },
         {
           "id": "m_rel:q16",
@@ -1898,7 +1934,11 @@
             "−6",
             "6"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Observe l'absence de parenthèses autour de −3 : l'exposant 2 est prioritaire sur le signe moins placé devant.",
+            "Calcule d'abord le carré de 3 seul, puis applique le signe « − » devant le résultat (contrairement à (−3)²)."
+          ]
         },
         {
           "id": "m_pow:q2",
@@ -2036,7 +2076,11 @@
           "chapterId": "m_pow",
           "subjectId": "maths",
           "unit": "Go",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour trouver combien de Go contient le disque, divise la capacité totale en octets par la taille d'un Go.",
+            "Applique la règle du quotient de puissances de 10 : 10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ, puis écris le résultat en nombre entier."
+          ]
         },
         {
           "id": "m_pow:q11",
@@ -2054,7 +2098,11 @@
             "10<sup>4</sup>",
             "10<sup>−5</sup>"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Commence par écrire 0,000 38 en notation scientifique a × 10ⁿ avec 1 ≤ a < 10 et un exposant négatif.",
+            "Compare le nombre a à 5 : si a < 5, l'ordre de grandeur est 10ⁿ ; si a ≥ 5, on passe à la puissance de 10 supérieure."
+          ]
         },
         {
           "id": "m_pow:q12",
@@ -2070,7 +2118,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Divise la capacité totale du disque (10¹² octets) par la taille d'une photo (4 × 10⁶ octets).",
+            "Simplifie d'abord les puissances de 10 (10¹² ÷ 10⁶ = 10⁶), puis divise ce million par 4."
+          ]
         },
         {
           "id": "m_pow:q13",
@@ -2108,7 +2160,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Convertis d'abord 3 heures en minutes pour compter le nombre exact n de divisions de 20 minutes.",
+            "À chaque division l'effectif est multiplié par 2 : au bout de n divisions à partir d'une bactérie, on obtient 2ⁿ."
+          ]
         },
         {
           "id": "m_pow:q15",
@@ -2130,7 +2186,11 @@
             "8,9 × 10<sup>7</sup>",
             "10<sup>7</sup>"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Tous les nombres sont déjà en notation scientifique : ne regarde pas le chiffre devant en premier !",
+            "Compare d'abord les exposants de 10 : le plus grand exposant l'emporte toujours sur un exposant inférieur."
+          ]
         },
         {
           "id": "m_pow:q16",
@@ -2669,7 +2729,11 @@
             "x² + 5x + 25",
             "2x + 10"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Élever une somme au carré ne se limite pas à élever chaque terme au carré : réécris (x + 5)² = (x + 5)(x + 5).",
+            "Applique la double distributivité (4 produits), puis additionne les deux termes en x obtenus au milieu."
+          ]
         },
         {
           "id": "m_lit:q6",
@@ -2712,7 +2776,11 @@
           "chapterId": "m_lit",
           "subjectId": "maths",
           "unit": "cm",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Exprime le périmètre du rectangle en fonction de x : P = 2 × (Longueur + largeur).",
+            "Pose l'équation 2(x + 3) + 2x = 26, réduis le membre de gauche, puis isole x en deux étapes."
+          ]
         },
         {
           "id": "m_lit:q9",
@@ -2758,7 +2826,11 @@
           "notionId": "m.4.lit_prob",
           "chapterId": "m_lit",
           "subjectId": "maths",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Remplace chaque x par −3 en mettant impérativement des parenthèses : 2 × (−3)² − (−3).",
+            "Calcule d'abord (−3)² (un carré est toujours positif), multiplie par 2, puis attention au double signe « − (−3) »."
+          ]
         },
         {
           "id": "m_lit:q12",
@@ -2774,7 +2846,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Note x le nombre de séances et écris le coût total de la formule A puis celui de la formule B en fonction de x.",
+            "Résous l'équation 30 + 4x = 10x en regroupant les termes en x d'un même côté pour isoler x."
+          ]
         },
         {
           "id": "m_lit:q13",
@@ -2791,7 +2867,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Traduis le tarif du taxi par l'équation 4 + 1,5x = 19, où x désigne le nombre de kilomètres parcourus.",
+            "Commence par soustraire la prise en charge fixe (4 €) du prix total, puis divise le reste par le tarif au kilomètre."
+          ]
         },
         {
           "id": "m_lit:q14",
@@ -2852,7 +2932,11 @@
             "x² + 2x + 4",
             "4x + 4"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Exprime d'abord la nouvelle longueur du côté du carré après agrandissement de 2 m, puis son aire (côté × côté).",
+            "Développe (x + 2)(x + 2) par double distributivité et regroupe les deux termes en x : n'oublie pas le double produit !"
+          ]
         }
       ],
       "dsts": [],
@@ -3467,7 +3551,11 @@
           "chapterId": "m_pyth",
           "subjectId": "maths",
           "unit": "m",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Modélise la situation par un triangle rectangle (mur perpendiculaire au sol) où l'échelle est l'hypoténuse.",
+            "Comme tu cherches un côté de l'angle droit, soustrais les carrés (h² = 5² − 1,4²) avant de prendre la racine carrée."
+          ]
         },
         {
           "id": "m_pyth:q6",
@@ -3481,7 +3569,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tolerance": 0.051,
-          "points": 1
+          "points": 1,
+          "hints": [
+            "La diagonale partage l'écran rectangulaire en deux triangles rectangles dont elle est l'hypoténuse.",
+            "Applique le théorème de Pythagore (d² = L² + l²), calcule la racine carrée et arrondis au dixième."
+          ]
         },
         {
           "id": "m_pyth:q7",
@@ -3541,7 +3633,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tolerance": 0.051,
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Deux côtés consécutifs c du carré et sa diagonale de 10 cm forment un triangle rectangle isocèle.",
+            "Écris c² + c² = 10², simplifie en 2c² = 100, divise par 2 pour trouver c², puis prends la racine carrée (au dixième)."
+          ]
         },
         {
           "id": "m_pyth:q11",
@@ -3576,7 +3672,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour que l'angle entre les deux murs soit droit, les trois longueurs doivent vérifier l'égalité de Pythagore.",
+            "Calcule la somme des carrés 60² + 80², puis prends la racine carrée pour trouver la diagonale attendue."
+          ]
         },
         {
           "id": "m_pyth:q13",
@@ -3611,7 +3711,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Les deux côtés perpendiculaires du terrain et sa diagonale forment un triangle rectangle d'hypoténuse la diagonale.",
+            "Additionne 105² et 68², puis calcule la racine carrée de la somme et arrondis à l'unité (au mètre près)."
+          ]
         },
         {
           "id": "m_pyth:q15",
@@ -3629,7 +3733,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Utilise le théorème de Pythagore dans le triangle rectangle formé par la longueur, la largeur et la diagonale.",
+            "Calcule d² = 89² + 50², prends la racine carrée du résultat et arrondis au centimètre le plus proche."
+          ]
         },
         {
           "id": "m_pyth:q16",
@@ -4274,7 +4382,11 @@
             "10 km",
             "25 km"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "À l'échelle 1/25 000, chaque centimètre mesuré sur la carte correspond à 25 000 cm dans la réalité.",
+            "Multiplie 4 cm par 25 000 pour obtenir la distance réelle en centimètres, puis divise par 100 pour des mètres ou par 100 000 pour des kilomètres."
+          ]
         },
         {
           "id": "m_prop:q6",
@@ -4379,7 +4491,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Le prix est proportionnel à la masse : commence par exprimer 750 g en kilogrammes (ou passe par un tableau de proportionnalité).",
+            "Divise le prix (3,15 €) par la masse en kilogrammes (0,75 kg) pour obtenir le prix d'un kilogramme."
+          ]
         },
         {
           "id": "m_prop:q13",
@@ -4430,7 +4546,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Attention : la hausse de 20 % s'applique sur le prix déjà baissé, et non sur les 100 € initiaux !",
+            "Calcule étape par étape avec les coefficients multiplicateurs : multiplie par 0,80 puis multiplie le résultat par 1,20."
+          ]
         },
         {
           "id": "m_prop:q16",
@@ -4465,7 +4585,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "La distance parcourue en 1 seconde correspond directement à la vitesse exprimée en mètres par seconde (m/s).",
+            "Convertis 130 km/h en m/s en divisant par 3,6 (car 1 km = 1 000 m et 1 h = 3 600 s), puis arrondis à l'unité."
+          ]
         }
       ],
       "dsts": [],
@@ -4963,7 +5087,11 @@
           "notionId": "m.4.stat_med",
           "chapterId": "m_stat",
           "subjectId": "maths",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Ne calcule jamais une médiane dans le désordre : range d'abord les 6 valeurs par ordre croissant.",
+            "L'effectif (6) est pair : la médiane est la moyenne entre la 3ᵉ et la 4ᵉ valeur de la série ordonnée."
+          ]
         },
         {
           "id": "m_stat:q2",
@@ -5019,7 +5147,11 @@
           "notionId": "m.4.stat_ind",
           "chapterId": "m_stat",
           "subjectId": "maths",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Il s'agit d'une moyenne pondérée : chaque note compte autant de fois que son effectif d'élèves.",
+            "Multiplie chaque note par son effectif, additionne ces trois produits, puis divise par l'effectif total d'élèves (pas par 3)."
+          ]
         },
         {
           "id": "m_stat:q6",
@@ -5113,7 +5245,11 @@
           "chapterId": "m_stat",
           "subjectId": "maths",
           "unit": "°C",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "L'étendue d'une série statistique mesure l'écart entre la valeur maximale et la valeur minimale.",
+            "Repère la température la plus haute et la plus basse (attention au signe négatif), puis calcule max − min."
+          ]
         },
         {
           "id": "m_stat:q12",
@@ -5168,7 +5304,11 @@
             "L’étendue (10 200 €)",
             "Le salaire maximum"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère la valeur extrême (12 000 €), très éloignée des quatre autres salaires de l'entreprise.",
+            "Choisis l'indicateur central qui reste insensible à une valeur extrême, contrairement à celui qu'elle tire vers le haut."
+          ]
         },
         {
           "id": "m_stat:q15",
@@ -5188,7 +5328,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Distingue la probabilité qu'un événement se produise de la durée pendant laquelle il se produit.",
+            "Demande-toi si un pourcentage météorologique mesure la chance qu'il pleuve dans ces conditions ou la fraction du temps où il pleut."
+          ]
         },
         {
           "id": "m_stat:q16",
@@ -5209,7 +5353,366 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "m_stat:dst0",
+          "chapterId": "m_stat",
+          "subjectId": "maths",
+          "title": "Contrôle bilan — Statistiques et probabilités",
+          "desc": "Moyenne pondérée, médiane, étendue, fréquences, représentations graphiques et probabilités simples.",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "m_stat:d0:q0",
+              "section": "Exercice 1 — Notes de devoirs en classe de 4e",
+              "context": "Un professeur relève les notes (sur 20) obtenues par un groupe de 20 élèves : 8 (effectif 2), 10 (effectif 4), 12 (effectif 5), 14 (effectif 6), 16 (effectif 2) et 18 (effectif 1).",
+              "type": "num",
+              "prompt": "Calcule la <b>moyenne pondérée</b> de cette classe (arrondie au dixième si besoin).",
+              "answer": 12.5,
+              "unit": "/20",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "GRAPH",
+                "args": [
+                  {
+                    "mode": "bars",
+                    "title": "Effectifs des notes du groupe de 4e",
+                    "yLbl": "Effectif",
+                    "data": [
+                      {
+                        "lbl": "8",
+                        "v": 2
+                      },
+                      {
+                        "lbl": "10",
+                        "v": 4
+                      },
+                      {
+                        "lbl": "12",
+                        "v": 5
+                      },
+                      {
+                        "lbl": "14",
+                        "v": 6
+                      },
+                      {
+                        "lbl": "16",
+                        "v": 2
+                      },
+                      {
+                        "lbl": "18",
+                        "v": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "explanation": "Somme pondérée = 8×2 + 10×4 + 12×5 + 14×6 + 16×2 + 18×1 = 16 + 40 + 60 + 84 + 32 + 18 = 250. Effectif total = 2 + 4 + 5 + 6 + 2 + 1 = 20. Moyenne = 250 ÷ 20 = 12,5.",
+              "tier": 2,
+              "notionId": "m.4.stat_ind",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q1",
+              "context": "Un professeur relève les notes (sur 20) obtenues par un groupe de 20 élèves : 8 (effectif 2), 10 (effectif 4), 12 (effectif 5), 14 (effectif 6), 16 (effectif 2) et 18 (effectif 1).",
+              "type": "num",
+              "prompt": "Quelle est la <b>fréquence en pourcentage</b> des élèves ayant obtenu une note supérieure ou égale à 14 ?",
+              "answer": 45,
+              "unit": "%",
+              "tolerance": 0.1,
+              "explanation": "Les notes ≥ 14 sont 14 (6 élèves), 16 (2 élèves) et 18 (1 élève), soit 6 + 2 + 1 = 9 élèves sur 20. Fréquence = (9 ÷ 20) × 100 = 45 %.",
+              "tier": 2,
+              "notionId": "m.4.stat_ind",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q2",
+              "context": "Un professeur relève les notes (sur 20) obtenues par un groupe de 20 élèves : 8 (effectif 2), 10 (effectif 4), 12 (effectif 5), 14 (effectif 6), 16 (effectif 2) et 18 (effectif 1).",
+              "type": "num",
+              "prompt": "Détermine la <b>médiane</b> de cette série de 20 notes.",
+              "answer": 12,
+              "tolerance": 0.01,
+              "explanation": "L’effectif total est N = 20 (pair) : la médiane est la moyenne entre la 10e et la 11e valeur ordonnée. Effectifs cumulés : 8 (2), 10 (6), 12 (11). La 10e et la 11e note valent toutes deux 12, donc la médiane est 12.",
+              "tier": 3,
+              "notionId": "m.4.stat_med",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q3",
+              "context": "Un professeur relève les notes (sur 20) obtenues par un groupe de 20 élèves : 8 (effectif 2), 10 (effectif 4), 12 (effectif 5), 14 (effectif 6), 16 (effectif 2) et 18 (effectif 1).",
+              "type": "num",
+              "prompt": "Calcule l’<b>étendue</b> de cette série de notes.",
+              "answer": 10,
+              "tolerance": 0.01,
+              "explanation": "L’étendue est la différence entre la plus grande valeur et la plus petite valeur : 18 − 8 = 10.",
+              "tier": 2,
+              "notionId": "m.4.stat_ind",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q4",
+              "type": "qcm",
+              "prompt": "Dans une autre classe, la médiane d’un devoir est égale à <b>13</b>. Quelle phrase est obligatoirement vraie ?",
+              "opts": [
+                "Au moins la moitié des élèves a obtenu une note supérieure ou égale à 13.",
+                "La moyenne de la classe est exactement égale à 13.",
+                "Aucun élève n’a obtenu une note inférieure à 10.",
+                "Exactement la moitié des élèves a eu 13."
+              ],
+              "answer": 0,
+              "explanation": "Par définition, la médiane partage la série ordonnée en deux groupes de même effectif : au moins 50 % des valeurs sont ≤ 13 et au moins 50 % sont ≥ 13.",
+              "tier": 3,
+              "notionId": "m.4.stat_med",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q5",
+              "type": "tf",
+              "prompt": "Si l’élève qui avait la meilleure note (18) avait finalement 20, la moyenne augmente mais la médiane ne change pas.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "La somme augmente de 2 points donc la moyenne passe de 12,5 à 12,6. En revanche, la 10e et la 11e valeur restent égales à 12 : la médiane est peu sensible aux valeurs extrêmes.",
+              "tier": 3,
+              "notionId": "m.4.stat_med",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q6",
+              "section": "Exercice 2 — Temps de trajet et problèmes statistiques",
+              "type": "num",
+              "prompt": "Le diagramme ci-dessous indique les durées de trajet (en min) de 4 élèves : Maya (12 min), Hugo (18 min), Inès (24 min) et Noé (14 min). Calcule la <b>durée moyenne</b> de trajet.",
+              "answer": 17,
+              "unit": "min",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Maya",
+                      12
+                    ],
+                    [
+                      "Hugo",
+                      18
+                    ],
+                    [
+                      "Inès",
+                      24
+                    ],
+                    [
+                      "Noé",
+                      14
+                    ]
+                  ],
+                  {
+                    "u": "min",
+                    "t": "Durée de trajet domicile–collège"
+                  }
+                ]
+              },
+              "explanation": "Moyenne = (12 + 18 + 24 + 14) ÷ 4 = 68 ÷ 4 = 17 min.",
+              "tier": 2,
+              "notionId": "m.4.stat_ind",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q7",
+              "type": "num",
+              "prompt": "On relève les 7 températures maximales (en °C) d’une semaine : <b>19 ; 14 ; 22 ; 17 ; 15 ; 21 ; 18</b>. Quelle est la <b>médiane</b> de cette série ?",
+              "answer": 18,
+              "unit": "°C",
+              "tolerance": 0.01,
+              "explanation": "On range d’abord dans l’ordre croissant : 14 ; 15 ; 17 ; 18 ; 19 ; 21 ; 22. Comme N = 7 est impair, la médiane est la (7+1)/2 = 4e valeur, soit 18 °C.",
+              "tier": 2,
+              "notionId": "m.4.stat_med",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q8",
+              "type": "num",
+              "prompt": "Léa a obtenu 11, 13, 15 et 12 à ses quatre premiers devoirs (même coefficient). Quelle note doit-elle obtenir au <b>5e devoir</b> pour avoir exactement <b>13,4</b> de moyenne ?",
+              "answer": 16,
+              "unit": "/20",
+              "tolerance": 0.05,
+              "explanation": "Pour obtenir 13,4 sur 5 devoirs, la somme totale doit être 5 × 13,4 = 67. Or 11 + 13 + 15 + 12 = 51. Il lui faut donc 67 − 51 = 16.",
+              "tier": 4,
+              "notionId": "m.4.stat_ind",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q9",
+              "type": "order",
+              "prompt": "Remets dans l’ordre logique les étapes pour calculer la médiane d’une série de 10 valeurs brutes.",
+              "items": [
+                "Ranger toutes les valeurs dans l’ordre croissant",
+                "Vérifier que l’effectif total N = 10 est pair",
+                "Repérer la 5e et la 6e valeur de la liste ordonnée",
+                "Calculer la demi-somme de ces deux valeurs centrales"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "On ordonne toujours la série en premier, puis pour un effectif pair N = 2k, la médiane est la moyenne entre la k-ième et la (k+1)-ième valeur.",
+              "tier": 3,
+              "notionId": "m.4.stat_med",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q10",
+              "section": "Exercice 3 — Expériences aléatoires et probabilités",
+              "context": "Une urne opaque contient 20 jetons indiscernables au toucher : 7 jetons bleus, 5 jetons rouges et 8 jetons verts. On tire un jeton au hasard.",
+              "type": "num",
+              "prompt": "Quelle est la probabilité de tirer un jeton <b>rouge</b> ? (Donne le résultat en écriture décimale ou fractionnaire.)",
+              "answer": 0.25,
+              "acceptFraction": true,
+              "tolerance": 0.005,
+              "explanation": "Il y a 5 jetons rouges sur 20 jetons équiprobables : P(rouge) = 5/20 = 1/4 = 0,25.",
+              "tier": 2,
+              "notionId": "m.4.proba_base",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q11",
+              "context": "Une urne opaque contient 20 jetons indiscernables au toucher : 7 jetons bleus, 5 jetons rouges et 8 jetons verts. On tire un jeton au hasard.",
+              "type": "num",
+              "prompt": "Calcule la probabilité de l’événement contraire <b>« ne pas tirer un jeton bleu »</b>.",
+              "answer": 0.65,
+              "acceptFraction": true,
+              "tolerance": 0.005,
+              "explanation": "P(bleu) = 7/20 = 0,35. L’événement contraire a pour probabilité P(non bleu) = 1 − 7/20 = 13/20 = 0,65 (soit les 5 rouges + 8 verts = 13 jetons).",
+              "tier": 2,
+              "notionId": "m.4.proba_base",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q12",
+              "type": "qcm",
+              "prompt": "On fait tourner une roue équilibrée divisée en 8 secteurs numérotés de 1 à 8. Quelle est la probabilité d’obtenir un <b>nombre premier</b> ?",
+              "opts": [
+                "1/4",
+                "3/8",
+                "1/2",
+                "5/8"
+              ],
+              "answer": 2,
+              "explanation": "Les nombres premiers entre 1 et 8 sont 2, 3, 5 et 7 (rappel : 1 n’est pas premier). Cela fait 4 issues favorables sur 8, soit 4/8 = 1/2.",
+              "tier": 3,
+              "notionId": "m.4.proba_base",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q13",
+              "type": "multi",
+              "prompt": "Parmi les propriétés suivantes sur les probabilités, sélectionne <b>toutes celles qui sont vraies</b>.",
+              "opts": [
+                "Une probabilité est toujours comprise entre 0 et 1.",
+                "La probabilité d’un événement impossible vaut 0.",
+                "La somme des probabilités de toutes les issues élémentaires vaut 1.",
+                "Si P(A) = 0,4, alors P(non A) = −0,4."
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "0 ≤ P(E) ≤ 1, P(impossible) = 0, la somme des probabilités des issues vaut 1, et P(non A) = 1 − P(A) = 0,6 (jamais négative).",
+              "tier": 3,
+              "notionId": "m.4.proba_base",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q14",
+              "type": "match",
+              "prompt": "On lance un dé équilibré à 12 faces numérotées de 1 à 12. Associe chaque événement à sa probabilité simplifiée.",
+              "items": [
+                [
+                  "Obtenir un multiple de 4 (4, 8, 12)",
+                  "1/4"
+                ],
+                [
+                  "Obtenir un nombre pair",
+                  "1/2"
+                ],
+                [
+                  "Obtenir un diviseur de 12 (1, 2, 3, 4, 6, 12) supérieur à 5",
+                  "1/6"
+                ],
+                [
+                  "Obtenir un nombre supérieur ou égal à 13",
+                  "0"
+                ]
+              ],
+              "choices": [
+                "1/4",
+                "1/2",
+                "1/6",
+                "0"
+              ],
+              "answer": [
+                "1/4",
+                "1/2",
+                "1/6",
+                "0"
+              ],
+              "explanation": "Multiples de 4 : 3/12 = 1/4 ; pairs : 6/12 = 1/2 ; diviseurs de 12 > 5 : {6, 12} soit 2/12 = 1/6 ; ≥ 13 : événement impossible (0).",
+              "tier": 3,
+              "notionId": "m.4.proba_base",
+              "points": 1.5,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m_stat:d0:q15",
+              "type": "num",
+              "prompt": "Un joueur de basket réussit ses lancers francs avec une probabilité de <b>0,75</b>. Sur une série de <b>160</b> lancers indépendants, combien de paniers peut-on attendre en moyenne ?",
+              "answer": 120,
+              "tolerance": 0.1,
+              "explanation": "Pour un grand nombre d’essais, la fréquence se stabilise autour de la probabilité : effectif attendu = 0,75 × 160 = 120 paniers.",
+              "tier": 4,
+              "notionId": "m.4.proba_base",
+              "points": 1,
+              "chapterId": "m_stat",
+              "subjectId": "maths"
+            }
+          ]
+        }
+      ],
       "gen": [
         "stat_mean",
         "stat_med",
@@ -5808,7 +6311,11 @@
           "chapterId": "m_geo",
           "subjectId": "maths",
           "unit": "cm³",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Lors d'une réduction de rapport k, les longueurs sont multipliées par k, les aires par k² et les volumes par k³.",
+            "Ne divise pas simplement par 2 : multiplie le volume initial par (1/2)³, c'est-à-dire par 1/8."
+          ]
         },
         {
           "id": "m_geo:q3",
@@ -5910,7 +6417,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Les rayons du Soleil étant parallèles, les hauteurs et les longueurs d'ombres sont proportionnelles (configuration de Thalès).",
+            "Pose l'égalité des quotients h_arbre ÷ 12 = 1,5 ÷ 2, puis utilise le produit en croix pour trouver la hauteur."
+          ]
         },
         {
           "id": "m_geo:q10",
@@ -5928,7 +6439,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Un cône de révolution a un volume égal au tiers de celui du cylindre de même base et même hauteur.",
+            "Applique V = (π × r² × h) ÷ 3 avec r = 3 cm et h = 10 cm, puis arrondis au cm³ près."
+          ]
         },
         {
           "id": "m_geo:q11",
@@ -5945,7 +6460,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Le volume d'une pyramide vaut V = (Aire_base × hauteur) ÷ 3 : commence par calculer l'aire du carré de base.",
+            "Calcule d'abord 35², multiplie par la hauteur 21,6 m, puis divise le résultat par 3."
+          ]
         },
         {
           "id": "m_geo:q12",
@@ -5961,7 +6480,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "La quantité d'encre dépend de l'aire de la photo, et ses deux dimensions sont agrandies d'un rapport k = 2.",
+            "Rappelle-toi par quelle puissance du rapport k est multipliée une aire lors d'un agrandissement (k²)."
+          ]
         },
         {
           "id": "m_geo:q13",
@@ -5978,7 +6501,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Comme la réponse est attendue en centimètres, convertis d'abord la longueur réelle du wagon (26,1 m) en cm.",
+            "Une fois la longueur réelle exprimée en cm (× 100), divise-la par le dénominateur de l'échelle (87)."
+          ]
         }
       ],
       "dsts": [],
@@ -6583,7 +7110,11 @@
             "ses angles opposés sont égaux",
             "le théorème de Pythagore"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère le rôle du segment [AC] dans le quadrilatère ABCD : il relie deux sommets opposés.",
+            "Choisis la propriété caractéristique du parallélogramme qui porte précisément sur l'intersection de ces deux segments."
+          ]
         },
         {
           "id": "m4_quadri:q11",
@@ -6617,7 +7148,11 @@
             "un losange",
             "un trapèze"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Traduis « D est le symétrique de I par rapport à H » en une information sur le point H et le segment [ID].",
+            "Compare les positions de H sur les segments [FE] et [ID] : quel quadrilatère obtient-on quand deux segments partagent leur centre ?"
+          ]
         },
         {
           "id": "m4_quadri:q13",
@@ -6638,7 +7173,11 @@
             "un carré",
             "un trapèze rectangle"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Tu sais déjà que FIED est un parallélogramme et on t'ajoute une seule information supplémentaire : un angle de 90°.",
+            "Rappelle-toi la hiérarchie des quadrilatères : quel quadrilatère particulier est défini par « parallélogramme + un angle droit » ?"
+          ]
         },
         {
           "id": "m4_quadri:q14",
@@ -6677,7 +7216,11 @@
             "Rectangle",
             "Losange"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Distingue deux familles de propriétés d'un parallélogramme : celles liées aux angles droits/longueurs de diagonales et celles liées aux côtés égaux/orthogonalité.",
+            "Fais un rapide croquis mental des deux figures particulières pour vérifier ce qui caractérise leurs diagonales et leurs côtés."
+          ]
         },
         {
           "id": "m4_quadri:q15",
@@ -7247,7 +7790,11 @@
           "unit": "°",
           "tolerance": 0.051,
           "tag": "Calculer un angle",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère bien les côtés : [RT] est l'hypoténuse, mais [RS] est le côté opposé à T̂ (et donc adjacent à l'autre angle aigu R̂).",
+            "Calcule d'abord cos(R̂) = RS ÷ RT puis R̂ avec arccos, et déduis T̂ grâce à R̂ + T̂ = 90°."
+          ]
         },
         {
           "id": "m4_cosinus:q4",
@@ -7292,7 +7839,11 @@
           "unit": "m",
           "tolerance": 0.006,
           "tag": "Calculer une longueur",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans OES rectangle en O, identifie le côté connu [OE] (adjacent à Ê) et le côté cherché [ES] (hypoténuse).",
+            "Écris cos(Ê) = OE ÷ ES : pour isoler l'hypoténuse ES, il faut diviser (ES = OE ÷ cos 45°), pas multiplier !"
+          ]
         },
         {
           "id": "m4_cosinus:q7",
@@ -7375,7 +7926,11 @@
           "dstIndices": [
             3
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans le triangle rectangle (mur ⊥ sol), l'échelle (4 m) est l'hypoténuse et la distance au sol est adjacente à 70°.",
+            "Écris cos(70°) = distance ÷ 4, puis isole la distance en multipliant par 4 et arrondis au centième."
+          ]
         },
         {
           "id": "m4_cosinus:q12",
@@ -7393,7 +7948,11 @@
           "dstIndices": [
             3
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans le triangle rectangle, la rampe (6 m) est l'hypoténuse et la portée horizontale (5,9 m) est adjacente à l'angle cherché.",
+            "Calcule directement cos(α) = 5,9 ÷ 6, puis utilise arccos (calculatrice en degrés) et arrondis au dixième."
+          ]
         },
         {
           "id": "m4_cosinus:q13",
@@ -7915,7 +8474,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tag": "Triangles semblables",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Deux triangles semblables ont des longueurs de côtés homologues proportionnelles : l'égalité de rapports est déjà fournie.",
+            "Remplace AB, BC et DC par leurs valeurs dans ED / AB = DC / BC, puis calcule ED par produit en croix."
+          ]
         },
         {
           "id": "m4_transfo:q7",
@@ -7951,7 +8514,11 @@
             "égaux",
             "rectangles"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour tester si deux triangles sont semblables à partir de leurs côtés, compare les longueurs rangées dans l'ordre croissant.",
+            "Calcule les trois quotients (grand côté ÷ petit côté homologue) et vérifie s'ils sont tous strictement égaux."
+          ]
         },
         {
           "id": "m4_transfo:q9",
@@ -7982,7 +8549,11 @@
           "chapterId": "m4_transfo",
           "subjectId": "maths",
           "unit": "°",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Deux triangles qui ont deux angles égaux deux à deux sont semblables : commence par trouver le 3ᵉ angle du premier triangle.",
+            "La somme des trois angles d'un triangle vaut toujours 180° : soustrais 50° et 70° à 180°."
+          ]
         },
         {
           "id": "m4_transfo:q11",
@@ -7998,10 +8569,387 @@
           "dstIndices": [
             3
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans deux triangles semblables, tous les côtés du grand s'obtiennent en multipliant ceux du petit par un même rapport k.",
+            "Calcule d'abord le coefficient d'agrandissement k = 15 ÷ 6 entre les deux côtés homologues connus, puis multiplie 5 cm par k."
+          ]
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "m4_transfo:dst0",
+          "chapterId": "m4_transfo",
+          "subjectId": "maths",
+          "title": "Contrôle bilan — Translation, triangles égaux/semblables et quadrilatères",
+          "desc": "Propriétés de la translation, cas d’égalité et similitude des triangles, caractérisations et démonstrations sur les quadrilatères particuliers.",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "m4_transfo:d0:q0",
+              "section": "Exercice 1 — Translation et conservation des propriétés",
+              "type": "qcm",
+              "prompt": "Sur le schéma ci-dessous, la figure F’ est l’image de F par la translation qui transforme A en A’. Quelle caractéristique définit complètement cette translation ?",
+              "opts": [
+                "Une direction, un sens et une longueur (celle du déplacement de A vers A’).",
+                "Un centre O et un angle de rotation de 180°.",
+                "Un axe de symétrie (d) passant par le milieu de [AA’].",
+                "Un centre O et un rapport d’agrandissement k."
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "TRANSFO",
+                "args": [
+                  {
+                    "mode": "translation",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "Une translation est un glissement rectiligne défini par une direction (droite (AA’)), un sens (de A vers A’) et une longueur (AA’).",
+              "tier": 2,
+              "notionId": "m.4.trans_def",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q1",
+              "type": "num",
+              "prompt": "Un triangle ABC a un périmètre de <b>18,5 cm</b> et une aire de <b>14 cm²</b>. On construit son image A’B’C’ par une translation de longueur 6 cm. Quelle est l’<b>aire</b> (en cm²) du triangle A’B’C’ ?",
+              "answer": 14,
+              "unit": "cm²",
+              "tolerance": 0.01,
+              "explanation": "La translation est une isométrie : elle conserve les longueurs, les angles, les périmètres et les aires. L’aire de A’B’C’ est donc 14 cm².",
+              "tier": 2,
+              "notionId": "m.4.trans_def",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q2",
+              "type": "qcm",
+              "prompt": "La translation qui transforme E en F transforme aussi G en H (avec E, F, G non alignés). Que peut-on affirmer sur le quadrilatère <b>EFHG</b> ?",
+              "opts": [
+                "EFHG est un parallélogramme (attention à l’ordre des sommets !).",
+                "EFGH est toujours un losange.",
+                "Les droites (EF) et (GH) sont perpendiculaires.",
+                "EFHG est nécessairement un rectangle."
+              ],
+              "answer": 0,
+              "explanation": "Par définition de la translation qui envoie E sur F et G sur H, les segments [EF] et [GH] sont parallèles, de même longueur et de même sens : EFHG est un parallélogramme.",
+              "tier": 3,
+              "notionId": "m.4.trans_def",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q3",
+              "type": "tf",
+              "prompt": "Par une translation, l’image d’une droite (d) est toujours une droite (d’) parallèle à (d).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Une translation conserve l’alignement et les directions : toute droite a pour image une droite qui lui est parallèle (ou confondue avec elle).",
+              "tier": 2,
+              "notionId": "m.4.trans_def",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q4",
+              "type": "num",
+              "prompt": "Dans un pavage régulier, on translate un point M(2 ; −3) par la translation qui envoie O(0 ; 0) en P(5 ; 4). Quelle est l’<b>abscisse</b> du point image M’ ?",
+              "answer": 7,
+              "tolerance": 0.01,
+              "explanation": "La translation ajoute +5 à l’abscisse et +4 à l’ordonnée : x_M’ = 2 + 5 = 7 (et y_M’ = −3 + 4 = 1).",
+              "tier": 3,
+              "notionId": "m.4.trans_def",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q5",
+              "section": "Exercice 2 — Triangles égaux et triangles semblables",
+              "type": "qcm",
+              "prompt": "On compare deux triangles ABC et DEF tels que AB = DE = 6 cm, BC = EF = 8 cm et l’angle B̂ = Ê = 52°. Peut-on affirmer qu’ils sont égaux ?",
+              "opts": [
+                "Oui, par le cas CAC (deux côtés de même longueur et l’angle compris égal).",
+                "Oui, uniquement parce que leurs périmètres sont égaux.",
+                "Non, il faut connaître la mesure des trois angles.",
+                "Non, ils sont seulement semblables de rapport 2."
+              ],
+              "answer": 0,
+              "explanation": "Deux triangles ayant un angle de même mesure compris entre deux côtés respectivement de même longueur sont égaux (superposables).",
+              "tier": 2,
+              "notionId": "m.4.tri_egaux",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q6",
+              "type": "multi",
+              "prompt": "Parmi les conditions suivantes, sélectionne <b>toutes celles qui suffisent</b> à prouver que deux triangles sont <b>égaux</b>.",
+              "opts": [
+                "Leurs trois côtés sont deux à deux de même longueur (CCC).",
+                "Ils ont un côté de même longueur compris entre deux angles respectivement égaux (ACA).",
+                "Ils ont leurs trois angles respectivement de même mesure (AAA).",
+                "Ils ont deux côtés de même longueur encadrant un angle de même mesure (CAC)."
+              ],
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Les trois cas d’égalité sont CCC, CAC et ACA. Avoir les trois angles égaux (AAA) prouve que les triangles sont semblables, mais pas forcément égaux (un peut être un agrandissement de l’autre).",
+              "tier": 3,
+              "notionId": "m.4.tri_egaux",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q7",
+              "type": "num",
+              "prompt": "Deux triangles ABC et MNP sont semblables. Les côtés de ABC mesurent <b>4 cm, 6 cm et 9 cm</b>. Le plus petit côté de MNP mesure <b>10 cm</b>. Quelle est la longueur (en cm) du <b>plus grand côté</b> de MNP ?",
+              "answer": 22.5,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "Les longueurs sont proportionnelles. Le rapport d’agrandissement est k = 10 ÷ 4 = 2,5. Le plus grand côté mesure donc 9 × 2,5 = 22,5 cm.",
+              "tier": 3,
+              "notionId": "m.4.tri_semb",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q8",
+              "type": "num",
+              "prompt": "Dans la configuration de Thalès ci-dessous avec (MN) // (BC), les triangles AMN et ABC sont semblables. On donne AM = 4 cm, AB = 10 cm et MN = 5 cm. Calcule <b>BC</b> (en cm).",
+              "answer": 12.5,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "THALES",
+                "args": [
+                  {
+                    "mode": "triangle",
+                    "am": "4 cm",
+                    "ab": "10 cm",
+                    "mn": "5 cm",
+                    "bc": "BC = ?",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "AM/AB = MN/BC ⇒ 4/10 = 5/BC ⇒ BC = (5 × 10) ÷ 4 = 12,5 cm.",
+              "tier": 3,
+              "notionId": "m.4.tri_semb",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q9",
+              "type": "num",
+              "prompt": "Dans un triangle RST, R̂ = 48° et Ŝ = 67°. Un triangle UVW a pour angles Û = 48° et Ŵ = 65°. Quelle est la mesure (en °) de l’angle <b>T̂</b> pour vérifier qu’ils sont semblables ?",
+              "answer": 65,
+              "unit": "°",
+              "tolerance": 0.1,
+              "explanation": "La somme des angles d’un triangle vaut 180° : T̂ = 180 − (48 + 67) = 65°. Les deux triangles ont deux angles respectivement égaux (48° et 65°), ils sont donc semblables.",
+              "tier": 3,
+              "notionId": "m.4.tri_semb",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q10",
+              "section": "Exercice 3 — Parallélogrammes, quadrilatères particuliers et démonstrations",
+              "type": "qcm",
+              "prompt": "Observe le codage du quadrilatère ABCD ci-dessous (4 côtés de même longueur et diagonales perpendiculaires se coupant en leur milieu O). Quelle est sa nature exacte ?",
+              "opts": [
+                "Un losange",
+                "Un rectangle non carré",
+                "Un trapèze isocèle",
+                "Un parallélogramme quelconque"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "GEOM_PLANE",
+                "args": [
+                  {
+                    "type": "losange",
+                    "pts": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "diag": true,
+                    "note": "Codage : 4 côtés égaux et (AC) ⊥ (BD)"
+                  }
+                ]
+              },
+              "explanation": "Un quadrilatère dont les quatre côtés ont la même longueur (ou un parallélogramme à diagonales perpendiculaires) est un losange.",
+              "tier": 2,
+              "notionId": "m.4.quadri_part",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q11",
+              "type": "num",
+              "prompt": "Dans un parallélogramme KLMN, l’angle K̂ mesure <b>118°</b>. Quelle est la mesure (en °) de l’angle consécutif <b>L̂</b> ?",
+              "answer": 62,
+              "unit": "°",
+              "tolerance": 0.1,
+              "fig": {
+                "$fig": "GEOM_PLANE",
+                "args": [
+                  {
+                    "type": "parallelo",
+                    "pts": [
+                      "K",
+                      "L",
+                      "M",
+                      "N"
+                    ],
+                    "diag": false,
+                    "note": "Parallélogramme KLMN : K̂ = 118°"
+                  }
+                ]
+              },
+              "explanation": "Dans un parallélogramme, deux angles consécutifs sont supplémentaires (leur somme vaut 180°) : L̂ = 180° − 118° = 62°.",
+              "tier": 2,
+              "notionId": "m.4.quadri_parall",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q12",
+              "type": "num",
+              "prompt": "Un rectangle ABCD a ses diagonales [AC] et [BD] qui se coupent en O. On sait que <b>OA = 4,6 cm</b>. Quelle est la longueur totale (en cm) de la diagonale <b>BD</b> ?",
+              "answer": 9.2,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "GEOM_PLANE",
+                "args": [
+                  {
+                    "type": "rectangle",
+                    "pts": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "diag": true,
+                    "note": "Rectangle ABCD : OA = 4,6 cm"
+                  }
+                ]
+              },
+              "explanation": "Dans un rectangle, les diagonales se coupent en leur milieu O et ont la même longueur : AC = 2 × OA = 9,2 cm et BD = AC = 9,2 cm.",
+              "tier": 3,
+              "notionId": "m.4.quadri_part",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q13",
+              "type": "match",
+              "prompt": "On sait déjà que PQRS est un parallélogramme. Associe chaque condition supplémentaire au quadrilatère précis obtenu.",
+              "items": [
+                [
+                  "PQ = QR et (PQ) ⊥ (QR)",
+                  "Carré"
+                ],
+                [
+                  "PR = QS (diagonales de même longueur)",
+                  "Rectangle"
+                ],
+                [
+                  "(PR) ⊥ (QS) (diagonales perpendiculaires)",
+                  "Losange"
+                ],
+                [
+                  "Deux angles opposés égaux seulement",
+                  "Parallélogramme (inchangé)"
+                ]
+              ],
+              "choices": [
+                "Carré",
+                "Rectangle",
+                "Losange",
+                "Parallélogramme (inchangé)"
+              ],
+              "answer": [
+                "Carré",
+                "Rectangle",
+                "Losange",
+                "Parallélogramme (inchangé)"
+              ],
+              "explanation": "Un parallélogramme qui a à la fois deux côtés consécutifs égaux (losange) et un angle droit (rectangle) est un carré. Deux angles opposés égaux est déjà vrai dans tout parallélogramme.",
+              "tier": 3,
+              "notionId": "m.4.quadri_demo",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q14",
+              "type": "text",
+              "prompt": "Un quadrilatère possède des diagonales qui se coupent en leur milieu, ont la même longueur et sont perpendiculaires. Quel est le nom exact de ce quadrilatère ?",
+              "answer": [
+                "carré",
+                "carre",
+                "un carré",
+                "un carre"
+              ],
+              "explanation": "Diagonales de même milieu ⇒ parallélogramme ; de même longueur ⇒ rectangle ; perpendiculaires ⇒ losange. À la fois rectangle et losange ⇒ carré.",
+              "tier": 2,
+              "notionId": "m.4.quadri_part",
+              "points": 1,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_transfo:d0:q15",
+              "type": "order",
+              "prompt": "Remets dans l’ordre les 4 étapes de la démonstration prouvant qu’un quadrilatère ABCD (avec O milieu de [AC] et [BD], et AB = BC = 5 cm) est un losange.",
+              "items": [
+                "On sait que O est le milieu commun des diagonales [AC] et [BD]",
+                "Donc le quadrilatère ABCD est un parallélogramme",
+                "Or ce parallélogramme possède deux côtés consécutifs de même longueur (AB = BC)",
+                "Donc ABCD est un losange"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Une démonstration géométrique enchaîne toujours : données sur les diagonales → parallélogramme → propriété supplémentaire (deux côtés consécutifs égaux) → conclusion (losange).",
+              "tier": 4,
+              "notionId": "m.4.quadri_demo",
+              "points": 1.5,
+              "chapterId": "m4_transfo",
+              "subjectId": "maths"
+            }
+          ]
+        }
+      ],
       "gen": [
         "angle_tri",
         "thales",
@@ -8503,7 +9451,11 @@
           "unit": "cm³",
           "tolerance": 0.006,
           "tag": "Volumes",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Repère la nature de la base ABC : c'est un triangle rectangle isocèle (la moitié du carré ABCD), et la hauteur vaut BF = AE.",
+            "Calcule Aire(ABC) = (5 × 5) ÷ 2, puis applique V = (Aire_base × 8,5) ÷ 3 et arrondis au centième."
+          ]
         },
         {
           "id": "m4_espace:q5",
@@ -8517,7 +9469,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tag": "Patrons",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Dans un cône droit, le rayon OA, la hauteur SO et la génératrice SA forment un triangle rectangle en O.",
+            "Applique le théorème de Pythagore dans ce triangle rectangle où SA est l'hypoténuse : SA² = h² + r²."
+          ]
         },
         {
           "id": "m4_espace:q6",
@@ -8531,7 +9487,11 @@
           "subjectId": "maths",
           "unit": "°",
           "tag": "Patrons",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "L'arc du secteur circulaire doit exactement entourer le disque de base : son angle est proportionnel au rapport r ÷ SA.",
+            "Applique la formule de proportionnalité des arcs : α = 360° × r ÷ SA (avec r = 3 cm et SA = 5 cm)."
+          ]
         },
         {
           "id": "m4_espace:q7",
@@ -8642,7 +9602,11 @@
           "dstIndices": [
             3
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Attention au piège d'énoncé : 9,4 cm est le diamètre du cône, pas son rayon !",
+            "Calcule d'abord r = 9,4 ÷ 2, puis applique V = (π × r² × h) ÷ 3 et arrondis au cm³ près."
+          ]
         },
         {
           "id": "m4_espace:q13",
@@ -8660,7 +9624,11 @@
           "dstIndices": [
             3
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Identifie la base de la pyramide (un carré de 9,5 cm de côté) et la formule du volume d'une pyramide.",
+            "Calcule l'aire de la base c² = 9,5², multiplie par la hauteur 19,8 cm, divise par 3 et arrondis au centième."
+          ]
         },
         {
           "id": "m4_espace:q14",
@@ -9233,7 +10201,11 @@
           "unit": "dm³",
           "tolerance": 0.5,
           "tag": "Grandeurs quotients",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Commence par trouver le volume d'essence en litres en divisant le budget total par le prix d'un litre.",
+            "Rappelle-toi la conversion exacte 1 L = 1 dm³, puis arrondis le quotient 50 ÷ 1,809 à l'unité."
+          ]
         },
         {
           "id": "m4_grandeurs:q2",
@@ -9262,7 +10234,11 @@
           "unit": "€",
           "tolerance": 0.006,
           "tag": "Grandeurs produits",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour calculer une énergie en kWh, convertis la puissance en kW (÷ 1 000) et la durée en heures décimales (1 h 30 = 1,5 h).",
+            "Multiplie E = P_kW × t_h pour obtenir les kWh consommés, puis multiplie par 0,1609 € et arrondis au centime."
+          ]
         },
         {
           "id": "m4_grandeurs:q4",
@@ -9291,7 +10267,11 @@
           "unit": "m/s",
           "tolerance": 0.006,
           "tag": "Vitesses",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Pour convertir des km/h en m/s, exprime les kilomètres en mètres (× 1 000) et une heure en secondes (3 600 s).",
+            "Divise 38 000 m par 3 600 s (ou directement 38 ÷ 3,6), puis arrondis au centième."
+          ]
         },
         {
           "id": "m4_grandeurs:q6",
@@ -9319,7 +10299,11 @@
           "subjectId": "maths",
           "unit": "cm",
           "tag": "Échelle",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Sur une carte au 1/400 000, les longueurs réelles sont divisées par 400 000 : commence par tout mettre en cm.",
+            "Convertis 48 km en centimètres (1 km = 100 000 cm), puis divise le résultat par 400 000."
+          ]
         },
         {
           "id": "m4_grandeurs:q8",
@@ -9375,7 +10359,11 @@
           "subjectId": "maths",
           "unit": "€",
           "tag": "Évolutions",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Piège classique : pour retrouver un prix avant remise, on ne rajoute surtout pas 20 % au prix soldé !",
+            "Traduis −20 % en coefficient multiplicateur (1 − 0,20 = 0,80), puis calcule Prix_initial = 78,40 ÷ 0,80."
+          ]
         },
         {
           "id": "m4_grandeurs:q12",
@@ -9389,7 +10377,11 @@
           "subjectId": "maths",
           "unit": "%",
           "tag": "Évolutions",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Calcule d'abord le montant de la baisse en euros (prix de départ − prix final).",
+            "Divise cette réduction par le prix initial (28 € — jamais par le prix final !), puis multiplie par 100."
+          ]
         },
         {
           "id": "m4_grandeurs:q13",
@@ -9430,7 +10422,11 @@
             "1,20",
             "2,40"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Les pourcentages successifs ne s'additionnent pas : traduis chaque hausse de 20 % en coefficient multiplicateur (1,2).",
+            "Multiplie les deux coefficients multiplicateurs entre eux pour trouver le facteur global après deux hausses."
+          ]
         }
       ],
       "dsts": [],
@@ -10058,7 +11054,7 @@
               "subjectId": "maths",
               "section": "Exercice 1 — 1) Sommes",
               "tag": "Additions de relatifs",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q1",
@@ -10071,7 +11067,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Additions de relatifs",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q2",
@@ -10085,7 +11081,7 @@
               "subjectId": "maths",
               "section": "2) Produits et quotients",
               "tag": "Produits et quotients",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q3",
@@ -10098,7 +11094,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Produits et quotients",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q4",
@@ -10111,7 +11107,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Produits et quotients",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q5",
@@ -10126,7 +11122,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Produits et quotients",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q6",
@@ -10139,7 +11135,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Produits et quotients",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d0:q7",
@@ -10365,9 +11361,10 @@
                 "On s’est trompé dans les calculs",
                 "Il faudrait tester tous les nombres"
               ],
-              "points": 2
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst1",
@@ -10543,7 +11540,7 @@
                 "1,34 &lt; −31/23 &lt; 1,35",
                 "−1,36 &lt; −31/23 &lt; −1,35"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d1:q12",
@@ -10556,7 +11553,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Valeurs approchées",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d1:q13",
@@ -10570,7 +11567,7 @@
               "subjectId": "maths",
               "section": "Exercice 3",
               "tag": "Calcul littéral",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d1:q14",
@@ -10589,7 +11586,7 @@
                 "Positif: 24 facteurs négatifs",
                 "Nul"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d1:q15",
@@ -10608,7 +11605,7 @@
                 "Nul",
                 "On ne peut pas savoir"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d1:q16",
@@ -10627,9 +11624,10 @@
                 "Nul",
                 "On ne peut pas savoir"
               ],
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst2",
@@ -10746,7 +11744,7 @@
                 "Non: la glace est plus volumineuse",
                 "On ne peut pas savoir"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d2:q7",
@@ -10762,7 +11760,7 @@
               "tolerance": 0.06,
               "context": "Graphique: 10 L d’eau donnent 11 L de glace.",
               "tag": "Graphique",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d2:q8",
@@ -10777,7 +11775,7 @@
               "unit": "L",
               "context": "Graphique: 10 L d’eau donnent 11 L de glace.",
               "tag": "Graphique",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d2:q9",
@@ -10792,7 +11790,7 @@
               "unit": "L",
               "context": "Graphique: 10 L d’eau donnent 11 L de glace.",
               "tag": "Graphique",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d2:q10",
@@ -10808,7 +11806,7 @@
               "context": "Mélange: 3 L d’huile pour 100 L d’essence (soit 103 L de mélange).",
               "section": "Exercice 4",
               "tag": "Proportionnalité",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_dst:d2:q11",
@@ -10824,7 +11822,7 @@
               "tolerance": 0.0011,
               "context": "Mélange: 3 L d’huile pour 100 L d’essence (soit 103 L de mélange).",
               "tag": "Proportionnalité",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_dst:d2:q12",
@@ -10838,7 +11836,7 @@
               "subjectId": "maths",
               "unit": "dm³",
               "tag": "Volumes",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_dst:d2:q13",
@@ -10852,9 +11850,10 @@
               "subjectId": "maths",
               "unit": "min",
               "tag": "Grandeurs quotients",
-              "points": 1
+              "points": 2
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst3",
@@ -10883,7 +11882,7 @@
                 "Contraposée du théorème de Thalès",
                 "Les droites semblent parallèles sur la figure"
               ],
-              "points": 2
+              "points": 3
             },
             {
               "id": "m4_annales_dst:d3:q1",
@@ -10897,7 +11896,7 @@
               "subjectId": "maths",
               "context": "Triangle ABE rectangle en E; AB = 15 cm. Les segments [AE] et [EB] sont partagés en 5 graduations régulières: F est à 4 graduations de E sur [EA], M à 4 graduations de E sur [EB]. [EN] est la hauteur issue de E; I est l’intersection de (FM) et (NE).",
               "tag": "Thalès",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d3:q2",
@@ -10912,7 +11911,7 @@
               "unit": "cm",
               "context": "Triangle ABE rectangle en E; AB = 15 cm. Les segments [AE] et [EB] sont partagés en 5 graduations régulières: F est à 4 graduations de E sur [EA], M à 4 graduations de E sur [EB]. [EN] est la hauteur issue de E; I est l’intersection de (FM) et (NE).",
               "tag": "Thalès",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_dst:d3:q3",
@@ -10932,7 +11931,7 @@
                 "√394 cm",
                 "7,5 cm"
               ],
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_dst:d3:q4",
@@ -10952,7 +11951,7 @@
                 "FI = IE",
                 "Il a deux côtés parallèles"
               ],
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_dst:d3:q5",
@@ -10968,7 +11967,7 @@
               "acceptFraction": true,
               "section": "Exercice 2 — Fractions",
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d3:q6",
@@ -10983,7 +11982,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d3:q7",
@@ -10998,7 +11997,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d3:q8",
@@ -11013,7 +12012,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d3:q9",
@@ -11044,9 +12043,10 @@
                 "8 cm",
                 "16 cm"
               ],
-              "points": 1
+              "points": 2
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst4",
@@ -11160,7 +12160,7 @@
               "acceptFraction": true,
               "section": "Exercice 2 — Fractions",
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d4:q6",
@@ -11190,7 +12190,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Fractions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d4:q8",
@@ -11206,8 +12206,76 @@
               "acceptFraction": true,
               "tag": "Fractions",
               "points": 1
+            },
+            {
+              "id": "m4_annales_dst:d4:q9",
+              "section": "Exercice 3 — Problèmes de fractions et géométrie",
+              "type": "num",
+              "prompt": "Lors d’une randonnée, Léo parcourt <b>2/5</b> du trajet le matin puis <b>1/3</b> l’après-midi. Quelle fraction du trajet lui reste-t-il à parcourir ? (Réponse irréductible.)",
+              "answer": "4/15",
+              "acceptFraction": true,
+              "irreducible": true,
+              "explanation": "Trajet parcouru = 2/5 + 1/3 = 6/15 + 5/15 = 11/15. Il reste 1 − 11/15 = 4/15 du trajet.",
+              "tier": 3,
+              "notionId": "m.4.frac_ops",
+              "points": 2,
+              "chapterId": "m4_annales_dst",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_dst:d4:q10",
+              "type": "num",
+              "prompt": "Dans un triangle PQR, S ∈ [PQ] et T ∈ [PR] avec (ST) // (QR). On donne PS = 3 cm, PQ = 7,5 cm et QR = 10 cm. Calcule <b>ST</b> (en cm).",
+              "answer": 4,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "THALES",
+                "args": [
+                  {
+                    "mode": "triangle",
+                    "pts": [
+                      "P",
+                      "S",
+                      "Q",
+                      "T",
+                      "R"
+                    ],
+                    "am": "3 cm",
+                    "ab": "7,5 cm",
+                    "mn": "ST = ?",
+                    "bc": "10 cm",
+                    "quiz": true
+                  }
+                ]
+              },
+              "explanation": "D’après le théorème de Thalès : PS/PQ = ST/QR ⇒ 3/7,5 = ST/10 ⇒ ST = (3 × 10) ÷ 7,5 = 4 cm.",
+              "tier": 3,
+              "notionId": "m.4.thales_tri",
+              "points": 2,
+              "chapterId": "m4_annales_dst",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_dst:d4:q11",
+              "type": "qcm",
+              "prompt": "Dans un triangle ABC, on place M ∈ [AB] et N ∈ [AC] tels que AM/AB = 3/5 et AN/AC = 5/8. Que peut-on conclure sur les droites (MN) et (BC) ?",
+              "opts": [
+                "Elles ne sont pas parallèles car 3/5 = 0,6 ≠ 5/8 = 0,625.",
+                "Elles sont parallèles d’après la réciproque de Thalès.",
+                "Elles sont perpendiculaires.",
+                "On ne peut pas conclure sans connaître BC."
+              ],
+              "answer": 0,
+              "explanation": "Les rapports AM/AB = 24/40 et AN/AC = 25/40 ne sont pas égaux : d’après la contraposée du théorème de Thalès, (MN) et (BC) ne sont pas parallèles.",
+              "tier": 4,
+              "notionId": "m.4.thales_tri",
+              "points": 2,
+              "chapterId": "m4_annales_dst",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst5",
@@ -11427,7 +12495,7 @@
                 "7x",
                 "14 + 7x"
               ],
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d5:q11",
@@ -11479,7 +12547,7 @@
                 "Non: (x − 5)² = x² − 25",
                 "Seulement pour x = 5"
               ],
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d5:q14",
@@ -11519,7 +12587,7 @@
                 "5x + x²",
                 "6x + x"
               ],
-              "points": 2
+              "points": 1.5
             },
             {
               "id": "m4_annales_dst:d5:q16",
@@ -11558,9 +12626,10 @@
                 "0,67 × 10⁻¹⁰ m",
                 "6,7 × 10⁻¹² m"
               ],
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst6",
@@ -11588,7 +12657,7 @@
                 "−6x² + 3x − 5",
                 "6x² + 7x − 5"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q1",
@@ -11601,7 +12670,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Calcul littéral",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q2",
@@ -11620,7 +12689,7 @@
                 "xy(−9 + 3x − 6y)",
                 "3xy(3 + x − 2y)"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q3",
@@ -11635,7 +12704,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q4",
@@ -11657,7 +12726,7 @@
                 "−1/3",
                 "1/6"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q5",
@@ -11679,7 +12748,7 @@
                 "5/8 − 3/10",
                 "7/40 + 3/20"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q6",
@@ -11700,7 +12769,7 @@
                 "−8 ÷ (2/3)",
                 "−1 ÷ (7/4 × 3/7)"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q7",
@@ -11722,7 +12791,7 @@
                 "−2/−5",
                 "0,4"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q8",
@@ -11743,7 +12812,7 @@
                 "15/75",
                 "56/75"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q9",
@@ -11765,7 +12834,7 @@
                 "78631 × (10²)⁻³",
                 "786,31 × 10² ÷ 10⁻⁴"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q10",
@@ -11786,7 +12855,7 @@
                 "36 €",
                 "30 €"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q11",
@@ -11807,7 +12876,7 @@
                 "x = 0",
                 "x = 3"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q12",
@@ -11828,7 +12897,7 @@
                 "15 h 15",
                 "16 h 35"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q13",
@@ -11843,7 +12912,7 @@
               "unit": "km/h",
               "context": "M. Dubois déménage à 442 km. Il part à 10 h 00, roule 2 h 30 min, fait une pause de 80 min, puis roule 1 h 45 min.",
               "tag": "Vitesses",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q14",
@@ -11863,7 +12932,7 @@
                 "Oui, en A",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q15",
@@ -11879,7 +12948,7 @@
               "tolerance": 0.051,
               "context": "Plaque de bois: AB = 115 cm, BC = 80 cm, DC = 100 cm, ED = 20 cm, AC = 140 cm; (AD) ⊥ (EC); C, D, E alignés et C, A, F alignés.",
               "tag": "Cosinus",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q16",
@@ -11895,7 +12964,7 @@
               "tolerance": 0.051,
               "context": "Plaque de bois: AB = 115 cm, BC = 80 cm, DC = 100 cm, ED = 20 cm, AC = 140 cm; (AD) ⊥ (EC); C, D, E alignés et C, A, F alignés.",
               "tag": "Pythagore",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q17",
@@ -11915,7 +12984,7 @@
                 "Oui, car EF &gt; AD",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q18",
@@ -11931,7 +13000,7 @@
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "section": "2ᵉ partie — Exercice 2",
               "tag": "Thalès",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q19",
@@ -11945,7 +13014,7 @@
               "subjectId": "maths",
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Thalès",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q20",
@@ -11961,7 +13030,7 @@
               "tolerance": 0.006,
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Pythagore",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q21",
@@ -11976,7 +13045,7 @@
               "unit": "°",
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Angles",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q22",
@@ -11992,7 +13061,7 @@
               "tolerance": 0.006,
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Cosinus",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q23",
@@ -12007,7 +13076,7 @@
               "unit": "g",
               "section": "2ᵉ partie — Exercice 3",
               "tag": "Proportionnalité",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q24",
@@ -12022,7 +13091,7 @@
               "unit": "%",
               "tolerance": 0.006,
               "tag": "Pourcentages",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q25",
@@ -12037,7 +13106,7 @@
               "unit": "€",
               "tolerance": 0.0011,
               "tag": "Évolutions",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d6:q26",
@@ -12052,7 +13121,7 @@
               "unit": "%",
               "tolerance": 0.051,
               "tag": "Évolutions",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d6:q27",
@@ -12068,7 +13137,7 @@
               "context": "ABCD: 7 cm × x cm; BMNP: 2 cm × (x − 3) cm.",
               "section": "2ᵉ partie — Exercice 4",
               "tag": "Équations",
-              "points": 3
+              "points": 2
             },
             {
               "id": "m4_annales_dst:d6:q28",
@@ -12102,9 +13171,10 @@
                 "11 cm",
                 "15 cm"
               ],
-              "points": 1
+              "points": 0.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_dst:dst7",
@@ -12132,7 +13202,7 @@
                 "−6x² + 2x − 6",
                 "−6x² + 12x + 2"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q1",
@@ -12145,7 +13215,7 @@
               "chapterId": "m4_annales_dst",
               "subjectId": "maths",
               "tag": "Calcul littéral",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q2",
@@ -12164,7 +13234,7 @@
                 "ab(−10a + 5 − 15b)",
                 "5ab(2a + 1 − 3b)"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q3",
@@ -12179,7 +13249,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q4",
@@ -12201,7 +13271,7 @@
                 "x = 0",
                 "x = 3"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q5",
@@ -12222,7 +13292,7 @@
                 "36 €",
                 "30 €"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q6",
@@ -12244,7 +13314,7 @@
                 "78631 × (10²)⁻³",
                 "786,31 × 10² ÷ 10⁻⁴"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q7",
@@ -12265,7 +13335,7 @@
                 "−1/3",
                 "1/6"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q8",
@@ -12286,7 +13356,7 @@
                 "15/75",
                 "56/75"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q9",
@@ -12308,7 +13378,7 @@
                 "−2/−5",
                 "0,4"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q10",
@@ -12330,7 +13400,7 @@
                 "5/8 − 3/10",
                 "7/40 + 3/20"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q11",
@@ -12351,7 +13421,7 @@
                 "−8 ÷ (2/3)",
                 "−1 ÷ (7/4 × 3/7)"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q12",
@@ -12372,7 +13442,7 @@
                 "15 h 15",
                 "16 h 35"
               ],
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q13",
@@ -12387,7 +13457,7 @@
               "unit": "km/h",
               "context": "M. Dubois déménage à 442 km. Il part à 10 h 00, roule 2 h 30 min, fait une pause de 80 min, puis roule 1 h 45 min.",
               "tag": "Vitesses",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q14",
@@ -12407,7 +13477,7 @@
                 "Oui, en A",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q15",
@@ -12423,7 +13493,7 @@
               "tolerance": 0.051,
               "context": "Plaque de bois: AB = 115 cm, BC = 80 cm, DC = 100 cm, ED = 20 cm, AC = 140 cm; (AD) ⊥ (EC); C, D, E alignés et C, A, F alignés.",
               "tag": "Cosinus",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q16",
@@ -12439,7 +13509,7 @@
               "tolerance": 0.051,
               "context": "Plaque de bois: AB = 115 cm, BC = 80 cm, DC = 100 cm, ED = 20 cm, AC = 140 cm; (AD) ⊥ (EC); C, D, E alignés et C, A, F alignés.",
               "tag": "Pythagore",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q17",
@@ -12459,7 +13529,7 @@
                 "Oui, car EF &gt; AD",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q18",
@@ -12475,7 +13545,7 @@
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "section": "2ᵉ partie — Exercice 2",
               "tag": "Thalès",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q19",
@@ -12489,7 +13559,7 @@
               "subjectId": "maths",
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Thalès",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q20",
@@ -12505,7 +13575,7 @@
               "tolerance": 0.006,
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Pythagore",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q21",
@@ -12520,7 +13590,7 @@
               "unit": "°",
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Angles",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q22",
@@ -12536,7 +13606,7 @@
               "tolerance": 0.006,
               "context": "Cône de sel de diamètre 5 m (O centre de la base, E et L sur le bord). Bâton [BC] de 1 m vertical; AB = 3,20 m; BE = 2,30 m; A, C, S alignés.",
               "tag": "Cosinus",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q23",
@@ -12551,7 +13621,7 @@
               "unit": "g",
               "section": "2ᵉ partie — Exercice 3",
               "tag": "Proportionnalité",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q24",
@@ -12566,7 +13636,7 @@
               "unit": "%",
               "tolerance": 0.006,
               "tag": "Pourcentages",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_dst:d7:q25",
@@ -12596,7 +13666,7 @@
               "unit": "%",
               "tolerance": 0.051,
               "tag": "Évolutions",
-              "points": 2
+              "points": 1
             },
             {
               "id": "m4_annales_dst:d7:q27",
@@ -12612,9 +13682,10 @@
               "context": "ABCD: 7 cm × x cm; BMNP: 2 cm × (x − 3) cm.",
               "section": "2ᵉ partie — Exercice 4",
               "tag": "Équations",
-              "points": 3
+              "points": 2
             }
-          ]
+          ],
+          "format": "bilan"
         }
       ],
       "gen": [
@@ -13187,7 +14258,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Sommes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q3",
@@ -13200,7 +14271,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q4",
@@ -13213,7 +14284,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q5",
@@ -13226,7 +14297,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Produits",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q6",
@@ -13239,7 +14310,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q7",
@@ -13253,7 +14324,7 @@
               "subjectId": "maths",
               "section": "Sujet A",
               "tag": "Sommes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q8",
@@ -13266,7 +14337,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Sommes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q9",
@@ -13279,7 +14350,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Sommes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q10",
@@ -13292,7 +14363,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q11",
@@ -13305,7 +14376,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q12",
@@ -13318,7 +14389,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Produits",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d0:q13",
@@ -13331,9 +14402,10 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst1",
@@ -13355,7 +14427,7 @@
               "subjectId": "maths",
               "section": "Sujet 1",
               "tag": "Sommes",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q1",
@@ -13368,7 +14440,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Sommes",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q2",
@@ -13381,7 +14453,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q3",
@@ -13394,7 +14466,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q4",
@@ -13407,7 +14479,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Soustraire un relatif",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q5",
@@ -13420,7 +14492,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Produits",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q6",
@@ -13433,7 +14505,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Produits",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q7",
@@ -13446,7 +14518,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Carrés",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q8",
@@ -13459,7 +14531,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Carrés",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q9",
@@ -13472,7 +14544,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q10",
@@ -13485,7 +14557,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q11",
@@ -13498,7 +14570,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 0.5
             },
             {
               "id": "m4_annales_ie:d1:q12",
@@ -13683,7 +14755,8 @@
               "tag": "Priorités",
               "points": 1
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst2",
@@ -13705,7 +14778,7 @@
               "subjectId": "maths",
               "section": "Sujet B",
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q1",
@@ -13718,7 +14791,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Carrés",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q2",
@@ -13731,7 +14804,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q3",
@@ -13744,7 +14817,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q4",
@@ -13757,7 +14830,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q5",
@@ -13770,7 +14843,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Valeurs approchées",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q6",
@@ -13784,7 +14857,7 @@
               "subjectId": "maths",
               "section": "Sujet A",
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q7",
@@ -13797,7 +14870,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Carrés",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d2:q8",
@@ -13810,7 +14883,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d2:q9",
@@ -13823,7 +14896,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d2:q10",
@@ -13836,7 +14909,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Priorités",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d2:q11",
@@ -13850,9 +14923,10 @@
               "subjectId": "maths",
               "tolerance": 0.006,
               "tag": "Valeurs approchées",
-              "points": 1
+              "points": 2
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst3",
@@ -13860,7 +14934,7 @@
           "subjectId": "maths",
           "title": "Contrôle court — Théorème de Pythagore",
           "desc": "Énoncé du théorème, calcul d’un côté, racine carrée.",
-          "minutes": 15,
+          "minutes": 20,
           "questions": [
             {
               "id": "m4_annales_ie:d3:q0",
@@ -13880,7 +14954,7 @@
                 "Dans tout triangle, le carré d’un côté est la somme des carrés des deux autres",
                 "L’hypoténuse est égale à la somme des deux autres côtés"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d3:q1",
@@ -13912,7 +14986,7 @@
               "unit": "cm",
               "tolerance": 0.051,
               "tag": "Calculer un côté",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d3:q2",
@@ -13925,7 +14999,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Racine carrée",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d3:q3",
@@ -13941,7 +15015,7 @@
               "tolerance": 0.051,
               "section": "Sujet A",
               "tag": "Calculer un côté",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d3:q4",
@@ -13954,7 +15028,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Racine carrée",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d3:q5",
@@ -13988,9 +15062,73 @@
                 "14 cm",
                 "18 cm"
               ],
-              "points": 1
+              "points": 2
+            },
+            {
+              "id": "m4_annales_ie:d3:q6",
+              "section": "Exercice 2 — Problèmes et réciproque de Pythagore",
+              "type": "num",
+              "prompt": "Une échelle de <b>5 m</b> est posée contre un mur vertical. Son pied est à <b>3 m</b> du mur sur un sol horizontal. À quelle hauteur (en m) le haut de l’échelle touche-t-il le mur ?",
+              "answer": 4,
+              "unit": "m",
+              "tolerance": 0.05,
+              "explanation": "Le triangle formé par le mur, le sol et l’échelle est rectangle : h² = 5² − 3² = 25 − 9 = 16 ⇒ h = √16 = 4 m.",
+              "tier": 2,
+              "notionId": "m.4.pyth_side",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d3:q7",
+              "type": "qcm",
+              "prompt": "Un triangle DEF a pour côtés DE = 7 cm, EF = 24 cm et DF = 25 cm. Est-il rectangle ?",
+              "opts": [
+                "Oui, rectangle en E car DE² + EF² = 49 + 576 = 625 = DF².",
+                "Oui, rectangle en F car DF est le plus grand côté.",
+                "Non, car 7 + 24 ≠ 25.",
+                "Non, car 7² + 24² = 615 ≠ 625."
+              ],
+              "answer": 0,
+              "explanation": "Plus grand côté : DF² = 25² = 625. Somme des carrés des deux autres : DE² + EF² = 49 + 576 = 625. D’après la réciproque de Pythagore, DEF est rectangle en E.",
+              "tier": 3,
+              "notionId": "m.4.pyth_rec",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d3:q8",
+              "type": "tf",
+              "prompt": "Le nombre √50 est strictement compris entre les entiers consécutifs 7 et 8.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "7² = 49 et 8² = 64. Comme 49 < 50 < 64, on a bien 7 < √50 < 8.",
+              "tier": 2,
+              "notionId": "m.4.pyth_sqrt",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d3:q9",
+              "type": "num",
+              "prompt": "Un écran de tablette rectangulaire mesure <b>24 cm</b> de long sur <b>18 cm</b> de large. Calcule la longueur de sa <b>diagonale</b> (en cm).",
+              "answer": 30,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "La diagonale est l’hypoténuse d’un triangle rectangle : d² = 24² + 18² = 576 + 324 = 900 ⇒ d = √900 = 30 cm.",
+              "tier": 3,
+              "notionId": "m.4.pyth_hyp",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst4",
@@ -14014,7 +15152,7 @@
               "context": "AIN est rectangle en I; AI = 21,6 cm; AN = 29,1 cm; MI = 16,2 cm; AM = 27 cm; M, I, N alignés.",
               "section": "Exercice 1 (calculatrice)",
               "tag": "Pythagore",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d4:q1",
@@ -14034,7 +15172,7 @@
                 "Oui, en A",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d4:q2",
@@ -14054,7 +15192,7 @@
                 "Oui, en I",
                 "On ne peut pas savoir"
               ],
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d4:q3",
@@ -14098,7 +15236,7 @@
               "subjectId": "maths",
               "unit": "min",
               "tag": "Durées",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d4:q6",
@@ -14117,7 +15255,7 @@
                 "7 h 29 min",
                 "7 h 30 min"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d4:q7",
@@ -14131,7 +15269,7 @@
               "subjectId": "maths",
               "unit": "m/s",
               "tag": "Vitesses",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d4:q8",
@@ -14145,7 +15283,7 @@
               "subjectId": "maths",
               "unit": "km",
               "tag": "Vitesses",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d4:q9",
@@ -14203,9 +15341,10 @@
                 "Oui, en B",
                 "Oui, en S"
               ],
-              "points": 2
+              "points": 2.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst5",
@@ -14213,7 +15352,7 @@
           "subjectId": "maths",
           "title": "Contrôle court — Les deux murs",
           "desc": "Réciproque et théorème de Pythagore.",
-          "minutes": 15,
+          "minutes": 20,
           "questions": [
             {
               "id": "m4_annales_ie:d5:q0",
@@ -14233,7 +15372,7 @@
                 "On ne peut pas savoir",
                 "Oui, car il paraît droit"
               ],
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d5:q1",
@@ -14246,7 +15385,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Racine carrée",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d5:q2",
@@ -14261,9 +15400,118 @@
               "unit": "m",
               "context": "Murs [MU] et [RS], sol (US) horizontal. MU = 8 m, US = 6 m, MS = 10 m, RU = 7,5 m.",
               "tag": "Pythagore",
-              "points": 2
+              "points": 2.5
+            },
+            {
+              "id": "m4_annales_ie:d5:q3",
+              "section": "Exercice 2 — Problèmes de Pythagore et racines carrées",
+              "type": "num",
+              "prompt": "Un triangle MNP est rectangle en M avec MN = 5 cm et MP = 12 cm. Calcule la longueur de l’hypoténuse <b>NP</b> (en cm).",
+              "answer": 13,
+              "unit": "cm",
+              "tolerance": 0.01,
+              "explanation": "NP² = MN² + MP² = 5² + 12² = 25 + 144 = 169 ⇒ NP = √169 = 13 cm.",
+              "tier": 2,
+              "notionId": "m.4.pyth_hyp",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q4",
+              "type": "qcm",
+              "prompt": "Un charpentier vérifie l’équerrage d’un mur avec un triangle de côtés <b>60 cm, 80 cm et 102 cm</b>. L’angle formé est-il droit ?",
+              "opts": [
+                "Non, car 60² + 80² = 10 000 alors que 102² = 10 404 (contraposée de Pythagore).",
+                "Oui, car 60 + 80 > 102.",
+                "Oui, car 102 est proche de 100.",
+                "On ne peut pas savoir sans rapporteur."
+              ],
+              "answer": 0,
+              "explanation": "60² + 80² = 3 600 + 6 400 = 10 000 ≠ 10 404 = 102². D’après la contraposée du théorème de Pythagore, le triangle n’est pas rectangle.",
+              "tier": 3,
+              "notionId": "m.4.pyth_rec",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q5",
+              "type": "num",
+              "prompt": "Un triangle ABC est rectangle en B avec l’hypoténuse <b>AC = 15 cm</b> et le côté <b>AB = 9 cm</b>. Calcule <b>BC</b> (en cm).",
+              "answer": 12,
+              "unit": "cm",
+              "tolerance": 0.01,
+              "explanation": "BC² = AC² − AB² = 15² − 9² = 225 − 81 = 144 ⇒ BC = √144 = 12 cm.",
+              "tier": 2,
+              "notionId": "m.4.pyth_side",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q6",
+              "type": "num",
+              "prompt": "Donne la valeur exacte de <b>√196</b>.",
+              "answer": 14,
+              "tolerance": 0.01,
+              "explanation": "14 × 14 = 196, donc √196 = 14.",
+              "tier": 2,
+              "notionId": "m.4.pyth_sqrt",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q7",
+              "type": "tf",
+              "prompt": "Pour tous nombres positifs a et b, on a toujours √(a + b) = √a + √b.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "C’est faux ! Contre-exemple : √(9 + 16) = √25 = 5, alors que √9 + √16 = 3 + 4 = 7 ≠ 5.",
+              "tier": 3,
+              "notionId": "m.4.pyth_sqrt",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q8",
+              "type": "num",
+              "prompt": "Un losange a des diagonales qui mesurent <b>12 cm</b> et <b>16 cm</b> (elles se coupent perpendiculairement en leur milieu). Calcule la longueur d’un <b>côté</b> (en cm).",
+              "answer": 10,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "Les demi-diagonales mesurent 6 cm et 8 cm et forment un triangle rectangle dont le côté du losange est l’hypoténuse : c² = 6² + 8² = 36 + 64 = 100 ⇒ c = 10 cm.",
+              "tier": 4,
+              "notionId": "m.4.pyth_hyp",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d5:q9",
+              "type": "qcm",
+              "prompt": "Dans un triangle rectangle en C, on calcule AB² = 40. Quel est l’arrondi de AB au <b>dixième</b> près ?",
+              "opts": [
+                "6,3",
+                "6,4",
+                "6,2",
+                "20,0"
+              ],
+              "answer": 0,
+              "explanation": "6,3² = 39,69 et 6,35² = 40,3225, donc √40 ≈ 6,324…, soit 6,3 au dixième près.",
+              "tier": 3,
+              "notionId": "m.4.pyth_sqrt",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst6",
@@ -14271,7 +15519,7 @@
           "subjectId": "maths",
           "title": "Contrôle court — Pourcentages (bijouterie)",
           "desc": "Remises, prix initial, pourcentage de remise.",
-          "minutes": 15,
+          "minutes": 20,
           "questions": [
             {
               "id": "m4_annales_ie:d6:q0",
@@ -14285,7 +15533,7 @@
               "subjectId": "maths",
               "unit": "€",
               "tag": "Évolutions",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d6:q1",
@@ -14299,7 +15547,7 @@
               "subjectId": "maths",
               "unit": "€",
               "tag": "Évolutions",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d6:q2",
@@ -14314,8 +15562,135 @@
               "unit": "%",
               "tag": "Évolutions",
               "points": 2
+            },
+            {
+              "id": "m4_annales_ie:d6:q3",
+              "section": "Exercice 2 — Coefficients multiplicateurs et évolutions",
+              "type": "num",
+              "prompt": "Un collier affiché à <b>80 €</b> subit une hausse de <b>15 %</b>. Quel est son nouveau prix (en €) ?",
+              "answer": 92,
+              "unit": "€",
+              "tolerance": 0.05,
+              "explanation": "Hausse de 15 % ⇒ coefficient multiplicateur 1 + 0,15 = 1,15. Nouveau prix = 80 × 1,15 = 92 €.",
+              "tier": 2,
+              "notionId": "m.4.grand_evol",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q4",
+              "type": "num",
+              "prompt": "Par quel <b>coefficient multiplicateur</b> multiplie-t-on un prix lorsqu’on applique une remise de <b>12 %</b> ?",
+              "answer": 0.88,
+              "tolerance": 0.005,
+              "explanation": "Une baisse de t % correspond à une multiplication par 1 − t/100 = 1 − 0,12 = 0,88.",
+              "tier": 2,
+              "notionId": "m.4.grand_evol",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q5",
+              "type": "tf",
+              "prompt": "Si un article augmente de 10 % puis baisse de 10 %, il retrouve exactement son prix de départ.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! Le coefficient global est 1,10 × 0,90 = 0,99, soit une baisse globale de 1 % (les 10 % de baisse s’appliquent sur un prix plus élevé).",
+              "tier": 3,
+              "notionId": "m.4.grand_evol",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q6",
+              "type": "num",
+              "prompt": "Après une augmentation de <b>25 %</b>, une montre coûte <b>150 €</b>. Quel était son <b>prix initial</b> (en €) ?",
+              "answer": 120,
+              "unit": "€",
+              "tolerance": 0.05,
+              "explanation": "Prix initial × 1,25 = 150 ⇒ Prix initial = 150 ÷ 1,25 = 120 €.",
+              "tier": 3,
+              "notionId": "m.4.grand_evol",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q7",
+              "type": "num",
+              "prompt": "Un bracelet à <b>50 €</b> bénéficie d’une première remise de <b>20 %</b> puis d’une seconde remise de <b>10 %</b> sur le prix soldé. Quel est le prix final (en €) ?",
+              "answer": 36,
+              "unit": "€",
+              "tolerance": 0.05,
+              "explanation": "50 × 0,80 = 40 €, puis 40 × 0,90 = 36 € (remise globale de 28 %, et non 30 %).",
+              "tier": 4,
+              "notionId": "m.4.grand_evol",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q8",
+              "type": "match",
+              "prompt": "Associe chaque évolution en pourcentage à son coefficient multiplicateur.",
+              "items": [
+                [
+                  "Hausse de 8 %",
+                  "× 1,08"
+                ],
+                [
+                  "Baisse de 35 %",
+                  "× 0,65"
+                ],
+                [
+                  "Doublement (+100 %)",
+                  "× 2"
+                ],
+                [
+                  "Baisse de 5 %",
+                  "× 0,95"
+                ]
+              ],
+              "choices": [
+                "× 1,08",
+                "× 0,65",
+                "× 2",
+                "× 0,95"
+              ],
+              "answer": [
+                "× 1,08",
+                "× 0,65",
+                "× 2",
+                "× 0,95"
+              ],
+              "explanation": "Hausse de t % → 1 + t/100 ; baisse de t % → 1 − t/100.",
+              "tier": 2,
+              "notionId": "m.4.prop_pct",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d6:q9",
+              "type": "num",
+              "prompt": "Dans une vitrine de <b>240</b> bijoux, <b>15 %</b> sont en argent. Combien de bijoux sont en argent ?",
+              "answer": 36,
+              "tolerance": 0.1,
+              "explanation": "15 % de 240 = 0,15 × 240 = 36 bijoux.",
+              "tier": 2,
+              "notionId": "m.4.prop_pct",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst7",
@@ -14460,7 +15835,7 @@
               "acceptFraction": true,
               "section": "Sujet A",
               "tag": "Additions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q9",
@@ -14475,7 +15850,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Additions",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q10",
@@ -14490,7 +15865,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Priorités",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q11",
@@ -14505,7 +15880,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Quotients",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q12",
@@ -14520,7 +15895,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Quotients",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q13",
@@ -14535,7 +15910,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Quotients",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q14",
@@ -14550,7 +15925,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Problèmes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d7:q15",
@@ -14565,9 +15940,10 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Inverse",
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst8",
@@ -14654,7 +16030,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q6",
@@ -14667,7 +16043,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q7",
@@ -14680,7 +16056,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Puissances de 10",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q8",
@@ -14699,7 +16075,7 @@
                 "10⁻⁹ g",
                 "10⁶ g"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q9",
@@ -14713,7 +16089,7 @@
               "subjectId": "maths",
               "section": "Sujet A",
               "tag": "Puissances de 10",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q10",
@@ -14726,7 +16102,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Puissances de 10",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q11",
@@ -14739,7 +16115,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q12",
@@ -14752,7 +16128,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q13",
@@ -14765,7 +16141,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Puissances de 10",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d8:q14",
@@ -14784,9 +16160,10 @@
                 "10³ octets",
                 "10¹² octets"
               ],
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst9",
@@ -14910,7 +16287,7 @@
                 "10⁻⁶ &lt; A &lt; 10⁻⁵",
                 "10⁷ &lt; A &lt; 10⁸"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q6",
@@ -14924,7 +16301,7 @@
               "subjectId": "maths",
               "section": "Sujet A — Exercice 3",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q7",
@@ -14937,7 +16314,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Écriture décimale",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q8",
@@ -14950,7 +16327,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Écriture décimale",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q9",
@@ -14963,7 +16340,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Écriture décimale",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q10",
@@ -14977,7 +16354,7 @@
               "subjectId": "maths",
               "section": "Sujet B",
               "tag": "Règles de calcul",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q11",
@@ -14990,7 +16367,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Écriture décimale",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q12",
@@ -15003,7 +16380,7 @@
               "chapterId": "m4_annales_ie",
               "subjectId": "maths",
               "tag": "Écriture décimale",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q13",
@@ -15022,7 +16399,7 @@
                 "4,59 × 10⁻⁶",
                 "45,9 × 10⁻⁵"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d9:q14",
@@ -15041,9 +16418,10 @@
                 "1,51 × 10⁷",
                 "15,1 × 10⁴"
               ],
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst10",
@@ -15065,7 +16443,7 @@
               "subjectId": "maths",
               "section": "Sujet B",
               "tag": "Substitution",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q1",
@@ -15084,7 +16462,7 @@
                 "x(−15y + 3a)",
                 "−3x(5y + a)"
               ],
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q2",
@@ -15103,7 +16481,7 @@
                 "2ab(a − 5b)",
                 "ab(2 − 5)"
               ],
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q3",
@@ -15117,7 +16495,7 @@
               "subjectId": "maths",
               "section": "Sujet A",
               "tag": "Substitution",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q4",
@@ -15136,7 +16514,7 @@
                 "−6a + 8b − 5/4",
                 "6a − 8b + 5/4"
               ],
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q5",
@@ -15155,7 +16533,7 @@
                 "b² − bc/2 + b²c",
                 "−b − bc/2 + bc²"
               ],
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q6",
@@ -15174,7 +16552,7 @@
                 "c(−20d + 4a)",
                 "−4c(5d + a)"
               ],
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d10:q7",
@@ -15193,9 +16571,42 @@
                 "3xy(x − 7y)",
                 "xy(3 − 7)"
               ],
-              "points": 1
+              "points": 2
+            },
+            {
+              "id": "m4_annales_ie:d10:q8",
+              "section": "Exercice 3 — Double distributivité et test d’égalité",
+              "type": "qcm",
+              "prompt": "Développe et réduis l’expression <b>F = (2x − 3)(x + 4)</b>.",
+              "opts": [
+                "2x² + 5x − 12",
+                "2x² + 11x − 12",
+                "2x² − 12",
+                "2x² + 5x + 12"
+              ],
+              "answer": 0,
+              "explanation": "F = 2x×x + 2x×4 − 3×x − 3×4 = 2x² + 8x − 3x − 12 = 2x² + 5x − 12.",
+              "tier": 3,
+              "notionId": "m.4.lit_red_dev",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d10:q9",
+              "type": "num",
+              "prompt": "Calcule la valeur de <b>G = 3x² − 4x + 1</b> pour <b>x = −2</b>.",
+              "answer": 21,
+              "tolerance": 0.01,
+              "explanation": "G = 3 × (−2)² − 4 × (−2) + 1 = 3 × 4 + 8 + 1 = 12 + 8 + 1 = 21.",
+              "tier": 3,
+              "notionId": "m.4.lit_prob",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst11",
@@ -15219,7 +16630,7 @@
               "acceptFraction": true,
               "section": "Sujet B",
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q1",
@@ -15234,7 +16645,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q2",
@@ -15249,7 +16660,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q3",
@@ -15264,7 +16675,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q4",
@@ -15280,7 +16691,7 @@
               "acceptFraction": true,
               "section": "Sujet A",
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q5",
@@ -15295,7 +16706,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q6",
@@ -15310,7 +16721,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d11:q7",
@@ -15325,9 +16736,41 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 2
+            },
+            {
+              "id": "m4_annales_ie:d11:q8",
+              "section": "Exercice 3 — Vérification et mise en équation",
+              "type": "tf",
+              "prompt": "Le nombre <b>x = −3</b> est solution de l’équation <b>4x + 5 = x − 4</b>.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Membre de gauche : 4 × (−3) + 5 = −12 + 5 = −7. Membre de droite : −3 − 4 = −7. Les deux membres sont égaux, donc −3 est bien solution.",
+              "tier": 2,
+              "notionId": "m.4.lit_eq",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d11:q9",
+              "type": "num",
+              "prompt": "Un rectangle a une largeur égale à <i>x</i> (en cm) et une longueur égale à <i>x</i> + 6. Son périmètre vaut <b>44 cm</b>. Trouve la valeur de <b>x</b> (en cm).",
+              "answer": 8,
+              "unit": "cm",
+              "tolerance": 0.01,
+              "explanation": "Périmètre = 2(x + x + 6) = 4x + 12 = 44 ⇒ 4x = 32 ⇒ x = 8 cm (longueur 14 cm, vérif : 2×(8+14) = 44 cm).",
+              "tier": 4,
+              "notionId": "m.4.lit_prob",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst12",
@@ -15351,7 +16794,7 @@
               "acceptFraction": true,
               "section": "Sujet A — Exercice 1",
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q1",
@@ -15366,7 +16809,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q2",
@@ -15381,7 +16824,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q3",
@@ -15425,7 +16868,7 @@
               "subjectId": "maths",
               "unit": "€",
               "tag": "Mise en équation",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d12:q6",
@@ -15439,7 +16882,7 @@
               "subjectId": "maths",
               "unit": "m",
               "tag": "Mise en équation",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d12:q7",
@@ -15455,7 +16898,7 @@
               "acceptFraction": true,
               "section": "Sujet B",
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q8",
@@ -15470,7 +16913,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q9",
@@ -15485,7 +16928,7 @@
               "irreducible": true,
               "acceptFraction": true,
               "tag": "Équations",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d12:q10",
@@ -15501,7 +16944,8 @@
               "tag": "Mise en équation",
               "points": 2
             }
-          ]
+          ],
+          "format": "bilan"
         },
         {
           "id": "m4_annales_ie:dst13",
@@ -15542,7 +16986,7 @@
               "tolerance": 0.051,
               "section": "Sujet A",
               "tag": "Calculer un angle",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d13:q1",
@@ -15574,7 +17018,7 @@
               "unit": "°",
               "tolerance": 0.051,
               "tag": "Calculer un angle",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d13:q2",
@@ -15589,7 +17033,7 @@
               "unit": "cm",
               "tolerance": 0.006,
               "tag": "Calculer une longueur",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d13:q3",
@@ -15605,7 +17049,7 @@
               "tolerance": 0.051,
               "section": "Sujet B",
               "tag": "Calculer un angle",
-              "points": 1
+              "points": 2
             },
             {
               "id": "m4_annales_ie:d13:q4",
@@ -15620,9 +17064,87 @@
               "unit": "cm",
               "tolerance": 0.006,
               "tag": "Calculer une longueur",
-              "points": 1
+              "points": 2
+            },
+            {
+              "id": "m4_annales_ie:d13:q5",
+              "section": "Exercice 2 — Définition et applications du cosinus",
+              "type": "qcm",
+              "prompt": "Dans un triangle EFG rectangle en F, quelle formule exprime le cosinus de l’angle aigu <b>Ê</b> ?",
+              "opts": [
+                "cos(Ê) = EF / EG",
+                "cos(Ê) = FG / EG",
+                "cos(Ê) = EG / EF",
+                "cos(Ê) = EF / FG"
+              ],
+              "answer": 0,
+              "explanation": "Le triangle est rectangle en F, donc l’hypoténuse est [EG] et le côté adjacent à l’angle Ê est [EF] : cos(Ê) = Adjacent / Hypoténuse = EF / EG.",
+              "tier": 2,
+              "notionId": "m.4.cos_def",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d13:q6",
+              "type": "num",
+              "prompt": "Un triangle ABC est rectangle en A avec <b>BC = 12 cm</b> et <b>B̂ = 60°</b>. Calcule la longueur exacte du côté <b>AB</b> (en cm).",
+              "answer": 6,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "cos(60°) = AB / BC = 0,5 ⇒ AB = 12 × 0,5 = 6 cm.",
+              "tier": 2,
+              "notionId": "m.4.cos_long",
+              "points": 2,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d13:q7",
+              "type": "num",
+              "prompt": "Un triangle PQR est rectangle en P avec <b>PQ = 4 cm</b> et <b>Q̂ = 60°</b>. Calcule la longueur de l’hypoténuse <b>QR</b> (en cm).",
+              "answer": 8,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "explanation": "cos(60°) = PQ / QR ⇒ 0,5 = 4 / QR ⇒ QR = 4 ÷ 0,5 = 8 cm.",
+              "tier": 3,
+              "notionId": "m.4.cos_long",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d13:q8",
+              "type": "tf",
+              "prompt": "Le cosinus d’un angle aigu dans un triangle rectangle peut parfois être égal à 1,2.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux ! Le côté adjacent est toujours strictement plus petit que l’hypoténuse, donc pour tout angle aigu, 0 < cos(α) < 1.",
+              "tier": 2,
+              "notionId": "m.4.cos_def",
+              "points": 1.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_annales_ie:d13:q9",
+              "type": "num",
+              "prompt": "Une rampe d’accès droite mesure <b>10 m</b> de long (hypoténuse) et avance horizontalement de <b>8,66 m</b> (côté adjacent). Calcule l’angle d’inclinaison de la rampe arrondi au <b>degré</b> près.",
+              "answer": 30,
+              "unit": "°",
+              "tolerance": 0.5,
+              "explanation": "cos(α) = 8,66 / 10 = 0,866 ⇒ α = arccos(0,866) ≈ 30°.",
+              "tier": 4,
+              "notionId": "m.4.cos_angle",
+              "points": 2.5,
+              "chapterId": "m4_annales_ie",
+              "subjectId": "maths"
             }
-          ]
+          ],
+          "format": "court"
         },
         {
           "id": "m4_annales_ie:dst14",
@@ -15651,7 +17173,7 @@
                 "Ils sont rectangles",
                 "Leurs aires sont égales"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q1",
@@ -15671,7 +17193,7 @@
                 "[DC]",
                 "[AC]"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q2",
@@ -15686,7 +17208,7 @@
               "unit": "cm",
               "context": "ABC: AB = 6 cm, BC = 4 cm. D ∈ [AC] avec CD = 1,2 cm; E ∈ [BC] avec CDE = ABC.",
               "tag": "Triangles semblables",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d14:q3",
@@ -15707,7 +17229,7 @@
                 "Isocèle en A",
                 "Quelconque"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q4",
@@ -15727,7 +17249,7 @@
                 "Équilatéral",
                 "Rectangle en F"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q5",
@@ -15743,7 +17265,7 @@
               "tolerance": 0.006,
               "context": "Pavé droit ABCDEFGH de base carrée ABCD, AB = 5 cm, AE = 8,5 cm; pyramide FABC.",
               "tag": "Volumes",
-              "points": 2
+              "points": 2.5
             },
             {
               "id": "m4_annales_ie:d14:q6",
@@ -15759,7 +17281,7 @@
               "tolerance": 0.6,
               "section": "Exercice 4",
               "tag": "Volumes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q7",
@@ -15774,7 +17296,7 @@
               "unit": "cm³",
               "tolerance": 0.006,
               "tag": "Volumes",
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q8",
@@ -15793,7 +17315,7 @@
                 "Les volumes sont égaux",
                 "Impossible à dire"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q9",
@@ -15813,7 +17335,7 @@
                 "(4; 3; 0)",
                 "(3; 0; 4)"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q10",
@@ -15832,7 +17354,7 @@
                 "(0; 3; 0)",
                 "(4; 0; 3)"
               ],
-              "points": 1
+              "points": 1.5
             },
             {
               "id": "m4_annales_ie:d14:q11",
@@ -15851,9 +17373,10 @@
                 "(4; 3; 2)",
                 "(4; 0; 3)"
               ],
-              "points": 1
+              "points": 1.5
             }
-          ]
+          ],
+          "format": "bilan"
         }
       ],
       "gen": [
@@ -16475,7 +17998,11 @@
             "Fin du 2e tour de boucle: n = 2 × 5 − 1 = 9",
             "Fin du 3e tour de boucle (valeur finale): n = 2 × 9 − 1 = 17"
           ],
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Commence toujours par la valeur initiale de la variable avant la première exécution de la boucle.",
+            "Suis ensuite les tours dans l'ordre chronologique : chaque nouveau calcul réutilise la valeur obtenue au tour précédent."
+          ]
         },
         {
           "id": "m4_algo:q8",
@@ -16491,7 +18018,11 @@
           "notionId": "m.4.algo_var",
           "chapterId": "m4_algo",
           "subjectId": "maths",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Traduis chaque affectation en expression littérale de x, sans oublier les parenthèses autour de a lors de la multiplication.",
+            "Remplace pas à pas pour obtenir 4(x − 2) + 8, puis développe et réduis les termes numériques."
+          ]
         },
         {
           "id": "m4_algo:q9",
@@ -16504,7 +18035,11 @@
           "chapterId": "m4_algo",
           "subjectId": "maths",
           "unit": "pas",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Dresse un tableau de trace sur 4 tours : regarde bien l'ordre des blocs dans la boucle (avancer AVANT d'ajouter 15 à L).",
+            "Note la longueur avancée à chacun des 4 tours (en commençant à 20 pas puis en ajoutant 15 à chaque fois) et additionne-les."
+          ]
         },
         {
           "id": "m4_algo:q10",
@@ -16516,7 +18051,11 @@
           "notionId": "m.4.algo_var",
           "chapterId": "m4_algo",
           "subjectId": "maths",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Exprime res en fonction de x en gardant des parenthèses autour de b : res = (3x − 5) − (x + 9).",
+            "Supprime les parenthèses en changeant les deux signes de b, réduis l'expression, puis résous l'équation obtenue = 12."
+          ]
         },
         {
           "id": "m4_algo:q11",
@@ -16528,7 +18067,11 @@
           "notionId": "m.4.algo_trace",
           "chapterId": "m4_algo",
           "subjectId": "maths",
-          "points": 2
+          "points": 2,
+          "hints": [
+            "Trace l'évolution de k et de somme à chaque tour : k prend successivement les valeurs 1, 2, 3, 4 et 5.",
+            "À chaque itération on ajoute k² à somme avant d'incrémenter k : additionne donc 1² + 2² + 3² + 4² + 5²."
+          ]
         },
         {
           "id": "m4_algo:q12",
@@ -16574,7 +18117,437 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "m4_algo:dst0",
+          "chapterId": "m4_algo",
+          "subjectId": "maths",
+          "title": "Contrôle bilan — Algorithmique Scratch et géométrie dans l’espace",
+          "desc": "Variables, boucles, instructions conditionnelles et tracés Scratch ; volumes de pyramides et cônes, patrons et repérage dans l’espace.",
+          "minutes": 40,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "m4_algo:d0:q0",
+              "section": "Exercice 1 — Variables, boucles et tracés en Scratch",
+              "type": "num",
+              "prompt": "Observe le script Scratch ci-dessous. Si l’utilisateur saisit la valeur <b>5</b>, quel nombre le lutin annonce-t-il à la fin ?",
+              "answer": 23,
+              "tolerance": 0.01,
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "sens",
+                      "txt": "Demander [Choisir un nombre] et attendre"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "mettre [a] à (réponse)"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "mettre [b] à ((a) * (4))"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "ajouter (3) à [b]"
+                    },
+                    {
+                      "t": "looks",
+                      "txt": "dire (b)"
+                    }
+                  ],
+                  "Programme de calcul en Scratch"
+                ]
+              },
+              "explanation": "Pour réponse = 5 : a = 5, puis b = 5 × 4 = 20, puis on ajoute 3 à b : b = 20 + 3 = 23.",
+              "tier": 2,
+              "notionId": "m.4.algo_var",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q1",
+              "type": "text",
+              "prompt": "Un programme Scratch demande un nombre <i>x</i>, calcule <code>mettre [u] à ((x) + (3))</code> puis <code>mettre [res] à ((u) * (2))</code>. Écris l’expression littérale développée de <b>res</b> en fonction de <i>x</i>.",
+              "answer": [
+                "2x+6",
+                "2x + 6",
+                "2*x+6",
+                "2 * x + 6"
+              ],
+              "explanation": "u = x + 3 puis res = 2(x + 3) = 2x + 6.",
+              "tier": 3,
+              "notionId": "m.4.algo_var",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q2",
+              "type": "num",
+              "prompt": "Exécute pas à pas le script ci-dessous. Quelle est la valeur finale de la variable <b>total</b> après la boucle ?",
+              "answer": 22,
+              "tolerance": 0.01,
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "mettre [total] à (2)"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter (4) fois"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "ajouter (5) à [total]",
+                      "indent": 1
+                    },
+                    {
+                      "t": "looks",
+                      "txt": "dire (total)"
+                    }
+                  ],
+                  "Boucle de cumul en Scratch"
+                ]
+              },
+              "explanation": "Au départ total = 2. La boucle ajoute 5 exactement 4 fois : 2 → 7 → 12 → 17 → 22.",
+              "tier": 2,
+              "notionId": "m.4.algo_trace",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q3",
+              "type": "num",
+              "prompt": "Pour tracer un <b>hexagone régulier</b> (6 côtés égaux) avec une boucle <code>répéter (6) fois : [avancer de 50 ; tourner de (?) degrés]</code>, de quel angle (en °) le lutin doit-il tourner à chaque sommet ?",
+              "answer": 60,
+              "unit": "°",
+              "tolerance": 0.1,
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "pen",
+                      "txt": "stylo en position d’écriture"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter (6) fois"
+                    },
+                    {
+                      "t": "mov",
+                      "txt": "avancer de (50) pas",
+                      "indent": 1
+                    },
+                    {
+                      "t": "mov",
+                      "txt": "tourner ↻ de (?) degrés",
+                      "indent": 1
+                    }
+                  ],
+                  "Tracé d’un polygone régulier à 6 côtés"
+                ]
+              },
+              "explanation": "Pour fermer un polygone régulier à n côtés, le lutin effectue un tour complet de 360° en n rotations extérieures : 360° ÷ 6 = 60°.",
+              "tier": 3,
+              "notionId": "m.4.algo_boucle",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q4",
+              "type": "qcm",
+              "prompt": "Un lutin exécute <code>répéter (4) fois : [avancer de 40 ; tourner de 90° ; avancer de 20 ; tourner de 90°]</code>. Quelle figure et quel périmètre obtient-on ?",
+              "opts": [
+                "Un rectangle de côtés 40 et 20 (tracé deux fois) de périmètre 120 pas",
+                "Un carré de côté 60 pas",
+                "Un triangle isocèle de périmètre 100 pas",
+                "Une ligne droite de longueur 240 pas"
+              ],
+              "answer": 0,
+              "explanation": "En 2 répétitions, le lutin tourne 4 fois de 90° et ferme un rectangle 40 × 20 (périmètre 2 × (40 + 20) = 120 pas). Avec 4 répétitions, il repasse une seconde fois sur le même rectangle.",
+              "tier": 4,
+              "notionId": "m.4.algo_trace",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q5",
+              "type": "order",
+              "prompt": "On exécute : <code>mettre [s] à (1)</code>, puis <code>répéter (3) fois : [mettre [s] à ((s) * (2) + (1))]</code>. Ordonne les valeurs successives de <b>s</b>.",
+              "items": [
+                "Avant la boucle : s = 1",
+                "Après le 1er tour : s = 3",
+                "Après le 2e tour : s = 7",
+                "Après le 3e tour : s = 15"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "1 → 2×1+1 = 3 → 2×3+1 = 7 → 2×7+1 = 15.",
+              "tier": 3,
+              "notionId": "m.4.algo_trace",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q6",
+              "type": "tf",
+              "prompt": "Si un script contient <code>si &lt;(note) ≥ (10)&gt; alors [dire \"Admis\"] sinon [dire \"À revoir\"]</code>, alors pour <code>note = 10</code> le lutin affiche « Admis ».",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "L’opérateur « ≥ » signifie « supérieur ou égal ». Pour note = 10, la condition 10 ≥ 10 est vraie, donc la branche « alors » s’exécute.",
+              "tier": 2,
+              "notionId": "m.4.algo_boucle",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q7",
+              "section": "Exercice 2 — Pyramides, cônes de révolution et patrons",
+              "type": "num",
+              "prompt": "Calcule le <b>volume</b> (en cm³) d’une pyramide régulière à base carrée de côté <b>6 cm</b> et de hauteur <b>h = 10 cm</b>.",
+              "answer": 120,
+              "unit": "cm³",
+              "tolerance": 0.1,
+              "fig": {
+                "$fig": "SOLIDE",
+                "args": [
+                  {
+                    "kind": "pyramide",
+                    "quiz": true,
+                    "h": "h = 10 cm",
+                    "cap": "Base carrée de côté 6 cm"
+                  }
+                ]
+              },
+              "explanation": "Aire de la base carrée : A = 6 × 6 = 36 cm². Volume d’une pyramide : V = (A × h) ÷ 3 = (36 × 10) ÷ 3 = 120 cm³.",
+              "tier": 2,
+              "notionId": "m.4.esp_vol",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q8",
+              "type": "num",
+              "prompt": "Un cône de révolution a une base de rayon <b>r = 6 cm</b> et une hauteur <b>h = 8 cm</b>. Calcule la longueur (en cm) d’une <b>génératrice</b> reliant le sommet à un point du cercle de base.",
+              "answer": 10,
+              "unit": "cm",
+              "tolerance": 0.05,
+              "fig": {
+                "$fig": "SOLIDE",
+                "args": [
+                  {
+                    "kind": "cone",
+                    "quiz": true,
+                    "r": "r = 6 cm",
+                    "h": "h = 8 cm"
+                  }
+                ]
+              },
+              "explanation": "La hauteur, le rayon et la génératrice forment un triangle rectangle : g² = r² + h² = 6² + 8² = 36 + 64 = 100 ⇒ g = √100 = 10 cm.",
+              "tier": 3,
+              "notionId": "m.4.esp_patron",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q9",
+              "type": "num",
+              "prompt": "Calcule le <b>volume</b> (en cm³, arrondi à l’unité) de ce cône de rayon r = 6 cm et de hauteur h = 8 cm (prendre π ≈ 3,1416).",
+              "answer": 302,
+              "unit": "cm³",
+              "tolerance": 1,
+              "explanation": "V = (π × r² × h) ÷ 3 = (π × 36 × 8) ÷ 3 = 96π ≈ 301,59 cm³, soit 302 cm³ à l’unité près.",
+              "tier": 3,
+              "notionId": "m.4.esp_vol",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q10",
+              "type": "qcm",
+              "prompt": "De quelles figures géométriques planes est composé le patron d’une pyramide régulière à base carrée ?",
+              "opts": [
+                "1 carré et 4 triangles isocèles identiques",
+                "2 carrés et 4 rectangles identiques",
+                "1 disque et 1 secteur circulaire",
+                "4 carrés et 2 triangles équilatéraux"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "SOLIDE",
+                "args": [
+                  {
+                    "kind": "patron_pyramide"
+                  }
+                ]
+              },
+              "explanation": "La base est un carré et les 4 faces latérales sont 4 triangles isocèles superposables.",
+              "tier": 2,
+              "notionId": "m.4.esp_patron",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q11",
+              "type": "num",
+              "prompt": "Une citerne conique a une contenance de <b>4 500 cm³</b>. Convertis ce volume en <b>litres</b> (rappel : 1 L = 1 dm³ = 1 000 cm³).",
+              "answer": 4.5,
+              "unit": "L",
+              "tolerance": 0.01,
+              "explanation": "Comme 1 L = 1 000 cm³, on divise par 1 000 : 4 500 ÷ 1 000 = 4,5 L.",
+              "tier": 2,
+              "notionId": "m.4.geo_vol_conv",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q12",
+              "section": "Exercice 3 — Repérage dans un pavé droit et sur la sphère",
+              "type": "qcm",
+              "prompt": "Dans un pavé droit ABCDEFGH muni du repère d’origine A (axes [AB], [AD] et [AE]) avec AB = 5, AD = 3 et AE = 4, quelles sont les coordonnées du sommet opposé <b>G</b> ?",
+              "opts": [
+                "(5 ; 3 ; 4)",
+                "(5 ; 4 ; 3)",
+                "(3 ; 5 ; 4)",
+                "(0 ; 3 ; 4)"
+              ],
+              "answer": 0,
+              "fig": {
+                "$fig": "SOLIDE",
+                "args": [
+                  {
+                    "kind": "pave",
+                    "quiz": true,
+                    "L": "AB = 5",
+                    "l": "AD = 3",
+                    "h": "AE = 4"
+                  }
+                ]
+              },
+              "explanation": "Pour aller de l’origine A au sommet opposé G, on se déplace de 5 selon (AB) (abscisse), 3 selon (AD) (ordonnée) et 4 selon (AE) (altitude) : G(5 ; 3 ; 4).",
+              "tier": 3,
+              "notionId": "m.4.esp_rep",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q13",
+              "type": "num",
+              "prompt": "Dans ce même pavé droit (AB = 5, AD = 3, AE = 4), quelle est l’<b>altitude</b> (3e coordonnée) du milieu M du segment [CG] ?",
+              "answer": 2,
+              "tolerance": 0.01,
+              "explanation": "C a pour coordonnées (5 ; 3 ; 0) et G(5 ; 3 ; 4). Le milieu M de [CG] a donc pour altitude (0 + 4) ÷ 2 = 2.",
+              "tier": 3,
+              "notionId": "m.4.esp_rep",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q14",
+              "type": "match",
+              "prompt": "Associe chaque élément du repérage géographique sur la sphère terrestre à sa définition.",
+              "items": [
+                [
+                  "Latitude",
+                  "Angle mesuré au Nord ou au Sud de l’équateur (0° à 90°)"
+                ],
+                [
+                  "Longitude",
+                  "Angle mesuré à l’Est ou à l’Ouest du méridien de Greenwich (0° à 180°)"
+                ],
+                [
+                  "Équateur",
+                  "Grand cercle de latitude 0° séparant les hémisphères Nord et Sud"
+                ],
+                [
+                  "Méridien de Greenwich",
+                  "Demi-cercle de référence de longitude 0°"
+                ]
+              ],
+              "choices": [
+                "Angle mesuré au Nord ou au Sud de l’équateur (0° à 90°)",
+                "Angle mesuré à l’Est ou à l’Ouest du méridien de Greenwich (0° à 180°)",
+                "Grand cercle de latitude 0° séparant les hémisphères Nord et Sud",
+                "Demi-cercle de référence de longitude 0°"
+              ],
+              "answer": [
+                "Angle mesuré au Nord ou au Sud de l’équateur (0° à 90°)",
+                "Angle mesuré à l’Est ou à l’Ouest du méridien de Greenwich (0° à 180°)",
+                "Grand cercle de latitude 0° séparant les hémisphères Nord et Sud",
+                "Demi-cercle de référence de longitude 0°"
+              ],
+              "explanation": "La latitude repère la position Nord/Sud par rapport à l’équateur (parallèles), tandis que la longitude repère la position Est/Ouest par rapport au méridien de Greenwich.",
+              "tier": 2,
+              "notionId": "m.4.esp_rep",
+              "points": 1.5,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            },
+            {
+              "id": "m4_algo:d0:q15",
+              "type": "multi",
+              "prompt": "On divise toutes les dimensions d’une pyramide par 2 (réduction de rapport 1/2). Sélectionne <b>toutes les affirmations exactes</b>.",
+              "opts": [
+                "Les longueurs des arêtes sont divisées par 2.",
+                "L’aire de la base est divisée par 4.",
+                "Le volume de la pyramide est divisé par 8.",
+                "Le volume de la pyramide est divisé par 2."
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Dans une réduction de rapport k = 1/2, les longueurs sont multipliées par k = 1/2, les aires par k² = 1/4 (divisées par 4) et les volumes par k³ = 1/8 (divisés par 8).",
+              "tier": 4,
+              "notionId": "m.4.geo_agrand",
+              "points": 1,
+              "chapterId": "m4_algo",
+              "subjectId": "maths"
+            }
+          ]
+        }
+      ],
       "gen": [
         "scratch_trace",
         "lit_eval",

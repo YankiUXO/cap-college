@@ -83,6 +83,9 @@ test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {
 
     // Preserved Hard Invariant #5: CTA, synth SVG, and lab container immediately visible on open
     await expect(
+      pythDetail.getByTestId('explorer-chapter-practice-btn'),
+    ).toBeVisible();
+    await expect(
       pythDetail.getByTestId('explorer-method-practice-btn').first(),
     ).toBeVisible();
     const synthFig = pythDetail.getByTestId('card-svg-figure').first();
@@ -124,6 +127,9 @@ test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {
 
     // Tab 2: Méthodes
     await clickExplorerTab(pythDetail, EXPLORER_TAB_METHODS);
+    await expect(
+      pythDetail.getByTestId('explorer-chapter-practice-btn'),
+    ).toHaveCount(1);
     expect(
       await pythDetail.getByTestId('explorer-method-practice-btn').count(),
     ).toBeGreaterThanOrEqual(4);
@@ -313,7 +319,7 @@ test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {
     // 3. Gap-filled static questions in m4_annales_dst and m4_annales_ie launch practice cleanly
     for (const annalesId of ['m4_annales_dst', 'm4_annales_ie'] as const) {
       const detail = await openExplorerChapter(page, 'maths', annalesId);
-      await detail.getByTestId('explorer-method-practice-btn').first().click();
+      await detail.getByTestId('explorer-chapter-practice-btn').click();
       await expect(page.getByTestId('session-player')).toBeVisible();
       await expect(page.getByTestId('session-card')).toBeVisible();
     }
@@ -727,7 +733,7 @@ test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {
 
     // Complete 4 cards of targeted practice on m_pyth to generate real non-trivial mastery state
     const detail = await openExplorerChapter(page, 'maths', 'm_pyth');
-    await detail.getByTestId('explorer-method-practice-btn').first().click();
+    await detail.getByTestId('explorer-chapter-practice-btn').click();
     await expect(page.getByTestId('session-player')).toBeVisible();
     for (let i = 0; i < 4; i += 1) {
       if (
@@ -1029,7 +1035,7 @@ test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {
         target.subjectId,
         target.chapterId,
       );
-      await detail.getByTestId('explorer-method-practice-btn').first().click();
+      await detail.getByTestId('explorer-chapter-practice-btn').click();
       await expect(page.getByTestId('session-player')).toBeVisible();
 
       for (let step = 0; step < 12; step += 1) {

@@ -14,8 +14,11 @@ import {
   buildDailySession,
   buildRound2Session,
   isBridge5eChapter,
+  normalizeQuestionPrompt,
+  pickFreshDirectTestQuestion,
   resolveWorkedExampleForMethod,
 } from '../../src/engines/session-orchestrator';
+import type { AtomicSessionCard } from '../../src/engines/session-orchestrator';
 import { searchHomeworkBlockers } from '../../src/engines/blocker-triage';
 import { RichText } from '../../src/ui/components/RichText';
 import { AppProvider, useApp } from '../../src/ui/state/AppContext';
@@ -250,6 +253,89 @@ describe('M1a — F07 & F11 AppContext (navigate scroll reset & mutateLangDb per
       expect(reloaded.langSRS.enIrr['be']?.box).toBe(5);
       expect(reloaded.langStats.conj.fr['etre|present']?.ok).toBe(3);
     });
+  });
+
+  it('avoids ID and normalized prompt collisions across consecutive replaceCurrentCardWithDirectTest skips (F06)', async () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    await saveDatabase(createEmptyDatabase(1000));
+    resetMemoryFallback();
+
+    let ctxRef: ReturnType<typeof useApp> | null = null;
+    const Probe: React.FC = () => {
+      ctxRef = useApp();
+      return React.createElement(
+        'div',
+        { 'data-testid': 'probe-idx' },
+        String(ctxRef.activeSession?.currentIndex ?? -1),
+      );
+    };
+
+    render(React.createElement(AppProvider, null, React.createElement(Probe)));
+    await waitFor(() => expect(ctxRef?.ready).toBe(true));
+
+    act(() => {
+      ctxRef!.launchDailySession({
+        scopeChapterId: 'm_rel',
+        studyPace: 'standard',
+        mode: 'daily',
+      });
+    });
+
+    await waitFor(() => expect(ctxRef?.activeSession?.built.cards.length).toBeGreaterThanOrEqual(2));
+
+    const card0Original = ctxRef!.activeSession!.built.cards[0]!;
+    expect(card0Original.phase).toBe('amorce');
+    const originalCard0Id = card0Original.question?.id;
+    const originalCard0Prompt = normalizeQuestionPrompt(card0Original.question?.prompt);
+
+    // Skip Card 0 (amorce) -> direct test
+    act(() => {
+      ctxRef!.replaceCurrentCardWithDirectTest(card0Original);
+    });
+
+    const afterSkip0 = ctxRef!.activeSession!.built.cards;
+    const replaced0 = afterSkip0[0]!;
+    expect(replaced0.phase).toBe('autonomy');
+    expect(replaced0.directTestQuestion).toBeUndefined();
+    expect(replaced0.question).toBeDefined();
+    expect(replaced0.question!.id).not.toBe(originalCard0Id);
+    expect(normalizeQuestionPrompt(replaced0.question!.prompt)).not.toBe(originalCard0Prompt);
+    for (let i = 1; i < afterSkip0.length; i += 1) {
+      const otherQ = afterSkip0[i]?.question;
+      if (!otherQ) continue;
+      expect(replaced0.question!.id).not.toBe(otherQ.id);
+      expect(normalizeQuestionPrompt(replaced0.question!.prompt)).not.toBe(
+        normalizeQuestionPrompt(otherQ.prompt),
+      );
+    }
+
+    // Advance to Card 1 (worked_example) and skip it too -> must not collide with Card 0 or any other card
+    act(() => {
+      ctxRef!.advanceSessionCard();
+    });
+    await waitFor(() => expect(ctxRef?.activeSession?.currentIndex).toBe(1));
+
+    const card1Original = ctxRef!.activeSession!.built.cards[1]!;
+    expect(card1Original.phase).toBe('worked_example');
+
+    act(() => {
+      ctxRef!.replaceCurrentCardWithDirectTest(card1Original);
+    });
+
+    const afterSkip1 = ctxRef!.activeSession!.built.cards;
+    const replaced1 = afterSkip1[1]!;
+    expect(replaced1.phase).toBe('autonomy');
+    expect(replaced1.directTestQuestion).toBeUndefined();
+    expect(replaced1.question).toBeDefined();
+    for (let i = 0; i < afterSkip1.length; i += 1) {
+      if (i === 1) continue;
+      const otherQ = afterSkip1[i]?.question;
+      if (!otherQ) continue;
+      expect(replaced1.question!.id).not.toBe(otherQ.id);
+      expect(normalizeQuestionPrompt(replaced1.question!.prompt)).not.toBe(
+        normalizeQuestionPrompt(otherQ.prompt),
+      );
+    }
   });
 });
 
@@ -948,6 +1034,323 @@ describe('M1a — F09 & F06 Session Orchestrator (4e-first, mini-blocks, targeti
     expect(sess.cards.length).toBeGreaterThanOrEqual(8);
     expect(sess.cards.length).toBeLessThanOrEqual(10);
     expect(sess.subjectsIncluded.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('normalizes question prompts accurately while preserving exponent/subscript distinctions and math inequalities (F06)', () => {
+    expect(normalizeQuestionPrompt(null)).toBe('');
+    expect(normalizeQuestionPrompt(undefined)).toBe('');
+    expect(normalizeQuestionPrompt('Calcule 10<sup>2</sup>')).not.toBe(
+      normalizeQuestionPrompt('Calcule 10<sup>3</sup>'),
+    );
+    expect(normalizeQuestionPrompt('Calcule 10<sup>2</sup>')).not.toBe(
+      normalizeQuestionPrompt('Calcule 102'),
+    );
+    expect(normalizeQuestionPrompt('Tension U<sub>R</sub>')).not.toBe(
+      normalizeQuestionPrompt('Tension U<sub>L</sub>'),
+    );
+    expect(normalizeQuestionPrompt('<i>Le Horla</i> — L’auteur\u00a0:\u202fMaupassant')).toBe(
+      normalizeQuestionPrompt("le horla - l'auteur : maupassant"),
+    );
+    expect(normalizeQuestionPrompt('Calcule 5 − 3')).toBe(
+      normalizeQuestionPrompt('Calcule   5 - 3'),
+    );
+    expect(normalizeQuestionPrompt('Vérifie si x < 3 et y > 2')).toBe('vérifie si x < 3 et y > 2');
+  });
+
+  it('assigns non-repeating directTestQuestion across 3-Q/4-Q synthetic chapters and real generator-backed chapters (F06)', () => {
+    const db = createEmptyDatabase(1000);
+
+    const makeNQChapter = (id: string, count: number): Chapter =>
+      makeBaseChapter({
+        id,
+        subjectId: 'maths',
+        defaultNotion: `${id}.n0`,
+        notions: [`${id}.n0`],
+        questions: Array.from({ length: count }, (_, idx) => ({
+          id: `${id}_q${idx + 1}`,
+          type: 'num' as const,
+          prompt: `Question ${idx + 1} sur ${id}`,
+          answer: idx + 1,
+          explanation: `Explication ${idx + 1}`,
+          tier: (idx === 0 ? 1 : 2) as 1 | 2,
+          notionId: `${id}.n0`,
+          chapterId: id,
+          subjectId: 'maths' as const,
+        })),
+      });
+
+    // 4-Q synthetic chapter -> amorce.question, autonomy.question, amorce.directTestQuestion, worked.directTestQuestion are 4 distinct IDs & prompts
+    const fourIdx = createContentIndex({
+      gradePack: makeSyntheticGradePack([makeNQChapter('four_q', 4)]),
+    });
+    const fourSess = buildDailySession(db, fourIdx, {
+      todayIso: '2026-12-06',
+      scopeChapterId: 'four_q',
+      hasNotebook: false,
+      seed: 'f06-4q',
+    });
+    const amorce4 = fourSess.cards.find((c) => c.phase === 'amorce');
+    const worked4 = fourSess.cards.find((c) => c.phase === 'worked_example');
+    const auto4 = fourSess.cards.find((c) => c.phase === 'autonomy');
+    expect(amorce4?.question).toBeDefined();
+    expect(auto4?.question).toBeDefined();
+    expect(amorce4?.directTestQuestion).toBeDefined();
+    expect(worked4?.directTestQuestion).toBeDefined();
+    const fourQs = [
+      amorce4!.question!,
+      auto4!.question!,
+      amorce4!.directTestQuestion!,
+      worked4!.directTestQuestion!,
+    ];
+    expect(new Set(fourQs.map((q) => q.id)).size).toBe(4);
+    expect(new Set(fourQs.map((q) => normalizeQuestionPrompt(q.prompt))).size).toBe(4);
+
+    // 3-Q synthetic chapter -> amorce.directTestQuestion collides with neither amorce nor autonomy, and autonomy is preserved
+    const threeIdx = createContentIndex({
+      gradePack: makeSyntheticGradePack([makeNQChapter('three_q', 3)]),
+    });
+    const threeSess = buildDailySession(db, threeIdx, {
+      todayIso: '2026-12-06',
+      scopeChapterId: 'three_q',
+      hasNotebook: false,
+      seed: 'f06-3q',
+    });
+    const amorce3 = threeSess.cards.find((c) => c.phase === 'amorce');
+    const auto3 = threeSess.cards.find((c) => c.phase === 'autonomy');
+    expect(amorce3?.question).toBeDefined();
+    expect(auto3?.question).toBeDefined();
+    expect(amorce3?.directTestQuestion).toBeDefined();
+    expect(amorce3!.directTestQuestion!.id).not.toBe(amorce3!.question!.id);
+    expect(amorce3!.directTestQuestion!.id).not.toBe(auto3!.question!.id);
+    expect(normalizeQuestionPrompt(amorce3!.directTestQuestion!.prompt)).not.toBe(
+      normalizeQuestionPrompt(amorce3!.question!.prompt),
+    );
+    expect(normalizeQuestionPrompt(amorce3!.directTestQuestion!.prompt)).not.toBe(
+      normalizeQuestionPrompt(auto3!.question!.prompt),
+    );
+
+    // Real generator-backed chapters across multiple seeds: no directTestQuestion repeats any scheduled card's ID or prompt
+    for (const chId of ['m_rel', 'm_pow', 'p_tens', 'g_urb', 'f_conj']) {
+      for (const seed of ['s1', 's2', 's3']) {
+        const sess = buildDailySession(db, index, {
+          todayIso: '2026-12-06',
+          scopeChapterId: chId,
+          hasNotebook: false,
+          seed: `f06-${chId}-${seed}`,
+        });
+        const scheduledIds = new Set(
+          sess.cards.map((c) => c.question?.id).filter((id): id is string => Boolean(id)),
+        );
+        const scheduledPrompts = new Set(
+          sess.cards
+            .map((c) => normalizeQuestionPrompt(c.question?.prompt))
+            .filter((p): p is string => Boolean(p)),
+        );
+        const seenDirectIds = new Set<string>();
+        const seenDirectPrompts = new Set<string>();
+        for (const card of sess.cards) {
+          if (!card.directTestQuestion) continue;
+          const dq = card.directTestQuestion;
+          const norm = normalizeQuestionPrompt(dq.prompt);
+          expect(scheduledIds.has(dq.id)).toBe(false);
+          expect(scheduledPrompts.has(norm)).toBe(false);
+          expect(seenDirectIds.has(dq.id)).toBe(false);
+          expect(seenDirectPrompts.has(norm)).toBe(false);
+          seenDirectIds.add(dq.id);
+          seenDirectPrompts.add(norm);
+        }
+      }
+    }
+  });
+
+  it('recovers from ID collision, normalized prompt collision, fixed-prompt gloss generator, and 1-Q exhaustion in pickFreshDirectTestQuestion (F06)', () => {
+    const chStatic = makeBaseChapter({
+      id: 'coll_ch',
+      subjectId: 'maths',
+      defaultNotion: 'coll.n0',
+      notions: ['coll.n0'],
+      questions: [
+        {
+          id: 'q1',
+          type: 'num',
+          prompt: 'Calcule 2 + 2',
+          answer: 4,
+          explanation: '4',
+          tier: 1,
+          notionId: 'coll.n0',
+          chapterId: 'coll_ch',
+          subjectId: 'maths',
+        },
+        {
+          id: 'q2',
+          type: 'num',
+          prompt: 'Calcule 3 × 5',
+          answer: 15,
+          explanation: '15',
+          tier: 2,
+          notionId: 'coll.n0',
+          chapterId: 'coll_ch',
+          subjectId: 'maths',
+        },
+        {
+          id: 'q3',
+          type: 'num',
+          prompt: 'Calcule 7 + 8',
+          answer: 15,
+          explanation: '15',
+          tier: 2,
+          notionId: 'coll.n0',
+          chapterId: 'coll_ch',
+          subjectId: 'maths',
+        },
+      ],
+    });
+
+    const baseCard: AtomicSessionCard = {
+      id: 'amorce_coll_0',
+      phase: 'amorce',
+      subjectId: 'maths',
+      subjectName: 'Mathématiques',
+      chapterId: 'coll_ch',
+      chapterTitle: 'Test',
+      notionId: 'coll.n0',
+      estimatedSec: 60,
+      question: chStatic.questions[0],
+      // Collides by ID with card 1
+      directTestQuestion: chStatic.questions[1],
+    };
+    const autoCard: AtomicSessionCard = {
+      id: 'auto_coll_1',
+      phase: 'autonomy',
+      subjectId: 'maths',
+      subjectName: 'Mathématiques',
+      chapterId: 'coll_ch',
+      chapterTitle: 'Test',
+      notionId: 'coll.n0',
+      estimatedSec: 75,
+      question: chStatic.questions[1],
+    };
+
+    // Case 1a: ID collision -> picks q3
+    const freshById = pickFreshDirectTestQuestion(baseCard, [baseCard, autoCard], 0, chStatic, 'seed-id');
+    expect(freshById?.id).toBe('q3');
+
+    // Case 1b: Normalized prompt collision (different generated ID, same prompt with extra whitespace/casing) -> picks q3
+    const promptCollidingCard: AtomicSessionCard = {
+      ...baseCard,
+      directTestQuestion: {
+        ...chStatic.questions[1]!,
+        id: 'gen_coll_ch_999',
+        prompt: '  CALCULE   3 × 5  ',
+      },
+    };
+    const freshByPrompt = pickFreshDirectTestQuestion(
+      promptCollidingCard,
+      [promptCollidingCard, autoCard],
+      0,
+      chStatic,
+      'seed-prompt',
+    );
+    expect(freshByPrompt?.id).toBe('q3');
+
+    // Case 2: Fixed-prompt `gloss` generator already used -> retries boundedly and falls through to unused static question
+    const glossChapter = makeBaseChapter({
+      id: 'gloss_ch',
+      subjectId: 'hg',
+      defaultNotion: 'gloss.n0',
+      notions: ['gloss.n0'],
+      gen: ['gloss'],
+      glossary: [
+        ['Métropole', 'Grande ville concentrant fonctions de commandement'],
+        ['Périurbanisation', 'Étalement urbain autour des villes'],
+        ['Bidonville', 'Quartier d’habitat précaire'],
+        ['Mégalopole', 'Vaste région urbaine continue'],
+      ],
+      questions: [
+        {
+          id: 'gq1',
+          type: 'text',
+          prompt: 'Associe chaque notion à sa définition.',
+          answer: 'a',
+          explanation: 'e',
+          tier: 2,
+          notionId: 'gloss.n0',
+          chapterId: 'gloss_ch',
+          subjectId: 'hg',
+        },
+        {
+          id: 'gq2',
+          type: 'text',
+          prompt: 'Quelle ville mondiale domine l’Amérique du Nord ?',
+          answer: 'New York',
+          explanation: 'New York',
+          tier: 2,
+          notionId: 'gloss.n0',
+          chapterId: 'gloss_ch',
+          subjectId: 'hg',
+        },
+      ],
+    });
+    const glossCard: AtomicSessionCard = {
+      id: 'amorce_gloss_0',
+      phase: 'amorce',
+      subjectId: 'hg',
+      subjectName: 'Histoire-Géo & EMC',
+      chapterId: 'gloss_ch',
+      chapterTitle: 'Glossaire',
+      notionId: 'gloss.n0',
+      estimatedSec: 60,
+      question: glossChapter.questions[0],
+      directTestQuestion: {
+        ...glossChapter.questions[0]!,
+        id: 'gen_gloss_dup',
+      },
+    };
+    const freshGloss = pickFreshDirectTestQuestion(glossCard, [glossCard], 0, glossChapter, 'seed-gloss');
+    expect(freshGloss?.id).toBe('gq2');
+
+    // Case 3: Exhausted 1-Q chapter -> falls back gracefully without returning undefined or throwing
+    const oneQCh = makeBaseChapter({
+      id: 'one_q',
+      subjectId: 'maths',
+      defaultNotion: 'one.n0',
+      notions: ['one.n0'],
+      questions: [chStatic.questions[0]!],
+    });
+    const oneCard: AtomicSessionCard = {
+      id: 'amorce_one_0',
+      phase: 'amorce',
+      subjectId: 'maths',
+      subjectName: 'Mathématiques',
+      chapterId: 'one_q',
+      chapterTitle: '1Q',
+      notionId: 'one.n0',
+      estimatedSec: 60,
+      question: oneQCh.questions[0],
+    };
+    const fallbackOne = pickFreshDirectTestQuestion(oneCard, [oneCard], 0, oneQCh, 'seed-1q');
+    expect(fallbackOne?.id).toBe('q1');
+  });
+
+  it('accepts F12-schema additive BuildSessionOptions (scopeNotionIds, studyPace, mode) without breaking session generation', () => {
+    const db = createEmptyDatabase(1000);
+    const sessRem = buildDailySession(db, index, {
+      todayIso: '2026-12-06',
+      scopeChapterId: 'm_pyth',
+      scopeNotionIds: ['m.4.pyth_hyp'],
+      studyPace: 'fast',
+      mode: 'remediation',
+      seed: 'f12-opts-1',
+    });
+    expect(sessRem.cards.length).toBeGreaterThanOrEqual(1);
+
+    const sessChallenge = buildDailySession(db, index, {
+      todayIso: '2026-12-06',
+      studyPace: 'standard',
+      mode: 'challenge',
+      seed: 'f12-opts-2',
+    });
+    expect(sessChallenge.cards.length).toBeGreaterThanOrEqual(8);
   });
 });
 

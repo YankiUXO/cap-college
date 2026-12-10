@@ -123,10 +123,10 @@ export const SettingsView: React.FC = () => {
         </p>
       </div>
 
-      {/* Appearance, FSRS daily cap & Audio speech rate */}
+      {/* Appearance, Study Pace, FSRS daily cap & Audio speech rate */}
       <section className="cap-card p-5 space-y-4">
         <h2 className="text-base font-extrabold m-0">Confort &amp; rythme</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="block text-sm">
             <span className="block text-xs font-bold text-[var(--muted)] mb-1">Thème</span>
             <select
@@ -141,6 +141,28 @@ export const SettingsView: React.FC = () => {
               <option value="dark">Sombre</option>
               <option value="system">Automatique (système)</option>
             </select>
+          </label>
+
+          <label className="block text-sm">
+            <span className="block text-xs font-bold text-[var(--muted)] mb-1">
+              Rythme de séance (Parcours)
+            </span>
+            <select
+              data-testid="settings-rhythm-select"
+              value={db.settings.studyPace === 'fast' ? 'fast' : 'standard'}
+              onChange={(e) =>
+                updateSettings({
+                  studyPace: e.target.value === 'fast' ? 'fast' : 'standard',
+                })
+              }
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-sm"
+            >
+              <option value="standard">Standard (guidé pas à pas)</option>
+              <option value="fast">Rythme rapide / Défi (positionnement direct)</option>
+            </select>
+            <span className="block text-[11px] text-[var(--muted)] mt-1">
+              En rythme rapide, les notions nouvelles démarrent en test de positionnement direct (retour guidé si besoin) avec montée rapide vers les défis.
+            </span>
           </label>
 
           <label className="block text-sm">

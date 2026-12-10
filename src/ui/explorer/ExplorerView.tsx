@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { plainTitle } from '../../core/sanitize';
+import { getDstFormat } from '../../core/types';
 import type {
   Chapter,
+  DstExam,
   MethodItem,
   SubjectId,
   SvgAstNode,
@@ -106,7 +108,7 @@ function scrollPageToTop(): void {
 }
 
 export const ExplorerView: React.FC = () => {
-  const { contentIndex, navigate, launchDailySession } = useApp();
+  const { contentIndex, navigate, launchDailySession, openControleBlanc, db } = useApp();
   const subjects = useMemo(() => contentIndex.getSubjects(), [contentIndex]);
 
   const dstCount = useMemo(
@@ -220,6 +222,45 @@ export const ExplorerView: React.FC = () => {
     [selectedChapter],
   );
 
+  const glossaryTotalCount = glossary.length + flashcards.length + timeline.length;
+
+  // F16 — Contrôles blancs linked to this chapter: direct `dst.chapterId` match first,
+  // then DSTs (e.g. annales) whose questions overlap the chapter notions.
+  const linkedDsts = useMemo(() => {
+    if (!selectedChapter) return [] as { dst: DstExam; direct: boolean; overlap: number }[];
+    const chNotions = new Set(selectedChapter.notions ?? []);
+    const out: { dst: DstExam; direct: boolean; overlap: number }[] = [];
+    for (const ch of contentIndex.getChapters({ level: '4e' })) {
+      for (const dst of ch.dsts) {
+        const direct = dst.chapterId === selectedChapter.id;
+        const overlap = dst.questions.filter((q) => chNotions.has(q.notionId)).length;
+        if (direct || overlap > 0) out.push({ dst, direct, overlap });
+      }
+    }
+    return out.sort(
+      (a, b) =>
+        Number(b.direct) - Number(a.direct) ||
+        b.overlap - a.overlap ||
+        a.dst.id.localeCompare(b.dst.id),
+    );
+  }, [contentIndex, selectedChapter]);
+
+  const bestScoreByDst = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const r of db.controleBlancResults ?? []) {
+      if (!r || typeof r.dstId !== 'string' || !r.dstId || !Number.isFinite(r.score20)) continue;
+      const prev = map.get(r.dstId);
+      if (prev === undefined || r.score20 > prev) map.set(r.dstId, r.score20);
+    }
+    return map;
+  }, [db.controleBlancResults]);
+
+  const [generateFormat, setGenerateFormat] = useState<'court' | 'bilan'>('court');
+  const [showAllLinkedDsts, setShowAllLinkedDsts] = useState(false);
+  useEffect(() => {
+    setShowAllLinkedDsts(false);
+  }, [selectedChapterId]);
+
   const methodGlossaryMap = useMemo(() => {
     const map = new Map<string, [string, string][]>();
     for (const m of methods) {
@@ -321,29 +362,39 @@ export const ExplorerView: React.FC = () => {
     }
   };
 
-  const tabItems: { id: ExplorerTab; label: string; count: number; testId: string }[] = [
+  const tabItems: {
+    id: ExplorerTab;
+    label: string;
+    shortLabel: string;
+    count: number;
+    testId: string;
+  }[] = [
     {
       id: 'methods',
       label: 'Méthodes pas à pas',
+      shortLabel: 'Méthodes',
       count: methods.length,
       testId: 'explorer-tab-methods',
     },
     {
       id: 'cours',
       label: 'Comprendre le cours',
+      shortLabel: 'Cours',
       count: courseLessonBlocks.length,
       testId: 'explorer-tab-cours',
     },
     {
       id: 'examples',
       label: 'Exemples résolus',
+      shortLabel: 'Exemples',
       count: workedExamples.length,
       testId: 'explorer-tab-examples',
     },
     {
       id: 'glossary',
       label: 'Glossaire & Repères',
-      count: glossary.length + flashcards.length + timeline.length,
+      shortLabel: 'Glossaire',
+      count: glossaryTotalCount,
       testId: 'explorer-tab-glossary',
     },
   ];
@@ -359,12 +410,14 @@ export const ExplorerView: React.FC = () => {
 
   return (
     <div data-testid="explorer-view" className="space-y-5 cap-fade-in">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-extrabold m-0">Explorer la 4e</h1>
-        <p className="text-sm text-[var(--muted)] m-0">
-          8 matières, cours complets, méthodes pas à pas, labos interactifs, ateliers langues audio et contrôles blancs volontaires.
-        </p>
-      </div>
+      {!selectedChapter && (
+        <>
+          <div className="space-y-1">
+            <h1 className="text-2xl font-extrabold m-0">Explorer la 4e</h1>
+            <p className="text-sm text-[var(--muted)] m-0">
+              8 matières, cours complets, méthodes pas à pas, labos interactifs, ateliers langues audio et contrôles blancs volontaires.
+            </p>
+          </div>
 
       {/* Spotlight quick doors: Ateliers Langues & Contrôle blanc volontaire */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -460,6 +513,8 @@ export const ExplorerView: React.FC = () => {
           })}
         </div>
       </div>
+        </>
+      )}
 
       {/* Selected Chapter Detail OR Chapter Cards Grid */}
       {selectedChapter ? (
@@ -474,26 +529,55 @@ export const ExplorerView: React.FC = () => {
                 type="button"
                 data-testid="explorer-back-btn"
                 aria-label="Retour à tous les chapitres"
-                onClick={() => setSelectedChapterId(null)}
+                onClick={() => {
+                  setSelectedChapterId(null);
+                  scrollPageToTop();
+                }}
                 className="text-xs font-bold text-[var(--accent)] bg-transparent border-0 p-0 mb-1 cursor-pointer hover:underline"
               >
                 ← Tous les chapitres
               </button>
               <h2 className="text-xl font-extrabold m-0">{plainTitle(selectedChapter.title)}</h2>
               <p className="text-xs text-[var(--muted)] m-0">{selectedChapter.theme}</p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-1.5 pt-1" data-testid="explorer-header-pills">
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
                   {methods.length} méth.
                 </span>
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
-                  {courseLessonBlocks.length} parties de cours
+                  {courseLessonBlocks.length}{' '}
+                  {courseLessonBlocks.length > 1 ? 'parties de cours' : 'partie de cours'}
                 </span>
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
-                  {workedExamples.length} exemples
+                  {workedExamples.length} {workedExamples.length > 1 ? 'exemples' : 'exemple'}
                 </span>
-                {glossary.length > 0 && (
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]">
-                    {glossary.length} termes
+                {glossaryTotalCount > 0 && (
+                  <span
+                    data-testid="explorer-header-glossary-pill"
+                    title={[
+                      glossary.length > 0
+                        ? `${glossary.length} ${glossary.length > 1 ? 'termes' : 'terme'}`
+                        : null,
+                      flashcards.length > 0
+                        ? `${flashcards.length} ${flashcards.length > 1 ? 'cartes mémo' : 'carte mémo'}`
+                        : null,
+                      timeline.length > 0
+                        ? `${timeline.length} ${timeline.length > 1 ? 'repères' : 'repère'}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]"
+                  >
+                    {glossaryTotalCount}{' '}
+                    {glossaryTotalCount === 1
+                      ? flashcards.length === 1
+                        ? 'carte mémo'
+                        : timeline.length === 1
+                          ? 'repère'
+                          : 'terme'
+                      : flashcards.length > 0 || timeline.length > 0
+                        ? 'termes & repères'
+                        : 'termes'}
                   </span>
                 )}
               </div>
@@ -501,7 +585,7 @@ export const ExplorerView: React.FC = () => {
 
             <button
               type="button"
-              data-testid="explorer-method-practice-btn"
+              data-testid="explorer-chapter-practice-btn"
               onClick={() => launchDailySession({ scopeChapterId: selectedChapter.id })}
               className="cap-btn-primary px-4 py-2 text-xs sm:text-sm"
             >
@@ -555,7 +639,8 @@ export const ExplorerView: React.FC = () => {
                   onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
                   className="cap-explorer-tab"
                 >
-                  <span className="truncate">{tab.label}</span>
+                  <span className="sm:hidden whitespace-nowrap">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline truncate">{tab.label}</span>
                   <span className="cap-explorer-tab-count">{tab.count}</span>
                 </button>
               );
@@ -1089,6 +1174,119 @@ export const ExplorerView: React.FC = () => {
                   </div>
                 )}
               </div>
+            )}
+          </div>
+
+          {/* F16 — Explorer ↔ Contrôle blanc bridge */}
+          <div
+            data-testid="explorer-linked-dsts"
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3"
+          >
+            <div className="flex items-start justify-between gap-3 flex-wrap">
+              <div className="min-w-0">
+                <h3 className="text-sm font-extrabold m-0 text-[var(--ink)]">
+                  📝 Contrôles blancs sur ce chapitre
+                </h3>
+                <p className="text-xs text-[var(--muted)] m-0 mt-0.5">
+                  {linkedDsts.length > 0
+                    ? `${linkedDsts.length} sujet${linkedDsts.length > 1 ? 's' : ''} lié${linkedDsts.length > 1 ? 's' : ''} (dédiés ou annales qui travaillent ces notions)`
+                    : 'Aucun sujet dédié pour l’instant : génère un contrôle blanc inédit.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <div
+                  role="group"
+                  aria-label="Format du contrôle blanc généré"
+                  className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5"
+                >
+                  {(['court', 'bilan'] as const).map((fmt) => (
+                    <button
+                      key={fmt}
+                      type="button"
+                      aria-pressed={generateFormat === fmt}
+                      onClick={() => setGenerateFormat(fmt)}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        generateFormat === fmt
+                          ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'bg-transparent text-[var(--ink-soft)]'
+                      }`}
+                    >
+                      {fmt === 'court' ? 'Court' : 'Bilan'}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  data-testid="explorer-generate-dst-btn"
+                  onClick={() =>
+                    openControleBlanc({
+                      generateChapterId: selectedChapter.id,
+                      generateFormat,
+                    })
+                  }
+                  className="cap-btn-soft px-3 py-1.5 text-xs"
+                >
+                  ✨ Générer un contrôle blanc {generateFormat === 'court' ? 'court' : 'bilan'}
+                </button>
+              </div>
+            </div>
+
+            {linkedDsts.length > 0 && (
+              <ul className="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {(showAllLinkedDsts ? linkedDsts : linkedDsts.slice(0, 4)).map(({ dst, direct }) => {
+                  const best = bestScoreByDst.get(dst.id);
+                  const fmt = getDstFormat(dst);
+                  return (
+                    <li
+                      key={dst.id}
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 flex flex-col gap-2 min-w-0"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                            {fmt === 'court' ? 'Court' : 'Bilan'}
+                          </span>
+                          <span className="text-[var(--muted)]">
+                            {direct ? 'Sujet du chapitre' : 'Annales liées'}
+                          </span>
+                          {best !== undefined && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-[var(--emerald-soft)] text-[var(--emerald)]">
+                              ✓ Déjà fait
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-sm font-bold text-[var(--ink)] break-words">
+                          {plainTitle(dst.title)}
+                        </div>
+                        <div className="text-xs text-[var(--muted)]">
+                          {dst.questions.length} question{dst.questions.length > 1 ? 's' : ''} · ~
+                          {dst.minutes} min
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="explorer-launch-dst-btn"
+                        data-dst-id={dst.id}
+                        onClick={() => openControleBlanc({ dstId: dst.id })}
+                        className="cap-btn-primary px-3 py-1.5 text-xs self-start"
+                      >
+                        Lancer ce contrôle blanc →
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {linkedDsts.length > 4 && (
+              <button
+                type="button"
+                onClick={() => setShowAllLinkedDsts((v) => !v)}
+                className="text-xs font-bold text-[var(--accent)] bg-transparent border-0 p-0 cursor-pointer hover:underline"
+              >
+                {showAllLinkedDsts
+                  ? 'Afficher moins de sujets'
+                  : `Afficher les ${linkedDsts.length - 4} autres sujets liés`}
+              </button>
             )}
           </div>
         </section>

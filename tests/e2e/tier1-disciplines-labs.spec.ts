@@ -91,35 +91,45 @@ async function returnToExplorerSubjectList(
 
   const detail = page.getByTestId('explorer-chapter-detail');
   if (await detail.isVisible()) {
-    const backClicked = await detail.evaluate((root): boolean => {
-      const buttons = Array.from(root.querySelectorAll('button'));
-      for (const btn of buttons) {
-        if (btn.disabled) {
-          continue;
-        }
-        if (btn.getAttribute('data-testid') === 'explorer-method-practice-btn') {
-          continue;
-        }
-        if (
-          btn.closest('[data-testid="explorer-lab-container"], [data-testid="interactive-lab"]') !==
-          null
-        ) {
-          continue;
-        }
-        const rect = btn.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) {
-          continue;
-        }
-        const label = `${btn.innerText} ${btn.getAttribute('aria-label') ?? ''}`.trim();
-        if (/retour|chapitres|fermer|liste|pr[ée]c[ée]dent|←|‹/i.test(label)) {
-          btn.click();
-          return true;
-        }
-      }
-      return false;
-    });
-    if (backClicked) {
+    const canonicalBackBtn = detail.getByTestId('explorer-back-btn');
+    if (await canonicalBackBtn.isVisible().catch(() => false)) {
+      await canonicalBackBtn.click();
       await waitNextFrame(page);
+    } else {
+      const backClicked = await detail.evaluate((root): boolean => {
+        const buttons = Array.from(root.querySelectorAll('button'));
+        for (const btn of buttons) {
+          if (btn.disabled) {
+            continue;
+          }
+          const testId = btn.getAttribute('data-testid');
+          if (
+            testId === 'explorer-method-practice-btn' ||
+            testId === 'explorer-chapter-practice-btn'
+          ) {
+            continue;
+          }
+          if (
+            btn.closest('[data-testid="explorer-lab-container"], [data-testid="interactive-lab"]') !==
+            null
+          ) {
+            continue;
+          }
+          const rect = btn.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) {
+            continue;
+          }
+          const label = `${btn.innerText} ${btn.getAttribute('aria-label') ?? ''}`.trim();
+          if (/retour|chapitres|fermer|liste|pr[ée]c[ée]dent|←|‹/i.test(label)) {
+            btn.click();
+            return true;
+          }
+        }
+        return false;
+      });
+      if (backClicked) {
+        await waitNextFrame(page);
+      }
     }
   }
 
@@ -686,12 +696,29 @@ async function completeAndSubmitControleBlanc(page: Page): Promise<string> {
       (await submitBtn.isVisible()) &&
       (await submitBtn.isEnabled())
     ) {
+      const confirmSubmitBtn = page.getByTestId('controle-blanc-confirm-submit');
       const acceptDialog = (dialog: Dialog): void => {
-        void dialog.accept();
+        void dialog.accept().catch(() => undefined);
       };
-      page.once('dialog', acceptDialog);
+      page.on('dialog', acceptDialog);
       try {
         await submitBtn.click();
+        await expect
+          .poll(
+            async () => {
+              if (await scoreBadge.isVisible().catch(() => false)) return 'scored';
+              if (await confirmSubmitBtn.isVisible().catch(() => false)) return 'confirm';
+              return 'pending';
+            },
+            { timeout: 10_000 },
+          )
+          .not.toBe('pending');
+        if (
+          !(await scoreBadge.isVisible().catch(() => false)) &&
+          (await confirmSubmitBtn.isVisible().catch(() => false))
+        ) {
+          await confirmSubmitBtn.click();
+        }
       } finally {
         page.off('dialog', acceptDialog);
       }
@@ -761,6 +788,7 @@ test.describe('Tier 1 — FA08: Explorer (All 8 Subjects of 4e) & 16 Interactive
     const detail = page.getByTestId('explorer-chapter-detail');
     await expect(detail).toBeVisible();
     expect((await detail.innerText()).trim().length).toBeGreaterThan(20);
+    await expect(detail.getByTestId('explorer-chapter-practice-btn')).toBeVisible();
     await expect(detail.getByTestId('explorer-method-practice-btn').first()).toBeVisible();
 
     await assertNoXssOrPrototypePollution(page);
@@ -882,7 +910,7 @@ test.describe('Tier 1 — FA08: Explorer (All 8 Subjects of 4e) & 16 Interactive
 });
 
 test.describe('Tier 1 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallback', () => {
-  test('T1-FA09-01: opening #/langues via explorer-open-langues displays all 6 canonical workshop tabs with zero overflow', async ({
+  test('T1-FA09-01: opening #/langues via explorer-open-langues displays per-language filtered workshop tabs across EN/ES/FR with zero overflow', async ({
     page,
     runtimeGuard,
     networkGuard,
@@ -893,18 +921,45 @@ test.describe('Tier 1 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
     const view = page.getByTestId('langues-view');
     await expect(view).toBeVisible();
 
-    const tabs = [
+    // Default EN: 5 visible tabs, conjugation hidden
+    for (const tabId of [
       'lang-tab-verbs',
+      'lang-tab-grammar',
+      'lang-tab-vocab',
+      'lang-tab-audio',
+      'lang-tab-writing',
+    ] as const) {
+      await expect(page.getByTestId(tabId)).toBeVisible();
+    }
+    await expect(page.getByTestId('lang-tab-conjugation')).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
+    // ES: 5 visible tabs, verbs hidden
+    await view.getByRole('button', { name: /espagnol/i }).first().click();
+    for (const tabId of [
       'lang-tab-grammar',
       'lang-tab-conjugation',
       'lang-tab-vocab',
       'lang-tab-audio',
       'lang-tab-writing',
-    ] as const;
-
-    for (const tabId of tabs) {
+    ] as const) {
       await expect(page.getByTestId(tabId)).toBeVisible();
     }
+    await expect(page.getByTestId('lang-tab-verbs')).toHaveCount(0);
+    await assertNoHorizontalOverflow(page);
+
+    // FR: 4 visible tabs, verbs & audio hidden
+    await view.getByRole('button', { name: /fran[çc]ais/i }).first().click();
+    for (const tabId of [
+      'lang-tab-grammar',
+      'lang-tab-conjugation',
+      'lang-tab-vocab',
+      'lang-tab-writing',
+    ] as const) {
+      await expect(page.getByTestId(tabId)).toBeVisible();
+    }
+    await expect(page.getByTestId('lang-tab-verbs')).toHaveCount(0);
+    await expect(page.getByTestId('lang-tab-audio')).toHaveCount(0);
 
     await assertNoHorizontalOverflow(page);
     networkGuard.assertZeroExternalRequests();
@@ -968,6 +1023,8 @@ test.describe('Tier 1 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
     await openApp(page, ROUTES.langues, { attachNetworkGuard: false });
     const view = page.getByTestId('langues-view');
 
+    // F09: Conjugation tab is available in FR and ES (hidden on default EN)
+    await view.getByRole('button', { name: /fran[çc]ais/i }).first().click();
     await page.getByTestId('lang-tab-conjugation').click();
     let conjText = '';
     await expect
@@ -984,6 +1041,7 @@ test.describe('Tier 1 — FA09: Language Ateliers (FR/EN/ES) & Audio/IPA Fallbac
     const conjAfterText = await readLanguagePanelText(view);
     await assertNoHorizontalOverflow(page);
 
+    await view.getByRole('button', { name: /anglais/i }).first().click();
     await page.getByTestId('lang-tab-vocab').click();
     let vocabText = '';
     await expect

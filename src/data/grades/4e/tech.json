@@ -405,7 +405,11 @@
             "céramique",
             "naturel"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Rappelle les grandes familles de matériaux : métalliques, organiques, céramiques et l'assemblage de plusieurs familles.",
+            "La fibre de carbone est obtenue en noyant des fibres de carbone dans une matrice de résine pour combiner leurs qualités."
+          ]
         },
         {
           "id": "t_5e:q2",
@@ -954,7 +958,11 @@
             "Acquérir",
             "Communiquer"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Reste uniquement dans la chaîne d'énergie (ne la confonds pas avec les blocs de la chaîne d'information).",
+            "Reconstitue les quatre fonctions énergétiques dans l'ordre : source d'alimentation, puis modulation/commande, puis conversion et transmission."
+          ]
         },
         {
           "id": "t_chaine:q5",
@@ -1024,7 +1032,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Distingue les deux rôles clés d'un système automatisé : mesurer une grandeur physique ou exécuter une action mécanique/thermique.",
+            "Une thermistance réagit aux variations de température pour envoyer un signal électrique à la carte de commande : dans quelle chaîne agit-elle ?"
+          ]
         },
         {
           "id": "t_chaine:q9",
@@ -1140,39 +1152,195 @@
           "id": "t_chaine:dst0",
           "chapterId": "t_chaine",
           "subjectId": "tech",
-          "title": "Contrôle bilan — Chaîne d’information, chaîne d’énergie et signaux",
-          "minutes": 25,
+          "title": "Contrôle bilan — Chaîne d’information, chaîne d’énergie et cahier des charges",
+          "minutes": 45,
+          "format": "bilan",
           "questions": [
             {
               "id": "t_chaine:d0:q0",
               "type": "qcm",
-              "prompt": "Dans quel ordre se succèdent les 3 blocs de la chaîne d’information d’un système automatisé ?",
+              "section": "Partie 1 — Expression du besoin, analyse fonctionnelle et cahier des charges",
+              "prompt": "Observe le diagramme « bête à cornes » ci-dessus. Quel élément répond à la question « Dans quel but ? » (fonction d’usage) ?",
               "opts": [
-                "Acquérir → Traiter → Communiquer",
-                "Alimenter → Distribuer → Convertir",
-                "Traiter → Acquérir → Agir",
-                "Communiquer → Convertir → Transmettre"
+                "Protéger la salle de classe du rayonnement solaire excessif",
+                "Un moteur tubulaire alimenté en 230 V",
+                "Les élèves et l’enseignant de la salle",
+                "Un capteur anémomètre fixé sur le toit"
               ],
               "answer": 0,
-              "explanation": "Chaîne d’information : 1) Acquérir (capteur), 2) Traiter (microcontrôleur), 3) Communiquer (interface / ordre).",
+              "explanation": "La fonction d’usage répond à « Dans quel but / À quoi sert l’objet ? » par un verbe à l’infinitif (« Protéger… »), sans imposer de composant matériel.",
               "tier": 2,
-              "notionId": "t.4.chaine_info",
+              "notionId": "t.4.chaine_cdc",
               "chapterId": "t_chaine",
               "subjectId": "tech",
-              "points": 2
+              "fig": {
+                "$fig": "FUNC_SYSML",
+                "args": [
+                  {
+                    "mode": "bete",
+                    "obj": "Store banne",
+                    "qui": "Usagers de la salle",
+                    "quoi": "Rayonnement solaire",
+                    "but": "Protéger la salle du soleil",
+                    "cap": "Diagramme « bête à cornes » du store banne bioclimatique"
+                  }
+                ]
+              },
+              "points": 1
             },
             {
               "id": "t_chaine:d0:q1",
               "type": "qcm",
-              "prompt": "Dans un portail automatique, quel bloc de la chaîne d’énergie transforme l’énergie électrique en énergie mécanique de rotation ?",
+              "prompt": "Observe le diagramme d’exigences SysML ci-dessus. Que signifie la flèche pointillée « satisfy » reliant le bloc « Serre automatisée » à l’exigence REQ-01 ?",
               "opts": [
-                "Convertir (moteur électrique)",
-                "Alimenter (réseau 230 V)",
-                "Distribuer (relais / variateur)",
-                "Acquérir (photocellule)"
+                "Les constituants du bloc « Serre automatisée » (capteur, microcontrôleur, vérin) permettent de satisfaire l’exigence de régulation REQ-01",
+                "L’exigence REQ-01 interdit d’utiliser un capteur de température",
+                "Le vérin consomme toujours 18 à 28 watts",
+                "La serre fonctionne sans flux d’énergie ni d’information"
               ],
               "answer": 0,
-              "explanation": "Le moteur est l’actionneur du bloc « Convertir » : il convertit l’énergie électrique en énergie mécanique.",
+              "explanation": "En SysML, la relation « satisfy » relie une solution technique (bloc matériel/logiciel) à l’exigence chiffrée du cahier des charges qu’elle permet de respecter.",
+              "tier": 3,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "FUNC_SYSML",
+                "args": [
+                  {
+                    "mode": "sysml",
+                    "obj": "Serre automatisée",
+                    "reqTitle": "Exigence 1.1 : Réguler",
+                    "reqId": "REQ-01",
+                    "reqTxt": "Maintenir T° entre 18 et 28 °C",
+                    "cap": "Diagramme SysML (exigences et bloc technique) d’une serre connectée"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q2",
+              "type": "tf",
+              "prompt": "Dans un Cahier des Charges Fonctionnel (CdCF), chaque fonction contrainte associe un critère mesurable (ex. vitesse du vent maximale) et un niveau chiffré avec tolérance.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : un CdCF contractuel précise des critères objectifs et des niveaux chiffrés (ex. repli automatique si vent ≥ 45 km/h ± 2 km/h) afin de valider le prototype par des essais.",
+              "tier": 2,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q3",
+              "type": "qcm",
+              "prompt": "Observe le diagramme pieuvre du portail motorisé ci-dessus. Quelle différence distingue la fonction principale (FP) des fonctions contraintes (FC1, FC2) ?",
+              "opts": [
+                "La FP relie deux éléments extérieurs à travers l’objet (raison d’être), tandis qu’une FC relie l’objet à un seul élément extérieur imposant une limite",
+                "La FP concerne uniquement la couleur du portail, alors que les FC décrivent le moteur",
+                "Les FC sont facultatives et ne figurent jamais dans le CdCF",
+                "La FP n’existe que dans la chaîne d’énergie"
+              ],
+              "answer": 0,
+              "explanation": "Sur un diagramme pieuvre, la FP traverse l’objet pour mettre en relation deux éléments extérieurs ; chaque FC relie l’objet à une contrainte (alimentation 230 V, normes de sécurité, coût).",
+              "tier": 3,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "FUNC_SYSML",
+                "args": [
+                  {
+                    "mode": "pieuvre",
+                    "obj": "Portail motorisé",
+                    "fp": "Ouvrir l’accès au véhicule",
+                    "ext": [
+                      "Conducteur",
+                      "Véhicule",
+                      "Secteur 230 V",
+                      "Sécurité"
+                    ],
+                    "cap": "Diagramme pieuvre des fonctions de service d’un portail motorisé"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q4",
+              "type": "qcm",
+              "section": "Partie 2 — Chaîne d’information, chaîne d’énergie et nature des signaux",
+              "prompt": "Observe la chaîne fonctionnelle de l’éclairage extérieur automatisé ci-dessus. Quel nom porte le « Bloc 2 (?) » de la chaîne A, assuré par le microcontrôleur ?",
+              "opts": [
+                "TRAITER",
+                "ACQUÉRIR",
+                "ALIMENTER",
+                "TRANSMETTRE"
+              ],
+              "answer": 0,
+              "explanation": "Dans la chaîne d’information (Chaîne A), les trois blocs se succèdent toujours dans l’ordre : 1. ACQUÉRIR → 2. TRAITER (microcontrôleur) → 3. COMMUNIQUER.",
+              "tier": 2,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "CHAINE_IE",
+                "args": [
+                  {
+                    "quiz": true,
+                    "acq": "Capteur PIR + LDR",
+                    "trt": "Microcontrôleur",
+                    "com": "LED état + Ordre",
+                    "ali": "Secteur 230 V",
+                    "dis": "Relais 230 V",
+                    "con": "Projecteur LED",
+                    "tra": "Faisceau optique",
+                    "act": "Éclairer l’allée",
+                    "cap": "Chaîne fonctionnelle d’un éclairage extérieur automatique (mode quiz)"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q5",
+              "type": "qcm",
+              "prompt": "Sur le même schéma fonctionnel, quel est le rôle du « Bloc 5 (?) » (Relais 230 V) dans la chaîne d’énergie, et pourquoi est-il indispensable entre le microcontrôleur et le projecteur ?",
+              "opts": [
+                "Il assure la fonction DISTRIBUER : commandé par le faible signal (5 V) du microcontrôleur, il ouvre ou ferme le circuit de puissance 230 V",
+                "Il assure la fonction ACQUÉRIR en mesurant la luminosité de la rue",
+                "Il remplace le secteur 230 V en stockant de l’électricité comme une batterie",
+                "Il convertit directement la lumière en mouvement mécanique"
+              ],
+              "answer": 0,
+              "explanation": "Une carte programmable fonctionne sous très basse tension (5 V, quelques mA) : le relais (préactionneur du bloc DISTRIBUER) aiguille la forte puissance (230 V) sur ordre de la chaîne d’information.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q6",
+              "type": "order",
+              "prompt": "Remets dans l’ordre normalisé les quatre blocs de la chaîne d’énergie, de la source jusqu’à l’action sur la matière d’œuvre.",
+              "items": [
+                "ALIMENTER (fournir l’énergie d’entrée : secteur, batterie)",
+                "DISTRIBUER (aiguiller la puissance sur ordre : relais, variateur)",
+                "CONVERTIR (transformer l’énergie : moteur, résistance, lampe)",
+                "TRANSMETTRE (adapter et acheminer l’énergie mécanique : engrenages, courroie)"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "L’ordre immuable de la chaîne d’énergie est : Alimenter → Distribuer → Convertir → Transmettre.",
               "tier": 2,
               "notionId": "t.4.chaine_ener",
               "chapterId": "t_chaine",
@@ -1180,77 +1348,459 @@
               "points": 2
             },
             {
-              "id": "t_chaine:d0:q2",
-              "type": "qcm",
-              "prompt": "Un bouton-poussoir ne peut prendre que deux états (0 = relâché, 1 = appuyé). Quelle est la nature de son signal ?",
-              "opts": [
-                "Un signal logique (binaire)",
-                "Un signal analogique continu",
-                "Un signal hydraulique",
-                "Un signal thermique"
-              ],
-              "answer": 0,
-              "explanation": "Un signal logique ne possède que 2 états (0 ou 1), contrairement à un signal analogique qui varie continûment (ex. température).",
-              "tier": 2,
-              "notionId": "t.4.chaine_info",
-              "chapterId": "t_chaine",
-              "subjectId": "tech",
-              "points": 2
-            },
-            {
-              "id": "t_chaine:d0:q3",
-              "type": "num",
-              "prompt": "Un moteur consomme 200 W de puissance électrique et restitue 160 W de puissance mécanique utile. Quel est son rendement en % ?",
-              "answer": 80,
-              "explanation": "Rendement η = (P_utile ÷ P_absorbée) × 100 = (160 ÷ 200) × 100 = 80 % (les 20 % restants sont perdus en chaleur).",
-              "tier": 2,
-              "notionId": "t.4.chaine_cdc",
-              "chapterId": "t_chaine",
-              "subjectId": "tech",
-              "points": 2,
-              "tolerance": 0,
-              "unit": "%"
-            },
-            {
-              "id": "t_chaine:d0:q4",
+              "id": "t_chaine:d0:q7",
               "type": "match",
-              "prompt": "Associe chaque composant d’un éclairage automatique à son bloc fonctionnel.",
+              "prompt": "Associe chaque constituant d’une serre connectée au bloc fonctionnel auquel il appartient.",
               "items": [
                 [
-                  "Capteur de luminosité (LDR)",
+                  "Thermistance (sonde de température)",
                   "Acquérir (chaîne d’information)"
                 ],
                 [
-                  "Carte microcontrôleur",
+                  "Carte programmable à microcontrôleur",
                   "Traiter (chaîne d’information)"
                 ],
                 [
-                  "Relais / transistor",
-                  "Distribuer (chaîne d’énergie)"
+                  "Afficheur LCD indiquant la température",
+                  "Communiquer (chaîne d’information)"
                 ],
                 [
-                  "Lampe LED",
+                  "Vérin électrique ouvrant la lucarne",
                   "Convertir (chaîne d’énergie)"
                 ]
               ],
               "choices": [
                 "Acquérir (chaîne d’information)",
                 "Traiter (chaîne d’information)",
-                "Distribuer (chaîne d’énergie)",
+                "Communiquer (chaîne d’information)",
                 "Convertir (chaîne d’énergie)"
               ],
               "answer": [
                 "Acquérir (chaîne d’information)",
                 "Traiter (chaîne d’information)",
-                "Distribuer (chaîne d’énergie)",
+                "Communiquer (chaîne d’information)",
                 "Convertir (chaîne d’énergie)"
               ],
-              "explanation": "Capteur = Acquérir ; Microcontrôleur = Traiter ; Relais = Distribuer ; Lampe LED = Convertir.",
+              "explanation": "Capteur (thermistance) = Acquérir ; Microcontrôleur = Traiter ; Écran/LED/bip = Communiquer ; Actionneur (vérin, moteur) = Convertir.",
+              "tier": 3,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d0:q8",
+              "type": "qcm",
+              "prompt": "Un capteur de température (thermistance) renvoie une tension qui varie de façon continue entre 0 V et 5 V selon la chaleur de la pièce. Quelle est la nature de ce signal ?",
+              "opts": [
+                "Un signal analogique",
+                "Un signal logique Tout Ou Rien (0 ou 1 uniquement)",
+                "Un signal exclusivement mécanique",
+                "Un ordre de puissance de 230 V"
+              ],
+              "answer": 0,
+              "explanation": "Un signal analogique peut prendre une infinité de valeurs continues dans un intervalle (température, éclairement), contrairement à un signal logique TOR (0 ou 1 seulement).",
+              "tier": 2,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q9",
+              "type": "text",
+              "prompt": "Quel nom général donne-t-on à un composant du bloc « Acquérir » (comme une photorésistance LDR, un détecteur PIR ou une cellule photoélectrique) qui traduit une grandeur physique en signal électrique ?",
+              "answer": [
+                "capteur",
+                "un capteur",
+                "le capteur"
+              ],
+              "explanation": "Un capteur prélève une grandeur physique de l’environnement (lumière, présence, obstacle, température) et la convertit en signal exploitable par le microcontrôleur.",
+              "tier": 2,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q10",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes sur la conversion et la transmission d’énergie.",
+              "opts": [
+                "Un moteur électrique convertit l’énergie électrique en énergie mécanique (rotation) et en pertes thermiques",
+                "Un système pignon-crémaillère transmet l’énergie en transformant un mouvement de rotation en translation",
+                "Une résistance chauffante convertit l’énergie électrique en énergie thermique",
+                "Une cellule photoélectrique de portail est un actionneur de puissance"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Moteur et résistance sont des actionneurs (Convertir) ; pignon-crémaillère adapte le mouvement (Transmettre) ; la cellule photoélectrique est un capteur (Acquérir), jamais un actionneur.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q11",
+              "type": "num",
+              "section": "Partie 3 — Bilan énergétique, puissance, rendement et éco-conception",
+              "context": "<b>Document technique — Essais de trois moteurs électriques candidats pour un portail coulissant :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Modèle</th><th>Tension U</th><th>Courant I</th><th>Puissance absorbée P<sub>abs</sub> = U × I</th><th>Puissance mécanique utile P<sub>u</sub></th></tr></thead><tbody><tr><td><b>Moteur M1</b></td><td>24 V</td><td>5 A</td><td>120 W</td><td>90 W</td></tr><tr><td><b>Moteur M2</b></td><td>230 V</td><td>0,8 A</td><td>?</td><td>147,2 W</td></tr><tr><td><b>Moteur M3</b></td><td>250 V</td><td>1 A</td><td>250 W</td><td>200 W</td></tr></tbody></table></div>",
+              "prompt": "À l’aide du tableau ci-dessus, calcule la puissance électrique absorbée P_abs (en W) par le Moteur M2 (U = 230 V ; I = 0,8 A).",
+              "answer": 184,
+              "unit": "W",
+              "tolerance": 0,
+              "explanation": "P_abs = U × I = 230 V × 0,8 A = 184 W.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "Moteur M1",
+                      75
+                    ],
+                    [
+                      "Moteur M2",
+                      80
+                    ],
+                    [
+                      "Moteur M3",
+                      80
+                    ]
+                  ],
+                  {
+                    "u": "%",
+                    "max": 100,
+                    "t": "Rendement énergétique η des trois moteurs testés"
+                  }
+                ]
+              },
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d0:q12",
+              "type": "num",
+              "prompt": "Pour le Moteur M1 du document technique (P_abs = 120 W, P_u = 90 W), calcule son rendement énergétique η exprimé en pourcentage (%).",
+              "answer": 75,
+              "unit": "%",
+              "tolerance": 0,
+              "explanation": "η = (P_utile ÷ P_absorbée) × 100 = (90 ÷ 120) × 100 = 0,75 × 100 = 75 %.",
+              "tier": 4,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d0:q13",
+              "type": "num",
+              "prompt": "D’après le tableau, quelle puissance P_perdue (en W) est dissipée sous forme de chaleur (frottements et effet Joule) par le Moteur M3 (P_abs = 250 W, P_u = 200 W) ?",
+              "answer": 50,
+              "unit": "W",
+              "tolerance": 0,
+              "explanation": "Par conservation de l’énergie : P_perdue = P_abs − P_utile = 250 W − 200 W = 50 W dissipés en chaleur.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q14",
+              "type": "num",
+              "prompt": "Un moteur de ventilation de serre appelle une puissance de 120 W et fonctionne pendant 2,5 heures dans la journée. Quelle énergie électrique E (en Wh) consomme-t-il ?",
+              "answer": 300,
+              "unit": "Wh",
+              "tolerance": 0,
+              "explanation": "E = P × t = 120 W × 2,5 h = 300 Wh (soit 0,3 kWh).",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d0:q15",
+              "type": "qcm",
+              "prompt": "Dans une démarche d’éco-conception, à quelle filière spécialisée doit être confiée la carte électronique et le moteur d’un portail en fin de vie, et quelle pratique prolonge sa durée d’usage ?",
+              "opts": [
+                "La filière DEEE (Déchets d’Équipements Électriques et Électroniques), en privilégiant des sous-ensembles vissés et remplaçables séparément",
+                "La poubelle des déchets organiques compostables, avec des cartes collées de façon définitive",
+                "L’incinération directe sans démontage des batteries ni des métaux",
+                "Le rejet dans les eaux usées après broyage"
+              ],
+              "answer": 0,
+              "explanation": "Les composants électroniques et moteurs relèvent de la filière DEEE en fin de vie ; des connecteurs et fixations vissées démontables facilitent la réparation et le recyclage.",
+              "tier": 3,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": "t_chaine:dst1",
+          "chapterId": "t_chaine",
+          "subjectId": "tech",
+          "title": "Contrôle court — Chaîne d’information, chaîne d’énergie et signaux",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "t_chaine:d1:q0",
+              "type": "qcm",
+              "section": "Chaînes fonctionnelles et capteurs",
+              "prompt": "Observe la chaîne fonctionnelle du store banne ci-dessus. Quel élément assure la fonction « TRANSMETTRE » dans la chaîne d’énergie ?",
+              "opts": [
+                "Le réducteur à engrenages et le tube d’enroulement",
+                "L’anémomètre et la photorésistance LDR",
+                "La carte programmable",
+                "Le voyant LED de façade"
+              ],
+              "answer": 0,
+              "explanation": "Le réducteur et le tube adaptent la vitesse et transmettent le mouvement mécanique du moteur jusqu’à la toile du store.",
               "tier": 2,
               "notionId": "t.4.chaine_ener",
               "chapterId": "t_chaine",
               "subjectId": "tech",
-              "points": 3
+              "fig": {
+                "$fig": "CHAINE_IE",
+                "args": [
+                  {
+                    "acq": "Anémomètre + LDR",
+                    "trt": "Carte programmable",
+                    "com": "Voyant LED + Ordre",
+                    "ali": "Secteur 230 V",
+                    "dis": "Relais statique",
+                    "con": "Moteur tubulaire",
+                    "tra": "Réducteur + tube",
+                    "act": "Déplier store",
+                    "cap": "Chaîne d’information et d’énergie d’un store banne motorisé"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d1:q1",
+              "type": "tf",
+              "prompt": "Un contact de fin de course qui indique si un portail est totalement ouvert (1) ou non (0) délivre une information logique (Tout Ou Rien).",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : un capteur qui ne fournit que deux états possibles (0 ou 1, ouvert/fermé) produit un signal logique TOR.",
+              "tier": 2,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d1:q2",
+              "type": "text",
+              "prompt": "Quel nom donne-t-on à l’élément extérieur sur lequel agit un système automatisé pour le faire passer d’un état initial à un état final (par exemple le portail ou la toile du store) ?",
+              "answer": [
+                "matière d’œuvre",
+                "matière d'œuvre",
+                "matiere d'oeuvre",
+                "matière d’oeuvre",
+                "la matière d’œuvre"
+              ],
+              "explanation": "La matière d’œuvre est ce que le système transforme, déplace ou modifie en lui apportant une valeur ajoutée.",
+              "tier": 3,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d1:q3",
+              "type": "qcm",
+              "prompt": "Parmi ces propositions, laquelle désigne un préactionneur appartenant au bloc « DISTRIBUER » ?",
+              "opts": [
+                "Un relais ou un variateur de vitesse",
+                "Une batterie lithium-ion",
+                "Un détecteur infrarouge PIR",
+                "Une courroie crantée"
+              ],
+              "answer": 0,
+              "explanation": "Le préactionneur (relais, contacteur, variateur, transistor de puissance) reçoit l’ordre du microcontrôleur et distribue l’énergie vers l’actionneur.",
+              "tier": 2,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_chaine:d1:q4",
+              "type": "order",
+              "section": "Ordonnancement, associations et calculs énergétiques",
+              "prompt": "Remets dans l’ordre les trois blocs de la chaîne d’information, de la prise de mesure jusqu’à l’envoi des ordres.",
+              "items": [
+                "ACQUÉRIR",
+                "TRAITER",
+                "COMMUNIQUER"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "La chaîne d’information suit toujours : Acquérir (capteurs/IHM) → Traiter (microcontrôleur) → Communiquer (voyants/ordres).",
+              "tier": 2,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q5",
+              "type": "match",
+              "prompt": "Associe chaque grandeur ou composant à sa catégorie exacte.",
+              "items": [
+                [
+                  "Photorésistance (LDR)",
+                  "Capteur d’éclairement (signal analogique)"
+                ],
+                [
+                  "Bouton-poussoir d’appel",
+                  "Interface Homme-Machine (signal logique TOR)"
+                ],
+                [
+                  "Buzzer d’alerte sonore",
+                  "Élément du bloc Communiquer"
+                ],
+                [
+                  "Panneau photovoltaïque",
+                  "Source du bloc Alimenter"
+                ]
+              ],
+              "choices": [
+                "Capteur d’éclairement (signal analogique)",
+                "Interface Homme-Machine (signal logique TOR)",
+                "Élément du bloc Communiquer",
+                "Source du bloc Alimenter"
+              ],
+              "answer": [
+                "Capteur d’éclairement (signal analogique)",
+                "Interface Homme-Machine (signal logique TOR)",
+                "Élément du bloc Communiquer",
+                "Source du bloc Alimenter"
+              ],
+              "explanation": "LDR mesure continûment la lumière ; le bouton-poussoir est une IHM logique ; le buzzer avertit l’usager (Communiquer) ; le panneau solaire fournit l’énergie électrique (Alimenter).",
+              "tier": 3,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q6",
+              "type": "num",
+              "prompt": "Un moteur de vélo à assistance électrique fonctionne sous 36 V avec un courant de 7 A. Quelle puissance électrique P (en W) appelle-t-il à sa batterie ?",
+              "answer": 252,
+              "unit": "W",
+              "tolerance": 0,
+              "explanation": "P = U × I = 36 V × 7 A = 252 W.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q7",
+              "type": "num",
+              "prompt": "Un moteur absorbe 160 W électriques et fournit 136 W de puissance mécanique utile. Quel est son rendement énergétique η en pourcentage (%) ?",
+              "answer": 85,
+              "unit": "%",
+              "tolerance": 0,
+              "explanation": "η = (136 ÷ 160) × 100 = 0,85 × 100 = 85 %. Les 24 W restants sont perdus en chaleur.",
+              "tier": 4,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q8",
+              "type": "qcm",
+              "prompt": "Sur le store banne du collège, le cahier des charges impose : « Si les rafales dépassent 45 km/h, le store doit se replier automatiquement même en plein soleil ». De quel type d’exigence s’agit-il ?",
+              "opts": [
+                "Une fonction contrainte de sécurité prioritaire",
+                "Une simple fonction d’estime liée à la couleur de la toile",
+                "Une panne du capteur de luminosité",
+                "Une étape de recyclage DEEE"
+              ],
+              "answer": 0,
+              "explanation": "La protection contre l’arrachement au vent est une contrainte de sécurité prioritaire définie dans le CdCF avec un niveau chiffré (45 km/h).",
+              "tier": 3,
+              "notionId": "t.4.chaine_cdc",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q9",
+              "type": "multi",
+              "prompt": "Coche TOUS les composants qui appartiennent au bloc « ACQUÉRIR » d’un système automatisé.",
+              "opts": [
+                "Un capteur à ultrasons mesurant la distance d’un obstacle",
+                "Une thermistance mesurant la température ambiante",
+                "Une télécommande radio utilisée par le conducteur",
+                "Un moteur à courant continu entraînant les roues"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Les capteurs (ultrasons, thermistance) et les interfaces homme-machine (télécommande) relèvent du bloc Acquérir ; le moteur relève du bloc Convertir.",
+              "tier": 3,
+              "notionId": "t.4.chaine_info",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q10",
+              "type": "num",
+              "prompt": "Un éclairage de cour à LED consomme 40 W pendant 6 heures par nuit. Quelle énergie électrique (en Wh) consomme-t-il en une nuit ?",
+              "answer": 240,
+              "unit": "Wh",
+              "tolerance": 0,
+              "explanation": "E = P × t = 40 W × 6 h = 240 Wh.",
+              "tier": 3,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_chaine:d1:q11",
+              "type": "tf",
+              "prompt": "Le rendement énergétique d’un moteur électrique peut dépasser 100 % si l’on augmente sa tension d’alimentation.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : à cause des pertes thermiques inévitables (effet Joule, frottements), la puissance utile est toujours inférieure à la puissance absorbée : η est toujours strictement inférieur à 100 %.",
+              "tier": 4,
+              "notionId": "t.4.chaine_ener",
+              "chapterId": "t_chaine",
+              "subjectId": "tech",
+              "points": 2
             }
           ]
         }
@@ -1728,7 +2278,11 @@
           "notionId": "t.4.prog_var_bcl",
           "chapterId": "t_prog",
           "subjectId": "tech",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Construis une table de trace ligne par ligne en partant de la valeur initiale x = 2 avant la boucle.",
+            "À chacun des 3 tours, multiplie par 2 la nouvelle valeur de x (attention : on ne calcule pas 2 × 3 !)."
+          ]
         },
         {
           "id": "t_prog:q4",
@@ -1746,7 +2300,11 @@
             "90°",
             "180°"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Piège classique en Scratch : le lutin tourne de l'angle extérieur (supplémentaire à 180°), et non de l'angle intérieur du triangle !",
+            "Pour fermer un polygone régulier à N côtés, le lutin effectue un tour complet de 360° réparti également : applique α = 360° ÷ N."
+          ]
         },
         {
           "id": "t_prog:q5",
@@ -1792,7 +2350,11 @@
           "notionId": "t.4.prog_var_bcl",
           "chapterId": "t_prog",
           "subjectId": "tech",
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Il s'agit de deux boucles imbriquées : à chaque tour de la boucle extérieure, la boucle intérieure s'exécute en entier.",
+            "Compte le nombre total d'avancements en multipliant le nombre de répétitions de la boucle extérieure par celui de la boucle intérieure."
+          ]
         },
         {
           "id": "t_prog:q8",
@@ -1862,7 +2424,11 @@
           "dstIndices": [
             4
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Commence par rappeler combien de côtés égaux possède un hexagone régulier (N = 6).",
+            "Le lutin parcourt un tour complet (360°) en N rotations identiques : calcule l'angle extérieur α = 360° ÷ N."
+          ]
         },
         {
           "id": "t_prog:q12",
@@ -1912,7 +2478,694 @@
           "points": 1
         }
       ],
-      "dsts": [],
+      "dsts": [
+        {
+          "id": "t_prog:dst0",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "title": "Contrôle court — Variables, boucles, conditions et polygones Scratch",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "t_prog:d0:q0",
+              "type": "num",
+              "section": "Lecture de scripts Scratch et organigrammes",
+              "prompt": "Observe le script Scratch ci-dessus. Quelle valeur finale affiche le lutin pour la variable [points] à la fin de l’exécution ?",
+              "answer": 24,
+              "tolerance": 0,
+              "explanation": "Initialement points = 4. La boucle exécute 5 fois « ajouter 4 à points » : 4 + 5 × 4 = 24.",
+              "tier": 2,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "mettre [points] à 4"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter 5 fois"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "ajouter 4 à [points]",
+                      "indent": 1
+                    },
+                    {
+                      "t": "looks",
+                      "txt": "dire [points]"
+                    }
+                  ],
+                  "Script Scratch — Initialisation et boucle de cumul"
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_prog:d0:q1",
+              "type": "qcm",
+              "prompt": "Observe l’organigramme de chauffage ci-dessus. Si la température mesurée est de 17 °C, quelle action exécute le système ?",
+              "opts": [
+                "Allumer le chauffage (branche OUI)",
+                "Couper le chauffage (branche NON)",
+                "Le programme s’arrête définitivement sans rien faire",
+                "Les deux branches s’exécutent en même temps"
+              ],
+              "answer": 0,
+              "explanation": "Comme 17 < 19 est vrai (OUI), l’algorithme suit la branche gauche et active le chauffage.",
+              "tier": 2,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "ALGO_SYN",
+                "args": [
+                  {
+                    "start": "Début",
+                    "cond": "Température < 19 °C ?",
+                    "yes": "Allumer chauffage",
+                    "no": "Couper chauffage",
+                    "end": "Boucle",
+                    "cap": "Organigramme d’un thermostat programmable"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_prog:d0:q2",
+              "type": "tf",
+              "prompt": "Dans un organigramme normalisé, un test conditionnel à deux sorties (OUI / NON) est toujours représenté par un losange.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : losange = test/condition (OUI / NON) ; rectangle = action ou calcul ; rectangle arrondi = Début / Fin.",
+              "tier": 2,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d0:q3",
+              "type": "text",
+              "prompt": "Quel nom donne-t-on à la démarche consistant à repérer puis corriger une erreur (un bug) dans un programme informatique ?",
+              "answer": [
+                "débogage",
+                "debogage",
+                "le débogage",
+                "le debogage",
+                "débugger",
+                "déboguer"
+              ],
+              "explanation": "Le débogage consiste à localiser et corriger les erreurs d’un programme, souvent à l’aide d’une table de trace et de cas tests.",
+              "tier": 2,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d0:q4",
+              "type": "num",
+              "section": "Calculs de trace, logique et géométrie programmée",
+              "prompt": "Pour tracer un pentagone régulier (5 côtés égaux) dans Scratch, de combien de degrés le lutin doit-il tourner à chaque sommet ?",
+              "answer": 72,
+              "unit": "°",
+              "tolerance": 0,
+              "explanation": "Angle extérieur de rotation : α = 360° ÷ N = 360° ÷ 5 = 72°.",
+              "tier": 3,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q5",
+              "type": "num",
+              "prompt": "Un programme initialise n à 25, puis exécute : « répéter 6 fois : ajouter −3 à n ». Quelle est la valeur finale de n ?",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "Ajouter −3 revient à soustraire 3 à chaque tour : 25 − 6 × 3 = 25 − 18 = 7.",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q6",
+              "type": "qcm",
+              "prompt": "Une alarme se déclenche si « (Fenêtre ouverte) OU (Mouvement détecté) ». Dans quel seul cas l’alarme reste-t-elle ÉTEINTE ?",
+              "opts": [
+                "Lorsque la fenêtre est fermée ET qu’aucun mouvement n’est détecté",
+                "Lorsque la fenêtre est ouverte sans mouvement",
+                "Lorsque la fenêtre est fermée avec un mouvement détecté",
+                "Lorsque les deux capteurs sont actifs en même temps"
+              ],
+              "answer": 0,
+              "explanation": "Avec l’opérateur booléen OU, il suffit qu’une seule condition soit vraie pour déclencher l’alarme : elle ne reste éteinte que si les deux conditions sont fausses simultanément.",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q7",
+              "type": "match",
+              "prompt": "Associe chaque polygone régulier tracé en Scratch à l’angle de rotation extérieur programmé dans la boucle.",
+              "items": [
+                [
+                  "Triangle équilatéral (3 côtés)",
+                  "Tourner de 120°"
+                ],
+                [
+                  "Carré (4 côtés)",
+                  "Tourner de 90°"
+                ],
+                [
+                  "Hexagone régulier (6 côtés)",
+                  "Tourner de 60°"
+                ],
+                [
+                  "Décagone régulier (10 côtés)",
+                  "Tourner de 36°"
+                ]
+              ],
+              "choices": [
+                "Tourner de 120°",
+                "Tourner de 90°",
+                "Tourner de 60°",
+                "Tourner de 36°"
+              ],
+              "answer": [
+                "Tourner de 120°",
+                "Tourner de 90°",
+                "Tourner de 60°",
+                "Tourner de 36°"
+              ],
+              "explanation": "Pour fermer un polygone régulier à N côtés, le lutin effectue un tour complet de 360° en N rotations : 360÷3=120°, 360÷4=90°, 360÷6=60°, 360÷10=36°.",
+              "tier": 3,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q8",
+              "type": "num",
+              "prompt": "Un script contient deux boucles imbriquées : « répéter 5 fois : [ répéter 4 fois : avancer de 10 pas ] ». Combien de fois l’instruction « avancer de 10 pas » est-elle exécutée au total ?",
+              "answer": 20,
+              "tolerance": 0,
+              "explanation": "Deux boucles imbriquées de 5 et 4 répétitions exécutent le bloc interne 5 × 4 = 20 fois.",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q9",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes sur les blocs Scratch.",
+              "opts": [
+                "Le bloc « mettre [score] à 0 » remplace l’ancienne valeur de score par 0",
+                "Le bloc « ajouter 5 à [score] » additionne 5 à la valeur actuelle de score",
+                "Le bloc « Quand drapeau vert cliqué » est un événement déclencheur",
+                "Pour tracer un triangle équilatéral, le lutin doit tourner de 60° à chaque sommet"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Attention au piège classique du triangle équilatéral : l’angle intérieur vaut 60°, mais le lutin tourne de l’angle extérieur 180° − 60° = 120° !",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q10",
+              "type": "order",
+              "prompt": "Remets dans l’ordre les 4 instructions permettant de tracer un carré de 80 pas de côté en Scratch.",
+              "items": [
+                "Quand drapeau vert cliqué (événement déclencheur)",
+                "Effacer tout et mettre le stylo en position d’écriture",
+                "Répéter 4 fois : avancer de 80 pas puis tourner à droite de 90°",
+                "Relever le stylo à la fin du tracé"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Un tracé propre en Scratch commence par l’événement déclencheur, prépare le stylo, exécute la boucle géométrique, puis relève le stylo.",
+              "tier": 2,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d0:q11",
+              "type": "tf",
+              "prompt": "Dans l’expression logique « (Badge = 1) ET (Obstacle = 0) », si Badge = 1 et Obstacle = 1, la condition globale est VRAIE.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : avec l’opérateur ET, les deux sous-conditions doivent être vraies simultanément. Ici (Obstacle = 0) est faux, donc l’expression globale est fausse.",
+              "tier": 4,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "t_prog:dst1",
+          "chapterId": "t_prog",
+          "subjectId": "tech",
+          "title": "Contrôle bilan — Organigrammes, logique booléenne et programmation Scratch",
+          "minutes": 45,
+          "format": "bilan",
+          "questions": [
+            {
+              "id": "t_prog:d1:q0",
+              "type": "qcm",
+              "section": "Partie 1 — Lecture d’organigrammes et logique booléenne",
+              "prompt": "Observe l’organigramme de la barrière de parking ci-dessus. Un automobiliste présente un badge valide (Badge = 1), mais un piéton coupe le faisceau de sécurité (Obstacle = 1). Quelle action réalise la barrière ?",
+              "opts": [
+                "Maintenir fermée (branche NON, car NON Obstacle est faux)",
+                "Ouvrir barrière (branche OUI)",
+                "La barrière s’ouvre puis se referme immédiatement sur le piéton",
+                "L’organigramme se bloque définitivement avant le losange"
+              ],
+              "answer": 0,
+              "explanation": "La condition « Badge=1 ET NON Obstacle » exige un badge valide ET l’absence d’obstacle. Avec Obstacle = 1, NON Obstacle est faux, donc le test renvoie NON et la barrière reste fermée par sécurité.",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "ALGO_SYN",
+                "args": [
+                  {
+                    "start": "Début",
+                    "init": "Lire Badge, Obstacle",
+                    "cond": "Badge=1 ET NON Obstacle ?",
+                    "yes": "Ouvrir barrière",
+                    "no": "Maintenir fermée",
+                    "end": "Boucle",
+                    "cap": "Organigramme sécurisé d’une barrière automatique de parking"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q1",
+              "type": "qcm",
+              "prompt": "Sur le même organigramme, dans quelle unique combinaison des capteurs la barrière suit-elle la branche OUI (« Ouvrir barrière ») ?",
+              "opts": [
+                "Badge = 1 et Obstacle = 0",
+                "Badge = 0 et Obstacle = 0",
+                "Badge = 0 et Obstacle = 1",
+                "Badge = 1 et Obstacle = 1"
+              ],
+              "answer": 0,
+              "explanation": "Il faut à la fois Badge = 1 (vrai) ET Obstacle = 0 (donc NON Obstacle = vrai) pour que l’opérateur ET soit vrai.",
+              "tier": 2,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q2",
+              "type": "tf",
+              "prompt": "Dans l’organigramme ci-dessus, le parallélogramme « Lire Badge, Obstacle » correspond à une opération d’entrée/acquisition de données par les capteurs.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : en représentation normalisée des organigrammes, le parallélogramme représente une entrée/sortie (lecture capteur ou affichage), le rectangle une action et le losange un test.",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q3",
+              "type": "match",
+              "prompt": "Associe chaque expression booléenne à sa règle de vérité.",
+              "items": [
+                [
+                  "A ET B",
+                  "Vrai uniquement si A est vrai ET B est vrai"
+                ],
+                [
+                  "A OU B",
+                  "Vrai dès qu’au moins l’une des conditions A ou B est vraie"
+                ],
+                [
+                  "NON A",
+                  "Vrai uniquement lorsque la condition A est fausse"
+                ],
+                [
+                  "note >= 10",
+                  "Vrai pour 10 et toute valeur strictement supérieure à 10"
+                ]
+              ],
+              "choices": [
+                "Vrai uniquement si A est vrai ET B est vrai",
+                "Vrai dès qu’au moins l’une des conditions A ou B est vraie",
+                "Vrai uniquement lorsque la condition A est fausse",
+                "Vrai pour 10 et toute valeur strictement supérieure à 10"
+              ],
+              "answer": [
+                "Vrai uniquement si A est vrai ET B est vrai",
+                "Vrai dès qu’au moins l’une des conditions A ou B est vraie",
+                "Vrai uniquement lorsque la condition A est fausse",
+                "Vrai pour 10 et toute valeur strictement supérieure à 10"
+              ],
+              "explanation": "Les opérateurs booléens ET, OU, NON et les comparateurs (>=, >, <, =) fondent toutes les décisions des automatismes.",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d1:q4",
+              "type": "qcm",
+              "context": "<b>Table de vérité d’un ventilateur de serre programmé par :</b> <code>Ventilateur = (T &gt; 26 °C) OU (Humidité &gt; 80 %)</code><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Essai</th><th>Température T</th><th>Humidité H</th><th>État du ventilateur</th></tr></thead><tbody><tr><td>Essai 1</td><td>22 °C</td><td>65 %</td><td>Éteint (0)</td></tr><tr><td>Essai 2</td><td>29 °C</td><td>60 %</td><td>Allumé (1)</td></tr><tr><td>Essai 3</td><td>24 °C</td><td>85 %</td><td>?</td></tr></tbody></table></div>",
+              "prompt": "D’après la formule logique ci-dessus, quel est l’état du ventilateur lors de l’Essai 3 (T = 24 °C et H = 85 %) ?",
+              "opts": [
+                "Allumé (1), car la condition (H > 80 %) est vraie et l’opérateur est OU",
+                "Éteint (0), car T = 24 °C est inférieur à 26 °C",
+                "Éteint (0), car les deux conditions devraient être vraies ensemble",
+                "Impossible à déterminer sans connaître la couleur de la serre"
+              ],
+              "answer": 0,
+              "explanation": "(24 > 26) est faux, mais (85 > 80) est vrai. Avec l’opérateur OU, Faux OU Vrai = Vrai → le ventilateur s’allume (1).",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q5",
+              "type": "num",
+              "section": "Partie 2 — Variables, tables de trace et boucles imbriquées",
+              "prompt": "Observe le Script Scratch A ci-dessus. Quelle valeur finale de la variable [total] est affichée par le lutin ?",
+              "answer": 33,
+              "tolerance": 0,
+              "explanation": "total démarre à 5, puis on ajoute 7 quatre fois : 5 → 12 → 19 → 26 → 33.",
+              "tier": 2,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "mettre [total] à 5"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter 4 fois"
+                    },
+                    {
+                      "t": "var",
+                      "txt": "ajouter 7 à [total]",
+                      "indent": 1
+                    },
+                    {
+                      "t": "looks",
+                      "txt": "dire [total]"
+                    }
+                  ],
+                  "Script Scratch A — Boucle de cumul sur une variable"
+                ]
+              },
+              "points": 2
+            },
+            {
+              "id": "t_prog:d1:q6",
+              "type": "qcm",
+              "prompt": "Dans un script Scratch, la variable [score] vaut actuellement 12. Que vaut [score] après l’instruction « mettre [score] à 5 » comparée à « ajouter 5 à [score] » ?",
+              "opts": [
+                "5 avec « mettre à 5 » (remplacement), contre 17 avec « ajouter 5 » (incrémentation)",
+                "17 dans les deux cas",
+                "5 dans les deux cas",
+                "60 avec « mettre à 5 » et 7 avec « ajouter 5 »"
+              ],
+              "answer": 0,
+              "explanation": "« Mettre [x] à v » écrase l’ancienne valeur par v (5) ; « ajouter v à [x] » additionne v à la valeur précédente (12 + 5 = 17).",
+              "tier": 2,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q7",
+              "type": "num",
+              "context": "<b>Algorithme à tracer (doublement successif) :</b><br><code>x ← 1</code> ; <code>k ← 0</code><br><code>Répéter 4 fois :</code><br>&nbsp;&nbsp;<code>x ← x × 2</code><br>&nbsp;&nbsp;<code>k ← k + 1</code><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Tour (k)</th><th>0 (init)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>Valeur de x</td><td>1</td><td>2</td><td>4</td><td>8</td><td>?</td></tr></tbody></table></div>",
+              "prompt": "En complétant la table de trace ci-dessus, quelle est la valeur finale de la variable x au bout du 4ᵉ tour ?",
+              "answer": 16,
+              "tolerance": 0,
+              "explanation": "À chaque tour, x double : 1 → 2 → 4 → 8 → 16 (soit 2⁴ = 16).",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_prog:d1:q8",
+              "type": "num",
+              "prompt": "Observe le Script Scratch B ci-dessus (boucles imbriquées). Quelle distance totale (en pas) le lutin parcourt-il au cours de toute l’exécution ?",
+              "answer": 300,
+              "unit": "pas",
+              "tolerance": 0,
+              "explanation": "L’instruction « avancer de 20 pas » est exécutée 3 × 5 = 15 fois. Distance totale = 15 × 20 = 300 pas.",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter 3 fois"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter 5 fois",
+                      "indent": 1
+                    },
+                    {
+                      "t": "mov",
+                      "txt": "avancer de 20 pas",
+                      "indent": 2
+                    }
+                  ],
+                  "Script Scratch B — Boucles imbriquées"
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q9",
+              "type": "text",
+              "prompt": "Comment appelle-t-on une zone mémoire nommée permettant à un programme de stocker et modifier une donnée (score, compteur, température) pendant son exécution ?",
+              "answer": [
+                "variable",
+                "une variable",
+                "la variable"
+              ],
+              "explanation": "Une variable possède un nom (identifiant) et contient une valeur pouvant évoluer au fil des instructions.",
+              "tier": 2,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q10",
+              "type": "order",
+              "prompt": "Remets dans l’ordre logique les quatre étapes de la méthode de débogage d’un programme.",
+              "items": [
+                "Observer et reproduire le comportement erroné du programme",
+                "Dresser une table de trace pas-à-pas pour suivre l’évolution des variables",
+                "Identifier et corriger l’instruction ou la condition fautive",
+                "Retester le programme avec des cas normaux et des valeurs seuils"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Reproduire l’erreur → tracer les variables pas-à-pas → corriger le bloc erroné → valider sur des cas limites (valeurs seuils).",
+              "tier": 3,
+              "notionId": "t.4.prog_var_bcl",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q11",
+              "type": "num",
+              "section": "Partie 3 — Géométrie programmée en Scratch et détection de bugs",
+              "prompt": "Observe le Script Scratch C ci-dessus conçu pour tracer un octogone régulier (8 côtés égaux). De combien de degrés doit-on remplacer le « [?] » dans le bloc « tourner à droite » ?",
+              "answer": 45,
+              "unit": "°",
+              "tolerance": 0,
+              "explanation": "Pour un polygone régulier à 8 côtés, l’angle de rotation extérieur à chaque sommet vaut 360° ÷ 8 = 45°.",
+              "tier": 3,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "SCRATCH",
+                "args": [
+                  [
+                    {
+                      "t": "evt",
+                      "txt": "Quand drapeau vert cliqué"
+                    },
+                    {
+                      "t": "pen",
+                      "txt": "stylo en position d’écriture"
+                    },
+                    {
+                      "t": "ctrl",
+                      "txt": "répéter 8 fois"
+                    },
+                    {
+                      "t": "mov",
+                      "txt": "avancer de 50 pas",
+                      "indent": 1
+                    },
+                    {
+                      "t": "mov",
+                      "txt": "tourner à droite de [?] degrés",
+                      "indent": 1
+                    }
+                  ],
+                  "Script Scratch C — Tracé d’un octogone régulier"
+                ]
+              },
+              "points": 2
+            },
+            {
+              "id": "t_prog:d1:q12",
+              "type": "num",
+              "prompt": "Une fois l’angle corrigé dans le Script Scratch C, quel est le périmètre total (en pas) de l’octogone régulier tracé par le lutin ?",
+              "answer": 400,
+              "unit": "pas",
+              "tolerance": 0,
+              "explanation": "8 côtés × 50 pas par côté = 400 pas.",
+              "tier": 2,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q13",
+              "type": "qcm",
+              "prompt": "Un élève veut tracer un triangle équilatéral et programme : « répéter 3 fois : [ avancer de 80 pas ; tourner à droite de 60 degrés ] ». Pourquoi la figure obtenue n’est-elle pas un triangle fermé ?",
+              "opts": [
+                "Il a utilisé l’angle intérieur (60°) au lieu de l’angle extérieur (180° − 60° = 120°), donc le lutin trace 3 côtés d’un hexagone ouvert",
+                "Il faut répéter 6 fois pour tracer un triangle à 3 côtés",
+                "Le lutin ne sait tourner qu’à gauche dans Scratch",
+                "Un côté de 80 pas est trop grand pour fermer un triangle"
+              ],
+              "answer": 0,
+              "explanation": "En Scratch, le lutin tourne toujours par rapport à son prolongement (angle extérieur = 180° − angle intérieur). Pour un triangle équilatéral, il faut tourner de 360° ÷ 3 = 120°.",
+              "tier": 4,
+              "notionId": "t.4.prog_geom",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q14",
+              "type": "multi",
+              "prompt": "Coche TOUTES les affirmations exactes sur les structures de contrôle en programmation.",
+              "opts": [
+                "Un script événementiel ne s’exécute qu’après le déclenchement de son événement (clic drapeau, touche, message)",
+                "La boucle « répéter jusqu’à <condition> » s’arrête dès que la condition devient vraie",
+                "Une boucle « répéter indéfiniment » convient pour surveiller en continu les capteurs d’un automatisme",
+                "Une instruction « Si … Alors … Sinon » exécute toujours les deux branches l’une après l’autre"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Dans un « Si … Alors … Sinon », une seule des deux branches est exécutée selon la valeur vraie ou fausse du test — jamais les deux.",
+              "tier": 3,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_prog:d1:q15",
+              "type": "tf",
+              "prompt": "Avec le test « Si vitesse > 50 alors déclencher alerte sinon rien », un véhicule roulant exactement à 50 km/h déclenche l’alerte.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 1,
+              "explanation": "Faux : l’opérateur strict « > » (strictement supérieur) est faux pour la valeur seuil 50 (50 > 50 est faux). Il faudrait écrire « >= 50 » pour inclure 50.",
+              "tier": 4,
+              "notionId": "t.4.prog_cond",
+              "chapterId": "t_prog",
+              "subjectId": "tech",
+              "points": 1
+            }
+          ]
+        }
+      ],
       "gen": [
         "tech_algo",
         "scratch_trace",
@@ -2433,7 +3686,11 @@
             "Vrai",
             "Faux"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Compare l'adresse IP d'une machine sur un réseau local à une adresse postale permettant d'acheminer chaque paquet de données.",
+            "Demande-toi si un routeur ou un commutateur pourrait livrer des paquets sans ambiguïté à deux appareils portant le même identifiant."
+          ]
         },
         {
           "id": "t_res:q7",
@@ -2532,7 +3789,11 @@
             "nulle part",
             "dans les satellites uniquement"
           ],
-          "points": 1
+          "points": 1,
+          "hints": [
+            "Ne te limite pas à ton écran ou à ta box domestique : pense à toute l'infrastructure nécessaire pour stocker et acheminer la vidéo.",
+            "Une vidéo en continu sollicite en permanence des serveurs distants climatisés et les équipements de transport d'Internet."
+          ]
         },
         {
           "id": "t_res:q12",
@@ -2559,13 +3820,41 @@
           "id": "t_res:dst0",
           "chapterId": "t_res",
           "subjectId": "tech",
-          "title": "Contrôle bilan — Réseaux informatiques, IPv4 et codage binaire",
-          "minutes": 25,
+          "title": "Contrôle bilan — Réseaux informatiques, IPv4, binaire et cybersécurité",
+          "minutes": 40,
+          "format": "bilan",
           "questions": [
             {
               "id": "t_res:d0:q0",
               "type": "qcm",
-              "prompt": "Parmi les adresses suivantes, laquelle est une adresse IPv4 valide ?",
+              "section": "Partie 1 — Topologie, équipements réseau et adressage IPv4",
+              "prompt": "Observe le schéma d’architecture réseau ci-dessus. Quel équipement interconnecte PC 1 et PC 2 à l’intérieur du même réseau local (LAN) sans sortir vers Internet ?",
+              "opts": [
+                "Le switch (commutateur)",
+                "Le serveur DNS distant",
+                "Le serveur Web HTTPS",
+                "La carte graphique de PC 1"
+              ],
+              "answer": 0,
+              "explanation": "Le switch (commutateur) relie les postes d’un même réseau local (LAN) ; le routeur assure la passerelle entre ce LAN et le réseau extérieur (Internet).",
+              "tier": 2,
+              "notionId": "t.4.res_topo",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "RESEAU",
+                "args": [
+                  {
+                    "cap": "Architecture complète : LAN, Switch, Routeur, DNS et Serveur Web"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q1",
+              "type": "qcm",
+              "prompt": "Parmi les quatre propositions suivantes, laquelle est une adresse IPv4 syntaxiquement valide ?",
               "opts": [
                 "192.168.1.42",
                 "192.168.310.12",
@@ -2573,75 +3862,544 @@
                 "172.16.256.1"
               ],
               "answer": 0,
-              "explanation": "Une adresse IPv4 comporte exactement 4 octets entiers séparés par des points, chacun compris entre 0 et 255.",
+              "explanation": "Une adresse IPv4 comporte exactement 4 octets entiers séparés par des points, chacun compris entre 0 et 255. 310 et 256 dépassent 255, et 10.0.5 n’a que 3 nombres.",
               "tier": 2,
               "notionId": "t.4.res_proto",
               "chapterId": "t_res",
               "subjectId": "tech",
-              "points": 2
-            },
-            {
-              "id": "t_res:d0:q1",
-              "type": "num",
-              "prompt": "Convertis l’octet binaire 00101010 en nombre décimal.",
-              "answer": 42,
-              "explanation": "0×128 + 0×64 + 1×32 + 0×16 + 1×8 + 0×4 + 1×2 + 0×1 = 32 + 8 + 2 = 42.",
-              "tier": 2,
-              "notionId": "t.4.res_proto",
-              "chapterId": "t_res",
-              "subjectId": "tech",
-              "points": 2,
-              "tolerance": 0
+              "points": 1
             },
             {
               "id": "t_res:d0:q2",
-              "type": "qcm",
-              "prompt": "Quel serveur traduit un nom de domaine lisible (ex. www.college.fr) en adresse IP numérique ?",
+              "type": "tf",
+              "prompt": "Dans un même réseau local (LAN), deux ordinateurs connectés simultanément peuvent partager exactement la même adresse IPv4 sans aucun conflit.",
               "opts": [
-                "Le serveur DNS (Domain Name System)",
-                "Le switch local",
-                "La carte graphique",
-                "Le câble HDMI"
+                "Vrai",
+                "Faux"
               ],
-              "answer": 0,
-              "explanation": "Le serveur DNS joue le rôle d’annuaire d’Internet en associant chaque nom de domaine à son adresse IP.",
+              "answer": 1,
+              "explanation": "Faux : l’adresse IP identifie chaque machine de façon unique sur son réseau. Deux machines portant la même IP provoquent un conflit d’adressage qui bloque la communication.",
               "tier": 2,
-              "notionId": "t.4.res_proto",
+              "notionId": "t.4.res_topo",
               "chapterId": "t_res",
               "subjectId": "tech",
-              "points": 2
+              "points": 1
             },
             {
               "id": "t_res:d0:q3",
               "type": "qcm",
-              "prompt": "Quel équipement relie deux réseaux différents (par exemple le réseau local du collège et Internet) en choisissant le meilleur chemin pour les paquets ?",
+              "context": "<b>Plan d’adressage de la salle informatique (masque de sous-réseau : 255.255.255.0 — les 3 premiers octets identifient le réseau local) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Équipement</th><th>Adresse IPv4</th><th>Masque</th></tr></thead><tbody><tr><td>Poste A</td><td>192.168.10.14</td><td>255.255.255.0</td></tr><tr><td>Poste B</td><td>192.168.10.27</td><td>255.255.255.0</td></tr><tr><td>Poste C</td><td>192.168.20.14</td><td>255.255.255.0</td></tr><tr><td>Imprimante réseau</td><td>192.168.10.200</td><td>255.255.255.0</td></tr></tbody></table></div>",
+              "prompt": "D’après le plan d’adressage ci-dessus, quel équipement ne peut PAS communiquer directement via le switch avec le Poste A parce qu’il appartient à un autre sous-réseau ?",
               "opts": [
-                "Le routeur",
-                "L’imprimante réseau",
-                "Le clavier USB",
-                "Le répéteur optique simple"
+                "Le Poste C (192.168.20.14 : partie réseau 192.168.20 ≠ 192.168.10)",
+                "Le Poste B (192.168.10.27)",
+                "L’imprimante réseau (192.168.10.200)",
+                "Tous les équipements sont sur le même sous-réseau"
               ],
               "answer": 0,
-              "explanation": "Le switch interconnecte les postes d’un même réseau local ; le routeur interconnecte des réseaux distincts.",
-              "tier": 2,
+              "explanation": "Avec le masque 255.255.255.0, la partie réseau correspond aux 3 premiers octets. Poste A, Poste B et l’imprimante partagent 192.168.10, tandis que Poste C est sur le réseau 192.168.20 (il faut un routeur pour les relier).",
+              "tier": 4,
+              "notionId": "t.4.res_topo",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q4",
+              "type": "match",
+              "prompt": "Associe chaque équipement ou logiciel réseau à son rôle principal.",
+              "items": [
+                [
+                  "Switch (commutateur)",
+                  "Relie les machines d’un même réseau local (LAN)"
+                ],
+                [
+                  "Routeur (box / passerelle)",
+                  "Interconnecte deux réseaux différents et choisit le chemin des paquets"
+                ],
+                [
+                  "Serveur DNS",
+                  "Traduit un nom de domaine lisible en adresse IP numérique"
+                ],
+                [
+                  "Navigateur Web",
+                  "Logiciel client qui envoie des requêtes HTTPS et affiche les pages"
+                ]
+              ],
+              "choices": [
+                "Relie les machines d’un même réseau local (LAN)",
+                "Interconnecte deux réseaux différents et choisit le chemin des paquets",
+                "Traduit un nom de domaine lisible en adresse IP numérique",
+                "Logiciel client qui envoie des requêtes HTTPS et affiche les pages"
+              ],
+              "answer": [
+                "Relie les machines d’un même réseau local (LAN)",
+                "Interconnecte deux réseaux différents et choisit le chemin des paquets",
+                "Traduit un nom de domaine lisible en adresse IP numérique",
+                "Logiciel client qui envoie des requêtes HTTPS et affiche les pages"
+              ],
+              "explanation": "Bien distinguer les rôles : switch (LAN), routeur (entre réseaux), DNS (annuaire nom → IP) et navigateur (client Web).",
+              "tier": 3,
               "notionId": "t.4.res_topo",
               "chapterId": "t_res",
               "subjectId": "tech",
               "points": 2
             },
             {
-              "id": "t_res:d0:q4",
+              "id": "t_res:d0:q5",
               "type": "num",
-              "prompt": "Un fichier pèse 40 Mo et la connexion télécharge à 5 Mo/s. Combien de secondes dure le téléchargement ?",
-              "answer": 8,
-              "explanation": "Temps = Taille ÷ Débit = 40 Mo ÷ 5 Mo/s = 8 s.",
+              "section": "Partie 2 — Codage binaire (octets) et calculs de débits",
+              "prompt": "Convertis l’octet binaire 00101010 en nombre décimal (rappel des poids : 128, 64, 32, 16, 8, 4, 2, 1).",
+              "answer": 42,
+              "tolerance": 0,
+              "explanation": "0×128 + 0×64 + 1×32 + 0×16 + 1×8 + 0×4 + 1×2 + 0×1 = 32 + 8 + 2 = 42.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d0:q6",
+              "type": "num",
+              "prompt": "Le premier octet de l’adresse IPv4 privée 192.168.1.10 s’écrit en binaire 11000000. Vérifie cette conversion : quelle valeur décimale correspond à l’octet binaire 10101000 (le deuxième octet) ?",
+              "answer": 168,
+              "tolerance": 0,
+              "explanation": "1×128 + 0×64 + 1×32 + 0×16 + 1×8 + 0×4 + 0×2 + 0×1 = 128 + 32 + 8 = 168.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d0:q7",
+              "type": "qcm",
+              "prompt": "Quelle écriture sur 8 bits (1 octet) correspond au nombre décimal 25 ?",
+              "opts": [
+                "00011001",
+                "00100101",
+                "00010110",
+                "00110001"
+              ],
+              "answer": 0,
+              "explanation": "25 = 16 + 8 + 1 = 1×2⁴ + 1×2³ + 1×2⁰, ce qui donne sur 8 bits : 00011001.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q8",
+              "type": "num",
+              "prompt": "Quelle est la valeur décimale maximale que l’on peut coder sur un seul octet (8 bits tous à 1 : 11111111) ?",
+              "answer": 255,
+              "tolerance": 0,
+              "explanation": "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 2⁸ − 1 = 255 (soit 256 valeurs possibles de 0 à 255).",
+              "tier": 2,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q9",
+              "type": "num",
+              "context": "<b>Comparaison de trois connexions réseau (rappel : 1 octet = 8 bits, donc 1 Mo = 8 Mbit) :</b><div class=\"table-scroll\"><table class=\"t\"><thead><tr><th>Connexion</th><th>Débit descendant</th></tr></thead><tbody><tr><td>ADSL</td><td>16 Mbit/s</td></tr><tr><td>4G mobile</td><td>40 Mbit/s</td></tr><tr><td>Fibre optique</td><td>400 Mbit/s</td></tr></tbody></table></div>",
+              "prompt": "Un élève télécharge un diaporama pédagogique de 50 Mo via la connexion 4G à 40 Mbit/s. Combien de secondes dure le téléchargement (en convertissant d’abord les Mo en Mbit) ?",
+              "answer": 10,
+              "unit": "s",
+              "tolerance": 0,
+              "explanation": "Taille en mégabits : 50 Mo × 8 = 400 Mbit. Durée = 400 Mbit ÷ 40 Mbit/s = 10 s.",
+              "tier": 4,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "BARS",
+                "args": [
+                  [
+                    [
+                      "ADSL",
+                      16
+                    ],
+                    [
+                      "4G mobile",
+                      40
+                    ],
+                    [
+                      "Fibre optique",
+                      400
+                    ]
+                  ],
+                  {
+                    "u": "Mbit/s",
+                    "t": "Débit descendant comparé de trois accès Internet"
+                  }
+                ]
+              },
+              "points": 2
+            },
+            {
+              "id": "t_res:d0:q10",
+              "type": "num",
+              "prompt": "Combien de secondes faut-il pour télécharger un fichier vidéo de 100 Mo avec la connexion Fibre optique à 400 Mbit/s du tableau ?",
+              "answer": 2,
+              "unit": "s",
+              "tolerance": 0,
+              "explanation": "100 Mo × 8 = 800 Mbit. Durée = 800 Mbit ÷ 400 Mbit/s = 2 s.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q11",
+              "type": "qcm",
+              "section": "Partie 3 — Web, protocoles sécurisés, cybersécurité et sobriété numérique",
+              "prompt": "Quelle phrase distingue correctement Internet et le Web ?",
+              "opts": [
+                "Internet est l’infrastructure mondiale de réseaux interconnectés, tandis que le Web est l’un de ses services (pages HTML consultées via HTTP/HTTPS)",
+                "Le Web est le réseau de câbles sous-marins et Internet est un navigateur",
+                "Internet et le Web sont strictement synonymes et ne transportent que des pages HTML",
+                "Le Web fonctionne sans routeurs ni adresses IP"
+              ],
+              "answer": 0,
+              "explanation": "Internet est le réseau physique et logique mondial (qui supporte le Web, les e-mails, la visio, les jeux) ; le Web n’est qu’un des services fonctionnant sur Internet.",
+              "tier": 2,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q12",
+              "type": "text",
+              "prompt": "Quel sigle de 3 lettres désigne le serveur annuaire qui traduit un nom de domaine (ex. www.college.fr) en adresse IPv4 ?",
+              "answer": [
+                "DNS",
+                "dns",
+                "serveur DNS",
+                "le DNS"
+              ],
+              "explanation": "DNS signifie Domain Name System : il fait correspondre un nom lisible par l’humain à l’adresse IP numérique du serveur.",
+              "tier": 2,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q13",
+              "type": "order",
+              "prompt": "Remets dans l’ordre chronologique les quatre étapes lors de la consultation du site https://www.college.fr depuis PC 1.",
+              "items": [
+                "L’élève saisit l’URL dans le navigateur (client) et envoie une requête au serveur DNS",
+                "Le serveur DNS renvoie l’adresse IP du serveur Web correspondant",
+                "Le navigateur établit une connexion chiffrée HTTPS vers le serveur Web via le routeur",
+                "Le serveur Web renvoie les paquets de la page HTML que le navigateur assemble et affiche"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Résolution DNS → obtention de l’IP → requête HTTPS routée vers le serveur → réception et affichage de la page HTML par le client.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q14",
+              "type": "multi",
+              "prompt": "Coche TOUTES les mesures de cybersécurité efficaces pour protéger son compte ENT et ses données personnelles.",
+              "opts": [
+                "Utiliser un mot de passe long (≥ 12 caractères), unique et mêlant lettres, chiffres et symboles",
+                "Activer la double authentification (2FA) lorsqu’elle est proposée",
+                "Vérifier l’adresse réelle de l’expéditeur et l’URL avant de cliquer pour déjouer le phishing (hameçonnage)",
+                "Utiliser le même mot de passe simple (ex. prénom + année) sur tous ses sites pour ne pas l’oublier"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Un mot de passe unique et complexe, la double authentification et la vigilance face à l’hameçonnage constituent les bases de la cybersécurité ; réutiliser un mot de passe compromet tous les comptes en cas de fuite.",
               "tier": 2,
               "notionId": "t.4.res_cyber",
               "chapterId": "t_res",
               "subjectId": "tech",
-              "points": 2,
+              "points": 1
+            },
+            {
+              "id": "t_res:d0:q15",
+              "type": "tf",
+              "prompt": "Le stockage « dans le cloud » et le streaming vidéo haute définition reposent sur des data centers physiques très consommateurs d’électricité et de ressources de refroidissement.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : le « nuage » n’a rien d’immatériel ; il correspond à des milliers de serveurs allumés 24 h/24 dans des data centers. Réduire la résolution vidéo ou trier ses fichiers inutiles limite son empreinte numérique.",
+              "tier": 3,
+              "notionId": "t.4.res_cyber",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": "t_res:dst1",
+          "chapterId": "t_res",
+          "subjectId": "tech",
+          "title": "Contrôle court — Topologie réseau, IPv4 et codage binaire",
+          "minutes": 20,
+          "format": "court",
+          "questions": [
+            {
+              "id": "t_res:d1:q0",
+              "type": "qcm",
+              "section": "Équipements, protocoles et adressage",
+              "prompt": "Observe le schéma réseau ci-dessus. Quel appareil joue le rôle de passerelle entre le réseau local (LAN) et Internet ?",
+              "opts": [
+                "Le routeur",
+                "Le switch",
+                "PC 1",
+                "Le câble Ethernet"
+              ],
+              "answer": 0,
+              "explanation": "Le routeur relie deux réseaux distincts (ici le LAN et Internet) et achemine les paquets vers leur destination.",
+              "tier": 2,
+              "notionId": "t.4.res_topo",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "fig": {
+                "$fig": "RESEAU",
+                "args": [
+                  {
+                    "cap": "Liaison du réseau local (LAN) vers DNS et Serveur Web"
+                  }
+                ]
+              },
+              "points": 1
+            },
+            {
+              "id": "t_res:d1:q1",
+              "type": "tf",
+              "prompt": "Le « S » du protocole HTTPS indique que les données échangées entre le navigateur et le serveur sont chiffrées pour empêcher leur interception.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : HTTPS (HyperText Transfer Protocol Secure) chiffre les échanges (mots de passe, formulaires) et authentifie le serveur.",
+              "tier": 2,
+              "notionId": "t.4.res_cyber",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d1:q2",
+              "type": "text",
+              "prompt": "De combien de bits est composé exactement un octet ?",
+              "answer": [
+                "8",
+                "8 bits",
+                "huit"
+              ],
+              "explanation": "Par définition, 1 octet (byte) = 8 bits (chiffres binaires 0 ou 1).",
+              "tier": 2,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d1:q3",
+              "type": "qcm",
+              "prompt": "Un courriel urgent imitant le logo de votre banque vous demande de cliquer sur un lien suspect pour « confirmer votre mot de passe sous 24 h ». De quelle attaque s’agit-il ?",
+              "opts": [
+                "Une tentative d’hameçonnage (phishing)",
+                "Une résolution DNS normale",
+                "Un routage par switch local",
+                "Une compression d’image en binaire"
+              ],
+              "answer": 0,
+              "explanation": "L’hameçonnage (phishing) usurpe l’identité d’un organisme de confiance avec un faux sentiment d’urgence pour voler des identifiants ou coordonnées bancaires.",
+              "tier": 2,
+              "notionId": "t.4.res_cyber",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 1
+            },
+            {
+              "id": "t_res:d1:q4",
+              "type": "num",
+              "section": "Conversions binaires, calculs et sécurité",
+              "prompt": "Convertis l’octet binaire 01010101 en nombre décimal.",
+              "answer": 85,
               "tolerance": 0,
-              "unit": "s"
+              "explanation": "0×128 + 1×64 + 0×32 + 1×16 + 0×8 + 1×4 + 0×2 + 1×1 = 64 + 16 + 4 + 1 = 85.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q5",
+              "type": "num",
+              "prompt": "Combien de bits au total contient une adresse IPv4 complète (composée de 4 octets) ?",
+              "answer": 32,
+              "unit": "bits",
+              "tolerance": 0,
+              "explanation": "4 octets × 8 bits/octet = 32 bits par adresse IPv4.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q6",
+              "type": "qcm",
+              "prompt": "Quelle écriture binaire sur 8 bits représente le nombre décimal 13 ?",
+              "opts": [
+                "00001101",
+                "00001011",
+                "00010011",
+                "00001110"
+              ],
+              "answer": 0,
+              "explanation": "13 = 8 + 4 + 1 = 00001101 en binaire sur 8 bits.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q7",
+              "type": "match",
+              "prompt": "Associe chaque acronyme réseau à sa signification ou fonction.",
+              "items": [
+                [
+                  "LAN",
+                  "Réseau local limité à une salle, un collège ou une maison"
+                ],
+                [
+                  "IPv4",
+                  "Adresse numérique unique sur 4 octets (0 à 255)"
+                ],
+                [
+                  "HTTPS",
+                  "Protocole Web chiffré sécurisant les échanges client-serveur"
+                ],
+                [
+                  "2FA",
+                  "Double authentification renforçant la protection d’un compte"
+                ]
+              ],
+              "choices": [
+                "Réseau local limité à une salle, un collège ou une maison",
+                "Adresse numérique unique sur 4 octets (0 à 255)",
+                "Protocole Web chiffré sécurisant les échanges client-serveur",
+                "Double authentification renforçant la protection d’un compte"
+              ],
+              "answer": [
+                "Réseau local limité à une salle, un collège ou une maison",
+                "Adresse numérique unique sur 4 octets (0 à 255)",
+                "Protocole Web chiffré sécurisant les échanges client-serveur",
+                "Double authentification renforçant la protection d’un compte"
+              ],
+              "explanation": "LAN = Local Area Network ; IPv4 = 4 octets ; HTTPS = HTTP sécurisé ; 2FA = authentification à deux facteurs.",
+              "tier": 3,
+              "notionId": "t.4.res_topo",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q8",
+              "type": "num",
+              "prompt": "Un document de 30 Mo est téléchargé sur une connexion de débit 24 Mbit/s. Combien de secondes dure le transfert ? (1 Mo = 8 Mbit)",
+              "answer": 10,
+              "unit": "s",
+              "tolerance": 0,
+              "explanation": "30 Mo × 8 = 240 Mbit. Temps = 240 Mbit ÷ 24 Mbit/s = 10 s.",
+              "tier": 4,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q9",
+              "type": "multi",
+              "prompt": "Coche TOUTES les adresses IPv4 qui sont INVALIDES.",
+              "opts": [
+                "192.168.1.300 (dernier octet > 255)",
+                "10.20.30 (seulement 3 octets)",
+                "256.0.0.1 (premier octet > 255)",
+                "172.16.0.254"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Seule 172.16.0.254 possède exactement 4 octets compris entre 0 et 255 ; les trois autres enfreignent la norme IPv4.",
+              "tier": 3,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q10",
+              "type": "order",
+              "prompt": "Range ces supports ou unités de capacité numérique de la plus petite à la plus grande.",
+              "items": [
+                "1 bit (0 ou 1)",
+                "1 octet (8 bits)",
+                "1 kilo-octet (environ 1 000 octets)",
+                "1 méga-octet (environ 1 000 000 octets)"
+              ],
+              "answer": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Bit < Octet (8 bits) < Kilo-octet (ko) < Méga-octet (Mo) < Giga-octet (Go).",
+              "tier": 2,
+              "notionId": "t.4.res_proto",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
+            },
+            {
+              "id": "t_res:d1:q11",
+              "type": "tf",
+              "prompt": "Sur Internet, un fichier volumineux est découpé en petits paquets numérotés qui peuvent emprunter des chemins différents via les routeurs avant d’être réassemblés à l’arrivée.",
+              "opts": [
+                "Vrai",
+                "Faux"
+              ],
+              "answer": 0,
+              "explanation": "Vrai : la commutation par paquets (protocole TCP/IP) assure la résilience d’Internet même si un lien intermédiaire tombe en panne.",
+              "tier": 4,
+              "notionId": "t.4.res_topo",
+              "chapterId": "t_res",
+              "subjectId": "tech",
+              "points": 2
             }
           ]
         }

@@ -86,7 +86,7 @@ export function computeExamReadiness(
   let masterySum = 0;
 
   for (const nid of notionIds) {
-    const np = db.notions[nid];
+    const np = db.notions?.[nid];
     const isSeen = Boolean(np?.seen);
     const mastery =
       isSeen && typeof np?.masteryScore === 'number' && Number.isFinite(np.masteryScore)

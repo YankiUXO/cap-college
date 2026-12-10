@@ -8,7 +8,6 @@ import {
   navigateByHash,
 } from './helpers/app';
 import {
-  ALL_LANGUAGE_TABS,
   EXPLORER_TAB_COURS,
   EXPLORER_TAB_EXAMPLES,
   EXPLORER_TAB_GLOSSARY,
@@ -108,24 +107,29 @@ test.describe('Tier 2 — Overhaul Boundary & Corner Cases (BVA)', () => {
     const cbView = page.getByTestId('controle-blanc-view');
     const cbTextarea = cbView.getByTestId('card-text-input').first();
     await expect(cbTextarea).toBeVisible();
+    const essayCard = cbView
+      .locator('[id^="dst-q-"]')
+      .filter({ has: page.getByTestId('card-text-input') })
+      .first();
+    await expect(essayCard).toBeVisible();
 
     await cbTextarea.fill('');
-    await expect(cbView).toContainText(wordCountRegex(0));
+    await expect(essayCard).toContainText(wordCountRegex(0));
 
     await cbTextarea.fill(generateFrenchEssayText(40));
-    const shortCbText = await cbView.innerText();
+    const shortCbText = await essayCard.innerText();
     expect(shortCbText).toMatch(wordCountRegex(40));
     expect(shortCbText).toMatch(WORD_COUNT_UNDER_REGEX);
     expect(shortCbText).not.toMatch(WORD_COUNT_OK_REGEX);
 
     await cbTextarea.fill(generateFrenchEssayText(175));
-    const okCbText = await cbView.innerText();
+    const okCbText = await essayCard.innerText();
     expect(okCbText).toMatch(wordCountRegex(175));
     expect(okCbText).toMatch(WORD_COUNT_OK_REGEX);
     expect(okCbText).not.toMatch(/en\s+cours|trop\s+court|trop\s+long/i);
 
     await cbTextarea.fill(generateFrenchEssayText(260));
-    const longCbText = await cbView.innerText();
+    const longCbText = await essayCard.innerText();
     expect(longCbText).toMatch(wordCountRegex(260));
     expect(longCbText).toMatch(WORD_COUNT_OVER_REGEX);
     expect(longCbText).not.toMatch(WORD_COUNT_OK_REGEX);
@@ -623,7 +627,7 @@ test.describe('Tier 2 — Overhaul Boundary & Corner Cases (BVA)', () => {
     runtimeGuard.assertZeroRuntimeErrors();
   });
 
-  test('T2-OV-09: Responsive layout has zero horizontal overflow and all 6 language tabs visible across Explorer, Labs, Langues, and ControleBlanc', async ({
+  test('T2-OV-09: Responsive layout has zero horizontal overflow and per-language filtered tabs across Explorer, Labs, Langues (EN/ES/FR), and ControleBlanc', async ({
     page,
     runtimeGuard,
     networkGuard,
@@ -649,12 +653,16 @@ test.describe('Tier 2 — Overhaul Boundary & Corner Cases (BVA)', () => {
     await openExplorerChapter(page, 'hg', 'g_mer');
     await assertNoHorizontalOverflow(page);
 
-    // Language Ateliers: all 6 lang-tab-* simultaneously visible + zero overflow
+    // Language Ateliers: per-language filtered lang-tab-* + zero overflow across EN, ES, FR
     await navigateByHash(page, ROUTES.langues);
-    for (const tabId of ALL_LANGUAGE_TABS) {
-      await expect(page.getByTestId(`lang-tab-${tabId}`)).toBeVisible();
+    for (const [lang, firstTab] of [
+      ['en', 'verbs'],
+      ['es', 'conjugation'],
+      ['fr', 'writing'],
+    ] as const) {
+      await switchLanguageAtelier(page, lang, firstTab);
+      await assertNoHorizontalOverflow(page);
     }
-    await assertNoHorizontalOverflow(page);
 
     // Contrôle Blanc: zero overflow & scroll reset
     await navigateByHash(page, ROUTES.controleBlanc);

@@ -87,6 +87,8 @@ export interface CanonicalQuestion {
   chapterId: string;
   subjectId: SubjectId;
   points?: number;
+  hints?: string[];
+  hint?: string;
 }
 
 export interface ClozeQuestion extends CanonicalQuestion {
@@ -231,6 +233,8 @@ export interface SynthesisBlock {
   fig?: SvgAstNode;
 }
 
+export type DstFormat = 'court' | 'bilan';
+
 export interface DstExam {
   id: string;
   chapterId: string;
@@ -239,6 +243,20 @@ export interface DstExam {
   desc: string;
   minutes: number;
   questions: CanonicalQuestion[];
+  format?: DstFormat;
+  isGenerated?: boolean;
+}
+
+export function getDstFormat(
+  dst: Pick<DstExam, 'format' | 'minutes' | 'questions'>,
+): DstFormat {
+  if (dst.format === 'court' || dst.format === 'bilan') {
+    return dst.format;
+  }
+  const qCount = Array.isArray(dst.questions) ? dst.questions.length : 0;
+  return Number.isFinite(dst.minutes) && dst.minutes <= 25 && qCount <= 13
+    ? 'court'
+    : 'bilan';
 }
 
 export interface ChapterVocabularyItem {
@@ -723,11 +741,14 @@ export interface AiConfig {
   updatedAt: number;
 }
 
+export type StudyPace = 'standard' | 'fast';
+
 export interface UserSettings {
   theme: 'light' | 'dark' | 'system';
   hasNotebook: boolean;
   dailyReviewCap: number;
   speechRate: number;
+  studyPace?: StudyPace;
   parentPinHash?: string;
   ai: AiConfig;
   updatedAt: number;
@@ -854,6 +875,19 @@ export interface LangStatsState {
   };
 }
 
+export interface ControleBlancResult {
+  id: string;
+  dstId: string;
+  chapterId: string;
+  subjectId: SubjectId | string;
+  title: string;
+  date: string;
+  score20: number;
+  earned: number;
+  total: number;
+  updatedAt: number;
+}
+
 export interface SyncPayload {
   version: 1;
   exportedAt: number;
@@ -867,6 +901,7 @@ export interface SyncPayload {
   calibrations: CalibrationRecord[];
   streak: StreakState;
   packs: UserClassPack[];
+  controleBlancResults?: ControleBlancResult[];
   langSRS?: LangSRSState;
   langStats?: LangStatsState;
 }
