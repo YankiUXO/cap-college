@@ -1,8 +1,8 @@
 import { getLanguageBank } from '../data/registry';
 import { normalizeText, nrm } from '../core/grading';
 import { pick, shuffle } from '../core/rng';
-import { FR_TENSES, FR_IMPERATIVE_PERSONS, conjugateFr, frAcceptableForms, frPronoun, listFrVerbs } from './generators/conjugation-fr.js';
-import { ES_TENSES, ES_PRONOUNS, ES_IMPERATIVE_PERSONS, conjugateEs, esAcceptableForms, listEsVerbs } from './generators/conjugation-es.js';
+import { FR_TENSES, FR_PRONOUNS, FR_IMPERATIVE_PERSONS, conjugateFr, conjugateFrFull, frAcceptableForms, frPronoun, listFrVerbs } from './generators/conjugation-fr.js';
+import { ES_TENSES, ES_PRONOUNS, ES_IMPERATIVE_PERSONS, conjugateEs, conjugateEsFull, esAcceptableForms, listEsVerbs } from './generators/conjugation-es.js';
 
 function getLanguageData() {
   return getLanguageBank();
@@ -247,14 +247,21 @@ function expandSlashVariants(raw) {
 
 function matchesLevelFilter(itemLevel, levelFilter) {
   if (!levelFilter || levelFilter === 'all') return true;
+  const itemNorm = String(itemLevel || '').trim().toLowerCase();
   if (Array.isArray(levelFilter)) {
     const normSet = new Set(levelFilter.map((l) => String(l).trim().toLowerCase()));
-    return normSet.has('all') || normSet.has(String(itemLevel || '').toLowerCase());
+    return normSet.has('all') || normSet.has(itemNorm);
   }
   if (typeof levelFilter === 'string') {
     const clean = levelFilter.trim().toLowerCase();
     if (!clean || clean === 'all') return true;
-    return String(itemLevel || '').toLowerCase() === clean;
+    if (clean === 'up_to_4e' || clean === '6e-4e') {
+      return itemNorm === '6e' || itemNorm === '5e' || itemNorm === '4e';
+    }
+    if (clean === 'up_to_5e' || clean === '6e-5e') {
+      return itemNorm === '6e' || itemNorm === '5e';
+    }
+    return itemNorm === clean;
   }
   return false;
 }
@@ -1273,6 +1280,67 @@ function getConjugationHeatmap(db, lang) {
   };
 }
 
+/**
+ * Return full formatted conjugation tables for a single FR or ES verb across all tenses.
+ */
+function getConjugationTable(lang, verbId, langData = null) {
+  const langNorm = typeof lang === 'string' ? lang.trim().toLowerCase() : '';
+  if (langNorm !== 'fr' && langNorm !== 'es') return null;
+
+  const ld = resolveLangData(langData);
+  const conjData =
+    langNorm === 'fr'
+      ? ld.conjugationFr || (Array.isArray(ld.verbs) ? ld : null)
+      : ld.conjugationEs || (Array.isArray(ld.verbs) ? ld : null);
+  const allVerbs = langNorm === 'fr' ? listFrVerbs(conjData) : listEsVerbs(conjData);
+  const targetKey = normalizeText(verbId);
+  const verbObj = allVerbs.find(
+    (v) => normalizeText(v.id) === targetKey || normalizeText(v.inf) === targetKey
+  );
+  if (!verbObj) return null;
+
+  const tensesMeta = langNorm === 'fr' ? FR_TENSES : ES_TENSES;
+  const tables = [];
+  for (const t of tensesMeta) {
+    const forms =
+      langNorm === 'fr'
+        ? conjugateFrFull(verbObj, t.id, conjData)
+        : conjugateEsFull(verbObj, t.id, conjData);
+    if (!Array.isArray(forms) || forms.length === 0) continue;
+
+    const rows = forms.map((form, i) => {
+      if (langNorm === 'fr') {
+        if (t.id === 'imperatif') {
+          return { pronoun: FR_IMPERATIVE_PERSONS[i] || '', form, full: form };
+        }
+        const pron = frPronoun(i, form, verbObj, t.id === 'subjonctif' ? 'subjonctif' : null);
+        const full = pron.endsWith("'") ? `${pron}${form}` : `${pron} ${form}`.trim();
+        return { pronoun: pron, form, full };
+      }
+      if (t.id === 'imperativo_af' || t.id === 'imperativo_neg') {
+        const pron = ES_IMPERATIVE_PERSONS[i] || '';
+        return { pronoun: pron, form, full: form };
+      }
+      const pron = ES_PRONOUNS[i] || '';
+      return { pronoun: pron, form, full: `${pron} ${form}`.trim() };
+    });
+
+    tables.push({
+      tenseId: t.id,
+      tenseLabel: t.label,
+      group: t.group,
+      description: t.description,
+      rows
+    });
+  }
+
+  return {
+    lang: langNorm,
+    verb: verbObj,
+    tables
+  };
+}
+
 // ============================================================================
 // MODULE 4 — SRS VOCABULARY, FALSE FRIENDS & LOGICAL CONNECTORS
 // ============================================================================
@@ -1289,10 +1357,61 @@ function resolveVocabDataset(langData) {
   };
 }
 
+function getVocabMasteryMeta(card, todayStr = null) {
+  const today = resolveTodayKey(todayStr);
+  const seen = isPlainObject(card);
+  const box = seen ? clampBox(card.box ?? card.srsBox ?? 1) : 1;
+  const ok = seen ? safeCount(card.ok) : 0;
+  const ko = seen ? safeCount(card.ko) : 0;
+  const isDue = isCardDue(card, today);
+
+  if (!seen) {
+    return { status: 'new', label: 'Nouveau', shortLabel: 'Nouveau', box: 1, seen: false, isDue: true, ok: 0, ko: 0 };
+  }
+  if (box >= 5) {
+    return { status: 'mastered', label: 'Maîtrisé ✓', shortLabel: 'Maîtrisé', box, seen: true, isDue, ok, ko };
+  }
+  if (box === 4) {
+    return { status: 'almost', label: 'Presque acquis', shortLabel: 'Presque acquis', box, seen: true, isDue, ok, ko };
+  }
+  if (box === 1 && (ko > 0 || isDue)) {
+    return { status: 'review', label: 'À revoir', shortLabel: 'À revoir', box, seen: true, isDue, ok, ko };
+  }
+  return { status: 'learning', label: 'En cours', shortLabel: 'En cours', box, seen: true, isDue, ok, ko };
+}
+
+function getAllVocabWordsForLang(langNorm, db, langData) {
+  const vocabSrs = resolveVocabDataset(langData);
+  const builtIn = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
+  const customLists = Array.isArray(db?.langStats?.customVocabLists)
+    ? db.langStats.customVocabLists.filter((l) => isPlainObject(l) && l.lang === langNorm)
+    : [];
+
+  const customWords = [];
+  for (const list of customLists) {
+    const themeSlug = `custom:${list.id}`;
+    const items = Array.isArray(list.items) ? list.items : [];
+    for (const item of items) {
+      if (!isPlainObject(item) || typeof item.id !== 'string') continue;
+      customWords.push({
+        ...item,
+        theme: themeSlug,
+        level: item.level || '4e',
+        pos: item.pos || 'expression',
+        isCustom: true,
+        customListId: list.id,
+        customListTitle: list.title
+      });
+    }
+  }
+  return { vocabSrs, builtIn, customLists, allWords: [...builtIn, ...customWords] };
+}
+
 function resolveThemeFilterId(langNorm, rawTheme, vocabSrs) {
   if (!rawTheme || typeof rawTheme !== 'string') return null;
   const clean = rawTheme.trim();
   if (!clean || clean.toLowerCase() === 'all') return null;
+  if (clean.startsWith('custom:')) return clean;
   const target = normalizeText(clean);
 
   const themes = Array.isArray(vocabSrs?.themes?.[langNorm]) ? vocabSrs.themes[langNorm] : [];
@@ -1326,7 +1445,7 @@ function expandVocabTargetAccepted(rawTarget, langNorm, pos) {
     const stripped =
       langNorm === 'en'
         ? v.replace(/^(?:to|the|a|an)\s+/i, '')
-        : v.replace(/^(?:el|la|los|las|un|una)\s+/i, '');
+        : v.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/i, '');
     if (stripped !== v) {
       add(stripped);
     }
@@ -1334,10 +1453,218 @@ function expandVocabTargetAccepted(rawTarget, langNorm, pos) {
   return out;
 }
 
+function blankVocabInExample(rawTarget, exampleStr, langNorm) {
+  if (typeof rawTarget !== 'string' || typeof exampleStr !== 'string' || !exampleStr.trim()) {
+    return null;
+  }
+  const variants = expandVocabTargetAccepted(rawTarget, langNorm);
+  // Try longer variants first so full expressions ("to get up", "a school report") match cleanly
+  const sorted = variants
+    .map((v) => v.replace(/\s*\([^)]*\)/g, '').trim())
+    .filter((v) => v.length >= 2)
+    .sort((a, b) => b.length - a.length);
+
+  for (const candidate of sorted) {
+    const clean = candidate.replace(/\bone['’]s\b/gi, '(?:my|your|his|her|our|their)');
+    const pattern = clean.includes('(?:') ? clean : escapeRegExp(clean);
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${pattern})(?=$|[^\\p{L}\\p{N}])`, 'iu');
+    const match = re.exec(exampleStr);
+    if (match) {
+      const matchedText = match[2];
+      const blanked = exampleStr.replace(re, '$1___');
+      return { blanked, matchedText };
+    }
+  }
+
+  // Fallback for regular inflected single verbs/nouns (plural -s/-es, past -ed, -ing)
+  for (const candidate of sorted) {
+    if (candidate.includes(' ') || candidate.length < 4) continue;
+    const stem = candidate.replace(/(?:e|ar|er|ir|arse|erse|irse)$/i, '');
+    if (stem.length < 3) continue;
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(stem)}[\\p{L}]{0,5})(?=$|[^\\p{L}\\p{N}])`, 'iu');
+    const match = re.exec(exampleStr);
+    if (match && match[2].length >= stem.length) {
+      const matchedText = match[2];
+      const blanked = exampleStr.replace(re, '$1___');
+      return { blanked, matchedText };
+    }
+  }
+  return null;
+}
+
+/**
+ * Return structured vocabulary list for study ("1. Apprendre") with mastery metadata,
+ * theme labels, custom lists support, search, and mastery status filtering.
+ */
+function getVocabList(lang, filters = {}, db = null, langData = null) {
+  const langNorm = typeof lang === 'string' ? lang.trim().toLowerCase() : '';
+  if (langNorm !== 'en' && langNorm !== 'es') return [];
+
+  const opts = isPlainObject(filters) ? filters : {};
+  const { vocabSrs, customLists, allWords } = getAllVocabWordsForLang(langNorm, db, langData);
+  const themeMap = new Map();
+  for (const t of Array.isArray(vocabSrs?.themes?.[langNorm]) ? vocabSrs.themes[langNorm] : []) {
+    if (isPlainObject(t) && typeof t.id === 'string') {
+      themeMap.set(t.id, t);
+    }
+  }
+  for (const cl of customLists) {
+    themeMap.set(`custom:${cl.id}`, { id: `custom:${cl.id}`, label: cl.title, fr: cl.title });
+  }
+
+  const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
+  const levelFilter = opts.level ?? 'all';
+  const masteryFilter =
+    typeof opts.mastery === 'string' && opts.mastery.trim()
+      ? opts.mastery.trim().toLowerCase()
+      : 'all';
+  const searchQuery =
+    typeof opts.search === 'string' && opts.search.trim() ? normalizeText(opts.search) : '';
+  const todayStr = resolveTodayKey(opts.today);
+  const srsMap = isPlainObject(db?.langSRS?.vocab?.[langNorm]) ? db.langSRS.vocab[langNorm] : {};
+  const speechLang = langNorm === 'en' ? 'en-GB' : 'es-ES';
+
+  const result = [];
+  for (const w of allWords) {
+    if (!isPlainObject(w) || typeof w.id !== 'string') continue;
+    if (themeId && normalizeText(w.theme) !== normalizeText(themeId)) continue;
+    // Custom list items bypass built-in level restriction when viewing that specific custom list
+    if (!w.isCustom && !matchesLevelFilter(w.level, levelFilter)) continue;
+
+    const rawCard =
+      isSafeKey(w.id) && Object.hasOwn(srsMap, w.id) && isPlainObject(srsMap[w.id])
+        ? srsMap[w.id]
+        : null;
+    const mastery = getVocabMasteryMeta(rawCard, todayStr);
+
+    if (masteryFilter === 'review' && mastery.status !== 'review') continue;
+    if (masteryFilter === 'new' && mastery.status !== 'new') continue;
+    if (masteryFilter === 'learning' && mastery.status !== 'learning' && mastery.status !== 'almost') continue;
+    if (masteryFilter === 'mastered' && mastery.status !== 'mastered') continue;
+    if (opts.onlyToReview && mastery.status !== 'review' && !(mastery.seen && mastery.ko > 0)) continue;
+
+    if (searchQuery) {
+      const hay = normalizeText(`${w.fr || ''} ${w.target || ''} ${w.example || ''} ${w.pos || ''}`);
+      if (!hay.includes(searchQuery)) continue;
+    }
+
+    const tMeta = themeMap.get(w.theme);
+    result.push({
+      ...w,
+      lang: langNorm,
+      themeLabel: tMeta?.label || w.customListTitle || w.theme,
+      themeFr: tMeta?.fr || w.customListTitle || w.theme,
+      speakText: String(w.target || '').split('/')[0].trim(),
+      speechLang,
+      masteryStatus: mastery.status,
+      masteryLabel: mastery.label,
+      box: mastery.box,
+      seen: mastery.seen,
+      isDue: mastery.isDue,
+      ok: mastery.ok,
+      ko: mastery.ko
+    });
+  }
+  return result;
+}
+
+/**
+ * Compute per-theme progress counts (total, mastered, toReview, newCount, progressPct).
+ */
+function getVocabThemeStats(lang, level = 'up_to_4e', db = null, langData = null) {
+  const langNorm = typeof lang === 'string' ? lang.trim().toLowerCase() : '';
+  if (langNorm !== 'en' && langNorm !== 'es') return [];
+
+  const { vocabSrs, customLists } = getAllVocabWordsForLang(langNorm, db, langData);
+  const builtInThemes = Array.isArray(vocabSrs?.themes?.[langNorm]) ? vocabSrs.themes[langNorm] : [];
+  const allList = getVocabList(langNorm, { theme: 'all', level }, db, langData);
+
+  const byTheme = new Map();
+  for (const item of allList) {
+    const arr = byTheme.get(item.theme) || [];
+    arr.push(item);
+    byTheme.set(item.theme, arr);
+  }
+
+  const summaries = [];
+  for (const t of builtInThemes) {
+    const items = byTheme.get(t.id) || [];
+    const mastered = items.filter((i) => i.masteryStatus === 'mastered' || i.masteryStatus === 'almost').length;
+    const toReview = items.filter((i) => i.masteryStatus === 'review').length;
+    const newCount = items.filter((i) => i.masteryStatus === 'new').length;
+    summaries.push({
+      id: t.id,
+      label: t.label,
+      fr: t.fr,
+      isCustom: false,
+      total: items.length,
+      mastered,
+      toReview,
+      newCount,
+      progressPct: items.length > 0 ? Math.round((mastered / items.length) * 100) : 0
+    });
+  }
+  for (const cl of customLists) {
+    const slug = `custom:${cl.id}`;
+    const items = byTheme.get(slug) || [];
+    const mastered = items.filter((i) => i.masteryStatus === 'mastered' || i.masteryStatus === 'almost').length;
+    const toReview = items.filter((i) => i.masteryStatus === 'review').length;
+    const newCount = items.filter((i) => i.masteryStatus === 'new').length;
+    summaries.push({
+      id: slug,
+      label: cl.title,
+      fr: cl.title,
+      isCustom: true,
+      customListId: cl.id,
+      source: cl.source,
+      total: items.length,
+      mastered,
+      toReview,
+      newCount,
+      progressPct: items.length > 0 ? Math.round((mastered / items.length) * 100) : 0
+    });
+  }
+  return summaries;
+}
+
+/**
+ * Return structured False Friends reference list ("1. Fiche des pièges") with optional search filter.
+ */
+function getFalseFriendsList(lang, filters = {}, langData = null) {
+  const langNorm = typeof lang === 'string' ? lang.trim().toLowerCase() : '';
+  if (langNorm !== 'en' && langNorm !== 'es') return [];
+
+  const opts = isPlainObject(filters) ? filters : {};
+  const vocabSrs = resolveVocabDataset(langData);
+  const pool = Array.isArray(vocabSrs?.falseFriends?.[langNorm])
+    ? vocabSrs.falseFriends[langNorm]
+    : [];
+  const searchQuery =
+    typeof opts.search === 'string' && opts.search.trim() ? normalizeText(opts.search) : '';
+  const speechLang = langNorm === 'en' ? 'en-GB' : 'es-ES';
+
+  return pool
+    .filter((ff) => {
+      if (!isPlainObject(ff) || typeof ff.id !== 'string') return false;
+      if (!searchQuery) return true;
+      const hay = normalizeText(
+        `${ff.word || ''} ${ff.falseFriendFr || ''} ${ff.realMeaningFr || ''} ${ff.realTranslation || ''} ${ff.trapNote || ''}`
+      );
+      return hay.includes(searchQuery);
+    })
+    .map((ff) => ({
+      ...ff,
+      lang: langNorm,
+      speakText: ff.word,
+      speechLang
+    }));
+}
+
 /**
  * Build a thematic vocabulary drill with SRS due-card prioritization.
- * Resolves `theme` by both slug `id` (`"school"`) and v5/M3 `.label` (`"School"`, `"El cuerpo y la salud"`).
- * Supports modes `'fr_to_target'`, `'target_to_fr'`, `'qcm'`, `'qcm_target_to_fr'`, and `'qcm_fr_to_target'`.
+ * Resolves `theme` by both slug `id` (`"school"`), custom list (`"custom:<id>"`), and v5/M3 `.label`.
+ * Supports modes `'fr_to_target'`, `'target_to_fr'`, `'qcm'`, `'qcm_target_to_fr'`,
+ * `'qcm_fr_to_target'`, `'context'` (cloze sentence), and `'flashcard'`.
  */
 function getVocabDrill(
   lang,
@@ -1357,23 +1684,38 @@ function getVocabDrill(
       : 10;
   if (maxCount === 0) return [];
 
-  const vocabSrs = resolveVocabDataset(langData);
-  const allWords = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
+  const { vocabSrs, allWords } = getAllVocabWordsForLang(langNorm, db, langData);
   if (allWords.length === 0) return [];
 
   const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
   const levelFilter = opts.level ?? 'all';
+  const vocabIdSet =
+    Array.isArray(opts.vocabIds) && opts.vocabIds.length > 0
+      ? new Set(opts.vocabIds.map((id) => String(id)))
+      : null;
 
-  const filtered = allWords.filter((w) => {
+  const todayStr = resolveTodayKey(opts.today);
+  const srsMap = isPlainObject(db?.langSRS?.vocab?.[langNorm]) ? db.langSRS.vocab[langNorm] : {};
+
+  let filtered = allWords.filter((w) => {
     if (!isPlainObject(w) || typeof w.id !== 'string') return false;
-    if (themeId && normalizeText(w.theme) !== normalizeText(themeId)) return false;
-    if (!matchesLevelFilter(w.level, levelFilter)) return false;
+    if (vocabIdSet && !vocabIdSet.has(w.id)) return false;
+    if (!vocabIdSet) {
+      if (themeId && normalizeText(w.theme) !== normalizeText(themeId)) return false;
+      if (!w.isCustom && !matchesLevelFilter(w.level, levelFilter)) return false;
+    }
+    if (opts.onlyToReview) {
+      const rawCard =
+        isSafeKey(w.id) && Object.hasOwn(srsMap, w.id) && isPlainObject(srsMap[w.id])
+          ? srsMap[w.id]
+          : null;
+      const m = getVocabMasteryMeta(rawCard, todayStr);
+      if (m.status !== 'review' && !(m.seen && m.ko > 0)) return false;
+    }
     return true;
   });
   if (filtered.length === 0) return [];
 
-  const todayStr = resolveTodayKey(opts.today);
-  const srsMap = isPlainObject(db?.langSRS?.vocab?.[langNorm]) ? db.langSRS.vocab[langNorm] : {};
   const selected = selectBySrsPriority(filtered, srsMap, maxCount, rand, todayStr, (w) => w.id);
 
   const rawMode = typeof opts.mode === 'string' ? opts.mode.trim().toLowerCase() : 'fr_to_target';
@@ -1381,7 +1723,9 @@ function getVocabDrill(
     rawMode === 'target_to_fr' ||
     rawMode === 'qcm' ||
     rawMode === 'qcm_target_to_fr' ||
-    rawMode === 'qcm_fr_to_target'
+    rawMode === 'qcm_fr_to_target' ||
+    rawMode === 'context' ||
+    rawMode === 'flashcard'
       ? rawMode
       : 'fr_to_target';
 
@@ -1393,7 +1737,7 @@ function getVocabDrill(
       isSafeKey(w.id) && Object.hasOwn(srsMap, w.id) && isPlainObject(srsMap[w.id])
         ? srsMap[w.id]
         : null;
-    const srsBox = rawCard ? clampBox(rawCard.box ?? rawCard.srsBox ?? 1) : 1;
+    const mastery = getVocabMasteryMeta(rawCard, todayStr);
     const baseMeta = {
       vocabId: w.id,
       lang: langNorm,
@@ -1401,14 +1745,55 @@ function getVocabDrill(
       theme: w.theme,
       level: w.level,
       pos: w.pos || '',
+      fr: w.fr || '',
+      target: w.target || '',
       example: w.example || '',
       speakText: String(w.target || '').split('/')[0].trim(),
       speechLang,
-      srsBox,
+      srsBox: mastery.box,
+      masteryStatus: mastery.status,
+      masteryLabel: mastery.label,
       p: 1,
       tier: levelToTier(w.level),
       notionId: `${langNorm}.vocab.${w.theme}`
     };
+
+    if (mode === 'context') {
+      const cloze = blankVocabInExample(w.target, w.example, langNorm);
+      if (cloze) {
+        const accepted = [
+          cloze.matchedText,
+          ...expandVocabTargetAccepted(w.target, langNorm, w.pos)
+        ];
+        const uniq = [];
+        const seenAcc = new Set();
+        for (const ans of accepted) {
+          const k = normalizeText(ans);
+          if (ans && !seenAcc.has(k)) {
+            seenAcc.add(k);
+            uniq.push(ans);
+          }
+        }
+        return {
+          ...baseMeta,
+          t: 'text',
+          sentence: cloze.blanked,
+          q: `Complète la phrase avec l’équivalent de « ${w.fr} » : ${cloze.blanked}`,
+          a: uniq,
+          x: `${w.example} — « ${w.target} » = ${w.fr}.`
+        };
+      }
+    }
+
+    if (mode === 'flashcard') {
+      return {
+        ...baseMeta,
+        t: 'text',
+        q: `${w.fr}${w.pos ? ` (${w.pos})` : ''}`,
+        a: expandVocabTargetAccepted(w.target, langNorm, w.pos),
+        x: `${w.fr} = ${w.target}.${w.example ? ` Ex. : ${w.example}` : ''}`
+      };
+    }
 
     if (mode === 'target_to_fr') {
       return {
@@ -1836,12 +2221,11 @@ function buildAudioDictationDrill(
   const levelFilter = opts.level ?? 'all';
 
   const buildVocabItems = (limit) => {
-    const vocabSrs = resolveVocabDataset(langData);
-    const words = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
+    const { vocabSrs, allWords } = getAllVocabWordsForLang(langNorm, db, langData);
     const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
-    const filtered = words.filter((w) => {
-      if (!matchesLevelFilter(w.level, levelFilter)) return false;
+    const filtered = allWords.filter((w) => {
       if (themeId && normalizeText(w.theme) !== normalizeText(themeId)) return false;
+      if (!w.isCustom && !matchesLevelFilter(w.level, levelFilter)) return false;
       return true;
     });
     const srsMap = isPlainObject(db?.langSRS?.vocab?.[langNorm]) ? db.langSRS.vocab[langNorm] : {};
@@ -1907,15 +2291,14 @@ function buildAudioDictationDrill(
   };
 
   const buildSentenceItems = (limit) => {
-    const vocabSrs = resolveVocabDataset(langData);
-    const words = Array.isArray(vocabSrs?.vocab?.[langNorm]) ? vocabSrs.vocab[langNorm] : [];
+    const { vocabSrs, allWords } = getAllVocabWordsForLang(langNorm, db, langData);
     const themeId = resolveThemeFilterId(langNorm, opts.theme, vocabSrs);
-    const withEx = words.filter(
+    const withEx = allWords.filter(
       (w) =>
         isPlainObject(w) &&
         typeof w.example === 'string' &&
         w.example.trim() &&
-        matchesLevelFilter(w.level, levelFilter) &&
+        (w.isCustom || matchesLevelFilter(w.level, levelFilter)) &&
         (!themeId || normalizeText(w.theme) === normalizeText(themeId))
     );
     const picked = shuffle(withEx, rand).slice(0, limit);
@@ -2087,4 +2470,4 @@ function getWritingPrompts(lang = 'all', level = 'all', langData = null) {
   return out;
 }
 
-export { LEITNER_INTERVALS, getIrregularVerbs, buildIrregularDrill, recordIrregularResult, getGrammarRules, buildGrammarDrill, explainGrammarError, recordGrammarResult, buildConjugationDrill, buildValeursDesTempsDrill, recordConjugationResult, getConjugationHeatmap, getVocabDrill, recordVocabResult, getFalseFriendsDrill, getConnectors, buildConnectorsDrill, getAudioComprehensionDrills, buildAudioDictationDrill, countWords, evaluateWordCountStatus, getWritingPrompts };
+export { LEITNER_INTERVALS, getIrregularVerbs, buildIrregularDrill, recordIrregularResult, getGrammarRules, buildGrammarDrill, explainGrammarError, recordGrammarResult, buildConjugationDrill, buildValeursDesTempsDrill, recordConjugationResult, getConjugationHeatmap, getConjugationTable, getVocabMasteryMeta, getVocabList, getVocabThemeStats, getVocabDrill, recordVocabResult, getFalseFriendsList, getFalseFriendsDrill, getConnectors, buildConnectorsDrill, getAudioComprehensionDrills, buildAudioDictationDrill, countWords, evaluateWordCountStatus, getWritingPrompts };

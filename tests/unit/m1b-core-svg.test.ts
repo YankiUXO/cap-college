@@ -1413,9 +1413,9 @@ describe('src/core/grading.ts — 9 question types, 287 typicalErrors & 7 miscon
     });
     expect(gradeQuestion(powMathQ, '100').misconceptionCode).toBeUndefined();
 
-    // 6. lang_false_friend (ALL 66 EN/ES false friends + real 4e a_kill_rumours_202611:q19)
+    // 6. lang_false_friend (ALL 106 EN/ES false friends + real 4e a_kill_rumours_202611:q19)
     const vocabBank: VocabSrsBank = LANG_BANK.vocabSrs;
-    expect(vocabBank.falseFriends.en.length + vocabBank.falseFriends.es.length).toBe(66);
+    expect(vocabBank.falseFriends.en.length + vocabBank.falseFriends.es.length).toBe(106);
     for (const lang of ['en', 'es'] as const) {
       for (const ff of vocabBank.falseFriends[lang]) {
         const probeQ = normalizeQuestion({

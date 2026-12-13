@@ -534,14 +534,38 @@ function mergeLangSRS(local?: LangSRSState, remote?: LangSRSState): LangSRSState
   };
 }
 
+function mergeByIdWithTimestamp<T extends { id: string; updatedAt?: number }>(
+  a?: T[],
+  b?: T[],
+): T[] {
+  const map = new Map<string, T>();
+  for (const item of [...(a ?? []), ...(b ?? [])]) {
+    if (!item || !item.id || FORBIDDEN_KEYS.has(item.id)) continue;
+    const prev = map.get(item.id);
+    if (!prev || (item.updatedAt ?? 0) >= (prev.updatedAt ?? 0)) {
+      map.set(item.id, item);
+    }
+  }
+  return Array.from(map.values());
+}
+
 function mergeLangStats(local?: LangStatsState, remote?: LangStatsState): LangStatsState {
   const a = normalizeLangStats(local);
   const b = normalizeLangStats(remote);
+  const customVocabLists = mergeByIdWithTimestamp(a.customVocabLists, b.customVocabLists);
+  const customAudioDrills = mergeByIdWithTimestamp(a.customAudioDrills, b.customAudioDrills);
+  const customWritingPrompts = mergeByIdWithTimestamp(
+    a.customWritingPrompts,
+    b.customWritingPrompts,
+  );
   return {
     conj: {
       fr: mergeRecord(a.conj.fr, b.conj.fr, mergeLangConjStat),
       es: mergeRecord(a.conj.es, b.conj.es, mergeLangConjStat),
     },
+    ...(customVocabLists.length > 0 ? { customVocabLists } : {}),
+    ...(customAudioDrills.length > 0 ? { customAudioDrills } : {}),
+    ...(customWritingPrompts.length > 0 ? { customWritingPrompts } : {}),
   };
 }
 

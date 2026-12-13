@@ -10,10 +10,12 @@ import {
 } from '../../core/voice-capture';
 import type { LanguageCode } from '../../core/types';
 import {
+  buildVocabCoachScenario,
   LANGUAGE_COACH_SCENARIOS,
   runLanguageCoachTurn,
   type LanguageCoachCorrection,
   type LanguageCoachScenario,
+  type LanguageCoachVocabFocus,
 } from '../../engines/ai-workflows';
 import { useApp } from '../state/AppContext';
 
@@ -27,18 +29,43 @@ interface CoachBubble {
   spokenByAudio?: boolean;
 }
 
-export interface AiLanguageCoachProps {
-  activeLang: LanguageCode;
+export interface AiLanguageCoachVocabLaunch extends LanguageCoachVocabFocus {
+  lang: 'en' | 'es';
+  nonce: number;
 }
 
-export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({ activeLang }) => {
+export interface AiLanguageCoachProps {
+  activeLang: LanguageCode;
+  vocabLaunch?: AiLanguageCoachVocabLaunch | null;
+  onClearVocabLaunch?: () => void;
+}
+
+export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({
+  activeLang,
+  vocabLaunch,
+  onClearVocabLaunch,
+}) => {
   const { db, contentIndex, isOffline, mutateLangDb } = useApp();
   const enabled = isAiFeatureEnabled(db.settings.ai, 'languages');
 
-  const scenarios = useMemo(
-    () => LANGUAGE_COACH_SCENARIOS.filter((s) => s.lang === activeLang),
-    [activeLang],
+  const activeVocabFocus =
+    vocabLaunch && vocabLaunch.lang === activeLang ? vocabLaunch : null;
+
+  const vocabScenario = useMemo(
+    () =>
+      activeVocabFocus
+        ? buildVocabCoachScenario(activeVocabFocus.lang, {
+            themeLabel: activeVocabFocus.themeLabel,
+            targetWords: activeVocabFocus.targetWords,
+          })
+        : null,
+    [activeVocabFocus],
   );
+
+  const scenarios = useMemo(() => {
+    const base = LANGUAGE_COACH_SCENARIOS.filter((s) => s.lang === activeLang);
+    return vocabScenario ? [vocabScenario, ...base] : base;
+  }, [activeLang, vocabScenario]);
 
   const [open, setOpen] = useState(false);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(scenarios[0]?.id ?? '');
@@ -59,12 +86,26 @@ export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({ activeLang }) 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const dictationRef = useRef<SpeechDictationController | null>(null);
   const recTimerRef = useRef<number | null>(null);
+  const lastLaunchNonceRef = useRef<number>(0);
 
   const voiceCaps = useMemo(() => getVoiceCaptureCapabilities(), []);
   const langTag = DEFAULT_LANG_TAGS[activeLang] || 'en-GB';
 
   const activeScenario: LanguageCoachScenario | undefined =
     scenarios.find((s) => s.id === selectedScenarioId) ?? scenarios[0];
+
+  // Auto-open and switch to the launched vocabulary theme scenario
+  useEffect(() => {
+    if (
+      activeVocabFocus &&
+      vocabScenario &&
+      activeVocabFocus.nonce !== lastLaunchNonceRef.current
+    ) {
+      lastLaunchNonceRef.current = activeVocabFocus.nonce;
+      setSelectedScenarioId(vocabScenario.id);
+      setOpen(true);
+    }
+  }, [activeVocabFocus, vocabScenario]);
 
   // Reset conversation when language or scenario changes
   useEffect(() => {
@@ -154,6 +195,8 @@ export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({ activeLang }) 
     setLoading(true);
 
     try {
+      const usingVocabScenario =
+        Boolean(activeVocabFocus) && vocabScenario && activeScenario.id === vocabScenario.id;
       const res = await runLanguageCoachTurn({
         db,
         contentIndex,
@@ -164,6 +207,12 @@ export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({ activeLang }) 
         userText: cleanText || undefined,
         userAudio: opts.audio
           ? { mimeType: opts.audio.mimeType, base64Data: opts.audio.base64Data }
+          : undefined,
+        vocabFocus: usingVocabScenario && activeVocabFocus
+          ? {
+              themeLabel: activeVocabFocus.themeLabel,
+              targetWords: activeVocabFocus.targetWords,
+            }
           : undefined,
         config: db.settings.ai,
       });
@@ -388,9 +437,41 @@ export const AiLanguageCoach: React.FC<AiLanguageCoachProps> = ({ activeLang }) 
             </div>
           </div>
 
-          <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] px-3.5 py-2.5 text-xs text-[var(--ink-soft)]">
-            <strong className="text-[var(--ink)]">Mission :</strong> {activeScenario.situation}{' '}
-            <span className="text-[var(--muted)]">({activeScenario.grammarFocus})</span>
+          <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] px-3.5 py-2.5 text-xs text-[var(--ink-soft)] space-y-2">
+            <div>
+              <strong className="text-[var(--ink)]">Mission :</strong> {activeScenario.situation}{' '}
+              <span className="text-[var(--muted)]">({activeScenario.grammarFocus})</span>
+            </div>
+            {activeVocabFocus &&
+              vocabScenario &&
+              activeScenario.id === vocabScenario.id &&
+              activeVocabFocus.targetWords.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border)]">
+                  <span className="text-[11px] font-bold text-[var(--indigo)]">
+                    Mots à placer :
+                  </span>
+                  {activeVocabFocus.targetWords.slice(0, 8).map((w, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setInput((prev) => (prev ? `${prev} ${w}` : w))}
+                      className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 cursor-pointer hover:opacity-90"
+                      title="Cliquer pour insérer dans ta réponse"
+                    >
+                      + {w}
+                    </button>
+                  ))}
+                  {onClearVocabLaunch && (
+                    <button
+                      type="button"
+                      onClick={onClearVocabLaunch}
+                      className="ml-auto text-[11px] font-semibold text-[var(--muted)] bg-transparent border-0 cursor-pointer hover:underline"
+                    >
+                      Retirer ce thème
+                    </button>
+                  )}
+                </div>
+              )}
           </div>
 
           {/* Conversation bubbles */}

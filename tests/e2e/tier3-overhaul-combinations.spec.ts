@@ -164,6 +164,13 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions', () => {
     );
 
     await switchLanguageAtelier(page, 'en', 'vocab');
+    const practiceTrigger = view
+      .locator('button:not([data-testid^="lang-tab-"]), [role="tab"]:not([data-testid^="lang-tab-"])')
+      .filter({ hasText: /2\.\s*s['’]entra[îi]ner|me\s+tester\s+sur\s+cette\s+liste/i })
+      .first();
+    if (await practiceTrigger.isVisible().catch(() => false)) {
+      await practiceTrigger.click();
+    }
     const revealBtn = view
       .locator('button:not([data-testid^="lang-tab-"])')
       .filter({ hasText: VOCAB_REVEAL_BTN_REGEX })

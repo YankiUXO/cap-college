@@ -670,12 +670,12 @@ describe('M1a — Language Banks & 287/287 typicalErrors Preservation', () => {
   const langs = getLanguageBank();
 
   it('verifies all 6 language datasets and exact counts', () => {
-    expect(langs.conjugationFr.verbs.length).toBe(60);
+    expect(langs.conjugationFr.verbs.length).toBe(80);
     expect(langs.conjugationFr.tenses.length).toBe(11);
     expect(langs.conjugationFr.memos.length).toBe(6);
     expect(langs.conjugationFr.valeursDesTemps.length).toBe(44);
 
-    expect(langs.conjugationEs.verbs.length).toBe(68);
+    expect(langs.conjugationEs.verbs.length).toBe(85);
     expect(langs.conjugationEs.tenses.length).toBe(10);
     expect(langs.conjugationEs.memos.length).toBe(8);
 
@@ -706,22 +706,22 @@ describe('M1a — Language Banks & 287/287 typicalErrors Preservation', () => {
 
     expect(langs.vocabSrs.themes.en.length).toBe(14);
     expect(langs.vocabSrs.themes.es.length).toBe(13);
-    expect(langs.vocabSrs.vocab.en.length + langs.vocabSrs.vocab.es.length).toBe(440);
-    expect(langs.vocabSrs.falseFriends.en.length + langs.vocabSrs.falseFriends.es.length).toBe(66);
+    expect(langs.vocabSrs.vocab.en.length + langs.vocabSrs.vocab.es.length).toBe(982);
+    expect(langs.vocabSrs.falseFriends.en.length + langs.vocabSrs.falseFriends.es.length).toBe(106);
     expect(
       langs.vocabSrs.connectors.fr.length +
         langs.vocabSrs.connectors.en.length +
         langs.vocabSrs.connectors.es.length,
     ).toBe(114);
 
-    expect(langs.writingPrompts.prompts.length).toBe(12);
-    expect(langs.writingPrompts.audioDrills.en.length).toBe(6);
-    expect(langs.writingPrompts.audioDrills.es.length).toBe(6);
+    expect(langs.writingPrompts.prompts.length).toBe(27);
+    expect(langs.writingPrompts.audioDrills.en.length).toBe(14);
+    expect(langs.writingPrompts.audioDrills.es.length).toBe(14);
     const totalDrillQs = [
       ...langs.writingPrompts.audioDrills.en,
       ...langs.writingPrompts.audioDrills.es,
     ].reduce((s, d) => s + d.questions.length, 0);
-    expect(totalDrillQs).toBe(36);
+    expect(totalDrillQs).toBe(84);
   });
 
   it('validates runtime conjugation FR/ES schemas strictly against ConjugationFrVerb & ConjugationEsVerb types', () => {
@@ -737,7 +737,7 @@ describe('M1a — Language Banks & 287/287 typicalErrors Preservation', () => {
         }
       }
     }
-    expect(etreCount).toBe(10);
+    expect(etreCount).toBe(13);
 
     const pouvoir = langs.conjugationFr.verbs.find((v) => v.id === 'pouvoir');
     expect(pouvoir).toBeDefined();

@@ -878,6 +878,145 @@
       "fr": "voyager",
       "group": "ar",
       "level": "5e"
+    },
+    {
+      "id": "caminar",
+      "inf": "caminar",
+      "fr": "marcher",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "ayudar",
+      "inf": "ayudar",
+      "fr": "aider",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "cantar",
+      "inf": "cantar",
+      "fr": "chanter",
+      "group": "ar",
+      "level": "6e"
+    },
+    {
+      "id": "nadar",
+      "inf": "nadar",
+      "fr": "nager",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "cocinar",
+      "inf": "cocinar",
+      "fr": "cuisiner",
+      "group": "ar",
+      "level": "5e"
+    },
+    {
+      "id": "ganar",
+      "inf": "ganar",
+      "fr": "gagner",
+      "group": "ar",
+      "level": "4e"
+    },
+    {
+      "id": "correr",
+      "inf": "correr",
+      "fr": "courir",
+      "group": "er",
+      "level": "5e"
+    },
+    {
+      "id": "vender",
+      "inf": "vender",
+      "fr": "vendre",
+      "group": "er",
+      "level": "4e"
+    },
+    {
+      "id": "responder",
+      "inf": "responder",
+      "fr": "répondre",
+      "group": "er",
+      "level": "4e"
+    },
+    {
+      "id": "compartir",
+      "inf": "compartir",
+      "fr": "partager",
+      "group": "ir",
+      "level": "4e"
+    },
+    {
+      "id": "subir",
+      "inf": "subir",
+      "fr": "monter",
+      "group": "ir",
+      "level": "4e"
+    },
+    {
+      "id": "decidir",
+      "inf": "decidir",
+      "fr": "décider",
+      "group": "ir",
+      "level": "4e"
+    },
+    {
+      "id": "recibir",
+      "inf": "recibir",
+      "fr": "recevoir",
+      "group": "ir",
+      "level": "4e"
+    },
+    {
+      "id": "despertarse",
+      "inf": "despertarse",
+      "fr": "se réveiller",
+      "group": "ar",
+      "level": "4e",
+      "reflexive": true,
+      "stemChange": "e>ie",
+      "impAf": [
+        "despiértate",
+        "despiértese",
+        "despertémonos",
+        "despertaos",
+        "despiértense"
+      ]
+    },
+    {
+      "id": "divertirse",
+      "inf": "divertirse",
+      "fr": "s’amuser",
+      "group": "ir",
+      "level": "4e",
+      "reflexive": true,
+      "stemChange": "e>ie",
+      "impAf": [
+        "diviértete",
+        "diviértase",
+        "divirtámonos",
+        "divertíos",
+        "diviértanse"
+      ]
+    },
+    {
+      "id": "mostrar",
+      "inf": "mostrar",
+      "fr": "montrer",
+      "group": "ar",
+      "level": "4e",
+      "stemChange": "o>ue"
+    },
+    {
+      "id": "perder",
+      "inf": "perder",
+      "fr": "perdre",
+      "group": "er",
+      "level": "4e",
+      "stemChange": "e>ie"
     }
   ],
   "memos": [

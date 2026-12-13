@@ -773,8 +773,8 @@ test.describe('Tier 1 — Upgrade Vague 1: QA Fixes, Sync P0 & UX Quick Wins (F0
     // Also prove non-vacuity of Vocab sub-tab role="tab" selectors in EN before testing FR
     const enLanguesView = await switchUpgradeLanguageAtelier(page, 'en', 'vocab');
     await expect(
-      enLanguesView.getByRole('tab', { name: /vocabulaire\s+srs/i }),
-      'Expected "Vocabulaire SRS" sub-tab (role="tab") visible for EN Vocab',
+      enLanguesView.getByRole('tab', { name: /vocabulaire\s+par\s+th[èe]me/i }),
+      'Expected "Vocabulaire par thème" sub-tab (role="tab") visible for EN Vocab',
     ).toBeVisible();
     await expect(
       enLanguesView.getByRole('tab', { name: /faux-?amis/i }),
@@ -788,9 +788,12 @@ test.describe('Tier 1 — Upgrade Vague 1: QA Fixes, Sync P0 & UX Quick Wins (F0
     // French: 4 tabs (grammar, conjugation, vocab, writing); verbs & audio hidden
     const languesView = await switchUpgradeLanguageAtelier(page, 'fr', 'vocab');
 
-    // FR Vocab must hide dead-end sub-tabs ("Vocabulaire SRS", "Faux-amis")
+    // FR Vocab must hide dead-end sub-tabs ("Vocabulaire par thème", "Mes listes perso", "Faux-amis")
     await expect(
-      languesView.getByRole('tab', { name: /vocabulaire\s+srs/i }),
+      languesView.getByRole('tab', { name: /vocabulaire\s+par\s+th[èe]me/i }),
+    ).toBeHidden();
+    await expect(
+      languesView.getByRole('tab', { name: /mes\s+listes\s+perso/i }),
     ).toBeHidden();
     await expect(
       languesView.getByRole('tab', { name: /faux-?amis/i }),

@@ -1,8 +1,11 @@
 import type {
+  AudioDrill,
   CalibrationRecord,
   ControleBlancResult,
+  CustomVocabList,
   ExamPlan,
   FsrsCardState,
+  GradeLevel,
   LangConjStat,
   LangGrammarStat,
   LangSRSState,
@@ -16,6 +19,8 @@ import type {
   UserClassPack,
   UserProfile,
   UserSettings,
+  VocabItem,
+  WritingPromptItem,
 } from '../core/types';
 import { createDefaultAiConfig } from '../core/ai-connector';
 
@@ -330,14 +335,191 @@ export function normalizeLangSRS(raw: unknown): LangSRSState {
   };
 }
 
+function normalizeGradeLevel(raw: unknown): GradeLevel {
+  return raw === '6e' || raw === '5e' || raw === '4e' || raw === '3e' ? raw : '4e';
+}
+
+function normalizeCustomVocabItem(raw: unknown, fallbackTheme: string): VocabItem | null {
+  if (!isPlainRecord(raw)) return null;
+  const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+  const fr = typeof raw['fr'] === 'string' ? raw['fr'].trim() : '';
+  const target = typeof raw['target'] === 'string' ? raw['target'].trim() : '';
+  if (!id || FORBIDDEN_KEYS.has(id) || !fr || !target) return null;
+  return {
+    id,
+    fr,
+    target,
+    example: typeof raw['example'] === 'string' ? raw['example'].trim() : '',
+    theme: typeof raw['theme'] === 'string' && raw['theme'].trim() ? raw['theme'].trim() : fallbackTheme,
+    level: normalizeGradeLevel(raw['level']),
+    pos: typeof raw['pos'] === 'string' && raw['pos'].trim() ? raw['pos'].trim() : 'expression',
+  };
+}
+
+function normalizeCustomVocabLists(raw: unknown): CustomVocabList[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, CustomVocabList>();
+  for (const entry of raw) {
+    if (!isPlainRecord(entry)) continue;
+    const id = typeof entry['id'] === 'string' ? entry['id'].trim() : '';
+    const lang = entry['lang'] === 'es' ? 'es' : entry['lang'] === 'en' ? 'en' : null;
+    const title = typeof entry['title'] === 'string' ? entry['title'].trim() : '';
+    if (!id || FORBIDDEN_KEYS.has(id) || !lang || !title) continue;
+    const rawItems = Array.isArray(entry['items']) ? entry['items'] : [];
+    const themeSlug = `custom:${id}`;
+    const items = rawItems
+      .map((it) => normalizeCustomVocabItem(it, themeSlug))
+      .filter((it): it is VocabItem => it !== null);
+    if (items.length === 0) continue;
+    const candidate: CustomVocabList = {
+      id,
+      lang,
+      title,
+      source: entry['source'] === 'ai' ? 'ai' : 'manual',
+      items,
+      createdAt: normalizeNonNegInt(entry['createdAt']),
+      updatedAt: normalizeNonNegInt(entry['updatedAt']),
+    };
+    const prev = byId.get(id);
+    if (!prev || candidate.updatedAt >= prev.updatedAt) {
+      byId.set(id, candidate);
+    }
+  }
+  return Array.from(byId.values());
+}
+
+function normalizeCustomAudioDrills(raw: unknown): AudioDrill[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, AudioDrill>();
+  for (const entry of raw) {
+    if (!isPlainRecord(entry)) continue;
+    const id = typeof entry['id'] === 'string' ? entry['id'].trim() : '';
+    const lang = entry['lang'] === 'es' ? 'es' : entry['lang'] === 'en' ? 'en' : null;
+    const title = typeof entry['title'] === 'string' ? entry['title'].trim() : '';
+    const transcript = typeof entry['transcript'] === 'string' ? entry['transcript'].trim() : '';
+    if (!id || FORBIDDEN_KEYS.has(id) || !lang || !title || !transcript) continue;
+    const rawQs = Array.isArray(entry['questions']) ? entry['questions'] : [];
+    const questions = rawQs
+      .filter(isPlainRecord)
+      .map((q) => {
+        const o = Array.isArray(q['o']) ? q['o'].map((s) => String(s ?? '').trim()).filter(Boolean) : [];
+        const aRaw = Number(q['a']);
+        const a = Number.isInteger(aRaw) && aRaw >= 0 && aRaw < o.length ? aRaw : 0;
+        return {
+          q: typeof q['q'] === 'string' ? q['q'].trim() : '',
+          o,
+          a,
+          x: typeof q['x'] === 'string' ? q['x'].trim() : '',
+        };
+      })
+      .filter((q) => q.q.length > 0 && q.o.length >= 2);
+    if (questions.length === 0) continue;
+    byId.set(id, {
+      id,
+      lang,
+      level: normalizeGradeLevel(entry['level']),
+      title,
+      transcript,
+      ipaHint: typeof entry['ipaHint'] === 'string' ? entry['ipaHint'].trim() : '',
+      questions,
+    });
+  }
+  return Array.from(byId.values());
+}
+
+function normalizeCustomWritingPrompts(raw: unknown): WritingPromptItem[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, WritingPromptItem>();
+  for (const entry of raw) {
+    if (!isPlainRecord(entry)) continue;
+    const id = typeof entry['id'] === 'string' ? entry['id'].trim() : '';
+    const lang =
+      entry['lang'] === 'fr' || entry['lang'] === 'en' || entry['lang'] === 'es'
+        ? entry['lang']
+        : null;
+    const title = typeof entry['title'] === 'string' ? entry['title'].trim() : '';
+    const prompt = typeof entry['prompt'] === 'string' ? entry['prompt'].trim() : '';
+    const model = typeof entry['model'] === 'string' ? entry['model'].trim() : '';
+    if (!id || FORBIDDEN_KEYS.has(id) || !lang || !title || !prompt) continue;
+    const src = isPlainRecord(entry['source']) ? entry['source'] : {};
+    const rawQs = Array.isArray(entry['comprehensionQs']) ? entry['comprehensionQs'] : [];
+    const comprehensionQs = rawQs
+      .filter(isPlainRecord)
+      .map((q) => {
+        const o = Array.isArray(q['o']) ? q['o'].map((s) => String(s ?? '').trim()).filter(Boolean) : [];
+        const aRaw = Number(q['a']);
+        const a = Number.isInteger(aRaw) && aRaw >= 0 && aRaw < o.length ? aRaw : 0;
+        return {
+          q: typeof q['q'] === 'string' ? q['q'].trim() : '',
+          o,
+          a,
+          x: typeof q['x'] === 'string' ? q['x'].trim() : '',
+        };
+      })
+      .filter((q) => q.q.length > 0 && q.o.length >= 2);
+    const rawRubric = Array.isArray(entry['rubric']) ? entry['rubric'] : [];
+    const rubric = rawRubric
+      .filter(isPlainRecord)
+      .map((r) => ({
+        label: typeof r['label'] === 'string' ? r['label'].trim() : 'Critère',
+        max: Math.max(1, Math.min(10, normalizeNonNegInt(r['max']) || 4)),
+        detail: typeof r['detail'] === 'string' ? r['detail'].trim() : '',
+      }));
+    byId.set(id, {
+      id,
+      lang,
+      level: normalizeGradeLevel(entry['level']),
+      title,
+      source: {
+        author: typeof src['author'] === 'string' ? src['author'].trim() : 'Sujet IA sur mesure',
+        title: typeof src['title'] === 'string' ? src['title'].trim() : title,
+        reference: typeof src['reference'] === 'string' ? src['reference'].trim() : 'Atelier Langues',
+        lines: Array.isArray(src['lines'])
+          ? src['lines'].map((l) => String(l ?? '').trim()).filter(Boolean)
+          : [],
+      },
+      comprehensionQs,
+      prompt,
+      minWords: Math.max(30, normalizeNonNegInt(entry['minWords']) || 80),
+      maxWords: Math.max(60, normalizeNonNegInt(entry['maxWords']) || 140),
+      suggestedConnectorFns: Array.isArray(entry['suggestedConnectorFns'])
+        ? entry['suggestedConnectorFns'].map((s) => String(s ?? '').trim()).filter(Boolean)
+        : ['intro', 'add', 'oppose', 'conclude'],
+      model,
+      analysis: Array.isArray(entry['analysis'])
+        ? entry['analysis'].map((s) => String(s ?? '').trim()).filter(Boolean)
+        : [],
+      errors: Array.isArray(entry['errors'])
+        ? entry['errors'].map((s) => String(s ?? '').trim()).filter(Boolean)
+        : [],
+      rubric:
+        rubric.length > 0
+          ? rubric
+          : [
+              { label: 'Respect de la consigne', max: 5, detail: '' },
+              { label: 'Grammaire & temps', max: 5, detail: '' },
+              { label: 'Vocabulaire', max: 5, detail: '' },
+              { label: 'Cohérence & connecteurs', max: 5, detail: '' },
+            ],
+    });
+  }
+  return Array.from(byId.values());
+}
+
 export function normalizeLangStats(raw: unknown): LangStatsState {
   if (!isPlainRecord(raw)) return createEmptyLangStats();
   const rawConj = isPlainRecord(raw['conj']) ? raw['conj'] : undefined;
+  const customVocabLists = normalizeCustomVocabLists(raw['customVocabLists']);
+  const customAudioDrills = normalizeCustomAudioDrills(raw['customAudioDrills']);
+  const customWritingPrompts = normalizeCustomWritingPrompts(raw['customWritingPrompts']);
   return {
     conj: {
       fr: normalizeRecord(rawConj?.['fr'], normalizeLangConjStat),
       es: normalizeRecord(rawConj?.['es'], normalizeLangConjStat),
     },
+    ...(customVocabLists.length > 0 ? { customVocabLists } : {}),
+    ...(customAudioDrills.length > 0 ? { customAudioDrills } : {}),
+    ...(customWritingPrompts.length > 0 ? { customWritingPrompts } : {}),
   };
 }
 

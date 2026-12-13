@@ -2211,6 +2211,2553 @@
         "theme": "future_jobs",
         "level": "3e",
         "pos": "verbe"
+      },
+      {
+        "id": "en_231",
+        "fr": "un bulletin scolaire",
+        "target": "a school report",
+        "example": "My parents were proud when they read my school report.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_232",
+        "fr": "une note (scolaire)",
+        "target": "a grade/a mark",
+        "example": "She got an excellent grade in her history test.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_233",
+        "fr": "réviser",
+        "target": "to revise",
+        "example": "I always revise my English lessons before an exam.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_234",
+        "fr": "une retenue / colle",
+        "target": "a detention",
+        "example": "He got a detention because he was late three times.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_235",
+        "fr": "un casier",
+        "target": "a locker",
+        "example": "Put your heavy books inside your locker at lunchtime.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_236",
+        "fr": "un directeur / proviseur",
+        "target": "a headteacher/a principal",
+        "example": "The headteacher gave a speech during the morning assembly.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_237",
+        "fr": "une assemblée (au collège)",
+        "target": "an assembly",
+        "example": "British pupils gather for assembly every Monday morning.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_238",
+        "fr": "un uniforme scolaire",
+        "target": "a school uniform",
+        "example": "In the UK, most teenagers wear a school uniform.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_239",
+        "fr": "se concentrer",
+        "target": "to focus/to concentrate",
+        "example": "Turn off your phone so you can focus on your homework.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_240",
+        "fr": "progresser / améliorer",
+        "target": "to improve",
+        "example": "Reading books in English helps you improve your vocabulary.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_241",
+        "fr": "une erreur / faute",
+        "target": "a mistake",
+        "example": "Do not be afraid of making a mistake when you speak.",
+        "theme": "school",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_242",
+        "fr": "une bibliothèque / un CDI",
+        "target": "a library",
+        "example": "We borrowed two adventure novels from the school library.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_243",
+        "fr": "un camarade de classe",
+        "target": "a classmate",
+        "example": "My classmate lent me his ruler during the maths lesson.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_244",
+        "fr": "un trimestre",
+        "target": "a term",
+        "example": "We have three terms in a British school year.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_245",
+        "fr": "apprendre par cœur",
+        "target": "to learn by heart",
+        "example": "We must learn twenty irregular verbs by heart this week.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_246",
+        "fr": "un manuel scolaire",
+        "target": "a textbook",
+        "example": "Open your textbook at page forty-two, please.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_247",
+        "fr": "rendre (un devoir)",
+        "target": "to hand in",
+        "example": "Remember to hand in your essay before Friday afternoon.",
+        "theme": "school",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_248",
+        "fr": "un cartable / sac à dos",
+        "target": "a schoolbag/a backpack",
+        "example": "My schoolbag is very heavy on Tuesdays.",
+        "theme": "school",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_249",
+        "fr": "une trousse",
+        "target": "a pencil case",
+        "example": "I forgot my pencil case on my desk at home.",
+        "theme": "school",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_250",
+        "fr": "un internat / pensionnat",
+        "target": "a boarding school",
+        "example": "In the novel, the young hero goes to a boarding school.",
+        "theme": "school",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_251",
+        "fr": "obligatoire",
+        "target": "compulsory/mandatory",
+        "example": "Maths and English are compulsory subjects at school.",
+        "theme": "school",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_252",
+        "fr": "une bourse d’études",
+        "target": "a scholarship",
+        "example": "She won a scholarship to study at a famous university.",
+        "theme": "school",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_253",
+        "fr": "prendre le bus",
+        "target": "to catch the bus",
+        "example": "I run every morning to catch the bus at seven forty-five.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_254",
+        "fr": "faire la grasse matinée",
+        "target": "to lie in/to sleep in",
+        "example": "On Sundays, I love to lie in until ten o’clock.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_255",
+        "fr": "s’endormir",
+        "target": "to fall asleep",
+        "example": "He was so tired that he fell asleep immediately.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_256",
+        "fr": "se dépêcher",
+        "target": "to hurry up",
+        "example": "Hurry up or we will miss the start of the lesson!",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_257",
+        "fr": "de nos jours",
+        "target": "nowadays",
+        "example": "Nowadays, many teenagers check their phones right after waking up.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "en_258",
+        "fr": "à peine",
+        "target": "hardly ever",
+        "example": "I hardly ever watch television on weekday evenings.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "en_259",
+        "fr": "faire une pause",
+        "target": "to take a break",
+        "example": "After forty minutes of homework, I take a break.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_260",
+        "fr": "préparer son sac",
+        "target": "to pack one’s bag",
+        "example": "I always pack my bag the night before school.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_261",
+        "fr": "se détendre",
+        "target": "to relax/to unwind",
+        "example": "Listening to music helps me relax after a busy day.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_262",
+        "fr": "un réveil (objet)",
+        "target": "an alarm clock",
+        "example": "My alarm clock rings at six thirty every morning.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_263",
+        "fr": "être à l’heure",
+        "target": "to be on time",
+        "example": "She is always on time for football practice.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "en_264",
+        "fr": "rester éveillé tard",
+        "target": "to stay up late",
+        "example": "We are allowed to stay up late on Saturday nights.",
+        "theme": "daily_routine",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_265",
+        "fr": "déjeuner (midi)",
+        "target": "to have lunch",
+        "example": "We have lunch in the school canteen at twelve thirty.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_266",
+        "fr": "dîner (soir)",
+        "target": "to have dinner",
+        "example": "My whole family has dinner together at eight o’clock.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_267",
+        "fr": "rentrer à la maison",
+        "target": "to get home/to go home",
+        "example": "I usually get home from school around five pm.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_268",
+        "fr": "faire ses devoirs",
+        "target": "to do one’s homework",
+        "example": "He does his homework right after his afternoon snack.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_269",
+        "fr": "promener le chien",
+        "target": "to walk the dog",
+        "example": "Every evening, it is my turn to walk the dog.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_270",
+        "fr": "souvent",
+        "target": "often",
+        "example": "We often play board games after dinner on Fridays.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "en_271",
+        "fr": "deux fois par semaine",
+        "target": "twice a week",
+        "example": "She goes to judo training twice a week.",
+        "theme": "daily_routine",
+        "level": "5e",
+        "pos": "expression"
+      },
+      {
+        "id": "en_272",
+        "fr": "se laver le visage",
+        "target": "to wash one’s face",
+        "example": "First I get up, then I wash my face with cold water.",
+        "theme": "daily_routine",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_273",
+        "fr": "faire la navette / le trajet",
+        "target": "to commute",
+        "example": "My father commutes to the city centre by train every day.",
+        "theme": "daily_routine",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_274",
+        "fr": "un emploi du temps chargé",
+        "target": "a busy schedule",
+        "example": "Teenagers often have a busy schedule between school and sports.",
+        "theme": "daily_routine",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_275",
+        "fr": "fiable / digne de confiance",
+        "target": "trustworthy",
+        "example": "You can tell her your secret, she is really trustworthy.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_276",
+        "fr": "têtu(e)",
+        "target": "stubborn",
+        "example": "My little brother is too stubborn to admit when he is wrong.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_277",
+        "fr": "égoïste",
+        "target": "selfish",
+        "example": "It is selfish not to share the notes with your classmates.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_278",
+        "fr": "courageux / brave",
+        "target": "brave/courageous",
+        "example": "It was very brave of him to speak in front of the whole school.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_279",
+        "fr": "extraverti(e) / sociable",
+        "target": "outgoing",
+        "example": "She is very outgoing and makes new friends easily.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_280",
+        "fr": "maladroit(e)",
+        "target": "clumsy",
+        "example": "I am so clumsy that I dropped my tray in the canteen.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_281",
+        "fr": "bien s’entendre avec",
+        "target": "to get on well with",
+        "example": "I get on well with my older sister even when we disagree.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_282",
+        "fr": "se disputer avec",
+        "target": "to argue with",
+        "example": "They rarely argue with each other about video games.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_283",
+        "fr": "élever (un enfant)",
+        "target": "to bring up/to raise",
+        "example": "My grandparents helped bring up my cousins in Lyon.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_284",
+        "fr": "bienveillant(e) / attentionné(e)",
+        "target": "caring",
+        "example": "She is a caring friend who always listens when you feel sad.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_285",
+        "fr": "sûr(e) de soi",
+        "target": "confident",
+        "example": "Practising your presentation makes you feel more confident.",
+        "theme": "family_personality",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_286",
+        "fr": "un enfant unique",
+        "target": "an only child",
+        "example": "Lucas is an only child, so he has no brothers or sisters.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_287",
+        "fr": "des jumeaux / jumelles",
+        "target": "twins",
+        "example": "The twins look identical, but they have different hobbies.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_288",
+        "fr": "généreux / généreuse",
+        "target": "generous",
+        "example": "My uncle is very generous and always brings gifts.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_289",
+        "fr": "poli(e)",
+        "target": "polite",
+        "example": "In Britain, being polite and saying please is very important.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_290",
+        "fr": "impoli(e) / grossier",
+        "target": "rude",
+        "example": "Interrupting someone while they are talking is rude.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_291",
+        "fr": "intelligent(e) / malin",
+        "target": "clever/smart",
+        "example": "She is clever enough to solve the puzzle in two minutes.",
+        "theme": "family_personality",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_292",
+        "fr": "une tante",
+        "target": "an aunt",
+        "example": "My aunt lives in a small village near Oxford.",
+        "theme": "family_personality",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_293",
+        "fr": "ouvert(e) d’esprit",
+        "target": "open-minded",
+        "example": "Travelling abroad makes people more open-minded.",
+        "theme": "family_personality",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_294",
+        "fr": "un proche / membre de la famille",
+        "target": "a relative",
+        "example": "All our relatives gathered for my grandmother’s birthday.",
+        "theme": "family_personality",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_295",
+        "fr": "un trottoir",
+        "target": "a pavement/a sidewalk",
+        "example": "Pedestrians must stay on the pavement along the busy road.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_296",
+        "fr": "un passage piéton",
+        "target": "a zebra crossing",
+        "example": "Always use the zebra crossing to cross the avenue safely.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_297",
+        "fr": "un feu tricolore",
+        "target": "traffic lights",
+        "example": "Turn right just after the second traffic lights.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_298",
+        "fr": "un embouteillage",
+        "target": "a traffic jam",
+        "example": "Our coach was stuck in a huge traffic jam near London.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_299",
+        "fr": "le métro (Londres)",
+        "target": "the underground/the tube",
+        "example": "Taking the underground is the fastest way to cross London.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_300",
+        "fr": "une carte d’embarquement",
+        "target": "a boarding pass",
+        "example": "Keep your passport and your boarding pass ready at the gate.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_301",
+        "fr": "décoller (avion)",
+        "target": "to take off",
+        "example": "The plane is scheduled to take off at nine fifteen.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_302",
+        "fr": "atterrir",
+        "target": "to land",
+        "example": "We will land in Dublin after a one-hour flight.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_303",
+        "fr": "un quai (de gare)",
+        "target": "a platform",
+        "example": "The train to Edinburgh leaves from platform six.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_304",
+        "fr": "un billet aller-retour",
+        "target": "a return ticket",
+        "example": "I would like a return ticket to Brighton, please.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_305",
+        "fr": "un retard",
+        "target": "a delay",
+        "example": "There was a thirty-minute delay because of the heavy fog.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_306",
+        "fr": "se perdre",
+        "target": "to get lost",
+        "example": "Take a map of the city so you do not get lost.",
+        "theme": "town_travel",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_307",
+        "fr": "un rond-point",
+        "target": "a roundabout",
+        "example": "Take the third exit at the roundabout.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_308",
+        "fr": "un carrefour",
+        "target": "a crossroads",
+        "example": "The bakery is right on the corner of the crossroads.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_309",
+        "fr": "entre",
+        "target": "between",
+        "example": "The post office is between the bank and the cinema.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "préposition"
+      },
+      {
+        "id": "en_310",
+        "fr": "tourner à droite",
+        "target": "to turn right",
+        "example": "Walk past the park and turn right into King Street.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_311",
+        "fr": "un gratte-ciel",
+        "target": "a skyscraper",
+        "example": "New York is famous for its impressive skyscrapers.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_312",
+        "fr": "une banlieue",
+        "target": "a suburb",
+        "example": "They moved to a quiet suburb outside Manchester.",
+        "theme": "town_travel",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_313",
+        "fr": "un arrêt de bus",
+        "target": "a bus stop",
+        "example": "Wait for me at the bus stop near the stadium.",
+        "theme": "town_travel",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_314",
+        "fr": "les douanes",
+        "target": "customs",
+        "example": "Travellers had to show their bags when passing through customs.",
+        "theme": "town_travel",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_315",
+        "fr": "un piéton",
+        "target": "a pedestrian",
+        "example": "This historic street is reserved for pedestrians only.",
+        "theme": "town_travel",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_316",
+        "fr": "faire du tourisme",
+        "target": "to go sightseeing",
+        "example": "We spent the whole afternoon going sightseeing in York.",
+        "theme": "town_travel",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_317",
+        "fr": "déçu(e)",
+        "target": "disappointed",
+        "example": "He was disappointed when the school trip was cancelled.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_318",
+        "fr": "fier / fière",
+        "target": "proud",
+        "example": "You should be proud of your progress this term.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_319",
+        "fr": "soulagé(e)",
+        "target": "relieved",
+        "example": "I felt so relieved when I saw my good mark.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_320",
+        "fr": "gêné(e) / embarrassé(e)",
+        "target": "embarrassed",
+        "example": "She felt embarrassed after forgetting her lines on stage.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_321",
+        "fr": "épuisé(e)",
+        "target": "exhausted",
+        "example": "After the ten-kilometre hike, everyone was exhausted.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_322",
+        "fr": "anxieux / stressé(e)",
+        "target": "anxious/stressed",
+        "example": "Deep breathing helps when you feel anxious before a test.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_323",
+        "fr": "reconnaissant(e)",
+        "target": "grateful",
+        "example": "I am really grateful for all the help you gave me.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_324",
+        "fr": "un mal de gorge",
+        "target": "a sore throat",
+        "example": "Drink some warm tea with honey for your sore throat.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_325",
+        "fr": "un rhume",
+        "target": "a cold",
+        "example": "Put on your scarf or you will catch a cold.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_326",
+        "fr": "la grippe",
+        "target": "the flu",
+        "example": "Several students stayed at home with the flu in January.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_327",
+        "fr": "se blesser",
+        "target": "to injure oneself/to get injured",
+        "example": "He got injured while playing rugby last Saturday.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_328",
+        "fr": "se remettre / guérir",
+        "target": "to recover",
+        "example": "It took her a full week to recover from her ankle sprain.",
+        "theme": "feelings_health",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_329",
+        "fr": "excité(e) / enthousiaste",
+        "target": "excited",
+        "example": "We are so excited about our class trip to London!",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_330",
+        "fr": "surpris(e) / étonné(e)",
+        "target": "surprised",
+        "example": "I was surprised to meet my neighbour in Spain.",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_331",
+        "fr": "un mal de ventre",
+        "target": "a stomachache",
+        "example": "He ate too many sweets and got a bad stomachache.",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_332",
+        "fr": "de la fièvre",
+        "target": "a fever/a temperature",
+        "example": "The nurse checked his forehead because he had a fever.",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_333",
+        "fr": "tousser",
+        "target": "to cough",
+        "example": "Cover your mouth with your elbow when you cough.",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_334",
+        "fr": "un médicament",
+        "target": "medicine",
+        "example": "Take this medicine twice a day after meals.",
+        "theme": "feelings_health",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_335",
+        "fr": "le bien-être",
+        "target": "well-being",
+        "example": "Regular exercise is essential for physical and mental well-being.",
+        "theme": "feelings_health",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_336",
+        "fr": "submergé(e) / dépassé(e)",
+        "target": "overwhelmed",
+        "example": "Ask for help if you ever feel overwhelmed by schoolwork.",
+        "theme": "feelings_health",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_337",
+        "fr": "rejoindre un club",
+        "target": "to join a club",
+        "example": "She decided to join a drama club at the start of the year.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_338",
+        "fr": "participer à une compétition",
+        "target": "to compete",
+        "example": "Our school team will compete in the regional championship.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_339",
+        "fr": "un jeu de société",
+        "target": "a board game",
+        "example": "We played a strategy board game all Sunday afternoon.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_340",
+        "fr": "faire de la randonnée",
+        "target": "to go hiking",
+        "example": "They love to go hiking in the Scottish Highlands.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_341",
+        "fr": "faire de l’escalade",
+        "target": "to go climbing",
+        "example": "Have you ever tried to go climbing indoors?",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_342",
+        "fr": "être fou de / adorer",
+        "target": "to be keen on/to be crazy about",
+        "example": "He is really keen on photography and edits his own pictures.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "en_343",
+        "fr": "ne pas supporter",
+        "target": "cannot stand",
+        "example": "I cannot stand waiting in long queues at amusement parks.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "en_344",
+        "fr": "un entraîneur",
+        "target": "a coach",
+        "example": "Our basketball coach always encourages the whole team.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_345",
+        "fr": "une équipe",
+        "target": "a team",
+        "example": "Playing in a team teaches you cooperation and respect.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_346",
+        "fr": "marquer un but / point",
+        "target": "to score a goal",
+        "example": "She managed to score a goal in the last minute of the match.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_347",
+        "fr": "des écouteurs / un casque",
+        "target": "headphones",
+        "example": "He wears headphones to listen to podcasts on the bus.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_348",
+        "fr": "se mettre à (un loisir)",
+        "target": "to take up",
+        "example": "I want to take up coding during the summer holidays.",
+        "theme": "hobbies_free_time",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_349",
+        "fr": "faire de la pâtisserie",
+        "target": "to bake",
+        "example": "My brother loves to bake chocolate cookies at weekends.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_350",
+        "fr": "faire du cheval / de l’équitation",
+        "target": "to go horse riding",
+        "example": "Emma goes horse riding every Wednesday afternoon.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_351",
+        "fr": "collectionner",
+        "target": "to collect",
+        "example": "When he was younger, he used to collect football cards.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_352",
+        "fr": "un concert",
+        "target": "a gig/a concert",
+        "example": "We went to an amazing rock concert in the park.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_353",
+        "fr": "s’amuser",
+        "target": "to have fun/to enjoy oneself",
+        "example": "We had so much fun at the bowling alley.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_354",
+        "fr": "un sport d’équipe",
+        "target": "a team sport",
+        "example": "Handball is a fast and exciting team sport.",
+        "theme": "hobbies_free_time",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_355",
+        "fr": "peindre",
+        "target": "to paint",
+        "example": "She likes to paint landscapes with watercolours.",
+        "theme": "hobbies_free_time",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_356",
+        "fr": "danser",
+        "target": "to dance",
+        "example": "They dance hip-hop together twice a week.",
+        "theme": "hobbies_free_time",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_357",
+        "fr": "une activité extrascolaire",
+        "target": "an extracurricular activity",
+        "example": "Debate club is a popular extracurricular activity in British schools.",
+        "theme": "hobbies_free_time",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_358",
+        "fr": "un tournoi",
+        "target": "a tournament",
+        "example": "Sixteen schools entered the annual chess tournament.",
+        "theme": "hobbies_free_time",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_359",
+        "fr": "un paysage",
+        "target": "a landscape/scenery",
+        "example": "The landscape in Ireland was green and breathtaking.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_360",
+        "fr": "inoubliable",
+        "target": "unforgettable",
+        "example": "Our school exchange in Scotland was an unforgettable experience.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_361",
+        "fr": "à couper le souffle",
+        "target": "breathtaking",
+        "example": "We saw a breathtaking view from the top of the cliff.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_362",
+        "fr": "une auberge de jeunesse",
+        "target": "a youth hostel",
+        "example": "The class stayed in a friendly youth hostel near the station.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_363",
+        "fr": "une famille d’accueil",
+        "target": "a host family",
+        "example": "Staying with a host family helps you speak English every day.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_364",
+        "fr": "découvrir / explorer",
+        "target": "to explore",
+        "example": "We spent three days exploring the old streets of Edinburgh.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_365",
+        "fr": "bronzer",
+        "target": "to sunbathe",
+        "example": "My parents like to sunbathe while I swim in the sea.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_366",
+        "fr": "un coup de soleil",
+        "target": "a sunburn",
+        "example": "Wear sun cream so you do not get a sunburn.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_367",
+        "fr": "des bagages",
+        "target": "luggage",
+        "example": "Remember to put a name tag on your luggage before flying.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_368",
+        "fr": "se souvenir de",
+        "target": "to remember",
+        "example": "I still remember the day we saw whales near the coast.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_369",
+        "fr": "un séjour linguistique",
+        "target": "a language stay",
+        "example": "Next spring, our class is going on a language stay in Kent.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_370",
+        "fr": "bondé(e) / plein de monde",
+        "target": "crowded",
+        "example": "The seaside town was very crowded in August.",
+        "theme": "holidays_memories",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_371",
+        "fr": "une carte postale",
+        "target": "a postcard",
+        "example": "I sent a postcard from Cornwall to my grandparents.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_372",
+        "fr": "une tente",
+        "target": "a tent",
+        "example": "It took us twenty minutes to put up our tent.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_373",
+        "fr": "un sac de couchage",
+        "target": "a sleeping bag",
+        "example": "Do not forget your warm sleeping bag for the camping trip.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_374",
+        "fr": "un château",
+        "target": "a castle",
+        "example": "We visited a medieval castle built on a high hill.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_375",
+        "fr": "la côte / le littoral",
+        "target": "the coast",
+        "example": "We cycled along the Atlantic coast for three hours.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_376",
+        "fr": "la météo / le temps",
+        "target": "the weather",
+        "example": "The weather was sunny all week except on Thursday.",
+        "theme": "holidays_memories",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_377",
+        "fr": "le sable",
+        "target": "the sand",
+        "example": "The children built a huge castle in the sand.",
+        "theme": "holidays_memories",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_378",
+        "fr": "des lunettes de soleil",
+        "target": "sunglasses",
+        "example": "Put on your sunglasses because the sun is very bright.",
+        "theme": "holidays_memories",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_379",
+        "fr": "le décalage horaire",
+        "target": "jet lag",
+        "example": "After flying to New York, I suffered from jet lag for two days.",
+        "theme": "holidays_memories",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_380",
+        "fr": "le tourisme de masse",
+        "target": "mass tourism",
+        "example": "Some historic cities try to limit the impact of mass tourism.",
+        "theme": "holidays_memories",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_381",
+        "fr": "les gaz à effet de serre",
+        "target": "greenhouse gases",
+        "example": "Cars and factories release greenhouse gases into the atmosphere.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_382",
+        "fr": "les combustibles fossiles",
+        "target": "fossil fuels",
+        "example": "Coal and oil are fossil fuels that pollute the air.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_383",
+        "fr": "la déforestation",
+        "target": "deforestation",
+        "example": "Deforestation destroys the natural habitat of thousands of animals.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_384",
+        "fr": "trier ses déchets",
+        "target": "to sort waste",
+        "example": "At school, we sort waste into three different bins.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_385",
+        "fr": "éteindre (la lumière)",
+        "target": "to switch off/to turn off",
+        "example": "Always switch off the lights when you leave a room.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_386",
+        "fr": "une éolienne",
+        "target": "a wind turbine",
+        "example": "Scotland produces a lot of electricity using wind turbines.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_387",
+        "fr": "un panneau solaire",
+        "target": "a solar panel",
+        "example": "Our town installed solar panels on the roof of the gym.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_388",
+        "fr": "écologique / respectueux de l’environnement",
+        "target": "eco-friendly",
+        "example": "Using a reusable water bottle is an eco-friendly habit.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_389",
+        "fr": "l’empreinte carbone",
+        "target": "carbon footprint",
+        "example": "Taking the train instead of flying lowers your carbon footprint.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_390",
+        "fr": "sensibiliser",
+        "target": "to raise awareness",
+        "example": "Our posters aim to raise awareness about ocean plastic.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_391",
+        "fr": "la faune sauvage",
+        "target": "wildlife",
+        "example": "National parks help protect local wildlife.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_392",
+        "fr": "réutiliser",
+        "target": "to reuse",
+        "example": "We should reuse cloth bags whenever we go shopping.",
+        "theme": "environment",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_393",
+        "fr": "une poubelle",
+        "target": "a bin/a rubbish bin",
+        "example": "Please throw your wrapper in the rubbish bin.",
+        "theme": "environment",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_394",
+        "fr": "la forêt tropicale",
+        "target": "the rainforest",
+        "example": "The Amazon rainforest is often called the lungs of the Earth.",
+        "theme": "environment",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_395",
+        "fr": "planter un arbre",
+        "target": "to plant a tree",
+        "example": "Each class will plant a tree in the school yard next month.",
+        "theme": "environment",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_396",
+        "fr": "propre (non pollué)",
+        "target": "clean",
+        "example": "Everyone deserves access to clean drinking water.",
+        "theme": "environment",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_397",
+        "fr": "la nature",
+        "target": "nature",
+        "example": "I love spending weekends outdoors in nature.",
+        "theme": "environment",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_398",
+        "fr": "durable / soutenable",
+        "target": "sustainable",
+        "example": "Cities are investing in sustainable public transport.",
+        "theme": "environment",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_399",
+        "fr": "une canicule / vague de chaleur",
+        "target": "a heatwave",
+        "example": "Southern Europe experienced a record heatwave last July.",
+        "theme": "environment",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_400",
+        "fr": "menacer",
+        "target": "to endanger",
+        "example": "Plastic pollution endangers sea turtles and seabirds.",
+        "theme": "environment",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_401",
+        "fr": "une bonne affaire",
+        "target": "a bargain",
+        "example": "I found this jacket at half price — it was a real bargain!",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_402",
+        "fr": "pouvoir se permettre (financièrement)",
+        "target": "to afford",
+        "example": "I cannot afford those trainers right now, they are too expensive.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_403",
+        "fr": "une réduction / remise",
+        "target": "a discount",
+        "example": "Students get a twenty percent discount at the bookshop.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_404",
+        "fr": "un remboursement",
+        "target": "a refund",
+        "example": "Keep the receipt in case you need a refund.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_405",
+        "fr": "essayer (un vêtement)",
+        "target": "to try on",
+        "example": "Can I try on this jumper in a medium size?",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_406",
+        "fr": "la cabine d’essayage",
+        "target": "the fitting room/the changing room",
+        "example": "The fitting rooms are at the back of the shop.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_407",
+        "fr": "la malbouffe",
+        "target": "junk food",
+        "example": "Eating too much junk food can make you feel tired.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_408",
+        "fr": "une alimentation équilibrée",
+        "target": "a balanced diet",
+        "example": "Athletes follow a balanced diet with plenty of vegetables.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_409",
+        "fr": "biologique (bio)",
+        "target": "organic",
+        "example": "My parents buy organic apples at the local market.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_410",
+        "fr": "un plat à emporter",
+        "target": "a takeaway",
+        "example": "On Friday evenings, we sometimes order an Indian takeaway.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_411",
+        "fr": "l’addition (au restaurant)",
+        "target": "the bill",
+        "example": "Excuse me, could we have the bill, please?",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_412",
+        "fr": "l’argent de poche",
+        "target": "pocket money",
+        "example": "I save half of my pocket money every month.",
+        "theme": "food_shopping",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_413",
+        "fr": "une recette (de cuisine)",
+        "target": "a recipe",
+        "example": "We followed an easy recipe to make English scones.",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_414",
+        "fr": "les ingrédients",
+        "target": "ingredients",
+        "example": "Check that you have all the ingredients before cooking.",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_415",
+        "fr": "épicé(e)",
+        "target": "spicy",
+        "example": "This curry is a bit too spicy for my little brother.",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_416",
+        "fr": "délicieux / délicieuse",
+        "target": "delicious/tasty",
+        "example": "The homemade apple pie was absolutely delicious.",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_417",
+        "fr": "commander",
+        "target": "to order",
+        "example": "Are you ready to order your main course?",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_418",
+        "fr": "les soldes",
+        "target": "the sales",
+        "example": "Many shops cut their prices during the winter sales.",
+        "theme": "food_shopping",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_419",
+        "fr": "une boulangerie",
+        "target": "a bakery",
+        "example": "We buy fresh bread at the bakery every morning.",
+        "theme": "food_shopping",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_420",
+        "fr": "le petit-déjeuner",
+        "target": "breakfast",
+        "example": "In England, a traditional breakfast includes eggs and beans.",
+        "theme": "food_shopping",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_421",
+        "fr": "le gaspillage alimentaire",
+        "target": "food waste",
+        "example": "Our school canteen launched a campaign against food waste.",
+        "theme": "food_shopping",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_422",
+        "fr": "un consommateur",
+        "target": "a consumer",
+        "example": "Consumers increasingly check where products are made.",
+        "theme": "food_shopping",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_423",
+        "fr": "une maison mitoyenne",
+        "target": "a terraced house",
+        "example": "Many British streets are lined with brick terraced houses.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_424",
+        "fr": "un colocataire",
+        "target": "a flatmate/a roommate",
+        "example": "My older sister shares a flat in Bristol with two flatmates.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_425",
+        "fr": "un loyer",
+        "target": "the rent",
+        "example": "The rent is much higher in the centre of London.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_426",
+        "fr": "déménager",
+        "target": "to move house",
+        "example": "They decided to move house to be closer to the train station.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_427",
+        "fr": "passer l’aspirateur",
+        "target": "to vacuum/to hoover",
+        "example": "It is my job to vacuum the living room on Saturdays.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_428",
+        "fr": "sortir les poubelles",
+        "target": "to take out the rubbish",
+        "example": "Do not forget to take out the rubbish tonight.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_429",
+        "fr": "mettre la table",
+        "target": "to set the table/to lay the table",
+        "example": "Could you please set the table while I finish cooking?",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_430",
+        "fr": "les meubles / le mobilier",
+        "target": "furniture",
+        "example": "They bought second-hand furniture for their new living room.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_431",
+        "fr": "douillet / chaleureux",
+        "target": "cosy/cozy",
+        "example": "Our living room feels very cosy in winter.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_432",
+        "fr": "spacieux / spacieuse",
+        "target": "spacious",
+        "example": "The new kitchen is bright and spacious.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_433",
+        "fr": "un grenier",
+        "target": "an attic",
+        "example": "We found old family photographs in the attic.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_434",
+        "fr": "un sous-sol / une cave",
+        "target": "a basement/a cellar",
+        "example": "My dad keeps his bicycles and tools in the basement.",
+        "theme": "house_home",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_435",
+        "fr": "un voisin / une voisine",
+        "target": "a neighbour",
+        "example": "Our neighbour looks after our cat when we are away.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_436",
+        "fr": "le rez-de-chaussée",
+        "target": "the ground floor",
+        "example": "The kitchen and the dining room are on the ground floor.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_437",
+        "fr": "un escalier",
+        "target": "the stairs",
+        "example": "Be careful when you carry the box down the stairs.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_438",
+        "fr": "une étagère",
+        "target": "a shelf",
+        "example": "All my comic books are neatly arranged on the top shelf.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_439",
+        "fr": "une armoire",
+        "target": "a wardrobe",
+        "example": "Hang your coat inside the wardrobe, please.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_440",
+        "fr": "un canapé",
+        "target": "a sofa",
+        "example": "We sat on the sofa to watch the rugby match.",
+        "theme": "house_home",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_441",
+        "fr": "un bureau (meuble)",
+        "target": "a desk",
+        "example": "I always keep my desk tidy before starting my homework.",
+        "theme": "house_home",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_442",
+        "fr": "un tapis",
+        "target": "a carpet/a rug",
+        "example": "There is a colourful rug next to my bed.",
+        "theme": "house_home",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_443",
+        "fr": "un propriétaire",
+        "target": "a landlord",
+        "example": "The landlord repaired the heating before winter started.",
+        "theme": "house_home",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_444",
+        "fr": "un sans-abri",
+        "target": "a homeless person",
+        "example": "Volunteers distributed warm meals to homeless people.",
+        "theme": "house_home",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_445",
+        "fr": "mettre en ligne / téléverser",
+        "target": "to upload",
+        "example": "She uploaded her podcast onto the school blog.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_446",
+        "fr": "les données personnelles",
+        "target": "personal data",
+        "example": "Never share your personal data with strangers online.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_447",
+        "fr": "une arnaque",
+        "target": "a scam",
+        "example": "This email asking for bank details is obviously a scam.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_448",
+        "fr": "vérifier les faits",
+        "target": "to fact-check",
+        "example": "Journalists must fact-check a story before publishing it.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_449",
+        "fr": "une source",
+        "target": "a source",
+        "example": "Always check whether the source of an article is reliable.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_450",
+        "fr": "accro (aux écrans)",
+        "target": "addicted",
+        "example": "Some teenagers become addicted to endless short videos.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_451",
+        "fr": "un abonné / follower",
+        "target": "a follower/a subscriber",
+        "example": "That science channel reached one million subscribers.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_452",
+        "fr": "se déconnecter",
+        "target": "to log out",
+        "example": "Remember to log out of your account on a shared computer.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_453",
+        "fr": "se connecter",
+        "target": "to log in",
+        "example": "You need your username and password to log in.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_454",
+        "fr": "un ordinateur portable",
+        "target": "a laptop",
+        "example": "She uses her laptop to prepare her slides for class.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_455",
+        "fr": "un réseau sans fil",
+        "target": "wireless/Wi-Fi",
+        "example": "The library offers free wireless access for students.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_456",
+        "fr": "pirater",
+        "target": "to hack",
+        "example": "A strong password makes your account much harder to hack.",
+        "theme": "tech_media",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_457",
+        "fr": "une souris (informatique)",
+        "target": "a mouse",
+        "example": "Click the left button of the mouse to open the file.",
+        "theme": "tech_media",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_458",
+        "fr": "un message texte / SMS",
+        "target": "a text message",
+        "example": "Send me a text message when your train arrives.",
+        "theme": "tech_media",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_459",
+        "fr": "rechercher en ligne",
+        "target": "to browse/to surf the web",
+        "example": "I like to browse science websites for my projects.",
+        "theme": "tech_media",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_460",
+        "fr": "un algorithme",
+        "target": "an algorithm",
+        "example": "The social media algorithm recommends videos you might watch.",
+        "theme": "tech_media",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_461",
+        "fr": "l’intelligence artificielle",
+        "target": "artificial intelligence",
+        "example": "We debated the pros and cons of artificial intelligence in class.",
+        "theme": "tech_media",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_462",
+        "fr": "trompeur / mensonger",
+        "target": "misleading",
+        "example": "That clickbait headline was completely misleading.",
+        "theme": "tech_media",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_463",
+        "fr": "la liberté d’expression",
+        "target": "freedom of speech",
+        "example": "Freedom of speech is a fundamental democratic right.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_464",
+        "fr": "un préjugé",
+        "target": "a prejudice",
+        "example": "Education helps fight against prejudice and stereotypes.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_465",
+        "fr": "une association caritative",
+        "target": "a charity",
+        "example": "Our school raised money for a local charity.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_466",
+        "fr": "respecter",
+        "target": "to respect",
+        "example": "We must respect everyone’s opinion during a debate.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_467",
+        "fr": "un devoir / une obligation",
+        "target": "a duty",
+        "example": "Voting is both a right and a civic duty.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_468",
+        "fr": "lutter contre",
+        "target": "to fight against",
+        "example": "Many activists fight against discrimination.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_469",
+        "fr": "la tolérance",
+        "target": "tolerance",
+        "example": "Living together peacefully requires mutual tolerance.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_470",
+        "fr": "un délégué de classe",
+        "target": "a class representative",
+        "example": "We elected two class representatives in October.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_471",
+        "fr": "soutenir",
+        "target": "to support",
+        "example": "Friends should support each other in difficult times.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_472",
+        "fr": "le courage",
+        "target": "courage",
+        "example": "Rosa Parks showed immense courage on that bus in 1955.",
+        "theme": "citizenship_rights",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_473",
+        "fr": "une règle",
+        "target": "a rule",
+        "example": "Everyone in the school agrees to follow the same rules.",
+        "theme": "citizenship_rights",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_474",
+        "fr": "aider / donner un coup de main",
+        "target": "to help out",
+        "example": "Older pupils help out younger ones with reading.",
+        "theme": "citizenship_rights",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_475",
+        "fr": "manifester / protester",
+        "target": "to protest",
+        "example": "Thousands of citizens marched to protest peacefully.",
+        "theme": "citizenship_rights",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_476",
+        "fr": "l’engagement",
+        "target": "commitment",
+        "example": "Her commitment to equal rights inspired a whole generation.",
+        "theme": "citizenship_rights",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_477",
+        "fr": "la ségrégation",
+        "target": "segregation",
+        "example": "Martin Luther King Jr. campaigned to end racial segregation.",
+        "theme": "citizenship_rights",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_478",
+        "fr": "un scénario",
+        "target": "a script/a screenplay",
+        "example": "The actors loved the script as soon as they read it.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_479",
+        "fr": "un rebondissement",
+        "target": "a plot twist",
+        "example": "The ending had an unexpected plot twist that shocked everyone.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_480",
+        "fr": "les sous-titres",
+        "target": "subtitles",
+        "example": "Watching series with English subtitles improves listening skills.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_481",
+        "fr": "une bande-annonce",
+        "target": "a trailer",
+        "example": "Have you seen the trailer for the new sci-fi film?",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_482",
+        "fr": "un film d’animation",
+        "target": "an animated film",
+        "example": "That animated film won an award for its beautiful drawings.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_483",
+        "fr": "un documentaire",
+        "target": "a documentary",
+        "example": "We watched a fascinating documentary about deep-sea exploration.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_484",
+        "fr": "le public / les spectateurs",
+        "target": "the audience",
+        "example": "The audience applauded loudly at the end of the play.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_485",
+        "fr": "une répétition (théâtre/musique)",
+        "target": "a rehearsal",
+        "example": "We have our final drama rehearsal tomorrow afternoon.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_486",
+        "fr": "un portrait",
+        "target": "a portrait",
+        "example": "The artist painted a famous portrait of Queen Elizabeth I.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_487",
+        "fr": "captivant(e) / palpitant(e)",
+        "target": "gripping/thrilling",
+        "example": "The detective novel was so gripping that I finished it in one day.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_488",
+        "fr": "ennuyeux / ennuyeuse",
+        "target": "boring/dull",
+        "example": "I thought the first chapter was a bit dull, but then it got exciting.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_489",
+        "fr": "se dérouler (histoire/film)",
+        "target": "to take place/to be set in",
+        "example": "The story is set in nineteenth-century London.",
+        "theme": "arts_cinema",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_490",
+        "fr": "un roman policier",
+        "target": "a detective story",
+        "example": "Sherlock Holmes is the hero of many detective stories.",
+        "theme": "arts_cinema",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_491",
+        "fr": "une chanson",
+        "target": "a song",
+        "example": "This song has very catchy lyrics.",
+        "theme": "arts_cinema",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_492",
+        "fr": "les paroles (d’une chanson)",
+        "target": "lyrics",
+        "example": "I printed the lyrics so we could sing along.",
+        "theme": "arts_cinema",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_493",
+        "fr": "un metteur en scène / dramaturge",
+        "target": "a playwright",
+        "example": "William Shakespeare is the most famous English playwright.",
+        "theme": "arts_cinema",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_494",
+        "fr": "l’art de rue",
+        "target": "street art",
+        "example": "Banksy made Bristol famous around the world for street art.",
+        "theme": "arts_cinema",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_495",
+        "fr": "qui fait réfléchir",
+        "target": "thought-provoking",
+        "example": "It was a thought-provoking exhibition about modern cities.",
+        "theme": "arts_cinema",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_496",
+        "fr": "un vétérinaire",
+        "target": "a vet",
+        "example": "Because she loves animals, she dreams of becoming a vet.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_497",
+        "fr": "un pompier",
+        "target": "a firefighter",
+        "example": "A firefighter must stay calm in dangerous situations.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_498",
+        "fr": "un journaliste",
+        "target": "a journalist",
+        "example": "A good journalist checks every fact carefully.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_499",
+        "fr": "un architecte",
+        "target": "an architect",
+        "example": "An architect designs eco-friendly buildings and bridges.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_500",
+        "fr": "un infirmier / une infirmière",
+        "target": "a nurse",
+        "example": "The nurse took care of the patients all night.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_501",
+        "fr": "un cuisinier / chef",
+        "target": "a chef",
+        "example": "He wants to train as a chef and open his own restaurant.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_502",
+        "fr": "un pilote",
+        "target": "a pilot",
+        "example": "Becoming an airline pilot requires years of training.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_503",
+        "fr": "un développeur informatique",
+        "target": "a software developer",
+        "example": "A software developer writes code to create apps and games.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_504",
+        "fr": "rêver de",
+        "target": "to dream of",
+        "example": "Since childhood, she has dreamed of exploring space.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "en_505",
+        "fr": "une formation",
+        "target": "training",
+        "example": "Practical training helps young people prepare for their first job.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_506",
+        "fr": "créatif / créative",
+        "target": "creative",
+        "example": "Graphic designers need to be creative and patient.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_507",
+        "fr": "passionnant / gratifiant",
+        "target": "rewarding",
+        "example": "Teaching can be challenging, but it is a very rewarding job.",
+        "theme": "future_jobs",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "en_508",
+        "fr": "un agriculteur / fermier",
+        "target": "a farmer",
+        "example": "My cousin works as an organic farmer in Wales.",
+        "theme": "future_jobs",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_509",
+        "fr": "un boulanger",
+        "target": "a baker",
+        "example": "The baker wakes up at four in the morning every day.",
+        "theme": "future_jobs",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_510",
+        "fr": "un photographe",
+        "target": "a photographer",
+        "example": "She works as a wildlife photographer for a magazine.",
+        "theme": "future_jobs",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_511",
+        "fr": "un emploi à temps partiel",
+        "target": "a part-time job",
+        "example": "Many university students have a part-time job at weekends.",
+        "theme": "future_jobs",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_512",
+        "fr": "une lettre de motivation",
+        "target": "a cover letter",
+        "example": "Send your CV and a cover letter to apply for the internship.",
+        "theme": "future_jobs",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "en_513",
+        "fr": "être embauché(e)",
+        "target": "to be hired",
+        "example": "He was hired immediately after his successful interview.",
+        "theme": "future_jobs",
+        "level": "3e",
+        "pos": "verbe"
       }
     ],
     "es": [
@@ -4103,6 +6650,2337 @@
         "theme": "cultura_fiestas",
         "level": "3e",
         "pos": "nom"
+      },
+      {
+        "id": "es_211",
+        "fr": "un bulletin scolaire",
+        "target": "el boletín de notas",
+        "example": "Mis padres estaban muy contentos con mi boletín de notas.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_212",
+        "fr": "la bibliothèque / le CDI",
+        "target": "la biblioteca",
+        "example": "Después de clase estudio una hora en la biblioteca.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_213",
+        "fr": "un camarade de classe",
+        "target": "un compañero de clase",
+        "example": "Mi compañero de clase me prestó sus apuntes de historia.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_214",
+        "fr": "les notes (de cours)",
+        "target": "los apuntes",
+        "example": "Siempre tomo apuntes claros durante la clase de ciencias.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_215",
+        "fr": "réviser",
+        "target": "repasar",
+        "example": "Es importante repasar el vocabulario antes del control.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_216",
+        "fr": "faire attention",
+        "target": "prestar atención",
+        "example": "Hay que prestar atención cuando explica la profesora.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_217",
+        "fr": "poser une question",
+        "target": "hacer una pregunta",
+        "example": "Si no entiendes algo, puedes hacer una pregunta.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_218",
+        "fr": "participer",
+        "target": "participar",
+        "example": "Me gusta participar en los debates de clase.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_219",
+        "fr": "un exposé",
+        "target": "una exposición oral",
+        "example": "Mañana presento una exposición oral sobre México.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_220",
+        "fr": "un trimestre",
+        "target": "un trimestre",
+        "example": "En el segundo trimestre trabajamos mucho el pasado.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_221",
+        "fr": "la cantine",
+        "target": "el comedor escolar",
+        "example": "Almuerzo en el comedor escolar todos los martes.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_222",
+        "fr": "se concentrer",
+        "target": "concentrarse",
+        "example": "Necesito silencio para concentrarme bien.",
+        "theme": "instituto",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_223",
+        "fr": "un sac à dos",
+        "target": "la mochila",
+        "example": "Mi mochila pesa mucho los lunes por la mañana.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_224",
+        "fr": "une trousse",
+        "target": "el estuche",
+        "example": "Tengo dos bolígrafos y una goma en el estuche.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_225",
+        "fr": "un tableau (de classe)",
+        "target": "la pizarra",
+        "example": "El profesor escribe la fecha en la pizarra.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_226",
+        "fr": "une salle de classe",
+        "target": "el aula",
+        "example": "Nuestra aula de español está en la segunda planta.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_227",
+        "fr": "comprendre",
+        "target": "entender/comprender",
+        "example": "Ahora entiendo mejor la diferencia entre ser y estar.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_228",
+        "fr": "expliquer",
+        "target": "explicar",
+        "example": "La profesora explica la regla con ejemplos claros.",
+        "theme": "instituto",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_229",
+        "fr": "un stylo",
+        "target": "el bolígrafo",
+        "example": "Escribo mis ejercicios con un bolígrafo azul.",
+        "theme": "instituto",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_230",
+        "fr": "un crayon",
+        "target": "el lápiz",
+        "example": "Dibujo los esquemas de geografía con lápiz.",
+        "theme": "instituto",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_231",
+        "fr": "obligatoire",
+        "target": "obligatorio",
+        "example": "Las matemáticas son una asignatura obligatoria en el instituto.",
+        "theme": "instituto",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_232",
+        "fr": "une bourse d’études",
+        "target": "una beca",
+        "example": "Consiguió una beca para estudiar en Salamanca.",
+        "theme": "instituto",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_233",
+        "fr": "généreux / généreuse",
+        "target": "generoso",
+        "example": "Mi abuelo es muy generoso y siempre ayuda a los vecinos.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_234",
+        "fr": "têtu(e)",
+        "target": "testarudo",
+        "example": "Mi hermano pequeño es un poco testarudo cuando discute.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_235",
+        "fr": "égoïste",
+        "target": "egoísta",
+        "example": "No seas egoísta y comparte el balón con todos.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_236",
+        "fr": "courageux / courageuse",
+        "target": "valiente",
+        "example": "Fue muy valiente al hablar delante de todo el público.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_237",
+        "fr": "honnête / sincère",
+        "target": "sincero/honesto",
+        "example": "Valoro mucho a los amigos que siempre son sinceros.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_238",
+        "fr": "patient(e)",
+        "target": "paciente",
+        "example": "Hay que ser paciente para aprender a tocar la guitarra.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_239",
+        "fr": "bavard(e)",
+        "target": "hablador",
+        "example": "Mi prima es muy habladora y nunca se queda callada.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_240",
+        "fr": "bien s’entendre avec",
+        "target": "llevarse bien con",
+        "example": "Me llevo muy bien con mis primos de Sevilla.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_241",
+        "fr": "ressembler à",
+        "target": "parecerse a",
+        "example": "Dicen que me parezco mucho a mi madre.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_242",
+        "fr": "se disputer",
+        "target": "discutir/pelearse",
+        "example": "A veces discutimos por elegir la película del viernes.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_243",
+        "fr": "sûr(e) de soi",
+        "target": "seguro de sí mismo",
+        "example": "Practicar en voz alta te hace sentir más seguro de ti mismo.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_244",
+        "fr": "un enfant unique",
+        "target": "un hijo único",
+        "example": "Mateo es hijo único, pero tiene muchos primos.",
+        "theme": "familia_caracter",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_245",
+        "fr": "la tante",
+        "target": "la tía",
+        "example": "Mi tía vive cerca del mar en Málaga.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_246",
+        "fr": "des jumeaux",
+        "target": "los gemelos",
+        "example": "Los gemelos llevan camisetas diferentes hoy.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_247",
+        "fr": "intelligent(e)",
+        "target": "inteligente/listo",
+        "example": "Es una chica muy inteligente y curiosa.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_248",
+        "fr": "sérieux / sérieuse",
+        "target": "serio",
+        "example": "Parece serio, pero tiene mucho sentido del humor.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_249",
+        "fr": "joyeux / gai(e)",
+        "target": "alegre",
+        "example": "Siempre está alegre por la mañana.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_250",
+        "fr": "poli(e)",
+        "target": "educado",
+        "example": "Es muy educado y siempre da las gracias.",
+        "theme": "familia_caracter",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_251",
+        "fr": "les parents",
+        "target": "los padres",
+        "example": "Mis padres trabajan en el centro de la ciudad.",
+        "theme": "familia_caracter",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_252",
+        "fr": "ouvert(e) d’esprit",
+        "target": "abierto de mente",
+        "example": "Viajar te vuelve más abierto de mente.",
+        "theme": "familia_caracter",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_253",
+        "fr": "les générations",
+        "target": "las generaciones",
+        "example": "Las fiestas reúnen a tres generaciones de la familia.",
+        "theme": "familia_caracter",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_254",
+        "fr": "se brosser les dents",
+        "target": "lavarse los dientes/cepillarse los dientes",
+        "example": "Me lavo los dientes justo después de desayunar.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_255",
+        "fr": "se peigner",
+        "target": "peinarse",
+        "example": "Se peina rápido antes de salir hacia el instituto.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_256",
+        "fr": "prendre le goûter",
+        "target": "merendar",
+        "example": "En España muchos jóvenes meriendan un bocadillo a las cinco.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_257",
+        "fr": "se dépêcher",
+        "target": "darse prisa",
+        "example": "Date prisa o perderemos el autobús de las ocho.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_258",
+        "fr": "s’endormir",
+        "target": "dormirse",
+        "example": "Estaba tan cansado que me dormí en cinco minutos.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_259",
+        "fr": "se reposer / se détendre",
+        "target": "relajarse",
+        "example": "Los domingos me gusta relajarme escuchando música.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_260",
+        "fr": "arriver en retard",
+        "target": "llegar tarde",
+        "example": "Nunca me gusta llegar tarde a un partido.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_261",
+        "fr": "être à l’heure",
+        "target": "ser puntual/llegar a tiempo",
+        "example": "Mi profesora valora mucho que seamos puntuales.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_262",
+        "fr": "presque jamais",
+        "target": "casi nunca",
+        "example": "Casi nunca veo la televisión entre semana.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "es_263",
+        "fr": "souvent",
+        "target": "a menudo",
+        "example": "A menudo paseo al perro por el parque después de clase.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "es_264",
+        "fr": "le réveil (objet)",
+        "target": "el despertador",
+        "example": "Mi despertador suena a las siete menos cuarto.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_265",
+        "fr": "faire la sieste",
+        "target": "echar la siesta",
+        "example": "En verano hace tanto calor que algunos echan la siesta.",
+        "theme": "vida_diaria",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_266",
+        "fr": "l’après-midi",
+        "target": "por la tarde",
+        "example": "Por la tarde hago los deberes y entreno.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_267",
+        "fr": "tous les jours",
+        "target": "todos los días",
+        "example": "Practico un poco de español todos los días.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_268",
+        "fr": "rentrer à la maison",
+        "target": "volver a casa",
+        "example": "Vuelvo a casa a las cinco y media.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_269",
+        "fr": "préparer son sac",
+        "target": "preparar la mochila",
+        "example": "Preparo la mochila antes de cenar.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_270",
+        "fr": "faire ses devoirs",
+        "target": "hacer los deberes",
+        "example": "Hago los deberes en mi escritorio con buena luz.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_271",
+        "fr": "tôt",
+        "target": "temprano",
+        "example": "Durante la semana me levanto temprano.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "es_272",
+        "fr": "tard",
+        "target": "tarde",
+        "example": "Los sábados me acuesto un poco más tarde.",
+        "theme": "vida_diaria",
+        "level": "5e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "es_273",
+        "fr": "dormir",
+        "target": "dormir",
+        "example": "Necesito dormir ocho horas cada noche.",
+        "theme": "vida_diaria",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_274",
+        "fr": "la routine quotidienne",
+        "target": "la rutina diaria",
+        "example": "Organizar la rutina diaria reduce el estrés escolar.",
+        "theme": "vida_diaria",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_275",
+        "fr": "de nos jours",
+        "target": "hoy en día",
+        "example": "Hoy en día muchos jóvenes pasan demasiado tiempo con el móvil.",
+        "theme": "vida_diaria",
+        "level": "3e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_276",
+        "fr": "passionner / intéresser",
+        "target": "apasionar/interesar",
+        "example": "Me apasiona la fotografía de naturaleza.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_277",
+        "fr": "je ne supporte pas",
+        "target": "no aguanto/no soporto",
+        "example": "No aguanto esperar una hora en la cola.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_278",
+        "fr": "faire de la randonnée",
+        "target": "hacer senderismo",
+        "example": "Nos encanta hacer senderismo en los Pirineos.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_279",
+        "fr": "faire du vélo",
+        "target": "montar en bicicleta",
+        "example": "Los fines de semana suelo montar en bicicleta.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_280",
+        "fr": "un jeu de société",
+        "target": "un juego de mesa",
+        "example": "Jugamos a un juego de mesa cuando llueve.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_281",
+        "fr": "une équipe",
+        "target": "un equipo",
+        "example": "Nuestro equipo ganó el torneo escolar.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_282",
+        "fr": "un entraîneur",
+        "target": "un entrenador",
+        "example": "El entrenador nos dio buenos consejos antes del partido.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_283",
+        "fr": "un match",
+        "target": "un partido",
+        "example": "El sábado tenemos un partido importante de baloncesto.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_284",
+        "fr": "marquer un but",
+        "target": "marcar un gol",
+        "example": "Logró marcar un gol en el último minuto.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_285",
+        "fr": "jouer d’un instrument",
+        "target": "tocar un instrumento",
+        "example": "Mi hermana toca un instrumento desde los ocho años.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_286",
+        "fr": "s’amuser",
+        "target": "divertirse/pasarlo bien",
+        "example": "Nos divertimos muchísimo en el parque de atracciones.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_287",
+        "fr": "passionnant(e)",
+        "target": "apasionante/emocionante",
+        "example": "Esta novela de aventuras es realmente apasionante.",
+        "theme": "gustos_ocio",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_288",
+        "fr": "amusant(e)",
+        "target": "divertido",
+        "example": "El teatro escolar es una actividad muy divertida.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_289",
+        "fr": "ennuyeux / ennuyeuse",
+        "target": "aburrido",
+        "example": "La película era larga y un poco aburrida.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_290",
+        "fr": "le football",
+        "target": "el fútbol",
+        "example": "Jugamos al fútbol en el patio durante el recreo.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_291",
+        "fr": "le basket-ball",
+        "target": "el baloncesto",
+        "example": "Practico baloncesto los miércoles y los viernes.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_292",
+        "fr": "une série",
+        "target": "una serie",
+        "example": "Veo una serie española con subtítulos.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_293",
+        "fr": "la piscine",
+        "target": "la piscina",
+        "example": "En julio voy a la piscina con mis amigos.",
+        "theme": "gustos_ocio",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_294",
+        "fr": "écouter de la musique",
+        "target": "escuchar música",
+        "example": "Me gusta escuchar música mientras dibujo.",
+        "theme": "gustos_ocio",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_295",
+        "fr": "peindre",
+        "target": "pintar",
+        "example": "A Laura le encanta pintar paisajes con acuarela.",
+        "theme": "gustos_ocio",
+        "level": "6e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_296",
+        "fr": "un championnat",
+        "target": "un campeonato",
+        "example": "Participará en el campeonato nacional de atletismo.",
+        "theme": "gustos_ocio",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_297",
+        "fr": "le bénévolat",
+        "target": "el voluntariado",
+        "example": "Hace voluntariado en un refugio de animales los sábados.",
+        "theme": "gustos_ocio",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_298",
+        "fr": "un trottoir",
+        "target": "la acera",
+        "example": "Los peatones caminan seguros por la acera.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_299",
+        "fr": "un feu rouge / tricolore",
+        "target": "el semáforo",
+        "example": "Espera a que el semáforo se ponga en verde.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_300",
+        "fr": "un passage piéton",
+        "target": "el paso de cebra",
+        "example": "Cruza siempre la avenida por el paso de cebra.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_301",
+        "fr": "un embouteillage",
+        "target": "un atasco",
+        "example": "Llegamos diez minutos tarde por culpa de un atasco.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_302",
+        "fr": "un carrefour",
+        "target": "un cruce",
+        "example": "Gira a la izquierda en el segundo cruce.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_303",
+        "fr": "un rond-point",
+        "target": "una rotonda",
+        "example": "Toma la primera salida en la rotonda.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_304",
+        "fr": "un piéton",
+        "target": "un peatón",
+        "example": "El casco antiguo está reservado para los peatones.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_305",
+        "fr": "le centre historique",
+        "target": "el casco antiguo",
+        "example": "Paseamos por el casco antiguo de Toledo.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_306",
+        "fr": "la banlieue / périphérie",
+        "target": "las afueras",
+        "example": "Viven en una casa tranquila en las afueras de Madrid.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_307",
+        "fr": "bruyant(e)",
+        "target": "ruidoso",
+        "example": "Las avenidas del centro son muy ruidosas por la mañana.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_308",
+        "fr": "animé(e)",
+        "target": "animado",
+        "example": "La plaza mayor es un lugar muy animado por la tarde.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_309",
+        "fr": "se perdre",
+        "target": "perderse",
+        "example": "Lleva el plano de la ciudad para no perderte.",
+        "theme": "ciudad",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_310",
+        "fr": "la boulangerie",
+        "target": "la panadería",
+        "example": "Compro el pan fresco en la panadería de la esquina.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_311",
+        "fr": "la pharmacie",
+        "target": "la farmacia",
+        "example": "La farmacia está enfrente del parque.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_312",
+        "fr": "le parc",
+        "target": "el parque",
+        "example": "El parque del Retiro es famoso en todo el mundo.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_313",
+        "fr": "en face de",
+        "target": "enfrente de",
+        "example": "El museo está enfrente de la estación.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "préposition"
+      },
+      {
+        "id": "es_314",
+        "fr": "à côté de",
+        "target": "al lado de",
+        "example": "La librería está al lado de la cafetería.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "préposition"
+      },
+      {
+        "id": "es_315",
+        "fr": "tourner",
+        "target": "girar/doblar",
+        "example": "Tienes que girar a la derecha después del puente.",
+        "theme": "ciudad",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_316",
+        "fr": "le supermarché",
+        "target": "el supermercado",
+        "example": "Vamos al supermercado los sábados por la mañana.",
+        "theme": "ciudad",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_317",
+        "fr": "un cinéma",
+        "target": "un cine",
+        "example": "Hay un cine nuevo cerca de mi casa.",
+        "theme": "ciudad",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_318",
+        "fr": "un gratte-ciel",
+        "target": "un rascacielos",
+        "example": "En el barrio financiero se ven cuatro rascacielos altos.",
+        "theme": "ciudad",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_319",
+        "fr": "une piste cyclable",
+        "target": "el carril bici",
+        "example": "Cada vez más personas usan el carril bici para ir al colegio.",
+        "theme": "ciudad",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_320",
+        "fr": "les tâches ménagères",
+        "target": "las tareas domésticas",
+        "example": "En casa repartimos las tareas domésticas entre todos.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_321",
+        "fr": "mettre la table",
+        "target": "poner la mesa",
+        "example": "Me toca poner la mesa antes de cenar.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_322",
+        "fr": "débarrasser la table",
+        "target": "quitar la mesa",
+        "example": "Después de comer ayudamos a quitar la mesa.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_323",
+        "fr": "passer l’aspirateur",
+        "target": "pasar la aspiradora",
+        "example": "Los sábados paso la aspiradora en el salón.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_324",
+        "fr": "sortir les poubelles",
+        "target": "sacar la basura",
+        "example": "No olvides sacar la basura esta noche.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_325",
+        "fr": "déménager",
+        "target": "mudarse",
+        "example": "El año pasado nos mudamos a un piso más grande.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_326",
+        "fr": "le loyer",
+        "target": "el alquiler",
+        "example": "El alquiler en el centro de Barcelona es bastante caro.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_327",
+        "fr": "un colocataire",
+        "target": "un compañero de piso",
+        "example": "Mi hermano comparte apartamento con dos compañeros de piso.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_328",
+        "fr": "lumineux / lumineuse",
+        "target": "luminoso",
+        "example": "Mi habitación es muy luminosa gracias al balcón.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_329",
+        "fr": "accueillant / chaleureux",
+        "target": "acogedor",
+        "example": "El salón con alfombra resulta muy acogedor en invierno.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_330",
+        "fr": "un voisin / une voisine",
+        "target": "un vecino",
+        "example": "Nuestra vecina riega las plantas cuando viajamos.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_331",
+        "fr": "les escaliers",
+        "target": "las escaleras",
+        "example": "Subo las escaleras a pie en lugar de usar el ascensor.",
+        "theme": "casa",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_332",
+        "fr": "le bureau (meuble)",
+        "target": "el escritorio",
+        "example": "Tengo el ordenador y los libros en el escritorio.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_333",
+        "fr": "l’armoire",
+        "target": "el armario",
+        "example": "Guardo las camisetas y los jerséis en el armario.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_334",
+        "fr": "l’étagère",
+        "target": "la estantería",
+        "example": "Mis cómics favoritos están en la estantería.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_335",
+        "fr": "le canapé",
+        "target": "el sofá",
+        "example": "Vemos la película juntos en el sofá.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_336",
+        "fr": "le balcon",
+        "target": "el balcón",
+        "example": "Tenemos flores rojas en el balcón.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_337",
+        "fr": "en bas",
+        "target": "abajo",
+        "example": "La cocina y el comedor están abajo.",
+        "theme": "casa",
+        "level": "5e",
+        "pos": "adverbe"
+      },
+      {
+        "id": "es_338",
+        "fr": "la chaise",
+        "target": "la silla",
+        "example": "Coloca la silla cerca de la mesa.",
+        "theme": "casa",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_339",
+        "fr": "le chauffage",
+        "target": "la calefacción",
+        "example": "Bajamos la calefacción por la noche para ahorrar energía.",
+        "theme": "casa",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_340",
+        "fr": "un logement",
+        "target": "una vivienda",
+        "example": "El acceso a una vivienda digna es un derecho importante.",
+        "theme": "casa",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_341",
+        "fr": "avoir mal à",
+        "target": "doler",
+        "example": "Me duele mucho la rodilla después de correr.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "expression"
+      },
+      {
+        "id": "es_342",
+        "fr": "un rhume",
+        "target": "un resfriado/un catarro",
+        "example": "En invierno es fácil coger un resfriado.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_343",
+        "fr": "la grippe",
+        "target": "la gripe",
+        "example": "Estuvo cinco días en cama con la gripe.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_344",
+        "fr": "un médicament",
+        "target": "un medicamento",
+        "example": "El médico le recetó un medicamento para la tos.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_345",
+        "fr": "se blesser",
+        "target": "hacerse daño/lesionarse",
+        "example": "Se lesionó el tobillo durante el partido de fútbol.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_346",
+        "fr": "guérir / se rétablir",
+        "target": "recuperarse/curarse",
+        "example": "Con descanso te recuperarás muy pronto.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_347",
+        "fr": "fatigué(e)",
+        "target": "cansado",
+        "example": "Estoy cansado porque entrené dos horas hoy.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_348",
+        "fr": "inquiet / inquiète",
+        "target": "preocupado",
+        "example": "Estaba preocupado antes del examen oral.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_349",
+        "fr": "en colère",
+        "target": "enfadado",
+        "example": "Se puso enfadado cuando perdió su cuaderno.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_350",
+        "fr": "fier / fière",
+        "target": "orgulloso",
+        "example": "Estoy muy orgulloso del resultado de nuestro equipo.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_351",
+        "fr": "déçu(e)",
+        "target": "decepcionado",
+        "example": "Nos sentimos decepcionados por la lluvia durante la excursión.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_352",
+        "fr": "une alimentation équilibrée",
+        "target": "una dieta equilibrada",
+        "example": "Seguir una dieta equilibrada da energía para estudiar.",
+        "theme": "cuerpo_salud",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_353",
+        "fr": "le genou",
+        "target": "la rodilla",
+        "example": "Me hice un rasguño en la rodilla al caer.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_354",
+        "fr": "l’oreille",
+        "target": "la oreja/el oído",
+        "example": "El viento frío me dio dolor de oído.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_355",
+        "fr": "la bouche",
+        "target": "la boca",
+        "example": "Abre la boca para que el médico vea tu garganta.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_356",
+        "fr": "le nez",
+        "target": "la nariz",
+        "example": "Tengo la nariz tapada por el frío.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_357",
+        "fr": "heureux / content",
+        "target": "contento/feliz",
+        "example": "Estoy muy contento con mis progresos en español.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_358",
+        "fr": "triste",
+        "target": "triste",
+        "example": "Me puse triste al despedirme de mis amigos.",
+        "theme": "cuerpo_salud",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_359",
+        "fr": "le bien-être",
+        "target": "el bienestar",
+        "example": "Dormir bien es esencial para el bienestar físico y mental.",
+        "theme": "cuerpo_salud",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_360",
+        "fr": "prendre soin de soi",
+        "target": "cuidarse",
+        "example": "Hay que cuidarse haciendo deporte y comiendo fruta.",
+        "theme": "cuerpo_salud",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_361",
+        "fr": "un paysage",
+        "target": "un paisaje",
+        "example": "Los paisajes de Andalucía son variados y soleados.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_362",
+        "fr": "inoubliable",
+        "target": "inolvidable",
+        "example": "El viaje escolar a Granada fue una experiencia inolvidable.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_363",
+        "fr": "une auberge de jeunesse",
+        "target": "un albergue juvenil",
+        "example": "Dormimos tres noches en un albergue juvenil.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_364",
+        "fr": "une famille d’accueil",
+        "target": "una familia de acogida",
+        "example": "Vivir con una familia de acogida mejora mucho el español.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_365",
+        "fr": "découvrir",
+        "target": "descubrir",
+        "example": "Descubrimos pueblos blancos preciosos en la sierra.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_366",
+        "fr": "se promener",
+        "target": "pasear/dar un paseo",
+        "example": "Cada tarde paseábamos junto al puerto.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_367",
+        "fr": "une carte postale",
+        "target": "una postal",
+        "example": "Envié una postal de Barcelona a mis abuelos.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_368",
+        "fr": "un coup de soleil",
+        "target": "una quemadura de sol",
+        "example": "Usa crema solar para evitar una quemadura de sol.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_369",
+        "fr": "la côte",
+        "target": "la costa",
+        "example": "Recorrimos la costa mediterránea en tren.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_370",
+        "fr": "faire du camping",
+        "target": "acampar/ir de camping",
+        "example": "En agosto nos encanta ir de camping cerca de un lago.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_371",
+        "fr": "bondé(e)",
+        "target": "abarrotado/lleno de gente",
+        "example": "En julio la playa suele estar llena de gente.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_372",
+        "fr": "profiter de",
+        "target": "disfrutar de",
+        "example": "Disfrutamos mucho del buen tiempo y la comida.",
+        "theme": "vacaciones",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_373",
+        "fr": "les lunettes de soleil",
+        "target": "las gafas de sol",
+        "example": "Llevo siempre las gafas de sol en verano.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_374",
+        "fr": "le maillot de bain",
+        "target": "el bañador",
+        "example": "Metí el bañador y la toalla en la mochila.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_375",
+        "fr": "le château",
+        "target": "el castillo",
+        "example": "Visitamos un castillo medieval en Segovia.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_376",
+        "fr": "la tente",
+        "target": "la tienda de campaña",
+        "example": "Montamos la tienda de campaña antes de anochecer.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_377",
+        "fr": "le soleil",
+        "target": "el sol",
+        "example": "Hace mucho sol en el sur de España.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_378",
+        "fr": "la pluie",
+        "target": "la lluvia",
+        "example": "La lluvia no nos impidió visitar el museo.",
+        "theme": "vacaciones",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_379",
+        "fr": "l’été",
+        "target": "el verano",
+        "example": "En verano vamos siempre a casa de mis abuelos.",
+        "theme": "vacaciones",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_380",
+        "fr": "le tourisme de masse",
+        "target": "el turismo de masas",
+        "example": "Algunas ciudades regulan el turismo de masas para proteger su patrimonio.",
+        "theme": "vacaciones",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_381",
+        "fr": "un séjour linguistique",
+        "target": "una estancia lingüística",
+        "example": "Hizo una estancia lingüística de dos semanas en Valencia.",
+        "theme": "vacaciones",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_382",
+        "fr": "le changement climatique",
+        "target": "el cambio climático",
+        "example": "El cambio climático provoca veranos cada vez más calurosos.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_383",
+        "fr": "les espèces menacées",
+        "target": "las especies en peligro",
+        "example": "El lince ibérico es una especie en peligro que debemos proteger.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_384",
+        "fr": "la déforestation",
+        "target": "la deforestación",
+        "example": "La deforestación amenaza la biodiversidad de la selva.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_385",
+        "fr": "trier les déchets",
+        "target": "separar los residuos",
+        "example": "En el instituto aprendemos a separar los residuos correctamente.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_386",
+        "fr": "éteindre la lumière",
+        "target": "apagar la luz",
+        "example": "Recuerda apagar la luz al salir del aula.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_387",
+        "fr": "réduire",
+        "target": "reducir",
+        "example": "Debemos reducir el consumo de plástico de un solo uso.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_388",
+        "fr": "réutiliser",
+        "target": "reutilizar",
+        "example": "Es mejor reutilizar una cantimplora que comprar botellas.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_389",
+        "fr": "une inondation",
+        "target": "una inundación",
+        "example": "Las lluvias intensas causaron una inundación en el valle.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_390",
+        "fr": "une éolienne",
+        "target": "un aerogenerador/un molino eólico",
+        "example": "España produce mucha electricidad con aerogeneradores.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_391",
+        "fr": "la biodiversité",
+        "target": "la biodiversidad",
+        "example": "Los parques naturales preservan la biodiversidad local.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_392",
+        "fr": "écologique",
+        "target": "ecológico",
+        "example": "Ir en bicicleta al colegio es un gesto ecológico.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_393",
+        "fr": "un conteneur (de tri)",
+        "target": "un contenedor",
+        "example": "Tira el papel usado en el contenedor azul.",
+        "theme": "medio_ambiente",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_394",
+        "fr": "un arbre",
+        "target": "un árbol",
+        "example": "Cada clase plantó un árbol en el jardín del colegio.",
+        "theme": "medio_ambiente",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_395",
+        "fr": "la rivière / le fleuve",
+        "target": "el río",
+        "example": "Debemos mantener limpio el río de nuestra ciudad.",
+        "theme": "medio_ambiente",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_396",
+        "fr": "la nature",
+        "target": "la naturaleza",
+        "example": "Respetar la naturaleza es responsabilidad de todos.",
+        "theme": "medio_ambiente",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_397",
+        "fr": "propre",
+        "target": "limpio",
+        "example": "Todos queremos playas limpias sin plásticos.",
+        "theme": "medio_ambiente",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_398",
+        "fr": "sale / pollué",
+        "target": "sucio/contaminado",
+        "example": "El aire está menos contaminado cuando hay pocos coches.",
+        "theme": "medio_ambiente",
+        "level": "5e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_399",
+        "fr": "durable / soutenable",
+        "target": "sostenible",
+        "example": "Necesitamos un desarrollo más sostenible para el futuro.",
+        "theme": "medio_ambiente",
+        "level": "3e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_400",
+        "fr": "l’empreinte carbone",
+        "target": "la huella de carbono",
+        "example": "Viajar en tren reduce nuestra huella de carbono.",
+        "theme": "medio_ambiente",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_401",
+        "fr": "sensibiliser",
+        "target": "concienciar",
+        "example": "Esta campaña busca concienciar a los jóvenes sobre el agua.",
+        "theme": "medio_ambiente",
+        "level": "3e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_402",
+        "fr": "une réduction / remise",
+        "target": "un descuento",
+        "example": "Con el carné de estudiante tienes un diez por ciento de descuento.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_403",
+        "fr": "une bonne affaire",
+        "target": "una ganga",
+        "example": "Esta chaqueta a mitad de precio es una verdadera ganga.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_404",
+        "fr": "le ticket de caisse",
+        "target": "el recibo/el tique",
+        "example": "Guarda el recibo por si necesitas cambiar la talla.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_405",
+        "fr": "la cabine d’essayage",
+        "target": "el probador",
+        "example": "Los probadores están al fondo de la tienda.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_406",
+        "fr": "payer en espèces",
+        "target": "pagar en efectivo",
+        "example": "Prefiero pagar en efectivo en el mercado.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_407",
+        "fr": "payer par carte",
+        "target": "pagar con tarjeta",
+        "example": "¿Se puede pagar con tarjeta en esta librería?",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_408",
+        "fr": "économiser (de l’argent)",
+        "target": "ahorrar dinero",
+        "example": "Estoy ahorrando dinero para comprar una guitarra.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_409",
+        "fr": "dépenser",
+        "target": "gastar",
+        "example": "No quiero gastar toda mi paga en un solo día.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_410",
+        "fr": "un pull / chandail",
+        "target": "el jersey/el suéter",
+        "example": "Llevo un jersey de lana porque hace frío.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_411",
+        "fr": "une veste / un blouson",
+        "target": "la chaqueta",
+        "example": "Me probé una chaqueta azul muy cómoda.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_412",
+        "fr": "les baskets",
+        "target": "las zapatillas",
+        "example": "Necesito unas zapatillas nuevas para educación física.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_413",
+        "fr": "confortable / pratique",
+        "target": "cómodo",
+        "example": "Estos pantalones son muy cómodos para viajar.",
+        "theme": "ropa_compras",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_414",
+        "fr": "un jean",
+        "target": "unos vaqueros",
+        "example": "Suelo llevar unos vaqueros y una camiseta blanca.",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_415",
+        "fr": "un sweat à capuche",
+        "target": "una sudadera",
+        "example": "Compré una sudadera verde para el otoño.",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_416",
+        "fr": "une écharpe",
+        "target": "la bufanda",
+        "example": "Ponte la bufanda antes de salir en enero.",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_417",
+        "fr": "la pointure (chaussures)",
+        "target": "el número",
+        "example": "¿Tiene estas botas en el número cuarenta?",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_418",
+        "fr": "coûter",
+        "target": "costar",
+        "example": "¿Cuánto cuestan estos cuadernos?",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_419",
+        "fr": "le prix",
+        "target": "el precio",
+        "example": "El precio está indicado en la etiqueta.",
+        "theme": "ropa_compras",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_420",
+        "fr": "les chaussettes",
+        "target": "los calcetines",
+        "example": "Llevo calcetines de rayas hoy.",
+        "theme": "ropa_compras",
+        "level": "6e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_421",
+        "fr": "de seconde main / d’occasion",
+        "target": "de segunda mano",
+        "example": "Comprar ropa de segunda mano ayuda al planeta.",
+        "theme": "ropa_compras",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_422",
+        "fr": "le consommateur",
+        "target": "el consumidor",
+        "example": "Un consumidor responsable revisa el origen de los productos.",
+        "theme": "ropa_compras",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_423",
+        "fr": "mettre en ligne / téléverser",
+        "target": "subir (un archivo)",
+        "example": "Subí mi presentación al espacio digital del instituto.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_424",
+        "fr": "vérifier une source",
+        "target": "comprobar una fuente",
+        "example": "Antes de compartir una noticia hay que comprobar la fuente.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_425",
+        "fr": "fiable",
+        "target": "fiable",
+        "example": "Este periódico ofrece información fiable y contrastada.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_426",
+        "fr": "un abonné / follower",
+        "target": "un seguidor",
+        "example": "Su canal de divulgación científica tiene miles de seguidores.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_427",
+        "fr": "des données personnelles",
+        "target": "los datos personales",
+        "example": "Protege siempre tus datos personales en internet.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_428",
+        "fr": "des écouteurs",
+        "target": "los auriculares",
+        "example": "Uso auriculares para escuchar podcasts en español.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_429",
+        "fr": "un ordinateur portable",
+        "target": "el portátil",
+        "example": "Preparé el trabajo de historia en mi portátil.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_430",
+        "fr": "un site web",
+        "target": "una página web",
+        "example": "Consultamos una página web oficial para el proyecto.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_431",
+        "fr": "se déconnecter",
+        "target": "desconectarse",
+        "example": "Es sano desconectarse de las pantallas una hora antes de dormir.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_432",
+        "fr": "accro",
+        "target": "adicto",
+        "example": "No hay que volverse adicto a las notificaciones del móvil.",
+        "theme": "tecnologia_medios",
+        "level": "4e",
+        "pos": "adjectif"
+      },
+      {
+        "id": "es_433",
+        "fr": "la souris (informatique)",
+        "target": "el ratón",
+        "example": "Haz clic con el ratón para abrir el documento.",
+        "theme": "tecnologia_medios",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_434",
+        "fr": "la batterie",
+        "target": "la batería",
+        "example": "Mi teléfono se quedó sin batería por la tarde.",
+        "theme": "tecnologia_medios",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_435",
+        "fr": "une arnaque",
+        "target": "una estafa",
+        "example": "Ese mensaje que pide dinero es claramente una estafa.",
+        "theme": "tecnologia_medios",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_436",
+        "fr": "l’intelligence artificielle",
+        "target": "la inteligencia artificial",
+        "example": "Debatimos en clase sobre la inteligencia artificial.",
+        "theme": "tecnologia_medios",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_437",
+        "fr": "un titre (de journal)",
+        "target": "un titular",
+        "example": "No te quedes solo con el titular, lee el artículo entero.",
+        "theme": "tecnologia_medios",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_438",
+        "fr": "un billet aller-retour",
+        "target": "un billete de ida y vuelta",
+        "example": "Quiero un billete de ida y vuelta a Córdoba, por favor.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_439",
+        "fr": "le quai (de gare)",
+        "target": "el andén",
+        "example": "El tren de alta velocidad sale del andén número cuatro.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_440",
+        "fr": "la carte d’embarquement",
+        "target": "la tarjeta de embarque",
+        "example": "Muestra tu tarjeta de embarque en la puerta de salida.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_441",
+        "fr": "décoller",
+        "target": "despegar",
+        "example": "El avión va a despegar dentro de diez minutos.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_442",
+        "fr": "atterrir",
+        "target": "aterrizar",
+        "example": "Aterrizamos en Buenos Aires muy temprano por la mañana.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_443",
+        "fr": "rater (le train/bus)",
+        "target": "perder (el tren/autobús)",
+        "example": "Corrimos mucho para no perder el último tren.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_444",
+        "fr": "monter (dans un transport)",
+        "target": "subir a",
+        "example": "Subimos al autobús en la plaza del ayuntamiento.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_445",
+        "fr": "descendre (d’un transport)",
+        "target": "bajar de",
+        "example": "Tienes que bajar del metro en la tercera parada.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_446",
+        "fr": "un horaire",
+        "target": "un horario",
+        "example": "Consultamos el horario de los trenes hacia Sevilla.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_447",
+        "fr": "le guichet",
+        "target": "la taquilla",
+        "example": "Compramos las entradas en la taquilla de la estación.",
+        "theme": "viajes_transportes",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_448",
+        "fr": "la voiture",
+        "target": "el coche",
+        "example": "Viajamos en coche hasta la casa de mis primos.",
+        "theme": "viajes_transportes",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_449",
+        "fr": "le tramway",
+        "target": "el tranvía",
+        "example": "El tranvía es silencioso y ecológico.",
+        "theme": "viajes_transportes",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_450",
+        "fr": "le conducteur / chauffeur",
+        "target": "el conductor",
+        "example": "El conductor anunció la próxima parada.",
+        "theme": "viajes_transportes",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_451",
+        "fr": "marcher / aller à pied",
+        "target": "ir a pie/caminar",
+        "example": "Prefiero ir a pie cuando el instituto está cerca.",
+        "theme": "viajes_transportes",
+        "level": "5e",
+        "pos": "verbe"
+      },
+      {
+        "id": "es_452",
+        "fr": "la douane",
+        "target": "la aduana",
+        "example": "Al llegar del extranjero pasamos por la aduana.",
+        "theme": "viajes_transportes",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_453",
+        "fr": "un voyageur",
+        "target": "un viajero",
+        "example": "Muchos viajeros eligen el tren nocturno por comodidad.",
+        "theme": "viajes_transportes",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_454",
+        "fr": "un personnage",
+        "target": "un personaje",
+        "example": "Don Quijote es el personaje más célebre de la literatura española.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_455",
+        "fr": "un réalisateur",
+        "target": "un director de cine",
+        "example": "El director de cine presentó su nueva película en el festival.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_456",
+        "fr": "une exposition",
+        "target": "una exposición",
+        "example": "Visitamos una exposición sobre Pablo Picasso en Madrid.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_457",
+        "fr": "une coutume",
+        "target": "una costumbre",
+        "example": "Comer doce uvas en Nochevieja es una costumbre española.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_458",
+        "fr": "un défilé",
+        "target": "un desfile",
+        "example": "El desfile de los Reyes Magos ilumina las calles en enero.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_459",
+        "fr": "un costume / déguisement",
+        "target": "un disfraz",
+        "example": "Preparó un disfraz muy original para el carnaval.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_460",
+        "fr": "un feu d’artifice",
+        "target": "los fuegos artificiales",
+        "example": "La fiesta terminó con fuegos artificiales junto al mar.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_461",
+        "fr": "le flamenco",
+        "target": "el flamenco",
+        "example": "El flamenco forma parte del patrimonio cultural de Andalucía.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_462",
+        "fr": "un artiste",
+        "target": "un artista",
+        "example": "Frida Kahlo es una artista mexicana reconocida en todo el mundo.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_463",
+        "fr": "une bande dessinée",
+        "target": "un cómic/un tebeo",
+        "example": "Mafalda es un cómic argentino lleno de humor inteligente.",
+        "theme": "cultura_fiestas",
+        "level": "4e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_464",
+        "fr": "une chanson",
+        "target": "una canción",
+        "example": "Aprendimos una canción tradicional en clase de música.",
+        "theme": "cultura_fiestas",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_465",
+        "fr": "un anniversaire",
+        "target": "un cumpleaños",
+        "example": "Celebramos el cumpleaños de mi abuela con una tarta.",
+        "theme": "cultura_fiestas",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_466",
+        "fr": "un cadeau",
+        "target": "un regalo",
+        "example": "Le compré un libro como regalo de cumpleaños.",
+        "theme": "cultura_fiestas",
+        "level": "5e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_467",
+        "fr": "un chef-d’œuvre",
+        "target": "una obra maestra",
+        "example": "El Guernica de Picasso es una obra maestra del siglo XX.",
+        "theme": "cultura_fiestas",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_468",
+        "fr": "la diversité culturelle",
+        "target": "la diversidad cultural",
+        "example": "América Latina destaca por su enorme diversidad cultural.",
+        "theme": "cultura_fiestas",
+        "level": "3e",
+        "pos": "nom"
+      },
+      {
+        "id": "es_469",
+        "fr": "une légende",
+        "target": "una leyenda",
+        "example": "Leímos una antigua leyenda sobre la Alhambra de Granada.",
+        "theme": "cultura_fiestas",
+        "level": "3e",
+        "pos": "nom"
       }
     ]
   },
@@ -4449,6 +9327,186 @@
         "realTranslation": "understanding",
         "example": "This guide offers a comprehensive list.",
         "trapNote": "Compréhensif se dit understanding."
+      },
+      {
+        "id": "ff_en_39",
+        "word": "argument",
+        "falseFriendFr": "un argument (raison)",
+        "realMeaningFr": "une dispute",
+        "realTranslation": "a point / a reason",
+        "example": "They had a silly argument about who forgot the keys.",
+        "trapNote": "Pour dire un argument dans un débat, utilise « a point » ou « a reason »."
+      },
+      {
+        "id": "ff_en_40",
+        "word": "camera",
+        "falseFriendFr": "une caméra (vidéo)",
+        "realMeaningFr": "un appareil photo",
+        "realTranslation": "a video camera / camcorder",
+        "example": "I took my camera to photograph the mountains.",
+        "trapNote": "En anglais, camera désigne d’abord un appareil photo."
+      },
+      {
+        "id": "ff_en_41",
+        "word": "caution",
+        "falseFriendFr": "une caution (argent)",
+        "realMeaningFr": "la prudence, précaution",
+        "realTranslation": "a deposit",
+        "example": "Drive with caution because the road is icy.",
+        "trapNote": "Une caution financière se dit « a deposit »."
+      },
+      {
+        "id": "ff_en_42",
+        "word": "conductor",
+        "falseFriendFr": "un conducteur (voiture)",
+        "realMeaningFr": "un chef d’orchestre / contrôleur",
+        "realTranslation": "a driver",
+        "example": "The orchestra followed every gesture of the conductor.",
+        "trapNote": "Un conducteur de voiture ou de bus se dit « a driver »."
+      },
+      {
+        "id": "ff_en_43",
+        "word": "confident",
+        "falseFriendFr": "un confident",
+        "realMeaningFr": "sûr de soi, confiant",
+        "realTranslation": "a confidant",
+        "example": "She feels confident before her oral presentation.",
+        "trapNote": "Confident est un adjectif qui signifie confiant."
+      },
+      {
+        "id": "ff_en_44",
+        "word": "current",
+        "falseFriendFr": "courant (ordinaire)",
+        "realMeaningFr": "actuel, en cours",
+        "realTranslation": "common / ordinary",
+        "example": "What is the current temperature outside?",
+        "trapNote": "Courant au sens d’ordinaire se dit « common »."
+      },
+      {
+        "id": "ff_en_45",
+        "word": "engaged",
+        "falseFriendFr": "engagé (militant)",
+        "realMeaningFr": "fiancé(e) / occupé(e)",
+        "realTranslation": "committed / involved",
+        "example": "My sister got engaged last summer in Rome.",
+        "trapNote": "Un citoyen engagé se dit « committed » ou « involved »."
+      },
+      {
+        "id": "ff_en_46",
+        "word": "fabric",
+        "falseFriendFr": "une fabrique / usine",
+        "realMeaningFr": "un tissu, une étoffe",
+        "realTranslation": "a factory",
+        "example": "This scarf is made of very soft cotton fabric.",
+        "trapNote": "Une usine se dit « a factory »."
+      },
+      {
+        "id": "ff_en_47",
+        "word": "gentle",
+        "falseFriendFr": "gentil",
+        "realMeaningFr": "doux, délicat, calme",
+        "realTranslation": "kind / nice",
+        "example": "A gentle breeze blew across the beach.",
+        "trapNote": "Gentil se traduit par « kind » ou « nice »."
+      },
+      {
+        "id": "ff_en_48",
+        "word": "grief",
+        "falseFriendFr": "un grief (reproche)",
+        "realMeaningFr": "un grand chagrin, le deuil",
+        "realTranslation": "a grievance / complaint",
+        "example": "The family supported each other in their grief.",
+        "trapNote": "Un reproche ou grief se dit « a complaint »."
+      },
+      {
+        "id": "ff_en_49",
+        "word": "hazard",
+        "falseFriendFr": "le hasard",
+        "realMeaningFr": "un danger, un risque",
+        "realTranslation": "chance / luck",
+        "example": "Wet leaves on the road can be a serious hazard.",
+        "trapNote": "Par hasard se dit « by chance »."
+      },
+      {
+        "id": "ff_en_50",
+        "word": "injured",
+        "falseFriendFr": "injurié / insulté",
+        "realMeaningFr": "blessé",
+        "realTranslation": "insulted",
+        "example": "Two players were injured during the rugby match.",
+        "trapNote": "Insulté se dit « insulted »."
+      },
+      {
+        "id": "ff_en_51",
+        "word": "jolly",
+        "falseFriendFr": "joli",
+        "realMeaningFr": "joyeux, gai",
+        "realTranslation": "pretty / lovely",
+        "example": "Everyone was in a jolly mood at the party.",
+        "trapNote": "Joli se dit « pretty » ou « lovely »."
+      },
+      {
+        "id": "ff_en_52",
+        "word": "large",
+        "falseFriendFr": "large (en largeur)",
+        "realMeaningFr": "grand, vaste",
+        "realTranslation": "wide",
+        "example": "They live in a large house with a big garden.",
+        "trapNote": "Large (contraire d’étroit) se dit « wide »."
+      },
+      {
+        "id": "ff_en_53",
+        "word": "physician",
+        "falseFriendFr": "un physicien",
+        "realMeaningFr": "un médecin",
+        "realTranslation": "a physicist",
+        "example": "The physician prescribed rest and plenty of water.",
+        "trapNote": "Un physicien (sciences physiques) se dit « a physicist »."
+      },
+      {
+        "id": "ff_en_54",
+        "word": "preservative",
+        "falseFriendFr": "un préservatif",
+        "realMeaningFr": "un conservateur alimentaire",
+        "realTranslation": "a condom",
+        "example": "This organic jam contains no artificial preservatives.",
+        "trapNote": "Attention au contresens ! Sur une étiquette alimentaire, preservative = conservateur."
+      },
+      {
+        "id": "ff_en_55",
+        "word": "terrific",
+        "falseFriendFr": "terrifiant",
+        "realMeaningFr": "formidable, génial",
+        "realTranslation": "terrifying",
+        "example": "You did a terrific job on your English project!",
+        "trapNote": "Terrifiant se dit « terrifying » (avec -ing)."
+      },
+      {
+        "id": "ff_en_56",
+        "word": "tissue",
+        "falseFriendFr": "un tissu (vêtement)",
+        "realMeaningFr": "un mouchoir en papier",
+        "realTranslation": "fabric / cloth",
+        "example": "Could you pass me a tissue? I have a cold.",
+        "trapNote": "Du tissu de vêtement se dit « fabric » ou « cloth »."
+      },
+      {
+        "id": "ff_en_57",
+        "word": "inconvenient",
+        "falseFriendFr": "un inconvénient (nom)",
+        "realMeaningFr": "peu pratique, incommode (adj.)",
+        "realTranslation": "a drawback / disadvantage",
+        "example": "The train leaves at 5 am, which is very inconvenient.",
+        "trapNote": "Un inconvénient (nom) se dit « a drawback » ou « a disadvantage »."
+      },
+      {
+        "id": "ff_en_58",
+        "word": "estate",
+        "falseFriendFr": "un État (pays)",
+        "realMeaningFr": "un domaine, une propriété",
+        "realTranslation": "a state",
+        "example": "The historic country estate is open to visitors on Sundays.",
+        "trapNote": "Un État (pays / gouvernement) se dit « a state »."
       }
     ],
     "es": [
@@ -4703,6 +9761,186 @@
         "realTranslation": "tener esperanza",
         "example": "Te espero delante de la estación a las seis.",
         "trapNote": "Esperar signifie d'abord attendre."
+      },
+      {
+        "id": "ff_es_29",
+        "word": "asistir",
+        "falseFriendFr": "assister (aider)",
+        "realMeaningFr": "assister à (être présent)",
+        "realTranslation": "ayudar",
+        "example": "Ayer asistí a un concierto de guitarra en el teatro.",
+        "trapNote": "Aider quelqu’un se dit « ayudar »."
+      },
+      {
+        "id": "ff_es_30",
+        "word": "la broma",
+        "falseFriendFr": "la brume",
+        "realMeaningFr": "la blague, plaisanterie",
+        "realTranslation": "la bruma / la niebla",
+        "example": "No te enfades, solo era una broma.",
+        "trapNote": "La brume ou le brouillard se dit « la niebla »."
+      },
+      {
+        "id": "ff_es_31",
+        "word": "la cama",
+        "falseFriendFr": "la came / le camée",
+        "realMeaningFr": "le lit",
+        "realTranslation": "el camafeo",
+        "example": "Hago mi cama todas las mañanas antes de desayunar.",
+        "trapNote": "En espagnol, cama signifie tout simplement le lit."
+      },
+      {
+        "id": "ff_es_32",
+        "word": "la cartera",
+        "falseFriendFr": "le quartier / le carter",
+        "realMeaningFr": "le portefeuille / cartable",
+        "realTranslation": "el barrio",
+        "example": "Perdió su cartera en el autobús escolar.",
+        "trapNote": "Un quartier se dit « el barrio »."
+      },
+      {
+        "id": "ff_es_33",
+        "word": "la cena",
+        "falseFriendFr": "la scène (de théâtre)",
+        "realMeaningFr": "le dîner (repas du soir)",
+        "realTranslation": "el escenario / la escena",
+        "example": "La cena está lista a las nueve de la noche.",
+        "trapNote": "La scène de théâtre se dit « el escenario » ou « la escena »."
+      },
+      {
+        "id": "ff_es_34",
+        "word": "la cola",
+        "falseFriendFr": "la colle",
+        "realMeaningFr": "la queue (file d’attente ou animal)",
+        "realTranslation": "el pegamento",
+        "example": "Había mucha cola delante del museo.",
+        "trapNote": "La colle (fourniture scolaire) se dit « el pegamento »."
+      },
+      {
+        "id": "ff_es_35",
+        "word": "el curso",
+        "falseFriendFr": "une course (à pied)",
+        "realMeaningFr": "l’année scolaire / le cours",
+        "realTranslation": "la carrera",
+        "example": "El curso escolar empieza en septiembre.",
+        "trapNote": "Une course se dit « una carrera »."
+      },
+      {
+        "id": "ff_es_36",
+        "word": "débil",
+        "falseFriendFr": "débile (idiot)",
+        "realMeaningFr": "faible, fragile",
+        "realTranslation": "tonto / absurdo",
+        "example": "Me siento un poco débil después de la gripe.",
+        "trapNote": "Débil n’est pas une insulte : il signifie faible (contraire de fuerte)."
+      },
+      {
+        "id": "ff_es_37",
+        "word": "la estación",
+        "falseFriendFr": "une station uniquement",
+        "realMeaningFr": "la gare / la saison (de l’année)",
+        "realTranslation": "la parada (arrêt)",
+        "example": "La primavera es mi estación favorita del año.",
+        "trapNote": "La estación désigne aussi bien la gare que les 4 saisons !"
+      },
+      {
+        "id": "ff_es_38",
+        "word": "la fábrica",
+        "falseFriendFr": "le tissu (fabric EN)",
+        "realMeaningFr": "l’usine",
+        "realTranslation": "la tela",
+        "example": "Mi tío trabaja en una fábrica de paneles solares.",
+        "trapNote": "Le tissu se dit « la tela »."
+      },
+      {
+        "id": "ff_es_39",
+        "word": "luego",
+        "falseFriendFr": "longtemps",
+        "realMeaningFr": "ensuite, plus tard",
+        "realTranslation": "mucho tiempo",
+        "example": "Primero hago los deberes y luego salgo con mis amigos.",
+        "trapNote": "Hasta luego = À plus tard !"
+      },
+      {
+        "id": "ff_es_40",
+        "word": "el pariente",
+        "falseFriendFr": "le parent (père/mère)",
+        "realMeaningFr": "un proche, membre de la famille",
+        "realTranslation": "los padres",
+        "example": "En Navidad invitamos a varios parientes de Valencia.",
+        "trapNote": "Père et mère se dit « los padres », pas « los parientes »."
+      },
+      {
+        "id": "ff_es_41",
+        "word": "el pastel",
+        "falseFriendFr": "un pastel (crayon)",
+        "realMeaningFr": "le gâteau, la pâtisserie",
+        "realTranslation": "el lápiz pastel",
+        "example": "Compramos un pastel de chocolate para la fiesta.",
+        "trapNote": "Un gâteau se dit « un pastel » ou « una tarta »."
+      },
+      {
+        "id": "ff_es_42",
+        "word": "pegar",
+        "falseFriendFr": "payer",
+        "realMeaningFr": "coller / frapper",
+        "realTranslation": "pagar",
+        "example": "Pega esta ficha en tu cuaderno de español.",
+        "trapNote": "Attention à la voyelle : pagar = payer, pegar = coller."
+      },
+      {
+        "id": "ff_es_43",
+        "word": "presumir",
+        "falseFriendFr": "présumer (supposer)",
+        "realMeaningFr": "se vanter, frimer",
+        "realTranslation": "suponer / imaginar",
+        "example": "No le gusta presumir de sus buenas notas.",
+        "trapNote": "Supposer se dit « suponer »."
+      },
+      {
+        "id": "ff_es_44",
+        "word": "pronto",
+        "falseFriendFr": "prompt / rapide",
+        "realMeaningFr": "tôt, bientôt",
+        "realTranslation": "rápido",
+        "example": "Volveremos pronto a visitar Granada.",
+        "trapNote": "Pronto indique le temps (tôt / bientôt), pas la vitesse."
+      },
+      {
+        "id": "ff_es_45",
+        "word": "el rato",
+        "falseFriendFr": "le rat",
+        "realMeaningFr": "un moment, un instant",
+        "realTranslation": "la rata",
+        "example": "Estudiamos un rato antes de cenar.",
+        "trapNote": "Un rat se dit « la rata » (féminin) ; un rato = un petit moment."
+      },
+      {
+        "id": "ff_es_46",
+        "word": "la silla",
+        "falseFriendFr": "le cil",
+        "realMeaningFr": "la chaise",
+        "realTranslation": "la pestaña",
+        "example": "Siéntate en esta silla cerca de la ventana.",
+        "trapNote": "Les cils se disent « las pestañas »."
+      },
+      {
+        "id": "ff_es_47",
+        "word": "la tienda",
+        "falseFriendFr": "la tente (seul)",
+        "realMeaningFr": "le magasin, la boutique",
+        "realTranslation": "la tienda de campaña (tente)",
+        "example": "Compré este cuaderno en la tienda del barrio.",
+        "trapNote": "Seul, la tienda désigne presque toujours un magasin."
+      },
+      {
+        "id": "ff_es_48",
+        "word": "el vino tinto",
+        "falseFriendFr": "le vin teinté / rosé",
+        "realMeaningFr": "le vin rouge",
+        "realTranslation": "el vino rosado",
+        "example": "La región de La Rioja es famosa por su vino tinto.",
+        "trapNote": "Vin rouge se dit toujours « vino tinto », jamais « vino rojo »."
       }
     ]
   },

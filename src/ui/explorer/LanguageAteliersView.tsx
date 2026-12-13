@@ -2,14 +2,18 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { isAiFeatureEnabled } from '../../core/ai-connector';
 import { normalizeText } from '../../core/grading';
 import { getSpeechStatus, onVoicesChanged, speakText, stopSpeech } from '../../core/speech';
-import type { GradeLevel, LanguageBank, LanguageCode, SubjectId } from '../../core/types';
+import type { GradeLevel, LanguageCode, SubjectId } from '../../core/types';
 import { getLanguageBank } from '../../data/registry';
-import { gradeEssayWithAi, type AiEssayGradeResult } from '../../engines/ai-workflows';
-import { AiLanguageCoach } from '../ai/AiLanguageCoach';
+import {
+  generateAudioComprehensionWithAi,
+  generateWritingPromptWithAi,
+  gradeEssayWithAi,
+  type AiEssayGradeResult,
+} from '../../engines/ai-workflows';
+import { AiLanguageCoach, type AiLanguageCoachVocabLaunch } from '../ai/AiLanguageCoach';
 import {
   buildAudioDictationDrill,
   buildConjugationDrill,
-  buildConnectorsDrill,
   buildGrammarDrill,
   buildIrregularDrill,
   buildValeursDesTempsDrill,
@@ -18,84 +22,38 @@ import {
   explainGrammarError,
   getAudioComprehensionDrills,
   getConjugationHeatmap,
+  getConjugationTable,
   getConnectors,
-  getFalseFriendsDrill,
   getGrammarRules,
   getIrregularVerbs,
-  getVocabDrill,
+  getVocabMasteryMeta,
   getWritingPrompts,
   recordConjugationResult,
   recordGrammarResult,
   recordIrregularResult,
-  recordVocabResult,
   type AudioDictationSource,
   type GrammarDrillItem,
   type IrregularDrillItem,
   type IrregularDrillMode,
-  type VocabDrillMode,
 } from '../../engines/language-ateliers.js';
-import type { AppDatabase } from '../../storage/db';
 import { RichText } from '../components/RichText';
 import { useApp } from '../state/AppContext';
-
-type LangTab = 'verbs' | 'grammar' | 'conjugation' | 'vocab' | 'audio' | 'writing';
-type LevelChoice = 'all' | GradeLevel;
-
-const ALL_LEVEL_OPTIONS: readonly { id: LevelChoice; label: string }[] = [
-  { id: '4e', label: '4e' },
-  { id: 'all', label: 'Tous' },
-  { id: '6e', label: '6e' },
-  { id: '5e', label: '5e' },
-  { id: '3e', label: '3e' },
-];
-
-const GRAMMAR_LEVEL_OPTIONS: readonly { id: LevelChoice; label: string }[] = [
-  { id: '4e', label: '4e' },
-  { id: 'all', label: 'Toutes' },
-  { id: '6e', label: '6e' },
-  { id: '5e', label: '5e' },
-  { id: '3e', label: '3e' },
-];
-
-const WRITING_LEVEL_OPTIONS: readonly { id: '4e' | '3e' | 'all'; label: string }[] = [
-  { id: '4e', label: '4e' },
-  { id: '3e', label: '3e' },
-  { id: 'all', label: 'Tous' },
-];
-
-const VALEURS_LEVEL_OPTIONS: readonly { id: '4e' | '5e' | '3e' | 'all'; label: string }[] = [
-  { id: '4e', label: '4e' },
-  { id: 'all', label: 'Tous' },
-  { id: '5e', label: '5e' },
-  { id: '3e', label: '3e' },
-];
-
-const EMPTY_INPUT_MSG = 'Écris une réponse avant de vérifier.';
-
-interface SharedTabProps {
-  activeLang: LanguageCode;
-  db: AppDatabase;
-  mutateLangDb: (
-    mutator: (draft: AppDatabase) => void,
-    opts?: { countActivity?: boolean },
-  ) => void;
-  bank: LanguageBank;
-  voicesVersion: number;
-  onSelectLang: (lang: LanguageCode) => void;
-  onSelectTab: (tab: LangTab) => void;
-}
-
-const selectCls =
-  'w-full sm:w-auto max-w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-1.5 text-xs sm:text-sm';
-
-const inputCls =
-  'w-full sm:flex-1 min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-xs sm:text-sm';
-
-const pillActiveCls =
-  'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]';
-
-const pillIdleCls =
-  'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]';
+import {
+  ALL_LEVEL_OPTIONS,
+  EMPTY_INPUT_MSG,
+  getMasteryBadgeClasses,
+  GRAMMAR_LEVEL_OPTIONS,
+  inputCls,
+  pillActiveCls,
+  pillIdleCls,
+  selectCls,
+  VALEURS_LEVEL_OPTIONS,
+  WRITING_LEVEL_OPTIONS,
+  type LangTab,
+  type LevelChoice,
+  type SharedTabProps,
+} from './langAtelierShared';
+import { VocabAtelierTab } from './VocabAtelierTab';
 
 // ============================================================================
 // TAB 1 — VERBES IRRÉGULIERS (EN — F13)
@@ -123,7 +81,7 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
   const [subView, setSubView] = useState<'drill' | 'table'>('drill');
   const [mode, setMode] = useState<IrregularDrillMode>('inf_to_past');
   const [family, setFamily] = useState<string>('all');
-  const [level, setLevel] = useState<LevelChoice>('4e');
+  const [level, setLevel] = useState<LevelChoice>('up_to_4e');
   const [seriesNonce, setSeriesNonce] = useState(0);
 
   // Drill input & grading state (per card index)
@@ -293,7 +251,7 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
         <div>
           <h2 className="text-lg font-extrabold m-0">Verbes irréguliers anglais (115 verbes · 8 familles)</h2>
           <p className="text-xs text-[var(--muted)] m-0">
-            Répétition espacée Leitner (Boîtes 1 à 5) + prononciation audio &amp; IPA.
+            Consulte d&apos;abord le tableau des 115 verbes par sonorité, puis entraîne-toi : les verbes ratés reviennent automatiquement plus vite.
           </p>
         </div>
 
@@ -421,7 +379,7 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
             <div className="space-y-3">
               {drill.map((item, idx) => {
                 const cardKey = `${seriesNonce}-${item.verbId}-${idx}`;
-                const liveBox = db.langSRS.enIrr[item.verbId]?.box ?? 1;
+                const liveMastery = getVocabMasteryMeta(db.langSRS.enIrr[item.verbId]);
                 const checked = checkedMap[cardKey];
                 const notice = emptyNotice[cardKey];
                 const picked = qcmChoices[cardKey];
@@ -435,8 +393,12 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-extrabold text-[var(--ink)]">{item.q}</span>
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                            Boîte {liveBox}/5
+                          <span
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${getMasteryBadgeClasses(
+                              liveMastery.status,
+                            )}`}
+                          >
+                            {liveMastery.label}
                           </span>
                         </div>
                         <div
@@ -725,46 +687,53 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
                   <th className="p-2.5 font-bold">Français</th>
                   <th className="p-2.5 font-bold">IPA</th>
                   <th className="p-2.5 font-bold">Famille</th>
-                  <th className="p-2.5 font-bold">Boîte</th>
+                  <th className="p-2.5 font-bold">Maîtrise</th>
                   <th className="p-2.5 font-bold">Audio</th>
                 </tr>
               </thead>
               <tbody>
-                {tableVerbs.map((v) => (
-                  <tr
-                    key={v.id}
-                    className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-2)]/60"
-                  >
-                    <td className="p-2.5 font-bold text-[var(--ink)]">{v.base}</td>
-                    <td className="p-2.5">{v.pret}</td>
-                    <td className="p-2.5">{v.pp}</td>
-                    <td className="p-2.5 text-[var(--ink-soft)]">{v.fr}</td>
-                    <td className="p-2.5 font-mono text-xs text-[var(--muted)] whitespace-nowrap">
-                      {v.ipa.join(' · ')}
-                    </td>
-                    <td className="p-2.5 text-xs text-[var(--ink-soft)]">{v.familyLabel}</td>
-                    <td className="p-2.5">
-                      <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)]">
-                        {v.box}/5
-                      </span>
-                    </td>
-                    <td className="p-2.5">
-                      <button
-                        type="button"
-                        data-testid="audio-play-btn"
-                        onClick={() =>
-                          speakText(`${v.base}, ${v.pret.split('/')[0]}, ${v.pp.split('/')[0]}`, 'en-GB', {
-                            rate: db.settings.speechRate,
-                          })
-                        }
-                        className="cap-btn-soft px-2 py-1 text-xs"
-                        aria-label={`Écouter ${v.base}`}
-                      >
-                        🔊
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {tableVerbs.map((v) => {
+                  const vMastery = getVocabMasteryMeta(db.langSRS.enIrr[v.id]);
+                  return (
+                    <tr
+                      key={v.id}
+                      className="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-2)]/60"
+                    >
+                      <td className="p-2.5 font-bold text-[var(--ink)]">{v.base}</td>
+                      <td className="p-2.5">{v.pret}</td>
+                      <td className="p-2.5">{v.pp}</td>
+                      <td className="p-2.5 text-[var(--ink-soft)]">{v.fr}</td>
+                      <td className="p-2.5 font-mono text-xs text-[var(--muted)] whitespace-nowrap">
+                        {v.ipa.join(' · ')}
+                      </td>
+                      <td className="p-2.5 text-xs text-[var(--ink-soft)]">{v.familyLabel}</td>
+                      <td className="p-2.5 whitespace-nowrap">
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${getMasteryBadgeClasses(
+                            vMastery.status,
+                          )}`}
+                        >
+                          {vMastery.label}
+                        </span>
+                      </td>
+                      <td className="p-2.5">
+                        <button
+                          type="button"
+                          data-testid="audio-play-btn"
+                          onClick={() =>
+                            speakText(`${v.base}, ${v.pret.split('/')[0]}, ${v.pp.split('/')[0]}`, 'en-GB', {
+                              rate: db.settings.speechRate,
+                            })
+                          }
+                          className="cap-btn-soft px-2 py-1 text-xs"
+                          aria-label={`Écouter ${v.base}`}
+                        >
+                          🔊
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -779,7 +748,7 @@ const IrregularVerbsTab: React.FC<SharedTabProps> = ({
 // ============================================================================
 
 const GrammarAtelierTab: React.FC<SharedTabProps> = ({ activeLang, db, mutateLangDb }) => {
-  const [level, setLevel] = useState<LevelChoice>('4e');
+  const [level, setLevel] = useState<LevelChoice>('up_to_4e');
   const [ruleId, setRuleId] = useState<string>('all');
   const [seriesNonce, setSeriesNonce] = useState(0);
   const [gramInputs, setGramInputs] = useState<Record<number, string>>({});
@@ -789,7 +758,7 @@ const GrammarAtelierTab: React.FC<SharedTabProps> = ({ activeLang, db, mutateLan
 
   // Reset cleanly on activeLang change
   useEffect(() => {
-    setLevel('4e');
+    setLevel('up_to_4e');
     setRuleId('all');
     setGramInputs({});
     setGramChoices({});
@@ -1151,717 +1120,7 @@ const GrammarAtelierTab: React.FC<SharedTabProps> = ({ activeLang, db, mutateLan
   );
 };
 
-// ============================================================================
-// TAB 3 — VOCABULAIRE SRS, FAUX-AMIS & CONNECTEURS LOGIQUES (F15)
-// ============================================================================
-
-const VOCAB_MODES: readonly { id: VocabDrillMode; label: string }[] = [
-  { id: 'fr_to_target', label: 'Français → Langue cible' },
-  { id: 'target_to_fr', label: 'Langue cible → Français' },
-  { id: 'qcm', label: 'QCM (Cible → FR)' },
-  { id: 'qcm_fr_to_target', label: 'QCM (FR → Cible)' },
-];
-
-const VocabAtelierTab: React.FC<SharedTabProps> = ({
-  activeLang,
-  db,
-  mutateLangDb,
-  bank,
-}) => {
-  const dbRef = useRef(db);
-  dbRef.current = db;
-
-  const [subMode, setSubMode] = useState<'srs' | 'false_friends' | 'connectors'>(
-    activeLang === 'fr' ? 'connectors' : 'srs',
-  );
-  const effectiveSubMode: 'srs' | 'false_friends' | 'connectors' =
-    activeLang === 'fr' ? 'connectors' : subMode;
-  const [theme, setTheme] = useState<string>('all');
-  const [level, setLevel] = useState<LevelChoice>('4e');
-  const [mode, setMode] = useState<VocabDrillMode>('fr_to_target');
-  const [seriesNonce, setSeriesNonce] = useState(0);
-
-  // SRS vocab card state (keyed by vocabId)
-  const [vocabInputs, setVocabInputs] = useState<Record<string, string>>({});
-  const [vocabRevealed, setVocabRevealed] = useState<Record<string, boolean>>({});
-  const [vocabChecked, setVocabChecked] = useState<Record<string, { ok: boolean; msg: string }>>({});
-  const [vocabRated, setVocabRated] = useState<Record<string, 'known' | 'review'>>({});
-  const [vocabQcmPicked, setVocabQcmPicked] = useState<Record<string, number>>({});
-  const [vocabEmptyNotice, setVocabEmptyNotice] = useState<Record<string, string>>({});
-
-  // False friends state
-  const [ffChoices, setFfChoices] = useState<Record<string, number>>({});
-
-  // Connectors state
-  const [connView, setConnView] = useState<'cards' | 'quiz'>('cards');
-  const [fnFilter, setFnFilter] = useState<string>('all');
-  const [connChoices, setConnChoices] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    stopSpeech();
-    setSubMode(activeLang === 'fr' ? 'connectors' : 'srs');
-    setTheme('all');
-    setLevel('4e');
-    setMode('fr_to_target');
-    setVocabInputs({});
-    setVocabRevealed({});
-    setVocabChecked({});
-    setVocabRated({});
-    setVocabQcmPicked({});
-    setVocabEmptyNotice({});
-    setFfChoices({});
-    setFnFilter('all');
-    setConnChoices({});
-    setSeriesNonce((n) => n + 1);
-  }, [activeLang]);
-
-  const resetSeries = () => {
-    stopSpeech();
-    setVocabInputs({});
-    setVocabRevealed({});
-    setVocabChecked({});
-    setVocabRated({});
-    setVocabQcmPicked({});
-    setVocabEmptyNotice({});
-    setFfChoices({});
-    setConnChoices({});
-    setSeriesNonce((n) => n + 1);
-  };
-
-  const vocabDrill = useMemo(() => {
-    if (activeLang === 'fr') return [];
-    return getVocabDrill(activeLang, { count: 8, theme, level, mode }, dbRef.current);
-  }, [activeLang, theme, level, mode, seriesNonce]);
-
-  const falseFriendsDrill = useMemo(() => {
-    if (activeLang === 'fr') return [];
-    return getFalseFriendsDrill(activeLang, 8);
-  }, [activeLang, seriesNonce]);
-
-  const connectorsList = useMemo(
-    () => getConnectors(activeLang, fnFilter),
-    [activeLang, fnFilter],
-  );
-
-  const connectorsQuiz = useMemo(
-    () => buildConnectorsDrill(activeLang, 8),
-    [activeLang, seriesNonce],
-  );
-
-  const themes = activeLang === 'es' ? bank.vocabSrs.themes.es : bank.vocabSrs.themes.en;
-
-  const recordVocabOnce = (vocabId: string, known: boolean) => {
-    if (activeLang === 'fr') return;
-    if (vocabRated[vocabId]) return;
-    setVocabRated((p) => ({ ...p, [vocabId]: known ? 'known' : 'review' }));
-    mutateLangDb((draft) => {
-      recordVocabResult(draft, activeLang, vocabId, known);
-    });
-  };
-
-  return (
-    <div className="space-y-4 min-w-0">
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div>
-          <h2 className="text-lg font-extrabold m-0">
-            {activeLang === 'fr' ? 'Connecteurs logiques' : 'Vocabulaire, Faux-amis & Connecteurs'}
-          </h2>
-          <p className="text-xs text-[var(--muted)] m-0">
-            {activeLang === 'fr'
-              ? '38 connecteurs logiques classés par fonction + quiz d’application.'
-              : 'Cartes SRS (boîtes Leitner), pièges des faux-amis et 114 connecteurs logiques.'}
-          </p>
-        </div>
-
-        <div role="tablist" aria-label="Sous-modes vocabulaire" className="flex flex-wrap gap-1.5">
-          {activeLang !== 'fr' && (
-            <>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={effectiveSubMode === 'srs'}
-                onClick={() => {
-                  stopSpeech();
-                  setSubMode('srs');
-                }}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                  effectiveSubMode === 'srs' ? pillActiveCls : pillIdleCls
-                }`}
-              >
-                Vocabulaire SRS
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={effectiveSubMode === 'false_friends'}
-                onClick={() => {
-                  stopSpeech();
-                  setSubMode('false_friends');
-                }}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                  effectiveSubMode === 'false_friends' ? pillActiveCls : pillIdleCls
-                }`}
-              >
-                Faux-amis
-              </button>
-            </>
-          )}
-          <button
-            type="button"
-            role="tab"
-            aria-selected={effectiveSubMode === 'connectors'}
-            onClick={() => {
-              stopSpeech();
-              setSubMode('connectors');
-            }}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-              effectiveSubMode === 'connectors' ? pillActiveCls : pillIdleCls
-            }`}
-          >
-            Connecteurs logiques
-          </button>
-        </div>
-      </div>
-
-      {/* SUB-MODE 1: VOCAB SRS (EN / ES) */}
-      {activeLang !== 'fr' && effectiveSubMode === 'srs' && (
-        <div className="space-y-4 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3">
-            <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
-              <span>Thème</span>
-              <select
-                aria-label="Filtrer par thème de vocabulaire"
-                value={theme}
-                onChange={(e) => {
-                  setTheme(e.target.value);
-                  resetSeries();
-                }}
-                className={selectCls}
-              >
-                <option value="all">Tous les thèmes</option>
-                {themes.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.fr} ({t.label})
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
-              <span>Niveau</span>
-              <select
-                aria-label="Filtrer par niveau de vocabulaire"
-                value={level}
-                onChange={(e) => {
-                  setLevel(e.target.value as LevelChoice);
-                  resetSeries();
-                }}
-                className={selectCls}
-              >
-                {ALL_LEVEL_OPTIONS.map((lv) => (
-                  <option key={lv.id} value={lv.id}>
-                    {lv.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
-              <span>Mode</span>
-              <select
-                aria-label="Mode d'exercice de vocabulaire"
-                value={mode}
-                onChange={(e) => {
-                  setMode(e.target.value as VocabDrillMode);
-                  resetSeries();
-                }}
-                className={selectCls}
-              >
-                {VOCAB_MODES.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <button
-              type="button"
-              onClick={resetSeries}
-              className="cap-btn-soft px-3 py-1.5 text-xs font-bold sm:ml-auto shrink-0"
-            >
-              ↻ Nouvelle série
-            </button>
-          </div>
-
-          {vocabDrill.length === 0 ? (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm space-y-2">
-              <p className="m-0 text-[var(--ink-soft)]">
-                Aucun mot trouvé pour ce thème et ce niveau.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setTheme('all');
-                  setLevel('all');
-                  resetSeries();
-                }}
-                className="cap-btn-primary px-3.5 py-1.5 text-xs"
-              >
-                Réinitialiser les filtres
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {vocabDrill.map((item) => {
-                const key = `${seriesNonce}-${item.vocabId}`;
-                const liveBox = db.langSRS.vocab[activeLang][item.vocabId]?.box ?? item.srsBox;
-                const isRevealed = Boolean(vocabRevealed[item.vocabId]);
-                const checked = vocabChecked[item.vocabId];
-                const rated = vocabRated[item.vocabId];
-                const qcmPicked = vocabQcmPicked[item.vocabId];
-                const notice = vocabEmptyNotice[item.vocabId];
-
-                const handleCheckVocabText = () => {
-                  if (item.t !== 'text') return;
-                  const val = (vocabInputs[item.vocabId] ?? '').trim();
-                  if (!val) {
-                    setVocabEmptyNotice((p) => ({ ...p, [item.vocabId]: EMPTY_INPUT_MSG }));
-                    return;
-                  }
-                  const ok = item.a.some((ans) => normalizeText(ans) === normalizeText(val));
-                  setVocabChecked((p) => ({
-                    ...p,
-                    [item.vocabId]: {
-                      ok,
-                      msg: ok ? `✓ Correct ! ${item.x}` : `✗ Attendu : ${item.a[0] ?? ''} — ${item.x}`,
-                    },
-                  }));
-                  setVocabRevealed((p) => ({ ...p, [item.vocabId]: true }));
-                  setVocabEmptyNotice((p) => ({ ...p, [item.vocabId]: '' }));
-                  recordVocabOnce(item.vocabId, ok);
-                };
-
-                return (
-                  <article
-                    key={key}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2.5 min-w-0 flex flex-col justify-between"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="space-y-1 min-w-0">
-                          <div className="text-sm font-extrabold text-[var(--ink)] break-words">
-                            {item.q}
-                          </div>
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted)]">
-                              {item.pos}
-                            </span>
-                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                              Boîte {liveBox}/5
-                            </span>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          data-testid="audio-play-btn"
-                          onClick={() =>
-                            speakText(item.speakText, item.speechLang, {
-                              rate: db.settings.speechRate,
-                            })
-                          }
-                          className="cap-btn-soft px-2.5 py-1 text-xs shrink-0"
-                          aria-label={`Écouter ${item.speakText}`}
-                        >
-                          🔊
-                        </button>
-                      </div>
-
-                      {item.t === 'text' ? (
-                        !isRevealed ? (
-                          <div className="space-y-2 pt-1">
-                            <div className="flex flex-col sm:flex-row gap-2">
-                              <input
-                                type="text"
-                                value={vocabInputs[item.vocabId] ?? ''}
-                                onChange={(e) => {
-                                  setVocabInputs((p) => ({
-                                    ...p,
-                                    [item.vocabId]: e.target.value,
-                                  }));
-                                  setVocabEmptyNotice((p) =>
-                                    p[item.vocabId] ? { ...p, [item.vocabId]: '' } : p,
-                                  );
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') handleCheckVocabText();
-                                }}
-                                placeholder="Tape la traduction (facultatif)..."
-                                aria-label={`Traduction pour ${item.q}`}
-                                className={inputCls}
-                              />
-                              <button
-                                type="button"
-                                onClick={handleCheckVocabText}
-                                className="cap-btn-primary px-3 py-1.5 text-xs shrink-0"
-                              >
-                                Vérifier
-                              </button>
-                            </div>
-                            {notice && (
-                              <p className="text-xs font-semibold text-[var(--amber)] m-0">
-                                {notice}
-                              </p>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setVocabRevealed((p) => ({ ...p, [item.vocabId]: true }))
-                              }
-                              className="cap-btn-soft w-full py-1.5 text-xs font-semibold"
-                            >
-                              Voir la traduction
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="space-y-2 pt-1">
-                            {checked && (
-                              <div
-                                className={`rounded-xl px-3 py-2 text-xs font-semibold border ${
-                                  checked.ok
-                                    ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/35'
-                                    : 'bg-[var(--rose-soft)] text-[var(--rose)] border-[var(--rose)]/35'
-                                }`}
-                              >
-                                {checked.msg}
-                              </div>
-                            )}
-                            <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3 space-y-1">
-                              <div className="text-sm font-extrabold text-[var(--accent)]">
-                                {item.a[0] ?? ''}
-                              </div>
-                              <p className="text-xs text-[var(--ink-soft)] m-0">{item.x}</p>
-                              {item.example && (
-                                <p className="text-xs italic text-[var(--muted)] m-0 break-words">
-                                  Ex. : {item.example}
-                                </p>
-                              )}
-                            </div>
-
-                            {!rated ? (
-                              <div className="flex flex-wrap gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => recordVocabOnce(item.vocabId, true)}
-                                  className="px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/40 cursor-pointer"
-                                >
-                                  ✓ Je sais
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => recordVocabOnce(item.vocabId, false)}
-                                  className="px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--amber-soft)] text-[var(--amber)] border-[var(--amber)]/40 cursor-pointer"
-                                >
-                                  ↻ À revoir
-                                </button>
-                              </div>
-                            ) : (
-                              <div className="text-xs font-bold text-[var(--emerald)]">
-                                Enregistré ({rated === 'known' ? 'Je sais' : 'À revoir'} · Boîte{' '}
-                                {liveBox}/5)
-                              </div>
-                            )}
-                          </div>
-                        )
-                      ) : (
-                        <div className="space-y-2 pt-1">
-                          <div className="grid grid-cols-1 gap-1.5">
-                            {item.o.map((opt, oi) => {
-                              const isPicked = qcmPicked === oi;
-                              const isDone = qcmPicked !== undefined;
-                              const isCorrectOpt = isDone && oi === item.a;
-                              const isWrongPicked = isDone && isPicked && oi !== item.a;
-                              return (
-                                <button
-                                  key={oi}
-                                  type="button"
-                                  onClick={() => {
-                                    if (isDone) return;
-                                    setVocabQcmPicked((p) => ({ ...p, [item.vocabId]: oi }));
-                                    recordVocabOnce(item.vocabId, oi === item.a);
-                                  }}
-                                  className={`text-left px-3 py-2 rounded-xl border text-xs cursor-pointer ${
-                                    isCorrectOpt
-                                      ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] font-bold'
-                                      : isWrongPicked
-                                        ? 'bg-[var(--rose-soft)] border-[var(--rose)] font-bold'
-                                        : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]'
-                                  }`}
-                                >
-                                  {opt}
-                                </button>
-                              );
-                            })}
-                          </div>
-                          {qcmPicked !== undefined && (
-                            <div className="rounded-xl bg-[var(--surface-2)] p-2.5 text-xs space-y-0.5">
-                              <div className="font-semibold text-[var(--ink)]">{item.x}</div>
-                              {item.example && (
-                                <div className="italic text-[var(--muted)]">Ex. : {item.example}</div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* SUB-MODE 2: FAUX-AMIS (EN / ES) */}
-      {activeLang !== 'fr' && effectiveSubMode === 'false_friends' && (
-        <div className="space-y-3 min-w-0">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <p className="text-xs text-[var(--muted)] m-0">
-              Repère le sens réel des faux-amis pour éviter les contresens au contrôle.
-            </p>
-            <button
-              type="button"
-              onClick={resetSeries}
-              className="cap-btn-soft px-3 py-1.5 text-xs font-bold shrink-0"
-            >
-              ↻ Nouvelle série
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {falseFriendsDrill.map((item) => {
-              const key = `${seriesNonce}-${item.id}`;
-              const picked = ffChoices[key];
-              const isDone = picked !== undefined;
-              return (
-                <article
-                  key={key}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2.5 min-w-0"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="text-sm font-extrabold text-[var(--ink)]">{item.q}</div>
-                    <button
-                      type="button"
-                      data-testid="audio-play-btn"
-                      onClick={() =>
-                        speakText(item.speakText, item.speechLang, {
-                          rate: db.settings.speechRate,
-                        })
-                      }
-                      className="cap-btn-soft px-2.5 py-1 text-xs shrink-0"
-                      aria-label={`Écouter ${item.word}`}
-                    >
-                      🔊
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {item.o.map((opt, oi) => {
-                      const isCorrectOpt = isDone && oi === item.a;
-                      const isWrongPicked = isDone && picked === oi && oi !== item.a;
-                      return (
-                        <button
-                          key={oi}
-                          type="button"
-                          onClick={() => {
-                            if (isDone) return;
-                            setFfChoices((p) => ({ ...p, [key]: oi }));
-                            mutateLangDb(() => {}, { countActivity: true });
-                          }}
-                          className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
-                            isCorrectOpt
-                              ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] font-bold'
-                              : isWrongPicked
-                                ? 'bg-[var(--rose-soft)] border-[var(--rose)] font-bold'
-                                : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]'
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {isDone && (
-                    <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3 text-xs space-y-1">
-                      <div className="font-bold text-[var(--ink)]">
-                        {picked === item.a ? '✓ Correct ! ' : '✗ Attention au faux-ami : '}
-                        « {item.word} » signifie <strong>{item.realMeaningFr}</strong> (et non «{' '}
-                        {item.falseFriendFr} »).
-                      </div>
-                      <div className="text-[var(--ink-soft)]">
-                        Pour traduire « {item.falseFriendFr} », utilise :{' '}
-                        <strong>{item.realTranslation}</strong>.
-                      </div>
-                      <div className="text-[var(--amber)]">{item.trapNote}</div>
-                      {item.example && (
-                        <div className="italic text-[var(--muted)]">Ex. : {item.example}</div>
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* SUB-MODE 3: CONNECTEURS LOGIQUES (FR / EN / ES) */}
-      {effectiveSubMode === 'connectors' && (
-        <div className="space-y-4 min-w-0">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setConnView('cards')}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                  connView === 'cards' ? pillActiveCls : pillIdleCls
-                }`}
-              >
-                Fiches par fonction ({connectorsList.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setConnView('quiz')}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                  connView === 'quiz' ? pillActiveCls : pillIdleCls
-                }`}
-              >
-                Quiz connecteurs
-              </button>
-            </div>
-
-            {connView === 'quiz' && (
-              <button
-                type="button"
-                onClick={resetSeries}
-                className="cap-btn-soft px-3 py-1.5 text-xs font-bold shrink-0"
-              >
-                ↻ Nouvelle série
-              </button>
-            )}
-          </div>
-
-          {connView === 'cards' ? (
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setFnFilter('all')}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
-                    fnFilter === 'all' ? pillActiveCls : pillIdleCls
-                  }`}
-                >
-                  Toutes les fonctions
-                </button>
-                {bank.vocabSrs.connectors.functions.map((fn) => (
-                  <button
-                    key={fn.id}
-                    type="button"
-                    onClick={() => setFnFilter(fn.id)}
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
-                      fnFilter === fn.id ? pillActiveCls : pillIdleCls
-                    }`}
-                  >
-                    {fn.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {connectorsList.map((c) => (
-                  <article
-                    key={c.id}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 space-y-1 min-w-0"
-                  >
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <strong className="text-sm text-[var(--accent)]">{c.text}</strong>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted)]">
-                        {c.fnLabel} · {c.level}
-                      </span>
-                    </div>
-                    {activeLang !== 'fr' && (
-                      <div className="text-xs font-semibold text-[var(--ink-soft)]">{c.fr}</div>
-                    )}
-                    <p className="text-xs italic text-[var(--muted)] m-0 break-words">{c.example}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {connectorsQuiz.map((item, idx) => {
-                const key = `${seriesNonce}-${item.id}-${idx}`;
-                const picked = connChoices[key];
-                const isDone = picked !== undefined;
-                return (
-                  <article
-                    key={key}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2.5 min-w-0"
-                  >
-                    <div className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-                      Fonction : {item.fnLabel}
-                    </div>
-                    <p className="text-sm font-bold text-[var(--ink)] m-0">{item.q}</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {item.o.map((opt, oi) => {
-                        const isCorrectOpt = isDone && oi === item.a;
-                        const isWrongPicked = isDone && picked === oi && oi !== item.a;
-                        return (
-                          <button
-                            key={oi}
-                            type="button"
-                            onClick={() => {
-                              if (isDone) return;
-                              setConnChoices((p) => ({ ...p, [key]: oi }));
-                              mutateLangDb(() => {}, { countActivity: true });
-                            }}
-                            className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm cursor-pointer ${
-                              isCorrectOpt
-                                ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] font-bold'
-                                : isWrongPicked
-                                  ? 'bg-[var(--rose-soft)] border-[var(--rose)] font-bold'
-                                  : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)]'
-                            }`}
-                          >
-                            {opt}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {isDone && (
-                      <div
-                        className={`rounded-xl px-3 py-2 text-xs font-semibold border ${
-                          picked === item.a
-                            ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/35'
-                            : 'bg-[var(--rose-soft)] text-[var(--rose)] border-[var(--rose)]/35'
-                        }`}
-                      >
-                        {picked === item.a ? '✓ Correct ! ' : `✗ Attendu : ${item.connector} — `}
-                        {item.x}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
+// VocabAtelierTab is cleanly modularized in ./VocabAtelierTab.tsx
 
 // ============================================================================
 // TAB 4 — CONJUGAISON & VALEURS DES TEMPS (FR / ES — F16)
@@ -1878,27 +1137,37 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
   const dbRef = useRef(db);
   dbRef.current = db;
 
-  const [subMode, setSubMode] = useState<'drill' | 'valeurs' | 'memos' | 'heatmap'>('drill');
+  const [subMode, setSubMode] = useState<'drill' | 'tables' | 'valeurs' | 'memos' | 'heatmap'>('drill');
   const [tenseFilter, setTenseFilter] = useState<string>('all');
-  const [level, setLevel] = useState<LevelChoice>('4e');
+  const [level, setLevel] = useState<LevelChoice>('up_to_4e');
   const [focusErrors, setFocusErrors] = useState<boolean>(false);
+  const [verbFilter, setVerbFilter] = useState<string>('');
   const [seriesNonce, setSeriesNonce] = useState(0);
+
+  // Conjugation tables reference state
+  const [tableSearch, setTableSearch] = useState('');
+  const [selectedVerbId, setSelectedVerbId] = useState<string>('');
+  const [tableTenseFilter, setTableTenseFilter] = useState<string>('all');
 
   const [conjInputs, setConjInputs] = useState<Record<string, string>>({});
   const [conjChecked, setConjChecked] = useState<Record<string, { ok: boolean; msg: string }>>({});
   const [conjEmptyNotice, setConjEmptyNotice] = useState<Record<string, string>>({});
 
   // Valeurs des temps (FR only)
-  const [valeursLevel, setValeursLevel] = useState<'4e' | '5e' | '3e' | 'all'>('4e');
+  const [valeursLevel, setValeursLevel] = useState<'up_to_4e' | '4e' | '5e' | '3e' | 'all'>('up_to_4e');
   const [valeursNonce, setValeursNonce] = useState(0);
   const [valeursChoices, setValeursChoices] = useState<Record<string, number>>({});
 
-  // Reset cleanly on activeLang switch (switching FR -> ES drops 'valeurs' and clears all inputs)
+  // Reset cleanly on activeLang switch
   useEffect(() => {
     setSubMode('drill');
     setTenseFilter('all');
-    setLevel('4e');
+    setLevel('up_to_4e');
     setFocusErrors(false);
+    setVerbFilter('');
+    setTableSearch('');
+    setSelectedVerbId('');
+    setTableTenseFilter('all');
     setConjInputs({});
     setConjChecked({});
     setConjEmptyNotice({});
@@ -1928,6 +1197,46 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
     return [];
   }, [conjLang, bank]);
 
+  const allConjVerbs = useMemo(() => {
+    if (conjLang === 'fr') {
+      return bank.conjugationFr.verbs.map((v) => ({
+        id: v.id,
+        inf: v.inf,
+        meta: `${v.group}e gr. · aux. ${v.aux}`,
+        level: v.level,
+      }));
+    }
+    if (conjLang === 'es') {
+      return bank.conjugationEs.verbs.map((v) => ({
+        id: v.id,
+        inf: v.inf,
+        meta: `${v.fr} (-${v.group})`,
+        level: v.level,
+      }));
+    }
+    return [];
+  }, [conjLang, bank]);
+
+  const filteredTableVerbs = useMemo(() => {
+    const q = normalizeText(tableSearch);
+    if (!q) return allConjVerbs;
+    return allConjVerbs.filter((v) =>
+      normalizeText(`${v.inf} ${v.id} ${v.meta}`).includes(q),
+    );
+  }, [allConjVerbs, tableSearch]);
+
+  const effectiveVerbId = useMemo(() => {
+    if (selectedVerbId && allConjVerbs.some((v) => v.id === selectedVerbId)) {
+      return selectedVerbId;
+    }
+    return filteredTableVerbs[0]?.id ?? allConjVerbs[0]?.id ?? '';
+  }, [selectedVerbId, filteredTableVerbs, allConjVerbs]);
+
+  const activeVerbTable = useMemo(() => {
+    if (!conjLang || !effectiveVerbId) return null;
+    return getConjugationTable(conjLang, effectiveVerbId);
+  }, [conjLang, effectiveVerbId]);
+
   const verbLabelMap = useMemo(() => {
     const map = new Map<string, string>();
     const list = conjLang === 'es' ? bank.conjugationEs.verbs : bank.conjugationFr.verbs;
@@ -1953,19 +1262,20 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
       {
         count: 8,
         tenses: tenseFilter === 'all' ? undefined : [tenseFilter],
-        level,
+        verbs: verbFilter ? [verbFilter] : undefined,
+        level: verbFilter ? 'all' : level,
         focusErrors,
       },
       dbRef.current,
     );
-  }, [conjLang, tenseFilter, level, focusErrors, seriesNonce]);
+  }, [conjLang, tenseFilter, verbFilter, level, focusErrors, seriesNonce]);
 
   const valeursDrill = useMemo(() => {
     if (conjLang !== 'fr') return [];
     return buildValeursDesTempsDrill({ count: 8, level: valeursLevel });
   }, [conjLang, valeursLevel, valeursNonce]);
 
-  // Live reactive heatmap
+  // Live reactive mastery tracking
   const heatmap = useMemo(() => {
     if (!conjLang) return null;
     return getConjugationHeatmap(db, conjLang);
@@ -1979,9 +1289,9 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
             Conjugaison — Choisis le français ou l&apos;espagnol
           </h2>
           <p className="text-sm text-[var(--ink-soft)] m-0">
-            L&apos;atelier Conjugaison est disponible en français (11 temps, mémos, valeurs des temps,
-            carte de maîtrise) et en espagnol (10 temps, mémos, carte de maîtrise). Pour l&apos;anglais,
-            utilise l&apos;atelier dédié aux verbes irréguliers.
+            L&apos;atelier Conjugaison est disponible en français (80 verbes, 11 temps, tableaux, mémos,
+            valeurs des temps et suivi) et en espagnol (85 verbes, 10 temps, tableaux, mémos et suivi).
+            Pour l&apos;anglais, utilise l&apos;atelier dédié aux verbes irréguliers.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
@@ -2016,12 +1326,14 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div>
           <h2 className="text-lg font-extrabold m-0">
-            {conjLang === 'fr' ? 'Conjugaison française' : 'Conjugaison espagnole'}
+            {conjLang === 'fr'
+              ? `Conjugaison française (${allConjVerbs.length} verbes)`
+              : `Conjugaison espagnole (${allConjVerbs.length} verbes)`}
           </h2>
           <p className="text-xs text-[var(--muted)] m-0">
             {conjLang === 'fr'
-              ? 'Forme nue ou avec pronom acceptée, valeurs des temps, mémos et suivi de maîtrise.'
-              : 'Verbos regulares, diptongos e irregulares, fichas memo y mapa de dominio.'}
+              ? 'Consulte les tableaux de conjugaison et les mémos, puis entraîne-toi (forme nue ou avec pronom acceptée).'
+              : 'Consulte les tableaux complets (réguliers, diphtongues, irréguliers) et les mémos, puis entraîne-toi.'}
           </p>
         </div>
 
@@ -2036,6 +1348,18 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
             }`}
           >
             Entraînement
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-testid="conj-tab-tables"
+            aria-selected={subMode === 'tables'}
+            onClick={() => setSubMode('tables')}
+            className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+              subMode === 'tables' ? pillActiveCls : pillIdleCls
+            }`}
+          >
+            Tableaux ({allConjVerbs.length})
           </button>
           {conjLang === 'fr' && (
             <button
@@ -2070,7 +1394,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
               subMode === 'heatmap' ? pillActiveCls : pillIdleCls
             }`}
           >
-            Carte de maîtrise (Heatmap)
+            Suivi de maîtrise
           </button>
         </div>
       </div>
@@ -2132,6 +1456,23 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
               <span>Cibler mes erreurs</span>
             </label>
 
+            {verbFilter && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--accent-soft)] text-[var(--accent)]">
+                Verbe : {verbLabelMap.get(verbFilter) ?? verbFilter}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVerbFilter('');
+                    resetConjSeries();
+                  }}
+                  className="bg-transparent border-0 text-[var(--accent)] cursor-pointer font-extrabold p-0"
+                  aria-label="Retirer le filtre de verbe"
+                >
+                  ✕
+                </button>
+              </span>
+            )}
+
             <button
               type="button"
               onClick={resetConjSeries}
@@ -2151,6 +1492,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
                 onClick={() => {
                   setLevel('all');
                   setTenseFilter('all');
+                  setVerbFilter('');
                   resetConjSeries();
                 }}
                 className="cap-btn-primary px-3.5 py-1.5 text-xs"
@@ -2250,7 +1592,117 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
         </div>
       )}
 
-      {/* SUB-MODE 2: VALEURS DES TEMPS (FR ONLY) */}
+      {/* SUB-MODE 2: TABLEAUX DE CONJUGAISON (LEARN FIRST!) */}
+      {subMode === 'tables' && (
+        <div className="space-y-4 min-w-0" data-testid="conj-tables-view">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3">
+            <input
+              type="search"
+              value={tableSearch}
+              onChange={(e) => setTableSearch(e.target.value)}
+              placeholder="Rechercher un verbe..."
+              aria-label="Rechercher un verbe à conjuguer"
+              className={inputCls}
+            />
+            <select
+              aria-label="Choisir un verbe"
+              value={effectiveVerbId}
+              onChange={(e) => setSelectedVerbId(e.target.value)}
+              className={selectCls}
+            >
+              {filteredTableVerbs.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.inf} — {v.meta} ({v.level})
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Filtrer les temps du tableau"
+              value={tableTenseFilter}
+              onChange={(e) => setTableTenseFilter(e.target.value)}
+              className={selectCls}
+            >
+              <option value="all">Tous les temps ({tenses.length})</option>
+              {tenses.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {activeVerbTable ? (
+            <div className="space-y-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--accent)]/30 bg-[var(--accent-soft)]/30 p-3.5">
+                <div>
+                  <h3 className="text-base font-extrabold m-0 text-[var(--ink)]">
+                    {activeVerbTable.verb.inf}
+                    {'fr' in activeVerbTable.verb && activeVerbTable.verb.fr
+                      ? ` — ${activeVerbTable.verb.fr}`
+                      : ''}
+                  </h3>
+                  <div className="text-xs text-[var(--muted)]">
+                    {'aux' in activeVerbTable.verb
+                      ? `${activeVerbTable.verb.group}e groupe · auxiliaire ${activeVerbTable.verb.aux} · participe passé : ${activeVerbTable.verb.pp}`
+                      : `Verbe en -${activeVerbTable.verb.group} · niveau ${activeVerbTable.verb.level}`}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-testid="conj-practice-verb-btn"
+                  onClick={() => {
+                    setVerbFilter(activeVerbTable.verb.id);
+                    if (tableTenseFilter !== 'all') setTenseFilter(tableTenseFilter);
+                    setSubMode('drill');
+                    resetConjSeries();
+                  }}
+                  className="cap-btn-primary px-3.5 py-1.5 text-xs font-bold"
+                >
+                  🎯 M’entraîner sur « {activeVerbTable.verb.inf} » →
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {activeVerbTable.tables
+                  .filter((tbl) => tableTenseFilter === 'all' || tbl.tenseId === tableTenseFilter)
+                  .map((tbl) => (
+                    <article
+                      key={tbl.tenseId}
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2 min-w-0"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-extrabold m-0 text-[var(--accent)]">
+                          {tbl.tenseLabel}
+                        </h4>
+                        <span className="text-[11px] font-semibold text-[var(--muted)]">
+                          {tbl.group}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[var(--muted)] m-0">{tbl.description}</p>
+                      <ul className="list-none p-0 m-0 divide-y divide-[var(--border)] text-xs sm:text-sm">
+                        {tbl.rows.map((r, rIdx) => (
+                          <li
+                            key={rIdx}
+                            className="py-1.5 flex items-center justify-between gap-2"
+                          >
+                            <span className="text-[var(--muted)] font-semibold">{r.pronoun}</span>
+                            <span className="font-bold text-[var(--ink)]">{r.full}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-xs text-[var(--muted)]">
+              Aucun verbe ne correspond à cette recherche.
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SUB-MODE 3: VALEURS DES TEMPS (FR ONLY) */}
       {subMode === 'valeurs' && conjLang === 'fr' && (
         <div className="space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3">
@@ -2260,7 +1712,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
                 aria-label="Niveau des valeurs des temps"
                 value={valeursLevel}
                 onChange={(e) => {
-                  setValeursLevel(e.target.value as '4e' | '5e' | '3e' | 'all');
+                  setValeursLevel(e.target.value as 'up_to_4e' | '4e' | '5e' | '3e' | 'all');
                   setValeursChoices({});
                   setValeursNonce((n) => n + 1);
                 }}
@@ -2342,7 +1794,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
         </div>
       )}
 
-      {/* SUB-MODE 3: MÉMOS (HTML via <RichText>) */}
+      {/* SUB-MODE 4: MÉMOS (HTML via <RichText>) */}
       {subMode === 'memos' && (
         <div className="space-y-3 min-w-0">
           {memos.map((memo) => (
@@ -2361,12 +1813,12 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
         </div>
       )}
 
-      {/* SUB-MODE 4: CARTE DE MAÎTRISE (HEATMAP) */}
+      {/* SUB-MODE 5: SUIVI DE MAÎTRISE PAR VERBE ET TEMPS */}
       {subMode === 'heatmap' && heatmap && (
         <div className="space-y-4 min-w-0">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2">
             <h3 className="text-sm sm:text-base font-extrabold m-0">
-              Carte de maîtrise (Heatmap) — Suivi de conjugaison
+              Suivi de conjugaison — Maîtrise par verbe et par temps
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2.5">
@@ -2405,13 +1857,20 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {heatmap.hotspots.slice(0, 6).map((h) => (
-                  <span
+                  <button
                     key={h.key}
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)]"
+                    type="button"
+                    onClick={() => {
+                      setVerbFilter(h.verb);
+                      setTenseFilter(h.tense);
+                      setSubMode('drill');
+                      resetConjSeries();
+                    }}
+                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] cursor-pointer hover:border-[var(--accent)]"
                   >
                     {verbLabelMap.get(h.verb) ?? h.verb} · {tenseLabelMap.get(h.tense) ?? h.tense} (
                     {h.ok} ✓ / {h.ko} ✗)
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>
@@ -2419,7 +1878,7 @@ const ConjugationAtelierTab: React.FC<SharedTabProps> = ({
 
           {heatmap.verbs.length === 0 ? (
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-xs sm:text-sm text-[var(--muted)]">
-              Réponds à quelques exercices dans l&apos;onglet Entraînement pour remplir ta carte de
+              Réponds à quelques exercices dans l&apos;onglet Entraînement pour remplir ton tableau de
               maîtrise verbe × temps.
             </div>
           ) : (
@@ -2484,45 +1943,74 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
   activeLang,
   db,
   mutateLangDb,
+  bank,
   voicesVersion,
   onSelectLang,
   onSelectTab,
+  initialDictTheme,
+  onConsumeDictTheme,
 }) => {
+  const { contentIndex, isOffline } = useApp();
   const dbRef = useRef(db);
   dbRef.current = db;
+  const aiLangEnabled = isAiFeatureEnabled(db.settings.ai, 'languages');
 
   const [audioSubMode, setAudioSubMode] = useState<'comprehension' | 'dictation'>('comprehension');
-  const [audioLevel, setAudioLevel] = useState<LevelChoice>('4e');
+  const [audioLevel, setAudioLevel] = useState<LevelChoice>('up_to_4e');
   const [audioIdx, setAudioIdx] = useState(0);
   const [audioChoices, setAudioChoices] = useState<Record<number, number>>({});
   const [transcriptRevealed, setTranscriptRevealed] = useState(false);
   const [audioRateOverride, setAudioRateOverride] = useState<number | null>(null);
 
+  // On-demand AI audio comprehension generator
+  const [aiAudioTopic, setAiAudioTopic] = useState('');
+  const [aiAudioLoading, setAiAudioLoading] = useState(false);
+  const [aiAudioError, setAiAudioError] = useState<string | null>(null);
+
   // Dictation state
   const [dictSource, setDictSource] = useState<AudioDictationSource>('vocab');
-  const [dictLevel, setDictLevel] = useState<LevelChoice>('4e');
+  const [dictLevel, setDictLevel] = useState<LevelChoice>('up_to_4e');
+  const [dictTheme, setDictTheme] = useState<string>('all');
   const [dictNonce, setDictNonce] = useState(0);
   const [dictInputs, setDictInputs] = useState<Record<string, string>>({});
   const [dictChecked, setDictChecked] = useState<Record<string, { ok: boolean; msg: string }>>({});
   const [dictHintShown, setDictHintShown] = useState<Record<string, boolean>>({});
   const [dictEmptyNotice, setDictEmptyNotice] = useState<Record<string, string>>({});
 
-  // Reset sub-mode, index, choices, transcript, dictation state & stopSpeech on activeLang change
+  // Reset on activeLang change
   useEffect(() => {
     stopSpeech();
     setAudioSubMode('comprehension');
-    setAudioLevel('4e');
+    setAudioLevel('up_to_4e');
     setAudioIdx(0);
     setAudioChoices({});
     setTranscriptRevealed(false);
+    setAiAudioError(null);
     setDictSource('vocab');
-    setDictLevel('4e');
+    setDictLevel('up_to_4e');
+    setDictTheme('all');
     setDictInputs({});
     setDictChecked({});
     setDictHintShown({});
     setDictEmptyNotice({});
     setDictNonce((n) => n + 1);
   }, [activeLang]);
+
+  // Honor handoff from VocabAtelierTab ("🎧 Dictée audio")
+  useEffect(() => {
+    if (initialDictTheme) {
+      stopSpeech();
+      setAudioSubMode('dictation');
+      setDictSource('vocab');
+      setDictTheme(initialDictTheme);
+      setDictInputs({});
+      setDictChecked({});
+      setDictHintShown({});
+      setDictEmptyNotice({});
+      setDictNonce((n) => n + 1);
+      onConsumeDictTheme?.();
+    }
+  }, [initialDictTheme, onConsumeDictTheme]);
 
   const audioLang: 'en' | 'es' | null =
     activeLang === 'en' ? 'en' : activeLang === 'es' ? 'es' : null;
@@ -2536,18 +2024,58 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
 
   const allAudioDrills = useMemo(() => {
     if (!audioLang) return [];
-    return getAudioComprehensionDrills(audioLang);
-  }, [audioLang]);
+    const builtIn = getAudioComprehensionDrills(audioLang);
+    const customRaw = (db.langStats.customAudioDrills ?? []).filter((d) => d.lang === audioLang);
+    const customEnriched = customRaw.map((passage) => ({
+      ...passage,
+      speechLang: (audioLang === 'en' ? 'en-GB' : 'es-ES') as 'en-GB' | 'es-ES',
+      speakText: passage.transcript,
+      recommendedRates: [0.75, 1.0] as [0.75, 1.0],
+      questions: passage.questions.map((q, idx) => ({
+        id: `${passage.id}_q${idx + 1}`,
+        t: 'qcm' as const,
+        q: q.q,
+        o: q.o,
+        a: q.a,
+        x: q.x,
+        p: 1 as const,
+      })),
+    }));
+    return [...customEnriched, ...builtIn];
+  }, [audioLang, db.langStats.customAudioDrills]);
 
   const filteredAudioDrills = useMemo(() => {
     if (audioLevel === 'all') return allAudioDrills;
+    if (audioLevel === 'up_to_4e') {
+      const filtered = allAudioDrills.filter(
+        (d) => d.level === '6e' || d.level === '5e' || d.level === '4e',
+      );
+      const customIds = new Set((db.langStats.customAudioDrills ?? []).map((d) => d.id));
+      const rank = (d: { id: string; level: string }) => {
+        if (customIds.has(d.id)) return 0;
+        if (d.level === '4e') return 1;
+        if (d.level === '5e') return 2;
+        return 3;
+      };
+      return [...filtered].sort((a, b) => rank(a) - rank(b));
+    }
     return allAudioDrills.filter((d) => d.level === audioLevel);
-  }, [allAudioDrills, audioLevel]);
+  }, [allAudioDrills, audioLevel, db.langStats.customAudioDrills]);
 
   const currentAudio =
     filteredAudioDrills.length > 0
       ? filteredAudioDrills[audioIdx % filteredAudioDrills.length]
       : undefined;
+
+  const customListsForLang = useMemo(
+    () => (db.langStats.customVocabLists ?? []).filter((l) => l.lang === audioLang),
+    [db.langStats.customVocabLists, audioLang],
+  );
+
+  const builtInThemes = useMemo(() => {
+    if (!audioLang) return [];
+    return audioLang === 'es' ? bank.vocabSrs.themes.es : bank.vocabSrs.themes.en;
+  }, [audioLang, bank]);
 
   const dictDrill = useMemo(() => {
     if (!audioLang) return [];
@@ -2555,10 +2083,59 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
       audioLang === 'es' && dictSource === 'irregular' ? 'vocab' : dictSource;
     return buildAudioDictationDrill(
       audioLang,
-      { count: 6, source: safeSource, level: dictLevel },
+      {
+        count: 6,
+        source: safeSource,
+        level: dictLevel,
+        theme: dictTheme === 'all' ? undefined : dictTheme,
+      },
       dbRef.current,
     );
-  }, [audioLang, dictSource, dictLevel, dictNonce]);
+  }, [audioLang, dictSource, dictLevel, dictTheme, dictNonce]);
+
+  const handleGenerateAiAudio = async () => {
+    if (!audioLang || aiAudioLoading || !aiAudioTopic.trim()) return;
+    if (isOffline) {
+      setAiAudioError('Mode hors-ligne : reconnecte-toi pour générer une écoute IA.');
+      return;
+    }
+    setAiAudioError(null);
+    setAiAudioLoading(true);
+    try {
+      const targetLv: GradeLevel =
+        audioLevel === '6e' || audioLevel === '5e' || audioLevel === '4e' || audioLevel === '3e'
+          ? audioLevel
+          : '4e';
+      const res = await generateAudioComprehensionWithAi({
+        db,
+        contentIndex,
+        lang: audioLang,
+        topic: aiAudioTopic.trim(),
+        level: targetLv,
+        config: db.settings.ai,
+      });
+      if (!res.ok || !res.drill) {
+        setAiAudioError(res.error || 'Génération audio IA indisponible.');
+        return;
+      }
+      const created = res.drill;
+      mutateLangDb(
+        (draft) => {
+          const prev = draft.langStats.customAudioDrills ?? [];
+          draft.langStats.customAudioDrills = [created, ...prev.filter((d) => d.id !== created.id)];
+        },
+        { countActivity: true },
+      );
+      setAiAudioTopic('');
+      setAudioIdx(0);
+      setAudioChoices({});
+      setTranscriptRevealed(false);
+    } catch (err) {
+      setAiAudioError(err instanceof Error ? err.message : 'Erreur audio IA.');
+    } finally {
+      setAiAudioLoading(false);
+    }
+  };
 
   if (!audioLang) {
     return (
@@ -2611,7 +2188,8 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
             Écoute &amp; Dictée audio ({audioLang === 'en' ? 'Anglais' : 'Espagnol'})
           </h2>
           <p className="text-xs text-[var(--muted)] m-0">
-            Audio local hors-ligne, vitesse lente 0,75× ou normale 1,0×, IPA et dictée interactive.
+            Exerce ton oreille avec {allAudioDrills.length} compréhensions orales (0,75× ou 1,0×) et
+            des dictées ciblées par thème ou liste perso.
           </p>
         </div>
 
@@ -2628,7 +2206,7 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
               audioSubMode === 'comprehension' ? pillActiveCls : pillIdleCls
             }`}
           >
-            Compréhension orale
+            Compréhension orale ({filteredAudioDrills.length})
           </button>
           <button
             type="button"
@@ -2692,6 +2270,39 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
 
       {audioSubMode === 'comprehension' ? (
         <div className="space-y-4 min-w-0">
+          {/* Optional AI Audio Comprehension Generator */}
+          {aiLangEnabled && (
+            <details className="rounded-2xl border border-[var(--indigo)]/30 bg-[var(--indigo-soft)]/25 p-3">
+              <summary className="cursor-pointer text-xs font-extrabold text-[var(--indigo)]">
+                ✨ Générer une nouvelle compréhension orale sur mesure (IA)
+              </summary>
+              <div className="mt-2.5 flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={aiAudioTopic}
+                  onChange={(e) => setAiAudioTopic(e.target.value)}
+                  placeholder={
+                    audioLang === 'en'
+                      ? 'Ex. Un voyage en Irlande, un match de rugby...'
+                      : 'Ex. Une visite à Barcelone, la cuisine mexicaine...'
+                  }
+                  className={inputCls}
+                />
+                <button
+                  type="button"
+                  disabled={aiAudioLoading || isOffline || !aiAudioTopic.trim()}
+                  onClick={() => void handleGenerateAiAudio()}
+                  className="cap-btn-primary px-4 py-2 text-xs font-bold shrink-0"
+                >
+                  {aiAudioLoading ? 'Création…' : '✨ Générer l’écoute'}
+                </button>
+              </div>
+              {aiAudioError && (
+                <p className="text-xs font-semibold text-[var(--rose)] m-0 mt-2">{aiAudioError}</p>
+              )}
+            </details>
+          )}
+
           {/* Level filter + passage selector */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Niveau des écoutes">
@@ -2717,24 +2328,27 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
             </div>
 
             {filteredAudioDrills.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 sm:ml-auto">
-                {filteredAudioDrills.map((d, idx) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    onClick={() => {
+              <div className="w-full">
+                <label className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs font-bold text-[var(--muted)]">
+                  <span className="shrink-0">Écoute ({filteredAudioDrills.length} disponibles)</span>
+                  <select
+                    aria-label="Choisir une compréhension orale"
+                    value={audioIdx % filteredAudioDrills.length}
+                    onChange={(e) => {
                       stopSpeech();
-                      setAudioIdx(idx);
+                      setAudioIdx(Number(e.target.value));
                       setAudioChoices({});
                       setTranscriptRevealed(false);
                     }}
-                    className={`px-2.5 py-1 rounded-xl text-xs font-semibold border cursor-pointer ${
-                      audioIdx % filteredAudioDrills.length === idx ? pillActiveCls : pillIdleCls
-                    }`}
+                    className={`${selectCls} sm:flex-1`}
                   >
-                    {idx + 1}. {d.title}
-                  </button>
-                ))}
+                    {filteredAudioDrills.map((d, idx) => (
+                      <option key={d.id} value={idx}>
+                        {idx + 1}. {d.title} ({d.level})
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </div>
             )}
           </div>
@@ -2917,6 +2531,44 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
               </select>
             </label>
 
+            {dictSource !== 'irregular' && (
+              <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
+                <span>Thème</span>
+                <select
+                  aria-label="Thème ou liste de la dictée audio"
+                  value={dictTheme}
+                  onChange={(e) => {
+                    stopSpeech();
+                    setDictTheme(e.target.value);
+                    setDictInputs({});
+                    setDictChecked({});
+                    setDictHintShown({});
+                    setDictEmptyNotice({});
+                    setDictNonce((n) => n + 1);
+                  }}
+                  className={selectCls}
+                >
+                  <option value="all">Tous les thèmes</option>
+                  {customListsForLang.length > 0 && (
+                    <optgroup label="Mes listes perso">
+                      {customListsForLang.map((cl) => (
+                        <option key={cl.id} value={`custom:${cl.id}`}>
+                          📝 {cl.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  <optgroup label="Thèmes du programme">
+                    {builtInThemes.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.fr}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
+            )}
+
             <label className="flex flex-col sm:flex-row sm:items-center gap-1 text-xs font-semibold text-[var(--muted)]">
               <span>Niveau</span>
               <select
@@ -2966,6 +2618,7 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
                 type="button"
                 onClick={() => {
                   setDictLevel('all');
+                  setDictTheme('all');
                   setDictNonce((n) => n + 1);
                 }}
                 className="cap-btn-primary px-3.5 py-1.5 text-xs"
@@ -3110,7 +2763,7 @@ const AudioAtelierTab: React.FC<SharedTabProps> = ({
 
 const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mutateLangDb }) => {
   const { contentIndex, isOffline } = useApp();
-  const [writingLevel, setWritingLevel] = useState<'4e' | '3e' | 'all'>('4e');
+  const [writingLevel, setWritingLevel] = useState<'up_to_4e' | '4e' | '3e' | 'all'>('up_to_4e');
   const [selectedPromptId, setSelectedPromptId] = useState<string>('');
   const [writingText, setWritingText] = useState('');
   const [compChoices, setCompChoices] = useState<Record<number, number>>({});
@@ -3119,11 +2772,14 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mut
   const [aiGrading, setAiGrading] = useState(false);
   const [aiGradeResult, setAiGradeResult] = useState<AiEssayGradeResult | null>(null);
   const [aiGradeError, setAiGradeError] = useState<string | null>(null);
+  const [aiPromptTopic, setAiPromptTopic] = useState('');
+  const [aiPromptLoading, setAiPromptLoading] = useState(false);
+  const [aiPromptError, setAiPromptError] = useState<string | null>(null);
   const aiLangEnabled = isAiFeatureEnabled(db.settings.ai, 'languages');
 
   // Reset everything cleanly on activeLang change
   useEffect(() => {
-    setWritingLevel('4e');
+    setWritingLevel('up_to_4e');
     setSelectedPromptId('');
     setWritingText('');
     setCompChoices({});
@@ -3131,12 +2787,24 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mut
     setShowModel(false);
     setAiGradeResult(null);
     setAiGradeError(null);
+    setAiPromptError(null);
   }, [activeLang]);
 
-  const prompts = useMemo(
-    () => getWritingPrompts(activeLang, writingLevel),
-    [activeLang, writingLevel],
-  );
+  const prompts = useMemo(() => {
+    const builtIn = getWritingPrompts(activeLang, writingLevel);
+    const customRaw = (db.langStats.customWritingPrompts ?? []).filter((p) => {
+      if (p.lang !== activeLang) return false;
+      if (writingLevel === 'all') return true;
+      if (writingLevel === 'up_to_4e') return p.level !== '3e';
+      return p.level === writingLevel;
+    });
+    const customEnriched = customRaw.map((p) => ({
+      ...p,
+      rubricMax: p.rubric.reduce((s, r) => s + r.max, 0),
+      modelWordCount: countWords(p.model),
+    }));
+    return [...customEnriched, ...builtIn];
+  }, [activeLang, writingLevel, db.langStats.customWritingPrompts]);
 
   const currentWriting = useMemo(() => {
     if (prompts.length === 0) return undefined;
@@ -3150,6 +2818,49 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mut
     setShowModel(false);
     setAiGradeResult(null);
     setAiGradeError(null);
+  };
+
+  const handleGenerateAiPrompt = async () => {
+    if (aiPromptLoading || !aiPromptTopic.trim()) return;
+    if (isOffline) {
+      setAiPromptError('Mode hors-ligne : reconnecte-toi pour générer un sujet IA.');
+      return;
+    }
+    setAiPromptError(null);
+    setAiPromptLoading(true);
+    try {
+      const targetLv: GradeLevel = writingLevel === '3e' ? '3e' : '4e';
+      const res = await generateWritingPromptWithAi({
+        db,
+        contentIndex,
+        lang: activeLang,
+        topic: aiPromptTopic.trim(),
+        level: targetLv,
+        config: db.settings.ai,
+      });
+      if (!res.ok || !res.promptItem) {
+        setAiPromptError(res.error || 'Impossible de générer ce sujet.');
+        return;
+      }
+      const created = res.promptItem;
+      mutateLangDb(
+        (draft) => {
+          const prev = draft.langStats.customWritingPrompts ?? [];
+          draft.langStats.customWritingPrompts = [
+            created,
+            ...prev.filter((p) => p.id !== created.id),
+          ];
+        },
+        { countActivity: true },
+      );
+      setAiPromptTopic('');
+      setSelectedPromptId(created.id);
+      resetPromptWork();
+    } catch (err) {
+      setAiPromptError(err instanceof Error ? err.message : 'Erreur sujet IA.');
+    } finally {
+      setAiPromptLoading(false);
+    }
   };
 
   const fnLabelMap = useMemo(() => {
@@ -3217,8 +2928,8 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mut
         <div>
           <h2 className="text-lg font-extrabold m-0">Expression écrite</h2>
           <p className="text-xs text-[var(--muted)] m-0">
-            Texte support, compréhension, boîte à connecteurs, compteur de mots et grille
-            d&apos;auto-évaluation.
+            Lis le texte support, réutilise les connecteurs en un clic, surveille ton nombre de mots
+            et compare avec le corrigé modèle ou l&apos;IA.
           </p>
         </div>
 
@@ -3242,6 +2953,41 @@ const WritingAtelierTab: React.FC<SharedTabProps> = ({ activeLang, bank, db, mut
           ))}
         </div>
       </div>
+
+      {/* Optional AI Writing Prompt Generator */}
+      {aiLangEnabled && (
+        <details className="rounded-2xl border border-[var(--indigo)]/30 bg-[var(--indigo-soft)]/25 p-3">
+          <summary className="cursor-pointer text-xs font-extrabold text-[var(--indigo)]">
+            ✨ Créer un nouveau sujet de rédaction sur mesure (IA)
+          </summary>
+          <div className="mt-2.5 flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              value={aiPromptTopic}
+              onChange={(e) => setAiPromptTopic(e.target.value)}
+              placeholder={
+                activeLang === 'fr'
+                  ? 'Ex. Un débat sur les réseaux sociaux, une lettre du XIXe...'
+                  : activeLang === 'en'
+                    ? 'Ex. A school trip to Scotland, my dream job...'
+                    : 'Ex. Un fin de semana en Sevilla, mi deporte favorito...'
+              }
+              className={inputCls}
+            />
+            <button
+              type="button"
+              disabled={aiPromptLoading || isOffline || !aiPromptTopic.trim()}
+              onClick={() => void handleGenerateAiPrompt()}
+              className="cap-btn-primary px-4 py-2 text-xs font-bold shrink-0"
+            >
+              {aiPromptLoading ? 'Création…' : '✨ Générer le sujet'}
+            </button>
+          </div>
+          {aiPromptError && (
+            <p className="text-xs font-semibold text-[var(--rose)] m-0 mt-2">{aiPromptError}</p>
+          )}
+        </details>
+      )}
 
       {/* Multi-prompt selector */}
       <div className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-3">
@@ -3634,8 +3380,10 @@ export const LanguageAteliersView: React.FC = () => {
   const [{ activeLang, tab }, setAtelierState] = useState<{
     activeLang: LanguageCode;
     tab: LangTab;
-  }>({ activeLang: 'en', tab: 'audio' });
+  }>({ activeLang: 'en', tab: 'vocab' });
   const [voicesVersion, setVoicesVersion] = useState(0);
+  const [vocabCoachLaunch, setVocabCoachLaunch] = useState<AiLanguageCoachVocabLaunch | null>(null);
+  const [pendingDictTheme, setPendingDictTheme] = useState<string | null>(null);
 
   const bank = useMemo(() => getLanguageBank(), []);
   const visibleTabs = useMemo(() => getVisibleTabs(activeLang), [activeLang]);
@@ -3679,6 +3427,20 @@ export const LanguageAteliersView: React.FC = () => {
     });
   };
 
+  const handleLaunchCoach = (lang: 'en' | 'es', themeLabel: string, targetWords: string[]) => {
+    setVocabCoachLaunch({
+      lang,
+      themeLabel,
+      targetWords,
+      nonce: Date.now(),
+    });
+  };
+
+  const handleLaunchDictation = (themeId: string) => {
+    setPendingDictTheme(themeId);
+    handleSelectTab('audio');
+  };
+
   const sharedProps: SharedTabProps = {
     activeLang,
     db,
@@ -3687,6 +3449,10 @@ export const LanguageAteliersView: React.FC = () => {
     voicesVersion,
     onSelectLang: handleSelectLang,
     onSelectTab: handleSelectTab,
+    onLaunchCoach: handleLaunchCoach,
+    onLaunchDictation: handleLaunchDictation,
+    initialDictTheme: pendingDictTheme,
+    onConsumeDictTheme: () => setPendingDictTheme(null),
   };
 
   return (
@@ -3705,8 +3471,8 @@ export const LanguageAteliersView: React.FC = () => {
           </button>
           <h1 className="text-2xl font-extrabold m-0">Ateliers Langues (4e)</h1>
           <p className="text-sm text-[var(--muted)] m-0">
-            {visibleTabs.length} ateliers interactifs avec répétition espacée, audio hors-ligne et
-            suivi de maîtrise.
+            {visibleTabs.length} ateliers guidés : commence par les fiches et listes pour apprendre,
+            puis teste-toi avec suivi automatique de maîtrise.
           </p>
         </div>
 
@@ -3748,7 +3514,11 @@ export const LanguageAteliersView: React.FC = () => {
       </div>
 
       {/* Optional AI Oral & Conversation Coach (hidden/null when AI is OFF) */}
-      <AiLanguageCoach activeLang={activeLang} />
+      <AiLanguageCoach
+        activeLang={activeLang}
+        vocabLaunch={vocabCoachLaunch}
+        onClearVocabLaunch={() => setVocabCoachLaunch(null)}
+      />
 
       {/* Active Tab Panel */}
       <section role="tabpanel" className="cap-card-elevated p-4 sm:p-6 space-y-4 min-w-0">

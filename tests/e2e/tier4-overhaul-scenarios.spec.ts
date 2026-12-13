@@ -226,6 +226,13 @@ test.describe('Tier 4 — Real-World 4e Student Application Scenarios', () => {
 
     await switchLanguageAtelier(page, 'en', 'vocab');
     expect(await getLanguageTabPanelText(view)).not.toContain('undefined');
+    const practiceTrigger = view
+      .locator('button:not([data-testid^="lang-tab-"]), [role="tab"]:not([data-testid^="lang-tab-"])')
+      .filter({ hasText: /2\.\s*s['’]entra[îi]ner|me\s+tester\s+sur\s+cette\s+liste/i })
+      .first();
+    if (await practiceTrigger.isVisible().catch(() => false)) {
+      await practiceTrigger.click();
+    }
     const revealBtns = view
       .locator('button:not([data-testid^="lang-tab-"])')
       .filter({ hasText: VOCAB_REVEAL_BTN_REGEX });
@@ -243,7 +250,7 @@ test.describe('Tier 4 — Real-World 4e Student Application Scenarios', () => {
     expect(await getLanguageTabPanelText(view)).toMatch(FAUX_AMIS_CONTENT_REGEX);
 
     await switchLanguageAtelier(page, 'en', 'audio');
-    expect(await getLanguageTabPanelText(view)).not.toMatch(
+    expect(await view.locator('h3').first().innerText()).not.toMatch(
       /Meeting a New Classmate/i,
     );
     await expect(page.getByTestId('audio-transcript')).toBeHidden();
@@ -264,9 +271,9 @@ test.describe('Tier 4 — Real-World 4e Student Application Scenarios', () => {
     expect(esConjPanel).toMatch(ES_CONJ_CONTENT_REGEX);
 
     await switchLanguageAtelier(page, 'es', 'audio');
-    const esAudioPanel = await getLanguageTabPanelText(view);
-    expect(esAudioPanel).not.toMatch(/¡Hola!\s*Me presento/i);
-    expect(esAudioPanel).toMatch(
+    const esAudioHeading = await view.locator('h3').first().innerText();
+    expect(esAudioHeading).not.toMatch(/¡Hola!\s*Me presento/i);
+    expect(esAudioHeading).toMatch(
       /Recuerdos\s+de\s+Valencia|Campa[ñn]a\s+ecol[óo]gica/i,
     );
 

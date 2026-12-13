@@ -1,10 +1,13 @@
 import type {
   AudioDrill,
   ConjugationEsBank,
+  ConjugationEsVerb,
   ConjugationFrBank,
+  ConjugationFrVerb,
   ConnectorItem,
   EnIrregularVerb,
   EnIrregularVerbsBank,
+  FalseFriendItem,
   GradeLevel,
   GrammarRule,
   GrammarRulesBank,
@@ -15,6 +18,7 @@ import type {
   LangStatsState,
   LanguageBank,
   LanguageCode,
+  VocabItem,
   VocabSrsBank,
   WritingPromptItem,
   WritingPromptsBank,
@@ -22,7 +26,12 @@ import type {
 
 export type RngFn = () => number;
 
-export type LevelFilter = GradeLevel | 'all' | readonly (GradeLevel | 'all')[];
+export type LevelFilter =
+  | GradeLevel
+  | 'up_to_4e'
+  | 'up_to_5e'
+  | 'all'
+  | readonly (GradeLevel | 'all')[];
 
 export interface LangDatabaseLike {
   langSRS?: Partial<LangSRSState> & {
@@ -378,22 +387,112 @@ export function getConjugationHeatmap(
   lang: 'fr' | 'es',
 ): ConjugationHeatmap;
 
+export interface ConjugationTableRow {
+  pronoun: string;
+  form: string;
+  full: string;
+}
+
+export interface ConjugationTenseTable {
+  tenseId: string;
+  tenseLabel: string;
+  group: string;
+  description: string;
+  rows: ConjugationTableRow[];
+}
+
+export interface ConjugationVerbTable {
+  lang: 'fr' | 'es';
+  verb: ConjugationFrVerb | ConjugationEsVerb;
+  tables: ConjugationTenseTable[];
+}
+
+export function getConjugationTable(
+  lang: 'fr' | 'es',
+  verbId: string,
+  langData?: LangDataInput | null,
+): ConjugationVerbTable | null;
+
 // ---------------------------------------------------------------------------
 // Module 4 — SRS Vocabulary, False Friends & Logical Connectors
 // ---------------------------------------------------------------------------
+
+export type VocabMasteryStatus = 'new' | 'review' | 'learning' | 'almost' | 'mastered';
+
+export interface VocabMasteryMeta {
+  status: VocabMasteryStatus;
+  label: string;
+  shortLabel: string;
+  box: number;
+  seen: boolean;
+  isDue: boolean;
+  ok: number;
+  ko: number;
+}
+
+export interface EnrichedVocabItem extends VocabItem {
+  lang: 'en' | 'es';
+  themeLabel: string;
+  themeFr: string;
+  speakText: string;
+  speechLang: 'en-GB' | 'es-ES';
+  masteryStatus: VocabMasteryStatus;
+  masteryLabel: string;
+  box: number;
+  seen: boolean;
+  isDue: boolean;
+  ok: number;
+  ko: number;
+  isCustom?: boolean;
+  customListId?: string;
+  customListTitle?: string;
+}
+
+export interface VocabListFilters {
+  theme?: string;
+  level?: LevelFilter;
+  mastery?: 'all' | 'new' | 'review' | 'learning' | 'mastered';
+  onlyToReview?: boolean;
+  search?: string;
+  today?: string | Date | null;
+}
+
+export interface VocabThemeSummary {
+  id: string;
+  label: string;
+  fr: string;
+  isCustom: boolean;
+  customListId?: string;
+  source?: 'manual' | 'ai';
+  total: number;
+  mastered: number;
+  toReview: number;
+  newCount: number;
+  progressPct: number;
+}
+
+export interface EnrichedFalseFriendItem extends FalseFriendItem {
+  lang: 'en' | 'es';
+  speakText: string;
+  speechLang: 'en-GB' | 'es-ES';
+}
 
 export type VocabDrillMode =
   | 'fr_to_target'
   | 'target_to_fr'
   | 'qcm'
   | 'qcm_target_to_fr'
-  | 'qcm_fr_to_target';
+  | 'qcm_fr_to_target'
+  | 'context'
+  | 'flashcard';
 
 export interface VocabDrillOptions {
   count?: number;
   theme?: string;
   level?: LevelFilter;
   mode?: VocabDrillMode;
+  onlyToReview?: boolean;
+  vocabIds?: readonly string[];
   today?: string | Date | null;
 }
 
@@ -404,10 +503,14 @@ export interface VocabDrillBase {
   theme: string;
   level: GradeLevel;
   pos: string;
+  fr: string;
+  target: string;
   example: string;
   speakText: string;
   speechLang: 'en-GB' | 'es-ES';
   srsBox: number;
+  masteryStatus: VocabMasteryStatus;
+  masteryLabel: string;
   p: 1;
   tier: 1 | 2 | 3;
   notionId: string;
@@ -417,7 +520,8 @@ export interface VocabDrillBase {
 
 export interface VocabDrillTextItem extends VocabDrillBase {
   t: 'text';
-  mode: 'fr_to_target' | 'target_to_fr';
+  mode: 'fr_to_target' | 'target_to_fr' | 'context' | 'flashcard';
+  sentence?: string;
   o?: undefined;
   a: string[];
 }
@@ -473,6 +577,25 @@ export interface ConnectorDrillItem {
   notionId: string;
 }
 
+export function getVocabMasteryMeta(
+  card: LangSrsCard | null | undefined,
+  todayStr?: string | Date | null,
+): VocabMasteryMeta;
+
+export function getVocabList(
+  lang: 'en' | 'es',
+  filters?: VocabListFilters,
+  db?: LangDatabaseLike | null,
+  langData?: LangDataInput | null,
+): EnrichedVocabItem[];
+
+export function getVocabThemeStats(
+  lang: 'en' | 'es',
+  level?: LevelFilter,
+  db?: LangDatabaseLike | null,
+  langData?: LangDataInput | null,
+): VocabThemeSummary[];
+
 export function getVocabDrill(
   lang: 'en' | 'es',
   options?: VocabDrillOptions,
@@ -488,6 +611,12 @@ export function recordVocabResult(
   isCorrect: boolean,
   today?: string | Date | null,
 ): LangSrsCard | null;
+
+export function getFalseFriendsList(
+  lang: 'en' | 'es',
+  filters?: { search?: string },
+  langData?: LangDataInput | null,
+): EnrichedFalseFriendItem[];
 
 export function getFalseFriendsDrill(
   lang: 'en' | 'es',

@@ -1372,10 +1372,19 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     await openFreshApp(page, ROUTES.langues);
     const view = await switchLanguageAtelier(page, 'en', 'vocab');
 
-    // No blank/undefined cards
+    // No blank/undefined study cards in 1. Fiches & Listes
     const vocabPanelText = await getLanguageTabPanelText(view);
     expect(vocabPanelText).not.toContain('undefined');
     expect(vocabPanelText.trim().length).toBeGreaterThan(40);
+
+    // Switch from 1. Fiches & Listes into 2. S'entraîner
+    const practiceTrigger = view
+      .locator('button:not([data-testid^="lang-tab-"]), [role="tab"]:not([data-testid^="lang-tab-"])')
+      .filter({ hasText: /2\.\s*s['’]entra[îi]ner|me\s+tester\s+sur\s+cette\s+liste/i })
+      .first();
+    if (await practiceTrigger.isVisible().catch(() => false)) {
+      await practiceTrigger.click();
+    }
 
     // Revealing card #1 must NOT reveal all other cards simultaneously
     const revealBtns = view
@@ -1384,7 +1393,7 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     const initialRevealCount = await revealBtns.count();
     expect(
       initialRevealCount,
-      'Expected multiple unrevealed vocab cards on initial load',
+      'Expected multiple unrevealed vocab cards in practice mode',
     ).toBeGreaterThanOrEqual(2);
 
     await revealBtns.first().click();
@@ -1394,7 +1403,7 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
       `Clicking reveal on card 1 revealed too many cards (${initialRevealCount} -> ${afterRevealCount}); duplicate undefined key bug?`,
     ).toBe(initialRevealCount - 1);
 
-    // SRS rating controls appear after revealing card #1
+    // Mastery rating controls appear after revealing card #1
     const srsRateBtn = view
       .locator('button:not([data-testid^="lang-tab-"])')
       .filter({ hasText: VOCAB_SRS_RATE_BTN_REGEX })
@@ -1441,7 +1450,9 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     }
     expect(frVocabPanelText).toMatch(FR_CONNECTORS_REGEX);
     await expect(
-      view.getByRole('tab', { name: /vocabulaire\s+srs|faux[- ]?amis/i }),
+      view.getByRole('tab', {
+        name: /vocabulaire\s+(?:srs|par\s+th[èe]me)|mes\s+listes\s+perso|faux[- ]?amis/i,
+      }),
     ).toHaveCount(0);
 
     networkGuard.assertZeroExternalRequests();
@@ -1659,10 +1670,10 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
     await openFreshApp(page, ROUTES.langues);
     const view = await switchLanguageAtelier(page, 'en', 'audio');
 
-    // 1. Default EN audio drill must be 4e (NOT 6e "Meeting a New Classmate", no |4e header leak)
-    const enAudioPanel = await getLanguageTabPanelText(view);
-    expect(enAudioPanel).not.toMatch(/Meeting a New Classmate/i);
-    expect(enAudioPanel).toMatch(/Science Museum|Speaking Up After Class/i);
+    // 1. Default EN audio drill must prioritize a 4e passage (NOT 6e "Meeting a New Classmate")
+    const enAudioHeading = await view.locator('h3').first().innerText();
+    expect(enAudioHeading).not.toMatch(/Meeting a New Classmate/i);
+    expect(enAudioHeading).toMatch(/Science Museum|Speaking Up After Class/i);
 
     // With TTS voices available, audio-transcript must be collapsed by default
     const transcript = page.getByTestId('audio-transcript');
@@ -1697,9 +1708,9 @@ test.describe('Tier 1 — Wave 1 & Wave 2 Overhaul (F01–F18)', () => {
 
     // 2. Verify ES 4e Comprehension BEFORE entering Dictée sub-mode (avoids BLOCKER-10 sub-mode leak)
     await switchLanguageAtelier(page, 'es', 'audio');
-    const esAudioPanel = await getLanguageTabPanelText(view);
-    expect(esAudioPanel).not.toMatch(/¡Hola!\s*Me presento/i);
-    expect(esAudioPanel).toMatch(
+    const esAudioHeading = await view.locator('h3').first().innerText();
+    expect(esAudioHeading).not.toMatch(/¡Hola!\s*Me presento/i);
+    expect(esAudioHeading).toMatch(
       /Recuerdos\s+de\s+Valencia|Campa[ñn]a\s+ecol[óo]gica/i,
     );
 

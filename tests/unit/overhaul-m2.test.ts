@@ -210,8 +210,8 @@ describe('M2 — F12 Engine & TypeScript Contracts (language-ateliers.js + .d.ts
     expect(hm.summary.overallAccuracy).toBe(50);
     expect(hm.hotspots).toHaveLength(1);
 
-    expect(getAudioComprehensionDrills('en')).toHaveLength(6);
-    expect(getAudioComprehensionDrills('es')).toHaveLength(6);
+    expect(getAudioComprehensionDrills('en')).toHaveLength(14);
+    expect(getAudioComprehensionDrills('es')).toHaveLength(14);
 
     // Backwards-compatible options.level filtering in buildAudioDictationDrill
     const enDictAll = buildAudioDictationDrill('en', { count: 6, source: 'vocab' });
@@ -232,9 +232,9 @@ describe('M2 — F12 Engine & TypeScript Contracts (language-ateliers.js + .d.ts
     expect(evaluateWordCountStatus(40, 150, 220).status).toBe('under');
     expect(evaluateWordCountStatus(175, 150, 220).status).toBe('ok');
     expect(evaluateWordCountStatus(260, 150, 220).status).toBe('over');
-    expect(getWritingPrompts('fr')).toHaveLength(5);
-    expect(getWritingPrompts('en')).toHaveLength(4);
-    expect(getWritingPrompts('es')).toHaveLength(3);
+    expect(getWritingPrompts('fr')).toHaveLength(9);
+    expect(getWritingPrompts('en')).toHaveLength(9);
+    expect(getWritingPrompts('es')).toHaveLength(9);
   });
 });
 
@@ -303,6 +303,8 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     });
 
     // Empty intersection (F3_iau + 4e) shows recovery CTA, and switching modes updates inputs cleanly
+    const levelSelect = within(panel).getByRole('combobox', { name: /filtrer par niveau/i });
+    fireEvent.change(levelSelect, { target: { value: '4e' } });
     const familySelect = within(panel).getByRole('combobox', { name: /filtrer par famille sonore/i });
     fireEvent.change(familySelect, { target: { value: 'F3_iau' } });
     expect(panel.textContent).toMatch(/Aucun verbe irrégulier/i);
@@ -388,12 +390,18 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(pressedNonLevel).toHaveLength(0);
   });
 
-  it('F15: Vocab renders non-empty cards with independent single-card reveal, persists SRS, exposes Faux-amis & FR Connecteurs', async () => {
+  it('F15: Vocab renders structured study list first, switches to practice with independent reveal, persists SRS, exposes Faux-amis & FR Connecteurs', async () => {
     await renderAteliersView();
     fireEvent.click(screen.getByTestId('lang-tab-vocab'));
 
     const panel = screen.getByRole('tabpanel');
     expect(panel.textContent).not.toContain('undefined');
+
+    // Step 1: Fiches & Listes renders structured vocabulary immediately
+    expect(within(panel).getByTestId('vocab-study-list')).toBeTruthy();
+
+    // Switch to Step 2: S'entraîner
+    fireEvent.click(within(panel).getByTestId('vocab-step-practice'));
 
     const revealBtnsBefore = within(panel).getAllByRole('button', { name: /voir la traduction/i });
     expect(revealBtnsBefore.length).toBeGreaterThanOrEqual(2);
@@ -411,7 +419,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       expect(Object.keys(reloaded.langSRS.vocab.en).length).toBe(1);
     });
 
-    // Faux-amis sub-mode
+    // Faux-amis sub-mode (reference sheet + quiz)
     fireEvent.click(within(panel).getByRole('tab', { name: /faux-amis/i }));
     expect(panel.textContent).toMatch(/faux-ami|signifie réellement/i);
 
@@ -421,15 +429,15 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(frPanel.textContent).toMatch(/Fiches par fonction \(38\)/i);
     expect(frPanel.textContent).toMatch(/tout d'abord|cependant|par conséquent/i);
 
-    // F09: SRS & Faux-amis sub-tabs are hidden under FR; Connecteurs logiques stays active with zero dead-end guard
-    expect(within(frPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
+    // F09: EN/ES-only sub-tabs are hidden under FR; Connecteurs logiques stays active with zero dead-end guard
+    expect(within(frPanel).queryByRole('tab', { name: /vocabulaire par thème/i })).toBeNull();
     expect(within(frPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
     const connectorsTab = within(frPanel).getByRole('tab', { name: /connecteurs logiques/i });
     expect(connectorsTab.getAttribute('aria-selected')).toBe('true');
     expect(frPanel.textContent).not.toMatch(/Disponible en anglais et en espagnol/i);
   });
 
-  it('F16: Conjugation hides on EN, accepts bare & pronoun+verb in FR, renders HTML memos via RichText, Valeurs des temps, live heatmap, and clean ES/EN switches', async () => {
+  it('F16: Conjugation hides on EN, accepts bare & pronoun+verb in FR, renders Tables, HTML memos via RichText, Valeurs des temps, live mastery, and clean ES/EN switches', async () => {
     await renderAteliersView();
 
     // F09: Conjugation tab is hidden on default EN
@@ -493,9 +501,13 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       expect(Object.keys(reloaded.langStats.conj.fr).length).toBeGreaterThanOrEqual(1);
     });
 
-    // Heatmap reflects live stats
-    fireEvent.click(within(frPanel).getByRole('tab', { name: /carte de maîtrise/i }));
-    expect(frPanel.textContent).toMatch(/Carte de maîtrise \(Heatmap\)/i);
+    // Conjugation tables sub-mode
+    fireEvent.click(within(frPanel).getByTestId('conj-tab-tables'));
+    expect(within(frPanel).getByTestId('conj-tables-view')).toBeTruthy();
+
+    // Suivi de maîtrise reflects live stats
+    fireEvent.click(within(frPanel).getByRole('tab', { name: /suivi de maîtrise/i }));
+    expect(frPanel.textContent).toMatch(/Suivi de conjugaison/i);
     expect(frPanel.querySelector('table')).not.toBeNull();
 
     // Memos render sanitized HTML <table> elements via <RichText> (zero raw "<table" text)
@@ -520,15 +532,17 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(screen.getByRole('tabpanel').textContent).not.toMatch(/Conjugue\s*«/i);
   });
 
-  it('F17: Audio defaults to 4e, applies 0.75x speed, honors dual-mode hasVoice/!hasVoice transcript + onVoicesChanged + stopSpeech, exposes Dictée & hides audio tab on FR with auto-fallback', async () => {
+  it('F17: Audio defaults to cumulative 6e–4e, supports 4e uniquement, applies 0.75x speed, honors dual-mode hasVoice/!hasVoice transcript + onVoicesChanged + stopSpeech, exposes Dictée & hides audio tab on FR', async () => {
     const mock = createMockSpeechProvider({ voices: [] });
     setSpeechProvider(mock.provider);
     resetSpeechCache();
 
     const { unmount } = await renderAteliersView();
+    fireEvent.click(screen.getByTestId('lang-tab-audio'));
 
-    // Default tab is audio, default lang is en, default level is 4e -> Science Museum (never 6e!)
     const panel = screen.getByRole('tabpanel');
+    // Filter specifically to 4e uniquement -> Science Museum (never 6e!)
+    fireEvent.click(within(panel).getByRole('button', { name: /4e uniquement/i }));
     expect(panel.textContent).toMatch(/Science Museum/i);
     expect(panel.textContent).not.toMatch(/Meeting a New Classmate/i);
 
@@ -551,10 +565,11 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     fireEvent.click(toggleBtn);
     expect(screen.getByTestId('audio-transcript')).toBeTruthy();
 
-    // Switch to ES -> defaults to 4e Recuerdos de Valencia & calls stopSpeech
+    // Switch to ES -> calls stopSpeech and serves Spanish audio drills
     const cancelCountBefore = mock.cancelSpy.mock.calls.length;
     fireEvent.click(getLangButton(/espagnol/i));
     expect(mock.cancelSpy.mock.calls.length).toBeGreaterThan(cancelCountBefore);
+    fireEvent.click(within(screen.getByRole('tabpanel')).getByRole('button', { name: /4e uniquement/i }));
     expect(screen.getByRole('tabpanel').textContent).toMatch(/Recuerdos de Valencia/i);
 
     // Switch to Dictée audio
@@ -585,9 +600,9 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expect(panel.textContent).toMatch(/La raison du plus fort/i);
     expect(panel.textContent).toMatch(/Compréhension du texte/i);
 
-    // Multi-prompt selector has >= 2 prompts
+    // Multi-prompt selector has >= 8 FR 4e prompts now!
     const promptSelect = within(panel).getByRole('combobox', { name: /choisir un sujet/i });
-    expect(promptSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(4);
+    expect(promptSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(8);
 
     // BVA word count transitions: 0 -> 40 -> 175 -> 260
     const textarea = within(panel).getByRole('textbox', { name: /zone de rédaction/i });
@@ -647,8 +662,9 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     fireEvent.click(within(verbCard).getByRole('button', { name: /vérifier/i }));
     expect(verbCard.textContent).toContain('Écris une réponse avant de vérifier.');
 
-    // Vocab empty & whitespace
+    // Vocab empty & whitespace (switch to step 2 practice)
     fireEvent.click(screen.getByTestId('lang-tab-vocab'));
+    fireEvent.click(within(screen.getByRole('tabpanel')).getByTestId('vocab-step-practice'));
     const vocabCard = within(screen.getByRole('tabpanel')).getAllByRole('article')[0]!;
     const vocabInput = within(vocabCard).getByRole('textbox');
     fireEvent.change(vocabInput, { target: { value: '   ' } });
@@ -692,7 +708,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       }
     };
 
-    // 1. Exact visible tab list per language + aria-pressed / aria-selected contract
+    // 1. Exact visible tab list per language + aria-pressed / aria-selected contract (default tab: vocab)
     expect(getVisibleTabTestIds()).toEqual([
       'lang-tab-verbs',
       'lang-tab-grammar',
@@ -700,7 +716,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       'lang-tab-audio',
       'lang-tab-writing',
     ]);
-    expectActiveTab('lang-tab-audio');
+    expectActiveTab('lang-tab-vocab');
 
     fireEvent.click(getLangButton(/espagnol/i));
     expect(getVisibleTabTestIds()).toEqual([
@@ -710,7 +726,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       'lang-tab-audio',
       'lang-tab-writing',
     ]);
-    expectActiveTab('lang-tab-audio');
+    expectActiveTab('lang-tab-vocab');
 
     fireEvent.click(getLangButton(/français/i));
     expect(getVisibleTabTestIds()).toEqual([
@@ -719,7 +735,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
       'lang-tab-vocab',
       'lang-tab-writing',
     ]);
-    expectActiveTab('lang-tab-grammar');
+    expectActiveTab('lang-tab-vocab');
 
     // 2. All 6 invalid cross-language transitions auto-fallback with zero dead-end guard text
     const DEAD_END_REGEX =
@@ -887,7 +903,7 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     expectTabActive('lang-tab-grammar', 'lang-tab-audio');
   });
 
-  it('F09: VocabAtelierTab hides FR dead-end sub-tabs (SRS & Faux-amis) and auto-switches to Connecteurs logiques', async () => {
+  it('F09: VocabAtelierTab hides FR dead-end sub-tabs (Vocab/Custom/Faux-amis) and auto-switches to Connecteurs logiques', async () => {
     await renderAteliersView();
     const DEAD_END_REGEX =
       /spécifique à l'anglais|Disponible en anglais et en espagnol|Passer en Français/i;
@@ -895,14 +911,15 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     fireEvent.click(screen.getByTestId('lang-tab-vocab'));
     const enVocabPanel = screen.getByRole('tabpanel');
     expect(
-      within(enVocabPanel).getByRole('tab', { name: /vocabulaire srs/i }).getAttribute('aria-selected'),
+      within(enVocabPanel).getByTestId('vocab-subtab-themes').getAttribute('aria-selected'),
     ).toBe('true');
 
-    // en (srs) -> fr => SRS & Faux-amis hidden, Connecteurs active
+    // en (vocab) -> fr => Vocab/Custom/Faux-amis hidden, Connecteurs active
     fireEvent.click(getLangButton(/français/i));
     let frVocabPanel = screen.getByRole('tabpanel');
-    expect(within(frVocabPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
-    expect(within(frVocabPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
+    expect(within(frVocabPanel).queryByTestId('vocab-subtab-themes')).toBeNull();
+    expect(within(frVocabPanel).queryByTestId('vocab-subtab-custom')).toBeNull();
+    expect(within(frVocabPanel).queryByTestId('vocab-subtab-false-friends')).toBeNull();
     expect(
       within(frVocabPanel).getByRole('tab', { name: /connecteurs logiques/i }).getAttribute('aria-selected'),
     ).toBe('true');
@@ -911,25 +928,25 @@ describe('M2 — LanguageAteliersView DOM & Persistence Integration (F13–F18)'
     // es (false_friends) -> fr => auto-switches to Connecteurs, zero dead-end guard
     fireEvent.click(getLangButton(/espagnol/i));
     const esVocabPanel = screen.getByRole('tabpanel');
-    fireEvent.click(within(esVocabPanel).getByRole('tab', { name: /faux-amis/i }));
+    fireEvent.click(within(esVocabPanel).getByTestId('vocab-subtab-false-friends'));
     expect(
-      within(esVocabPanel).getByRole('tab', { name: /faux-amis/i }).getAttribute('aria-selected'),
+      within(esVocabPanel).getByTestId('vocab-subtab-false-friends').getAttribute('aria-selected'),
     ).toBe('true');
     fireEvent.click(getLangButton(/français/i));
     frVocabPanel = screen.getByRole('tabpanel');
-    expect(within(frVocabPanel).queryByRole('tab', { name: /vocabulaire srs/i })).toBeNull();
-    expect(within(frVocabPanel).queryByRole('tab', { name: /faux-amis/i })).toBeNull();
+    expect(within(frVocabPanel).queryByTestId('vocab-subtab-themes')).toBeNull();
+    expect(within(frVocabPanel).queryByTestId('vocab-subtab-false-friends')).toBeNull();
     expect(
       within(frVocabPanel).getByRole('tab', { name: /connecteurs logiques/i }).getAttribute('aria-selected'),
     ).toBe('true');
     expect(frVocabPanel.textContent).not.toMatch(DEAD_END_REGEX);
 
-    // fr (connectors) -> en => SRS & Faux-amis reappear and SRS is active
+    // fr (connectors) -> en => Vocab/Faux-amis reappear and Vocab is active
     fireEvent.click(getLangButton(/anglais/i));
     const enVocabAgain = screen.getByRole('tabpanel');
     expect(
-      within(enVocabAgain).getByRole('tab', { name: /vocabulaire srs/i }).getAttribute('aria-selected'),
+      within(enVocabAgain).getByTestId('vocab-subtab-themes').getAttribute('aria-selected'),
     ).toBe('true');
-    expect(within(enVocabAgain).getByRole('tab', { name: /faux-amis/i })).toBeTruthy();
+    expect(within(enVocabAgain).getByTestId('vocab-subtab-false-friends')).toBeTruthy();
   });
 });

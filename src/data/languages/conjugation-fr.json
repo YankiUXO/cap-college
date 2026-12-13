@@ -1124,6 +1124,451 @@
         "asseyons-nous",
         "asseyez-vous"
       ]
+    },
+    {
+      "id": "attendre",
+      "inf": "attendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "attendu",
+      "pres": [
+        "attends",
+        "attends",
+        "attend",
+        "attendons",
+        "attendez",
+        "attendent"
+      ],
+      "futStem": "attendr",
+      "ps": [
+        "attend",
+        "i"
+      ]
+    },
+    {
+      "id": "repondre",
+      "inf": "répondre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "6e",
+      "pp": "répondu",
+      "pres": [
+        "réponds",
+        "réponds",
+        "répond",
+        "répondons",
+        "répondez",
+        "répondent"
+      ],
+      "futStem": "répondr",
+      "ps": [
+        "répond",
+        "i"
+      ]
+    },
+    {
+      "id": "entendre",
+      "inf": "entendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "entendu",
+      "pres": [
+        "entends",
+        "entends",
+        "entend",
+        "entendons",
+        "entendez",
+        "entendent"
+      ],
+      "futStem": "entendr",
+      "ps": [
+        "entend",
+        "i"
+      ]
+    },
+    {
+      "id": "vendre",
+      "inf": "vendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "vendu",
+      "pres": [
+        "vends",
+        "vends",
+        "vend",
+        "vendons",
+        "vendez",
+        "vendent"
+      ],
+      "futStem": "vendr",
+      "ps": [
+        "vend",
+        "i"
+      ]
+    },
+    {
+      "id": "descendre",
+      "inf": "descendre",
+      "group": 3,
+      "aux": "être",
+      "level": "5e",
+      "pp": "descendu",
+      "pres": [
+        "descends",
+        "descends",
+        "descend",
+        "descendons",
+        "descendez",
+        "descendent"
+      ],
+      "futStem": "descendr",
+      "ps": [
+        "descend",
+        "i"
+      ]
+    },
+    {
+      "id": "comprendre",
+      "inf": "comprendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "compris",
+      "pres": [
+        "comprends",
+        "comprends",
+        "comprend",
+        "comprenons",
+        "comprenez",
+        "comprennent"
+      ],
+      "futStem": "comprendr",
+      "ps": [
+        "compr",
+        "i"
+      ]
+    },
+    {
+      "id": "apprendre",
+      "inf": "apprendre",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "appris",
+      "pres": [
+        "apprends",
+        "apprends",
+        "apprend",
+        "apprenons",
+        "apprenez",
+        "apprennent"
+      ],
+      "futStem": "apprendr",
+      "ps": [
+        "appr",
+        "i"
+      ]
+    },
+    {
+      "id": "sortir",
+      "inf": "sortir",
+      "group": 3,
+      "aux": "être",
+      "level": "5e",
+      "pp": "sorti",
+      "pres": [
+        "sors",
+        "sors",
+        "sort",
+        "sortons",
+        "sortez",
+        "sortent"
+      ],
+      "futStem": "sortir",
+      "ps": [
+        "sort",
+        "i"
+      ]
+    },
+    {
+      "id": "dormir",
+      "inf": "dormir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "5e",
+      "pp": "dormi",
+      "pres": [
+        "dors",
+        "dors",
+        "dort",
+        "dormons",
+        "dormez",
+        "dorment"
+      ],
+      "futStem": "dormir",
+      "ps": [
+        "dorm",
+        "i"
+      ]
+    },
+    {
+      "id": "servir",
+      "inf": "servir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "servi",
+      "pres": [
+        "sers",
+        "sers",
+        "sert",
+        "servons",
+        "servez",
+        "servent"
+      ],
+      "futStem": "servir",
+      "ps": [
+        "serv",
+        "i"
+      ]
+    },
+    {
+      "id": "sentir",
+      "inf": "sentir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "senti",
+      "pres": [
+        "sens",
+        "sens",
+        "sent",
+        "sentons",
+        "sentez",
+        "sentent"
+      ],
+      "futStem": "sentir",
+      "ps": [
+        "sent",
+        "i"
+      ]
+    },
+    {
+      "id": "offrir",
+      "inf": "offrir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "offert",
+      "pres": [
+        "offre",
+        "offres",
+        "offre",
+        "offrons",
+        "offrez",
+        "offrent"
+      ],
+      "futStem": "offrir",
+      "ps": [
+        "offr",
+        "i"
+      ],
+      "imper": [
+        "offre",
+        "offrons",
+        "offrez"
+      ]
+    },
+    {
+      "id": "decouvrir",
+      "inf": "découvrir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "découvert",
+      "pres": [
+        "découvre",
+        "découvres",
+        "découvre",
+        "découvrons",
+        "découvrez",
+        "découvrent"
+      ],
+      "futStem": "découvrir",
+      "ps": [
+        "découvr",
+        "i"
+      ],
+      "imper": [
+        "découvre",
+        "découvrons",
+        "découvrez"
+      ]
+    },
+    {
+      "id": "construire",
+      "inf": "construire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "construit",
+      "pres": [
+        "construis",
+        "construis",
+        "construit",
+        "construisons",
+        "construisez",
+        "construisent"
+      ],
+      "futStem": "construir",
+      "ps": [
+        "construis",
+        "i"
+      ]
+    },
+    {
+      "id": "conduire",
+      "inf": "conduire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "conduit",
+      "pres": [
+        "conduis",
+        "conduis",
+        "conduit",
+        "conduisons",
+        "conduisez",
+        "conduisent"
+      ],
+      "futStem": "conduir",
+      "ps": [
+        "conduis",
+        "i"
+      ]
+    },
+    {
+      "id": "produire",
+      "inf": "produire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "produit",
+      "pres": [
+        "produis",
+        "produis",
+        "produit",
+        "produisons",
+        "produisez",
+        "produisent"
+      ],
+      "futStem": "produir",
+      "ps": [
+        "produis",
+        "i"
+      ]
+    },
+    {
+      "id": "plaire",
+      "inf": "plaire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "plu",
+      "pres": [
+        "plais",
+        "plais",
+        "plaît",
+        "plaisons",
+        "plaisez",
+        "plaisent"
+      ],
+      "futStem": "plair",
+      "ps": [
+        "pl",
+        "u"
+      ]
+    },
+    {
+      "id": "rire",
+      "inf": "rire",
+      "group": 3,
+      "aux": "avoir",
+      "level": "4e",
+      "pp": "ri",
+      "pres": [
+        "ris",
+        "ris",
+        "rit",
+        "rions",
+        "riez",
+        "rient"
+      ],
+      "futStem": "rir",
+      "ps": [
+        "r",
+        "i"
+      ]
+    },
+    {
+      "id": "valoir",
+      "inf": "valoir",
+      "group": 3,
+      "aux": "avoir",
+      "level": "3e",
+      "pp": "valu",
+      "pres": [
+        "vaux",
+        "vaux",
+        "vaut",
+        "valons",
+        "valez",
+        "valent"
+      ],
+      "futStem": "vaudr",
+      "ps": [
+        "val",
+        "u"
+      ],
+      "subj": [
+        "vaille",
+        "vailles",
+        "vaille",
+        "valions",
+        "valiez",
+        "vaillent"
+      ]
+    },
+    {
+      "id": "se_souvenir",
+      "inf": "se souvenir",
+      "group": 3,
+      "aux": "être",
+      "pronominal": true,
+      "level": "4e",
+      "pp": "souvenu",
+      "pres": [
+        "souviens",
+        "souviens",
+        "souvient",
+        "souvenons",
+        "souvenez",
+        "souviennent"
+      ],
+      "impStem": "souven",
+      "futStem": "souviendr",
+      "ps": [
+        "souv",
+        "in"
+      ],
+      "imper": [
+        "souviens-toi",
+        "souvenons-nous",
+        "souvenez-vous"
+      ]
     }
   ],
   "memos": [

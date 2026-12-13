@@ -8,13 +8,18 @@ import type { ContentIndex } from '../core/content-index';
 import { plainTitle, sanitizeInlineHtml as sanitizeHtml } from '../core/sanitize';
 import type {
   AiConfig,
+  AudioDrill,
   CanonicalQuestion,
   ClozeGapSpec,
+  CustomVocabList,
   DstExam,
   DstFormat,
   EssayRubricItem,
+  GradeLevel,
   LanguageCode,
   SubjectId,
+  VocabItem,
+  WritingPromptItem,
 } from '../core/types';
 import type { AppDatabase } from '../storage/db';
 import { allocateHalfPoints } from './dst-generator';
@@ -340,6 +345,63 @@ function validateLanguageCoachResult(raw: unknown): LanguageCoachTurnResult | nu
   };
 }
 
+export interface LanguageCoachVocabFocus {
+  themeLabel: string;
+  targetWords: string[];
+}
+
+export function buildVocabCoachScenario(
+  lang: 'en' | 'es',
+  focus: LanguageCoachVocabFocus,
+): LanguageCoachScenario {
+  const wordsSample = focus.targetWords.slice(0, 6);
+  const wordsLine = wordsSample.length > 0 ? wordsSample.join(', ') : focus.themeLabel;
+  if (lang === 'es') {
+    return {
+      id: `vocab_focus_es_${focus.themeLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24)}`,
+      lang: 'es',
+      title: `Vocabulaire : ${focus.themeLabel}`,
+      level: 'A2+',
+      situation: `Conversation guidée pour réutiliser le vocabulaire du thème « ${focus.themeLabel} »${wordsSample.length > 0 ? ` (mots clés : ${wordsLine})` : ''}.`,
+      roleAi: 'Correspondant espagnol enthousiaste qui aide l’élève à réutiliser son vocabulaire en contexte',
+      grammarFocus: `Réutilisation naturelle du lexique (${wordsLine})`,
+      openingLine: `¡Hola! Hoy podemos hablar sobre "${focus.themeLabel}". ¿Qué puedes contarme o qué palabras quieres practicar primero?`,
+      openingFrenchHint: `Salut ! Aujourd’hui on peut parler de « ${focus.themeLabel} ». Que peux-tu me raconter ou quels mots veux-tu pratiquer d’abord ?`,
+      starterChips:
+        wordsSample.length >= 2
+          ? [
+              `Quiero practicar palabras como "${wordsSample[0]}" y "${wordsSample[1]}".`,
+              `En clase estudiamos este tema hace poco.`,
+            ]
+          : [
+              `Me parece un tema muy interesante.`,
+              `¿Puedes hacerme una pregunta sencilla sobre este tema?`,
+            ],
+    };
+  }
+  return {
+    id: `vocab_focus_en_${focus.themeLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24)}`,
+    lang: 'en',
+    title: `Vocabulaire : ${focus.themeLabel}`,
+    level: 'A2+',
+    situation: `Conversation guidée pour réutiliser le vocabulaire du thème « ${focus.themeLabel} »${wordsSample.length > 0 ? ` (mots clés : ${wordsLine})` : ''}.`,
+    roleAi: 'Friendly British penpal helping a French 4e student actively reuse their target vocabulary in natural conversation',
+    grammarFocus: `Active reuse of target vocabulary (${wordsLine})`,
+    openingLine: `Hi! Today let's chat about "${focus.themeLabel}" so you can practise your new words in real sentences. What comes to mind first?`,
+    openingFrenchHint: `Salut ! Aujourd’hui discutons de « ${focus.themeLabel} » pour utiliser tes nouveaux mots dans de vraies phrases. Qu’est-ce qui te vient à l’esprit en premier ?`,
+    starterChips:
+      wordsSample.length >= 2
+        ? [
+            `I want to practise words like "${wordsSample[0]}" and "${wordsSample[1]}".`,
+            `We studied this topic in class recently.`,
+          ]
+        : [
+            `I find this topic really interesting!`,
+            `Could you ask me an easy question to start?`,
+          ],
+  };
+}
+
 export async function runLanguageCoachTurn(opts: {
   db: AppDatabase;
   contentIndex: ContentIndex;
@@ -349,6 +411,7 @@ export async function runLanguageCoachTurn(opts: {
   history: Array<{ role: 'user' | 'model'; text: string }>;
   userText?: string;
   userAudio?: { mimeType: string; base64Data: string };
+  vocabFocus?: LanguageCoachVocabFocus;
   config: AiConfig;
   fetchImpl?: typeof fetch;
 }): Promise<{ ok: boolean; data?: LanguageCoachTurnResult; harness: DynamicHarness; error?: string }> {
@@ -361,6 +424,13 @@ export async function runLanguageCoachTurn(opts: {
   });
 
   const langLabel = opts.lang === 'en' ? 'anglais' : opts.lang === 'es' ? 'espagnol' : 'français';
+  const focusBlock =
+    opts.vocabFocus && opts.vocabFocus.targetWords.length > 0
+      ? [
+          `- VOCABULAIRE CIBLE À RÉACTIVER (${opts.vocabFocus.themeLabel}) : ${opts.vocabFocus.targetWords.slice(0, 10).join(', ')}.`,
+          `- Glisse naturellement 1 à 2 de ces mots dans tes questions et propose-les dans "nextPromptSuggestions" pour aider l'élève à les mémoriser en contexte.`,
+        ]
+      : [];
   const scenarioSystem = [
     harness.systemPrompt,
     '',
@@ -368,6 +438,7 @@ export async function runLanguageCoachTurn(opts: {
     `- Ton rôle : ${opts.scenario.roleAi}`,
     `- Situation : ${opts.scenario.situation}`,
     `- Points grammaticaux à encourager : ${opts.scenario.grammarFocus}`,
+    ...focusBlock,
     `- Niveau cible : ${opts.levelMode === 'B1' ? 'B1 fluide mais accessible en 4e' : 'A2 clair et guidé'}`,
     `- Langue de la réponse ("reply" et "nextPromptSuggestions") : ${langLabel}.`,
     '- Langue des explications ("replyFrenchHint", "pronunciationTip", "rule") : français.',
@@ -1189,4 +1260,430 @@ export async function generateDynamicDst(opts: {
     rejectedCount: res.data.rejectedCount,
     harness,
   };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Language Atelier AI Generators (Vocab Lists, Audio Drills, Writing Prompts)
+// ---------------------------------------------------------------------------
+
+const CUSTOM_VOCAB_LIST_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: 'Short French title for this vocabulary list (3-6 words).' },
+    items: {
+      type: 'array',
+      description: 'Structured vocabulary entries for a French 4e student.',
+      items: {
+        type: 'object',
+        properties: {
+          fr: { type: 'string', description: 'French meaning.' },
+          target: { type: 'string', description: 'Word or expression in the target language (with article/to if appropriate).' },
+          pos: { type: 'string', description: 'Grammatical category in French (nom, verbe, adjectif, adverbe, expression).' },
+          example: { type: 'string', description: 'Natural example sentence in the target language containing the target word.' },
+        },
+        required: ['fr', 'target', 'pos', 'example'],
+      },
+    },
+  },
+  required: ['title', 'items'],
+};
+
+export async function generateCustomVocabListWithAi(opts: {
+  db: AppDatabase;
+  contentIndex: ContentIndex;
+  lang: 'en' | 'es';
+  topic: string;
+  level?: GradeLevel;
+  count?: number;
+  rawWordList?: string;
+  config: AiConfig;
+  fetchImpl?: typeof fetch;
+}): Promise<{ ok: boolean; list?: CustomVocabList; error?: string }> {
+  const cleanTopic = opts.topic.trim();
+  const cleanRaw = (opts.rawWordList || '').trim();
+  if (!cleanTopic && !cleanRaw) {
+    return { ok: false, error: 'Indique un thème ou colle quelques mots de ton cours.' };
+  }
+
+  const level: GradeLevel = opts.level ?? '4e';
+  const count = Math.max(6, Math.min(24, Math.trunc(opts.count ?? 14)));
+  const langLabel = opts.lang === 'en' ? 'anglais' : 'espagnol';
+  const subjectId: SubjectId = opts.lang === 'en' ? 'en' : 'es';
+
+  const harness = buildDynamicHarness(opts.db, opts.contentIndex, {
+    mode: 'lang_coach',
+    subjectId,
+    language: opts.lang,
+    difficulty: 'standard',
+  });
+
+  const userPrompt = cleanRaw
+    ? [
+        `L'élève de ${level} a collé une liste de vocabulaire de son cours d'${langLabel}${cleanTopic ? ` sur le thème « ${cleanTopic} »` : ''} :`,
+        cleanRaw,
+        '',
+        `Transforme et enrichis cette liste en fiches propres (traduction française exacte, mot/expression en ${langLabel} avec article ou "to", nature grammaticale en français, et une phrase d'exemple naturelle en ${langLabel} contenant le mot).`,
+        'Retourne UNIQUEMENT le JSON strict demandé.',
+      ].join('\n')
+    : [
+        `Crée une fiche de vocabulaire d'${langLabel} de niveau collège (${level}, A2-B1) sur le thème : « ${cleanTopic} ».`,
+        `Propose exactement ${count} mots ou expressions utiles, variés (noms, verbes, adjectifs, expressions idiomatiques) et immédiatement réutilisables en contrôle ou à l'oral.`,
+        `Chaque entrée doit avoir une phrase d'exemple courte en ${langLabel} qui contient bien le mot cible.`,
+        'Retourne UNIQUEMENT le JSON strict demandé.',
+      ].join('\n');
+
+  const stamp = Date.now();
+  const listId = `list_${opts.lang}_${stamp.toString(36)}`;
+  const themeSlug = `custom:${listId}`;
+
+  const res = await callAiStructured(
+    {
+      systemPrompt: `${harness.systemPrompt}\nTu es un professeur d'${langLabel} de collège exigeant et clair. Réponds uniquement en JSON valide conforme au schéma.`,
+      messages: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      responseSchema: CUSTOM_VOCAB_LIST_SCHEMA,
+      maxOutputTokens: 2200,
+    },
+    (raw) => {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const obj = raw as Record<string, unknown>;
+      const title =
+        typeof obj['title'] === 'string' && obj['title'].trim()
+          ? plainTitle(obj['title'].trim()).slice(0, 72)
+          : cleanTopic || `Ma liste (${langLabel})`;
+      const rawItems = Array.isArray(obj['items']) ? obj['items'] : [];
+      const seen = new Set<string>();
+      const items: VocabItem[] = [];
+      for (const entry of rawItems) {
+        if (!entry || typeof entry !== 'object') continue;
+        const rec = entry as Record<string, unknown>;
+        const fr = typeof rec['fr'] === 'string' ? rec['fr'].trim() : '';
+        const target = typeof rec['target'] === 'string' ? rec['target'].trim() : '';
+        const pos = typeof rec['pos'] === 'string' && rec['pos'].trim() ? rec['pos'].trim() : 'expression';
+        const example = typeof rec['example'] === 'string' ? rec['example'].trim() : '';
+        const key = target.toLowerCase();
+        if (!fr || !target || seen.has(key)) continue;
+        seen.add(key);
+        items.push({
+          id: `${listId}_w${items.length + 1}`,
+          fr,
+          target,
+          pos,
+          example,
+          theme: themeSlug,
+          level,
+        });
+      }
+      if (items.length < 3) return null;
+      return {
+        id: listId,
+        lang: opts.lang,
+        title,
+        source: 'ai' as const,
+        items,
+        createdAt: stamp,
+        updatedAt: stamp,
+      };
+    },
+    opts.config,
+    opts.fetchImpl,
+  );
+
+  if (!res.ok || !res.data) {
+    return {
+      ok: false,
+      error: res.error || "Impossible de générer cette liste de vocabulaire. Réessaie.",
+    };
+  }
+  return { ok: true, list: res.data };
+}
+
+const AUDIO_COMPREHENSION_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: 'Short engaging title in the target language.' },
+    transcript: {
+      type: 'string',
+      description: 'Natural 45-70 word spoken passage in the target language suitable for a 4e student.',
+    },
+    ipaHint: { type: 'string', description: '3 key words with IPA pronunciation hints separated by ·.' },
+    questions: {
+      type: 'array',
+      description: 'Exactly 3 multiple-choice comprehension questions in the target language.',
+      items: {
+        type: 'object',
+        properties: {
+          q: { type: 'string' },
+          o: { type: 'array', items: { type: 'string' } },
+          a: { type: 'integer', description: '0-based index of the single correct option in o.' },
+          x: { type: 'string', description: 'Short quote from transcript justifying the answer.' },
+        },
+        required: ['q', 'o', 'a', 'x'],
+      },
+    },
+  },
+  required: ['title', 'transcript', 'ipaHint', 'questions'],
+};
+
+export async function generateAudioComprehensionWithAi(opts: {
+  db: AppDatabase;
+  contentIndex: ContentIndex;
+  lang: 'en' | 'es';
+  topic: string;
+  level?: GradeLevel;
+  config: AiConfig;
+  fetchImpl?: typeof fetch;
+}): Promise<{ ok: boolean; drill?: AudioDrill; error?: string }> {
+  const cleanTopic = opts.topic.trim();
+  if (!cleanTopic) {
+    return { ok: false, error: 'Indique un thème pour la compréhension orale.' };
+  }
+  const level: GradeLevel = opts.level ?? '4e';
+  const langLabel = opts.lang === 'en' ? 'anglais' : 'espagnol';
+  const subjectId: SubjectId = opts.lang === 'en' ? 'en' : 'es';
+  const harness = buildDynamicHarness(opts.db, opts.contentIndex, {
+    mode: 'lang_coach',
+    subjectId,
+    language: opts.lang,
+    difficulty: 'standard',
+  });
+
+  const stamp = Date.now();
+  const drillId = `audio_ai_${opts.lang}_${stamp.toString(36)}`;
+
+  const res = await callAiStructured(
+    {
+      systemPrompt: `${harness.systemPrompt}\nTu crées une compréhension orale d'${langLabel} niveau collège (${level}, A2-B1) avec 3 QCM non ambigus. Réponds uniquement en JSON valide.`,
+      messages: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `Crée un exercice de compréhension orale en ${langLabel} (${level}) sur le thème : « ${cleanTopic} ». Texte oral naturel de 50 à 70 mots + 3 questions QCM (4 choix chacune, 1 seule bonne réponse justifiée par une citation du texte).`,
+            },
+          ],
+        },
+      ],
+      responseSchema: AUDIO_COMPREHENSION_SCHEMA,
+      maxOutputTokens: 1600,
+    },
+    (raw) => {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const obj = raw as Record<string, unknown>;
+      const title = typeof obj['title'] === 'string' ? obj['title'].trim() : '';
+      const transcript = typeof obj['transcript'] === 'string' ? obj['transcript'].trim() : '';
+      const ipaHint = typeof obj['ipaHint'] === 'string' ? obj['ipaHint'].trim() : '';
+      const rawQs = Array.isArray(obj['questions']) ? obj['questions'] : [];
+      const questions = rawQs
+        .filter((q): q is Record<string, unknown> => Boolean(q && typeof q === 'object'))
+        .map((q) => {
+          const o = Array.isArray(q['o'])
+            ? q['o'].map((s) => String(s ?? '').trim()).filter(Boolean).slice(0, 4)
+            : [];
+          const a = Number(q['a']);
+          return {
+            q: typeof q['q'] === 'string' ? q['q'].trim() : '',
+            o,
+            a: Number.isInteger(a) && a >= 0 && a < o.length ? a : 0,
+            x: typeof q['x'] === 'string' ? q['x'].trim() : '',
+          };
+        })
+        .filter((q) => q.q.length > 0 && q.o.length >= 3);
+      if (!title || transcript.length < 40 || questions.length < 2) return null;
+      return {
+        id: drillId,
+        lang: opts.lang,
+        level,
+        title: `✨ ${title}`,
+        transcript,
+        ipaHint,
+        questions,
+      };
+    },
+    opts.config,
+    opts.fetchImpl,
+  );
+
+  if (!res.ok || !res.data) {
+    return { ok: false, error: res.error || 'Impossible de générer cette écoute audio.' };
+  }
+  return { ok: true, drill: res.data };
+}
+
+const WRITING_PROMPT_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' },
+    sourceTitle: { type: 'string' },
+    sourceLines: { type: 'array', items: { type: 'string' } },
+    comprehensionQs: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          q: { type: 'string' },
+          o: { type: 'array', items: { type: 'string' } },
+          a: { type: 'integer' },
+          x: { type: 'string' },
+        },
+        required: ['q', 'o', 'a', 'x'],
+      },
+    },
+    prompt: { type: 'string' },
+    minWords: { type: 'integer' },
+    maxWords: { type: 'integer' },
+    model: { type: 'string' },
+    analysis: { type: 'array', items: { type: 'string' } },
+    errors: { type: 'array', items: { type: 'string' } },
+    rubric: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          label: { type: 'string' },
+          max: { type: 'integer' },
+          detail: { type: 'string' },
+        },
+        required: ['label', 'max', 'detail'],
+      },
+    },
+  },
+  required: [
+    'title',
+    'sourceTitle',
+    'sourceLines',
+    'comprehensionQs',
+    'prompt',
+    'minWords',
+    'maxWords',
+    'model',
+    'analysis',
+    'errors',
+    'rubric',
+  ],
+};
+
+export async function generateWritingPromptWithAi(opts: {
+  db: AppDatabase;
+  contentIndex: ContentIndex;
+  lang: LanguageCode;
+  topic: string;
+  level?: GradeLevel;
+  config: AiConfig;
+  fetchImpl?: typeof fetch;
+}): Promise<{ ok: boolean; promptItem?: WritingPromptItem; error?: string }> {
+  const cleanTopic = opts.topic.trim();
+  if (!cleanTopic) {
+    return { ok: false, error: 'Indique un thème pour le sujet de rédaction.' };
+  }
+  const level: GradeLevel = opts.level ?? '4e';
+  const langLabel = opts.lang === 'en' ? 'anglais' : opts.lang === 'es' ? 'espagnol' : 'français';
+  const subjectId: SubjectId = opts.lang === 'en' ? 'en' : opts.lang === 'es' ? 'es' : 'fr';
+  const harness = buildDynamicHarness(opts.db, opts.contentIndex, {
+    mode: 'lang_coach',
+    subjectId,
+    language: opts.lang,
+    difficulty: 'standard',
+  });
+
+  const stamp = Date.now();
+  const promptId = `writing_ai_${opts.lang}_${stamp.toString(36)}`;
+  const wordGuide = opts.lang === 'fr' ? '130–200 mots' : '85–135 mots';
+
+  const res = await callAiStructured(
+    {
+      systemPrompt: `${harness.systemPrompt}\nTu crées un sujet guidé de compréhension et d'expression écrite en ${langLabel} niveau collège (${level}). Grille d'évaluation sur 20 points exacts (4 critères de 5 pts). Réponds uniquement en JSON valide.`,
+      messages: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `Crée un sujet d'expression écrite complet en ${langLabel} (${level}) sur : « ${cleanTopic} ». Inclus : 3–5 lignes de texte support/conseils, 2 QCM de compréhension, une consigne claire (${wordGuide}), un corrigé modèle respectant le nombre de mots, 3 points d'analyse, 2 erreurs à éviter, et une grille de 4 critères totalisant 20 points.`,
+            },
+          ],
+        },
+      ],
+      responseSchema: WRITING_PROMPT_SCHEMA,
+      maxOutputTokens: 2400,
+    },
+    (raw) => {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const obj = raw as Record<string, unknown>;
+      const title = typeof obj['title'] === 'string' ? obj['title'].trim() : '';
+      const prompt = typeof obj['prompt'] === 'string' ? obj['prompt'].trim() : '';
+      const model = typeof obj['model'] === 'string' ? obj['model'].trim() : '';
+      if (!title || !prompt || !model) return null;
+      const sourceLines = Array.isArray(obj['sourceLines'])
+        ? obj['sourceLines'].map((s) => String(s ?? '').trim()).filter(Boolean)
+        : [];
+      const comprehensionQs = (Array.isArray(obj['comprehensionQs']) ? obj['comprehensionQs'] : [])
+        .filter((q): q is Record<string, unknown> => Boolean(q && typeof q === 'object'))
+        .map((q) => {
+          const o = Array.isArray(q['o'])
+            ? q['o'].map((s) => String(s ?? '').trim()).filter(Boolean).slice(0, 4)
+            : [];
+          const a = Number(q['a']);
+          return {
+            q: typeof q['q'] === 'string' ? q['q'].trim() : '',
+            o,
+            a: Number.isInteger(a) && a >= 0 && a < o.length ? a : 0,
+            x: typeof q['x'] === 'string' ? q['x'].trim() : '',
+          };
+        })
+        .filter((q) => q.q.length > 0 && q.o.length >= 2);
+      const minW = Math.max(50, Math.min(200, Math.trunc(Number(obj['minWords']) || (opts.lang === 'fr' ? 130 : 85))));
+      const maxW = Math.max(minW + 30, Math.min(300, Math.trunc(Number(obj['maxWords']) || (opts.lang === 'fr' ? 200 : 135))));
+      const rawRubric = (Array.isArray(obj['rubric']) ? obj['rubric'] : [])
+        .filter((r): r is Record<string, unknown> => Boolean(r && typeof r === 'object'))
+        .map((r) => ({
+          label: typeof r['label'] === 'string' ? r['label'].trim() : 'Critère',
+          max: Math.max(2, Math.min(8, Math.trunc(Number(r['max']) || 5))),
+          detail: typeof r['detail'] === 'string' ? r['detail'].trim() : '',
+        }))
+        .slice(0, 5);
+      const rubric: EssayRubricItem[] =
+        rawRubric.length >= 3
+          ? rawRubric
+          : [
+              { label: 'Respect de la consigne', max: 5, detail: '0: hors sujet; 3: partiel; 5: complet.' },
+              { label: 'Grammaire et temps', max: 5, detail: '0: confus; 3: correct; 5: précis.' },
+              { label: 'Vocabulaire', max: 5, detail: '0: pauvre; 3: bon; 5: riche.' },
+              { label: 'Cohérence et connecteurs', max: 5, detail: '0: décousu; 3: clair; 5: fluide.' },
+            ];
+      return {
+        id: promptId,
+        lang: opts.lang,
+        level,
+        title: `✨ ${title}`,
+        source: {
+          author: 'Atelier IA sur mesure',
+          title:
+            typeof obj['sourceTitle'] === 'string' && obj['sourceTitle'].trim()
+              ? obj['sourceTitle'].trim()
+              : title,
+          reference: `Sujet personnalisé (${level})`,
+          lines: sourceLines,
+        },
+        comprehensionQs,
+        prompt,
+        minWords: minW,
+        maxWords: maxW,
+        suggestedConnectorFns: ['intro', 'add', 'oppose', 'conclude'],
+        model,
+        analysis: Array.isArray(obj['analysis'])
+          ? obj['analysis'].map((s) => String(s ?? '').trim()).filter(Boolean)
+          : [],
+        errors: Array.isArray(obj['errors'])
+          ? obj['errors'].map((s) => String(s ?? '').trim()).filter(Boolean)
+          : [],
+        rubric,
+      };
+    },
+    opts.config,
+    opts.fetchImpl,
+  );
+
+  if (!res.ok || !res.data) {
+    return { ok: false, error: res.error || 'Impossible de générer ce sujet de rédaction.' };
+  }
+  return { ok: true, promptItem: res.data };
 }

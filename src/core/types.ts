@@ -878,11 +878,24 @@ export interface LangSRSState {
   grammar: Record<string, LangGrammarStat>;
 }
 
+export interface CustomVocabList {
+  id: string;
+  lang: 'en' | 'es';
+  title: string;
+  source: 'manual' | 'ai';
+  items: VocabItem[];
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface LangStatsState {
   conj: {
     fr: Record<string, LangConjStat>;
     es: Record<string, LangConjStat>;
   };
+  customVocabLists?: CustomVocabList[];
+  customAudioDrills?: AudioDrill[];
+  customWritingPrompts?: WritingPromptItem[];
 }
 
 export interface ControleBlancResult {

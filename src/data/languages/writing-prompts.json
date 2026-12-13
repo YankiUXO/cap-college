@@ -1122,6 +1122,1242 @@
           "detail": "0: bloquant; 2: local; 4: juste."
         }
       ]
+    },
+    {
+      "id": "fr_4e_lettre_voyage",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Lettre de voyage — Découvrir une ville inconnue",
+      "source": {
+        "author": "Modèle épistolaire (4e)",
+        "title": "Carnet d’un voyageur au XIXe siècle",
+        "reference": "Séquence « Dire l’amour / Individu et société : confrontations de valeurs »",
+        "lines": [
+          "Marseille, le 14 juin.",
+          "Mon cher ami,",
+          "À peine descendu de la diligence, j’ai été saisi par le tumulte du Vieux-Port.",
+          "Les cris des marchands se mêlent au claquement des voiles et à l’odeur du sel marin.",
+          "Tout ici diffère de notre campagne silencieuse : les façades ocres s’embrasent sous le soleil",
+          "et chaque ruelle semble conduire vers un autre continent."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Quels sens sont sollicités dans cette description du Vieux-Port ?",
+          "o": [
+            "Uniquement la vue",
+            "L’ouïe, l’odorat et la vue",
+            "Le goût uniquement",
+            "Aucun sens précis"
+          ],
+          "a": 1,
+          "x": "Cris/claquement (ouïe), odeur du sel (odorat), façades ocres (vue)."
+        },
+        {
+          "q": "Quel contraste structure la lettre ?",
+          "o": [
+            "Hiver et été",
+            "Le tumulte du port face au calme de la campagne",
+            "Mer et montagne",
+            "Jour et nuit"
+          ],
+          "a": 1,
+          "x": "« Tout ici diffère de notre campagne silencieuse »."
+        }
+      ],
+      "prompt": "Rédige une lettre à un ami (140-210 mots) pour lui raconter ton arrivée dans un lieu nouveau qui t’a marqué, en mobilisant au moins trois sensations (vue, ouïe, odorat ou toucher) et un contraste avec ton quotidien.",
+      "minWords": 140,
+      "maxWords": 210,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "Saint-Malo, le 18 juillet.\n\nCher Lucas,\n\nJe t'écris depuis les remparts de la ville close où nous venons d'arriver ce matin. Dès que j'ai franchi la grande porte de pierre, j'ai été frappé par l'atmosphère unique de cet endroit. D'abord, le regard est immédiatement attiré par les hautes maisons de granit gris qui dominent la mer émeraude. En outre, le vent salé fouette le visage et apporte l'odeur fraîche des algues et des crêpes chaudes vendues dans les ruelles pavées. On entend sans cesse les cris des goélands mêlés au ressac régulier des vagues contre la muraille. En revanche, tout cela contraste fortement avec notre quartier habituel, où les avenues droites et le bruit des voitures remplacent l'horizon ouvert de l'océan. Ici, même la marée transforme complètement le paysage en quelques heures, découvrant de petits forts accessibles à pied. Enfin, cette première journée m'a donné envie d'explorer chaque recoin de la côte et de remplir mon carnet de croquis. J'ai hâte de te montrer mes photographies à mon retour.\n\nÀ très vite,\nCamille",
+      "analysis": [
+        "Respect des codes de la lettre : lieu, date, formule d’ouverture et signature.",
+        "Quatre sensations mobilisées (vue, toucher, odorat, ouïe) sans répétition.",
+        "Contraste explicite avec le quotidien introduit par « En revanche »."
+      ],
+      "errors": [
+        "Oublier la date, le lieu ou la formule de fin dans une lettre.",
+        "Se contenter d’écrire « c’était beau » sans détailler les sensations."
+      ],
+      "rubric": [
+        {
+          "label": "Codes de la lettre",
+          "max": 4,
+          "detail": "0: absent; 2: partiel; 4: complet."
+        },
+        {
+          "label": "Description sensorielle",
+          "max": 6,
+          "detail": "0: vague; 3: 2 sens; 6: 3+ sens précis."
+        },
+        {
+          "label": "Contraste avec le quotidien",
+          "max": 4,
+          "detail": "0: absent; 2: esquissé; 4: net."
+        },
+        {
+          "label": "Cohérence & connecteurs",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue et orthographe",
+          "max": 3,
+          "detail": "0: confus; 2: correct; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_presse_fait_divers",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Article de presse — Informer avec rigueur",
+      "source": {
+        "author": "Atelier Médias & Information (4e)",
+        "title": "La règle des 5W (Qui, Quoi, Où, Quand, Pourquoi)",
+        "reference": "Séquence « Informer, s’informer, déformer ? »",
+        "lines": [
+          "Un bon article d’information répond dès le chapô aux questions essentielles : Qui ? Quoi ? Où ? Quand ? Pourquoi ?",
+          "Le journaliste distingue toujours les faits vérifiés des témoignages cités entre guillemets.",
+          "Le titre doit attirer l’attention sans mentir ni exagérer les événements."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Où le lecteur doit-il trouver les informations essentielles ?",
+          "o": [
+            "Seulement dans le dernier paragraphe",
+            "Dès le chapô (début de l’article)",
+            "Dans les commentaires",
+            "Nulle part"
+          ],
+          "a": 1,
+          "x": "La pyramide inversée place l’essentiel dès le chapô."
+        },
+        {
+          "q": "Comment un journaliste marque-t-il les paroles d’un témoin ?",
+          "o": [
+            "En majuscules",
+            "Entre guillemets avec identification de la source",
+            "Sans préciser qui parle",
+            "Par des points d’exclamation"
+          ],
+          "a": 1,
+          "x": "Les témoignages sont cités entre guillemets et attribués."
+        }
+      ],
+      "prompt": "Rédige un court article de presse (140-210 mots) annonçant une initiative écologique réussie dans un collège (titre informatif, chapô répondant aux 5 questions, développement avec un témoignage entre guillemets).",
+      "minWords": 140,
+      "maxWords": 210,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "consequence",
+        "add",
+        "conclude"
+      ],
+      "model": "Un défi zéro déchet mobilise 450 collégiens pendant une semaine\n\nDu 12 au 16 mai, les élèves du collège Jules-Verne ont réduit de moitié les déchets de la cantine grâce à un défi collectif lancé par les éco-délégués.\n\nD'abord, l'équipe d'élèves a pesé chaque midi le pain et les restes jetés afin de montrer l'ampleur du gaspillage alimentaire. En effet, près de trente kilos de nourriture partaient à la poubelle en cinq jours. Par conséquent, les cuisiniers ont proposé deux tailles d'assiettes : une portion classique et une petite faim, avec la possibilité de se resservir. De plus, des bacs de compostage ont été installés près du jardin pédagogique. « Au début, certains pensaient que cela ne changerait rien, mais voir le compteur baisser chaque jour a motivé toutes les classes », explique Inès, élève de 4e et porte-parole du projet. En conclusion, la direction souhaite prolonger cette organisation jusqu'à la fin de l'année scolaire et partager les résultats avec deux collèges voisins.",
+      "analysis": [
+        "Titre informatif et factuel (pas de titre piège à clics).",
+        "Chapô synthétique qui répond à Qui, Quoi, Où, Quand et Comment.",
+        "Témoignage cité entre guillemets et relié à une source précise."
+      ],
+      "errors": [
+        "Donner son avis personnel avec « je trouve que » dans un article d’information.",
+        "Inventer un titre sensationnaliste contredit par le corps du texte."
+      ],
+      "rubric": [
+        {
+          "label": "Titre + chapô (5W)",
+          "max": 5,
+          "detail": "0: absent; 3: incomplet; 5: précis."
+        },
+        {
+          "label": "Faits et neutralité",
+          "max": 5,
+          "detail": "0: subjectif; 3: correct; 5: rigoureux."
+        },
+        {
+          "label": "Témoignage cité",
+          "max": 4,
+          "detail": "0: aucun; 2: sans guillemets; 4: bien intégré."
+        },
+        {
+          "label": "Connecteurs & structure",
+          "max": 3,
+          "detail": "0: bloc confus; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Orthographe & syntaxe",
+          "max": 3,
+          "detail": "0: nombreuses erreurs; 2: correct; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_portrait_realiste",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Portrait réaliste — Décrire un métier au XIXe siècle",
+      "source": {
+        "author": "Atelier Réalisme (4e)",
+        "title": "Observer pour faire vrai",
+        "reference": "Séquence « La fiction pour interroger le réel »",
+        "lines": [
+          "Dans un récit réaliste, le narrateur observe les gestes précis, les outils, les vêtements et le décor.",
+          "L’imparfait installe l’habitude et le cadre, tandis que le passé simple fait surgir une action soudaine.",
+          "Chaque détail physique suggère le caractère ou la condition sociale du personnage."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Quel temps domine dans une description réaliste au passé ?",
+          "o": [
+            "Le futur simple",
+            "L’imparfait",
+            "L’impératif",
+            "Le conditionnel"
+          ],
+          "a": 1,
+          "x": "L’imparfait décrit le cadre, les portraits et les habitudes."
+        },
+        {
+          "q": "À quoi servent les détails concrets (outils, mains, vêtements) ?",
+          "o": [
+            "À allonger inutilement le texte",
+            "À rendre le personnage crédible et révéler son quotidien",
+            "À créer du merveilleux",
+            "À éviter de nommer le métier"
+          ],
+          "a": 1,
+          "x": "Le réalisme s’appuie sur l’observation exacte du réel."
+        }
+      ],
+      "prompt": "Rédige le portrait réaliste d’un artisan au travail (boulanger, horloger, forgeron ou libraire) dans un texte au passé (140-210 mots) mêlant imparfait de description et un événement bref au passé simple.",
+      "minWords": 140,
+      "maxWords": 210,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "Chaque matin avant l'aube, maître Henri ouvrait les volets de son petit atelier d'horlogerie. D'abord, la lumière jaune de sa lampe à huile éclairait un établi encombré de pinces minuscules, de ressorts brillants et de verres grossissants. L'homme, âgé d'une cinquantaine d'années, portait toujours un tablier de cuir sombre usé aux coudes. Ses doigts longs et calmes travaillaient avec une précision remarquable, tandis que son front plissé trahissait une concentration constante. De plus, autour de lui, une vingtaine de pendules battaient la mesure dans un murmure régulier qui rassurait les clients du quartier. Pourtant, malgré la fatigue de ses yeux, il refusait d'abandonner une montre ancienne avant de l'avoir réparée. Soudain, la clochette de la porte tinta et un jeune apprenti entra en courant, serrant contre lui un gousset d'argent brisé. Henri ajusta calmement sa loupe, examina le mécanisme immobile et sourit : il allait encore sauver un précieux souvenir de famille.",
+      "analysis": [
+        "Vocabulaire concret et technique de l’horlogerie (établi, ressorts, loupe, gousset).",
+        "Opposition maîtrisée entre imparfait descriptif et passé simple soudain (« tinta », « entra », « ajusta »).",
+        "Les détails physiques traduisent patience et passion du métier."
+      ],
+      "errors": [
+        "Mélanger passé composé et passé simple sans raison.",
+        "Oublier de basculer au passé simple pour l’événement ponctuel."
+      ],
+      "rubric": [
+        {
+          "label": "Précision réaliste",
+          "max": 5,
+          "detail": "0: vague; 3: quelques détails; 5: très concret."
+        },
+        {
+          "label": "Emploi imparfait / passé simple",
+          "max": 6,
+          "detail": "0: confus; 3: partiel; 6: maîtrisé."
+        },
+        {
+          "label": "Portrait physique et moral",
+          "max": 3,
+          "detail": "0: absent; 2: physique seul; 3: lié au caractère."
+        },
+        {
+          "label": "Cohérence narrative",
+          "max": 3,
+          "detail": "0: décousu; 2: clair; 3: fluide."
+        },
+        {
+          "label": "Langue & orthographe",
+          "max": 3,
+          "detail": "0: erreurs lourdes; 2: correct; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "fr_4e_dialogue_theatre",
+      "lang": "fr",
+      "level": "4e",
+      "title": "Scène de théâtre — Un malentendu comique",
+      "source": {
+        "author": "Atelier Comédie (4e)",
+        "title": "Les ressorts du quiproquo",
+        "reference": "Séquence « Dire et jouer les conflits »",
+        "lines": [
+          "Le quiproquo naît quand deux personnages parlent de deux sujets différents tout en croyant se comprendre.",
+          "Les didascalies (en italique ou entre parenthèses) indiquent les gestes, les tons et les déplacements.",
+          "Un bon dialogue de théâtre alterne répliques vives, interrogations et exclamations."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Qu’est-ce qu’un quiproquo au théâtre ?",
+          "o": [
+            "Un monologue triste",
+            "Un malentendu où deux personnages parlent de choses différentes",
+            "Un changement de décor",
+            "Un chant final"
+          ],
+          "a": 1,
+          "x": "Chacun interprète les mots de l’autre dans son propre sens."
+        },
+        {
+          "q": "À quoi servent les didascalies ?",
+          "o": [
+            "À être lues à voix haute par les acteurs",
+            "À guider le jeu, les gestes et les intonations",
+            "À remplacer les répliques",
+            "À résumer la pièce"
+          ],
+          "a": 1,
+          "x": "Les didascalies sont les indications scéniques de l’auteur."
+        }
+      ],
+      "prompt": "Écris une courte scène comique de théâtre (140-210 mots) mettant en scène un quiproquo entre deux personnages (par exemple autour d’une surprise d’anniversaire ou d’un animal perdu), avec au moins quatre didascalies.",
+      "minWords": 140,
+      "maxWords": 210,
+      "suggestedConnectorFns": [
+        "oppose",
+        "cause",
+        "consequence"
+      ],
+      "model": "LÉA (chuchotant, en cachant une boîte derrière son dos). — Chut ! Tu as bien vérifié qu'il n'est pas dans le salon ?\nTOM (inquiet, regardant sous la table). — Impossible de le trouver ! Il a dû s'échapper par la fenêtre ouverte !\nLÉA (stupéfaite). — Comment ça, s'échapper ? Mais je l'ai laissé sur la table de la cuisine il y a cinq minutes !\nTOM (affolé). — Sur la table ? C'est dangereux ! Il va tout griffer et faire tomber les assiettes !\nLÉA (riant nerveusement). — Griffer ? Un gâteau au chocolat qui griffe ? Tu as perdu la tête, Tom !\nTOM (s'arrêtant net, rouge de confusion). — Un gâteau ? Mais je parlais du chat de la voisine que je devais garder ! Pourtant, tu m'as bien demandé s'il était caché !\nLÉA (éclatant de rire). — Parce que je prépare l'anniversaire surprise de papa ! Maintenant, aide-moi plutôt à retrouver ce chat avant qu'il ne goûte à ma crème chantilly !",
+      "analysis": [
+        "Mise en page théâtrale claire : noms des personnages en majuscules + didascalies entre parenthèses.",
+        "Quiproquo efficace entre le gâteau d’anniversaire et le chat de la voisine.",
+        "Rythme vif grâce aux phrases interrogatives et exclamatives."
+      ],
+      "errors": [
+        "Écrire un récit au lieu d’un dialogue théâtral.",
+        "Oublier les didascalies qui montrent les réactions physiques."
+      ],
+      "rubric": [
+        {
+          "label": "Mise en page théâtrale",
+          "max": 4,
+          "detail": "0: récit; 2: partiel; 4: impeccable."
+        },
+        {
+          "label": "Didascalies expressives",
+          "max": 4,
+          "detail": "0: aucune; 2: 1-2 simples; 4: 4+ variées."
+        },
+        {
+          "label": "Efficacité du quiproquo",
+          "max": 6,
+          "detail": "0: absent; 3: flou; 6: clair et drôle."
+        },
+        {
+          "label": "Rythme du dialogue",
+          "max": 3,
+          "detail": "0: plat; 2: vivant; 3: très dynamique."
+        },
+        {
+          "label": "Orthographe & ponctuation",
+          "max": 3,
+          "detail": "0: confus; 2: correct; 3: soigné."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_london_trip",
+      "lang": "en",
+      "level": "4e",
+      "title": "Travel blog — A memorable day in London",
+      "source": {
+        "author": "Class Exchange Blog (Year 9 / 4e)",
+        "title": "Post from South Bank",
+        "reference": "Past simple & past continuous",
+        "lines": [
+          "Yesterday morning, our class arrived in London by Eurostar.",
+          "While we were walking along the Thames, street musicians were playing near the London Eye.",
+          "In the afternoon, we visited the Science Museum and tried interactive space simulators.",
+          "It was exhausting, yet nobody wanted the day to end!"
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "How did the class travel to London?",
+          "o": [
+            "By plane",
+            "By ferry",
+            "By Eurostar",
+            "By coach"
+          ],
+          "a": 2,
+          "x": "« arrived in London by Eurostar »."
+        },
+        {
+          "q": "What happened while they were walking along the Thames?",
+          "o": [
+            "It snowed",
+            "Street musicians were playing",
+            "They missed the train",
+            "A shop closed"
+          ],
+          "a": 1,
+          "x": "« street musicians were playing near the London Eye »."
+        }
+      ],
+      "prompt": "Write a short travel blog entry (90-140 words) about a memorable day trip to a city (real or imaginary). Use the past simple and at least one past continuous sentence (\"while we were...\"), plus 3 logical connectors.",
+      "minWords": 90,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "First of all, last Saturday was one of the best days of my holidays because my family took the train to Edinburgh. In the morning, we explored the medieval castle on top of the hill. While we were admiring the view from the stone walls, dark clouds appeared and it suddenly started to rain. However, we did not let the weather spoil our trip! Moreover, we discovered a cosy bookshop on Victoria Street where I bought a detective novel in English. After lunch, we walked along the Royal Mile and listened to a bagpipe player. To conclude, my feet were tired by the evening, yet I took dozens of photos and brought back unforgettable memories.",
+      "analysis": [
+        "Clean contrast between past continuous (« While we were admiring ») and past simple (« appeared », « started »).",
+        "Four natural connectors (« First of all », « However », « Moreover », « To conclude »).",
+        "Rich travel vocabulary (medieval castle, cosy bookshop, unforgettable memories)."
+      ],
+      "errors": [
+        "Mixing present and past tenses randomly in a past-tense story.",
+        "Writing « did not leted » or « was walk » instead of « were walking »."
+      ],
+      "rubric": [
+        {
+          "label": "Task & storytelling",
+          "max": 5,
+          "detail": "0: off-topic; 3: clear; 5: vivid."
+        },
+        {
+          "label": "Past simple + continuous",
+          "max": 6,
+          "detail": "0: wrong tense; 3: partial; 6: accurate."
+        },
+        {
+          "label": "Connectors & flow",
+          "max": 4,
+          "detail": "0: none; 2: 2 used; 4: 3+ natural."
+        },
+        {
+          "label": "Vocabulary & spelling",
+          "max": 5,
+          "detail": "0: basic/errors; 3: good; 5: rich & accurate."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_hero_portrait",
+      "lang": "en",
+      "level": "4e",
+      "title": "Inspiring figure — Why I admire this person",
+      "source": {
+        "author": "Citizenship & Role Models (4e)",
+        "title": "What makes someone inspiring?",
+        "reference": "Personality adjectives & present perfect / past simple",
+        "lines": [
+          "An inspiring figure does not have to be a superhero with magical powers.",
+          "Scientists, athletes, artists or ordinary citizens can change the world through courage and determination.",
+          "Explain who they are, what they achieved, and why their example still matters today."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "According to the text, who can be an inspiring figure?",
+          "o": [
+            "Only film stars",
+            "Only superheroes",
+            "Scientists, athletes, artists or ordinary citizens",
+            "Only kings and queens"
+          ],
+          "a": 2,
+          "x": "« Scientists, athletes, artists or ordinary citizens »."
+        },
+        {
+          "q": "What qualities are highlighted?",
+          "o": [
+            "Wealth and luck",
+            "Courage and determination",
+            "Speed and height",
+            "Fame"
+          ],
+          "a": 1,
+          "x": "« through courage and determination »."
+        }
+      ],
+      "prompt": "Write a structured paragraph (90-140 words) presenting a real person you admire (scientist, historical figure, artist or athlete). Mention their achievements in the past simple and explain why they inspire you today.",
+      "minWords": 90,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "add",
+        "conclude"
+      ],
+      "model": "First of all, I deeply admire Katherine Johnson because she broke barriers in both science and civil rights. Born in the United States in 1918, she was brilliant at mathematics from a very young age. Later, she worked as a mathematician for NASA and calculated the exact flight paths for the first American astronauts, including the Apollo 11 mission to the Moon. Furthermore, she achieved all of this despite facing racial segregation and prejudice at work. She never gave up and always checked her calculations with extraordinary precision. Therefore, her courage and determination still inspire students around the world today. In conclusion, Katherine Johnson proves that talent and hard work can overcome unfair obstacles.",
+      "analysis": [
+        "Clear structure: who -> past achievements -> obstacles overcome -> why she inspires today.",
+        "Accurate past simple for biography + present simple for current impact.",
+        "Strong citizenship and personality vocabulary (barriers, prejudice, determination)."
+      ],
+      "errors": [
+        "Using « she is born » instead of « she was born ».",
+        "Forgetting the -s on 3rd person singular present verbs (« proves », « inspires »)."
+      ],
+      "rubric": [
+        {
+          "label": "Portrait & achievements",
+          "max": 5,
+          "detail": "0: vague; 3: clear; 5: detailed."
+        },
+        {
+          "label": "Tenses (past + present)",
+          "max": 6,
+          "detail": "0: confused; 3: mostly right; 6: accurate."
+        },
+        {
+          "label": "Linking words",
+          "max": 4,
+          "detail": "0: none; 2: basic; 4: varied."
+        },
+        {
+          "label": "Lexicon & accuracy",
+          "max": 5,
+          "detail": "0: many errors; 3: solid; 5: rich."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_film_review",
+      "lang": "en",
+      "level": "4e",
+      "title": "Film or series review — Give your opinion",
+      "source": {
+        "author": "Arts & Cinema Workshop (4e)",
+        "title": "How to write a great review",
+        "reference": "Arts & cinema vocabulary + opinions",
+        "lines": [
+          "Start by naming the film, its genre, and where the story is set.",
+          "Summarise the plot briefly without giving away the ending!",
+          "Comment on the characters, the soundtrack or special effects, and conclude with a recommendation."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "What should you avoid in a film review?",
+          "o": [
+            "Naming the genre",
+            "Giving away the ending",
+            "Talking about the soundtrack",
+            "Giving a recommendation"
+          ],
+          "a": 1,
+          "x": "« without giving away the ending »."
+        },
+        {
+          "q": "Which aspects can you comment on?",
+          "o": [
+            "Only the ticket price",
+            "Characters, soundtrack or special effects",
+            "The cinema seats",
+            "Only the actors’ ages"
+          ],
+          "a": 1,
+          "x": "« characters, the soundtrack or special effects »."
+        }
+      ],
+      "prompt": "Write a short review (90-140 words) of a film, series or novel you enjoyed (or did not enjoy). Introduce the setting and plot without spoilers, give two reasons for your opinion, and end with a recommendation.",
+      "minWords": 90,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "I recently watched \"Spider-Man: Into the Spider-Verse\", an animated superhero film set in New York City. The plot follows Miles Morales, a creative teenager who suddenly discovers he has amazing powers and must team up with heroes from other dimensions to save the city. First of all, the visual style is breathtaking because every scene looks like a living comic book. Moreover, the soundtrack is energetic and matches the fast rhythm of the story. Although a few action scenes go slightly too fast, the characters feel genuinely funny and moving. To conclude, I strongly recommend this entertaining masterpiece to anyone who enjoys adventure, humour and original animation.",
+      "analysis": [
+        "Uses present simple properly to summarise a film plot (« follows », « discovers »).",
+        "No spoiler, balanced opinion introduced with « Although ».",
+        "Reuses core cinema vocabulary (plot, soundtrack, breathtaking, masterpiece)."
+      ],
+      "errors": [
+        "Translating « je recommande à » as « I recommend to someone a film » instead of « I recommend this film to... ».",
+        "Confusing « boring » (ennuyeux) and « bored » (qui s’ennuie)."
+      ],
+      "rubric": [
+        {
+          "label": "Genre, setting & plot",
+          "max": 5,
+          "detail": "0: missing; 3: clear; 5: concise, no spoilers."
+        },
+        {
+          "label": "Justified opinion",
+          "max": 5,
+          "detail": "0: none; 3: 1 reason; 5: nuanced 2+ reasons."
+        },
+        {
+          "label": "Grammar & connectors",
+          "max": 5,
+          "detail": "0: weak; 3: solid; 5: fluent."
+        },
+        {
+          "label": "Cinema vocabulary",
+          "max": 5,
+          "detail": "0: basic; 3: good; 5: precise."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_eco_school",
+      "lang": "en",
+      "level": "4e",
+      "title": "Email to the headteacher — Making our school greener",
+      "source": {
+        "author": "Green School Council (4e)",
+        "title": "Modals for suggestions & obligations",
+        "reference": "should / must / could / have to",
+        "lines": [
+          "Use polite formal language when writing to your headteacher: \"Dear Mr/Ms...\", \"I am writing to suggest...\".",
+          "Use modals accurately: \"We should install...\", \"Students could bring...\", \"We must reduce...\".",
+          "Explain the positive impact of each proposal."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "Which modal is best for a polite suggestion?",
+          "o": [
+            "must not",
+            "could / should",
+            "did",
+            "was"
+          ],
+          "a": 1,
+          "x": "« should » and « could » express advice and suggestions."
+        },
+        {
+          "q": "How should you start an email to your headteacher?",
+          "o": [
+            "Hey buddy,",
+            "Dear Mr/Ms..., I am writing to suggest...",
+            "Yo!",
+            "Listen to me,"
+          ],
+          "a": 1,
+          "x": "Polite formal greeting and clear purpose."
+        }
+      ],
+      "prompt": "Write a polite email (90-140 words) to your headteacher suggesting three eco-friendly actions for your school. Use modals (should, could, must) and logical connectors.",
+      "minWords": 90,
+      "maxWords": 140,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "cause",
+        "conclude"
+      ],
+      "model": "Dear Ms Carter,\n\nI am writing on behalf of our class to suggest three practical ways to make our school more eco-friendly. First of all, we should place recycling bins for paper and plastic in every classroom because many recyclable sheets still end up in the general rubbish. Moreover, students could organise a \"walk or cycle to school\" day every Friday to reduce air pollution around the gate. Finally, we must switch off all computers and lights during lunch break so that we save energy every day. These simple habits would lower our carbon footprint and raise awareness among younger pupils. Thank you for considering our ideas.\n\nKind regards,\nSam",
+      "analysis": [
+        "Appropriate email register (greeting, clear purpose, polite closing).",
+        "Modals used correctly without « to » (« should place », « could organise », « must switch off »).",
+        "Three concrete proposals linked to clear environmental benefits."
+      ],
+      "errors": [
+        "Writing « we should to place » or « we must to save » (never « to » after a modal!).",
+        "Using slang or overly casual greetings in a formal email."
+      ],
+      "rubric": [
+        {
+          "label": "Email format & tone",
+          "max": 4,
+          "detail": "0: informal; 2: partial; 4: polite & clear."
+        },
+        {
+          "label": "3 concrete proposals",
+          "max": 6,
+          "detail": "0: <1; 3: 2 ideas; 6: 3 justified ideas."
+        },
+        {
+          "label": "Modals & grammar",
+          "max": 5,
+          "detail": "0: errors; 3: mostly right; 5: accurate."
+        },
+        {
+          "label": "Environment vocabulary",
+          "max": 5,
+          "detail": "0: poor; 3: good; 5: rich."
+        }
+      ]
+    },
+    {
+      "id": "en_4e_phone_debate",
+      "lang": "en",
+      "level": "4e",
+      "title": "Short opinion essay — Should smartphones be allowed at school?",
+      "source": {
+        "author": "Tech & Media Debate (4e)",
+        "title": "Weighing pros and cons",
+        "reference": "Connectors of opposition & opinion",
+        "lines": [
+          "On the one hand, smartphones can be useful tools for checking facts or contacting parents.",
+          "On the other hand, constant notifications distract students and can encourage cyberbullying.",
+          "A strong opinion paragraph presents both sides before stating a clear personal view."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "What is one advantage mentioned for smartphones?",
+          "o": [
+            "Playing games in class",
+            "Checking facts or contacting parents",
+            "Replacing teachers",
+            "Ignoring friends"
+          ],
+          "a": 1,
+          "x": "« checking facts or contacting parents »."
+        },
+        {
+          "q": "How is a balanced opinion paragraph structured?",
+          "o": [
+            "Only one side with no arguments",
+            "Both sides followed by a clear personal view",
+            "A list of phone brands",
+            "Only questions"
+          ],
+          "a": 1,
+          "x": "« presents both sides before stating a clear personal view »."
+        }
+      ],
+      "prompt": "Should teenagers be allowed to use smartphones during school breaks? Write a balanced opinion paragraph (95-145 words) presenting one argument for, one argument against, and your own conclusion.",
+      "minWords": 95,
+      "maxWords": 145,
+      "suggestedConnectorFns": [
+        "intro",
+        "oppose",
+        "cause",
+        "conclude"
+      ],
+      "model": "Smartphones are a huge part of teenage life, so many people debate whether they should be allowed during school breaks. On the one hand, phones can be practical because pupils can send a quick text message to their parents if a class is cancelled. Moreover, a phone helps students check homework or listen to music quietly. On the other hand, screens often prevent teenagers from talking face to face in the playground. Furthermore, using social media at school increases the risk of distracting notifications and cyberbullying. In my opinion, keeping phones switched off in lockers during the school day is the wisest choice. To conclude, break time should remain a chance to relax, laugh with friends and disconnect from screens.",
+      "analysis": [
+        "Balanced structure using « On the one hand » / « On the other hand ».",
+        "Clear personal stance (« In my opinion ») supported by a reasoned conclusion.",
+        "Reuses tech & school vocabulary naturally."
+      ],
+      "errors": [
+        "Writing « I am agree » instead of « I agree ».",
+        "Using « people is » instead of « people are »."
+      ],
+      "rubric": [
+        {
+          "label": "Balanced pros & cons",
+          "max": 6,
+          "detail": "0: one-sided; 3: brief; 6: well argued."
+        },
+        {
+          "label": "Clear personal conclusion",
+          "max": 4,
+          "detail": "0: missing; 2: vague; 4: clear."
+        },
+        {
+          "label": "Connectors of opposition",
+          "max": 5,
+          "detail": "0: none; 3: 2 used; 5: smooth."
+        },
+        {
+          "label": "Grammar & vocabulary",
+          "max": 5,
+          "detail": "0: weak; 3: solid; 5: accurate & rich."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_rutina_instituto",
+      "lang": "es",
+      "level": "4e",
+      "title": "Un día típico en mi vida — Rutina y gustos",
+      "source": {
+        "author": "Taller de Vida Diaria (4e)",
+        "title": "Contar su día con verbos reflexivos y frecuencias",
+        "reference": "Presente + verbos pronominales + frecuencia",
+        "lines": [
+          "Para describir tu rutina, combina verbos reflexivos (me levanto, me ducho, me acuesto) con la hora.",
+          "Añade expresiones de frecuencia (siempre, normalmente, a menudo, casi nunca) y tus actividades preferidas.",
+          "Recuerda: con « gustar » y « encantar », el verbo concuerda con lo que te gusta (me gusta el fútbol / me gustan las ciencias)."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué tipo de verbos son « levantarse » y « ducharse »?",
+          "o": [
+            "Verbos en pasado",
+            "Verbos reflexivos / pronominales",
+            "Adjetivos",
+            "Sustantivos"
+          ],
+          "a": 1,
+          "x": "Se conjugan con me, te, se, nos, os, se."
+        },
+        {
+          "q": "¿Cómo se dice correctamente « j’aime les sciences »?",
+          "o": [
+            "Me gusta las ciencias",
+            "Me gustan las ciencias",
+            "Yo gusto las ciencias",
+            "Me gusto ciencias"
+          ],
+          "a": 1,
+          "x": "« las ciencias » es plural -> me gustan."
+        }
+      ],
+      "prompt": "Describe un día típico entre semana y lo que prefieres hacer el fin de semana (85-130 palabras). Usa al menos tres verbos reflexivos, dos adverbios de frecuencia y el verbo gustar o encantar.",
+      "minWords": 85,
+      "maxWords": 130,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "De lunes a viernes tengo una rutina muy organizada. Primero, me despierto a las siete menos cuarto, me ducho rápido y desayuno tostadas con zumo de naranja. Normalmente voy al instituto a pie con mi mejor amigo. Las clases empiezan a las ocho y media y me gustan mucho la historia y el español porque participamos en clase. Por la tarde, vuelvo a casa a las cinco, meriendo un poco de fruta y hago los deberes antes de entrenar al baloncesto. Sin embargo, los fines de semana son más relajados. A menudo me levanto más tarde, monto en bicicleta y salgo con mis amigos al parque. En resumen, aunque la semana es intensa, siempre encuentro tiempo para disfrutar de mis aficiones.",
+      "analysis": [
+        "Verbos reflexivos correctos (me despierto, me ducho, me levanto).",
+        "Concordancia perfecta de gustar en plural (« me gustan la historia y el español »).",
+        "Contraste claro entre semana y fin de semana con « Sin embargo »."
+      ],
+      "errors": [
+        "Olvidar el pronombre reflexivo (« despierto » en vez de « me despierto »).",
+        "Confundir « por la tarde » con « en la tarde » o escribir « me gusta los deportes »."
+      ],
+      "rubric": [
+        {
+          "label": "Rutina completa y fin de semana",
+          "max": 5,
+          "detail": "0: incompleto; 3: claro; 5: variado."
+        },
+        {
+          "label": "Verbos reflexivos y presente",
+          "max": 6,
+          "detail": "0: errores graves; 3: bien; 6: exacto."
+        },
+        {
+          "label": "Conectores y frecuencia",
+          "max": 4,
+          "detail": "0: ausentes; 2: básicos; 4: fluidos."
+        },
+        {
+          "label": "Léxico y ortografía",
+          "max": 5,
+          "detail": "0: pobre; 3: correcto; 5: rico."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_mi_ciudad",
+      "lang": "es",
+      "level": "4e",
+      "title": "Guía local — Presentar mi ciudad a un correspondiente",
+      "source": {
+        "author": "Intercambio escolar (4e)",
+        "title": "Usar hay, estar y dar consejos de visita",
+        "reference": "Ser / Estar / Hay + direcciones",
+        "lines": [
+          "Un correspondiente español viene a pasar un fin de semana en tu ciudad o tu barrio.",
+          "Usa « hay » para enumerar lugares (hay un parque, hay museos) y « estar » para localizarlos (está cerca de, enfrente de).",
+          "Añade dos consejos con « hay que » o « te recomiendo »."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué verbo se usa para localizar un lugar (« está cerca de »)?",
+          "o": [
+            "Ser",
+            "Estar",
+            "Tener",
+            "Hacer"
+          ],
+          "a": 1,
+          "x": "La localización espacial siempre usa « estar »."
+        },
+        {
+          "q": "¿Para qué sirve « hay »?",
+          "o": [
+            "Para situar un lugar preciso",
+            "Para indicar la existencia de algo sin artículo definido",
+            "Para dar la hora",
+            "Para expresar un pasado"
+          ],
+          "a": 1,
+          "x": "« Hay un parque », « hay muchas tiendas »."
+        }
+      ],
+      "prompt": "Escribe un correo (85-130 palabras) a tu correspondiente español para presentarle tu ciudad o barrio, situar dos lugares importantes y proponerle un plan para el sábado.",
+      "minWords": 85,
+      "maxWords": 130,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "cause",
+        "conclude"
+      ],
+      "model": "¡Hola, Diego!\n\n¡Qué alegría saber que vienes este fin de semana! Te presento un poco mi ciudad para que sepas qué vamos a ver. En primer lugar, es una ciudad bastante tranquila y luminosa. En el centro histórico hay una plaza muy animada, varias librerías y un museo moderno que está justo enfrente del río. Además, cerca de mi casa hay un parque enorme con carril bici donde suelo pasear los sábados. Por la mañana, te recomiendo visitar el mercado porque los productos locales son deliciosos. Luego, por la tarde, podemos ir en tranvía hasta el cine o dar un paseo por el puerto. En conclusión, ¡creo que lo vamos a pasar genial!\n\nUn abrazo,\nAlex",
+      "analysis": [
+        "Distinción perfecta entre ser (descripción), hay (existencia) y estar (localización).",
+        "Formato de correo amistoso con signos de exclamación dobles (¡...!).",
+        "Conectores bien dosificados (En primer lugar, Además, Luego, En conclusión)."
+      ],
+      "errors": [
+        "Escribir « es enfrente de » en lugar de « está enfrente de ».",
+        "Escribir « hay el museo » (nunca « hay + el/la »)."
+      ],
+      "rubric": [
+        {
+          "label": "Presentación y plan",
+          "max": 5,
+          "detail": "0: incompleto; 3: claro; 5: atractivo."
+        },
+        {
+          "label": "Ser / Estar / Hay",
+          "max": 6,
+          "detail": "0: confusión; 3: casi bien; 6: impecable."
+        },
+        {
+          "label": "Conectores y organización",
+          "max": 4,
+          "detail": "0: ninguno; 2: simple; 4: fluido."
+        },
+        {
+          "label": "Vocabulario de la ciudad",
+          "max": 5,
+          "detail": "0: básico; 3: bueno; 5: variado."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_fiesta_tradicion",
+      "lang": "es",
+      "level": "4e",
+      "title": "Cultura hispánica — Contar una fiesta tradicional",
+      "source": {
+        "author": "Taller de Cultura (4e)",
+        "title": "Descubrir una tradición del mundo hispánico",
+        "reference": "Presente / Indefinido + vocabulario cultural",
+        "lines": [
+          "El mundo hispánico celebra fiestas muy diversas: las Fallas en Valencia, el Día de Muertos en México, la Feria de Abril en Sevilla o el Carnaval de Cádiz.",
+          "Explica cuándo y dónde tiene lugar la fiesta, qué hace la gente y por qué te parece interesante."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Dónde se celebra el Día de Muertos?",
+          "o": [
+            "En Valencia",
+            "En México",
+            "En Bilbao",
+            "En París"
+          ],
+          "a": 1,
+          "x": "« el Día de Muertos en México »."
+        },
+        {
+          "q": "¿Qué elementos debes incluir en tu texto?",
+          "o": [
+            "Solo una fecha",
+            "Cuándo, dónde, qué hace la gente y tu opinión",
+            "Una lista de precios",
+            "Solo el tiempo"
+          ],
+          "a": 1,
+          "x": "Fecha, lugar, costumbres y valoración personal."
+        }
+      ],
+      "prompt": "Presenta una fiesta tradicional de España o América Latina que te llame la atención (85-130 palabras). Explica cuándo se celebra, qué costumbres incluye y por qué te gustaría descubrirla.",
+      "minWords": 85,
+      "maxWords": 130,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "cause",
+        "conclude"
+      ],
+      "model": "Una tradición que me fascina del mundo hispánico es el Día de Muertos en México. En primer lugar, esta fiesta se celebra cada año el uno y dos de noviembre para recordar con alegría a los familiares que ya no están. Durante esos días, las familias preparan altares llenos de flores naranjas, velas, fotografías y platos típicos como el pan de muerto. Además, en muchas ciudades se organizan desfiles coloridos con música tradicional y disfraces muy creativos. Me gustaría descubrir esta celebración porque transmite respeto y cariño en lugar de tristeza. Por eso, la Unesco la reconoció como patrimonio cultural inmaterial de la humanidad. En conclusión, es una fiesta única que muestra la riqueza cultural mexicana.",
+      "analysis": [
+        "Presentación clara: lugar, fecha, costumbres concretas y significado.",
+        "Vocabulario cultural preciso (tradición, desfiles, disfraces, patrimonio cultural).",
+        "Opinión justificada con « porque » y « Por eso »."
+      ],
+      "errors": [
+        "Confundir « celebrar » con « hacer fiesta » mal construido.",
+        "Olvidar las tildes en palabras clave (tradición, música, México)."
+      ],
+      "rubric": [
+        {
+          "label": "Datos culturales precisos",
+          "max": 6,
+          "detail": "0: impreciso; 3: básico; 6: rico."
+        },
+        {
+          "label": "Opinión justificada",
+          "max": 4,
+          "detail": "0: ausente; 2: simple; 4: bien explicada."
+        },
+        {
+          "label": "Gramática y conectores",
+          "max": 5,
+          "detail": "0: confuso; 3: correcto; 5: fluido."
+        },
+        {
+          "label": "Léxico y acentos",
+          "max": 5,
+          "detail": "0: pobre; 3: bien; 5: preciso."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_pantallas_consejos",
+      "lang": "es",
+      "level": "4e",
+      "title": "Campaña escolar — Consejos para desconectar de las pantallas",
+      "source": {
+        "author": "Taller de Ciudadanía Digital (4e)",
+        "title": "Dar consejos con « hay que », « deber » e imperativo",
+        "reference": "Obligación y consejos + tecnología",
+        "lines": [
+          "Muchos adolescentes miran el móvil mientras hacen los deberes o justo antes de dormir.",
+          "Usa expresiones de consejo: « Hay que... », « Debes... », « Te aconsejo... », « No mires... ».",
+          "Propón alternativas sanas para el tiempo libre."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Cuál es un problema frecuente mencionado en el texto?",
+          "o": [
+            "No tener libros",
+            "Mirar el móvil al estudiar o antes de dormir",
+            "Hacer demasiado deporte",
+            "Leer demasiado"
+          ],
+          "a": 1,
+          "x": "« miran el móvil mientras hacen los deberes o justo antes de dormir »."
+        },
+        {
+          "q": "¿Qué estructura expresa una obligación impersonal?",
+          "o": [
+            "Me gusta",
+            "Hay que + infinitivo",
+            "Estaba",
+            "Fuimos"
+          ],
+          "a": 1,
+          "x": "« Hay que » + infinitivo da un consejo general."
+        }
+      ],
+      "prompt": "Redacta un breve artículo para el blog del instituto (85-130 palabras) dando cuatro consejos prácticos para usar mejor el móvil y las redes sociales, con conectores lógicos y expresiones de consejo.",
+      "minWords": 85,
+      "maxWords": 130,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "oppose",
+        "conclude"
+      ],
+      "model": "Hoy en día el móvil es muy útil para aprender y comunicarse, pero también puede hacernos perder mucho tiempo. Primero, cuando haces los deberes, hay que poner el teléfono en modo avión para concentrarte mejor y terminar antes. Además, debes proteger siempre tus datos personales y comprobar las fuentes antes de compartir una noticia en redes sociales. Por otra parte, te aconsejo dejar todas las pantallas fuera del dormitorio una hora antes de acostarte porque así dormirás mucho mejor. En lugar de mirar vídeos sin parar, puedes leer un cómic, tocar un instrumento o quedar con tus amigos. En conclusión, la tecnología es una gran herramienta si nosotros controlamos la pantalla y no al revés.",
+      "analysis": [
+        "Cuatro consejos concretos y bien diferenciados.",
+        "Uso variado de estructuras de consejo (hay que, debes, te aconsejo, puedes).",
+        "Vocabulario tecnológico del programa de 4e (modo avión, datos personales, fuentes, pantallas)."
+      ],
+      "errors": [
+        "Escribir « hay que que » o conjugar el verbo después de « hay que ».",
+        "Confundir « aconsejar » con un falso amigo."
+      ],
+      "rubric": [
+        {
+          "label": "Cuatro consejos prácticos",
+          "max": 6,
+          "detail": "0: <2; 3: 2-3; 6: 4 claros."
+        },
+        {
+          "label": "Expresiones de obligación/consejo",
+          "max": 5,
+          "detail": "0: erróneas; 3: correctas; 5: variadas."
+        },
+        {
+          "label": "Conectores lógicos",
+          "max": 4,
+          "detail": "0: ausentes; 2: básicos; 4: fluidos."
+        },
+        {
+          "label": "Léxico digital y ortografía",
+          "max": 5,
+          "detail": "0: pobre; 3: correcto; 5: rico."
+        }
+      ]
+    },
+    {
+      "id": "es_4e_retrato_persona",
+      "lang": "es",
+      "level": "4e",
+      "title": "Retrato — Una persona que admiro",
+      "source": {
+        "author": "Taller de Expresión (4e)",
+        "title": "Describir el físico, el carácter y las acciones",
+        "reference": "Ser / Tener / Llevar + adjetivos de carácter",
+        "lines": [
+          "Para hacer un buen retrato, combina descripción física (es alto/a, tiene el pelo..., lleva gafas) y cualidades morales (es generoso/a, valiente, paciente).",
+          "Justifica tu admiración contando una anécdota o una costumbre concreta."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué verbo se utiliza para describir el pelo o los ojos?",
+          "o": [
+            "Ser",
+            "Tener",
+            "Estar",
+            "Ir"
+          ],
+          "a": 1,
+          "x": "« Tiene el pelo corto y los ojos verdes »."
+        },
+        {
+          "q": "¿Cómo enriquecer un retrato?",
+          "o": [
+            "Solo dar la edad",
+            "Añadir una anécdota o costumbre que demuestre su carácter",
+            "Repetir « es simpático »",
+            "No usar adjetivos"
+          ],
+          "a": 1,
+          "x": "Un ejemplo concreto ilustra las cualidades."
+        }
+      ],
+      "prompt": "Haz el retrato de una persona que admiras (un familiar, un amigo, un deportista o un artista) en 85-130 palabras: describe brevemente su aspecto, tres cualidades de carácter y explica por qué la admiras.",
+      "minWords": 85,
+      "maxWords": 130,
+      "suggestedConnectorFns": [
+        "intro",
+        "add",
+        "cause",
+        "conclude"
+      ],
+      "model": "La persona que más admiro es mi abuela Carmen porque siempre transmite calma y alegría. Físicamente es bajita, tiene el pelo blanco y corto, unos ojos marrones muy expresivos y lleva gafas redondas. En primer lugar, es una mujer muy generosa y paciente que escucha a todo el mundo sin juzgar. Además, es trabajadora y curiosa: aunque ya está jubilada, aprende idiomas y cuida un pequeño huerto ecológico en su jardín. El verano pasado nos enseñó a cocinar tortilla española y a reparar bicicletas antiguas. Por eso me llevo tan bien con ella y valoro tanto sus consejos. En resumen, mi abuela me demuestra cada día que nunca es tarde para aprender cosas nuevas y ayudar a los demás.",
+      "analysis": [
+        "Uso exacto de ser (bajita, generosa), tener (el pelo blanco) y llevar (gafas).",
+        "Tres cualidades ilustradas por ejemplos concretos del pasado y del presente.",
+        "Concordancia femenina respetada en todo el retrato."
+      ],
+      "errors": [
+        "Olvidar la concordancia de género en los adjetivos (trabajadora, generosa).",
+        "Usar « es gafas » en vez de « lleva gafas »."
+      ],
+      "rubric": [
+        {
+          "label": "Aspecto físico y carácter",
+          "max": 5,
+          "detail": "0: incompleto; 3: básico; 5: equilibrado."
+        },
+        {
+          "label": "Ejemplo o anécdota",
+          "max": 5,
+          "detail": "0: ausente; 3: breve; 5: concreto."
+        },
+        {
+          "label": "Ser / Tener / Llevar y concordancia",
+          "max": 5,
+          "detail": "0: errores; 3: bien; 5: impecable."
+        },
+        {
+          "label": "Conectores y léxico",
+          "max": 5,
+          "detail": "0: pobre; 3: correcto; 5: expresivo."
+        }
+      ]
+    },
+    {
+      "id": "es_3e_proyecto_futuro",
+      "lang": "es",
+      "level": "3e",
+      "title": "Proyectos de futuro — Mi profesión ideal",
+      "source": {
+        "author": "Orientación y Futuro (3e)",
+        "title": "Hablar del porvenir con futuro simple y condicional",
+        "reference": "Futuro simple + me gustaría + cuando + subjuntivo",
+        "lines": [
+          "Para expresar tus proyectos, usa « En el futuro seré / trabajaré / viajaré... » o « Me gustaría estudiar... ».",
+          "Recuerda: con « cuando » referido al futuro se usa el subjuntivo (« Cuando sea mayor... », « Cuando termine el instituto... »)."
+        ]
+      },
+      "comprehensionQs": [
+        {
+          "q": "¿Qué modo verbal sigue a « cuando » para hablar del futuro?",
+          "o": [
+            "Indicativo",
+            "Subjuntivo presente",
+            "Imperativo",
+            "Imperfecto"
+          ],
+          "a": 1,
+          "x": "« Cuando termine el instituto » -> subjuntivo."
+        },
+        {
+          "q": "¿Qué expresión sirve para formular un deseo de forma suave?",
+          "o": [
+            "Me gustaría + infinitivo",
+            "Ayer fui",
+            "Hay un libro",
+            "Estaba cansado"
+          ],
+          "a": 0,
+          "x": "« Me gustaría estudiar arquitectura »."
+        }
+      ],
+      "prompt": "Imagina tu futuro profesional dentro de diez años (95-145 palabras). Explica qué estudios o profesión te gustaría elegir, qué cualidades se necesitan y utiliza el futuro simple y una frase con « cuando + subjuntivo ».",
+      "minWords": 95,
+      "maxWords": 145,
+      "suggestedConnectorFns": [
+        "intro",
+        "cause",
+        "add",
+        "conclude"
+      ],
+      "model": "Cuando termine el instituto, me gustaría estudiar ingeniería ambiental porque quiero contribuir a proteger el planeta. En primer lugar, creo que en el futuro las ciudades necesitarán cada vez más expertos en energías renovables y transporte sostenible. Además, tendré la oportunidad de trabajar en equipo con arquitectos y científicos de diferentes países. Para tener éxito en esta profesión, habrá que ser creativo, paciente y hablar bien inglés y español. También viajaré a proyectos internacionales en España o América Latina para instalar paneles solares en escuelas rurales. Aunque sé que los estudios serán exigentes, estoy dispuesto a esforzarme desde ahora en ciencias e idiomas. En conclusión, elegir un trabajo útil para la sociedad y el medio ambiente me parece el mejor objetivo para mi futuro.",
+      "analysis": [
+        "Uso exacto de « Cuando termine » (subjuntivo) y futuros irregulares (tendré, habrá).",
+        "Vocabulario rico de profesiones y ecología.",
+        "Estructura argumentativa clara de principio a fin."
+      ],
+      "errors": [
+        "Escribir « Cuando terminaré » (¡nunca futuro después de cuando!).",
+        "Regularizar mal futuros irregulares como tener (tendré) o hacer (haré)."
+      ],
+      "rubric": [
+        {
+          "label": "Proyecto claro y justificado",
+          "max": 5,
+          "detail": "0: vago; 3: claro; 5: desarrollado."
+        },
+        {
+          "label": "Futuro simple + cuando + subjuntivo",
+          "max": 6,
+          "detail": "0: errores; 3: parcial; 6: exacto."
+        },
+        {
+          "label": "Conectores y coherencia",
+          "max": 4,
+          "detail": "0: ninguno; 2: bien; 4: fluido."
+        },
+        {
+          "label": "Léxico y ortografía",
+          "max": 5,
+          "detail": "0: pobre; 3: correcto; 5: rico."
+        }
+      ]
     }
   ],
   "audioDrills": {
@@ -1383,6 +2619,350 @@
             "x": "\"Sunday at eight thirty.\""
           }
         ]
+      },
+      {
+        "id": "audio_en_6e_pet",
+        "lang": "en",
+        "level": "6e",
+        "title": "My dog Milo",
+        "transcript": "Hi, my name is Oliver and I have a small brown dog called Milo. Every morning before school, I give him fresh water and dry food. After school, we walk in the park for twenty minutes because he loves chasing a yellow tennis ball.",
+        "ipaHint": "/ˈmaɪləʊ/ · /ˈwɔːtə/ · /ˈtʃeɪsɪŋ/",
+        "questions": [
+          {
+            "q": "What colour is Milo?",
+            "o": [
+              "Black",
+              "White",
+              "Brown",
+              "Grey"
+            ],
+            "a": 2,
+            "x": "« a small brown dog called Milo »."
+          },
+          {
+            "q": "When does Oliver walk Milo in the park?",
+            "o": [
+              "Before breakfast",
+              "After school",
+              "At midnight",
+              "Only on Sundays"
+            ],
+            "a": 1,
+            "x": "« After school, we walk in the park »."
+          },
+          {
+            "q": "What does Milo love chasing?",
+            "o": [
+              "A red frisbee",
+              "A yellow tennis ball",
+              "A stick",
+              "Birds"
+            ],
+            "a": 1,
+            "x": "« chasing a yellow tennis ball »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_5e_breakfast",
+        "lang": "en",
+        "level": "5e",
+        "title": "A Sunday breakfast in Brighton",
+        "transcript": "Last Sunday, my cousins from Brighton cooked a traditional English breakfast for us. On weekdays we usually eat toast and cereal, so eggs, mushrooms, tomatoes and baked beans felt like a feast. Afterwards, we walked down to the pier and bought hot chocolate.",
+        "ipaHint": "/ˈbraɪtən/ · /ˈmʌʃruːmz/ · /pɪə/",
+        "questions": [
+          {
+            "q": "What do they usually eat on weekdays?",
+            "o": [
+              "Eggs and beans",
+              "Pancakes",
+              "Toast and cereal",
+              "Fruit salad"
+            ],
+            "a": 2,
+            "x": "« On weekdays we usually eat toast and cereal »."
+          },
+          {
+            "q": "Who cooked the traditional English breakfast?",
+            "o": [
+              "The cousins from Brighton",
+              "A restaurant chef",
+              "Their grandparents",
+              "Their teacher"
+            ],
+            "a": 0,
+            "x": "« my cousins from Brighton cooked a traditional English breakfast »."
+          },
+          {
+            "q": "Where did they walk afterwards?",
+            "o": [
+              "To the museum",
+              "To the pier",
+              "To the train station",
+              "To the library"
+            ],
+            "a": 1,
+            "x": "« we walked down to the pier »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_5e_club",
+        "lang": "en",
+        "level": "5e",
+        "title": "Joining the robotics club",
+        "transcript": "This year I decided to join the robotics club at school. We meet every Thursday afternoon in the technology room from four to five thirty. Our team is building a small solar-powered car for the regional contest in May.",
+        "ipaHint": "/rəʊˈbɒtɪks/ · /ˈθɜːzdeɪ/ · /ˈsəʊlə/",
+        "questions": [
+          {
+            "q": "When does the robotics club meet?",
+            "o": [
+              "Monday morning",
+              "Tuesday lunch",
+              "Thursday afternoon",
+              "Friday evening"
+            ],
+            "a": 2,
+            "x": "« every Thursday afternoon »."
+          },
+          {
+            "q": "What is the team building?",
+            "o": [
+              "A drone",
+              "A solar-powered car",
+              "A video game",
+              "A weather station"
+            ],
+            "a": 1,
+            "x": "« building a small solar-powered car »."
+          },
+          {
+            "q": "When is the regional contest?",
+            "o": [
+              "In March",
+              "In April",
+              "In May",
+              "In June"
+            ],
+            "a": 2,
+            "x": "« for the regional contest in May »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_edinburgh",
+        "lang": "en",
+        "level": "4e",
+        "title": "A stormy day in Edinburgh",
+        "transcript": "While we were climbing up to Edinburgh Castle last April, dark clouds suddenly covered the sky and it started pouring with rain. Luckily, we had packed waterproof jackets in our backpacks. From the stone walls, the view over the old town still looked dramatic and unforgettable.",
+        "ipaHint": "/ˈedɪnbərə/ · /ˈwɔːtəpruːf/ · /ˌʌnfəˈɡetəbl/",
+        "questions": [
+          {
+            "q": "What were they doing when it started raining?",
+            "o": [
+              "Eating lunch",
+              "Climbing up to Edinburgh Castle",
+              "Waiting for a train",
+              "Buying souvenirs"
+            ],
+            "a": 1,
+            "x": "« While we were climbing up to Edinburgh Castle »."
+          },
+          {
+            "q": "Why did they stay dry?",
+            "o": [
+              "They took a taxi",
+              "They bought umbrellas",
+              "They had packed waterproof jackets",
+              "They went back to the hotel"
+            ],
+            "a": 2,
+            "x": "« we had packed waterproof jackets in our backpacks »."
+          },
+          {
+            "q": "How did the view over the old town look?",
+            "o": [
+              "Boring",
+              "Invisible",
+              "Dramatic and unforgettable",
+              "Too crowded"
+            ],
+            "a": 2,
+            "x": "« looked dramatic and unforgettable »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_screen_detox",
+        "lang": "en",
+        "level": "4e",
+        "title": "The seven-day screen challenge",
+        "transcript": "Last month, twenty-four students in Year 9 tried a seven-day screen challenge. They did not delete their accounts, but they left their smartphones outside their bedrooms every night after nine pm. At the end of the week, most of them slept better and finished a whole novel.",
+        "ipaHint": "/ˈtʃælɪndʒ/ · /əˈkaʊnts/ · /ˈnɒvl/",
+        "questions": [
+          {
+            "q": "What rule did the students follow after 9 pm?",
+            "o": [
+              "They deleted their accounts",
+              "They left their phones outside their bedrooms",
+              "They stopped doing homework",
+              "They only watched films"
+            ],
+            "a": 1,
+            "x": "« left their smartphones outside their bedrooms every night after nine pm »."
+          },
+          {
+            "q": "How long did the challenge last?",
+            "o": [
+              "Three days",
+              "Five days",
+              "Seven days",
+              "One month"
+            ],
+            "a": 2,
+            "x": "« tried a seven-day screen challenge »."
+          },
+          {
+            "q": "What positive result did most students notice?",
+            "o": [
+              "They won money",
+              "They slept better and finished a novel",
+              "They had fewer classes",
+              "They bought new phones"
+            ],
+            "a": 1,
+            "x": "« most of them slept better and finished a whole novel »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_rosa_parks",
+        "lang": "en",
+        "level": "4e",
+        "title": "A quiet act of courage",
+        "transcript": "On December first, nineteen fifty-five, in Montgomery, Alabama, Rosa Parks refused to give up her seat on a segregated bus. She was tired of unfair laws that treated Black citizens as second-class people. Her arrest triggered a year-long bus boycott that helped change American civil rights history.",
+        "ipaHint": "/ˈseɡrɪɡeɪtɪd/ · /ˈbɔɪkɒt/ · /ˈsɪtlzənz/",
+        "questions": [
+          {
+            "q": "Where did Rosa Parks refuse to give up her seat?",
+            "o": [
+              "In New York",
+              "In Montgomery, Alabama",
+              "In Washington",
+              "In Chicago"
+            ],
+            "a": 1,
+            "x": "« in Montgomery, Alabama »."
+          },
+          {
+            "q": "Why did she refuse to move?",
+            "o": [
+              "She did not hear the driver",
+              "She was tired of unfair segregation laws",
+              "Her leg was broken",
+              "The bus was empty"
+            ],
+            "a": 1,
+            "x": "« tired of unfair laws that treated Black citizens as second-class people »."
+          },
+          {
+            "q": "What did her arrest trigger?",
+            "o": [
+              "A school strike",
+              "A year-long bus boycott",
+              "A new train line",
+              "An election"
+            ],
+            "a": 1,
+            "x": "« triggered a year-long bus boycott »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_4e_food_waste",
+        "lang": "en",
+        "level": "4e",
+        "title": "Zero waste at the school canteen",
+        "transcript": "Our eco-delegates weighed the leftover bread and fruit thrown away in the canteen for one whole week. Everyone was shocked to discover that we wasted almost thirty kilograms of food. Now, pupils can ask for a smaller portion first and come back for seconds if they are still hungry.",
+        "ipaHint": "/ˈleftəʊvə/ · /ˈpɔːʃn/ · /ˈhʌŋɡri/",
+        "questions": [
+          {
+            "q": "How much food was wasted in one week?",
+            "o": [
+              "Five kilograms",
+              "Ten kilograms",
+              "Almost thirty kilograms",
+              "One hundred kilograms"
+            ],
+            "a": 2,
+            "x": "« wasted almost thirty kilograms of food »."
+          },
+          {
+            "q": "Who weighed the leftover food?",
+            "o": [
+              "The headteacher",
+              "The eco-delegates",
+              "The parents",
+              "The bus drivers"
+            ],
+            "a": 1,
+            "x": "« Our eco-delegates weighed the leftover bread and fruit »."
+          },
+          {
+            "q": "What solution did the school adopt?",
+            "o": [
+              "Closing the canteen",
+              "Smaller first portions with seconds available",
+              "Banning fruit",
+              "Raising lunch prices"
+            ],
+            "a": 1,
+            "x": "« ask for a smaller portion first and come back for seconds »."
+          }
+        ]
+      },
+      {
+        "id": "audio_en_3e_podcasts",
+        "lang": "en",
+        "level": "3e",
+        "title": "Why teens love history podcasts",
+        "transcript": "Have you noticed how many teenagers listen to short podcasts while commuting? Unlike long textbooks, a ten-minute episode mixes voices, sound effects and storytelling to bring historical events to life. Teachers say it is a clever way to review key dates without staring at another screen.",
+        "ipaHint": "/kəˈmjuːtɪŋ/ · /ˈstɔːritelɪŋ/ · /ˈsteərɪŋ/",
+        "questions": [
+          {
+            "q": "When do many teenagers listen to podcasts?",
+            "o": [
+              "During exams",
+              "While commuting",
+              "While swimming",
+              "Only at midnight"
+            ],
+            "a": 1,
+            "x": "« listen to short podcasts while commuting »."
+          },
+          {
+            "q": "What makes a ten-minute episode engaging?",
+            "o": [
+              "Long lists of dates",
+              "Voices, sound effects and storytelling",
+              "No sound at all",
+              "Pop-up ads"
+            ],
+            "a": 1,
+            "x": "« mixes voices, sound effects and storytelling »."
+          },
+          {
+            "q": "Why do teachers appreciate this habit?",
+            "o": [
+              "It replaces school",
+              "It helps review without staring at a screen",
+              "It requires no headphones",
+              "It is silent"
+            ],
+            "a": 1,
+            "x": "« review key dates without staring at another screen »."
+          }
+        ]
       }
     ],
     "es": [
@@ -1641,6 +3221,350 @@
             ],
             "a": 2,
             "x": "« terminarás antes y dormirás mejor »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_6e_familia",
+        "lang": "es",
+        "level": "6e",
+        "title": "Mi familia en Bilbao",
+        "transcript": "Hola, soy Sofía y vivo en Bilbao con mis padres y mi hermano pequeño, Hugo. Mi madre es arquitecta y mi padre trabaja en una biblioteca. Los domingos siempre comemos paella en casa de mis abuelos.",
+        "ipaHint": "/bilˈβao/ · /aɾkiˈtekta/ · /paˈeʎa/",
+        "questions": [
+          {
+            "q": "¿Dónde vive Sofía?",
+            "o": [
+              "En Madrid",
+              "En Bilbao",
+              "En Sevilla",
+              "En Málaga"
+            ],
+            "a": 1,
+            "x": "« vivo en Bilbao »."
+          },
+          {
+            "q": "¿Dónde trabaja su padre?",
+            "o": [
+              "En un hospital",
+              "En una biblioteca",
+              "En un colegio",
+              "En una tienda"
+            ],
+            "a": 1,
+            "x": "« trabaja en una biblioteca »."
+          },
+          {
+            "q": "¿Qué hacen los domingos?",
+            "o": [
+              "Van al cine",
+              "Comen paella con los abuelos",
+              "Juegan al tenis",
+              "Viajan en tren"
+            ],
+            "a": 1,
+            "x": "« comemos paella en casa de mis abuelos »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_5e_mercado",
+        "lang": "es",
+        "level": "5e",
+        "title": "Compras en el mercado",
+        "transcript": "El sábado por la mañana acompaño a mi abuela al mercado del barrio. Compramos naranjas de Valencia, tomates frescos y un kilo de fresas. Me encanta porque los vendedores son muy amables y no usamos bolsas de plástico.",
+        "ipaHint": "/meɾˈkaðo/ · /naˈɾaŋxas/ · /ˈfɾesas/",
+        "questions": [
+          {
+            "q": "¿Cuándo van al mercado?",
+            "o": [
+              "El viernes por la tarde",
+              "El sábado por la mañana",
+              "El domingo por la noche",
+              "El lunes"
+            ],
+            "a": 1,
+            "x": "« El sábado por la mañana »."
+          },
+          {
+            "q": "¿Qué fruta compran de Valencia?",
+            "o": [
+              "Manzanas",
+              "Plátanos",
+              "Naranjas",
+              "Peras"
+            ],
+            "a": 2,
+            "x": "« naranjas de Valencia »."
+          },
+          {
+            "q": "¿Qué evitan usar en el mercado?",
+            "o": [
+              "Cestas",
+              "Dinero",
+              "Bolsas de plástico",
+              "Listas"
+            ],
+            "a": 2,
+            "x": "« no usamos bolsas de plástico »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_5e_rutina",
+        "lang": "es",
+        "level": "5e",
+        "title": "Un miércoles muy activo",
+        "transcript": "Los miércoles me despierto a las siete, me ducho y desayuno tostadas con aceite de oliva. Después del instituto, meriendo un plátano y voy al entrenamiento de baloncesto a las cinco. Por la noche ceno con mi familia y leo veinte minutos antes de dormir.",
+        "ipaHint": "/ˈmjeɾkoles/ · /aˈθejte/ · /balonˈθesto/",
+        "questions": [
+          {
+            "q": "¿Qué desayuna los miércoles?",
+            "o": [
+              "Cereales",
+              "Tostadas con aceite de oliva",
+              "Galletas",
+              "Yogur"
+            ],
+            "a": 1,
+            "x": "« tostadas con aceite de oliva »."
+          },
+          {
+            "q": "¿A qué hora empieza el baloncesto?",
+            "o": [
+              "A las cuatro",
+              "A las cinco",
+              "A las seis",
+              "A las siete"
+            ],
+            "a": 1,
+            "x": "« entrenamiento de baloncesto a las cinco »."
+          },
+          {
+            "q": "¿Qué hace antes de dormir?",
+            "o": [
+              "Ve una serie",
+              "Juega al móvil",
+              "Lee veinte minutos",
+              "Hace deporte"
+            ],
+            "a": 2,
+            "x": "« leo veinte minutos antes de dormir »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_granada",
+        "lang": "es",
+        "level": "4e",
+        "title": "Visita a la Alhambra de Granada",
+        "transcript": "El otoño pasado visitamos Granada durante un intercambio escolar. Subimos a pie hasta la Alhambra mientras el guía nos contaba leyendas antiguas. Me impresionaron mucho los patios con fuentes de agua y las vistas de Sierra Nevada al fondo.",
+        "ipaHint": "/aˈlambɾa/ · /leˈʝendas/ · /ˈfwentes/",
+        "questions": [
+          {
+            "q": "¿Cuándo visitaron Granada?",
+            "o": [
+              "En verano",
+              "El otoño pasado",
+              "En primavera",
+              "En enero"
+            ],
+            "a": 1,
+            "x": "« El otoño pasado »."
+          },
+          {
+            "q": "¿Cómo subieron hasta la Alhambra?",
+            "o": [
+              "En taxi",
+              "En metro",
+              "A pie",
+              "En bicicleta"
+            ],
+            "a": 2,
+            "x": "« Subimos a pie hasta la Alhambra »."
+          },
+          {
+            "q": "¿Qué le impresionó especialmente?",
+            "o": [
+              "Las tiendas",
+              "Los patios con fuentes y las vistas",
+              "El aeropuerto",
+              "El estadio"
+            ],
+            "a": 1,
+            "x": "« los patios con fuentes de agua y las vistas de Sierra Nevada »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_bici",
+        "lang": "es",
+        "level": "4e",
+        "title": "El carril bici de Sevilla",
+        "transcript": "Desde hace varios años, Sevilla tiene una red muy extensa de carriles bici por toda la ciudad. Muchos estudiantes prefieren desplazarse en bicicleta porque es más rápido que el autobús en hora punta y no contamina. Eso sí, siempre hay que respetar los semáforos y llevar luces por la tarde.",
+        "ipaHint": "/kaˈril ˈβiθi/ · /seˈmafoɾos/ · /ˈluθes/",
+        "questions": [
+          {
+            "q": "¿Por qué muchos estudiantes eligen la bicicleta en Sevilla?",
+            "o": [
+              "Porque llueve mucho",
+              "Porque es más rápido en hora punta y no contamina",
+              "Porque no hay autobuses",
+              "Porque es obligatorio"
+            ],
+            "a": 1,
+            "x": "« más rápido que el autobús en hora punta y no contamina »."
+          },
+          {
+            "q": "¿Qué precaución hay que tomar por la tarde?",
+            "o": [
+              "Ir por la acera",
+              "Llevar luces y respetar semáforos",
+              "Circular sin frenos",
+              "Escuchar música alta"
+            ],
+            "a": 1,
+            "x": "« respetar los semáforos y llevar luces por la tarde »."
+          },
+          {
+            "q": "¿De qué ciudad habla el audio?",
+            "o": [
+              "Zaragoza",
+              "Sevilla",
+              "Murcia",
+              "Oviedo"
+            ],
+            "a": 1,
+            "x": "« Sevilla tiene una red muy extensa »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_fiesta_fallas",
+        "lang": "es",
+        "level": "4e",
+        "title": "Las Fallas en marzo",
+        "transcript": "Cada mes de marzo, las calles de Valencia se llenan de música, flores y enormes esculturas de colores llamadas fallas. Los artistas trabajan durante todo el año para crear figuras llenas de humor y crítica social. La última noche se queman las esculturas entre fuegos artificiales espectaculares.",
+        "ipaHint": "/ˈfaʎas/ · /eskulˈtuɾas/ · /ˈfweɣos/",
+        "questions": [
+          {
+            "q": "¿En qué mes se celebran las Fallas?",
+            "o": [
+              "En febrero",
+              "En marzo",
+              "En junio",
+              "En octubre"
+            ],
+            "a": 1,
+            "x": "« Cada mes de marzo »."
+          },
+          {
+            "q": "¿Qué características tienen las figuras?",
+            "o": [
+              "Son todas grises",
+              "Tienen humor y crítica social",
+              "Son de piedra",
+              "Solo duran una hora"
+            ],
+            "a": 1,
+            "x": "« figuras llenas de humor y crítica social »."
+          },
+          {
+            "q": "¿Qué pasa la última noche?",
+            "o": [
+              "Se guardan en un museo",
+              "Se queman entre fuegos artificiales",
+              "Se venden",
+              "Se llevan a la playa"
+            ],
+            "a": 1,
+            "x": "« se queman las esculturas entre fuegos artificiales »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_4e_bulos",
+        "lang": "es",
+        "level": "4e",
+        "title": "Cómo detectar un bulo en redes",
+        "transcript": "En clase de español aprendimos tres trucos sencillos para no caer en un bulo en redes sociales. Primero, desconfía de los titulares exagerados escritos en mayúsculas. Segundo, comprueba siempre la fecha y el medio que publica la noticia. Tercero, si no encuentras la misma información en otro periódico fiable, no la compartas.",
+        "ipaHint": "/ˈbulo/ · /tituˈlaɾes/ · /kompɾoˈβaɾ/",
+        "questions": [
+          {
+            "q": "¿De qué tipo de titulares hay que desconfiar?",
+            "o": [
+              "Titulares cortos",
+              "Titulares exagerados en mayúsculas",
+              "Titulares de deportes",
+              "Titulares con fechas"
+            ],
+            "a": 1,
+            "x": "« titulares exagerados escritos en mayúsculas »."
+          },
+          {
+            "q": "¿Qué dos elementos conviene comprobar?",
+            "o": [
+              "El color y la foto",
+              "La fecha y el medio que publica",
+              "El número de likes",
+              "La música"
+            ],
+            "a": 1,
+            "x": "« comprueba siempre la fecha y el medio »."
+          },
+          {
+            "q": "¿Qué hay que hacer si ningún otro medio fiable confirma la noticia?",
+            "o": [
+              "Compartirla rápido",
+              "No compartirla",
+              "Escribir un comentario enfadado",
+              "Guardarla como cierta"
+            ],
+            "a": 1,
+            "x": "« no la compartas »."
+          }
+        ]
+      },
+      {
+        "id": "audio_es_3e_mexico_lenguas",
+        "lang": "es",
+        "level": "3e",
+        "title": "Palabras que vienen de América",
+        "transcript": "¿Sabías que muchas palabras que usamos cada día en español y en francés nacieron en América Latina? Términos como chocolate, tomate, aguacate y cacao provienen del náhuatl, la lengua de los aztecas. Conocer su origen nos recuerda que las lenguas siempre se enriquecen gracias al intercambio entre culturas.",
+        "ipaHint": "/tʃokoˈlate/ · /aɣwaˈkate/ · /ˈnawatl/",
+        "questions": [
+          {
+            "q": "¿De qué lengua indígena proceden « chocolate » y « tomate »?",
+            "o": [
+              "Del latín",
+              "Del náhuatl",
+              "Del árabe",
+              "Del griego"
+            ],
+            "a": 1,
+            "x": "« provienen del náhuatl, la lengua de los aztecas »."
+          },
+          {
+            "q": "¿Cuál de estas palabras también se cita en el audio?",
+            "o": [
+              "Patata",
+              "Aguacate",
+              "Naranja",
+              "Manzana"
+            ],
+            "a": 1,
+            "x": "« chocolate, tomate, aguacate y cacao »."
+          },
+          {
+            "q": "¿Qué idea concluye el mensaje?",
+            "o": [
+              "Las lenguas nunca cambian",
+              "Las lenguas se enriquecen con el intercambio cultural",
+              "Es mejor no prestar palabras",
+              "El español solo usa latín"
+            ],
+            "a": 1,
+            "x": "« las lenguas siempre se enriquecen gracias al intercambio entre culturas »."
           }
         ]
       }
