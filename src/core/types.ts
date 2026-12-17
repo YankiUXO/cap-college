@@ -309,6 +309,15 @@ export interface ChapterVocabularyItem {
   ing?: string;
 }
 
+export interface ChapterStoryHook {
+  /** Concrete real-life situation anchoring the chapter */
+  situation: string;
+  /** Driving question answered progressively across the chapter steps */
+  question: string;
+  /** Clear 4e competency / DST goal */
+  goal: string;
+}
+
 export interface Chapter {
   id: string;
   subjectId: SubjectId;
@@ -316,6 +325,7 @@ export interface Chapter {
   title: string;
   theme: string;
   subDomain?: 'hist' | 'geo' | 'emc';
+  storyHook?: ChapterStoryHook;
   notions: string[];
   defaultNotion: string;
   tagToNotion: Record<string, string>;

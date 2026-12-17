@@ -189,4 +189,47 @@ test.describe('Tier 1 — Pedagogical Overhaul Waves 1–5 (V4)', () => {
     networkGuard.assertZeroExternalRequests();
     runtimeGuard.assertZeroRuntimeErrors();
   });
+
+  test('T1-V4-05: V5 Polish — storyHook banner, full-width stacked dual SVGs (never side-by-side), and lightbox zoom', async ({
+    page,
+    runtimeGuard,
+    networkGuard,
+  }) => {
+    await openFreshApp(page, ROUTES.explorer);
+
+    // 1. Technologie t_res shows storyHook + progressive bits/octets intuition
+    const tResDetail = await openExplorerChapter(page, 'tech', 't_res');
+    const storyHook = tResDetail.getByTestId('explorer-story-hook');
+    await expect(storyHook).toBeVisible();
+    await expect(storyHook).toContainText(/Pourquoi ce chapitre/i);
+    await expect(tResDetail).toContainText(/interrupteur/i);
+
+    // 2. Dual-figure chapter (m_geo) stacks fig + fig2 vertically at full width (never cramped side-by-side)
+    const mGeoDetail = await openExplorerChapter(page, 'maths', 'm_geo');
+    await expect(mGeoDetail.getByTestId('explorer-story-hook')).toBeVisible();
+    const fig1 = mGeoDetail.locator('[data-testid^="explorer-lesson-fig-"]').first();
+    const fig2 = mGeoDetail.locator('[data-testid^="explorer-lesson-fig2-"]').first();
+    await expect(fig1).toBeVisible();
+    await expect(fig2).toBeVisible();
+    const box1 = await fig1.boundingBox();
+    const box2 = await fig2.boundingBox();
+    expect(box1).not.toBeNull();
+    expect(box2).not.toBeNull();
+    expect(box2!.y).toBeGreaterThanOrEqual(box1!.y + box1!.height - 4);
+
+    // 3. Lightbox zoom opens cleanly and closes on Escape
+    const zoomBtn = mGeoDetail.getByTestId('svg-zoom-btn').first();
+    await expect(zoomBtn).toBeVisible();
+    await zoomBtn.click();
+    const lightbox = page.getByTestId('svg-lightbox');
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox.locator('svg').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toBeHidden();
+
+    await assertNoHorizontalOverflow(page);
+
+    networkGuard.assertZeroExternalRequests();
+    runtimeGuard.assertZeroRuntimeErrors();
+  });
 });

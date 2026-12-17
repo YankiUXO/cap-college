@@ -474,7 +474,7 @@
       "lesson": [
         {
           "heading": "Architecture et rythme de la nouvelle: la concentration dramatique",
-          "html": "<p>Au XIX<sup>e</sup> siècle, l’essor des grands quotidiens (<i>Le Gaulois</i>, <i>Gil Blas</i>, <i>Le Figaro</i>) fait triompher la <b>nouvelle</b>: un récit bref et resserré, centré sur peu de personnages et une crise unique, conçu pour se lire d’une traite et frapper l’esprit par sa <b>chute</b> finale.</p><div class=\"law\"><b>Les 5 étapes du schéma narratif:</b> la <b>situation initiale</b> pose un équilibre dans un cadre spatio-temporel précis (imparfait); l’<b>élément perturbateur</b> brise cet équilibre (passé simple + connecteur temporel: <i>un soir, tout à coup</i>); les <b>péripéties</b> enchaînent actions et épreuves; l’<b>élément de résolution</b> dénoue la crise; la <b>situation finale</b> installe un nouvel équilibre ou s’achève sur une <b>chute</b> (révélation finale inattendue).</div><p>Le narrateur module aussi la <b>vitesse</b> et l’<b>ordre</b> du récit: la <b>scène</b> fait coïncider temps de l’histoire et temps de la lecture (dialogues); le <b>sommaire</b> condense plusieurs années en une phrase (<i>« Elle connut les gros travaux du ménage pendant dix ans »</i>); l’<b>ellipse</b> passe sous silence une période; la <b>pause descriptive</b> suspend l’action; le <b>retour en arrière</b> (analepse) éclaire le passé tandis que l’<b>anticipation</b> (prolepse) laisse pressentir la suite.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Avant d’analyser un texte littéraire, demande-toi toujours quel effet l’auteur cherche à produire chez toi : te faire croire à la réalité (réalisme) ou te faire douter de ce que tu lis (fantastique) ?</p>\n<p>Au XIX<sup>e</sup> siècle, l’essor des grands quotidiens (<i>Le Gaulois</i>, <i>Gil Blas</i>, <i>Le Figaro</i>) fait triompher la <b>nouvelle</b>: un récit bref et resserré, centré sur peu de personnages et une crise unique, conçu pour se lire d’une traite et frapper l’esprit par sa <b>chute</b> finale.</p><div class=\"law\"><b>Les 5 étapes du schéma narratif:</b> la <b>situation initiale</b> pose un équilibre dans un cadre spatio-temporel précis (imparfait); l’<b>élément perturbateur</b> brise cet équilibre (passé simple + connecteur temporel: <i>un soir, tout à coup</i>); les <b>péripéties</b> enchaînent actions et épreuves; l’<b>élément de résolution</b> dénoue la crise; la <b>situation finale</b> installe un nouvel équilibre ou s’achève sur une <b>chute</b> (révélation finale inattendue).</div><p>Le narrateur module aussi la <b>vitesse</b> et l’<b>ordre</b> du récit: la <b>scène</b> fait coïncider temps de l’histoire et temps de la lecture (dialogues); le <b>sommaire</b> condense plusieurs années en une phrase (<i>« Elle connut les gros travaux du ménage pendant dix ans »</i>); l’<b>ellipse</b> passe sous silence une période; la <b>pause descriptive</b> suspend l’action; le <b>retour en arrière</b> (analepse) éclaire le passé tandis que l’<b>anticipation</b> (prolepse) laisse pressentir la suite.</p>",
           "fig": {
             "$fig": "CHAIN",
             "args": [
@@ -1769,7 +1769,12 @@
         "gldef"
       ],
       "ngen": 3,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Dans une nouvelle réaliste, tout ressemble au vrai monde ; dans une nouvelle fantastique, un détail étrange fait basculer le lecteur dans le doute : rêve, folie ou surnaturel ?",
+        "question": "Par quels procédés un auteur rend-il un récit crédible… puis inquiétant ?",
+        "goal": "Distinguer réalisme et fantastique, analyser point de vue (focalisation), cadre spatio-temporel et indices d’étrangeté."
+      }
     },
     {
       "id": "f_gram",
@@ -1787,7 +1792,7 @@
       "lesson": [
         {
           "heading": "La distinction fondamentale: classe grammaticale (nature) et fonction",
-          "html": "<p>La première cause d’erreur aux questions de langue en quatrième et au Brevet consiste à répondre par une <b>fonction</b> quand la consigne demande une <b>classe grammaticale</b> (ou inversement). Retenez une analogie simple: la nature est la carte d’identité permanente d’un mot, tandis que la fonction est le métier temporaire qu’il exerce dans une phrase précise.</p><div class=\"law\"><b>Classe grammaticale (nature) ≠ Fonction syntaxique:</b> la <b>nature</b> d’un mot ou d’un groupe ne change jamais d’une phrase à l’autre (<i>cette vieille lettre</i> est toujours un <b>groupe nominal</b>). Sa <b>fonction</b> dépend de son lien avec les autres mots: <i>« <b>Cette vieille lettre</b> intrigue le juge »</i> (<b>sujet</b>), <i>« Il relit <b>cette vieille lettre</b> »</i> (<b>COD</b>), <i>« Dans <b>cette vieille lettre</b> figure un aveu »</i> (<b>complément circonstanciel de lieu</b>).</div>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Ne confonds jamais la « carte d’identité » d’un mot (sa classe grammaticale, qui ne change pas : nom, verbe, adjectif…) et son « métier » dans la phrase (sa fonction : sujet, COD, attribut, qui dépend de sa place).</p>\n<p>La première cause d’erreur aux questions de langue en quatrième et au Brevet consiste à répondre par une <b>fonction</b> quand la consigne demande une <b>classe grammaticale</b> (ou inversement). Retenez une analogie simple: la nature est la carte d’identité permanente d’un mot, tandis que la fonction est le métier temporaire qu’il exerce dans une phrase précise.</p><div class=\"law\"><b>Classe grammaticale (nature) ≠ Fonction syntaxique:</b> la <b>nature</b> d’un mot ou d’un groupe ne change jamais d’une phrase à l’autre (<i>cette vieille lettre</i> est toujours un <b>groupe nominal</b>). Sa <b>fonction</b> dépend de son lien avec les autres mots: <i>« <b>Cette vieille lettre</b> intrigue le juge »</i> (<b>sujet</b>), <i>« Il relit <b>cette vieille lettre</b> »</i> (<b>COD</b>), <i>« Dans <b>cette vieille lettre</b> figure un aveu »</i> (<b>complément circonstanciel de lieu</b>).</div>",
           "fig": {
             "$fig": "RINGS",
             "args": [
@@ -2712,7 +2717,12 @@
         "gldef"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Dans « Le chat regarde la souris » et « La souris regarde le chat », les mots ont la MÊME nature (noms), mais leur rôle dans la phrase est totalement inversé !",
+        "question": "Comment ne plus jamais confondre la classe grammaticale (nature) et la fonction d’un mot ou d’un groupe de mots ?",
+        "goal": "Identifier à coup sûr classes grammaticales et fonctions (sujet, COD, COI, attribut, compléments circonstanciels, épithète)."
+      }
     },
     {
       "id": "f_conj",
@@ -2730,7 +2740,7 @@
       "lesson": [
         {
           "heading": "Le système verbal français: modes personnels, impersonnels et temps composés",
-          "html": "<p>Maîtriser la conjugaison en quatrième, ce n’est pas seulement connaître des terminaisons: c’est comprendre comment le <b>mode</b> révèle l’attitude du locuteur et comment le <b>temps</b> ordonne la chronologie du récit.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Mode</th><th>Famille</th><th>Valeur fondamentale</th><th>Exemple caractéristique</th></tr><tr><td><b>Indicatif</b></td><td>Personnel</td><td>Présente l’action comme certaine, réelle ou inscrite dans le temps (8 temps: 4 simples, 4 composés)</td><td><i>« Il marche dans la nuit; il avait marché longtemps. »</i></td></tr><tr><td><b>Subjonctif</b></td><td>Personnel</td><td>Envisage une action virtuelle à travers le souhait, le doute, la crainte, l’obligation ou la concession</td><td><i>« Il faut que tu <b>sois</b> vigilant avant qu’il ne fasse nuit. »</i></td></tr><tr><td><b>Conditionnel</b></td><td>Personnel</td><td>Exprime un fait soumis à une hypothèse, une atténuation polie ou un futur vu depuis le passé</td><td><i>« Je <b>voudrais</b> vous parler; s’il venait, nous partirions. »</i></td></tr><tr><td><b>Impératif</b></td><td>Personnel</td><td>Exprime l’ordre, le conseil ou la défense (sans pronom sujet exprimé: 2<sup>e</sup> sg., 1<sup>re</sup> et 2<sup>e</sup> pl.)</td><td><i>« Écoute ce bruit, soyons prudents! »</i></td></tr><tr><td><b>Infinitif, Participe, Gérondif</b></td><td>Impersonnels</td><td>Forme nominale du verbe (<i>marcher</i>), forme adjectivale (<i>marchant, marché</i>) ou simultanéité (<i>en marchant</i>)</td><td><i>« Partir à l’aube en chantant rassurait la troupe. »</i></td></tr></table></div><p><b>Règle des paires temporelles:</b> à chaque temps simple correspond un <b>temps composé</b> formé de l’auxiliaire <i>être</i> ou <i>avoir</i> conjugué au temps simple + le participe passé. Ce temps composé exprime l’<b>accompli</b> ou l’<b>antériorité</b>: présent ↔ passé composé; imparfait ↔ <b>plus-que-parfait</b>; passé simple ↔ passé antérieur; futur simple ↔ futur antérieur.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dans un récit au passé, l’imparfait peint le décor et les habitudes (arrière-plan), tandis que le passé simple fait éclater les actions soudaines qui font avancer l’histoire (premier plan) !</p>\n<p>Maîtriser la conjugaison en quatrième, ce n’est pas seulement connaître des terminaisons: c’est comprendre comment le <b>mode</b> révèle l’attitude du locuteur et comment le <b>temps</b> ordonne la chronologie du récit.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Mode</th><th>Famille</th><th>Valeur fondamentale</th><th>Exemple caractéristique</th></tr><tr><td><b>Indicatif</b></td><td>Personnel</td><td>Présente l’action comme certaine, réelle ou inscrite dans le temps (8 temps: 4 simples, 4 composés)</td><td><i>« Il marche dans la nuit; il avait marché longtemps. »</i></td></tr><tr><td><b>Subjonctif</b></td><td>Personnel</td><td>Envisage une action virtuelle à travers le souhait, le doute, la crainte, l’obligation ou la concession</td><td><i>« Il faut que tu <b>sois</b> vigilant avant qu’il ne fasse nuit. »</i></td></tr><tr><td><b>Conditionnel</b></td><td>Personnel</td><td>Exprime un fait soumis à une hypothèse, une atténuation polie ou un futur vu depuis le passé</td><td><i>« Je <b>voudrais</b> vous parler; s’il venait, nous partirions. »</i></td></tr><tr><td><b>Impératif</b></td><td>Personnel</td><td>Exprime l’ordre, le conseil ou la défense (sans pronom sujet exprimé: 2<sup>e</sup> sg., 1<sup>re</sup> et 2<sup>e</sup> pl.)</td><td><i>« Écoute ce bruit, soyons prudents! »</i></td></tr><tr><td><b>Infinitif, Participe, Gérondif</b></td><td>Impersonnels</td><td>Forme nominale du verbe (<i>marcher</i>), forme adjectivale (<i>marchant, marché</i>) ou simultanéité (<i>en marchant</i>)</td><td><i>« Partir à l’aube en chantant rassurait la troupe. »</i></td></tr></table></div><p><b>Règle des paires temporelles:</b> à chaque temps simple correspond un <b>temps composé</b> formé de l’auxiliaire <i>être</i> ou <i>avoir</i> conjugué au temps simple + le participe passé. Ce temps composé exprime l’<b>accompli</b> ou l’<b>antériorité</b>: présent ↔ passé composé; imparfait ↔ <b>plus-que-parfait</b>; passé simple ↔ passé antérieur; futur simple ↔ futur antérieur.</p>",
           "fig": {
             "$fig": "TEMPS_FR",
             "args": [
@@ -3903,7 +3913,12 @@
         "frconj:conditionnel,futur"
       ],
       "ngen": 5,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Sans les bons temps verbaux et les bons accords du participe passé, un récit perd sa chronologie et multiplie les fautes d’orthographe en dictée et en rédaction.",
+        "question": "Comment choisir entre imparfait, passé simple et plus-que-parfait, et accorder sans erreur les participes passés ?",
+        "goal": "Maîtriser les valeurs des temps du récit et les règles d’accord du participe passé (être, avoir, sans auxiliaire)."
+      }
     },
     {
       "id": "f_poe",
@@ -3921,7 +3936,7 @@
       "lesson": [
         {
           "heading": "La musique du vers: décompte des syllabes, mètres, rimes et sonnet",
-          "html": "<p>En poésie classique, on ne compte pas des syllabes orthographiques comme en prose, mais des <b>syllabes prononcées</b> dont le nombre fixe définit le <b>mètre</b> du vers: l’<b>alexandrin</b> (12 syllabes, coupé à la 6<sup>e</sup> par la <b>césure</b> en deux <b>hémistiches</b> de 6 + 6), le <b>décasyllabe</b> (10), l’<b>octosyllabe</b> (8) et l’<b>hexasyllabe</b> (6).</p><div class=\"law\"><b>Règle d’or du « e » caduc (ou muet):</b><br>1) À l’intérieur du vers, le <b>-e</b> en fin de mot <b>se compte</b> s’il est suivi d’une <b>consonne</b>, mais <b>ne se compte pas (s’élide)</b> s’il est suivi d’une <b>voyelle</b> ou d’un <i>h</i> muet.<br>2) À la toute fin du vers, le <b>-e</b> final (ainsi que <i>-es</i> et <i>-ent</i> verbal) <b>ne se compte jamais</b>.<br>Exemple scandé sur Victor Hugo (<i>Les Contemplations</i>, 1856): <i>De-main,</i> (2) / <i>dès</i> (3) / <i>l’au-</i>(4)<i>-be, à</i> (5: élision devant <i>à</i>) / <i>l’heu-</i>(6 // césure)<i>-re où</i> (7: élision devant <i>où</i>) / <i>blan-chit</i> (9) / <i>la</i> (10) / <i>cam-pa-</i>(12)<i>-gne</i> (muet) → <b>12 syllabes = alexandrin</b>.</div><p>Les rimes s’analysent selon leur <b>disposition</b> — <b>plates</b> ou suivies (AABB), <b>croisées</b> (ABAB), <b>embrassées</b> (<b>ABBA</b>) — et leur <b>richesse</b> sonore: rime <b>pauvre</b> (1 son commun), <b>suffisante</b> (2 sons) ou <b>riche</b> (3 sons et plus). Les strophes les plus fréquentes sont le <b>tercet</b> (3 vers) et le <b>quatrain</b> (4 vers), dont l’assemblage forme le <b>sonnet</b> régulier: <b>2 quatrains + 2 tercets = 14 vers</b> concluant sur une pointe finale. Lorsque la phrase déborde sans pause sur le vers suivant, on parle d’<b>enjambement</b> (ou de <b>rejet</b> si un mot bref isolé est mis en relief au début du vers suivant).</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> La poésie et le théâtre sont faits pour être entendus à voix haute : repérer les images (figures de style) et le rythme, c’est découvrir la « boîte à outils » qui crée l’émotion ou le rire.</p>\n<p>En poésie classique, on ne compte pas des syllabes orthographiques comme en prose, mais des <b>syllabes prononcées</b> dont le nombre fixe définit le <b>mètre</b> du vers: l’<b>alexandrin</b> (12 syllabes, coupé à la 6<sup>e</sup> par la <b>césure</b> en deux <b>hémistiches</b> de 6 + 6), le <b>décasyllabe</b> (10), l’<b>octosyllabe</b> (8) et l’<b>hexasyllabe</b> (6).</p><div class=\"law\"><b>Règle d’or du « e » caduc (ou muet):</b><br>1) À l’intérieur du vers, le <b>-e</b> en fin de mot <b>se compte</b> s’il est suivi d’une <b>consonne</b>, mais <b>ne se compte pas (s’élide)</b> s’il est suivi d’une <b>voyelle</b> ou d’un <i>h</i> muet.<br>2) À la toute fin du vers, le <b>-e</b> final (ainsi que <i>-es</i> et <i>-ent</i> verbal) <b>ne se compte jamais</b>.<br>Exemple scandé sur Victor Hugo (<i>Les Contemplations</i>, 1856): <i>De-main,</i> (2) / <i>dès</i> (3) / <i>l’au-</i>(4)<i>-be, à</i> (5: élision devant <i>à</i>) / <i>l’heu-</i>(6 // césure)<i>-re où</i> (7: élision devant <i>où</i>) / <i>blan-chit</i> (9) / <i>la</i> (10) / <i>cam-pa-</i>(12)<i>-gne</i> (muet) → <b>12 syllabes = alexandrin</b>.</div><p>Les rimes s’analysent selon leur <b>disposition</b> — <b>plates</b> ou suivies (AABB), <b>croisées</b> (ABAB), <b>embrassées</b> (<b>ABBA</b>) — et leur <b>richesse</b> sonore: rime <b>pauvre</b> (1 son commun), <b>suffisante</b> (2 sons) ou <b>riche</b> (3 sons et plus). Les strophes les plus fréquentes sont le <b>tercet</b> (3 vers) et le <b>quatrain</b> (4 vers), dont l’assemblage forme le <b>sonnet</b> régulier: <b>2 quatrains + 2 tercets = 14 vers</b> concluant sur une pointe finale. Lorsque la phrase déborde sans pause sur le vers suivant, on parle d’<b>enjambement</b> (ou de <b>rejet</b> si un mot bref isolé est mis en relief au début du vers suivant).</p>",
           "fig": {
             "$fig": "BARS",
             "args": [
@@ -4898,7 +4913,12 @@
         "gldef"
       ],
       "ngen": 3,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Pourquoi un vers de Hugo ou une réplique de Molière marque-t-il davantage qu’une phrase ordinaire ? Grâce au rythme, aux sonorités et aux images cachées (métaphores, antithèses, hyperboles).",
+        "question": "Comment décoder la versification, les figures de style et le comique au théâtre pour enrichir son analyse ?",
+        "goal": "Identifier les grandes figures de style, compter les syllabes d’un vers et analyser une scène de théâtre."
+      }
     },
     {
       "id": "f_info",
@@ -4915,7 +4935,7 @@
       "lesson": [
         {
           "heading": "De la gazette aux réseaux sociaux: liberté et responsabilité d’informer",
-          "html": "<p>Chaque jour, des centaines de notifications se disputent notre attention sur écran, mêlant enquêtes rigoureuses, publicités déguisées et rumeurs virales. Comprendre comment se fabrique une <b>information</b> fiable est devenu une compétence citoyenne vitale.</p><p>En France, l’histoire de la presse s’ouvre en <b>1631</b> avec <i>La Gazette</i> de <b>Théophraste Renaudot</b>, s’affirme en <b>1789</b> avec l’<b>article 11 de la Déclaration des droits de l’homme et du citoyen</b> (<i>« La libre communication des pensées et des opinions est un des droits les plus précieux de l’homme »</i>) et reçoit son cadre juridique durable par la <b>loi du 29 juillet 1881 sur la liberté de la presse</b>, qui garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine.</p><p>Deux figures incarnent l’exigence du journalisme français: le <b>13 janvier 1898</b>, <b>Émile Zola</b> publie en une du quotidien <i>L’Aurore</i> sa célèbre lettre ouverte <i>« J’accuse…! »</i> pour défendre le capitaine Alfred Dreyfus injustement condamné; au XX<sup>e</sup> siècle, le grand reporter <b>Albert Londres</b> (1884-1932) définit la mission du journaliste sur le terrain dans <i>Terre d’ébène</i> (1929): <i>« Notre métier n’est pas de faire plaisir, non plus de faire du tort, il est de porter la plume dans la plaie. »</i> Aujourd’hui encore, une rédaction professionnelle s’appuie sur des envoyés spéciaux et des agences de presse comme l’<b>AFP</b> (Agence France-Presse), qui vérifient les faits avant publication — à l’inverse des réseaux sociaux où tout compte peut diffuser un message sans comité de vérification.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Face à une info qui circule en ligne, le bon réflexe de 4e est la règle des 3 questions : Qui parle ? D’où vient la preuve ? Dans quel but ce titre a-t-il été choisi ?</p>\n<p>Chaque jour, des centaines de notifications se disputent notre attention sur écran, mêlant enquêtes rigoureuses, publicités déguisées et rumeurs virales. Comprendre comment se fabrique une <b>information</b> fiable est devenu une compétence citoyenne vitale.</p><p>En France, l’histoire de la presse s’ouvre en <b>1631</b> avec <i>La Gazette</i> de <b>Théophraste Renaudot</b>, s’affirme en <b>1789</b> avec l’<b>article 11 de la Déclaration des droits de l’homme et du citoyen</b> (<i>« La libre communication des pensées et des opinions est un des droits les plus précieux de l’homme »</i>) et reçoit son cadre juridique durable par la <b>loi du 29 juillet 1881 sur la liberté de la presse</b>, qui garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine.</p><p>Deux figures incarnent l’exigence du journalisme français: le <b>13 janvier 1898</b>, <b>Émile Zola</b> publie en une du quotidien <i>L’Aurore</i> sa célèbre lettre ouverte <i>« J’accuse…! »</i> pour défendre le capitaine Alfred Dreyfus injustement condamné; au XX<sup>e</sup> siècle, le grand reporter <b>Albert Londres</b> (1884-1932) définit la mission du journaliste sur le terrain dans <i>Terre d’ébène</i> (1929): <i>« Notre métier n’est pas de faire plaisir, non plus de faire du tort, il est de porter la plume dans la plaie. »</i> Aujourd’hui encore, une rédaction professionnelle s’appuie sur des envoyés spéciaux et des agences de presse comme l’<b>AFP</b> (Agence France-Presse), qui vérifient les faits avant publication — à l’inverse des réseaux sociaux où tout compte peut diffuser un message sans comité de vérification.</p>"
         },
         {
           "heading": "Les genres journalistiques: informer ou commenter l’actualité?",
@@ -5798,7 +5818,12 @@
         "gloss",
         "gldef"
       ],
-      "ngen": 3
+      "ngen": 3,
+      "storyHook": {
+        "situation": "Chaque jour sur les réseaux sociaux, des informations vérifiées côtoient des rumeurs, des titres pièges et des images truquées.",
+        "question": "Comment vérifier la fiabilité d’une source, repérer un angle journalistique et démonter une infox (fake news) ?",
+        "goal": "Analyser un article de presse (sources, faits vs opinions, titre/chapô) et exercer son esprit critique face aux médias."
+      }
     },
     {
       "id": "f_paragraphe_argumente_202611",
@@ -5817,7 +5842,7 @@
       "lesson": [
         {
           "heading": "À quoi sert un paragraphe argumenté?",
-          "html": "<p>Un paragraphe argumenté répond à une question en défendant une idée par un raisonnement et des preuves. Il ne raconte pas simplement le texte: il montre <b>pourquoi</b> un jugement est justifié. Au collège, la longueur et la forme dépendent de la consigne du professeur. Dans ce pack, on vise un paragraphe continu de 150 à 220 mots, avec au moins deux éléments précis du texte.</p><p>Deux tâches sont possibles: <b>analyser</b> une œuvre (« Comment le récit dénonce-t-il l’injustice? ») ou <b>défendre une position</b> à partir d’une œuvre (« La force suffit-elle à rendre une décision juste? »). Dans les deux cas, il faut répondre exactement à la question et exploiter le texte.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Convaincre dans un paragraphe argumenté ne consiste pas à aligner son opinion : on construit un bloc solide en 3 étages — Idée directrice → Argument expliqué → Exemple précis tiré du texte ou de la culture.</p>\n<p>Un paragraphe argumenté répond à une question en défendant une idée par un raisonnement et des preuves. Il ne raconte pas simplement le texte: il montre <b>pourquoi</b> un jugement est justifié. Au collège, la longueur et la forme dépendent de la consigne du professeur. Dans ce pack, on vise un paragraphe continu de 150 à 220 mots, avec au moins deux éléments précis du texte.</p><p>Deux tâches sont possibles: <b>analyser</b> une œuvre (« Comment le récit dénonce-t-il l’injustice? ») ou <b>défendre une position</b> à partir d’une œuvre (« La force suffit-elle à rendre une décision juste? »). Dans les deux cas, il faut répondre exactement à la question et exploiter le texte.</p>"
         },
         {
           "heading": "Les quatre éléments à distinguer",
@@ -7305,7 +7330,12 @@
         "gloss",
         "gldef"
       ],
-      "ngen": 3
+      "ngen": 3,
+      "storyHook": {
+        "situation": "En devoir de français comme en histoire, donner son avis en deux lignes ne suffit pas : le correcteur attend une démonstration construite qui convainc étape par étape.",
+        "question": "Comment structurer un paragraphe argumenté solide avec connecteurs logiques, arguments expliqués et exemples précis ?",
+        "goal": "Rédiger un paragraphe argumenté complet et nuancé (Idée → Argument → Exemple → Bilan) en maîtrisant les connecteurs."
+      }
     },
     {
       "id": "f4_phrase",
@@ -7323,7 +7353,7 @@
       "lesson": [
         {
           "heading": "De la phrase simple à la phrase complexe: trois modes d’enchaînement",
-          "html": "<p>Une <b>phrase simple</b> ne comporte qu’un seul verbe conjugué (une seule proposition indépendante). Dès qu’une phrase réunit au moins deux verbes conjugués à un mode personnel, elle devient une <b>phrase complexe</b> dont les propositions s’articulent selon trois procédés précis:</p><ul><li><b>La juxtaposition:</b> deux propositions de même statut se suivent directement, séparées par une ponctuation faible — virgule (<code>,</code>), point-virgule (<code>;</code>) ou deux-points (<code>:</code>). Attention: les deux-points expriment très souvent une <b>cause</b> ou une <b>explication</b> implicite (<i>« Les volets claquent: la tempête se lève. »</i>).</li><li><b>La coordination:</b> deux propositions de même rang sont unies par une <b>conjonction de coordination</b> (<i>mais, ou, et, donc, or, ni, car</i>) ou un <b>adverbe de liaison</b> (<i>puis, ensuite, cependant, pourtant, néanmoins, en effet</i>).</li><li><b>La subordination:</b> une <b>proposition subordonnée</b>, incapable d’exister seule, dépend syntaxiquement d’une <b>proposition principale</b> grâce à un mot subordonnant. Une même phrase peut enchaîner plusieurs subordonnées: <i>« L’auteur [dont je te parle] affirme [que son roman a été écrit [alors qu’il traversait une crise]]. »</i></li></ul>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dès qu’une phrase contient plusieurs verbes conjugués, elle assemble plusieurs propositions : comme des wagons reliés par une virgule (juxtaposition), un petit mot-lien (coordination) ou une subordination (une principale et une dépendante).</p>\n<p>Une <b>phrase simple</b> ne comporte qu’un seul verbe conjugué (une seule proposition indépendante). Dès qu’une phrase réunit au moins deux verbes conjugués à un mode personnel, elle devient une <b>phrase complexe</b> dont les propositions s’articulent selon trois procédés précis:</p><ul><li><b>La juxtaposition:</b> deux propositions de même statut se suivent directement, séparées par une ponctuation faible — virgule (<code>,</code>), point-virgule (<code>;</code>) ou deux-points (<code>:</code>). Attention: les deux-points expriment très souvent une <b>cause</b> ou une <b>explication</b> implicite (<i>« Les volets claquent: la tempête se lève. »</i>).</li><li><b>La coordination:</b> deux propositions de même rang sont unies par une <b>conjonction de coordination</b> (<i>mais, ou, et, donc, or, ni, car</i>) ou un <b>adverbe de liaison</b> (<i>puis, ensuite, cependant, pourtant, néanmoins, en effet</i>).</li><li><b>La subordination:</b> une <b>proposition subordonnée</b>, incapable d’exister seule, dépend syntaxiquement d’une <b>proposition principale</b> grâce à un mot subordonnant. Une même phrase peut enchaîner plusieurs subordonnées: <i>« L’auteur [dont je te parle] affirme [que son roman a été écrit [alors qu’il traversait une crise]]. »</i></li></ul>",
           "fig": {
             "$fig": "SYNTAX_FR",
             "args": [
@@ -8808,7 +8838,12 @@
       ],
       "ngen": 4,
       "ndst": 3,
-      "dstMin": 20
+      "dstMin": 20,
+      "storyHook": {
+        "situation": "Pour nuancer une pensée, rapporter les paroles d’un personnage ou mettre en valeur l’objet d’une action, la phrase simple ne suffit plus : on assemble plusieurs propositions.",
+        "question": "Comment reconnaître propositions juxtaposées, coordonnées et subordonnées, et passer de la voix active à la voix passive ?",
+        "goal": "Analyser la phrase complexe (relatives, complétives, circonstancielles), la voix passive et le discours rapporté."
+      }
     }
   ]
 }

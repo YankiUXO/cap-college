@@ -608,7 +608,7 @@
       "lesson": [
         {
           "heading": "Pour bien comprendre: la France et l’Europe vers 1750",
-          "html": "<p>La France est la puissance la plus peuplée d’Europe (environ 25 millions d’habitants vers 1750, plus de 28 millions en 1789). Elle est gouvernée par un roi <b>absolu de droit divin</b>: Louis XV (1715-1774) puis Louis XVI (1774-1792), héritiers du modèle de Louis XIV. Le roi fait les lois, rend la justice, lève les impôts et décide de la guerre.</p><p>La société est divisée en trois <b>ordres</b>: le <b>clergé</b> et la <b>noblesse</b> (moins de 2 % de la population, mais avec des privilèges, notamment fiscaux) et le <b>tiers état</b> (plus de 97 %): paysans très majoritaires, artisans, et une <b>bourgeoisie</b> de marchands, banquiers, avocats qui s’enrichit mais n’a pas de pouvoir politique.</p><p>La <b>censure</b> contrôle les livres: beaucoup d’ouvrages des Lumières sont imprimés en Hollande ou en Suisse et circulent clandestinement. Plusieurs philosophes sont emprisonnés ou exilés.</p><p>Les guerres coûtent cher: la <b>guerre de Sept Ans</b> (1756-1763) se termine par le traité de Paris, où la France perd le Canada au profit du Royaume-Uni. Pour payer cette guerre, Londres taxe ses colonies d’Amérique… ce qui déclenche leur révolte.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Imagine l’Europe en 1750 : des navires traversent l’Atlantique chargés de sucre, de café et hélas d’esclaves, tandis que dans les salons on imprime en secret des livres qui réclament la liberté.</p>\n<p>La France est la puissance la plus peuplée d’Europe (environ 25 millions d’habitants vers 1750, plus de 28 millions en 1789). Elle est gouvernée par un roi <b>absolu de droit divin</b>: Louis XV (1715-1774) puis Louis XVI (1774-1792), héritiers du modèle de Louis XIV. Le roi fait les lois, rend la justice, lève les impôts et décide de la guerre.</p><p>La société est divisée en trois <b>ordres</b>: le <b>clergé</b> et la <b>noblesse</b> (moins de 2 % de la population, mais avec des privilèges, notamment fiscaux) et le <b>tiers état</b> (plus de 97 %): paysans très majoritaires, artisans, et une <b>bourgeoisie</b> de marchands, banquiers, avocats qui s’enrichit mais n’a pas de pouvoir politique.</p><p>La <b>censure</b> contrôle les livres: beaucoup d’ouvrages des Lumières sont imprimés en Hollande ou en Suisse et circulent clandestinement. Plusieurs philosophes sont emprisonnés ou exilés.</p><p>Les guerres coûtent cher: la <b>guerre de Sept Ans</b> (1756-1763) se termine par le traité de Paris, où la France perd le Canada au profit du Royaume-Uni. Pour payer cette guerre, Londres taxe ses colonies d’Amérique… ce qui déclenche leur révolte.</p>",
           "fig": {
             "$fig": "CHAIN",
             "args": [
@@ -1815,7 +1815,12 @@
         "tldate"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Au XVIIIᵉ siècle, les ports européens s’enrichissent grâce au grand commerce maritime et à la traite atlantique, tandis que des philosophes osent remettre en cause le pouvoir absolu du roi.",
+        "question": "Comment le commerce triangulaire et les idées des Lumières ont-ils fissuré l’Ancien Régime jusqu’aux révolutions ?",
+        "goal": "Expliquer le commerce triangulaire et l’esclavage, les idées clés des Lumières (séparation des pouvoirs, tolérance) et l’Encyclopédie."
+      }
     },
     {
       "id": "h_rev",
@@ -1838,7 +1843,7 @@
       "lesson": [
         {
           "heading": "Pour bien comprendre: pourquoi la Révolution éclate-t-elle?",
-          "html": "<ul><li><b>Crise financière</b>: l’État est très endetté, notamment à cause de la guerre d’indépendance américaine. Les privilégiés refusent de payer davantage d’impôts.</li><li><b>Crise économique</b>: la mauvaise récolte de 1788 fait flamber le prix du pain, qui peut absorber plus de la moitié du salaire d’un ouvrier.</li><li><b>Crise politique et des idées</b>: les Lumières ont diffusé l’idée que le pouvoir doit reposer sur la nation. En janvier 1789, l’abbé Sieyès publie <i>Qu’est-ce que le tiers état?</i></li></ul><p>Le roi convoque les États généraux et fait rédiger des <b>cahiers de doléances</b>. Le conflit porte sur le vote: <b>par ordre</b> (1 voix par ordre, les privilégiés gagnent 2 contre 1) ou <b>par tête</b> (le tiers état a autant de députés que les deux autres ordres réunis).</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> En mai 1789, la France est en faillite et le pain manque ; en quelques semaines, le Tiers État renverse des siècles de privilèges. Suivons ce bouleversement étape par étape !</p>\n<ul><li><b>Crise financière</b>: l’État est très endetté, notamment à cause de la guerre d’indépendance américaine. Les privilégiés refusent de payer davantage d’impôts.</li><li><b>Crise économique</b>: la mauvaise récolte de 1788 fait flamber le prix du pain, qui peut absorber plus de la moitié du salaire d’un ouvrier.</li><li><b>Crise politique et des idées</b>: les Lumières ont diffusé l’idée que le pouvoir doit reposer sur la nation. En janvier 1789, l’abbé Sieyès publie <i>Qu’est-ce que le tiers état?</i></li></ul><p>Le roi convoque les États généraux et fait rédiger des <b>cahiers de doléances</b>. Le conflit porte sur le vote: <b>par ordre</b> (1 voix par ordre, les privilégiés gagnent 2 contre 1) ou <b>par tête</b> (le tiers état a autant de députés que les deux autres ordres réunis).</p>",
           "fig": {
             "$fig": "CHAIN",
             "args": [
@@ -3386,7 +3391,12 @@
         "tldate"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "En 1789, les sujets du roi deviennent des citoyens ; en 1804, un général corse se couronne Empereur : en 26 ans, la France bascule dans l’époque contemporaine.",
+        "question": "Comment la Révolution française et l’Empire ont-ils transformé durablement la France et l’Europe (1789–1815) ?",
+        "goal": "Maîtriser les grandes étapes et repères (1789, 1792, Terreur, Code civil 1804, 1815) et expliquer l’héritage politique et social."
+      }
     },
     {
       "id": "h_ind",
@@ -3408,7 +3418,7 @@
       "lesson": [
         {
           "heading": "Pour bien comprendre: pourquoi le Royaume-Uni d’abord?",
-          "html": "<ul><li><b>Ressources</b>: beaucoup de charbon et de fer, faciles d’accès.</li><li><b>Capitaux</b>: des banquiers et marchands enrichis par le commerce colonial prêts à investir.</li><li><b>Innovations</b> textiles (navette volante, machines à filer) puis la machine à vapeur améliorée par Watt.</li><li><b>Main-d’œuvre</b>: l’agriculture se modernise, des paysans partent vers les villes.</li><li>Un vaste <b>empire colonial</b> qui fournit le coton et achète les produits.</li></ul><p>La France s’industrialise plus lentement, surtout sous le <b>Second Empire</b> (1852-1870): chemins de fer, grands magasins, banques. L’Allemagne devient la grande puissance industrielle à la fin du siècle.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> En moins d’un siècle, la machine à vapeur remplace la force musculaire, le train rétrécit les distances et des millions de paysans quittent les campagnes pour les usines.</p>\n<ul><li><b>Ressources</b>: beaucoup de charbon et de fer, faciles d’accès.</li><li><b>Capitaux</b>: des banquiers et marchands enrichis par le commerce colonial prêts à investir.</li><li><b>Innovations</b> textiles (navette volante, machines à filer) puis la machine à vapeur améliorée par Watt.</li><li><b>Main-d’œuvre</b>: l’agriculture se modernise, des paysans partent vers les villes.</li><li>Un vaste <b>empire colonial</b> qui fournit le coton et achète les produits.</li></ul><p>La France s’industrialise plus lentement, surtout sous le <b>Second Empire</b> (1852-1870): chemins de fer, grands magasins, banques. L’Allemagne devient la grande puissance industrielle à la fin du siècle.</p>"
         },
         {
           "heading": "La vie des ouvriers au XIXᵉ siècle",
@@ -4500,7 +4510,12 @@
         "tldate"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "En quelques décennies, machines à vapeur, usines, chemin de fer et charbon bouleversent les paysages, font exploser les villes et créent deux nouvelles classes : bourgeoisie et ouvriers.",
+        "question": "Comment l’industrialisation transforme-t-elle l’économie, les sociétés et les idées politiques en Europe au XIXᵉ siècle ?",
+        "goal": "Analyser les transformations techniques, l’essor urbain, les conditions de vie ouvrières et les grands courants politiques du XIXᵉ siècle."
+      }
     },
     {
       "id": "h_col",
@@ -4521,7 +4536,7 @@
       "lesson": [
         {
           "heading": "Pour bien comprendre: deux empires mondiaux",
-          "html": "<p>À la veille de 1914, le <b>Royaume-Uni</b> possède le premier empire du monde (Inde, Canada, Australie, Égypte, Afrique australe…). L’empire français est le deuxième: Algérie, Afrique occidentale (AOF) et équatoriale (AEF), Madagascar, Indochine, Tunisie et Maroc (protectorats), Antilles, Guyane, Nouvelle-Calédonie… soit environ 10 millions de km² et près de 50 millions d’habitants.</p><table class=\"t\"><tr><th>Statut</th><th>Définition</th><th>Exemples</th></tr><tr><td>Colonie</td><td>Territoire administré directement par la métropole</td><td>AOF, Madagascar</td></tr><tr><td>Protectorat</td><td>Le souverain local reste en place mais la métropole contrôle</td><td>Tunisie (1881), Maroc (1912)</td></tr><tr><td>Départements</td><td>Territoire considéré comme partie de la France</td><td>Algérie (à partir de 1848)</td></tr></table><p>La conquête est souvent violente: en Algérie, la guerre dure des années (1830-1847 pour l’essentiel) et fait de très nombreuses victimes civiles. Les « zoos humains » des expositions coloniales montrent en Europe des colonisés présentés comme « primitifs ».</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi l’Europe du XIXᵉ siècle se lance-t-elle dans la conquête de continents entiers ? Regardons ensemble les intérêts économiques, les rivalités politiques et la réalité vécue par les colonisés.</p>\n<p>À la veille de 1914, le <b>Royaume-Uni</b> possède le premier empire du monde (Inde, Canada, Australie, Égypte, Afrique australe…). L’empire français est le deuxième: Algérie, Afrique occidentale (AOF) et équatoriale (AEF), Madagascar, Indochine, Tunisie et Maroc (protectorats), Antilles, Guyane, Nouvelle-Calédonie… soit environ 10 millions de km² et près de 50 millions d’habitants.</p><table class=\"t\"><tr><th>Statut</th><th>Définition</th><th>Exemples</th></tr><tr><td>Colonie</td><td>Territoire administré directement par la métropole</td><td>AOF, Madagascar</td></tr><tr><td>Protectorat</td><td>Le souverain local reste en place mais la métropole contrôle</td><td>Tunisie (1881), Maroc (1912)</td></tr><tr><td>Départements</td><td>Territoire considéré comme partie de la France</td><td>Algérie (à partir de 1848)</td></tr></table><p>La conquête est souvent violente: en Algérie, la guerre dure des années (1830-1847 pour l’essentiel) et fait de très nombreuses victimes civiles. Les « zoos humains » des expositions coloniales montrent en Europe des colonisés présentés comme « primitifs ».</p>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -5488,7 +5503,12 @@
         "tldate"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "À la fin du XIXᵉ siècle, les puissances européennes se partagent presque toute l’Afrique et une grande partie de l’Asie au nom d’une prétendue « mission civilisatrice ».",
+        "question": "Quels sont les ressorts des conquêtes coloniales et comment fonctionnent les sociétés coloniales inégalitaires ?",
+        "goal": "Expliquer les motivations économiques/politiques, l’organisation du partage colonial (Berlin 1884–1885) et le statut des colonisés."
+      }
     },
     {
       "id": "h_rep",
@@ -5510,7 +5530,7 @@
       "lesson": [
         {
           "heading": "Pour bien comprendre: une République fragile qui s’enracine",
-          "html": "<p>En 1870, la France est battue par la Prusse; Napoléon III est capturé à Sedan. La République est proclamée, mais en 1871 l’Assemblée élue est majoritairement <b>monarchiste</b>! La France perd l’<b>Alsace et une partie de la Lorraine</b>, annexées par le nouvel Empire allemand.</p><p>Les lois constitutionnelles de 1875 sont adoptées de justesse (l’amendement Wallon passe à une voix). Les républicains deviennent majoritaires à la Chambre (1876-1877), au Sénat et à la présidence (1879). La République survit ensuite à plusieurs crises: le <b>boulangisme</b> (1889), le scandale de Panama, l’affaire Dreyfus.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> En 1870, la République est fragile et minoritaire ; trente ans plus tard, elle est solidement ancrée dans chaque commune grâce à la mairie et à l’école publique.</p>\n<p>En 1870, la France est battue par la Prusse; Napoléon III est capturé à Sedan. La République est proclamée, mais en 1871 l’Assemblée élue est majoritairement <b>monarchiste</b>! La France perd l’<b>Alsace et une partie de la Lorraine</b>, annexées par le nouvel Empire allemand.</p><p>Les lois constitutionnelles de 1875 sont adoptées de justesse (l’amendement Wallon passe à une voix). Les républicains deviennent majoritaires à la Chambre (1876-1877), au Sénat et à la présidence (1879). La République survit ensuite à plusieurs crises: le <b>boulangisme</b> (1889), le scandale de Panama, l’affaire Dreyfus.</p>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -7118,7 +7138,12 @@
         "tldate"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Après un siècle d’hésitations entre rois, empereurs et républiques, la IIIᵉ République finit par s’enraciner grâce à l’école gratuite, aux libertés et à des symboles partagés.",
+        "question": "Comment la IIIᵉ République s’impose-t-elle durablement malgré les crises (affaire Dreyfus) et fonde-t-elle la laïcité (1905) ?",
+        "goal": "Connaître les grandes lois républicaines (lois Ferry, 1881, 1905), les symboles et les grands débats de la IIIᵉ République."
+      }
     },
     {
       "id": "g_5e",
@@ -7582,7 +7607,7 @@
       "lesson": [
         {
           "heading": "Une planète majoritairement urbaine: rythmes et contrastes Nords / Suds",
-          "html": "<p>Depuis <b>2008 environ</b>, un tournant historique est franchi: <b>plus de la moitié de l’humanité vit en ville</b> (environ <b>57 à 58 % aujourd’hui</b>, soit plus de 4,6 milliards de citadins, et près de <b>68 % prévus en 2050</b> contre seulement 30 % en 1950). Pour analyser ce mouvement mondial, il faut distinguer deux indicateurs complémentaires:</p><ul><li><b>Le taux d’urbanisation</b> (part des citadins dans la population totale) est déjà très élevé dans les pays développés des Nords et en Amérique latine (<b>75 à 82 %</b> en Europe, Amérique du Nord, Japon, Brésil), où la transition urbaine est achevée et la progression désormais lente.</li><li><b>La croissance urbaine</b> (rythme annuel d’augmentation du nombre de citadins) est aujourd’hui <b>la plus rapide en Afrique et en Asie</b>, nourrie à la fois par un fort <b>exode rural</b> et par l’accroissement naturel élevé des jeunes ménages urbains.</li></ul><p>Symbole de cet essor, les <b>mégapoles</b> — agglomérations dépassant <b>10 millions d’habitants</b> selon l’ONU — sont passées de 2 en 1950 (New York et Tokyo) à plus d’une trentaine aujourd’hui, majoritairement situées dans les Suds: <b>Tokyo</b> (~37 M hab.), <b>Delhi</b>, <b>Shanghai</b>, <b>São Paulo</b>, <b>Le Caire</b>, <b>Mumbai</b>, <b>Dacca</b>, <b>Lagos</b> ou <b>Kinshasa</b>.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Prends de la hauteur sur n’importe quelle grande ville du monde : un centre d’affaires dense, des quartiers résidentiels qui s’étalent, et des défis géants de transports et de logement.</p>\n<p>Depuis <b>2008 environ</b>, un tournant historique est franchi: <b>plus de la moitié de l’humanité vit en ville</b> (environ <b>57 à 58 % aujourd’hui</b>, soit plus de 4,6 milliards de citadins, et près de <b>68 % prévus en 2050</b> contre seulement 30 % en 1950). Pour analyser ce mouvement mondial, il faut distinguer deux indicateurs complémentaires:</p><ul><li><b>Le taux d’urbanisation</b> (part des citadins dans la population totale) est déjà très élevé dans les pays développés des Nords et en Amérique latine (<b>75 à 82 %</b> en Europe, Amérique du Nord, Japon, Brésil), où la transition urbaine est achevée et la progression désormais lente.</li><li><b>La croissance urbaine</b> (rythme annuel d’augmentation du nombre de citadins) est aujourd’hui <b>la plus rapide en Afrique et en Asie</b>, nourrie à la fois par un fort <b>exode rural</b> et par l’accroissement naturel élevé des jeunes ménages urbains.</li></ul><p>Symbole de cet essor, les <b>mégapoles</b> — agglomérations dépassant <b>10 millions d’habitants</b> selon l’ONU — sont passées de 2 en 1950 (New York et Tokyo) à plus d’une trentaine aujourd’hui, majoritairement situées dans les Suds: <b>Tokyo</b> (~37 M hab.), <b>Delhi</b>, <b>Shanghai</b>, <b>São Paulo</b>, <b>Le Caire</b>, <b>Mumbai</b>, <b>Dacca</b>, <b>Lagos</b> ou <b>Kinshasa</b>.</p>",
           "fig": {
             "$fig": "BARS",
             "args": [
@@ -8459,7 +8484,12 @@
         "gldef"
       ],
       "ngen": 3,
-      "ndst": 3
+      "ndst": 3,
+      "storyHook": {
+        "situation": "Aujourd’hui, plus d’un humain sur deux vit en ville, et certaines métropoles comme Tokyo, Lagos ou New York dépassent 20 millions d’habitants !",
+        "question": "Comment les métropoles concentrent-elles les richesses et transforment-elles les paysages urbains au Nord comme au Sud ?",
+        "goal": "Décrire l’organisation d’une métropole (CBD, périphéries, bidonvilles/gentrification) et les défis de la ville durable."
+      }
     },
     {
       "id": "g_mob",
@@ -8477,7 +8507,7 @@
       "lesson": [
         {
           "heading": "Un monde en mouvement: ampleur et géographie multipolaire des migrations",
-          "html": "<p>Un <b>migrant international</b> est une personne qui quitte son pays de naissance pour s’installer durablement (pendant <b>plus d’un an</b>) dans un autre État. Selon l’ONU, le monde compte aujourd’hui <b>environ 280 à 290 millions de migrants internationaux</b> (contre 150 millions en 2000): si ce nombre progresse en valeur absolue avec les transports modernes et les réseaux d’information, il ne représente que <b>3,6 % de la population mondiale</b>. Autrement dit, plus de 96 % des êtres humains vivent dans leur pays de naissance ou effectuent des migrations internes à l’intérieur de leurs frontières nationales.</p><p>Contrairement à une idée reçue fréquente, <b>les migrations ne se dirigent pas uniquement du Sud vers le Nord</b>: les flux migratoires sont devenus multipolaires et régionalisés:</p><ul><li><b>Les migrations Sud-Sud (~36 % des flux mondiaux)</b> sont aujourd’hui <b>aussi importantes que les migrations Sud-Nord</b>: travailleurs d’Inde, du Pakistan ou du Bangladesh vers les chantiers et services des monarchies pétrolières du Golfe persique (Émirats arabes unis, Arabie saoudite, Qatar), mobilités intra-africaines vers la Côte d’Ivoire ou l’Afrique du Sud, exilés vénézuéliens accueillis en Colombie.</li><li><b>Les migrations Sud-Nord (~35 %)</b> relient l’Amérique latine aux États-Unis, le Maghreb et l’Afrique subsaharienne à l’Europe occidentale, ou l’Asie du Sud-Est à l’Australie et à l’Amérique du Nord.</li><li><b>Les mobilités Nord-Nord (~22 %)</b> concernent des étudiants (programme européen <i>Erasmus</i>), des chercheurs, des cadres qualifiés ou des retraités héliotropes.</li></ul>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Chaque année, plus d’un milliard de touristes et des centaines de millions de migrants franchissent des frontières : cartographions qui se déplace, pourquoi, et vers où.</p>\n<p>Un <b>migrant international</b> est une personne qui quitte son pays de naissance pour s’installer durablement (pendant <b>plus d’un an</b>) dans un autre État. Selon l’ONU, le monde compte aujourd’hui <b>environ 280 à 290 millions de migrants internationaux</b> (contre 150 millions en 2000): si ce nombre progresse en valeur absolue avec les transports modernes et les réseaux d’information, il ne représente que <b>3,6 % de la population mondiale</b>. Autrement dit, plus de 96 % des êtres humains vivent dans leur pays de naissance ou effectuent des migrations internes à l’intérieur de leurs frontières nationales.</p><p>Contrairement à une idée reçue fréquente, <b>les migrations ne se dirigent pas uniquement du Sud vers le Nord</b>: les flux migratoires sont devenus multipolaires et régionalisés:</p><ul><li><b>Les migrations Sud-Sud (~36 % des flux mondiaux)</b> sont aujourd’hui <b>aussi importantes que les migrations Sud-Nord</b>: travailleurs d’Inde, du Pakistan ou du Bangladesh vers les chantiers et services des monarchies pétrolières du Golfe persique (Émirats arabes unis, Arabie saoudite, Qatar), mobilités intra-africaines vers la Côte d’Ivoire ou l’Afrique du Sud, exilés vénézuéliens accueillis en Colombie.</li><li><b>Les migrations Sud-Nord (~35 %)</b> relient l’Amérique latine aux États-Unis, le Maghreb et l’Afrique subsaharienne à l’Europe occidentale, ou l’Asie du Sud-Est à l’Australie et à l’Amérique du Nord.</li><li><b>Les mobilités Nord-Nord (~22 %)</b> concernent des étudiants (programme européen <i>Erasmus</i>), des chercheurs, des cadres qualifiés ou des retraités héliotropes.</li></ul>",
           "widget": {
             "id": "labo_carte_reperes",
             "map": "mobilites"
@@ -9242,7 +9272,12 @@
         "gldef"
       ],
       "ngen": 3,
-      "ndst": 3
+      "ndst": 3,
+      "storyHook": {
+        "situation": "Touristes internationaux, travailleurs qualifiés, étudiants ou réfugiés fuyant les guerres : jamais les êtres humains ne se sont autant déplacés d’un pays à l’autre.",
+        "question": "Quelles sont les grandes causes, trajectoires et conséquences des mobilités humaines transnationales aujourd’hui ?",
+        "goal": "Distinguer migrations et tourisme international, localiser les grands foyers de départ/accueil et analyser les enjeux des frontières."
+      }
     },
     {
       "id": "g_mer",
@@ -9260,7 +9295,7 @@
       "lesson": [
         {
           "heading": "La maritimisation de l’économie mondiale: conteneurs et câbles sous-marins",
-          "html": "<p>Couvrant <b>71 % de la surface du globe</b>, les mers et les océans constituent l’artère vitale de la mondialisation: on appelle <b>maritimisation</b> l’accroissement continu des échanges de marchandises, d’énergies et d’informations empruntant la voie maritime. Aujourd’hui, <b>environ 80 % du commerce mondial de marchandises en volume</b> (et près de 70 % en valeur, comptée en milliers de milliards de dollars ou d’euros) circule par bateau grâce à des flottes spécialisées: les <b>porte-conteneurs</b> (produits manufacturés), les <b>vraquiers</b> (céréales, charbon, minerai de fer) et les <b>pétroliers ou méthaniers</b> (pétrole brut et gaz naturel liquéfié).</p><p>Depuis les années 1960, la révolution de la <b>conteneurisation</b> a abaissé drastiquement les coûts et les délais: enfermées dans des boîtes métalliques standardisées mesurées en <b>EVP</b> (<i>Équivalent vingt pieds</i>), les marchandises passent directement du navire au train ou au camion par des portiques automatisés sans jamais être déballées — c’est l’<b>intermodalité</b>. La course au gigantisme (porte-conteneurs géants de <b>24 000 EVP</b> longs de 400 mètres) concentre les escales sur les plus grands ports en eau profonde.</p><p>Enfin, un réseau invisible mais décisif tapisse le fond des océans: contrairement à une idée répandue, ce ne sont pas les satellites mais <b>les câbles sous-marins de fibre optique</b> (~1,4 million de kilomètres posés sur les fonds marins) qui acheminent <b>plus de 95 % à 99 % du trafic mondial d’Internet</b> et des transactions financières intercontinentales!</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Les océans couvrent 71 % de la planète et sont devenus les autoroutes invisibles de la mondialisation : suivez un porte-conteneurs de Shanghai jusqu’au Havre !</p>\n<p>Couvrant <b>71 % de la surface du globe</b>, les mers et les océans constituent l’artère vitale de la mondialisation: on appelle <b>maritimisation</b> l’accroissement continu des échanges de marchandises, d’énergies et d’informations empruntant la voie maritime. Aujourd’hui, <b>environ 80 % du commerce mondial de marchandises en volume</b> (et près de 70 % en valeur, comptée en milliers de milliards de dollars ou d’euros) circule par bateau grâce à des flottes spécialisées: les <b>porte-conteneurs</b> (produits manufacturés), les <b>vraquiers</b> (céréales, charbon, minerai de fer) et les <b>pétroliers ou méthaniers</b> (pétrole brut et gaz naturel liquéfié).</p><p>Depuis les années 1960, la révolution de la <b>conteneurisation</b> a abaissé drastiquement les coûts et les délais: enfermées dans des boîtes métalliques standardisées mesurées en <b>EVP</b> (<i>Équivalent vingt pieds</i>), les marchandises passent directement du navire au train ou au camion par des portiques automatisés sans jamais être déballées — c’est l’<b>intermodalité</b>. La course au gigantisme (porte-conteneurs géants de <b>24 000 EVP</b> longs de 400 mètres) concentre les escales sur les plus grands ports en eau profonde.</p><p>Enfin, un réseau invisible mais décisif tapisse le fond des océans: contrairement à une idée répandue, ce ne sont pas les satellites mais <b>les câbles sous-marins de fibre optique</b> (~1,4 million de kilomètres posés sur les fonds marins) qui acheminent <b>plus de 95 % à 99 % du trafic mondial d’Internet</b> et des transactions financières intercontinentales!</p>",
           "fig": {
             "$fig": "BARS",
             "args": [
@@ -10584,7 +10619,12 @@
         "gloss",
         "gldef"
       ],
-      "ngen": 3
+      "ngen": 3,
+      "storyHook": {
+        "situation": "Ton smartphone, tes vêtements et l’essentiel de nos matières premières arrivent par porte-conteneurs géants et câbles sous-marins : 80 % du commerce mondial passe par la mer !",
+        "question": "Pourquoi les mers et océans sont-ils devenus des espaces stratégiques indispensables mais aussi fragiles et disputés ?",
+        "goal": "Expliquer la maritimisation (façades maritimes, détroits, ZIP, ZEE) et les tensions économiques et environnementales en mer."
+      }
     },
     {
       "id": "emc4_lib",
@@ -10602,7 +10642,7 @@
       "lesson": [
         {
           "heading": "Le socle républicain: DDHC de 1789, libertés individuelles et collectives",
-          "html": "<p>En France, les libertés fondamentales reposent sur un héritage constitutionnel ouvert par la <b>Déclaration des droits de l’homme et du citoyen (DDHC) du 26 août 1789</b>, complétée par les grandes lois républicaines de la fin du XIX<sup>e</sup> siècle, le Préambule de 1946, la Constitution de 1958 et la Convention européenne des droits de l’homme.</p><div class=\"law\"><b>Les quatre articles fondateurs de la DDHC de 1789 à connaître:</b><ul><li><b>Article 1<sup>er</sup>:</b> « Les hommes naissent et demeurent libres et égaux en droits. »</li><li><b>Article 4:</b> « La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » — ses bornes ne peuvent être déterminées que par la <b>loi</b>.</li><li><b>Article 10:</b> Nul ne doit être inquiété pour ses opinions, même religieuses, pourvu que leur manifestation ne trouble pas l’ordre public établi par la loi.</li><li><b>Article 11:</b> « La libre communication des pensées et des opinions est un des droits les plus précieux de l’Homme », sauf à répondre de l’abus de cette liberté dans les cas prévus par la loi.</li></ul></div><p>Les juristes distinguent deux grandes familles complémentaires de libertés, que la <b>loi encadre pour protéger les droits d’autrui, la dignité humaine et l’ordre public</b> (car sans règle commune, la liberté absolue deviendrait la loi du plus fort):</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Catégorie</th><th>Définition civique</th><th>Exemples précis et textes de référence</th></tr><tr><td><b>Libertés individuelles</b></td><td>Droits exercés par chaque personne dans sa sphère personnelle et quotidienne.</td><td><b>Sûreté</b> (ne pas être détenu arbitrairement), <b>liberté d’aller et venir</b>, <b>liberté de conscience et d’opinion</b>, <b>respect de la vie privée, secret de la correspondance privée et droit à l’image</b> (<b>art. 9 du Code civil</b> et <b>RGPD</b> sur les données personnelles).</td></tr><tr><td><b>Libertés collectives</b></td><td>Droits exercés à plusieurs dans l’espace démocratique pour débattre ou agir ensemble.</td><td><b>Liberté de la presse et de réunion</b> (<b>loi du 29 juillet 1881</b>), <b>liberté syndicale</b> (loi Waldeck-Rousseau de <b>1884</b>), <b>liberté d’association à but non lucratif</b> (<b>loi du 1<sup>er</sup> juillet 1901</b>: clubs sportifs, culturels, ONG), <b>droit de grève</b> (1946) et <b>liberté de manifester pacifiquement</b> (après déclaration préalable).</td></tr></table></div>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> La liberté ne signifie pas « faire tout ce qu’on veut » : en démocratie, la loi protège tes droits exactement parce qu’elle fixe les limites qui protègent aussi les autres.</p>\n<p>En France, les libertés fondamentales reposent sur un héritage constitutionnel ouvert par la <b>Déclaration des droits de l’homme et du citoyen (DDHC) du 26 août 1789</b>, complétée par les grandes lois républicaines de la fin du XIX<sup>e</sup> siècle, le Préambule de 1946, la Constitution de 1958 et la Convention européenne des droits de l’homme.</p><div class=\"law\"><b>Les quatre articles fondateurs de la DDHC de 1789 à connaître:</b><ul><li><b>Article 1<sup>er</sup>:</b> « Les hommes naissent et demeurent libres et égaux en droits. »</li><li><b>Article 4:</b> « La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » — ses bornes ne peuvent être déterminées que par la <b>loi</b>.</li><li><b>Article 10:</b> Nul ne doit être inquiété pour ses opinions, même religieuses, pourvu que leur manifestation ne trouble pas l’ordre public établi par la loi.</li><li><b>Article 11:</b> « La libre communication des pensées et des opinions est un des droits les plus précieux de l’Homme », sauf à répondre de l’abus de cette liberté dans les cas prévus par la loi.</li></ul></div><p>Les juristes distinguent deux grandes familles complémentaires de libertés, que la <b>loi encadre pour protéger les droits d’autrui, la dignité humaine et l’ordre public</b> (car sans règle commune, la liberté absolue deviendrait la loi du plus fort):</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Catégorie</th><th>Définition civique</th><th>Exemples précis et textes de référence</th></tr><tr><td><b>Libertés individuelles</b></td><td>Droits exercés par chaque personne dans sa sphère personnelle et quotidienne.</td><td><b>Sûreté</b> (ne pas être détenu arbitrairement), <b>liberté d’aller et venir</b>, <b>liberté de conscience et d’opinion</b>, <b>respect de la vie privée, secret de la correspondance privée et droit à l’image</b> (<b>art. 9 du Code civil</b> et <b>RGPD</b> sur les données personnelles).</td></tr><tr><td><b>Libertés collectives</b></td><td>Droits exercés à plusieurs dans l’espace démocratique pour débattre ou agir ensemble.</td><td><b>Liberté de la presse et de réunion</b> (<b>loi du 29 juillet 1881</b>), <b>liberté syndicale</b> (loi Waldeck-Rousseau de <b>1884</b>), <b>liberté d’association à but non lucratif</b> (<b>loi du 1<sup>er</sup> juillet 1901</b>: clubs sportifs, culturels, ONG), <b>droit de grève</b> (1946) et <b>liberté de manifester pacifiquement</b> (après déclaration préalable).</td></tr></table></div>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -11532,7 +11572,12 @@
       ],
       "ngen": 3,
       "ndst": 3,
-      "dstMin": 20
+      "dstMin": 20,
+      "storyHook": {
+        "situation": "Liberté d’expression sur les réseaux, droit à la vie privée, respect des convictions de chacun : nos libertés sont précieuses mais s’arrêtent là où elles nuisent à autrui.",
+        "question": "Comment la loi garantit-elle nos libertés individuelles et collectives tout en protégeant la laïcité et le débat démocratique ?",
+        "goal": "Distinguer libertés fondamentales et limites légales (diffamation, cyberharcèlement), expliquer la laïcité et l’information responsable."
+      }
     },
     {
       "id": "emc4_just",
@@ -11550,7 +11595,7 @@
       "lesson": [
         {
           "heading": "Le rôle du droit et les principes fondamentaux d’un État de droit",
-          "html": "<p>Le <b>droit</b> rassemble l’ensemble des règles écrites votées démocratiquement et sanctionnées par la puissance publique afin d’organiser la vie en société, de protéger les plus faibles contre la loi du plus fort et de régler pacifiquement les conflits. En République française, <b>nul n’a le droit de se faire justice soi-même</b>: la vengeance privée est interdite et la justice est un service public rendu <b>« au nom du peuple français »</b>, représenté par quatre symboles classiques (la <b>balance</b> de l’équité, le <b>glaive</b> de la sanction, le <b>bandeau</b> de l’impartialité et les <b>tables de la Loi</b>).</p><div class=\"law\"><b>Les six garanties fondamentales de la justice dans un État de droit:</b><ul><li><b>1. Indépendance et impartialité des juges:</b> en vertu de la séparation des pouvoirs, les juges du siège sont inamovibles et ne reçoivent aucun ordre du gouvernement.</li><li><b>2. Égalité et gratuité d’accès:</b> tous les justiciables sont jugés selon les mêmes lois; l’<b>aide juridictionnelle</b> prend en charge les frais d’avocat des personnes aux revenus modestes.</li><li><b>3. Présomption d’innocence (article 9 de la DDHC):</b> toute personne soupçonnée ou poursuivie est réputée innocente tant qu’un tribunal ne l’a pas définitivement déclarée coupable; la charge de la preuve repose sur l’accusation.</li><li><b>4. Droits de la défense et principe du contradictoire:</b> chacun a le droit d’être assisté par un <b>avocat</b> et d’accéder à toutes les pièces du dossier afin de discuter loyalement chaque preuve adverse.</li><li><b>5. Publicité et motivation des jugements:</b> les audiences sont publiques (sauf <b>huis clos</b> ordonné pour protéger une victime ou obligatoirement un mineur) et toute décision doit être motivée en droit.</li><li><b>6. Voies de recours (appel et cassation):</b> le droit de <b>faire appel</b> devant une <b>cour d’appel</b> permet de faire rejuger entièrement les faits et le droit pour éviter une erreur judiciaire; au sommet, la <b>Cour de cassation</b> ne rejuge pas les faits mais contrôle la bonne application de la loi.</li></ul></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi la justice est-elle symbolisée par une balance et un glaive ? Parce qu’elle doit peser équitablement les preuves et appliquer la loi de manière indépendante.</p>\n<p>Le <b>droit</b> rassemble l’ensemble des règles écrites votées démocratiquement et sanctionnées par la puissance publique afin d’organiser la vie en société, de protéger les plus faibles contre la loi du plus fort et de régler pacifiquement les conflits. En République française, <b>nul n’a le droit de se faire justice soi-même</b>: la vengeance privée est interdite et la justice est un service public rendu <b>« au nom du peuple français »</b>, représenté par quatre symboles classiques (la <b>balance</b> de l’équité, le <b>glaive</b> de la sanction, le <b>bandeau</b> de l’impartialité et les <b>tables de la Loi</b>).</p><div class=\"law\"><b>Les six garanties fondamentales de la justice dans un État de droit:</b><ul><li><b>1. Indépendance et impartialité des juges:</b> en vertu de la séparation des pouvoirs, les juges du siège sont inamovibles et ne reçoivent aucun ordre du gouvernement.</li><li><b>2. Égalité et gratuité d’accès:</b> tous les justiciables sont jugés selon les mêmes lois; l’<b>aide juridictionnelle</b> prend en charge les frais d’avocat des personnes aux revenus modestes.</li><li><b>3. Présomption d’innocence (article 9 de la DDHC):</b> toute personne soupçonnée ou poursuivie est réputée innocente tant qu’un tribunal ne l’a pas définitivement déclarée coupable; la charge de la preuve repose sur l’accusation.</li><li><b>4. Droits de la défense et principe du contradictoire:</b> chacun a le droit d’être assisté par un <b>avocat</b> et d’accéder à toutes les pièces du dossier afin de discuter loyalement chaque preuve adverse.</li><li><b>5. Publicité et motivation des jugements:</b> les audiences sont publiques (sauf <b>huis clos</b> ordonné pour protéger une victime ou obligatoirement un mineur) et toute décision doit être motivée en droit.</li><li><b>6. Voies de recours (appel et cassation):</b> le droit de <b>faire appel</b> devant une <b>cour d’appel</b> permet de faire rejuger entièrement les faits et le droit pour éviter une erreur judiciaire; au sommet, la <b>Cour de cassation</b> ne rejuge pas les faits mais contrôle la bonne application de la loi.</li></ul></div>"
         },
         {
           "heading": "L’organisation des juridictions: justice civile, pénale et administrative",
@@ -12890,7 +12935,12 @@
       ],
       "ngen": 3,
       "ndst": 3,
-      "dstMin": 20
+      "dstMin": 20,
+      "storyHook": {
+        "situation": "Un conflit de voisinage, un vol de vélo ou un délit grave ne sont pas jugés de la même façon — et un mineur bénéficie d’une justice spécifique centrée sur l’éducation.",
+        "question": "Comment fonctionne la justice en France pour garantir un procès équitable et protéger les mineurs ?",
+        "goal": "Distinguer justice civile et pénale, connaître les principes (présomption d’innocence, appel) et le rôle du juge des enfants."
+      }
     }
   ]
 }

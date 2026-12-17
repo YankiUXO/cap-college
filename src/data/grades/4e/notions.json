@@ -1901,7 +1901,7 @@
     "id": "m.4.geo_vol_conv",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_geo",
+    "chapterId": "m4_espace",
     "label": "Volumes et conversions dm³, m³, litres",
     "prereqs": [
       "m.6.esp_conv",
@@ -1936,7 +1936,7 @@
     "id": "m.4.grand_evol",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m4_grandeurs",
+    "chapterId": "m_prop",
     "label": "Évolutions, coefficients et prix initial",
     "prereqs": [
       "m.4.prop_pct"
@@ -2052,7 +2052,7 @@
     "id": "m.4.prop_dur",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_prop",
+    "chapterId": "m4_grandeurs",
     "label": "Conversions et calculs de durées",
     "prereqs": [
       "m.6.prop_unit"
@@ -2074,7 +2074,7 @@
     "id": "m.4.prop_vit",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_prop",
+    "chapterId": "m4_grandeurs",
     "label": "Vitesse moyenne et km/h ↔ m/s",
     "prereqs": [
       "m.4.prop_4e",

@@ -4503,6 +4503,22 @@ function renderAstInternal(
 }
 
 /**
+ * Ensure every `<text>` / `<tspan>` inside rendered SVGs stays readable on full-width
+ * and mobile viewports by lifting micro font sizes (< 12) up to a 12px floor.
+ */
+function enforceSvgReadabilityFloor(markup: string): string {
+  if (!markup) return '';
+  return markup.replace(
+    /font-size=(["'])(\d+(?:\.\d+)?)\1/g,
+    (match, quote: string, rawSize: string) => {
+      const size = Number(rawSize);
+      if (!Number.isFinite(size) || size >= 12) return match;
+      return `font-size=${quote}12${quote}`;
+    },
+  );
+}
+
+/**
  * Render a pre-compiled zero-eval `SvgAstNode` into deterministic, ID-scoped SVG HTML.
  * Safely returns '' for null/undefined, unknown `$fig` names, prototype keys, or excess depth.
  */
@@ -4516,5 +4532,5 @@ export function renderSvgAst(
     typeof options.maxDepth === 'number' && Number.isFinite(options.maxDepth)
       ? Math.max(1, Math.min(16, Math.trunc(options.maxDepth)))
       : DEFAULT_MAX_DEPTH;
-  return renderAstInternal(ast, prefix, 0, maxDepth);
+  return enforceSvgReadabilityFloor(renderAstInternal(ast, prefix, 0, maxDepth));
 }

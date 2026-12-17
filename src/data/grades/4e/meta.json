@@ -102,21 +102,23 @@
       "cloze": 18,
       "essay": 41
     },
-    "flashcards": 948,
-    "glossary": 685,
+    "flashcards": 911,
+    "glossary": 660,
     "timeline": 66,
     "dsts": 98,
     "methods": 271,
-    "rules": 274,
+    "rules": 272,
     "widgets": 41,
     "svgAstField": 386,
     "svgAstInline": 23,
     "svgAstTotal": 409,
     "workedExamples": 135,
-    "pitfalls": 99,
-    "laws": 171,
-    "formulas": 50,
+    "pitfalls": 101,
+    "laws": 167,
+    "formulas": 48,
     "nestedFormulasInLaws": 23,
-    "wiredChapters": 68
+    "wiredChapters": 68,
+    "questions": 824,
+    "lessonBlocks": 453
   }
 }

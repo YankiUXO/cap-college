@@ -10,11 +10,13 @@ import { requiresConfidenceCalibration } from '../../src/engines/card-flow';
 import { resolveDraftingSteps } from '../../src/engines/drafting-skeletons';
 import { buildProgressiveCourseSteps } from '../../src/engines/lesson-checkpoints';
 import { buildDailySession } from '../../src/engines/session-orchestrator';
+import { renderSvgAst } from '../../src/engines/svg-builders';
 import {
   createEmptyDatabase,
   migrateSplitChaptersInDb,
   resetMemoryFallback,
 } from '../../src/storage/db';
+import { SvgFigure } from '../../src/ui/components/SvgFigure';
 import { ExplorerView } from '../../src/ui/explorer/ExplorerView';
 import { ParentView } from '../../src/ui/parent/ParentView';
 import { AppProvider } from '../../src/ui/state/AppContext';
@@ -330,6 +332,94 @@ describe('Cap 4e Pedagogical Overhaul — Waves 1 to 5', () => {
         expect(container.querySelector(`[data-lab-type="${desc.id}"]`)).not.toBeNull();
         cleanup();
       }
+    });
+  });
+
+  describe('V5 Polish — Strict Chapter Boundaries, Full-Width Readable SVGs & 59-Chapter Storytelling', () => {
+    it('enforces zero duplicate synth.fig, zero duplicate flashcards, and strict separation across all 5 Maths pairs', () => {
+      const pack = getGradePack('4e');
+      const allChapters = Object.values(pack.subjects).flatMap((s) => s.chapters);
+      const byId = new Map(allChapters.map((c) => [c.id, c]));
+
+      // Zero duplicate synth.fig across different chapters
+      const figOwners = new Map<string, string[]>();
+      const fcOwners = new Map<string, string[]>();
+      for (const ch of allChapters) {
+        if (ch.synth?.fig) {
+          const key = JSON.stringify(ch.synth.fig);
+          figOwners.set(key, [...(figOwners.get(key) ?? []), ch.id]);
+        }
+        for (const [front] of ch.flashcards) {
+          const norm = front.replace(/<[^>]+>/g, '').trim().toLowerCase();
+          fcOwners.set(norm, [...(fcOwners.get(norm) ?? []), ch.id]);
+        }
+      }
+      expect([...figOwners.values()].filter((ids) => ids.length > 1)).toEqual([]);
+      expect([...fcOwners.values()].filter((ids) => ids.length > 1)).toEqual([]);
+
+      // Strict separation checks across the 5 Maths pairs
+      const mRel = byId.get('m_rel')!;
+      const mFrac = byId.get('m_frac')!;
+      const mLit = byId.get('m_lit')!;
+      const mEq = byId.get('m_eq')!;
+      const mStat = byId.get('m_stat')!;
+      const mProba = byId.get('m_proba')!;
+      const mGeo = byId.get('m_geo')!;
+      const mProp = byId.get('m_prop')!;
+      const mGrand = byId.get('m4_grandeurs')!;
+
+      expect(mFrac.synth.fig?.$fig).toBe('FLOW');
+      expect(JSON.stringify(mFrac.synth.fig)).not.toContain('°C');
+      expect(mRel.flashcards.every(([q]) => !/d[ée]nominateur|irréductible/i.test(q))).toBe(true);
+      expect(mFrac.flashcards.every(([q]) => !/Everest|°C/i.test(q))).toBe(true);
+
+      expect(mLit.synth.fig?.$fig).toBe('FLOW');
+      expect(JSON.stringify(mLit.synth.fig)).not.toContain('Traduire en équation');
+      expect(mEq.synth.fig?.$fig).toBe('CHAIN');
+
+      expect(mStat.synth.fig?.$fig).toBe('FLOW');
+      expect(mProba.synth.fig?.$fig).toBe('FLOW');
+      expect(mStat.flashcards.every(([q]) => !/probabilit[ée]/i.test(q))).toBe(true);
+      expect(mProba.flashcards.every(([q]) => !/m[ée]diane/i.test(q))).toBe(true);
+
+      expect(mGeo.lesson.every((b) => !/pyramide|c[ôo]ne/i.test(b.heading))).toBe(true);
+      expect(mProp.lesson.every((b) => !/vitesse|sexag[ée]simal/i.test(b.heading))).toBe(true);
+      expect(mGrand.lesson.every((b) => !/bijouterie/i.test(b.heading))).toBe(true);
+    });
+
+    it('attaches a non-empty storyHook to 100% of the 59 pure-4e chapters and progressive intuition to Technologie', () => {
+      const pack = getGradePack('4e');
+      const pure4e = Object.values(pack.subjects)
+        .flatMap((s) => s.chapters)
+        .filter((c) => !c.id.endsWith('_5e'));
+      expect(pure4e.length).toBe(59);
+      for (const ch of pure4e) {
+        expect(ch.storyHook?.situation.length ?? 0, `storyHook.situation ${ch.id}`).toBeGreaterThan(20);
+        expect(ch.storyHook?.question.length ?? 0, `storyHook.question ${ch.id}`).toBeGreaterThan(15);
+        expect(ch.storyHook?.goal.length ?? 0, `storyHook.goal ${ch.id}`).toBeGreaterThan(15);
+      }
+
+      const tRes = pure4e.find((c) => c.id === 't_res')!;
+      expect(tRes.lesson.some((b) => b.html.includes('cap-step-intuition'))).toBe(true);
+      expect(tRes.lesson.some((b) => b.html.includes('interrupteur'))).toBe(true);
+    });
+
+    it('enforces SVG font-size readability floor (>= 12) and opens/closes SvgFigure lightbox with Escape', () => {
+      const pack = getGradePack('4e');
+      const mFrac = pack.subjects.maths.chapters.find((c) => c.id === 'm_frac')!;
+      const svgHtml = renderSvgAst(mFrac.synth.fig!, { idPrefix: 'v5-test' });
+      const sizes = [...svgHtml.matchAll(/font-size=["'](\d+(?:\.\d+)?)["']/g)].map((m) =>
+        Number(m[1]),
+      );
+      expect(sizes.length).toBeGreaterThan(0);
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+
+      render(React.createElement(SvgFigure, { fig: mFrac.synth.fig }));
+      const zoomBtn = screen.getByTestId('svg-zoom-btn');
+      fireEvent.click(zoomBtn);
+      expect(screen.getByTestId('svg-lightbox')).toBeTruthy();
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(screen.queryByTestId('svg-lightbox')).toBeNull();
     });
   });
 });

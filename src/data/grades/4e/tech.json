@@ -508,7 +508,7 @@
       "lesson": [
         {
           "heading": "1. Architecture globale d’un système automatisé et matière d’œuvre",
-          "html": "<p>Un <b>système automatisé</b> — comme le <b>store banne bioclimatique</b> d’une salle de classe orientée Sud, le <b>portail coulissant motorisé</b> du collège ou un <b>aspirateur robot</b> — exécute seul des tâches de confort ou de sécurité en réagissant aux consignes de l’usager et aux variations de son environnement.</p><p>L’élément extérieur sur lequel agit le système s’appelle la <b>matière d’œuvre</b>: le système fait passer cette matière d’œuvre d’un <i>état initial</i> (toile de store enroulée, portail fermé) à un <i>état final</i> (toile déployée protégeant du soleil, portail ouvert) en lui apportant une <b>valeur ajoutée</b>.</p><div class=\"law\"><b>Principe des deux chaînes fonctionnelles:</b> Tout système automatisé associe une <b>chaîne d’information</b> qui <i>décide</i> (<b>1. Acquérir → 2. Traiter → 3. Communiquer</b>) et une <b>chaîne d’énergie</b> qui <i>agit</i> (<b>1. Alimenter → 2. Distribuer → 3. Convertir → 4. Transmettre</b>). Le couplage s’effectue par les <b>ordres de commande</b> envoyés du bloc <i>Traiter / Communiquer</i> vers le bloc <i>Distribuer</i>.</div>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Regarde un portail coulissant ou un store automatique : un tout petit capteur de soleil ou une télécommande suffit à faire bouger une structure de 80 kg ! Comment un signal minuscule peut-il commander une telle force ? Parce que tout système automatisé sépare son « cerveau » (chaîne d’information) de ses « muscles » (chaîne d’énergie).</p>\n<p>Un <b>système automatisé</b> — comme le <b>store banne bioclimatique</b> d’une salle de classe orientée Sud, le <b>portail coulissant motorisé</b> du collège ou un <b>aspirateur robot</b> — exécute seul des tâches de confort ou de sécurité en réagissant aux consignes de l’usager et aux variations de son environnement.</p><p>L’élément extérieur sur lequel agit le système s’appelle la <b>matière d’œuvre</b>: le système fait passer cette matière d’œuvre d’un <i>état initial</i> (toile de store enroulée, portail fermé) à un <i>état final</i> (toile déployée protégeant du soleil, portail ouvert) en lui apportant une <b>valeur ajoutée</b>.</p><div class=\"law\"><b>Principe des deux chaînes fonctionnelles:</b> Tout système automatisé associe une <b>chaîne d’information</b> qui <i>décide</i> (<b>1. Acquérir → 2. Traiter → 3. Communiquer</b>) et une <b>chaîne d’énergie</b> qui <i>agit</i> (<b>1. Alimenter → 2. Distribuer → 3. Convertir → 4. Transmettre</b>). Le couplage s’effectue par les <b>ordres de commande</b> envoyés du bloc <i>Traiter / Communiquer</i> vers le bloc <i>Distribuer</i>.</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Commençons par ouvrir le « cerveau » : comment le système perçoit-il son environnement et prend-il sa décision ?</p>",
           "fig": {
             "$fig": "CHAINE_IE",
             "args": [
@@ -528,7 +528,7 @@
         },
         {
           "heading": "2. La chaîne d’information: Acquérir, Traiter, Communiquer et signaux",
-          "html": "<p>La chaîne d’information manipule des signaux électriques de très faible puissance à travers trois blocs ordonnés: <b>Acquérir</b> prélève les grandeurs physiques grâce aux <b>capteurs</b> (détecteur de présence infrarouge <b>PIR</b> d’un couloir, <b>cellule photoélectrique</b> détectant un obstacle devant le portail, <b>photorésistance LDR</b> d’ensoleillement, <b>thermistance</b> mesurant la température, contact de <b>fin de course</b>) et recueille les demandes humaines via l’<b>IHM</b> (bouton-poussoir, télécommande). <b>Traiter</b> est assuré par la <b>carte programmable à microcontrôleur</b> qui exécute l’algorithme. Enfin, <b>Communiquer</b> avertit l’utilisateur (<b>LED de signalement</b> en façade, feu clignotant du portail, <b>bip sonore</b> d’un four à micro-ondes en fin de cuisson) et transmet les ordres vers la chaîne d’énergie.</p><p>On distingue trois natures d’informations: l’<b>information logique (Tout Ou Rien — TOR)</b> qui ne prend que deux valeurs <code>0</code> ou <code>1</code> (bouton appuyé/relâché, obstacle présent/absent), l’<b>information analogique</b> qui varie continûment (température lue par une thermistance, éclairement en lux), et l’<b>information numérique</b> codée en mots binaires.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un capteur ne pousse jamais un moteur directement : il transforme un événement physique (vent, présence, lumière) en un petit signal électrique que la carte électronique va analyser.</p>\n<p>La chaîne d’information manipule des signaux électriques de très faible puissance à travers trois blocs ordonnés: <b>Acquérir</b> prélève les grandeurs physiques grâce aux <b>capteurs</b> (détecteur de présence infrarouge <b>PIR</b> d’un couloir, <b>cellule photoélectrique</b> détectant un obstacle devant le portail, <b>photorésistance LDR</b> d’ensoleillement, <b>thermistance</b> mesurant la température, contact de <b>fin de course</b>) et recueille les demandes humaines via l’<b>IHM</b> (bouton-poussoir, télécommande). <b>Traiter</b> est assuré par la <b>carte programmable à microcontrôleur</b> qui exécute l’algorithme. Enfin, <b>Communiquer</b> avertit l’utilisateur (<b>LED de signalement</b> en façade, feu clignotant du portail, <b>bip sonore</b> d’un four à micro-ondes en fin de cuisson) et transmet les ordres vers la chaîne d’énergie.</p><p>On distingue trois natures d’informations: l’<b>information logique (Tout Ou Rien — TOR)</b> qui ne prend que deux valeurs <code>0</code> ou <code>1</code> (bouton appuyé/relâché, obstacle présent/absent), l’<b>information analogique</b> qui varie continûment (température lue par une thermistance, éclairement en lux), et l’<b>information numérique</b> codée en mots binaires.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Une fois l’ordre décidé (« Ouvrir le portail ! »), il faut maintenant la puissance pour déplacer le vantail : c’est le rôle de la chaîne d’énergie.</p>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -621,15 +621,15 @@
         },
         {
           "heading": "3. La chaîne d’énergie: Alimenter, Distribuer, Convertir, Transmettre",
-          "html": "<p>La chaîne d’énergie achemine et transforme la puissance nécessaire à l’action finale selon quatre fonctions successives où <b>Distribuer précède toujours Convertir</b>: <b>Alimenter</b> fournit l’énergie (secteur <code>230 V</code>, <b>batterie</b> d’un vélo électrique ou d’un robot, panneau photovoltaïque); <b>Distribuer</b> laisse passer ou coupe cette forte puissance sur ordre du microcontrôleur grâce à un <b>préactionneur</b> (relais, contacteur, variateur, transistor); <b>Convertir</b> change la nature de l’énergie via un <b>actionneur</b>; <b>Transmettre</b> adapte le mouvement mécanique jusqu’à la charge:</p><table class=\"t\"><thead><tr><th>Constituant technique</th><th>Bloc fonctionnel</th><th>Rôle précis ou conversion réalisée</th></tr></thead><tbody><tr><td><b>Thermistance / Cellule photoélectrique</b></td><td><b>Acquérir</b> (info)</td><td>Capteurs: transforment température ou coupure de faisceau en signal électrique.</td></tr><tr><td><b>Voyant LED d’état / Buzzer de four</b></td><td><b>Communiquer</b> (info)</td><td>Restituent une alerte lumineuse ou sonore à l’usager.</td></tr><tr><td><b>Batterie Li-ion / Réseau 230 V</b></td><td><b>Alimenter</b> (énergie)</td><td>Stocke ou fournit l’énergie électrique d’entrée.</td></tr><tr><td><b>Relais / Contacteur / Variateur</b></td><td><b>Distribuer</b> (énergie)</td><td>Préactionneur commandé par la carte programmable pour aiguiller la puissance.</td></tr><tr><td><b>Moteur électrique / Résistance</b></td><td><b>Convertir</b> (énergie)</td><td>Actionneurs: électrique → mécanique (roues, store) ou électrique → thermique.</td></tr><tr><td><b>Engrenages / Pignon-crémaillère</b></td><td><b>Transmettre</b> (énergie)</td><td>Adaptent la vitesse de rotation ou transforment la rotation en translation.</td></tr></tbody></table>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour faire bouger un portail, l’énergie suit 4 étapes dans un ordre immuable : on la prend (Alimenter), on ouvre le robinet sur ordre du cerveau (Distribuer), on la transforme en mouvement (Convertir), puis on l’adapte mécaniquement jusqu’au vantail (Transmettre).</p>\n<p>La chaîne d’énergie achemine et transforme la puissance nécessaire à l’action finale selon quatre fonctions successives où <b>Distribuer précède toujours Convertir</b>: <b>Alimenter</b> fournit l’énergie (secteur <code>230 V</code>, <b>batterie</b> d’un vélo électrique ou d’un robot, panneau photovoltaïque); <b>Distribuer</b> laisse passer ou coupe cette forte puissance sur ordre du microcontrôleur grâce à un <b>préactionneur</b> (relais, contacteur, variateur, transistor); <b>Convertir</b> change la nature de l’énergie via un <b>actionneur</b>; <b>Transmettre</b> adapte le mouvement mécanique jusqu’à la charge:</p><table class=\"t\"><thead><tr><th>Constituant technique</th><th>Bloc fonctionnel</th><th>Rôle précis ou conversion réalisée</th></tr></thead><tbody><tr><td><b>Thermistance / Cellule photoélectrique</b></td><td><b>Acquérir</b> (info)</td><td>Capteurs: transforment température ou coupure de faisceau en signal électrique.</td></tr><tr><td><b>Voyant LED d’état / Buzzer de four</b></td><td><b>Communiquer</b> (info)</td><td>Restituent une alerte lumineuse ou sonore à l’usager.</td></tr><tr><td><b>Batterie Li-ion / Réseau 230 V</b></td><td><b>Alimenter</b> (énergie)</td><td>Stocke ou fournit l’énergie électrique d’entrée.</td></tr><tr><td><b>Relais / Contacteur / Variateur</b></td><td><b>Distribuer</b> (énergie)</td><td>Préactionneur commandé par la carte programmable pour aiguiller la puissance.</td></tr><tr><td><b>Moteur électrique / Résistance</b></td><td><b>Convertir</b> (énergie)</td><td>Actionneurs: électrique → mécanique (roues, store) ou électrique → thermique.</td></tr><tr><td><b>Engrenages / Pignon-crémaillère</b></td><td><b>Transmettre</b> (énergie)</td><td>Adaptent la vitesse de rotation ou transforment la rotation en translation.</td></tr></tbody></table>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais toute cette énergie a un coût et des pertes par chaleur : voyons comment calculer la puissance et le rendement au DST.</p>"
         },
         {
           "heading": "4. Bilan énergétique, puissance électrique et rendement",
-          "html": "<p>Dans la chaîne d’énergie, un actionneur électrique alimenté sous une tension <code>U</code> (en volts <code>V</code>) et traversé par un courant <code>I</code> (en ampères <code>A</code>) appelle une puissance électrique <code>P = U × I</code> (en watts <code>W</code>) et consomme pendant une durée <code>t</code> l’énergie <code>E = P × t</code> (en wattheures <code>Wh</code> ou joules <code>J</code>).</p><p>Aucune conversion ni transmission n’est parfaite: l’échauffement des bobinages par effet Joule et les frottements mécaniques des engrenages dissipent une partie de l’énergie sous forme de <b>pertes thermiques (chaleur)</b>. On caractérise l’efficacité globale par le <b>rendement énergétique</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub> = E<sub>utile</sub> ÷ E<sub>absorbée</sub></code> (nombre sans unité compris entre <code>0</code> et <code>1</code>, soit <code>0 %</code> à <code>100 %</code>, avec <code>P<sub>absorbée</sub> = P<sub>utile</sub> + P<sub>perdue</sub></code>).</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi un moteur chauffe-t-il quand il fonctionne ? Parce qu’une partie de l’énergie électrique se perd en chaleur (effet Joule) : le rendement mesure la part réellement utile.</p>\n<p>Dans la chaîne d’énergie, un actionneur électrique alimenté sous une tension <code>U</code> (en volts <code>V</code>) et traversé par un courant <code>I</code> (en ampères <code>A</code>) appelle une puissance électrique <code>P = U × I</code> (en watts <code>W</code>) et consomme pendant une durée <code>t</code> l’énergie <code>E = P × t</code> (en wattheures <code>Wh</code> ou joules <code>J</code>).</p><p>Aucune conversion ni transmission n’est parfaite: l’échauffement des bobinages par effet Joule et les frottements mécaniques des engrenages dissipent une partie de l’énergie sous forme de <b>pertes thermiques (chaleur)</b>. On caractérise l’efficacité globale par le <b>rendement énergétique</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub> = E<sub>utile</sub> ÷ E<sub>absorbée</sub></code> (nombre sans unité compris entre <code>0</code> et <code>1</code>, soit <code>0 %</code> à <code>100 %</code>, avec <code>P<sub>absorbée</sub> = P<sub>utile</sub> + P<sub>perdue</sub></code>).</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Enfin, un automatisme puissant doit protéger ses utilisateurs et la planète : place au Cahier des Charges et à l’éco-conception.</p>"
         },
         {
           "heading": "5. Cahier des charges de sécurité, cycle de vie et éco-conception",
-          "html": "<p>Le <b>Cahier des Charges Fonctionnel (CdCF)</b> d’un automatisme impose des contraintes strictes de <b>sécurité</b>: sur un portail motorisé, la coupure du faisceau de la cellule photoélectrique doit stopper et rouvrir le vantail en moins de <code>0,5 s</code> tandis qu’un feu orange prévient du mouvement; sur le store banne scolaire, l’anémomètre impose le repli automatique dès que les rafales dépassent <code>45 km/h</code>, même en plein soleil.</p><p>Sur l’ensemble des 5 étapes du cycle de vie, le <b>recyclage</b> des cartes électroniques, moteurs et accumulateurs intervient lors de la <b>fin de vie</b> au sein de la filière spécialisée des <b>DEEE</b> (<i>Déchets d’Équipements Électriques et Électroniques</i>). L’<b>éco-conception</b> réduit la consommation de veille (<code>≤ 0,5 W</code>) et prévoit des modules remplaçables séparément (relais ou batterie sur connecteur) pour prolonger la durée d’usage.</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Que se passe-t-il si un élève traverse pendant la fermeture du portail ? La sécurité est toujours prioritaire sur le confort dans le Cahier des Charges Fonctionnel.</p>\n<p>Le <b>Cahier des Charges Fonctionnel (CdCF)</b> d’un automatisme impose des contraintes strictes de <b>sécurité</b>: sur un portail motorisé, la coupure du faisceau de la cellule photoélectrique doit stopper et rouvrir le vantail en moins de <code>0,5 s</code> tandis qu’un feu orange prévient du mouvement; sur le store banne scolaire, l’anémomètre impose le repli automatique dès que les rafales dépassent <code>45 km/h</code>, même en plein soleil.</p><p>Sur l’ensemble des 5 étapes du cycle de vie, le <b>recyclage</b> des cartes électroniques, moteurs et accumulateurs intervient lors de la <b>fin de vie</b> au sein de la filière spécialisée des <b>DEEE</b> (<i>Déchets d’Équipements Électriques et Électroniques</i>). L’<b>éco-conception</b> réduit la consommation de veille (<code>≤ 0,5 W</code>) et prévoit des modules remplaçables séparément (relais ou batterie sur connecteur) pour prolonger la durée d’usage.</p>",
           "fig": {
             "$fig": "CYC",
             "args": [
@@ -1811,7 +1811,12 @@
         "gldef"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Un store banne qui se replie tout seul quand le vent se lève ou un portail motorisé qui s’arrête devant un obstacle : comment un tout petit capteur commande-t-il un moteur puissant ?",
+        "question": "Comment un système automatisé sépare-t-il son « cerveau » (chaîne d’information) et ses « muscles » (chaîne d’énergie) ?",
+        "goal": "Identifier capteurs, traitement, distribution et conversion d’énergie, et calculer puissance (P = U × I) et rendement."
+      }
     },
     {
       "id": "t_prog",
@@ -1830,20 +1835,20 @@
       },
       "lesson": [
         {
-          "heading": "1. De l’algorithme au programme événementiel et à l’organigramme",
-          "html": "<p>Pour piloter automatiquement la <b>lucarne motorisée d’une serre pédagogique</b> ou animer un lutin traceur, on rédige d’abord un <b>algorithme</b>: une suite finie, ordonnée et sans ambiguïté d’instructions logiques décrite en langage naturel ou sous forme d’<b>organigramme normalisé</b> (ovales <i>Début/Fin</i>, rectangles d’<i>action</i>, losanges de <i>décision Oui/Non</i>).</p><p>Le <b>programme</b> en est la traduction exécutable dans un langage informatique (blocs <b>Scratch</b>, <b>Python</b>, code <b>Arduino / Micro:bit</b>). Aucun script ne démarre tout seul: il exige toujours un <b>événement déclencheur</b> (clic sur le drapeau vert, touche pressée, réception d’un message ou mise sous tension de la carte), puis s’exécute en <b>séquence</b> de haut en bas.</p>"
+          "heading": "1. Pourquoi une machine ne « devine » rien : de l’algorithme à l’organigramme",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si tu dis à un ami « ouvre la fenêtre s’il fait trop chaud », il comprend tout seul. Un microcontrôleur ou un robot, lui, ne comprend rien d’implicite : il faut lui donner un seuil chiffré exact (ex. T > 25 °C) et l’ordre précis de chaque action.</p>\n<p>Un <b>algorithme</b> est une suite finie, ordonnée et sans ambiguïté d’instructions qui résout un problème (comme une recette ultra-précise). On le représente visuellement par un <b>algorigramme (organigramme)</b> : ovales pour <i>Début / Fin</i>, rectangles pour les <i>actions</i>, et <b>losanges</b> pour les <i>tests (Oui / Non)</i>.</p>\n<p>Pour que la machine l’exécute, on traduit cet algorithme en <b>programme</b> (par blocs dans Scratch/MakeCode ou en texte). Un programme moderne est souvent <b>événementiel</b> : il attend un déclencheur (clic sur le drapeau vert, appui sur un bouton, mesure d’un capteur) avant de lancer sa séquence.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais pour compter un score, retenir une température ou calculer un nombre d’arrosages, le programme a besoin d’une mémoire : c’est le rôle des variables.</p>"
         },
         {
-          "heading": "2. Variables informatiques, affectation et table de trace pas-à-pas",
-          "html": "<p>Une <b>variable</b> est un espace mémoire nommé (ex. <code>score</code>, <code>vies</code>, <code>places</code>, <code>x</code>) qui conserve une valeur modifiable au cours du programme. Pour suivre son évolution sans erreur, on dresse une <b>table de trace</b> notant la valeur des variables à chaque tour.</p><div class=\"law\"><b>Les trois opérations clés sur une variable:</b><br>1. <b>Affectation directe:</b> <code>mettre [x] à 10</code> écrase l’ancienne valeur et place <code>10</code> dans <code>x</code>.<br>2. <b>Modification additive:</b> <code>ajouter 3 à [score]</code> calcule <code>score + 3</code> (répété 5 fois depuis <code>0</code>, cela donne <code>15</code>); <code>enlever 2 à [x]</code> retranche <code>2</code> (répété 4 fois depuis <code>10</code>, cela donne <code>10 − 8 = 2</code>).<br>3. <b>Réaffectation calculée:</b> <code>x prend la valeur x × 2</code> lit d’abord l’ancienne valeur de <code>x</code> puis la double: en partant de <code>x = 2</code>, répéter 3 fois donne successivement <code>2 → 4 → 8 → 16</code> (et jamais <code>2 × 3 = 6</code>!).</div>",
+          "heading": "2. La variable (boîte mémoire) et la table de trace pas à pas",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Imagine une petite boîte rangée dans la mémoire de l’ordinateur avec une étiquette collée dessus — par exemple <code>score</code>. À tout moment, la boîte ne peut contenir qu’UNE seule valeur : si tu y glisses un nouveau nombre, l’ancien est immédiatement écrasé !</p>\n<p>En programmation, on distingue deux opérations clés sur une variable :<br>• <b>Initialiser / Affecter</b> (<code>mettre score à 0</code>) : on remplace le contenu de la boîte par une nouvelle valeur.<br>• <b>Incrémenter / Modifier</b> (<code>ajouter 5 à score</code>) : on lit l’ancienne valeur, on lui ajoute 5, et on range le résultat dans la même boîte.</p>\n<p><b>Réflexe n°1 au DST — La table de trace :</b> ne fais jamais l’exécution « de tête » ! Dessine un tableau avec une colonne par variable et mets à jour une ligne après chaque instruction. Attention à l’ordre : exécuter <code>x ← x × 2</code> puis <code>x ← x + 3</code> ne donne PAS du tout le même résultat que dans l’ordre inverse !</p>\n<div class=\"ok\"><b>Exemple rapide :</b> départ <code>x = 4</code> → <code>x ← x × 2</code> donne <code>8</code> → <code>x ← x + 3</code> donne <b>11</b>. (Dans l’ordre inverse : 4 + 3 = 7 puis 7 × 2 = 14 ≠ 11 !)</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Une fois qu’on sait stocker des valeurs (température, pluie, score), comment le programme choisit-il automatiquement quelle action déclencher ?</p>",
           "widget": {
             "id": "labo_scratch",
             "preset": "compteur"
           }
         },
         {
-          "heading": "3. Structures conditionnelles imbriquées et logique booléenne (ET, OU, NON)",
-          "html": "<p>Une <b>structure conditionnelle</b> permet au système de choisir une action selon une mesure: test simple (<code>Si température &lt; 19 °C Alors chauffer</code>, ou <code>Si température &gt; 25 °C Alors ventiler</code>), alternative <code>Si … Alors … Sinon …</code>, ou <b>conditions imbriquées</b> <code>Si niveau &lt; 20 % Alors Rouge Sinon si niveau ≤ 50 % Alors Orange Sinon Vert</code> où seule la première branche vraie est exécutée.</p><table class=\"t\"><thead><tr><th>Opérateur booléen</th><th>Condition de vérité</th><th>Exemple sur la serre pédagogique</th></tr></thead><tbody><tr><td><b><code>ET</code></b></td><td>Vrai uniquement si les <b>deux</b> tests sont vrais simultanément.</td><td><code>T ≥ 26 °C ET Pluie = 0</code>: aérer s’il fait chaud et sec.</td></tr><tr><td><b><code>OU</code></b></td><td>Vrai dès qu’<b>au moins un</b> des deux tests est vrai.</td><td><code>Gel = 1 OU Vent_Fort = 1</code>: fermer immédiatement la lucarne.</td></tr><tr><td><b><code>NON</code></b></td><td>Inverse la valeur logique (Vrai ↔ Faux).</td><td><code>NON Pluie</code> est vrai lorsqu’il ne pleut pas.</td></tr></tbody></table>",
+          "heading": "3. Prendre des décisions : Si / Sinon et logique booléenne (ET, OU, NON)",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Sur une serre connectée, on veut arroser uniquement s’il fait chaud ET qu’il ne pleut pas. Comment combiner deux capteurs dans un seul test infaillible ?</p>\n<p>Une <b>structure conditionnelle</b> évalue une condition qui vaut soit <b>VRAI (1)</b> soit <b>FAUX (0)</b> :<br>• <b>Test simple</b> : <code>Si &lt;condition&gt; Alors [Action A]</code> (si la condition est fausse, on saute le bloc).<br>• <b>Alternative</b> : <code>Si &lt;condition&gt; Alors [Action A] Sinon [Action B]</code> (une seule des deux branches s’exécute !).</p>\n<p>Pour combiner plusieurs conditions, on utilise les <b>3 opérateurs booléens</b> :<br>• <b>ET</b> : vrai uniquement si <b>TOUTES</b> les conditions sont vraies à la fois.<br>• <b>OU</b> : vrai dès qu’<b>AU MOINS UNE</b> condition est vraie.<br>• <b>NON</b> : inverse la vérité (<code>NON Pluie</code> est vrai quand <code>Pluie = FAUX</code>).</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Ton programme sait maintenant mémoriser et décider. Comment lui éviter de recopier 100 fois les mêmes blocs pour une tâche répétitive ?</p>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -1932,12 +1937,12 @@
           }
         },
         {
-          "heading": "4. Les trois familles de boucles et le calcul des boucles imbriquées",
-          "html": "<p>On distingue trois structures répétitives selon la condition d’arrêt: la <b>boucle bornée</b> (<code>répéter N fois</code>) quand le nombre exact <code>N</code> de tours est connu d’avance; la <b>boucle conditionnelle</b> (<code>répéter jusqu’à ce que &lt;condition&gt;</code> en Scratch, ou <code>tant que</code>) quand l’arrêt dépend d’un capteur ou d’un seuil; et la <b>boucle infinie</b> (<code>répéter indéfiniment</code>) qui surveille en continu les capteurs d’un automate et <b>ne s’arrête jamais d’elle-même</b> sans coupure ou action externe.</p><p>Dans des <b>boucles imbriquées</b> où une boucle interne <code>répéter B fois</code> est placée à l’intérieur d’une boucle externe <code>répéter A fois</code>, l’instruction interne est exécutée <b><code>A × B</code> fois</b> au total: ainsi <code>répéter 4 fois: [ répéter 3 fois: avancer ]</code> fait avancer le lutin <code>4 × 3 = 12</code> fois.</p>"
+          "heading": "4. Répéter sans se tromper : les trois familles de boucles",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un programmeur paresseux (au bon sens du terme !) n’écrit jamais 8 fois « avancer puis tourner ». Il choisit la bonne boucle selon qu’il connaît ou non à l’avance le nombre de tours.</p>\n<p>Il existe exactement <b>3 boucles</b> à savoir distinguer en 4e :<br>1. <b>Boucle bornée</b> (<code>répéter N fois</code>) : on connaît le nombre exact de répétitions à l’avance (ex. 6 côtés pour un hexagone).<br>2. <b>Boucle conditionnelle</b> (<code>répéter jusqu’à ce que &lt;condition&gt;</code>) : on répète tant que l’objectif n’est pas atteint (ex. arroser jusqu’à humidité ≥ 60 %).<br>3. <b>Boucle infinie</b> (<code>répéter indéfiniment</code>) : indispensable pour un automatisme qui surveille en permanence ses capteurs (portail, alarme, serre).</p>\n<div class=\"warn\"><b>Piège des boucles imbriquées :</b> si une boucle <code>répéter 4 fois</code> contient une boucle <code>répéter 3 fois</code>, l’instruction intérieure s’exécute <b>4 × 3 = 12 fois</b> (on multiplie, on n’additionne jamais !).</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Appliquons tout cela au grand classique du brevet et des contrôles de 4e : faire tracer des polygones réguliers à un lutin Scratch !</p>"
         },
         {
-          "heading": "5. Tracés géométriques en Scratch (polygones réguliers) et débogage",
-          "html": "<p>Après l’initialisation du tracé (<code>effacer tout</code>, <code>aller à x:0 y:0</code>, <code>stylo en position d’écriture</code>), fermer un <b>polygone régulier à <code>N</code> côtés</b> de longueur <code>L</code> pas impose au lutin d’effectuer un tour complet de <b><code>360°</code></b> pour retrouver son orientation initiale. À chaque sommet, il tourne donc de l’<b>angle extérieur de déviation <code>α = 360° ÷ N</code></b> (et parcourt un périmètre <code>P = N × L</code>): <b>carré</b> (<code>N = 4</code> → <code>90°</code>), <b>triangle équilatéral</b> (<code>N = 3</code> → <code>360° ÷ 3 = 120°</code>, et non l’angle intérieur <code>60°</code>!), <b>pentagone</b> (<code>N = 5</code> → <code>72°</code>), <b>hexagone régulier</b> (<code>N = 6</code> → <code>360° ÷ 6 = 60°</code>).</p><p>Un <b>bug</b> est une erreur de conception ou d’écriture (oubli d’initialiser une variable avant la boucle, confusion entre <code>&lt;</code> et <code>≤</code> sur la valeur limite, oubli de la branche <code>Sinon</code>). Le <b>débogage</b> consiste à tester les cas limites avec une table de trace pour corriger le script.</p>",
+          "heading": "5. Tracés géométriques en Scratch : pourquoi on tourne toujours de 360° ÷ N",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Piège n°1 de tous les élèves en Scratch : pour tracer un triangle équilatéral (angles intérieurs de 60°), si tu écris « tourner de 60° », le lutin trace… un hexagone ! Pourquoi ?</p>\n<p>Parce que le lutin tourne par rapport à la direction dans laquelle il <b>continuait tout droit</b> : il pivote de l’<b>angle extérieur</b> ! Pour refermer un polygone régulier à <b>N côtés</b> et revenir dans sa direction de départ, le lutin doit accomplir un tour complet de <b>360°</b> en N virages égaux.</p>\n<div class=\"formula\"><b>Angle de rotation Scratch = 360° ÷ N</b><br>Triangle équilatéral (N=3) → <b>120°</b> &nbsp;|&nbsp; Carré (N=4) → <b>90°</b> &nbsp;|&nbsp; Pentagone (N=5) → <b>72°</b> &nbsp;|&nbsp; Hexagone (N=6) → <b>60°</b></div>\n<p>N’oublie jamais les 3 blocs d’initialisation avant le tracé : <code>effacer tout</code>, <code>aller à x:0 y:0</code> + <code>s’orienter à 90</code>, et <code>stylo en position d’écriture</code>.</p>",
           "fig": {
             "$fig": "CHAIN",
             "args": [
@@ -1976,6 +1981,11 @@
           "lessonIndex": 5,
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
           "html": "<b>Exemple résolu — Rédaction attendue au DST (Serre connectée et frise Scratch):</b><br><i>Partie A:</i> La serre part avec <code>arrosages = 0</code> et exécute pour <code>T = 28 °C</code>, <code>Pluie = 1</code>: <code>Si (T &gt; 25 ET NON Pluie) Alors [ Ouvrir; ajouter 1 à arrosages ] Sinon [ Fermer ]</code>.<br><b>Résolution A:</b> Ici <code>T &gt; 25</code> est Vrai (<code>28 &gt; 25</code>), mais comme <code>Pluie = 1</code>, <code>NON Pluie</code> est Faux. Avec l’opérateur <b><code>ET</code></b>, Vrai ET Faux donne <b>Faux</b>: le programme exécute la branche <b><code>Sinon</code></b> (fermer la lucarne) et <code>arrosages</code> reste égal à <code>0</code>.<br><i>Partie B:</i> On exécute <code>répéter 4 fois: [ répéter 6 fois: [ avancer de 30 pas; tourner de 60 degrés ]; avancer de 50 pas ]</code>.<br><b>Résolution B:</b> La boucle interne répète 6 fois une rotation de <code>60°</code> (<code>6 × 60° = 360°</code>): elle trace un <b>hexagone régulier</b> de périmètre <code>6 × 30 = 180 pas</code>. Les deux boucles imbriquées tracent au total <code>4 × 6 = 24</code> côtés d’hexagone pour former une frise de 4 motifs."
+        },
+        {
+          "id": "t_prog:we_trace_pentagone",
+          "heading": "Table de trace et tracé d’un pentagone régulier en Scratch",
+          "html": "<b>1. Table de trace :</b> <code>n ← 2</code> ; répéter 3 fois [<code>n ← n × 2 + 1</code>] → tour 1 : 5 ; tour 2 : 11 ; tour 3 : <b>23</b>.<br><b>2. Pentagone régulier (N = 5) :</b> répéter 5 fois [avancer de 80 ; tourner de <b>360° ÷ 5 = 72°</b>]."
         }
       ],
       "pitfalls": [
@@ -2002,56 +2012,40 @@
       "formulas": [],
       "flashcards": [
         [
-          "Quelle est la différence entre un algorithme et un programme, et qu’est-ce qui déclenche un programme?",
-          "L’<b>algorithme</b> est la suite logique d’instructions indépendante du langage; le <b>programme</b> en est le codage (Scratch, Python) et nécessite toujours un <b>événement déclencheur</b> (drapeau vert, touche, mise sous tension)."
+          "Quelle forme géométrique représente un test (Oui/Non) dans un algorigramme ?",
+          "Un losange (les actions sont dans des rectangles et Début/Fin dans des ovales)."
         ],
         [
-          "Quelle est la différence entre « mettre [score] à 5 » et « ajouter 5 à [score] » si score vaut déjà 12?",
-          "<code>mettre [score] à 5</code> écrase 12 et donne <b>5</b>; <code>ajouter 5 à [score]</code> additionne 5 à 12 et donne <b>17</b>."
+          "Quelle différence entre « mettre score à 10 » et « ajouter 10 à score » ?",
+          "« Mettre à 10 » écrase l’ancienne valeur par 10 ; « ajouter 10 » additionne 10 à la valeur actuelle."
         ],
         [
-          "On exécute: « mettre x à 2; répéter 3 fois: [ x prend la valeur x × 2 ] ». Quelle est la valeur finale de x?",
-          "<b>16</b> (trace tour par tour: départ <code>2</code> → tour 1: <code>4</code> → tour 2: <code>8</code> → tour 3: <code>16</code>)."
+          "Départ x = 3. On exécute « x ← x + 2 » puis « x ← x × 4 ». Valeur finale ?",
+          "3 + 2 = 5, puis 5 × 4 = 20. (L’ordre des instructions change tout !)"
         ],
         [
-          "On exécute: « mettre x à 10; répéter 4 fois: [ enlever 2 à x ] ». Quelle est la valeur finale de x?",
-          "<b>2</b> (car <code>10 − 4 × 2 = 10 − 8 = 2</code>)."
+          "Quand l’expression (T > 25 ET NON Pluie) est-elle vraie ?",
+          "Uniquement quand T > 25 est VRAI et Pluie est FAUX simultanément."
         ],
         [
-          "Combien de fois le lutin avance-t-il dans « répéter 4 fois: [ répéter 3 fois: avancer de 10 pas ] », et quelle distance totale parcourt-il?",
-          "Il avance <b>12 fois</b> (boucles imbriquées: <code>4 × 3 = 12</code>) et parcourt <code>12 × 10 =</code> <b>120 pas</b>."
+          "Combien de fois s’exécute une action placée dans « répéter 5 fois [ répéter 3 fois [ action ] ] » ?",
+          "5 × 3 = 15 fois (on multiplie les compteurs des boucles imbriquées)."
         ],
         [
-          "Une boucle « répéter indéfiniment » peut-elle s’arrêter toute seule? Pourquoi l’utilise-t-on dans un système automatisé?",
-          "<b>Non</b>, elle ne s’arrête que par une action extérieure (bouton Stop, coupure secteur). Elle permet de <b>surveiller les capteurs en continu</b> tant que l’appareil fonctionne."
+          "De quel angle doit tourner le lutin Scratch pour tracer un triangle équilatéral ? Pourquoi ?",
+          "De 360° ÷ 3 = 120° (et NON 60° !) car le lutin pivote de l’angle extérieur pour effectuer un tour complet de 360°."
         ],
         [
-          "Quelle formule donne l’angle de rotation du lutin Scratch à chaque sommet pour fermer un polygone régulier à N côtés?",
-          "On divise un tour complet de 360° par le nombre de côtés: <b><code>α = 360° ÷ N</code></b> (angle extérieur de déviation)."
+          "Quelle boucle choisir pour surveiller en continu le capteur de vent d’un store motorisé ?",
+          "Une boucle infinie (« répéter indéfiniment »), car le système doit rester vigilant en permanence."
         ],
         [
-          "De combien de degrés le lutin Scratch doit-il tourner à chaque sommet pour tracer un triangle équilatéral fermé, puis un hexagone régulier?",
-          "<b>120°</b> pour le triangle équilatéral (<code>360° ÷ 3 = 120°</code>, et surtout pas 60°!) et <b>60°</b> pour l’hexagone régulier (<code>360° ÷ 6 = 60°</code>)."
+          "Pourquoi faut-il initialiser une variable (ex. score ← 0) au début du programme ?",
+          "Pour effacer la valeur restée en mémoire de la partie précédente et éviter de démarrer avec un score faux."
         ],
         [
-          "Quelle est la condition exacte pour que l’expression « (Température &gt; 25 °C) ET (NON Pluie) » soit vraie?",
-          "Il faut que <code>Température &gt; 25 °C</code> soit vraie <b>et</b> que <code>Pluie</code> soit fausse simultanément (temps chaud et sec)."
-        ],
-        [
-          "Dans la jauge « Si niveau &lt; 20 % Alors Rouge Sinon si niveau ≤ 50 % Alors Orange Sinon Vert », quelle couleur s’affiche pour niveau = 20 %?",
-          "<b>Orange</b>: car <code>20 &lt; 20</code> est faux, on passe au <code>Sinon si</code> où <code>20 ≤ 50</code> est vrai."
-        ],
-        [
-          "Quelle est la différence entre une boucle « répéter 10 fois » et une boucle « répéter jusqu’à ce que distance &lt; 15 cm »?",
-          "<code>répéter 10 fois</code> est une <b>boucle bornée</b> (10 tours connus d’avance); <code>répéter jusqu’à</code> est une <b>boucle conditionnelle</b> dont l’arrêt dépend de la mesure du capteur."
-        ],
-        [
-          "Un programme demande x, calcule (x + 4) × 3 − 2 et affiche 25. Quel nombre x avait été saisi au départ?",
-          "On remonte les opérations à l’envers: <code>(25 + 2) ÷ 3 − 4 = 27 ÷ 3 − 4 = 9 − 4 =</code> <b>5</b>."
-        ],
-        [
-          "Qu’appelle-t-on un « bug » en informatique et quel outil papier permet de le localiser dans une boucle?",
-          "Un <b>bug</b> est une erreur dans le programme; on le localise en dressant une <b>table de trace</b> qui suit les valeurs des variables et des tests tour par tour."
+          "Quel est l’angle de rotation Scratch pour tracer un octogone régulier (8 côtés) ?",
+          "360° ÷ 8 = 45°."
         ]
       ],
       "glossary": [
@@ -3177,7 +3171,12 @@
         "gldef"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Une machine est ultra-rapide mais ne devine JAMAIS rien d’implicite : pour automatiser une serre ou faire dessiner un polygone à un robot, chaque étape doit être décrite avec une logique implacable.",
+        "question": "Comment concevoir un algorithme fiable avec variables, conditions (ET/OU/NON) et boucles — et éviter les bugs classiques en Scratch ?",
+        "goal": "Lire un algorigramme, tenir une table de trace, maîtriser les 3 familles de boucles et la règle des 360° ÷ N en Scratch."
+      }
     },
     {
       "id": "t_res",
@@ -3196,8 +3195,8 @@
       },
       "lesson": [
         {
-          "heading": "1. Architecture matérielle d’un réseau local (LAN) et connexion à Internet (WAN)",
-          "html": "<p>Dans la salle de Technologie du collège, quinze ordinateurs, une imprimante partagée, des tablettes et un serveur pédagogique échangent des fichiers et accèdent à l’ENT grâce à un <b>réseau informatique</b>. On distingue le <b>réseau local (LAN)</b> limité à une salle ou un bâtiment et le <b>réseau étendu mondial Internet (WAN)</b>:</p><table class=\"t\"><thead><tr><th>Équipement réseau</th><th>Échelle et support usuel</th><th>Rôle technique exact</th></tr></thead><tbody><tr><td><b>Switch (commutateur)</b></td><td>Réseau local (LAN) — câbles cuivre RJ45</td><td><b>Relie entre eux les appareils d’un même réseau local</b> et dirige les trames vers le bon poste.</td></tr><tr><td><b>Borne Wi-Fi</b></td><td>Réseau local sans fil — ondes radio</td><td>Connecte les terminaux mobiles (tablettes, portables) au switch du LAN.</td></tr><tr><td><b>Routeur (ou box)</b></td><td>Frontière LAN ↔ Internet — fibre optique</td><td><b>Relie le réseau local à d’autres réseaux comme Internet</b> et achemine les paquets IP.</td></tr><tr><td><b>Serveur</b></td><td>Local ou en <b>data center</b> (24 h/24)</td><td>Fournit des ressources partagées aux clients (pages Web, fichiers, annuaire DNS).</td></tr></tbody></table>",
+          "heading": "1. Du poste de la salle de Techno à Internet : comment un fichier trouve-t-il son chemin ?",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Imagine que tu imprimes ton exposé depuis un ordinateur de la salle de Technologie, puis que tu l’envoies sur l’ENT. Comment un même câble sait-il si ton document doit aller vers l’imprimante d’à côté ou vers un serveur à 500 km ?</p>\n<p>Pour que plusieurs appareils (ordinateurs, tablettes, imprimante partagée, serveur du collège) échangent des fichiers sans collision, on les relie dans un <b>réseau local (LAN</b>, <i>Local Area Network</i>). Au cœur de la salle, un <b>commutateur (switch)</b> joue le rôle de trieur intelligent : il relie tous les postes en étoile et n’envoie chaque message qu’au bon destinataire.</p>\n<p>Dès qu’un message doit sortir du collège pour rejoindre un site extérieur, le switch le passe au <b>routeur</b> (ou à la box à la maison). Le routeur joue le rôle de « douanier-aiguilleur » entre le réseau local (<b>LAN</b>) et le réseau mondial (<b>WAN</b>, <i>Wide Area Network</i>) : il lit l’adresse de destination et choisit la meilleure route à travers Internet.</p>\n<div class=\"law\"><b>À retenir (architecture) :</b> <b>Switch</b> = relie les machines <i>dans</i> un même réseau local (LAN) ; <b>Routeur</b> = relie deux réseaux différents (LAN ↔ Internet/WAN) ; <b>Borne Wi-Fi</b> = relie les appareils mobiles sans fil au LAN.</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Maintenant qu’on voit le trajet physique du câble au routeur, il reste un mystère : que circule-t-il vraiment dans ce fil de cuivre ou cette fibre optique ?</p>",
           "fig": {
             "$fig": "FLOW",
             "args": [
@@ -3285,15 +3284,15 @@
           }
         },
         {
-          "heading": "2. Codage binaire (bits et octets), adressage IPv4 et calcul de débit",
-          "html": "<p>Sur un réseau, toute donnée circule sous forme de <b>bits</b> (<code>0</code> ou <code>1</code>). Un <b>octet</b> regroupe <b><code>8 bits</code></b> et code <code>2<sup>8</sup> = 256</code> valeurs entières (de <code>0</code> à <code>255</code>) selon les poids de gauche à droite <b><code>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code></b>: par exemple <code>00101101</code><sub>2</sub> vaut <code>32 + 8 + 4 + 1 = 45</code>.</p><div class=\"law\"><b>Règles de l’adresse IPv4 et durée de téléchargement:</b><br>• <b>Adresse IPv4:</b> identifiant <b>unique sur un même réseau</b> composé de <b>4 octets décimaux compris entre <code>0</code> et <code>255</code></b> séparés par des points (ex. <code>192.168.1.12</code>; <code>192.168.1.278</code> est invalide car <code>278 &gt; 255</code>). Deux machines d’un même LAN ne peuvent jamais porter la même adresse IP.<br>• <b>Stockage et transfert:</b> <code>1 Go = 1 000 Mo</code> et <code>1 octet = 8 bits</code>, d’où <code>Durée (s) = (Taille en Mo × 8) ÷ Débit (Mbit/s)</code>.</div>",
+          "heading": "2. Bits et octets : comment un fil qui ne connaît que « allumé / éteint » code tout",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un fil électrique ou une fibre optique ne sait faire que deux choses : laisser passer un signal (<b>1</b>, allumé) ou ne rien laisser passer (<b>0</b>, éteint). Impossible d’y glisser directement la lettre « A » ou une couleur ! Comment fabriquer tous les nombres, textes et photos avec seulement deux états ?</p>\n<p><b>Étape A — L’analogie des interrupteurs (du bit à l’octet) :</b><br>• Avec <b>1 interrupteur</b> (= <b>1 bit</b>, pour <i>binary digit</i>), tu peux coder <b>2 états</b> : <code>0</code> ou <code>1</code>.<br>• Avec <b>2 interrupteurs</b> (2 bits), tu doubles les possibilités : <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code> → <b>4 états</b> (2²).<br>• Avec <b>3 bits</b> : <b>8 états</b> (2³). Chaque bit ajouté <b>double</b> le nombre de combinaisons !<br>• Les informaticiens ont donc regroupé les bits par paquets de 8 : c’est un <b>octet</b> (= <b>8 bits</b>, noté <i>o</i> ou <i>B</i> en anglais pour <i>Byte</i>). Un octet permet de coder <b>2⁸ = 256 valeurs différentes</b>, numérotées de <b>0 à 255</b>.</p>\n<p><b>Étape B — Lire et écrire un octet grâce au tableau des poids :</b><br>Comme en base 10 où chaque colonne vaut 10 fois plus (unités, dizaines, centaines), en <b>binaire (base 2)</b> chaque colonne vaut <b>2 fois plus</b> en allant vers la gauche : <b>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</b>.<br><i>Exemple concret :</i> que vaut l’octet <code>00101010</code> ? On additionne simplement les colonnes où l’interrupteur vaut <code>1</code> : <b>32 + 8 + 2 = 42</b> !<br><i>À l’envers :</i> pour coder <b>192</b>, on allume 128 (reste 64) puis 64 (reste 0) → <code>11000000</code>.</p>\n<p><b>Étape C — À quoi servent les octets sur le réseau ? (IPv4 & Débit) :</b><br>• Une <b>adresse IPv4</b> (ex. <code>192.168.1.10</code>) identifie chaque machine par <b>4 octets</b> séparés par des points : chaque nombre est donc obligatoirement compris entre <b>0 et 255</b> (<code>192.168.1.300</code> est impossible !). Les 3 premiers nombres (<code>192.168.1</code>) désignent le « quartier » (le réseau local) et le dernier (<code>10</code>) la « maison » (l’hôte).<br>• <b>Le piège du débit :</b> les tailles de fichiers se mesurent en <b>octets</b> (Ko, Mo, Go), mais les débits Internet en <b>bits par seconde</b> (Mbit/s). Puisque <b>1 octet = 8 bits</b>, une connexion de <b>80 Mbit/s</b> télécharge au maximum à <b>80 ÷ 8 = 10 Mo/s</b> !</p>\n<div class=\"formula\"><b>1 octet = 8 bits</b> (2⁸ = 256 valeurs : 0 à 255) &nbsp;|&nbsp; <b>Débit en Mo/s = Débit en Mbit/s ÷ 8</b> &nbsp;|&nbsp; <b>t = Taille (Mbits) ÷ Débit (Mbit/s)</b></div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Une fois les données découpées en paquets de bits et adressées par IPv4, comment ton navigateur retrouve-t-il un site comme « wikipedia.org » sans que tu connaisses son numéro IP ?</p>",
           "widget": {
             "id": "labo_binaire"
           }
         },
         {
-          "heading": "3. Internet vs Web, modèle client-serveur et protocoles DNS / HTTPS",
-          "html": "<p><b>Internet et le Web ne sont pas synonymes:</b> <b>Internet</b> désigne l’infrastructure physique mondiale de réseaux interconnectés (câbles sous-marins en fibre optique, routeurs, protocole TCP/IP), tandis que le <b>Web</b> n’est qu’<b>un service applicatif parmi d’autres</b> circulant sur Internet (pages hypertextes), à côté du courrier électronique, des jeux en ligne ou du streaming.</p><p>Le Web repose sur le modèle <b>client-serveur</b>: votre <b>navigateur Web joue le rôle de client</b> qui interroge un serveur distant. Lorsqu’on saisit <code>https://ent-college.fr</code>, le <b>DNS</b> (annuaire d’Internet) <b>traduit ce nom de domaine en adresse IP</b> numérique pour permettre le routage, puis le <b>« S » de HTTPS</b> établit une <b>connexion chiffrée</b> garantissant la confidentialité des mots de passe transmis.</p>",
+          "heading": "3. Internet vs le Web : autoroute, annuaire DNS et enveloppe sécurisée HTTPS",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> On dit souvent « aller sur Internet » quand on ouvre un navigateur, mais Internet et le Web ne sont pas la même chose ! Imagine un réseau d’autoroutes (Internet) sur lequel circulent plusieurs services différents : le Web, les e-mails, les appels vidéo et les jeux en ligne.</p>\n<p><b>Internet</b> est l’infrastructure physique mondiale (câbles sous-marins en fibre optique, routeurs, protocole <b>TCP/IP</b> qui découpe chaque fichier en petits <b>paquets</b> numérotés). Le <b>Web</b> (<i>World Wide Web</i>) est seulement <b>un service</b> qui circule sur Internet pour consulter des pages reliées par des liens hypertextes.</p>\n<p><b>Comment s’affiche une page en 3 étapes (modèle client-serveur) :</b><br>1. Tu tapes une adresse lisible (URL) dans ton navigateur (le <b>client</b>).<br>2. Le serveur <b>DNS</b> (l’annuaire d’Internet) traduit ce nom de domaine (ex. <code>eduscol.education.fr</code>) en <b>adresse IP</b> numérique.<br>3. Ton client envoie une requête au <b>serveur</b> hébergeant la page, qui renvoie les fichiers HTML/CSS/images. Avec <b>HTTPS</b> (le cadenas), les échanges sont <b>chiffrés</b> : personne sur le chemin (Wi-Fi public) ne peut lire tes mots de passe.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Tes paquets voyagent chiffrés jusqu’au serveur… mais la sécurité dépend aussi de la façon dont tu protèges ton propre compte.</p>",
           "fig": {
             "$fig": "CHAIN",
             "args": [
@@ -3311,12 +3310,12 @@
           }
         },
         {
-          "heading": "4. Cybersécurité, protection des comptes et identité numérique",
-          "html": "<p>Protéger un compte en ligne exige un <b>mot de passe robuste</b> (au moins 12 caractères variés: majuscules, minuscules, chiffres et symboles comme <code>T7#pLm!29qZ</code>, unique par site) complété par la <b>double authentification (2FA)</b>. Il faut se méfier de l’<b>hameçonnage (<i>phishing</i>)</b>, faux courriel ou SMS usurpant l’identité d’une banque ou de l’ENT avec un lien piégé destiné à dérober des identifiants.</p><p>Par ailleurs, une photo ou un commentaire publié sur un réseau social laisse une <b>trace numérique persistante</b> même après suppression (captures d’écran, copies sur serveurs, partages): la loi impose le respect du <b>droit à l’image</b> (accord préalable des personnes photographiées) et la protection des données personnelles (<b>RGPD</b>).</p>"
+          "heading": "4. Cybersécurité : protéger ses comptes et son identité numérique",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Même avec une porte blindée (HTTPS), si quelqu’un devine ta clé (« azerty123 ») ou te fait ouvrir la porte par ruse (faux e-mail de banque ou de livraison), il entre instantanément.</p>\n<p>Un <b>mot de passe robuste</b> comporte au moins <b>12 caractères</b> mêlant majuscules, minuscules, chiffres et symboles, et doit être <b>unique par site</b> (si un site est piraté, tes autres comptes restent protégés). La <b>double authentification (2FA)</b> ajoute une seconde preuve (code temporaire sur téléphone) indispensable.</p>\n<p>Méfie-toi de l’<b>hameçonnage (phishing)</b> : un message urgent qui te pousse à cliquer sur un lien piégé. Réflexe systématique : vérifier le <b>nom de domaine exact</b> dans la barre d’adresse et ne jamais transmettre de code personnel. Enfin, tout ce que tu publies (photos, commentaires, géolocalisation) forme ton <b>identité numérique</b>, durable et encadrée par le <b>RGPD</b>.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Dernier mythe à démonter avant le contrôle : quand tu sauvegardes tes photos « dans le cloud », où sont-elles stockées physiquement ?</p>"
         },
         {
-          "heading": "5. Matérialité du « cloud », data centers et sobriété numérique",
-          "html": "<p>Les fichiers enregistrés <i>« dans le cloud »</i> ne flottent pas dans un nuage immatériel: ils sont physiquement stockés sur des milliers de disques au sein de <b>data centers</b> (centres de données industriels) alimentés et climatisés 24 h/24.</p><p>Le visionnage massif de <b>vidéos en streaming</b> consomme énormément d’électricité, principalement <b>dans les data centers et les équipements réseaux</b> (routeurs, antennes 4G/5G). La <b>sobriété numérique</b> consiste à conserver ses appareils le plus longtemps possible, privilégier le Wi-Fi/fibre à la 4G, adapter la définition vidéo à la taille de l’écran et nettoyer régulièrement ses stockages distants.</p>"
+          "heading": "5. Le « cloud » est bien réel : data centers et sobriété numérique",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Le mot « cloud » (nuage) donne l’impression que le numérique est immatériel et gratuit pour la planète. En réalité, chaque vidéo en streaming fait chauffer des bâtiments entiers remplis de serveurs !</p>\n<p>Tes fichiers « dans le cloud » sont stockés physiquement sur des milliers de disques durs réunis dans des <b>data centers</b> (centres de données) qui fonctionnent 24 h/24 et consomment beaucoup d’électricité pour le calcul et la climatisation.</p>\n<p>Adopter la <b>sobriété numérique</b>, c’est agir concrètement : conserver ses appareils plus longtemps (la fabrication représente l’essentiel de l’empreinte carbone d’un smartphone), privilégier le <b>Wi-Fi</b> à la 4G/5G, adapter la qualité vidéo à la taille de l’écran, et trier régulièrement ses pièces jointes et sauvegardes inutiles.</p>"
         },
         {
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
@@ -3340,6 +3339,11 @@
           "lessonIndex": 5,
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
           "html": "<b>Exemple résolu — Rédaction attendue au DST (Réseau de la salle de Technologie):</b><br><i>Données:</i> Le poste P1 a l’IP <code>192.168.1.10</code> et le routeur <code>192.168.1.254</code>. On connecte une imprimante réseau et P1 télécharge sur <code>https://sciences-college.fr</code> une vidéo de TP de <code>25 Mo</code> à un débit stable de <code>20 Mbit/s</code>.<br><b>1. Choix de l’IP et conversion binaire:</b> On rejette <code>192.168.1.10</code> (déjà prise: conflit d’IP) et <code>192.168.1.280</code> (invalide car <code>280 &gt; 255</code>). On choisit <code>192.168.1.45</code>; en binaire sur 8 bits, <code>45 = 32 + 8 + 4 + 1 = 00101101</code><sub>2</sub>.<br><b>2. Protocoles mobilisés:</b> Le navigateur (<b>client</b>) passe par le <b>switch</b> puis le <b>routeur</b>, interroge le serveur <b>DNS</b> qui traduit <code>sciences-college.fr</code> en IP, et reçoit la ressource via un tunnel chiffré <b>HTTPS</b>.<br><b>3. Durée de téléchargement:</b> Taille en mégabits = <code>25 × 8 = 200 Mbit</code>; durée <code>t = 200 ÷ 20 = 10 s</code>."
+        },
+        {
+          "id": "t_res:we_binaire_debit",
+          "heading": "Convertir un octet en décimal et calculer un temps de téléchargement",
+          "html": "<b>1. Binaire → Décimal :</b> pour <code>01001101</code>, on additionne les poids actifs : 64 + 8 + 4 + 1 = <b>77</b>.<br><b>2. Débit :</b> un fichier de <b>60 Mo</b> sur une ligne à <b>160 Mbit/s</b> : débit utile = 160 ÷ 8 = <b>20 Mo/s</b> → temps = 60 ÷ 20 = <b>3 secondes</b>."
         }
       ],
       "pitfalls": [
@@ -3366,56 +3370,44 @@
       "formulas": [],
       "flashcards": [
         [
-          "Quelle est la différence fondamentale de rôle entre un switch (commutateur) et un routeur (box)?",
-          "Le <b>switch</b> relie entre eux les équipements d’un <b>même réseau local (LAN)</b>; le <b>routeur</b> relie <b>plusieurs réseaux différents</b> (notamment le LAN à Internet)."
+          "Quelle différence essentielle sépare un switch d’un routeur ?",
+          "Le switch relie les appareils À L’INTÉRIEUR d’un même réseau local (LAN) ; le routeur interconnecte deux réseaux différents (ex. LAN du collège ↔ Internet/WAN)."
         ],
         [
-          "Internet et le Web désignent-ils la même chose? Justifiez.",
-          "<b>Non:</b> <b>Internet</b> est l’infrastructure mondiale de réseaux interconnectés, tandis que le <b>Web</b> n’est qu’un service particulier d’Internet (pages hypertextes), à côté du mail ou du streaming."
+          "Qu’est-ce qu’un bit ? Qu’est-ce qu’un octet et combien de valeurs différentes code-t-il ?",
+          "Un bit vaut 0 ou 1 (2 états). Un octet regroupe 8 bits et code 2⁸ = 256 valeurs entières (de 0 à 255)."
         ],
         [
-          "Dans le modèle client-serveur, quel rôle joue le navigateur Web installé sur votre ordinateur ou smartphone?",
-          "Il joue le rôle de <b>client</b>: il envoie une requête au serveur Web distant pour demander et afficher la page."
+          "Convertir l’octet binaire 00101010 en décimal grâce aux poids 128·64·32·16·8·4·2·1.",
+          "32 + 8 + 2 = 42."
         ],
         [
-          "À quoi sert exactement le service DNS lorsqu’on saisit une adresse comme « sciences-college.fr »?",
-          "C’est l’annuaire d’Internet: il <b>traduit le nom de domaine</b> lisible en l’<b>adresse IP</b> numérique du serveur."
+          "Pourquoi l’adresse IPv4 192.168.1.300 est-elle impossible ?",
+          "Une adresse IPv4 est formée de 4 octets : chaque nombre doit être compris entre 0 et 255. Or 300 > 255."
         ],
         [
-          "Deux ordinateurs connectés à un même réseau local peuvent-ils posséder la même adresse IP? Quelle est la structure d’une adresse IPv4 valide?",
-          "<b>Non</b>, chaque adresse IP doit être <b>unique</b> sur un même réseau. Une IPv4 valide comporte <b>4 octets compris entre 0 et 255</b> séparés par des points (ex. <code>192.168.1.12</code>)."
+          "Ta connexion affiche 80 Mbit/s. Combien de Mo télécharges-tu chaque seconde ? Combien de temps pour un fichier de 50 Mo ?",
+          "1 octet = 8 bits → 80 ÷ 8 = 10 Mo/s. Pour 50 Mo : 50 ÷ 10 = 5 secondes."
         ],
         [
-          "Combien de bits contient 1 octet, et quelle est la valeur décimale de l’octet binaire 00101101?",
-          "<code>1 octet = 8 bits</code>. En utilisant les poids <code>128, 64, 32, 16, 8, 4, 2, 1</code>: <code>00101101</code><sub>2</sub> = <code>32 + 8 + 4 + 1 =</code> <b>45</b>."
+          "Quelle est la différence entre Internet et le Web ?",
+          "Internet est l’infrastructure mondiale de réseaux (câbles, routeurs, TCP/IP). Le Web est un service particulier qui circule sur Internet (pages consultées via navigateur)."
         ],
         [
-          "Convertissez l’entier décimal 75 en écriture binaire sur un octet (8 bits).",
-          "<code>75 = 64 + 8 + 2 + 1</code>, soit <b><code>01001011</code></b> sur 8 bits."
+          "Quel est le rôle d’un serveur DNS ? Et celui du « S » dans HTTPS ?",
+          "Le DNS traduit un nom de domaine lisible (ex. wikipedia.org) en adresse IP. Le « S » de HTTPS garantit le chiffrement des données échangées."
         ],
         [
-          "Combien de temps faut-il pour télécharger un fichier de 25 Mo sur une connexion de débit constant 20 Mbit/s?",
-          "Taille en mégabits: <code>25 × 8 = 200 Mbit</code>. Durée: <code>200 ÷ 20 =</code> <b>10 secondes</b>."
+          "Où sont réellement stockés les fichiers enregistrés « dans le cloud » ?",
+          "Sur des disques durs physiques installés dans des data centers (centres de données) alimentés et refroidis en permanence."
         ],
         [
-          "Que garantit le « S » du protocole HTTPS (cadenas), et que ne garantit-il PAS?",
-          "Il garantit que les échanges entre le navigateur et le serveur sont <b>chiffrés</b> (confidentialité), mais il <b>ne garantit pas</b> que l’auteur du site est honnête (un site de phishing peut être en HTTPS)."
+          "Comment convertir le nombre décimal 192 en octet binaire ?",
+          "192 = 128 + 64, donc on allume les deux premiers poids : 11000000."
         ],
         [
-          "Quelles sont les deux mesures complémentaires qui protègent le mieux un compte numérique contre le piratage?",
-          "Un <b>mot de passe long (≥ 12 caractères), varié et unique</b> par site, associé à la <b>double authentification (2FA)</b>."
-        ],
-        [
-          "En quoi consiste une attaque par hameçonnage (phishing) et quel réflexe adopter?",
-          "C’est un <b>faux message (mail, SMS)</b> usurpant l’identité d’un service officiel pour voler des identifiants. Il ne faut jamais cliquer sur le lien suspect ni communiquer son mot de passe."
-        ],
-        [
-          "Où sont réellement stockées les données placées « dans le cloud », et où le streaming vidéo consomme-t-il le plus d’énergie?",
-          "Dans des <b>data centers</b> (centres de données remplis de serveurs refroidis 24 h/24). Le streaming consomme surtout de l’énergie <b>dans les data centers et les équipements réseaux</b>."
-        ],
-        [
-          "Pourquoi dit-on qu’une photo publiée sur un réseau social laisse une trace numérique persistante même après sa suppression?",
-          "Parce qu’elle a pu être copiée, partagée, indexée par des serveurs ou enregistrée par capture d’écran dès sa mise en ligne."
+          "Pourquoi le Wi-Fi consomme-t-il moins d’énergie que la 4G/5G pour regarder une vidéo ?",
+          "Parce que le signal parcourt quelques mètres jusqu’à la box au lieu de mobiliser des antennes-relais cellulaires beaucoup plus énergivores."
         ]
       ],
       "glossary": [
@@ -4414,7 +4406,12 @@
         "gldef"
       ],
       "ngen": 4,
-      "ndst": 4
+      "ndst": 4,
+      "storyHook": {
+        "situation": "Quand tu envoies une photo depuis ton smartphone ou un devoir sur l’ENT, un simple fil électrique ou une fibre qui ne connaît que 0 et 1 transporte l’image à l’autre bout du monde en une fraction de seconde.",
+        "question": "Comment les bits et octets codent-ils l’information, comment une adresse IP et un routeur la guident-ils, et quel est l’impact réel du « cloud » ?",
+        "goal": "Convertir binaire ↔ décimal (octet = 8 bits), lire une IPv4, calculer un débit (Mo/s = Mbit/s ÷ 8) et distinguer Internet vs Web."
+      }
     }
   ]
 }

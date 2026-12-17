@@ -357,6 +357,12 @@ export const ExplorerView: React.FC = () => {
       next.delete(idx);
       return next;
     });
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById(`explorer-step-${idx}`);
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   };
 
   const toggleAllLessonBlocks = () => {
@@ -860,6 +866,27 @@ export const ExplorerView: React.FC = () => {
             {/* VIEW 1 (DEFAULT): COMPRENDRE LE COURS — Progressif, exploratoire, visuel */}
             {activeTab === 'cours' && (
               <div className="space-y-5">
+                {/* Chapter storytelling anchor ("Pourquoi ce chapitre ?") */}
+                {selectedChapter.storyHook && (
+                  <section
+                    data-testid="explorer-story-hook"
+                    className="cap-story-hook space-y-2"
+                  >
+                    <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--accent)]">
+                      🎯 Pourquoi ce chapitre ? — Le fil rouge
+                    </div>
+                    <p className="text-sm text-[var(--ink)] leading-relaxed m-0">
+                      {selectedChapter.storyHook.situation}
+                    </p>
+                    <div className="rounded-xl bg-[var(--surface)]/85 border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-bold text-[var(--ink)]">
+                      💡 Question clé : {selectedChapter.storyHook.question}
+                    </div>
+                    <p className="text-xs text-[var(--ink-soft)] m-0">
+                      <strong>Objectif 4e :</strong> {selectedChapter.storyHook.goal}
+                    </p>
+                  </section>
+                )}
+
                 {/* Chapter visual summary SVG */}
                 {selectedChapter.synth?.fig && (
                   <div className="space-y-1.5">
@@ -916,11 +943,11 @@ export const ExplorerView: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Quick numbered step navigation pills */}
+                  {/* Sticky numbered step navigation pills */}
                   {stepCount > 1 && (
                     <div
                       data-testid="explorer-step-nav"
-                      className="flex items-center gap-1.5 flex-wrap"
+                      className="no-print sticky top-14 z-20 flex items-center gap-1.5 flex-wrap rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-xs px-2.5 py-2 shadow-xs"
                     >
                       {progressiveCourse.steps.map((step) => {
                         const isOpen = !collapsedLessonIndices.has(step.stepIndex);
@@ -971,8 +998,9 @@ export const ExplorerView: React.FC = () => {
                         return (
                           <div
                             key={`${selectedChapter.id}-lesson-${idx}`}
+                            id={`explorer-step-${idx}`}
                             data-testid="explorer-lesson-block"
-                            className={`cap-accordion ${isOpen ? 'is-open' : ''}`}
+                            className={`cap-accordion scroll-mt-28 ${isOpen ? 'is-open' : ''}`}
                           >
                             <button
                               type="button"
