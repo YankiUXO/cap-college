@@ -177,6 +177,27 @@ export const SettingsView: React.FC = () => {
 
           <label className="block text-sm">
             <span className="block text-xs font-bold text-[var(--muted)] mb-1">
+              Durée cible de séance quotidienne
+            </span>
+            <select
+              data-testid="settings-duration-select"
+              value={db.settings.sessionDurationMinutes ?? 25}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                if (v === 15 || v === 25 || v === 35) {
+                  updateSettings({ sessionDurationMinutes: v });
+                }
+              }}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] px-3 py-2 text-sm"
+            >
+              <option value={15}>15 min (séance courte · 3 actes)</option>
+              <option value={25}>25 min (bloc standard recommandé · 3 actes)</option>
+              <option value={35}>35 min (bloc approfondi · révision contrôle)</option>
+            </select>
+          </label>
+
+          <label className="block text-sm">
+            <span className="block text-xs font-bold text-[var(--muted)] mb-1">
               Plafond rappels FSRS / jour
             </span>
             <input

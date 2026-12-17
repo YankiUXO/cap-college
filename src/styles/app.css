@@ -1011,10 +1011,34 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   animation: capFadeIn 0.2s ease-out;
 }
 
-/* Print styles for Parent Digest */
+.cap-explorer-tabs--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cap-checkpoint-box {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  padding: 0.9rem 1rem;
+}
+
+[data-theme="dark"] .cap-checkpoint-box {
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface));
+}
+
+.cap-revision-sheet-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 1.25rem;
+}
+
+/* Print styles for Parent Digest & Fiche de révision */
 @media print {
   .no-print,
   [data-testid="mobile-bottom-nav"],
+  [data-testid="explorer-chapter-tabs"],
+  [data-testid="explorer-linked-dsts"],
   header {
     display: none !important;
   }
@@ -1022,8 +1046,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     background: #ffffff !important;
     color: #18181b !important;
   }
-  .cap-card, .cap-card-elevated {
+  .cap-card, .cap-card-elevated, .cap-revision-sheet-card {
     box-shadow: none !important;
     border-color: #d4d4d8 !important;
+    break-inside: avoid;
+  }
+  .cap-rule-card, .cap-method-card {
+    break-inside: avoid;
   }
 }

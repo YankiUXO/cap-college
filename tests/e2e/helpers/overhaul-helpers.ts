@@ -93,6 +93,7 @@ export function assertZeroForbiddenLocalLeaks(
 }
 
 export const EXPLORER_TAB_COURS = /comprendre|cours|le[çc]on/i;
+export const EXPLORER_TAB_FICHE = /fiche(?:\s+de\s+r[ée]vision)?/i;
 export const EXPLORER_TAB_METHODS = /m[ée]thodes?/i;
 export const EXPLORER_TAB_EXAMPLES = /exemples?/i;
 export const EXPLORER_TAB_GLOSSARY =
@@ -213,6 +214,18 @@ export async function openExplorerChapter(
   const chapterCard = page.locator(
     `[data-testid="explorer-chapter-card"][data-chapter-id="${chapterId}"]`,
   );
+  if (!(await chapterCard.isVisible().catch(() => false))) {
+    for (const shelfId of ['explorer-5e-shelf', 'explorer-annales-shelf']) {
+      const shelf = page.getByTestId(shelfId);
+      if (await shelf.isVisible().catch(() => false)) {
+        const toggle = shelf.locator('button[aria-expanded="false"]').first();
+        if (await toggle.isVisible().catch(() => false)) {
+          await toggle.click();
+        }
+        if (await chapterCard.isVisible().catch(() => false)) break;
+      }
+    }
+  }
   await expect(chapterCard).toBeVisible();
   await chapterCard.click();
 
@@ -237,6 +250,23 @@ export async function clickExplorerTab(
   if (await tablistBtn.isVisible().catch(() => false)) {
     await tablistBtn.click();
     return tablistBtn;
+  }
+  // 2-view Explorer mapping:
+  // Methods & Worked Examples live inside "Comprendre le cours" (explorer-tab-cours);
+  // Glossary, Timeline & Flashcards live inside "Fiche de révision" (explorer-tab-fiche).
+  if (labelRegex === EXPLORER_TAB_METHODS || labelRegex === EXPLORER_TAB_EXAMPLES) {
+    const coursTab = detail.getByTestId('explorer-tab-cours');
+    if (await coursTab.isVisible().catch(() => false)) {
+      await coursTab.click();
+      return coursTab;
+    }
+  }
+  if (labelRegex === EXPLORER_TAB_GLOSSARY || labelRegex === EXPLORER_TAB_FICHE) {
+    const ficheTab = detail.getByTestId('explorer-tab-fiche');
+    if (await ficheTab.isVisible().catch(() => false)) {
+      await ficheTab.click();
+      return ficheTab;
+    }
   }
   const btn = detail.getByRole('button', { name: labelRegex }).first();
   await expect(

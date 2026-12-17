@@ -50,6 +50,7 @@ import { SvgFigure } from '../components/SvgFigure';
 import { useDialogA11y } from '../home/ExamModal';
 import { QuestionInput } from '../session/QuestionInput';
 import { useApp } from '../state/AppContext';
+import { CalculatorBadgeBar } from '../widgets/CalculatorBadgeBar';
 
 interface WordCountStatusResult {
   status: 'empty' | 'under' | 'over' | 'ok';
@@ -1331,6 +1332,21 @@ export const ControleBlancView: React.FC = () => {
             </div>
           )
         )}
+
+        <CalculatorBadgeBar
+          question={{
+            ...q,
+            subjectId: (q.subjectId || activeSession?.dst.subjectId || 'maths') as SubjectId,
+            chapterId: q.chapterId || activeSession?.dst.chapterId || '',
+          }}
+          questionKey={`${activeSession?.attemptId ?? 0}-${idx}-${q.id ?? ''}`}
+          disabled={Boolean(result)}
+          onInsertResult={
+            q.type === 'num'
+              ? (val) => setAnswers((prev) => ({ ...prev, [idx]: val }))
+              : undefined
+          }
+        />
 
         <QuestionInput
           key={`${activeSession?.attemptId ?? 0}-${idx}-${q.id ?? ''}`}

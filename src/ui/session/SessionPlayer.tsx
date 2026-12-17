@@ -21,6 +21,7 @@ import { AiTutorDrawer } from '../ai/AiTutorDrawer';
 import { RichText } from '../components/RichText';
 import { SvgFigure } from '../components/SvgFigure';
 import { useApp } from '../state/AppContext';
+import { CalculatorBadgeBar } from '../widgets/CalculatorBadgeBar';
 import { QuestionInput } from './QuestionInput';
 
 interface FeedbackState {
@@ -93,9 +94,14 @@ export const SessionPlayer: React.FC = () => {
         (card.question && card.question.tier >= 3)),
   );
 
+  const currentChapter = useMemo(
+    () => (card ? contentIndex.getChapter(card.chapterId) ?? undefined : undefined),
+    [card, contentIndex],
+  );
+
   const questionHints = useMemo(() => {
     if (!card?.question || !preparedQuestion) return [];
-    const ch = contentIndex.getChapter(card.chapterId);
+    const ch = currentChapter;
     const method = card.methodId ? contentIndex.getMethod(card.methodId) : undefined;
     return resolveProgressiveHints(
       {
@@ -108,7 +114,7 @@ export const SessionPlayer: React.FC = () => {
         ensureTwoLevels: isDefiCard,
       },
     );
-  }, [card, preparedQuestion, contentIndex, isDefiCard]);
+  }, [card, preparedQuestion, currentChapter, contentIndex, isDefiCard]);
 
   const [answer, setAnswer] = useState<unknown>(null);
   const [fadingInputs, setFadingInputs] = useState<Record<string, string>>({});
@@ -123,6 +129,11 @@ export const SessionPlayer: React.FC = () => {
 
   // Flashcard states
   const [flashFlipped, setFlashFlipped] = useState(false);
+
+  // Guided drafting skeleton & post-error quick revision sheet states
+  const [draftingOpen, setDraftingOpen] = useState(false);
+  const [draftingChecked, setDraftingChecked] = useState<Record<number, boolean>>({});
+  const [showRevisionOverlay, setShowRevisionOverlay] = useState(false);
 
   // Optional contextual AI Tutor drawer state (inactive when AI is OFF)
   const [aiTutorOpen, setAiTutorOpen] = useState(false);
@@ -144,6 +155,9 @@ export const SessionPlayer: React.FC = () => {
     setPaperRevealed(false);
     setSelfChecks([false, false, false]);
     setFlashFlipped(false);
+    setDraftingOpen(false);
+    setDraftingChecked({});
+    setShowRevisionOverlay(false);
     setAiTutorOpen(false);
     cardStartRef.current = Date.now();
     submittedCardKeyRef.current = null;
@@ -561,6 +575,12 @@ export const SessionPlayer: React.FC = () => {
       return;
     }
 
+    if (card.phase === 'revision_sheet' && card.revisionSheet) {
+      e.preventDefault();
+      handleWorkedExampleContinue();
+      return;
+    }
+
     if (card.phase === 'fading' && card.fadingCard) {
       if (!feedback) {
         if (hasAnswerInput()) {
@@ -606,53 +626,93 @@ export const SessionPlayer: React.FC = () => {
     }
   };
 
+  const hasThreeActs = activeSession.built.cards.some((c) => typeof c.act === 'number');
+  const currentAct = card.act ?? 1;
+
   return (
     <div data-testid="session-player" className="max-w-2xl mx-auto space-y-4 cap-fade-in">
-      {/* Slim Focus Progress Bar */}
-      <div className="flex items-center justify-between gap-3">
-        <div
-          data-testid="session-progress-indicator"
-          role="progressbar"
-          aria-valuenow={currentNum}
-          aria-valuemin={1}
-          aria-valuemax={totalCards}
-          className="flex-1 space-y-1.5"
-        >
-          <div className="flex items-center justify-between text-xs font-bold text-[var(--muted)]">
-            <span>
-              Carte {currentNum} / {totalCards}
-            </span>
-            <span>
-              ~{remainingMinutes} min restante{remainingMinutes > 1 ? 's' : ''}
-            </span>
+      {/* Slim Focus Progress Bar + 3-Act Milestones */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <div
+            data-testid="session-progress-indicator"
+            role="progressbar"
+            aria-valuenow={currentNum}
+            aria-valuemin={1}
+            aria-valuemax={totalCards}
+            className="flex-1 space-y-1.5"
+          >
+            <div className="flex items-center justify-between text-xs font-bold text-[var(--muted)]">
+              <span>
+                Carte {currentNum} / {totalCards}
+                {card.act ? ` · Acte ${card.act}/3` : ''}
+              </span>
+              <span>
+                ~{remainingMinutes} min restante{remainingMinutes > 1 ? 's' : ''}
+              </span>
+            </div>
+            <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${totalCards}, 1fr)` }}>
+              {activeSession.built.cards.map((c, idx) => (
+                <div
+                  key={c.id}
+                  className={`h-1.5 rounded-full transition-colors ${
+                    idx < activeSession.currentIndex
+                      ? 'bg-[var(--emerald)]'
+                      : idx === activeSession.currentIndex
+                        ? 'bg-[var(--accent)]'
+                        : 'bg-[var(--surface-3)]'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-          <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${totalCards}, 1fr)` }}>
-            {activeSession.built.cards.map((c, idx) => (
-              <div
-                key={c.id}
-                className={`h-1.5 rounded-full transition-colors ${
-                  idx < activeSession.currentIndex
-                    ? 'bg-[var(--emerald)]'
-                    : idx === activeSession.currentIndex
-                      ? 'bg-[var(--accent)]'
-                      : 'bg-[var(--surface-3)]'
-                }`}
-              />
-            ))}
-          </div>
+
+          <button
+            type="button"
+            data-testid="card-quit-btn"
+            onClick={() => {
+              stopSpeech();
+              quitSession();
+            }}
+            className="cap-btn-soft px-3 py-1.5 text-xs shrink-0"
+          >
+            Pause
+          </button>
         </div>
 
-        <button
-          type="button"
-          data-testid="card-quit-btn"
-          onClick={() => {
-            stopSpeech();
-            quitSession();
-          }}
-          className="cap-btn-soft px-3 py-1.5 text-xs shrink-0"
-        >
-          Pause
-        </button>
+        {hasThreeActs && (
+          <div
+            data-testid="session-acts-bar"
+            className="grid grid-cols-3 gap-1.5 text-[11px] font-bold"
+          >
+            {(
+              [
+                { act: 1, label: '1. Échauffement' },
+                { act: 2, label: '2. Cœur & Fiches' },
+                { act: 3, label: '3. Transfert & Défi' },
+              ] as const
+            ).map((step) => {
+              const isPast = currentAct > step.act;
+              const isActive = currentAct === step.act;
+              return (
+                <div
+                  key={step.act}
+                  data-act-state={isActive ? 'active' : isPast ? 'done' : 'pending'}
+                  className={`rounded-xl px-2.5 py-1 text-center border transition-colors ${
+                    isActive
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40'
+                      : isPast
+                        ? 'bg-[var(--emerald-soft)]/70 text-[var(--emerald)] border-[var(--emerald)]/30'
+                        : 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--border)]'
+                  }`}
+                >
+                  {isPast ? '✓ ' : ''}
+                  {step.label}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Atomic Action Card */}
@@ -704,6 +764,64 @@ export const SessionPlayer: React.FC = () => {
           {card.chapterTitle}
           {card.reasonTag ? ` · ${card.reasonTag}` : ''}
         </div>
+
+        {/* === PHASE R: REVISION SHEET (Mini Fiche de révision intégrée, ZERO confidence bar) === */}
+        {card.phase === 'revision_sheet' && card.revisionSheet && (
+          <div data-testid="revision-sheet-card" className="space-y-4">
+            <div className="space-y-1">
+              <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--accent)]">
+                ⚡ Pause Fiche de révision — Avant la série d&apos;exercices
+              </div>
+              <h2 data-testid="card-question-prompt" className="text-lg sm:text-xl font-extrabold m-0">
+                {card.revisionSheet.title}
+              </h2>
+            </div>
+
+            {card.revisionSheet.fig && <SvgFigure fig={card.revisionSheet.fig} />}
+
+            {card.revisionSheet.rules.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {card.revisionSheet.rules.map((r, rIdx) => (
+                  <div
+                    key={rIdx}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3 space-y-1"
+                  >
+                    <div className="text-xs font-extrabold text-[var(--ink)]">{r.title}</div>
+                    <RichText html={r.body} className="text-xs sm:text-sm text-[var(--ink-soft)]" />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {card.revisionSheet.keyMethod && (
+              <div className="rounded-xl bg-[var(--accent-soft)]/60 border border-[var(--accent)]/25 p-3.5 space-y-1">
+                <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
+                  Réflexe clé : <RichText as="span" html={card.revisionSheet.keyMethod.ifAsked} />
+                </div>
+                <RichText
+                  html={card.revisionSheet.keyMethod.method}
+                  className="text-xs sm:text-sm text-[var(--ink)]"
+                />
+              </div>
+            )}
+
+            {card.revisionSheet.trap && (
+              <div className="rounded-xl bg-[var(--amber-soft)] text-[var(--amber)] px-3.5 py-2.5 text-xs sm:text-sm">
+                <strong>⚠️ Piège classique :</strong>{' '}
+                <RichText as="span" html={card.revisionSheet.trap} />
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-testid="card-next-btn"
+              onClick={handleWorkedExampleContinue}
+              className="cap-btn-primary w-full py-3.5 text-sm sm:text-base"
+            >
+              J&apos;ai revu l&apos;essentiel → Passer aux exercices
+            </button>
+          </div>
+        )}
 
         {/* === PHASE A: WORKED EXAMPLE (1 compact screen, NEVER a wall of text) === */}
         {card.phase === 'worked_example' && card.workedExample && (
@@ -1092,6 +1210,74 @@ export const SessionPlayer: React.FC = () => {
 
             {card.question.fig && <SvgFigure fig={card.question.fig} />}
 
+            {/* Wave 2: Automatic collège calculator policy & integrated calculator */}
+            <CalculatorBadgeBar
+              question={card.question}
+              questionKey={cardKey}
+              disabled={Boolean(feedback)}
+              onInsertResult={
+                preparedQuestion.type === 'num'
+                  ? (val) => setAnswer(val)
+                  : undefined
+              }
+            />
+
+            {/* Wave 3: Guided Drafting Skeleton ("Squelette de rédaction") on complex problems */}
+            {!feedback &&
+              Array.isArray(card.question.draftingSteps) &&
+              card.question.draftingSteps.length > 0 && (
+                <div
+                  data-testid="card-drafting-skeleton"
+                  className="rounded-xl border border-[var(--emerald)]/30 bg-[var(--emerald-soft)]/35 p-3 space-y-2"
+                >
+                  <button
+                    type="button"
+                    data-testid="card-drafting-toggle"
+                    aria-expanded={draftingOpen}
+                    onClick={() => setDraftingOpen((v) => !v)}
+                    className="w-full flex items-center justify-between gap-2 text-left bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    <span className="text-xs font-extrabold text-[var(--emerald)]">
+                      ✍️ Squelette de rédaction guidée ({card.question.draftingSteps.length} étapes)
+                    </span>
+                    <span className="text-xs font-bold text-[var(--emerald)]">
+                      {draftingOpen ? 'Masquer ▴' : 'M’aider à rédiger ▾'}
+                    </span>
+                  </button>
+                  {draftingOpen && (
+                    <ol className="m-0 p-0 list-none space-y-1.5 pt-1 border-t border-[var(--emerald)]/20">
+                      {card.question.draftingSteps.map((step, sIdx) => {
+                        const done = Boolean(draftingChecked[sIdx]);
+                        return (
+                          <li key={sIdx}>
+                            <button
+                              type="button"
+                              aria-pressed={done}
+                              onClick={() =>
+                                setDraftingChecked((prev) => ({ ...prev, [sIdx]: !prev[sIdx] }))
+                              }
+                              className={`w-full text-left rounded-lg px-2.5 py-2 border text-xs flex items-start gap-2 cursor-pointer transition-colors ${
+                                done
+                                  ? 'bg-[var(--emerald-soft)]/70 border-[var(--emerald)]/40 text-[var(--ink)]'
+                                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--ink-soft)]'
+                              }`}
+                            >
+                              <span className="font-extrabold text-[var(--emerald)] shrink-0">
+                                {done ? '✓' : '○'}
+                              </span>
+                              <span>
+                                <strong className="block text-[var(--ink)]">{step.label}</strong>
+                                <span>{step.prompt}</span>
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  )}
+                </div>
+              )}
+
             <QuestionInput
               question={preparedQuestion}
               value={answer}
@@ -1156,7 +1342,53 @@ export const SessionPlayer: React.FC = () => {
                 feedback={feedback}
                 onNext={handleAdvanceCard}
                 onAskTutor={aiTutorEnabled ? () => setAiTutorOpen(true) : undefined}
+                onOpenRevisionSheet={
+                  !feedback.correct && currentChapter
+                    ? () => setShowRevisionOverlay((v) => !v)
+                    : undefined
+                }
+                revisionOpen={showRevisionOverlay}
               />
+            )}
+
+            {showRevisionOverlay && currentChapter && (
+              <div
+                data-testid="session-error-revision-drawer"
+                className="rounded-2xl border-2 border-[var(--accent)]/35 bg-[var(--surface-2)] p-4 space-y-3 cap-fade-in"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--accent)]">
+                    ⚡ Fiche express — {card.chapterTitle}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowRevisionOverlay(false)}
+                    className="text-xs font-bold text-[var(--muted)] bg-transparent border-0 cursor-pointer"
+                  >
+                    Fermer ✕
+                  </button>
+                </div>
+                {currentChapter.synth?.fig && <SvgFigure fig={currentChapter.synth.fig} />}
+                {currentChapter.synth?.rules?.length > 0 && (
+                  <div className="space-y-2">
+                    {currentChapter.synth.rules.slice(0, 3).map((r, rIdx) => (
+                      <div
+                        key={rIdx}
+                        className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2.5 text-xs sm:text-sm"
+                      >
+                        <strong className="block text-[var(--ink)]">{r.title}</strong>
+                        <RichText html={r.body} className="text-[var(--ink-soft)]" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {currentChapter.synth?.methods?.[0]?.trap && (
+                  <div className="rounded-xl bg-[var(--amber-soft)] text-[var(--amber)] px-3 py-2 text-xs">
+                    <strong>Piège à éviter :</strong>{' '}
+                    <RichText as="span" html={currentChapter.synth.methods[0].trap} />
+                  </div>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -1240,7 +1472,9 @@ const FeedbackSection: React.FC<{
   feedback: FeedbackState;
   onNext: () => void;
   onAskTutor?: () => void;
-}> = ({ feedback, onNext, onAskTutor }) => {
+  onOpenRevisionSheet?: () => void;
+  revisionOpen?: boolean;
+}> = ({ feedback, onNext, onAskTutor, onOpenRevisionSheet, revisionOpen = false }) => {
   const normExplanation = normalizeFeedbackForDedup(feedback.explanation);
   const normDiagnostic =
     !feedback.correct && feedback.diagnostic
@@ -1311,16 +1545,28 @@ const FeedbackSection: React.FC<{
           <RichText html={feedback.explanation} className="text-sm text-[var(--ink-soft)]" />
         )}
 
-        {onAskTutor && (
-          <div className="pt-1">
-            <button
-              type="button"
-              data-testid="card-ai-tutor-btn"
-              onClick={onAskTutor}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
-            >
-              🤖 {feedback.correct ? 'Approfondir avec le tuteur IA' : 'Mieux comprendre avec le tuteur IA'}
-            </button>
+        {(onAskTutor || onOpenRevisionSheet) && (
+          <div className="pt-1 flex flex-wrap gap-2">
+            {onOpenRevisionSheet && (
+              <button
+                type="button"
+                data-testid="card-open-revision-btn"
+                onClick={onOpenRevisionSheet}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
+              >
+                ⚡ {revisionOpen ? 'Masquer la fiche express' : 'Voir la fiche de révision'}
+              </button>
+            )}
+            {onAskTutor && (
+              <button
+                type="button"
+                data-testid="card-ai-tutor-btn"
+                onClick={onAskTutor}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
+              >
+                🤖 {feedback.correct ? 'Approfondir avec le tuteur IA' : 'Mieux comprendre avec le tuteur IA'}
+              </button>
+            )}
           </div>
         )}
       </div>

@@ -281,7 +281,7 @@ describe('M3a — F19 Semantic Lesson CSS & Dark/Mobile Tokens in src/styles/app
   });
 });
 
-describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
+describe('M3a — F20 ExplorerView 2-View Exploratory Course & Fiche de révision UI', () => {
   beforeEach(() => {
     mockAppOverride = null;
     resetMemoryFallback();
@@ -308,7 +308,6 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     // Open m_pyth: header CTA, chapter synth.fig SVG, and lab MUST be immediately visible without clicking any inner tab
     const pythDetail = openChapterCard('m_pyth');
     expect(within(pythDetail).getByTestId('explorer-chapter-practice-btn')).toBeTruthy();
-    expect(screen.getAllByTestId('explorer-method-practice-btn').length).toBeGreaterThan(1);
     const svgBox = within(pythDetail).getByTestId('card-svg-figure');
     expect(svgBox.querySelector('svg')).not.toBeNull();
     const labBox = within(pythDetail).getByTestId('explorer-lab-container');
@@ -325,20 +324,20 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     fireEvent.click(firstBtn!);
     expect(screen.queryByTestId('explorer-chapter-detail')).toBeNull();
 
-    // Open m_pow: <sup> intact immediately on default 'methods' tab (preserves M1b contract)
+    // Open m_pow: <sup> intact immediately on default 'cours' tab
     const powDetail = openChapterCard('m_pow');
     expect(powDetail.querySelectorAll('sup').length).toBeGreaterThan(0);
     expect(powDetail.textContent).not.toContain('<sup>');
-    expect(screen.getAllByTestId('explorer-method-practice-btn').length).toBeGreaterThan(0);
 
-    // Open p_tens: <sub> intact immediately on default 'methods' tab
+    // Open p_tens: <sub> intact on Fiche de révision
     fireEvent.click(screen.getByTestId('explorer-back-btn'));
     const tensDetail = openChapterCard('p_tens');
+    fireEvent.click(within(tensDetail).getByTestId('explorer-tab-fiche'));
     expect(tensDetail.querySelectorAll('sub').length).toBeGreaterThan(0);
     expect(tensDetail.textContent).not.toContain('<sub>');
   });
 
-  it('exposes accessible 4-tab bar with ARIA attributes and keyboard navigation', async () => {
+  it('exposes accessible 2-view tab bar with ARIA attributes and keyboard navigation (Comprendre le cours default -> Fiche de révision)', async () => {
     render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
     await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
 
@@ -347,69 +346,63 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     const tablist = screen.getByTestId('explorer-chapter-tabs');
     expect(tablist.getAttribute('role')).toBe('tablist');
 
-    const tabMethods = screen.getByTestId('explorer-tab-methods');
     const tabCours = screen.getByTestId('explorer-tab-cours');
-    const tabExamples = screen.getByTestId('explorer-tab-examples');
-    const tabGlossary = screen.getByTestId('explorer-tab-glossary');
+    const tabFiche = screen.getByTestId('explorer-tab-fiche');
 
-    for (const t of [tabMethods, tabCours, tabExamples, tabGlossary]) {
+    for (const t of [tabCours, tabFiche]) {
       expect(t.getAttribute('role')).toBe('tab');
     }
 
-    // Default active tab is 'methods'
-    expect(tabMethods.getAttribute('aria-selected')).toBe('true');
-    expect(tabCours.getAttribute('aria-selected')).toBe('false');
+    // Default active tab is 'cours' (Comprendre le cours)
+    expect(tabCours.getAttribute('aria-selected')).toBe('true');
+    expect(tabFiche.getAttribute('aria-selected')).toBe('false');
     expect(screen.getByTestId('explorer-tab-panel').getAttribute('role')).toBe('tabpanel');
 
-    // ArrowRight moves to 'cours'
-    fireEvent.keyDown(tabMethods, { key: 'ArrowRight' });
+    // ArrowRight moves to 'fiche'
+    fireEvent.keyDown(tabCours, { key: 'ArrowRight' });
+    expect(tabFiche.getAttribute('aria-selected')).toBe('true');
+
+    // ArrowLeft moves back to 'cours'
+    fireEvent.keyDown(tabFiche, { key: 'ArrowLeft' });
     expect(tabCours.getAttribute('aria-selected')).toBe('true');
 
-    // End moves to 'glossary'
+    // End moves to 'fiche', Home moves back to 'cours'
     fireEvent.keyDown(tabCours, { key: 'End' });
-    expect(tabGlossary.getAttribute('aria-selected')).toBe('true');
-
-    // ArrowLeft moves to 'examples'
-    fireEvent.keyDown(tabGlossary, { key: 'ArrowLeft' });
-    expect(tabExamples.getAttribute('aria-selected')).toBe('true');
-
-    // Home moves back to 'methods'
-    fireEvent.keyDown(tabExamples, { key: 'Home' });
-    expect(tabMethods.getAttribute('aria-selected')).toBe('true');
+    expect(tabFiche.getAttribute('aria-selected')).toBe('true');
+    fireEvent.keyDown(tabFiche, { key: 'Home' });
+    expect(tabCours.getAttribute('aria-selected')).toBe('true');
   });
 
-  it('Tab Comprendre le cours: renders synth.rules (preserving <br> & overline on m_stat), collapsible accordions, b.fig + b.fig2, p_int inlineFigs without [[FIG: leak, and excludes empty widget-only block p_int.lesson[7]', async () => {
+  it('View Comprendre le cours + Fiche de révision: progressive steps, b.fig + b.fig2, p_int inlineFigs without [[FIG: leak, synth.rules & overline on m_stat', async () => {
     render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
     await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
 
-    // 1. m_pyth: accordions + toggle all + b.fig & b.fig2
+    // 1. m_pyth opens directly on Comprendre le cours
     openChapterCard('m_pyth');
-    fireEvent.click(screen.getByTestId('explorer-tab-cours'));
-
     const pythBlocks = screen.getAllByTestId('explorer-lesson-block');
     expect(pythBlocks.length).toBeGreaterThan(2);
 
-    // Block 0 is open by default, block 1 is collapsed
+    // All progressive steps start open by default for frictionless reading
     const trigger0 = pythBlocks[0]!.querySelector('button')!;
     const trigger1 = pythBlocks[1]!.querySelector('button')!;
     expect(trigger0.getAttribute('aria-expanded')).toBe('true');
-    expect(trigger1.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger1.getAttribute('aria-expanded')).toBe('true');
 
-    // Toggle block 0 closed and back open
+    // Toggle block 0 closed, then collapse all and re-expand all
     fireEvent.click(trigger0);
     expect(trigger0.getAttribute('aria-expanded')).toBe('false');
 
-    // "Tout déplier" expands all blocks so fig and fig2 both render
     const toggleAllBtn = screen.getByTestId('explorer-lesson-toggle-all');
     expect(toggleAllBtn.textContent).toContain('Tout déplier');
     fireEvent.click(toggleAllBtn);
     expect(toggleAllBtn.textContent).toContain('Tout replier');
+    expect(trigger0.getAttribute('aria-expanded')).toBe('true');
 
     const pythDetail = screen.getByTestId('explorer-chapter-detail');
     expect(pythDetail.querySelector('[data-testid^="explorer-lesson-fig-"] svg')).not.toBeNull();
     expect(pythDetail.querySelector('[data-testid^="explorer-lesson-fig2-"] svg')).not.toBeNull();
 
-    // "Tout replier" collapses all blocks
+    // Collapse all
     fireEvent.click(toggleAllBtn);
     expect(trigger0.getAttribute('aria-expanded')).toBe('false');
     expect(trigger1.getAttribute('aria-expanded')).toBe('false');
@@ -419,22 +412,19 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     const pIntDetail = openChapterCard('p_int');
     expect(within(pIntDetail).getByTestId('explorer-lab-container')).toBeTruthy();
 
-    fireEvent.click(screen.getByTestId('explorer-tab-cours'));
     const pIntBlocks = screen.getAllByTestId('explorer-lesson-block');
-    // p_int has 8 lesson entries in JSON, lesson[7] is empty widget-only => 7 rendered blocks
     expect(pIntBlocks).toHaveLength(7);
     expect(pIntBlocks.some((el) => el.textContent?.includes('Mini-labo'))).toBe(false);
 
-    // Block 0 has .symgrid with 10 inline SVGs ([[FIG:p_int_l0_0..9]])
     const symgrid = pIntDetail.querySelector('.symgrid');
     expect(symgrid).not.toBeNull();
     expect(symgrid!.querySelectorAll('svg').length).toBeGreaterThanOrEqual(10);
     expect(pIntDetail.textContent).not.toContain('[[FIG:');
 
-    // 3. m_stat: synth.rules rendered via <RichText> (as="div") preserving <br> and overline span
+    // 3. m_stat: synth.rules rendered on Fiche de révision preserving <br> and overline span
     fireEvent.click(screen.getByTestId('explorer-back-btn'));
     openChapterCard('m_stat');
-    fireEvent.click(screen.getByTestId('explorer-tab-cours'));
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
 
     const rulesBox = screen.getByTestId('explorer-synth-rules');
     const ruleCards = within(rulesBox).getAllByTestId('explorer-synth-rule');
@@ -443,7 +433,7 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(rulesBox.textContent).toContain('Formule');
   });
 
-  it('Tab Méthodes pas à pas: renders <RichText> (<sub> on p_tens), interactive glossary chips, matched workedExampleId preview + jump, and per-method practice CTA', async () => {
+  it('Integrates inline glossary chips, contextual methods & worked examples inside Comprendre le cours and per-method practice CTAs', async () => {
     const launchDailySession = vi.fn();
 
     const synChapter: Chapter = {
@@ -456,7 +446,12 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
       notions: ['m4.pyth.direct'],
       tagToNotion: {},
       keys: [],
-      lesson: [{ heading: 'Cours 1', html: '<p>Cours complet.</p>' }],
+      lesson: [
+        {
+          heading: 'Calculer avec l’hypoténuse',
+          html: '<p>Dans un triangle rectangle, on repère l’<b>hypoténuse</b> (U<sub>R</sub>) puis on calcule AC<sup>2</sup>.</p>',
+        },
+      ],
       workedExamples: [
         {
           id: 'syn_m3_ch:ex0',
@@ -520,33 +515,22 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     render(React.createElement(ExplorerView));
     const detail = openChapterCard('syn_m3_ch');
 
-    // Verify <sub> and <sup> rendered cleanly
     expect(detail.querySelectorAll('sub').length).toBeGreaterThan(0);
     expect(detail.querySelectorAll('sup').length).toBeGreaterThan(0);
 
-    // Interactive glossary chip matches "Hypoténuse" (and not "Théorème")
+    // Inline glossary chip matches "Hypoténuse"
     const chips = within(detail).getAllByTestId('explorer-method-glossary-btn');
     expect(chips).toHaveLength(1);
     expect(chips[0]!.textContent).toContain('Hypoténuse');
 
-    // Click chip -> opens popover with exact definition
     fireEvent.click(chips[0]!);
     const popover = within(detail).getByTestId('explorer-method-glossary-popover');
     expect(popover.textContent).toContain('Côté le plus long');
-    // Clicking again closes popover
     fireEvent.click(chips[0]!);
     expect(within(detail).queryByTestId('explorer-method-glossary-popover')).toBeNull();
 
-    // Linked workedExampleId preview toggle -> shows syn_m3_ch:ex1 and jumps to Exemples résolus
-    const previewToggle = within(detail).getByTestId('explorer-method-example-toggle');
-    fireEvent.click(previewToggle);
-    const preview = within(detail).getByTestId('explorer-method-worked-example-preview');
-    expect(preview.textContent).toContain('Exemple 2 — Côté de l’angle droit');
-    expect(preview.querySelectorAll('sup').length).toBeGreaterThan(0);
-
     // Chapter header CTA passes scopeChapterId only
-    const chapterPracticeBtn = within(detail).getByTestId('explorer-chapter-practice-btn');
-    fireEvent.click(chapterPracticeBtn);
+    fireEvent.click(within(detail).getByTestId('explorer-chapter-practice-btn'));
     expect(launchDailySession).toHaveBeenCalledWith({
       scopeChapterId: 'syn_m3_ch',
     });
@@ -560,16 +544,8 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
       scopeMethodId: 'syn_m3_ch:m0',
     });
 
-    // Jump to Exemples résolus highlights ex1
-    fireEvent.click(within(detail).getByTestId('explorer-method-open-example-btn'));
-    expect(screen.getByTestId('explorer-tab-examples').getAttribute('aria-selected')).toBe('true');
-    const exCards = screen.getAllByTestId('explorer-worked-example');
-    expect(exCards).toHaveLength(2);
-    const ex1Card = exCards.find((el) => el.getAttribute('data-example-id') === 'syn_m3_ch:ex1');
-    expect(ex1Card?.textContent).toContain('Exemple lié');
-
-    // All 4 rule kinds rendered with badges on Comprendre le cours tab
-    fireEvent.click(screen.getByTestId('explorer-tab-cours'));
+    // All 4 rule kinds rendered with badges on Fiche de révision
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
     const rulesContainer = screen.getByTestId('explorer-synth-rules');
     expect(rulesContainer.textContent).toContain('Règle');
     expect(rulesContainer.textContent).toContain('Structure');
@@ -578,54 +554,20 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(rulesContainer.querySelector('br')).not.toBeNull();
   });
 
-  it('Tab Exemples résolus: renders ALL 7 examples on m_pyth, ALL 6 on m_rel (no .slice(0, 3)), and graceful empty state on f_paragraphe_argumente_202611', async () => {
+  it('View Fiche de révision: live glossary filter, HTML flip flashcards (zero "Retourner"), h_rev 13-date timeline + bands, and full state reset on chapter switch', async () => {
     render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
     await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
 
-    // m_pyth has 7 worked examples
-    openChapterCard('m_pyth');
-    fireEvent.click(screen.getByTestId('explorer-tab-examples'));
-    expect(screen.getAllByTestId('explorer-worked-example')).toHaveLength(7);
-
-    // m_rel has 6 worked examples
-    fireEvent.click(screen.getByTestId('explorer-back-btn'));
-    openChapterCard('m_rel');
-    fireEvent.click(screen.getByTestId('explorer-tab-examples'));
-    expect(screen.getAllByTestId('explorer-worked-example')).toHaveLength(6);
-
-    // f_paragraphe_argumente_202611 currently has 0 worked examples -> clean empty state (or rendered examples if M3b adds them)
-    fireEvent.click(screen.getByTestId('explorer-back-btn'));
-    openChapterCard('f_paragraphe_argumente_202611');
-    fireEvent.click(screen.getByTestId('explorer-tab-examples'));
-    const pack = getGradePack('4e');
-    const frChap = Object.values(pack.subjects)
-      .flatMap((s) => s.chapters)
-      .find((c) => c.id === 'f_paragraphe_argumente_202611');
-    if (frChap && frChap.workedExamples.length === 0) {
-      expect(screen.getByTestId('explorer-examples-empty')).toBeTruthy();
-    } else {
-      expect(screen.getAllByTestId('explorer-worked-example').length).toBe(
-        frChap?.workedExamples.length ?? 0,
-      );
-    }
-  });
-
-  it('Tab Glossaire & Repères: live search filtering + empty state, HTML flip flashcards (zero "Retourner"), h_rev 13-date timeline + bands, and full state reset on chapter switch', async () => {
-    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
-    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
-
-    // 1. Open m_pow -> Glossaire & Repères: test HTML flashcards & zero "Retourner" trap
+    // 1. Open m_pow -> Fiche de révision: test HTML flashcards & zero "Retourner" trap
     openChapterCard('m_pow');
-    fireEvent.click(screen.getByTestId('explorer-tab-glossary'));
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
 
     const flashSection = screen.getByTestId('explorer-flashcards-section');
     const flashCards = within(flashSection).getAllByTestId('explorer-flashcard-item');
     expect(flashCards.length).toBeGreaterThan(0);
-    // HTML rendered as real <sup>/<b> tags on flashcards
     expect(flashSection.querySelectorAll('sup').length).toBeGreaterThan(0);
     expect(flashSection.textContent).not.toContain('<sup>');
 
-    // No button inside explorer-chapter-detail (except back btn) may say "Retourner" or have "retour" aria-label
     const detail = screen.getByTestId('explorer-chapter-detail');
     const allButtons = Array.from(detail.querySelectorAll('button'));
     for (const btn of allButtons) {
@@ -634,7 +576,6 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
       expect(btn.getAttribute('aria-label') ?? '').not.toMatch(/retour|fermer|close|back/i);
     }
 
-    // Independent flip on card 0 only
     expect(flashCards[0]!.getAttribute('aria-pressed')).toBe('false');
     expect(flashCards[1]!.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(flashCards[0]!);
@@ -642,7 +583,6 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(flashCards[0]!.getAttribute('data-flipped')).toBe('true');
     expect(flashCards[1]!.getAttribute('aria-pressed')).toBe('false');
 
-    // Bulk toggle reveals all then hides all
     const bulkBtn = screen.getByTestId('explorer-flashcards-toggle-all');
     fireEvent.click(bulkBtn);
     expect(flashCards.every((c) => c.getAttribute('aria-pressed') === 'true')).toBe(true);
@@ -653,7 +593,7 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     // 2. Glossary search live filter & empty state on m_pyth
     fireEvent.click(screen.getByTestId('explorer-back-btn'));
     openChapterCard('m_pyth');
-    fireEvent.click(screen.getByTestId('explorer-tab-glossary'));
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
 
     const allTerms = screen.getAllByTestId('explorer-glossary-item');
     expect(allTerms.length).toBeGreaterThan(3);
@@ -668,18 +608,16 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(screen.queryAllByTestId('explorer-glossary-item')).toHaveLength(0);
     expect(screen.getByTestId('explorer-glossary-empty')).toBeTruthy();
 
-    // Flip a flashcard on m_pyth before switching chapter to verify state reset
     const pythFlash = screen.getAllByTestId('explorer-flashcard-item')[0]!;
     fireEvent.click(pythFlash);
     expect(pythFlash.getAttribute('aria-pressed')).toBe('true');
 
-    // 3. Switch to h_rev: state MUST reset to 'methods' tab, empty glossary search, unflipped flashcards
+    // 3. Switch to h_rev: state MUST reset to 'cours' tab, empty glossary search, unflipped flashcards
     fireEvent.click(screen.getByTestId('explorer-back-btn'));
     openChapterCard('h_rev');
-    expect(screen.getByTestId('explorer-tab-methods').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByTestId('explorer-tab-cours').getAttribute('aria-selected')).toBe('true');
 
-    // Open Glossaire & Repères on h_rev -> 13 timeline entries + period bands, clean reset search & flashcards
-    fireEvent.click(screen.getByTestId('explorer-tab-glossary'));
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
     expect((screen.getByTestId('explorer-glossary-search') as HTMLInputElement).value).toBe('');
     expect(
       screen.getAllByTestId('explorer-flashcard-item')[0]!.getAttribute('aria-pressed'),
@@ -695,26 +633,21 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
     await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
 
-    // Initial catalog state shows header banner, spotlight shortcuts, search input, and 8 subject buttons
     expect(screen.getByRole('heading', { name: 'Explorer la 4e' })).toBeTruthy();
     expect(screen.getByTestId('explorer-open-langues')).toBeTruthy();
     expect(screen.getByTestId('explorer-open-controle-blanc')).toBeTruthy();
     const searchInput = screen.getByPlaceholderText(/Rechercher un chapitre/i) as HTMLInputElement;
-    expect(searchInput).toBeTruthy();
     const mathsSubjectBtn = screen.getByTestId('explorer-subject-maths');
-    expect(mathsSubjectBtn).toBeTruthy();
     expect(
       screen.getByTestId('explorer-view').querySelectorAll('[data-testid^="explorer-subject-"]')
         .length,
     ).toBe(8);
 
-    // Filter by Maths + search "pythagore", then open m_pyth
     fireEvent.click(mathsSubjectBtn);
     expect(mathsSubjectBtn.getAttribute('aria-pressed')).toBe('true');
     fireEvent.change(searchInput, { target: { value: 'pythagore' } });
     openChapterCard('m_pyth');
 
-    // Catalog chrome is hidden while chapter detail is open
     expect(screen.getByTestId('explorer-chapter-detail')).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Explorer la 4e' })).toBeNull();
     expect(screen.queryByTestId('explorer-open-langues')).toBeNull();
@@ -722,49 +655,24 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     expect(screen.queryByPlaceholderText(/Rechercher un chapitre/i)).toBeNull();
     expect(screen.queryByTestId('explorer-subject-maths')).toBeNull();
 
-    // Clicking back restores top catalog chrome with preserved search query and active subject
     fireEvent.click(screen.getByTestId('explorer-back-btn'));
     expect(screen.queryByTestId('explorer-chapter-detail')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Explorer la 4e' })).toBeTruthy();
-    expect(screen.getByTestId('explorer-open-langues')).toBeTruthy();
-    expect(screen.getByTestId('explorer-open-controle-blanc')).toBeTruthy();
     expect(
       (screen.getByPlaceholderText(/Rechercher un chapitre/i) as HTMLInputElement).value,
     ).toBe('pythagore');
     expect(screen.getByTestId('explorer-subject-maths').getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('F10: Renders compact mobile (sm:hidden) and full desktop (hidden sm:inline) tab labels matching EXPLORER_TAB_* regexes', async () => {
+  it('F10: Renders compact mobile (sm:hidden) and full desktop (hidden sm:inline) 2-view tab labels and handles 0-method chapter gracefully', async () => {
     render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
     await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
 
     openChapterCard('m_pyth');
 
     const expectedTabs = [
-      {
-        testId: 'explorer-tab-methods',
-        shortLabel: 'Méthodes',
-        fullLabel: 'Méthodes pas à pas',
-        regex: /m[ée]thodes?/i,
-      },
-      {
-        testId: 'explorer-tab-cours',
-        shortLabel: 'Cours',
-        fullLabel: 'Comprendre le cours',
-        regex: /comprendre|cours|le[çc]on/i,
-      },
-      {
-        testId: 'explorer-tab-examples',
-        shortLabel: 'Exemples',
-        fullLabel: 'Exemples résolus',
-        regex: /exemples?/i,
-      },
-      {
-        testId: 'explorer-tab-glossary',
-        shortLabel: 'Glossaire',
-        fullLabel: 'Glossaire & Repères',
-        regex: /glossaire|rep[èe]res|lexique|d[ée]finitions|flashcards/i,
-      },
+      { testId: 'explorer-tab-cours', regex: /comprendre|cours/i },
+      { testId: 'explorer-tab-fiche', regex: /fiche/i },
     ] as const;
 
     for (const item of expectedTabs) {
@@ -773,54 +681,16 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
       const desktopSpan = tabBtn.querySelector('span.hidden.sm\\:inline');
       expect(mobileSpan).not.toBeNull();
       expect(desktopSpan).not.toBeNull();
-      expect(mobileSpan?.textContent?.trim()).toBe(item.shortLabel);
-      expect(desktopSpan?.textContent?.trim()).toBe(item.fullLabel);
       expect(mobileSpan?.textContent ?? '').toMatch(item.regex);
       expect(desktopSpan?.textContent ?? '').toMatch(item.regex);
     }
-  });
 
-  it('F10: Harmonizes chapter header pills with Glossaire & Repères tab badge count and handles singular/plural', async () => {
-    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
-    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
-
-    // m_pyth: 10 glossary + 14 flashcards = 24
-    openChapterCard('m_pyth');
-    const pythTabCount = screen
-      .getByTestId('explorer-tab-glossary')
-      .querySelector('.cap-explorer-tab-count')
-      ?.textContent?.trim();
-    const pythGlossaryPill = screen.getByTestId('explorer-header-glossary-pill');
-    expect(pythTabCount).toBe('24');
-    expect(pythGlossaryPill.textContent).toContain('24 termes & repères');
-    expect(pythGlossaryPill.textContent).not.toMatch(/\b10 termes\b/);
-
-    // h_rev: 10 glossary + 13 flashcards + 13 timeline = 36, and 1 worked example (singular)
-    fireEvent.click(screen.getByTestId('explorer-back-btn'));
-    openChapterCard('h_rev');
-    const revTabCount = screen
-      .getByTestId('explorer-tab-glossary')
-      .querySelector('.cap-explorer-tab-count')
-      ?.textContent?.trim();
-    const revGlossaryPill = screen.getByTestId('explorer-header-glossary-pill');
-    expect(revTabCount).toBe('36');
-    expect(revGlossaryPill.textContent).toContain('36 termes & repères');
-    expect(revGlossaryPill.textContent).not.toMatch(/\b10 termes\b/);
-    expect(screen.getByTestId('explorer-header-pills').textContent).toContain('1 exemple');
-    expect(screen.getByTestId('explorer-header-pills').textContent).not.toContain('1 exemples');
-  });
-
-  it('F10: Deduplicates explorer-chapter-practice-btn vs explorer-method-practice-btn and handles 0-method chapter gracefully', async () => {
-    render(React.createElement(AppProvider, null, React.createElement(ExplorerView)));
-    await waitFor(() => expect(screen.getByTestId('explorer-view')).toBeTruthy());
-
-    // Real curriculum chapter m_pyth: 1 chapter CTA + 4 method CTAs
-    const pythDetail = openChapterCard('m_pyth');
-    expect(within(pythDetail).getAllByTestId('explorer-chapter-practice-btn')).toHaveLength(1);
-    expect(within(pythDetail).getAllByTestId('explorer-method-practice-btn')).toHaveLength(4);
+    // All 4 method practice buttons appear on Fiche de révision
+    fireEvent.click(screen.getByTestId('explorer-tab-fiche'));
+    expect(screen.getAllByTestId('explorer-method-practice-btn')).toHaveLength(4);
     cleanup();
 
-    // Synthetic 0-method chapter: chapter CTA still launches whole-chapter practice, 0 method CTAs
+    // Synthetic 0-method chapter
     const launchDailySession = vi.fn();
     const zeroMethodChapter: Chapter = {
       id: 'syn_zero_methods',
@@ -858,12 +728,8 @@ describe('M3a — F20 ExplorerView 4-Tab Exploratory Course UI', () => {
     const detail = openChapterCard('syn_zero_methods');
     expect(within(detail).getAllByTestId('explorer-chapter-practice-btn')).toHaveLength(1);
     expect(within(detail).queryAllByTestId('explorer-method-practice-btn')).toHaveLength(0);
-    expect(detail.textContent).toContain('Aucune méthode répertoriée pour ce chapitre.');
-    expect(within(detail).getByTestId('explorer-header-glossary-pill').textContent).toContain(
-      '1 terme',
-    );
     expect(within(detail).getByTestId('explorer-header-pills').textContent).toContain(
-      '1 partie de cours',
+      '1 étape de cours',
     );
 
     fireEvent.click(within(detail).getByTestId('explorer-chapter-practice-btn'));

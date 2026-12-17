@@ -419,43 +419,49 @@ describe('M1a — F09 & F06 Session Orchestrator (4e-first, mini-blocks, targeti
       hasNotebook: true,
       seed: 'miniblock-1',
     });
-    expect(sessWithNb.cards.length).toBeGreaterThanOrEqual(8);
-    expect(sessWithNb.cards.length).toBeLessThanOrEqual(10);
+    expect(sessWithNb.cards.length).toBeGreaterThanOrEqual(12);
+    expect(sessWithNb.cards.length).toBeLessThanOrEqual(20);
     expect(sessWithNb.cards[0]?.chapterId).toBe('p_tens');
     expect(sessWithNb.subjectsIncluded.length).toBeGreaterThanOrEqual(3);
     expect(sessWithNb.cards.some((c) => c.phase === 'paper_pencil')).toBe(true);
     expect(sessWithNb.cards.some((c) => c.phase === 'autonomy')).toBe(true);
+    expect(sessWithNb.cards.some((c) => c.phase === 'revision_sheet')).toBe(true);
     expect(sessWithNb.cards.some((c) => c.phase === 'flashcard_recall')).toBe(false);
 
-    // Coherent mini-blocks: first 3 cards belong to the same chapter (NOT card-by-card A, B, C)
-    expect(sessWithNb.cards[0]?.chapterId).toBe(sessWithNb.cards[1]?.chapterId);
-    expect(sessWithNb.cards[1]?.chapterId).toBe(sessWithNb.cards[2]?.chapterId);
-    // Next 3 cards belong to the 2nd subject's chapter
-    expect(sessWithNb.cards[3]?.chapterId).toBe(sessWithNb.cards[4]?.chapterId);
-    expect(sessWithNb.cards[4]?.chapterId).toBe(sessWithNb.cards[5]?.chapterId);
-    // Next 3 cards belong to the 3rd subject's chapter
-    expect(sessWithNb.cards[6]?.chapterId).toBe(sessWithNb.cards[7]?.chapterId);
-    expect(sessWithNb.cards[7]?.chapterId).toBe(sessWithNb.cards[8]?.chapterId);
+    // 3-Act structure: Act 1 warmup -> Act 2 coherent chapter mini-blocks -> Act 3 transfer/challenge
+    const actsPresent = new Set(sessWithNb.cards.map((c) => c.act));
+    expect(actsPresent.has(1)).toBe(true);
+    expect(actsPresent.has(2)).toBe(true);
+    const act2Cards = sessWithNb.cards.filter((c) => c.act === 2);
+    expect(act2Cards.length).toBeGreaterThanOrEqual(6);
+    // Act 2 groups consecutive cards per chapter (at least one contiguous pair of same chapter)
+    const hasContiguousChapterBlock = act2Cards.some(
+      (c, i) => i > 0 && act2Cards[i - 1]?.chapterId === c.chapterId,
+    );
+    expect(hasContiguousChapterBlock).toBe(true);
 
-    // Every included subject MUST have at least 1 interactive practice card (fading/autonomy) AFTER its worked_example
+    // Every included subject with a worked_example MUST have interactive practice (fading/autonomy) AFTER it
     for (const sid of sessWithNb.subjectsIncluded) {
       const subCards = sessWithNb.cards.filter((c) => c.subjectId === sid);
       const workedIdx = subCards.findIndex((c) => c.phase === 'worked_example');
-      expect(workedIdx).toBeGreaterThanOrEqual(0);
-      const hasPracticeAfterWorked = subCards
-        .slice(workedIdx + 1)
-        .some((c) => c.phase === 'fading' || c.phase === 'autonomy');
-      expect(hasPracticeAfterWorked).toBe(true);
+      if (workedIdx >= 0) {
+        const hasPracticeAfterWorked = subCards
+          .slice(workedIdx + 1)
+          .some((c) => c.phase === 'fading' || c.phase === 'autonomy');
+        expect(hasPracticeAfterWorked).toBe(true);
+      } else {
+        expect(subCards.some((c) => c.phase === 'fading' || c.phase === 'autonomy')).toBe(true);
+      }
     }
 
-    // Without notebook: 0 paper_pencil, still 8..10 cards and >=1 autonomy
+    // Without notebook: 0 paper_pencil, still 12..20 cards for default 25-min session and >=1 autonomy
     const sessNoNb = buildDailySession(db, index, {
       todayIso: '2026-12-06',
       hasNotebook: false,
       seed: 'miniblock-1',
     });
-    expect(sessNoNb.cards.length).toBeGreaterThanOrEqual(8);
-    expect(sessNoNb.cards.length).toBeLessThanOrEqual(10);
+    expect(sessNoNb.cards.length).toBeGreaterThanOrEqual(12);
+    expect(sessNoNb.cards.length).toBeLessThanOrEqual(20);
     expect(sessNoNb.cards.some((c) => c.phase === 'paper_pencil')).toBe(false);
     expect(sessNoNb.cards.some((c) => c.phase === 'autonomy')).toBe(true);
   });
@@ -857,14 +863,15 @@ describe('M1a — F09 & F06 Session Orchestrator (4e-first, mini-blocks, targeti
     pTens.synth.methods[0]!.notionId = 'p.4.tens_mes';
     pTens.synth.methods[1]!.notionId = 'p.4.tens_lois';
     const mLit = clonedPack.subjects.maths.chapters.find((c) => c.id === 'm_lit')!;
-    mLit.synth.methods[0]!.notionId = 'm.4.lit_prob';
+    const mEq = clonedPack.subjects.maths.chapters.find((c) => c.id === 'm_eq')!;
+    mEq.synth.methods[0]!.notionId = 'm.4.lit_prob';
 
     const idx = createContentIndex({ gradePack: clonedPack });
 
     for (const [chId, methodId, expectedNotion] of [
       ['p_tens', 'p_tens:m0', 'p.4.tens_mes'],
       ['p_tens', 'p_tens:m1', 'p.4.tens_lois'],
-      ['m_lit', 'm_lit:m0', 'm.4.lit_prob'],
+      ['m_eq', 'm_eq:m0', 'm.4.lit_prob'],
     ] as const) {
       for (let i = 0; i < 10; i += 1) {
         const sess = buildDailySession(db, idx, {
@@ -1031,8 +1038,8 @@ describe('M1a — F09 & F06 Session Orchestrator (4e-first, mini-blocks, targeti
       hasNotebook: true,
       seed: 'inv1',
     });
-    expect(sess.cards.length).toBeGreaterThanOrEqual(8);
-    expect(sess.cards.length).toBeLessThanOrEqual(10);
+    expect(sess.cards.length).toBeGreaterThanOrEqual(12);
+    expect(sess.cards.length).toBeLessThanOrEqual(20);
     expect(sess.subjectsIncluded.length).toBeGreaterThanOrEqual(2);
   });
 

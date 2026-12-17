@@ -841,19 +841,17 @@ test.describe('Tier 1 — Upgrade Vague 1: QA Fixes, Sync P0 & UX Quick Wins (F0
     expect(await insideCardPracticeBtns.count()).toBe(methodCount);
     await expect(allMethodPracticeBtns).toHaveCount(methodCount);
 
-    // Header pill counter matches Glossaire & Repères tab badge count
+    // Switch to Fiche de révision and check header/glossary consistency
     const { headerCount, tabCount } = await readExplorerGlossaryHeaderAndTabCounts(page);
     expect(
       headerCount,
-      `Expected header glossary/repères counter (${headerCount}) to match tab badge count (${tabCount})`,
+      `Expected header glossary/repères counter (${headerCount}) to match Fiche de révision glossary count (${tabCount})`,
     ).toBe(tabCount);
 
-    // Check all 4 tab labels match regex contracts and stay unclipped within viewport
+    // Check both 2-view tab labels match regex contracts and stay unclipped within viewport
     const tabExpectations = [
-      { testId: 'explorer-tab-methods', regex: EXPLORER_TAB_METHODS },
       { testId: 'explorer-tab-cours', regex: EXPLORER_TAB_COURS },
-      { testId: 'explorer-tab-examples', regex: EXPLORER_TAB_EXAMPLES },
-      { testId: 'explorer-tab-glossary', regex: EXPLORER_TAB_GLOSSARY },
+      { testId: 'explorer-tab-fiche', regex: /fiche(?:\s+de\s+r[ée]vision)?/i },
     ] as const;
 
     const mobile = await isMobileViewport(page);

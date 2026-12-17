@@ -5,6 +5,7 @@ import { assertZeroDailyScore20 } from './app';
 export type CardPhase =
   | 'amorce'
   | 'worked_example'
+  | 'revision_sheet'
   | 'fading'
   | 'autonomy'
   | 'paper_pencil'
@@ -15,6 +16,7 @@ export type ConfidenceLevel = 'sure' | 'hesitant' | 'guess';
 export const GUIDED_PHASES: readonly CardPhase[] = [
   'amorce',
   'worked_example',
+  'revision_sheet',
   'fading',
   'paper_pencil',
 ] as const;
@@ -27,6 +29,7 @@ export const CONFIDENCE_REQUIRED_PHASES: readonly CardPhase[] = [
 const VALID_PHASES = new Set<string>([
   'amorce',
   'worked_example',
+  'revision_sheet',
   'fading',
   'autonomy',
   'paper_pencil',

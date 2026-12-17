@@ -36,42 +36,6 @@
     ]
   },
   {
-    "id": "paper:maths:eq-probleme",
-    "subjectId": "maths",
-    "chapterId": "m_lit",
-    "notionId": "m.4.lit_eq",
-    "methodId": "m_lit:m2",
-    "title": "Résoudre et vérifier une équation du 1er degré",
-    "tier": 2,
-    "estimatedMinutes": 4,
-    "materialsHint": "Cahier, stylo.",
-    "prompt": "Résous étape par étape sur ton cahier l'équation 3x + 7 = 5x − 9 en écrivant une ligne par transformation, puis vérifie ta solution par substitution.",
-    "modelSolution": [
-      "1. On regroupe les termes en x d'un côté : 3x − 5x + 7 = −9, soit −2x + 7 = −9.",
-      "2. On isole le terme en x : −2x = −9 − 7, soit −2x = −16.",
-      "3. On divise par −2 : x = (−16) ÷ (−2) = 8.",
-      "4. Vérification : membre de gauche 3 × 8 + 7 = 31 ; membre de droite 5 × 8 − 9 = 31. Les deux membres sont égaux, donc la solution est 8."
-    ],
-    "commonTrap": "Diviser −16 par +2 au lieu de −2, ou oublier de changer le signe en passant +7 dans l'autre membre.",
-    "rubric": [
-      {
-        "id": "eq-align",
-        "label": "Un seul signe « = » par ligne",
-        "checkHint": "Chaque ligne de mon cahier présente une équation équivalente proprement alignée."
-      },
-      {
-        "id": "eq-sign",
-        "label": "Règle des signes respectée",
-        "checkHint": "J'ai correctement calculé −9 − 7 = −16 puis (−16) ÷ (−2) = +8."
-      },
-      {
-        "id": "eq-check",
-        "label": "Vérification finale effectuée",
-        "checkHint": "J'ai remplacé x par 8 dans les deux membres pour vérifier que 31 = 31."
-      }
-    ]
-  },
-  {
     "id": "paper:maths:cos-schema",
     "subjectId": "maths",
     "chapterId": "m4_cosinus",
@@ -2275,6 +2239,148 @@
         "id": "r2",
         "label": "Analyse du Cycle de Vie (ACV) sur plusieurs étapes",
         "checkHint": "Fabrication, usage/réparation et fin de vie évoqués."
+      }
+    ]
+  },
+  {
+    "id": "pp_m_frac_1",
+    "subjectId": "maths",
+    "chapterId": "m_frac",
+    "notionId": "m.4.frac_ops",
+    "methodId": "m_frac:m1",
+    "title": "Rédiger un calcul de fractions avec division et simplification",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier + stylo (sans calculatrice)",
+    "prompt": "Calcule et écris sous forme de fraction irréductible : A = (2/3 − 5/6) ÷ (5/9).",
+    "modelSolution": [
+      "1. Parenthèse prioritaire : 2/3 − 5/6 = 4/6 − 5/6 = −1/6.",
+      "2. Division = multiplication par l’inverse : A = (−1/6) × (9/5).",
+      "3. Simplification avant calcul : A = −(1 × 3 × 3)/(2 × 3 × 5) = −3/10."
+    ],
+    "commonTrap": "Ne pas oublier de mettre au même dénominateur avant la division, ni le signe « − ».",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Priorité des parenthèses respectée",
+        "checkHint": "2/3 − 5/6 = −1/6 calculé en premier."
+      },
+      {
+        "id": "r1",
+        "label": "Division transformée en multiplication par l’inverse",
+        "checkHint": "× 9/5 bien écrit."
+      },
+      {
+        "id": "r2",
+        "label": "Fraction finale simplifiée et irréductible",
+        "checkHint": "−3/10 avec le signe correct."
+      }
+    ]
+  },
+  {
+    "id": "pp_m_eq_1",
+    "subjectId": "maths",
+    "chapterId": "m_eq",
+    "notionId": "m.4.lit_prob",
+    "methodId": "m_eq:m2",
+    "title": "Mettre un problème en équation et rédiger les 4 étapes",
+    "tier": 3,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier + stylo",
+    "prompt": "Un rectangle a pour largeur x cm et pour longueur (x + 6) cm. Son périmètre vaut 44 cm. Détermine sa largeur et sa longueur.",
+    "modelSolution": [
+      "1. Choix de l’inconnue : soit x la largeur du rectangle (en cm).",
+      "2. Mise en équation : 2(x + x + 6) = 44, soit 4x + 12 = 44.",
+      "3. Résolution : 4x = 32 donc x = 8.",
+      "4. Vérification & conclusion : largeur = 8 cm, longueur = 14 cm (périmètre = 2×(8+14) = 44 cm)."
+    ],
+    "commonTrap": "Ne pas oublier le facteur 2 dans la formule du périmètre d’un rectangle !",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Inconnue x clairement définie avec son unité",
+        "checkHint": "« Soit x la largeur en cm »."
+      },
+      {
+        "id": "r1",
+        "label": "Équation correcte et résolue proprement",
+        "checkHint": "4x + 12 = 44 → x = 8."
+      },
+      {
+        "id": "r2",
+        "label": "Vérification et phrase-réponse complète",
+        "checkHint": "Largeur 8 cm et longueur 14 cm."
+      }
+    ]
+  },
+  {
+    "id": "pp_m_proba_1",
+    "subjectId": "maths",
+    "chapterId": "m_proba",
+    "notionId": "m.4.proba_base",
+    "methodId": "m_proba:m0",
+    "title": "Rédiger un calcul de probabilité en équiprobabilité",
+    "tier": 2,
+    "estimatedMinutes": 3,
+    "materialsHint": "Cahier + stylo",
+    "prompt": "Une urne opaque contient 5 boules bleues, 4 rouges et 3 vertes indiscernables au toucher. Calcule la probabilité de tirer une boule rouge, puis celle de ne pas tirer une boule verte.",
+    "modelSolution": [
+      "1. Total d’issues équiprobables : 5 + 4 + 3 = 12 boules.",
+      "2. P(Rouge) = 4/12 = 1/3.",
+      "3. P(non Verte) = 1 − 3/12 = 9/12 = 3/4."
+    ],
+    "commonTrap": "Bien justifier l’équiprobabilité (« boules indiscernables au toucher ») et simplifier les fractions.",
+    "rubric": [
+      {
+        "id": "r0",
+        "label": "Nombre total d’issues calculé",
+        "checkHint": "12 boules au total."
+      },
+      {
+        "id": "r1",
+        "label": "Fraction simplifiée pour P(Rouge)",
+        "checkHint": "4/12 = 1/3."
+      },
+      {
+        "id": "r2",
+        "label": "Événement contraire correctement rédigé",
+        "checkHint": "P(non Verte) = 1 − 3/12 = 3/4."
+      }
+    ]
+  },
+  {
+    "id": "paper:maths:lit-dev-reduire",
+    "subjectId": "maths",
+    "chapterId": "m_lit",
+    "notionId": "m.4.lit_red_dev",
+    "methodId": "m_lit:m0",
+    "title": "Développer, réduire et tester une expression littérale",
+    "tier": 2,
+    "estimatedMinutes": 4,
+    "materialsHint": "Cahier, stylo.",
+    "prompt": "Sur ton cahier, développe et réduis A = 3(2x − 5) − (4x − 7), puis teste ton résultat avec x = 2.",
+    "modelSolution": [
+      "1. On distribue 3 sur (2x − 5) : 3 × 2x − 3 × 5 = 6x − 15.",
+      "2. On supprime la parenthèse précédée d’un signe « − » en changeant tous les signes : −(4x − 7) = −4x + 7.",
+      "3. On regroupe les familles : A = (6x − 4x) + (−15 + 7) = 2x − 8.",
+      "4. Test pour x = 2 : départ = 3(4 − 5) − (8 − 7) = −3 − 1 = −4 ; résultat réduit = 2(2) − 8 = −4. C’est vérifié !"
+    ],
+    "commonTrap": "Oublier de distribuer le signe « − » devant la deuxième parenthèse (−(4x − 7) donne +7 et non −7).",
+    "rubric": [
+      {
+        "id": "lit-dist",
+        "label": "Simple distributivité correcte",
+        "checkHint": "3(2x − 5) = 6x − 15."
+      },
+      {
+        "id": "lit-sign",
+        "label": "Signe « − » devant la parenthèse inversé partout",
+        "checkHint": "−(4x − 7) = −4x + 7."
+      },
+      {
+        "id": "lit-check",
+        "label": "Vérification numérique effectuée",
+        "checkHint": "Même valeur (−4) pour x = 2 dans les deux formes."
       }
     ]
   }

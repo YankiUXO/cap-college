@@ -2,6 +2,21 @@ import React, { useId, useMemo, useState } from 'react';
 import type { InteractiveLabDescriptor } from '../../core/types';
 import { normalizeText, nrm } from '../../core/grading';
 import { createRng, hashStr, sample, shuffle } from '../../core/rng';
+import {
+  LaboBalanceEq,
+  LaboFractions,
+  LaboProbasStats,
+  LaboRelatifs,
+  LaboSolides,
+  LaboThales,
+} from './labs/MathsLabs';
+import {
+  LaboLoisElec,
+  LaboMouvement,
+  LaboPhraseComplexe,
+  LaboScratch,
+  LaboSignaux,
+} from './labs/PhysTechFrLabs';
 
 interface InteractiveLabWidgetProps {
   descriptor: InteractiveLabDescriptor;
@@ -67,7 +82,7 @@ export function shuffleTokensDeterministically(
 }
 
 /**
- * Unified React registry for all 16 interactive disciplinary lab widgets.
+ * Unified React registry for all 27 interactive disciplinary lab widgets.
  * Pure React + local theme-aware inline SVG — ZERO external assets, ZERO eval, ZERO /20.
  */
 export const InteractiveLabWidget: React.FC<InteractiveLabWidgetProps> = ({ descriptor }) => {
@@ -96,6 +111,17 @@ export const InteractiveLabWidget: React.FC<InteractiveLabWidgetProps> = ({ desc
         {descriptor.id === 'labo_lang_builder' && <LaboLangBuilder descriptor={descriptor} />}
         {descriptor.id === 'labo_lang_choice' && <LaboLangChoice descriptor={descriptor} />}
         {descriptor.id === 'labo' && <LaboCircuit />}
+        {descriptor.id === 'labo_relatifs' && <LaboRelatifs descriptor={descriptor} />}
+        {descriptor.id === 'labo_fractions' && <LaboFractions descriptor={descriptor} />}
+        {descriptor.id === 'labo_balance_eq' && <LaboBalanceEq descriptor={descriptor} />}
+        {descriptor.id === 'labo_thales' && <LaboThales descriptor={descriptor} />}
+        {descriptor.id === 'labo_solides' && <LaboSolides descriptor={descriptor} />}
+        {descriptor.id === 'labo_probas_stats' && <LaboProbasStats descriptor={descriptor} />}
+        {descriptor.id === 'labo_lois_elec' && <LaboLoisElec descriptor={descriptor} />}
+        {descriptor.id === 'labo_mouvement' && <LaboMouvement descriptor={descriptor} />}
+        {descriptor.id === 'labo_signaux' && <LaboSignaux descriptor={descriptor} />}
+        {descriptor.id === 'labo_phrase_complexe' && <LaboPhraseComplexe descriptor={descriptor} />}
+        {descriptor.id === 'labo_scratch' && <LaboScratch descriptor={descriptor} />}
       </React.Fragment>
     </div>
   );
@@ -2069,7 +2095,7 @@ interface MapSpot {
   info: string;
 }
 
-type MapKey = 'monde' | 'france' | 'ue' | 'peuplement';
+type MapKey = 'monde' | 'france' | 'ue' | 'peuplement' | 'urbanisation' | 'mobilites';
 
 const MAP_CONFIGS: Record<MapKey, { label: string; spots: MapSpot[] }> = {
   monde: {
@@ -2155,6 +2181,26 @@ const MAP_CONFIGS: Record<MapKey, { label: string; spots: MapSpot[] }> = {
       { n: 5, x: 196, y: 126, name: 'Golfe de Guinée', info: 'Foyer secondaire en très forte croissance démographique (Nigeria).' },
     ],
   },
+  urbanisation: {
+    label: 'Métropoles mondiales & urbanisation (4e)',
+    spots: [
+      { n: 1, x: 112, y: 74, name: 'New York', info: 'Ville mondiale majeure (finance Wall Street, ONU, métropole de la mégalopole nord-américaine).' },
+      { n: 2, x: 198, y: 60, name: 'Londres & Paris', info: 'Grandes métropoles européennes connectées par hubs aériens et ferroviaires.' },
+      { n: 3, x: 342, y: 78, name: 'Tokyo', info: 'Première mégapole mondiale (> 37 M d’habitants) au cœur de la mégalopole japonaise.' },
+      { n: 4, x: 196, y: 126, name: 'Lagos', info: 'Métropole africaine à très forte croissance urbaine (défis des infrastructures et bidonvilles).' },
+      { n: 5, x: 274, y: 108, name: 'Mumbai', info: 'Grande métropole émergente d’Inde combinant quartiers d’affaires et habitat informel.' },
+    ],
+  },
+  mobilites: {
+    label: 'Grandes mobilités humaines transnationales (4e)',
+    spots: [
+      { n: 1, x: 100, y: 88, name: 'Frontière Mexique – États-Unis', info: 'Couloir migratoire majeur Amérique latine → Amérique du Nord.' },
+      { n: 2, x: 204, y: 84, name: 'Bassin méditerranéen', info: 'Double espace de mobilités : tourisme balnéaire massif ET routes migratoires vers l’UE.' },
+      { n: 3, x: 242, y: 98, name: 'Pays du Golfe (Dubaï, Qatar)', info: 'Pôle d’attraction majeur de travailleurs migrants venus d’Asie du Sud et d’Afrique de l’Est.' },
+      { n: 4, x: 202, y: 62, name: 'Europe occidentale', info: 'Première destination touristique mondiale (France, Espagne, Italie) et espace d’accueil.' },
+      { n: 5, x: 318, y: 108, name: 'Asie du Sud-Est', info: 'Forte croissance du tourisme international et des flux d’étudiants/travailleurs qualifiés.' },
+    ],
+  },
 };
 
 const LaboCarteReperes: React.FC<{
@@ -2168,7 +2214,11 @@ const LaboCarteReperes: React.FC<{
         ? 'ue'
         : rawMap === 'peuplement'
           ? 'peuplement'
-          : 'monde';
+          : rawMap === 'urbanisation'
+            ? 'urbanisation'
+            : rawMap === 'mobilites'
+              ? 'mobilites'
+              : 'monde';
 
   const config = MAP_CONFIGS[mapKey];
   const spots = config.spots;

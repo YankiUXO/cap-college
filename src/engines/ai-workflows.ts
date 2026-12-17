@@ -768,6 +768,11 @@ const GENERATED_QUESTIONS_SCHEMA: Record<string, unknown> = {
             description: '2 progressive hints (level 1 gentle, level 2 concrete).',
           },
           tier: { type: 'integer', minimum: 1, maximum: 4 },
+          calculator: {
+            type: 'string',
+            enum: ['allowed', 'forbidden'],
+            description: 'Optional calculator authorization (forbidden for mental math, allowed for non-exact roots, trigonometry, pi, or complex decimals).',
+          },
         },
         required: ['type', 'prompt', 'explanation'],
       },
@@ -835,6 +840,12 @@ export function validateAndSanitizeAiQuestions(
           .map((h) => sanitizeHtml(h.trim()))
           .slice(0, 2)
       : undefined;
+    const calculator: 'allowed' | 'forbidden' | undefined =
+      q['calculator'] === 'allowed'
+        ? 'allowed'
+        : q['calculator'] === 'forbidden'
+          ? 'forbidden'
+          : undefined;
 
     const base = {
       id: `${opts.idPrefix}_${i + 1}`,
@@ -845,6 +856,7 @@ export function validateAndSanitizeAiQuestions(
       chapterId: opts.chapterId,
       subjectId: opts.subjectId,
       ...(hints && hints.length > 0 ? { hints } : {}),
+      ...(calculator ? { calculator } : {}),
     };
 
     if (type === 'qcm') {

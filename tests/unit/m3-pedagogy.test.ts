@@ -71,8 +71,8 @@ describe('M3 — Invisible Pedagogical Engines (FSRS, Card Flow, Orchestrator, B
       hasNotebook: true,
       seed: 'test-session-1',
     });
-    expect(sessWithNotebook.cards.length).toBeGreaterThanOrEqual(8);
-    expect(sessWithNotebook.cards.length).toBeLessThanOrEqual(10);
+    expect(sessWithNotebook.cards.length).toBeGreaterThanOrEqual(12);
+    expect(sessWithNotebook.cards.length).toBeLessThanOrEqual(20);
     expect(sessWithNotebook.subjectsIncluded.length).toBeGreaterThanOrEqual(2);
     expect(sessWithNotebook.cards[0]?.chapterId).toBe('p_tens');
     expect(sessWithNotebook.cards.some((c) => c.phase === 'paper_pencil')).toBe(true);

@@ -20,7 +20,7 @@
       "shortName": "Maths",
       "color": "#2563eb",
       "desc": "Nombres et calculs, géométrie, grandeurs et mesures, données. Beaucoup d’exercices sont générés automatiquement: les valeurs changent à chaque essai. Chaque chapitre comporte une partie « Dans la vraie vie » et des problèmes concrets.",
-      "chapterCount": 16
+      "chapterCount": 19
     },
     {
       "id": "fr",
@@ -84,7 +84,7 @@
   ],
   "counts": {
     "subjects": 8,
-    "chapters": 65,
+    "chapters": 68,
     "gradeNotions": 182,
     "prereqRefNotions": 141,
     "totalNotions": 323,
@@ -102,21 +102,21 @@
       "cloze": 18,
       "essay": 41
     },
-    "flashcards": 909,
-    "glossary": 654,
+    "flashcards": 948,
+    "glossary": 685,
     "timeline": 66,
     "dsts": 98,
-    "methods": 262,
-    "rules": 262,
-    "widgets": 23,
-    "svgAstField": 384,
+    "methods": 271,
+    "rules": 274,
+    "widgets": 41,
+    "svgAstField": 386,
     "svgAstInline": 23,
-    "svgAstTotal": 407,
+    "svgAstTotal": 409,
     "workedExamples": 135,
-    "pitfalls": 91,
-    "laws": 160,
-    "formulas": 46,
+    "pitfalls": 99,
+    "laws": 171,
+    "formulas": 50,
     "nestedFormulasInLaws": 23,
-    "wiredChapters": 65
+    "wiredChapters": 68
   }
 }

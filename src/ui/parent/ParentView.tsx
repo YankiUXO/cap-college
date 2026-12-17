@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { getAiDailyUsage, isAiReady } from '../../core/ai-connector';
+import { plainTitle } from '../../core/sanitize';
+import type { ChapterClassStatus, SubjectId } from '../../core/types';
 import { computeParentDigest, renderParentPrintableHtml } from '../../engines/parent-analytics';
 import { hashPin, verifyPin } from '../../storage/db';
 import { useApp } from '../state/AppContext';
@@ -17,8 +19,18 @@ export const ParentView: React.FC = () => {
   const [showPinConfig, setShowPinConfig] = useState(false);
   const [newPin, setNewPin] = useState('');
   const [pinConfigError, setPinConfigError] = useState('');
+  const [classPlanSubject, setClassPlanSubject] = useState<SubjectId>('maths');
 
   const digest = useMemo(() => computeParentDigest(db, contentIndex), [db, contentIndex]);
+  const subjects = useMemo(() => contentIndex.getSubjects(), [contentIndex]);
+  const classPlanChapters = useMemo(
+    () =>
+      contentIndex
+        .getChapters({ level: '4e', subjectId: classPlanSubject })
+        .filter((c) => !/_5e$/.test(c.id) && !/^m4_annales_/.test(c.id)),
+    [contentIndex, classPlanSubject],
+  );
+  const chapterStatusMap = db.settings.chapterStatus ?? {};
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -500,6 +512,102 @@ export const ParentView: React.FC = () => {
                 Aucune illusion de compétence (« Sûr mais faux ») signalée sur les séances récentes.
               </p>
             )}
+          </section>
+
+          {/* 5. Programme suivi en classe (4e) — pilotage parent/élève */}
+          <section
+            data-testid="parent-chapter-status-section"
+            className="no-print cap-card p-5 space-y-3"
+          >
+            <div className="space-y-0.5">
+              <h2 className="text-base font-extrabold m-0">
+                Programme suivi en classe (4e)
+              </h2>
+              <p className="text-xs text-[var(--muted)] m-0">
+                Indiquez les chapitres déjà vus ou en cours au collège : les séances de 25 min donneront la priorité à ces chapitres et mettront de côté ceux à venir.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choisir une matière">
+              {subjects.map((sub) => {
+                const active = classPlanSubject === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    data-testid={`parent-plan-subject-${sub.id}`}
+                    aria-pressed={active}
+                    onClick={() => setClassPlanSubject(sub.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                        : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--border-strong)]'
+                    }`}
+                  >
+                    {sub.shortName}
+                  </button>
+                );
+              })}
+            </div>
+
+            <ul className="list-none p-0 m-0 space-y-2">
+              {classPlanChapters.map((ch) => {
+                const st: ChapterClassStatus = chapterStatusMap[ch.id] ?? 'upcoming';
+                return (
+                  <li
+                    key={ch.id}
+                    data-testid={`parent-chapter-row-${ch.id}`}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[var(--ink)]">
+                        {plainTitle(ch.title)}
+                      </div>
+                      <div className="text-[11px] text-[var(--muted)]">{ch.theme}</div>
+                    </div>
+                    <div
+                      role="group"
+                      aria-label={`Statut de ${plainTitle(ch.title)}`}
+                      className="flex items-center gap-1 shrink-0"
+                    >
+                      {(
+                        [
+                          { id: 'current', label: '📍 En cours' },
+                          { id: 'done', label: '✓ Vu' },
+                          { id: 'upcoming', label: '⏳ À venir' },
+                        ] as { id: ChapterClassStatus; label: string }[]
+                      ).map((opt) => {
+                        const isSelected = st === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            data-testid={`parent-status-${ch.id}-${opt.id}`}
+                            aria-pressed={isSelected}
+                            onClick={() =>
+                              updateSettings({
+                                chapterStatus: { [ch.id]: opt.id },
+                              })
+                            }
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${
+                              isSelected
+                                ? opt.id === 'done'
+                                  ? 'bg-[var(--emerald-soft)] text-[var(--emerald)] border-[var(--emerald)]/40'
+                                  : opt.id === 'current'
+                                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40'
+                                    : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-strong)]'
+                                : 'bg-transparent text-[var(--muted)] border-transparent hover:bg-[var(--surface)]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         </div>
       )}

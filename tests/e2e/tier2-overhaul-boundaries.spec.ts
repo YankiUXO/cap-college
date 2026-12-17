@@ -634,13 +634,11 @@ test.describe('Tier 2 — Overhaul Boundary & Corner Cases (BVA)', () => {
   }) => {
     await openFreshApp(page, ROUTES.explorer);
 
-    // Explorer 4 tabs + SVG labs
+    // Explorer 2-view tabs (Comprendre le cours + Fiche de révision) + SVG labs
     const pythDetail = await openExplorerChapter(page, 'maths', 'm_pyth');
     for (const tabRegex of [
       EXPLORER_TAB_COURS,
-      EXPLORER_TAB_METHODS,
-      EXPLORER_TAB_EXAMPLES,
-      EXPLORER_TAB_GLOSSARY,
+      /fiche(?:\s+de\s+r[ée]vision)?/i,
     ]) {
       await clickExplorerTab(pythDetail, tabRegex);
       await waitNextAnimationFrame(page);

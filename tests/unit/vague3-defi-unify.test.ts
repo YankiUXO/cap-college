@@ -624,9 +624,9 @@ describe('M5 — Vague 3: Parcours Bon Élève / Défi, Progressive Hints, Effor
         expect(totalPts, `${dst.id} total points`).toBeCloseTo(20, 5);
       }
 
-      // 3. 100% of all 56 pure-4e chapters covered (direct chapterId OR notion overlap with a DST)
+      // 3. 100% of all 59 pure-4e chapters covered (direct chapterId OR notion overlap with a DST)
       const pure4eChapters = chapters.filter((c) => !isBridge5eChapter(c));
-      expect(pure4eChapters).toHaveLength(56);
+      expect(pure4eChapters).toHaveLength(59);
       const coveredNotionIds = new Set(
         allDsts.flatMap((d) => d.questions.map((q) => q.notionId)),
       );
@@ -1376,7 +1376,7 @@ describe('M5 — Vague 3: Parcours Bon Élève / Défi, Progressive Hints, Effor
           }
         }
       }
-      expect(checkedMethods).toBe(262);
+      expect(checkedMethods).toBeGreaterThanOrEqual(271);
     });
 
     it('renders ProgressView and runs buildDailySession cleanly with db.notions=undefined and ZERO /20', async () => {

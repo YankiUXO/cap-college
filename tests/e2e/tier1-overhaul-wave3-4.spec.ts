@@ -57,18 +57,16 @@ async function moveRangeSlider(slider: Locator, targetValue: string): Promise<vo
 
 async function readWorkedExampleHeadings(detail: Locator): Promise<string[]> {
   const headingsRaw = await detail
-    .locator('h3, h4, summary, button[aria-expanded]')
+    .locator('[data-testid="explorer-worked-example"]')
     .evaluateAll((els) =>
-      els
-        .filter((el) => !el.closest('[data-testid="explorer-lab-container"]'))
-        .map((el) => (el.textContent ?? '').trim()),
+      els.map((el) => {
+        const titleEl =
+          el.querySelector('button > span:first-child') ??
+          el.querySelector('div.font-bold, h3, h4, summary');
+        return ((titleEl ?? el).textContent ?? '').replace(/\s+/g, ' ').trim();
+      }),
     );
-  return headingsRaw.filter(
-    (h) =>
-      h.length > 5 &&
-      !/^exemples?(?:\s+(?:r[ée]solus?|corrig[ée]s?))?(?:\s*\(\d+\))?$/i.test(h) &&
-      !/^labos?\s+interactifs/i.test(h),
-  );
+  return headingsRaw.filter((h) => h.length > 5);
 }
 
 test.describe('Tier 1 — Wave 3 & Wave 4 Overhaul (F19–F31)', () => {

@@ -5,6 +5,7 @@ export const GUIDED_PHASES: readonly CardPhase[] = [
   'worked_example',
   'fading',
   'paper_pencil',
+  'revision_sheet',
 ] as const;
 
 export const CONFIDENCE_CALIBRATED_PHASES: readonly CardPhase[] = [
@@ -19,6 +20,7 @@ export const PHASE_LABELS: Readonly<Record<CardPhase, string>> = {
   autonomy: 'En autonomie',
   paper_pencil: 'Sur ton cahier',
   flashcard_recall: 'Rappel rapide',
+  revision_sheet: 'Fiche de révision',
 };
 
 /**
@@ -52,7 +54,7 @@ export function getInitialPhase(
 /**
  * Hard Invariant (Q5 / PROJECT.md §3):
  * Confidence calibration ("Sûr / Hésitant / Au hasard") is requested ONLY on
- * `'autonomy'` and `'flashcard_recall'` — NEVER on guided phases (`amorce`, `worked_example`, `fading`, `paper_pencil`).
+ * `'autonomy'` and `'flashcard_recall'` — NEVER on guided phases (`amorce`, `worked_example`, `fading`, `paper_pencil`, `revision_sheet`).
  */
 export function requiresConfidenceCalibration(phase: CardPhase): boolean {
   return phase === 'autonomy' || phase === 'flashcard_recall';
@@ -63,7 +65,8 @@ export function isGuidedPhase(phase: CardPhase): boolean {
     phase === 'amorce' ||
     phase === 'worked_example' ||
     phase === 'fading' ||
-    phase === 'paper_pencil'
+    phase === 'paper_pencil' ||
+    phase === 'revision_sheet'
   );
 }
 

@@ -1877,7 +1877,7 @@
     "id": "m.4.frac_ops",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_rel",
+    "chapterId": "m_frac",
     "label": "Opérations, inverse et quotients de fractions",
     "prereqs": [
       "m.5.frac_add",
@@ -1947,7 +1947,7 @@
     "id": "m.4.lit_eq",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_lit",
+    "chapterId": "m_eq",
     "label": "Équations du premier degré",
     "prereqs": [
       "m.5.lit_test",
@@ -1970,7 +1970,7 @@
     "id": "m.4.lit_prob",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_lit",
+    "chapterId": "m_eq",
     "label": "Substitution et mise en équation",
     "prereqs": [
       "m.5.lit_subst",
@@ -2030,7 +2030,7 @@
     "id": "m.4.proba_base",
     "subjectId": "maths",
     "level": "4e",
-    "chapterId": "m_stat",
+    "chapterId": "m_proba",
     "label": "Probabilités simples et événement contraire",
     "prereqs": [
       "m.5.frac_cmp"

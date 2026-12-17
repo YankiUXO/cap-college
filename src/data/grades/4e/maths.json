@@ -6,7 +6,7 @@
     "shortName": "Maths",
     "color": "#2563eb",
     "desc": "Nombres et calculs, géométrie, grandeurs et mesures, données. Beaucoup d’exercices sont générés automatiquement: les valeurs changent à chaque essai. Chaque chapitre comporte une partie « Dans la vraie vie » et des problèmes concrets.",
-    "chapterCount": 16
+    "chapterCount": 19
   },
   "chapters": [
     {
@@ -628,13 +628,12 @@
       "id": "m_rel",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Nombres relatifs et fractions",
+      "title": "Nombres relatifs : opérations et priorités",
       "theme": "Nombres et calculs",
       "notions": [
         "m.4.rel_add_sub",
         "m.4.rel_mul_div",
-        "m.4.rel_prio",
-        "m.4.frac_ops"
+        "m.4.rel_prio"
       ],
       "defaultNotion": "m.4.rel_add_sub",
       "tagToNotion": {
@@ -664,6 +663,10 @@
                 ]
               ]
             ]
+          },
+          "widget": {
+            "id": "labo_relatifs",
+            "mode": "add"
           }
         },
         {
@@ -690,85 +693,17 @@
           }
         },
         {
-          "heading": "Additionner, soustraire et multiplier des fractions",
-          "html": "<p>Une fraction de nombres relatifs se ramène toujours à une fraction de dénominateur positif: on place le signe au numérateur avant de calculer.</p><div class=\"law\"><b>Addition et soustraction.</b> On écrit les fractions avec un <b>même dénominateur positif</b> (de préférence le plus petit multiple commun), on additionne ou soustrait les numérateurs, on garde le dénominateur.<br><b>Multiplication.</b> On multiplie les numérateurs entre eux et les dénominateurs entre eux: (a/b) × (c/d) = (a × c)/(b × d), en simplifiant <b>avant</b> d’effectuer les produits.</div><div class=\"formula\">a/k + b/k = (a + b)/k; (a/b) × (c/d) = (a × c)/(b × d); (a/b) ÷ (c/d) = (a/b) × (d/c) (b, d, k non nuls; c non nul pour la division).</div><table class=\"t\"><tr><th>Opération</th><th>Méthode</th><th>Exemple</th></tr><tr><td>Addition / soustraction</td><td>Même dénominateur, puis numérateurs</td><td>2/3 + 1/6 = 4/6 + 1/6 = 5/6</td></tr><tr><td>Multiplication</td><td>Numérateurs ensemble, dénominateurs ensemble</td><td>3/4 × 8/9 = 24/36 = 2/3</td></tr><tr><td>Division</td><td>Multiplier par l’inverse du diviseur</td><td>2/5 ÷ 3/4 = 2/5 × 4/3 = 8/15</td></tr></table><div class=\"ok\"><b>Rédaction attendue au DST.</b><br>E = −5/6 + 7/9 = −15/18 + 14/18 = <b>−1/18</b>.<br>F = (−14/15) × (25/(−21)): deux signes « − », le produit est positif. F = (2 × 7 × 5 × 5)/(3 × 5 × 3 × 7) = (2 × 5)/(3 × 3) = <b>10/9</b>. On n’a jamais calculé 14 × 25: on a décomposé puis barré 7 et 5.</div>"
-        },
-        {
-          "heading": "Inverse d’un nombre et division de fractions",
-          "html": "<div class=\"law\"><b>Inverse.</b> Deux nombres sont inverses quand leur produit vaut 1. L’inverse de x (x ≠ 0) est 1/x; l’inverse de a/b est b/a. <b>0 n’a pas d’inverse</b>, car 0 × n’importe quel nombre = 0.<br><b>Diviser par un nombre non nul revient à multiplier par son inverse</b>: (a/b) ÷ (c/d) = (a/b) × (d/c).</div><table class=\"t\"><tr><th>Nombre</th><th>Opposé (somme nulle)</th><th>Inverse (produit égal à 1)</th></tr><tr><td>5</td><td>−5</td><td>1/5</td></tr><tr><td>−3</td><td>3</td><td>−1/3</td></tr><tr><td>2/7</td><td>−2/7</td><td>7/2</td></tr><tr><td>−2/7</td><td>2/7</td><td>−7/2</td></tr><tr><td>0,25</td><td>−0,25</td><td>4</td></tr></table><p>L’opposé change le signe; l’inverse <b>garde le signe</b> et retourne la fraction.</p><div class=\"ok\"><b>Rédaction attendue au DST (calcul type brevet).</b><br>G = 1 − 3/4 ÷ 9/8. La division est prioritaire: G = 1 − 3/4 × 8/9 = 1 − 24/36 = 1 − 2/3 = 3/3 − 2/3 = <b>1/3</b>.<br>H = 1 − 3/4 × 2/3 = 1 − 6/12 = 1 − 1/2 = <b>1/2</b>.</div><div class=\"warn\"><b>Pièges classiques.</b> Inverser la <b>première</b> fraction au lieu du diviseur; dire que l’inverse de −2/7 est 7/2 (il garde le signe: −7/2); mettre au même dénominateur pour multiplier (inutile et source d’erreurs); additionner les dénominateurs entre eux (2/3 + 1/6 ≠ 3/9).</div>",
-          "fig": {
-            "$fig": "FLOW",
-            "args": [
-              720,
-              210,
-              [
-                [
-                  "S1",
-                  140,
-                  55,
-                  "Somme a/b + c/d",
-                  "#2563eb"
-                ],
-                [
-                  "S2",
-                  560,
-                  55,
-                  "Même dénominateur puis numérateurs",
-                  "#16a34a"
-                ],
-                [
-                  "D1",
-                  140,
-                  155,
-                  "Quotient (a/b) ÷ (c/d)",
-                  "#ea580c"
-                ],
-                [
-                  "D2",
-                  560,
-                  155,
-                  "Multiplier par l’inverse d/c",
-                  "#9333ea"
-                ]
-              ],
-              [
-                [
-                  "S1",
-                  "S2",
-                  "Dénominateur commun"
-                ],
-                [
-                  "D1",
-                  "D2",
-                  "Inverse du diviseur"
-                ]
-              ],
-              {
-                "bw": 245,
-                "bh": 54
-              }
-            ]
-          }
-        },
-        {
-          "heading": "Dans la vraie vie: écarts, soldes et parts",
-          "html": "<p>Les nombres négatifs et les fractions se croisent tous les jours dès qu’on mesure un écart, une dette ou une part. Pour un écart, on calcule <b>plus grande valeur − plus petite valeur</b>; pour « une fraction d’une quantité », on <b>multiplie</b>.</p><table class=\"t\"><tr><th>Situation concrète</th><th>Notion utilisée</th><th>Exemple chiffré</th></tr><tr><td>Météo</td><td>Relatifs: écart de températures</td><td>De −8 °C la nuit à 5 °C l’après-midi: 5 − (−8) = <b>13 °C</b> d’écart.</td></tr><tr><td>Altitudes et profondeurs</td><td>Relatifs: différence</td><td>Sommet de l’Everest (8 849 m) et rive de la mer Morte (−430 m): 8 849 − (−430) = <b>9 279 m</b>.</td></tr><tr><td>Compte bancaire</td><td>Relatifs: solde négatif (découvert)</td><td>Solde 120 €, achat de 185 €: 120 − 185 = <b>−65 €</b>.</td></tr><tr><td>Ascenseur, parking</td><td>Relatifs: étages négatifs</td><td>Du niveau −3 au 5<sup>e</sup> étage: 5 − (−3) = <b>8 étages</b>.</td></tr><tr><td>Fuseaux horaires</td><td>Relatifs: décalages</td><td>New York est à −6 h de Paris: 15 h à Paris → <b>9 h</b> à New York.</td></tr><tr><td>Cuisine</td><td>Fractions d’une quantité</td><td>Les 3/4 d’un paquet de 200 g: 200 × 3 ÷ 4 = <b>150 g</b>.</td></tr><tr><td>Partages et promotions</td><td>Fractions</td><td>« 1/3 du prix offert » sur 45 €: on paie 45 × 2/3 = <b>30 €</b>.</td></tr><tr><td>Musique</td><td>Fractions</td><td>Une noire vaut 1/4 d’une ronde, une croche 1/8: deux croches = une noire.</td></tr></table><div class=\"ok\"><b>Problème rédigé.</b> Une classe de 30 élèves: 2/5 font du sport, et parmi eux 1/3 du football. Sportifs: 2/5 × 30 = 12 élèves. Footballeurs: 1/3 × 12 = 4 élèves, soit 1/3 × 2/5 = 2/15 de la classe. Réflexe: repérer le « zéro » de référence (0 °C, niveau de la mer, compte vide, rez-de-chaussée); au-dessus positif, en dessous négatif.</div>",
-          "fig": {
-            "$fig": "NL",
-            "args": [
-              -5,
-              5,
-              [
-                [
-                  -4,
-                  "−4 °C nuit"
-                ],
-                [
-                  3,
-                  "3 °C midi"
-                ]
-              ]
-            ]
+          "heading": "Démonstration de la règle des signes, cas particuliers et rédaction DST",
+          "html": "<div class=\"law\"><b>Pourquoi (−) × (−) = (+) ?</b> Par distributivité : (−3) × [5 + (−5)] = (−3) × 0 = 0. Or (−3) × 5 = −15, donc (−3) × (−5) doit compenser −15 et vaut nécessairement <b>+15</b>.</div>\n<p><b>Cas particuliers à maîtriser en 4e :</b></p>\n<ul>\n  <li><b>Signe « − » devant une parenthèse</b> : −(−7) = +7 et −(3 − 8) = −(−5) = +5.</li>\n  <li><b>Produit de plusieurs facteurs</b> : compte le nombre de facteurs négatifs (pair → positif ; impair → négatif).</li>\n  <li><b>Piège des carrés</b> : (−5)<sup>2</sup> = +25 mais −5<sup>2</sup> = −(5 × 5) = −25 !</li>\n</ul>\n<div class=\"ok\"><b>Rédaction attendue au contrôle :</b> une seule égalité par ligne, en soulignant l’opération prioritaire à chaque étape :<br>A = −4 + 3 × (−6) = −4 + (−18) = <b>−22</b>.</div>",
+          "checkpoint": {
+            "question": "Que vaut l’expression −3² + (−3)² ?",
+            "options": [
+              "0",
+              "18",
+              "−18"
+            ],
+            "answer": 0,
+            "explanation": "−3² = −(3×3) = −9, tandis que (−3)² = (−3)×(−3) = +9. Leur somme vaut −9 + 9 = 0."
           }
         }
       ],
@@ -805,30 +740,6 @@
           "lessonIndex": 2,
           "heading": "Enchaînements d’opérations et priorités",
           "html": "<b>Rédaction attendue au DST.</b> On recopie toute l’expression à chaque ligne, avec un seul signe = par ligne.<br>D = 5 − 3 × (2 − 6)<br>D = 5 − 3 × (−4)<br>D = 5 − (−12)<br>D = 5 + 12<br>D = <b>17</b>."
-        },
-        {
-          "id": "m_rel:ok3",
-          "kind": "worked_example",
-          "chapterId": "m_rel",
-          "lessonIndex": 3,
-          "heading": "Additionner, soustraire et multiplier des fractions",
-          "html": "<b>Rédaction attendue au DST.</b><br>E = −5/6 + 7/9 = −15/18 + 14/18 = <b>−1/18</b>.<br>F = (−14/15) × (25/(−21)): deux signes « − », le produit est positif. F = (2 × 7 × 5 × 5)/(3 × 5 × 3 × 7) = (2 × 5)/(3 × 3) = <b>10/9</b>. On n’a jamais calculé 14 × 25: on a décomposé puis barré 7 et 5."
-        },
-        {
-          "id": "m_rel:ok4",
-          "kind": "worked_example",
-          "chapterId": "m_rel",
-          "lessonIndex": 4,
-          "heading": "Inverse d’un nombre et division de fractions",
-          "html": "<b>Rédaction attendue au DST (calcul type brevet).</b><br>G = 1 − 3/4 ÷ 9/8. La division est prioritaire: G = 1 − 3/4 × 8/9 = 1 − 24/36 = 1 − 2/3 = 3/3 − 2/3 = <b>1/3</b>.<br>H = 1 − 3/4 × 2/3 = 1 − 6/12 = 1 − 1/2 = <b>1/2</b>."
-        },
-        {
-          "id": "m_rel:ok5",
-          "kind": "worked_example",
-          "chapterId": "m_rel",
-          "lessonIndex": 5,
-          "heading": "Dans la vraie vie: écarts, soldes et parts",
-          "html": "<b>Problème rédigé.</b> Une classe de 30 élèves: 2/5 font du sport, et parmi eux 1/3 du football. Sportifs: 2/5 × 30 = 12 élèves. Footballeurs: 1/3 × 12 = 4 élèves, soit 1/3 × 2/5 = 2/15 de la classe. Réflexe: repérer le « zéro » de référence (0 °C, niveau de la mer, compte vide, rez-de-chaussée); au-dessus positif, en dessous négatif."
         }
       ],
       "pitfalls": [
@@ -1016,14 +927,14 @@
             "body": "Produit ou quotient: nombre <b>pair</b> de facteurs négatifs → positif; nombre <b>impair</b> → négatif. Ne s’applique pas aux sommes."
           },
           {
-            "kind": "structure",
-            "title": "Opposé et inverse",
-            "body": "Opposé: x + (−x) = 0 (change le signe). Inverse: x × 1/x = 1 (garde le signe, retourne la fraction). 0 n’a pas d’inverse."
+            "kind": "rule",
+            "title": "Priorités opératoires",
+            "body": "1. Parenthèses les plus intérieures · 2. Puissances · 3. Multiplications et divisions (de gauche à droite) · 4. Additions et soustractions."
           },
           {
-            "kind": "formula",
-            "title": "Les 4 opérations sur les fractions",
-            "body": "+ et −: <b>même dénominateur</b>; ×: numérateurs et dénominateurs entre eux, simplifier avant; ÷: multiplier par l’<b>inverse du diviseur</b>."
+            "kind": "repere",
+            "title": "Signe d’un produit à plusieurs facteurs",
+            "body": "Nombre <b>pair</b> de facteurs négatifs → <b>+</b> · Nombre <b>impair</b> de facteurs négatifs → <b>−</b>."
           }
         ],
         "methods": [
@@ -1041,31 +952,28 @@
             "id": "m_rel:m1",
             "chapterId": "m_rel",
             "subjectId": "maths",
-            "ifAsked": "Additionner ou soustraire deux fractions relatives",
-            "method": "Placer le signe au numérateur, chercher le plus petit multiple commun des dénominateurs, calculer le numérateur puis simplifier. <br><i>Ex. : 3/4 + 5/6 = 9/12 + 10/12 = 19/12.</i>",
-            "trap": "Ne jamais additionner les dénominateurs entre eux.",
-            "notionId": "m.4.frac_ops",
-            "workedExampleId": "m_rel:ok3"
+            "notionId": "m.4.rel_add_sub",
+            "ifAsked": "Additionner ou soustraire plusieurs nombres relatifs",
+            "method": "1. Transformer chaque soustraction en addition de l’opposé.<br>2. Regrouper les positifs ensemble et les négatifs ensemble.<br>3. Conclure avec le signe du groupe le plus grand en distance à zéro.",
+            "trap": "Ne pas appliquer la règle des signes « moins par moins égale plus » à une addition : (−5) + (−3) = −8, pas +8 !"
           },
           {
             "id": "m_rel:m2",
             "chapterId": "m_rel",
             "subjectId": "maths",
-            "ifAsked": "Multiplier ou diviser des fractions relatives",
-            "method": "Pour ÷, remplacer par × l’inverse de la <b>seconde</b> fraction; déterminer le signe, décomposer, barrer les facteurs communs, puis multiplier. <br><i>Ex. : (2/3) ÷ (4/5) = (2/3) × (5/4) = 10/12 = 5/6.</i>",
-            "trap": "L’inverse de −2/7 est −7/2, pas 7/2.",
-            "notionId": "m.4.frac_ops",
-            "workedExampleId": "m_rel:ok1"
+            "notionId": "m.4.rel_mul_div",
+            "ifAsked": "Déterminer rapidement le signe d’un produit ou quotient complexe",
+            "method": "1. Compter uniquement les facteurs négatifs.<br>2. Écrire le signe global devant le calcul.<br>3. Multiplier ou diviser ensuite les distances à zéro.",
+            "trap": "Confondre (−4)² = +16 et −4² = −16."
           },
           {
             "id": "m_rel:m3",
             "chapterId": "m_rel",
             "subjectId": "maths",
-            "ifAsked": "Calculer un écart de température ou d’altitude, ou une fraction d’une quantité",
-            "method": "Écart = plus grande valeur − plus petite valeur; « les 3/4 de 200 g » = 3/4 × 200. <br><i>Ex. : entre −6 °C et +4 °C, l’écart est 4 − (−6) = 10 °C ; les 3/4 de 200 g valent 150 g.</i>",
-            "trap": "Bien écrire le double signe: 8 849 − (−430) = 8 849 + 430.",
-            "notionId": "m.4.frac_ops",
-            "workedExampleId": "m_rel:ok0"
+            "notionId": "m.4.rel_prio",
+            "ifAsked": "Rédiger un enchaînement d’opérations au DST",
+            "method": "1. Repérer les parenthèses et les produits prioritaires.<br>2. Recopier les termes non calculés à leur place exacte sur chaque ligne.<br>3. Vérifier le signe final par ordre de grandeur.",
+            "trap": "Effectuer une addition avant une multiplication placée à sa droite (ex. 5 − 2 × 3 ≠ 3 × 3)."
           }
         ],
         "fig": {
@@ -1106,24 +1014,6 @@
           "points": 1
         },
         {
-          "id": "m_rel:q1",
-          "type": "qcm",
-          "prompt": "L’inverse de −2/7 est…",
-          "answer": 0,
-          "explanation": "L’inverse garde le signe: (−2/7) × (−7/2) = 1.",
-          "tier": 1,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "opts": [
-            "−7/2",
-            "7/2",
-            "2/7",
-            "−2/7"
-          ],
-          "points": 1
-        },
-        {
           "id": "m_rel:q2",
           "type": "tf",
           "prompt": "−3 − (−8) = −11",
@@ -1156,24 +1046,6 @@
           ]
         },
         {
-          "id": "m_rel:q4",
-          "type": "qcm",
-          "prompt": "Quelle fraction est égale à 18/24?",
-          "answer": 0,
-          "explanation": "18/24: on divise par 6 → <b>3/4</b>.",
-          "tier": 1,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "opts": [
-            "3/4",
-            "2/3",
-            "9/16",
-            "6/9"
-          ],
-          "points": 1
-        },
-        {
           "id": "m_rel:q5",
           "type": "num",
           "prompt": "Calcule (−36) ÷ (−4)",
@@ -1204,36 +1076,6 @@
           "points": 1
         },
         {
-          "id": "m_rel:q7",
-          "type": "num",
-          "prompt": "Calcule et simplifie: 2/3 × 9/4 (fraction irréductible)",
-          "answer": "3/2",
-          "explanation": "2 × 9 / (3 × 4) = 18/12 = <b>3/2</b>.",
-          "tier": 2,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "irreducible": true,
-          "acceptFraction": true,
-          "points": 1
-        },
-        {
-          "id": "m_rel:q8",
-          "type": "tf",
-          "prompt": "Pour additionner deux fractions, on additionne les numérateurs et les dénominateurs.",
-          "answer": 1,
-          "explanation": "Faux: on met au <b>même dénominateur</b> puis on additionne seulement les numérateurs.",
-          "tier": 1,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "opts": [
-            "Vrai",
-            "Faux"
-          ],
-          "points": 1
-        },
-        {
           "id": "m_rel:q9",
           "type": "num",
           "prompt": "Il fait −7 °C le matin et la température monte de 12 °C. Quelle est la température l’après-midi?",
@@ -1245,28 +1087,6 @@
           "subjectId": "maths",
           "unit": "°C",
           "points": 1
-        },
-        {
-          "id": "m_rel:q10",
-          "type": "qcm",
-          "prompt": "Combien vaut 1 − 3/4 × 2/3?",
-          "answer": 0,
-          "explanation": "Priorité à la multiplication: 3/4 × 2/3 = 6/12 = 1/2; 1 − 1/2 = <b>1/2</b>.",
-          "tier": 4,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "opts": [
-            "1/2",
-            "1/6",
-            "−1/2",
-            "1/3"
-          ],
-          "points": 1,
-          "hints": [
-            "Repère l'ordre des priorités : la multiplication de fractions passe avant la soustraction.",
-            "Multiplie les deux fractions et simplifie au maximum, puis transforme 1 en fraction de même dénominateur pour soustraire."
-          ]
         },
         {
           "id": "m_rel:q11",
@@ -1337,43 +1157,6 @@
           ]
         },
         {
-          "id": "m_rel:q15",
-          "type": "num",
-          "prompt": "Une recette demande les 3/4 d’un paquet de beurre de 250 g. Quelle masse faut-il?",
-          "answer": 187.5,
-          "explanation": "250 × 3 ÷ 4 = <b>187,5 g</b>.",
-          "tier": 3,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "unit": "g",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1,
-          "hints": [
-            "Prendre une fraction d'une quantité revient à multiplier cette quantité par la fraction.",
-            "Calcule (250 × 3) ÷ 4 (ou divise d'abord 250 par 4 pour obtenir un quart, puis multiplie par 3)."
-          ]
-        },
-        {
-          "id": "m_rel:q16",
-          "type": "num",
-          "prompt": "Dans une classe de 30 élèves, les 2/5 font du sport en club. Combien d’élèves cela représente-t-il?",
-          "answer": 12,
-          "explanation": "30 × 2 ÷ 5 = <b>12 élèves</b>.",
-          "tier": 2,
-          "notionId": "m.4.frac_ops",
-          "chapterId": "m_rel",
-          "subjectId": "maths",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1
-        },
-        {
           "id": "m_rel:q17",
           "type": "qcm",
           "prompt": "Il est 15 h à Paris. New York a un décalage de −6 h. Quelle heure est-il à New York?",
@@ -1400,9 +1183,547 @@
       "gen": [
         "rel_add",
         "rel_mul",
-        "rel_prio",
+        "rel_prio"
+      ],
+      "ngen": 5,
+      "ndst": 4
+    },
+    {
+      "id": "m_frac",
+      "subjectId": "maths",
+      "level": "4e",
+      "title": "Fractions : opérations, simplification et problèmes",
+      "theme": "Nombres et calculs",
+      "notions": [
+        "m.4.frac_ops"
+      ],
+      "defaultNotion": "m.4.frac_ops",
+      "tagToNotion": {
+        "Fractions": "m.4.frac_ops"
+      },
+      "lesson": [
+        {
+          "heading": "Additionner, soustraire et multiplier des fractions",
+          "html": "<p>Une fraction de nombres relatifs se ramène toujours à une fraction de dénominateur positif: on place le signe au numérateur avant de calculer.</p><div class=\"law\"><b>Addition et soustraction.</b> On écrit les fractions avec un <b>même dénominateur positif</b> (de préférence le plus petit multiple commun), on additionne ou soustrait les numérateurs, on garde le dénominateur.<br><b>Multiplication.</b> On multiplie les numérateurs entre eux et les dénominateurs entre eux: (a/b) × (c/d) = (a × c)/(b × d), en simplifiant <b>avant</b> d’effectuer les produits.</div><div class=\"formula\">a/k + b/k = (a + b)/k; (a/b) × (c/d) = (a × c)/(b × d); (a/b) ÷ (c/d) = (a/b) × (d/c) (b, d, k non nuls; c non nul pour la division).</div><table class=\"t\"><tr><th>Opération</th><th>Méthode</th><th>Exemple</th></tr><tr><td>Addition / soustraction</td><td>Même dénominateur, puis numérateurs</td><td>2/3 + 1/6 = 4/6 + 1/6 = 5/6</td></tr><tr><td>Multiplication</td><td>Numérateurs ensemble, dénominateurs ensemble</td><td>3/4 × 8/9 = 24/36 = 2/3</td></tr><tr><td>Division</td><td>Multiplier par l’inverse du diviseur</td><td>2/5 ÷ 3/4 = 2/5 × 4/3 = 8/15</td></tr></table><div class=\"ok\"><b>Rédaction attendue au DST.</b><br>E = −5/6 + 7/9 = −15/18 + 14/18 = <b>−1/18</b>.<br>F = (−14/15) × (25/(−21)): deux signes « − », le produit est positif. F = (2 × 7 × 5 × 5)/(3 × 5 × 3 × 7) = (2 × 5)/(3 × 3) = <b>10/9</b>. On n’a jamais calculé 14 × 25: on a décomposé puis barré 7 et 5.</div>",
+          "widget": {
+            "id": "labo_fractions",
+            "mode": "add"
+          }
+        },
+        {
+          "heading": "Inverse d’un nombre et division de fractions",
+          "html": "<div class=\"law\"><b>Inverse.</b> Deux nombres sont inverses quand leur produit vaut 1. L’inverse de x (x ≠ 0) est 1/x; l’inverse de a/b est b/a. <b>0 n’a pas d’inverse</b>, car 0 × n’importe quel nombre = 0.<br><b>Diviser par un nombre non nul revient à multiplier par son inverse</b>: (a/b) ÷ (c/d) = (a/b) × (d/c).</div><table class=\"t\"><tr><th>Nombre</th><th>Opposé (somme nulle)</th><th>Inverse (produit égal à 1)</th></tr><tr><td>5</td><td>−5</td><td>1/5</td></tr><tr><td>−3</td><td>3</td><td>−1/3</td></tr><tr><td>2/7</td><td>−2/7</td><td>7/2</td></tr><tr><td>−2/7</td><td>2/7</td><td>−7/2</td></tr><tr><td>0,25</td><td>−0,25</td><td>4</td></tr></table><p>L’opposé change le signe; l’inverse <b>garde le signe</b> et retourne la fraction.</p><div class=\"ok\"><b>Rédaction attendue au DST (calcul type brevet).</b><br>G = 1 − 3/4 ÷ 9/8. La division est prioritaire: G = 1 − 3/4 × 8/9 = 1 − 24/36 = 1 − 2/3 = 3/3 − 2/3 = <b>1/3</b>.<br>H = 1 − 3/4 × 2/3 = 1 − 6/12 = 1 − 1/2 = <b>1/2</b>.</div><div class=\"warn\"><b>Pièges classiques.</b> Inverser la <b>première</b> fraction au lieu du diviseur; dire que l’inverse de −2/7 est 7/2 (il garde le signe: −7/2); mettre au même dénominateur pour multiplier (inutile et source d’erreurs); additionner les dénominateurs entre eux (2/3 + 1/6 ≠ 3/9).</div>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              720,
+              210,
+              [
+                [
+                  "S1",
+                  140,
+                  55,
+                  "Somme a/b + c/d",
+                  "#2563eb"
+                ],
+                [
+                  "S2",
+                  560,
+                  55,
+                  "Même dénominateur puis numérateurs",
+                  "#16a34a"
+                ],
+                [
+                  "D1",
+                  140,
+                  155,
+                  "Quotient (a/b) ÷ (c/d)",
+                  "#ea580c"
+                ],
+                [
+                  "D2",
+                  560,
+                  155,
+                  "Multiplier par l’inverse d/c",
+                  "#9333ea"
+                ]
+              ],
+              [
+                [
+                  "S1",
+                  "S2",
+                  "Dénominateur commun"
+                ],
+                [
+                  "D1",
+                  "D2",
+                  "Inverse du diviseur"
+                ]
+              ],
+              {
+                "bw": 245,
+                "bh": 54
+              }
+            ]
+          }
+        },
+        {
+          "heading": "Dans la vraie vie: écarts, soldes et parts",
+          "html": "<p>Les nombres négatifs et les fractions se croisent tous les jours dès qu’on mesure un écart, une dette ou une part. Pour un écart, on calcule <b>plus grande valeur − plus petite valeur</b>; pour « une fraction d’une quantité », on <b>multiplie</b>.</p><table class=\"t\"><tr><th>Situation concrète</th><th>Notion utilisée</th><th>Exemple chiffré</th></tr><tr><td>Météo</td><td>Relatifs: écart de températures</td><td>De −8 °C la nuit à 5 °C l’après-midi: 5 − (−8) = <b>13 °C</b> d’écart.</td></tr><tr><td>Altitudes et profondeurs</td><td>Relatifs: différence</td><td>Sommet de l’Everest (8 849 m) et rive de la mer Morte (−430 m): 8 849 − (−430) = <b>9 279 m</b>.</td></tr><tr><td>Compte bancaire</td><td>Relatifs: solde négatif (découvert)</td><td>Solde 120 €, achat de 185 €: 120 − 185 = <b>−65 €</b>.</td></tr><tr><td>Ascenseur, parking</td><td>Relatifs: étages négatifs</td><td>Du niveau −3 au 5<sup>e</sup> étage: 5 − (−3) = <b>8 étages</b>.</td></tr><tr><td>Fuseaux horaires</td><td>Relatifs: décalages</td><td>New York est à −6 h de Paris: 15 h à Paris → <b>9 h</b> à New York.</td></tr><tr><td>Cuisine</td><td>Fractions d’une quantité</td><td>Les 3/4 d’un paquet de 200 g: 200 × 3 ÷ 4 = <b>150 g</b>.</td></tr><tr><td>Partages et promotions</td><td>Fractions</td><td>« 1/3 du prix offert » sur 45 €: on paie 45 × 2/3 = <b>30 €</b>.</td></tr><tr><td>Musique</td><td>Fractions</td><td>Une noire vaut 1/4 d’une ronde, une croche 1/8: deux croches = une noire.</td></tr></table><div class=\"ok\"><b>Problème rédigé.</b> Une classe de 30 élèves: 2/5 font du sport, et parmi eux 1/3 du football. Sportifs: 2/5 × 30 = 12 élèves. Footballeurs: 1/3 × 12 = 4 élèves, soit 1/3 × 2/5 = 2/15 de la classe. Réflexe: repérer le « zéro » de référence (0 °C, niveau de la mer, compte vide, rez-de-chaussée); au-dessus positif, en dessous négatif.</div>",
+          "fig": {
+            "$fig": "NL",
+            "args": [
+              -5,
+              5,
+              [
+                [
+                  -4,
+                  "−4 °C nuit"
+                ],
+                [
+                  3,
+                  "3 °C midi"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Simplification irréductible, signe négatif et rédaction au contrôle",
+          "html": "<div class=\"law\"><b>Fractions égales et simplification :</b> Pour tous entiers a, b ≠ 0 et k ≠ 0, <span class=\"frac\"><span>a × k</span><span>b × k</span></span> = <span class=\"frac\"><span>a</span><span>b</span></span>. Une fraction est <b>irréductible</b> lorsque le numérateur et le dénominateur n’ont aucun diviseur commun autre que 1.</div>\n<div class=\"warn\"><b>Cas particuliers et pièges classiques :</b>\n<ul>\n  <li><b>Zéro n’a pas d’inverse</b> : on ne peut jamais diviser par 0.</li>\n  <li><b>Signe « − »</b> : <span class=\"frac\"><span>−a</span><span>b</span></span> = <span class=\"frac\"><span>a</span><span>−b</span></span> = −<span class=\"frac\"><span>a</span><span>b</span></span>, mais <span class=\"frac\"><span>−a</span><span>−b</span></span> = +<span class=\"frac\"><span>a</span><span>b</span></span>.</li>\n  <li><b>Simplifier AVANT de multiplier</b> évite les grands nombres et les erreurs de calcul mental !</li>\n</ul></div>\n<div class=\"ok\"><b>Rédaction DST :</b> <span class=\"frac\"><span>3</span><span>4</span></span> ÷ <span class=\"frac\"><span>−9</span><span>8</span></span> = <span class=\"frac\"><span>3</span><span>4</span></span> × <span class=\"frac\"><span>8</span><span>−9</span></span> = −<span class=\"frac\"><span>3 × 4 × 2</span><span>4 × 3 × 3</span></span> = <b>−<span class=\"frac\"><span>2</span><span>3</span></span></b>.</div>",
+          "checkpoint": {
+            "question": "Pour diviser une fraction par −3/5, on multiplie cette fraction par :",
+            "options": [
+              "−5/3",
+              "3/5",
+              "+5/3"
+            ],
+            "answer": 0,
+            "explanation": "L’inverse de −3/5 garde le même signe négatif et échange numérateur et dénominateur : −5/3."
+          }
+        }
+      ],
+      "keys": [
+        "Soustraire un nombre = <b>ajouter son opposé</b>: 5 − (−3) = 8.",
+        "(−3) + (−5) = <b>−8</b> mais (−3) × (−5) = <b>+15</b>: la règle des signes ne vaut que pour × et ÷.",
+        "Produit: nombre <b>pair</b> de facteurs négatifs → positif; <b>impair</b> → négatif.",
+        "Priorités: parenthèses, puissances, × et ÷, puis + et −; un grand trait de fraction vaut des parenthèses.",
+        "Fractions: <b>même dénominateur</b> pour + et −; simplifier <b>avant</b> de multiplier.",
+        "Diviser = multiplier par l’<b>inverse</b> du diviseur; l’inverse garde le signe (−2/7 → −7/2).",
+        "Écart = plus grande valeur − plus petite; résultat final toujours <b>irréductible</b>."
+      ],
+      "workedExamples": [
+        {
+          "id": "m_frac:ex0",
+          "kind": "worked_example",
+          "chapterId": "m_frac",
+          "lessonIndex": 0,
+          "heading": "Additionner, soustraire et multiplier des fractions",
+          "html": "<b>Rédaction attendue au DST.</b><br>E = −5/6 + 7/9 = −15/18 + 14/18 = <b>−1/18</b>.<br>F = (−14/15) × (25/(−21)): deux signes « − », le produit est positif. F = (2 × 7 × 5 × 5)/(3 × 5 × 3 × 7) = (2 × 5)/(3 × 3) = <b>10/9</b>. On n’a jamais calculé 14 × 25: on a décomposé puis barré 7 et 5."
+        },
+        {
+          "id": "m_frac:ex1",
+          "kind": "worked_example",
+          "chapterId": "m_frac",
+          "lessonIndex": 1,
+          "heading": "Inverse d’un nombre et division de fractions",
+          "html": "<b>Rédaction attendue au DST (calcul type brevet).</b><br>G = 1 − 3/4 ÷ 9/8. La division est prioritaire: G = 1 − 3/4 × 8/9 = 1 − 24/36 = 1 − 2/3 = 3/3 − 2/3 = <b>1/3</b>.<br>H = 1 − 3/4 × 2/3 = 1 − 6/12 = 1 − 1/2 = <b>1/2</b>."
+        },
+        {
+          "id": "m_frac:ex2",
+          "kind": "worked_example",
+          "chapterId": "m_frac",
+          "lessonIndex": 2,
+          "heading": "Dans la vraie vie: écarts, soldes et parts",
+          "html": "<b>Problème rédigé.</b> Une classe de 30 élèves: 2/5 font du sport, et parmi eux 1/3 du football. Sportifs: 2/5 × 30 = 12 élèves. Footballeurs: 1/3 × 12 = 4 élèves, soit 1/3 × 2/5 = 2/15 de la classe. Réflexe: repérer le « zéro » de référence (0 °C, niveau de la mer, compte vide, rez-de-chaussée); au-dessus positif, en dessous négatif."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "m_rel:warn0",
+          "kind": "pitfall",
+          "chapterId": "m_rel",
+          "lessonIndex": 1,
+          "heading": "Multiplication et division: la règle des signes",
+          "html": "<b>Piège n°1.</b> La règle des signes ne concerne <b>que</b> les produits et quotients. Pour une somme, (−3) + (−5) = −8 (deux pertes s’ajoutent), alors que (−3) × (−5) = +15."
+        },
+        {
+          "id": "m_rel:warn1",
+          "kind": "pitfall",
+          "chapterId": "m_rel",
+          "lessonIndex": 2,
+          "heading": "Enchaînements d’opérations et priorités",
+          "html": "<b>Erreurs sanctionnées.</b> Commencer par 5 − 3 = 2 (la multiplication est prioritaire); écrire une chaîne fausse comme « 2 − 6 = −4 × 3 = −12 » (chaque égalité doit être vraie); oublier que 12 − 8 ÷ 4 vaut 10 et non 1."
+        },
+        {
+          "id": "m_rel:warn2",
+          "kind": "pitfall",
+          "chapterId": "m_rel",
+          "lessonIndex": 4,
+          "heading": "Inverse d’un nombre et division de fractions",
+          "html": "<b>Pièges classiques.</b> Inverser la <b>première</b> fraction au lieu du diviseur; dire que l’inverse de −2/7 est 7/2 (il garde le signe: −7/2); mettre au même dénominateur pour multiplier (inutile et source d’erreurs); additionner les dénominateurs entre eux (2/3 + 1/6 ≠ 3/9)."
+        }
+      ],
+      "laws": [
+        {
+          "id": "m_rel:law0",
+          "kind": "law",
+          "chapterId": "m_rel",
+          "lessonIndex": 0,
+          "heading": "Relatifs: repérage, comparaison, addition et soustraction",
+          "html": "<b>Addition.</b> Même signe: on garde le signe et on additionne les distances à zéro, (−3) + (−5) = −8. Signes contraires: on prend le signe du nombre qui a la plus grande distance à zéro et on soustrait les distances, (−7) + 4 = −3.<br><b>Soustraction.</b> Soustraire un nombre, c’est ajouter son opposé: <b>a − b = a + (−b)</b>. Ainsi 5 − (−3) = 5 + 3 = 8.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_rel:law1",
+          "kind": "law",
+          "chapterId": "m_rel",
+          "lessonIndex": 1,
+          "heading": "Multiplication et division: la règle des signes",
+          "html": "<b>Règle des signes.</b> Pour multiplier ou diviser des nombres relatifs non nuls, on multiplie (ou divise) les distances à zéro, et le résultat est <b>positif</b> s’il y a un nombre <b>pair</b> de facteurs négatifs, <b>négatif</b> s’il y en a un nombre <b>impair</b>.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_rel:law2",
+          "kind": "law",
+          "chapterId": "m_rel",
+          "lessonIndex": 3,
+          "heading": "Additionner, soustraire et multiplier des fractions",
+          "html": "<b>Addition et soustraction.</b> On écrit les fractions avec un <b>même dénominateur positif</b> (de préférence le plus petit multiple commun), on additionne ou soustrait les numérateurs, on garde le dénominateur.<br><b>Multiplication.</b> On multiplie les numérateurs entre eux et les dénominateurs entre eux: (a/b) × (c/d) = (a × c)/(b × d), en simplifiant <b>avant</b> d’effectuer les produits.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_rel:law3",
+          "kind": "law",
+          "chapterId": "m_rel",
+          "lessonIndex": 4,
+          "heading": "Inverse d’un nombre et division de fractions",
+          "html": "<b>Inverse.</b> Deux nombres sont inverses quand leur produit vaut 1. L’inverse de x (x ≠ 0) est 1/x; l’inverse de a/b est b/a. <b>0 n’a pas d’inverse</b>, car 0 × n’importe quel nombre = 0.<br><b>Diviser par un nombre non nul revient à multiplier par son inverse</b>: (a/b) ÷ (c/d) = (a/b) × (d/c).",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [
+        {
+          "id": "m_rel:formula0",
+          "kind": "formula",
+          "chapterId": "m_rel",
+          "lessonIndex": 3,
+          "heading": "Additionner, soustraire et multiplier des fractions",
+          "html": "a/k + b/k = (a + b)/k; (a/b) × (c/d) = (a × c)/(b × d); (a/b) ÷ (c/d) = (a/b) × (d/c) (b, d, k non nuls; c non nul pour la division).",
+          "nestedInLaw": false
+        }
+      ],
+      "flashcards": [
+        [
+          "Calculer −3 − (−8) et énoncer la règle utilisée.",
+          "Soustraire, c’est ajouter l’opposé: −3 + 8 = <b>5</b>."
+        ],
+        [
+          "Quelle différence entre (−4) + (−5) et (−4) × (−5)?",
+          "Somme: <b>−9</b> (même signe, on garde « − »). Produit: <b>+20</b> (deux facteurs négatifs)."
+        ],
+        [
+          "Signe d’un produit de 5 facteurs négatifs et 3 facteurs positifs?",
+          "5 est impair: le produit est <b>négatif</b>."
+        ],
+        [
+          "Calculer 5 − 3 × (2 − 6).",
+          "5 − 3 × (−4) = 5 + 12 = <b>17</b>."
+        ],
+        [
+          "Que signifie un grand trait de fraction dans un calcul?",
+          "Il joue le rôle de <b>parenthèses</b>: on calcule tout le numérateur et tout le dénominateur avant de diviser."
+        ],
+        [
+          "Donner l’opposé et l’inverse de −2/7.",
+          "Opposé: <b>2/7</b>. Inverse: <b>−7/2</b> (l’inverse garde le signe)."
+        ],
+        [
+          "0 a-t-il un opposé? un inverse?",
+          "Son opposé est 0. Il n’a <b>pas d’inverse</b>: aucun nombre multiplié par 0 ne donne 1."
+        ],
+        [
+          "Calculer −5/6 + 7/9.",
+          "Dénominateur 18: −15/18 + 14/18 = <b>−1/18</b>."
+        ],
+        [
+          "Calculer 2/5 ÷ (−3/4).",
+          "2/5 × (−4/3) = <b>−8/15</b>."
+        ],
+        [
+          "Quelle astuce avant d’effectuer 14/15 × 25/21?",
+          "Décomposer et barrer: (2 × 7 × 5 × 5)/(3 × 5 × 3 × 7) = <b>10/9</b>, sans calculer 14 × 25."
+        ],
+        [
+          "Calculer 1 − 3/4 × 2/3.",
+          "La multiplication d’abord: 1 − 1/2 = <b>1/2</b>."
+        ],
+        [
+          "Écart entre l’Everest (8 849 m) et la mer Morte (−430 m)?",
+          "8 849 − (−430) = 8 849 + 430 = <b>9 279 m</b>."
+        ],
+        [
+          "Traduire et calculer « les 3/4 de 200 g ».",
+          "« de » = multiplier: 3/4 × 200 = <b>150 g</b>."
+        ]
+      ],
+      "glossary": [
+        [
+          "Nombre relatif",
+          "Nombre muni d’un signe + ou −, repéré par son abscisse sur une droite graduée de part et d’autre de 0."
+        ],
+        [
+          "Distance à zéro",
+          "Valeur d’un nombre sans son signe: celle de −7 vaut 7."
+        ],
+        [
+          "Opposé",
+          "Nombre de même distance à zéro mais de signe contraire; la somme des deux vaut 0 (−5 et 5)."
+        ],
+        [
+          "Inverse",
+          "Pour x non nul, nombre 1/x dont le produit avec x vaut 1 (pour 3/4, c’est 4/3)."
+        ],
+        [
+          "Somme algébrique",
+          "Suite d’additions et de soustractions de relatifs, que l’on réécrit uniquement avec des additions."
+        ],
+        [
+          "Produit",
+          "Résultat d’une multiplication; ses termes sont appelés facteurs."
+        ],
+        [
+          "Quotient",
+          "Résultat de la division de a par b (b ≠ 0), noté a ÷ b ou a/b."
+        ],
+        [
+          "Dénominateur",
+          "Nombre non nul situé sous le trait de fraction; il indique en combien de parts on partage."
+        ],
+        [
+          "Fraction irréductible",
+          "Écriture fractionnaire qu’on ne peut plus simplifier: numérateur et dénominateur n’ont que 1 comme diviseur commun."
+        ],
+        [
+          "Priorités opératoires",
+          "Ordre conventionnel des calculs: parenthèses, puissances, × et ÷, puis + et −."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "structure",
+            "title": "Opposé et inverse",
+            "body": "Opposé: x + (−x) = 0 (change le signe). Inverse: x × 1/x = 1 (garde le signe, retourne la fraction). 0 n’a pas d’inverse."
+          },
+          {
+            "kind": "formula",
+            "title": "Les 4 opérations sur les fractions",
+            "body": "+ et −: <b>même dénominateur</b>; ×: numérateurs et dénominateurs entre eux, simplifier avant; ÷: multiplier par l’<b>inverse du diviseur</b>."
+          },
+          {
+            "kind": "rule",
+            "title": "Mettre au même dénominateur (+ et −)",
+            "body": "On ne peut additionner ou soustraire que des parts de même taille : on choisit le plus petit multiple commun (PPCM) des dénominateurs."
+          },
+          {
+            "kind": "formula",
+            "title": "Division de fractions",
+            "body": "Diviser par un nombre non nul revient à multiplier par son <b>inverse</b> : (a/b) ÷ (c/d) = (a/b) × (d/c)."
+          }
+        ],
+        "methods": [
+          {
+            "id": "m_frac:m0",
+            "chapterId": "m_frac",
+            "subjectId": "maths",
+            "ifAsked": "Additionner ou soustraire deux fractions relatives",
+            "method": "Placer le signe au numérateur, chercher le plus petit multiple commun des dénominateurs, calculer le numérateur puis simplifier. <br><i>Ex. : 3/4 + 5/6 = 9/12 + 10/12 = 19/12.</i>",
+            "trap": "Ne jamais additionner les dénominateurs entre eux.",
+            "notionId": "m.4.frac_ops",
+            "workedExampleId": "m_frac:ex0"
+          },
+          {
+            "id": "m_frac:m1",
+            "chapterId": "m_frac",
+            "subjectId": "maths",
+            "ifAsked": "Multiplier ou diviser des fractions relatives",
+            "method": "Pour ÷, remplacer par × l’inverse de la <b>seconde</b> fraction; déterminer le signe, décomposer, barrer les facteurs communs, puis multiplier. <br><i>Ex. : (2/3) ÷ (4/5) = (2/3) × (5/4) = 10/12 = 5/6.</i>",
+            "trap": "L’inverse de −2/7 est −7/2, pas 7/2.",
+            "notionId": "m.4.frac_ops",
+            "workedExampleId": "m_frac:ex1"
+          },
+          {
+            "id": "m_frac:m2",
+            "chapterId": "m_frac",
+            "subjectId": "maths",
+            "ifAsked": "Calculer un écart de température ou d’altitude, ou une fraction d’une quantité",
+            "method": "Écart = plus grande valeur − plus petite valeur; « les 3/4 de 200 g » = 3/4 × 200. <br><i>Ex. : entre −6 °C et +4 °C, l’écart est 4 − (−6) = 10 °C ; les 3/4 de 200 g valent 150 g.</i>",
+            "trap": "Bien écrire le double signe: 8 849 − (−430) = 8 849 + 430.",
+            "notionId": "m.4.frac_ops",
+            "workedExampleId": "m_frac:ex2"
+          },
+          {
+            "id": "m_frac:m3",
+            "chapterId": "m_frac",
+            "subjectId": "maths",
+            "notionId": "m.4.frac_ops",
+            "ifAsked": "Simplifier une fraction complexe jusqu’à sa forme irréductible",
+            "method": "1. Gérer le signe global en premier.<br>2. Décomposer numérateur et dénominateur en produits de petits facteurs (2, 3, 5, 7…).<br>3. Barrer les facteurs communs et vérifier qu’il n’en reste plus.",
+            "trap": "Ne jamais « barrer » un terme dans une addition : (3 + 5)/3 ≠ 5 ! On ne simplifie que des facteurs d’un produit."
+          }
+        ],
+        "fig": {
+          "$fig": "NL",
+          "args": [
+            -10,
+            10,
+            [
+              [
+                -8,
+                "−8 °C"
+              ],
+              [
+                5,
+                "5 °C: écart 13"
+              ]
+            ]
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "m_rel:q1",
+          "type": "qcm",
+          "prompt": "L’inverse de −2/7 est…",
+          "answer": 0,
+          "explanation": "L’inverse garde le signe: (−2/7) × (−7/2) = 1.",
+          "tier": 1,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "opts": [
+            "−7/2",
+            "7/2",
+            "2/7",
+            "−2/7"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_rel:q4",
+          "type": "qcm",
+          "prompt": "Quelle fraction est égale à 18/24?",
+          "answer": 0,
+          "explanation": "18/24: on divise par 6 → <b>3/4</b>.",
+          "tier": 1,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "opts": [
+            "3/4",
+            "2/3",
+            "9/16",
+            "6/9"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_rel:q7",
+          "type": "num",
+          "prompt": "Calcule et simplifie: 2/3 × 9/4 (fraction irréductible)",
+          "answer": "3/2",
+          "explanation": "2 × 9 / (3 × 4) = 18/12 = <b>3/2</b>.",
+          "tier": 2,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "irreducible": true,
+          "acceptFraction": true,
+          "points": 1
+        },
+        {
+          "id": "m_rel:q8",
+          "type": "tf",
+          "prompt": "Pour additionner deux fractions, on additionne les numérateurs et les dénominateurs.",
+          "answer": 1,
+          "explanation": "Faux: on met au <b>même dénominateur</b> puis on additionne seulement les numérateurs.",
+          "tier": 1,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_rel:q10",
+          "type": "qcm",
+          "prompt": "Combien vaut 1 − 3/4 × 2/3?",
+          "answer": 0,
+          "explanation": "Priorité à la multiplication: 3/4 × 2/3 = 6/12 = 1/2; 1 − 1/2 = <b>1/2</b>.",
+          "tier": 4,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "opts": [
+            "1/2",
+            "1/6",
+            "−1/2",
+            "1/3"
+          ],
+          "points": 1,
+          "hints": [
+            "Repère l'ordre des priorités : la multiplication de fractions passe avant la soustraction.",
+            "Multiplie les deux fractions et simplifie au maximum, puis transforme 1 en fraction de même dénominateur pour soustraire."
+          ]
+        },
+        {
+          "id": "m_rel:q15",
+          "type": "num",
+          "prompt": "Une recette demande les 3/4 d’un paquet de beurre de 250 g. Quelle masse faut-il?",
+          "answer": 187.5,
+          "explanation": "250 × 3 ÷ 4 = <b>187,5 g</b>.",
+          "tier": 3,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "unit": "g",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1,
+          "hints": [
+            "Prendre une fraction d'une quantité revient à multiplier cette quantité par la fraction.",
+            "Calcule (250 × 3) ÷ 4 (ou divise d'abord 250 par 4 pour obtenir un quart, puis multiplie par 3)."
+          ]
+        },
+        {
+          "id": "m_rel:q16",
+          "type": "num",
+          "prompt": "Dans une classe de 30 élèves, les 2/5 font du sport en club. Combien d’élèves cela représente-t-il?",
+          "answer": 12,
+          "explanation": "30 × 2 ÷ 5 = <b>12 élèves</b>.",
+          "tier": 2,
+          "notionId": "m.4.frac_ops",
+          "chapterId": "m_frac",
+          "subjectId": "maths",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
         "frac_add",
-        "frac_mul"
+        "frac_mul",
+        "frac_cmp"
       ],
       "ngen": 5,
       "ndst": 4
@@ -1622,6 +1943,20 @@
                 "t": "Doublements successifs: les puissances de 2 explosent"
               }
             ]
+          }
+        },
+        {
+          "heading": "Démonstration des règles de puissances, exposants négatifs et notation scientifique",
+          "html": "<div class=\"law\"><b>Pourquoi a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup> et a<sup>0</sup> = 1 (pour a ≠ 0) ?</b><br>Par définition, 10<sup>3</sup> × 10<sup>2</sup> = (10×10×10) × (10×10) = 10<sup>5</sup>. De même, 10<sup>n</sup> ÷ 10<sup>n</sup> = 1 = 10<sup>n−n</sup> = 10<sup>0</sup>, d’où <b>a<sup>0</sup> = 1</b> et <b>a<sup>−n</sup> = 1 / a<sup>n</sup></b>.</div>\n<div class=\"warn\"><b>Pièges classiques au collège :</b>\n<ul>\n  <li><b>10<sup>−3</sup> n’est PAS négatif !</b> Il vaut 0,001 (positif mais très petit).</li>\n  <li><b>Pas de règle simple pour l’addition</b> : 10<sup>3</sup> + 10<sup>2</sup> = 1 000 + 100 = 1 100 ≠ 10<sup>5</sup>.</li>\n  <li><b>Notation scientifique</b> : a × 10<sup>n</sup> avec <b>1 ≤ a &lt; 10</b> (un seul chiffre non nul avant la virgule).</li>\n</ul></div>",
+          "checkpoint": {
+            "question": "Quelle est l’écriture scientifique correcte de 0,0045 ?",
+            "options": [
+              "4,5 × 10⁻³",
+              "45 × 10⁻⁴",
+              "0,45 × 10⁻²"
+            ],
+            "answer": 0,
+            "explanation": "En notation scientifique, la mantisse doit être comprise entre 1 inclus et 10 exclu : 4,5 × 10⁻³."
           }
         }
       ],
@@ -2223,13 +2558,11 @@
       "id": "m_lit",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Calcul littéral et équations",
+      "title": "Calcul littéral : développer, réduire et factoriser",
       "theme": "Nombres et calculs",
       "notions": [
         "m.4.lit_red_dev",
-        "m.4.lit_fact",
-        "m.4.lit_eq",
-        "m.4.lit_prob"
+        "m.4.lit_fact"
       ],
       "defaultNotion": "m.4.lit_red_dev",
       "tagToNotion": {
@@ -2245,7 +2578,14 @@
         },
         {
           "heading": "Réduire et supprimer des parenthèses",
-          "html": "<p><b>Réduire</b> une expression, c’est regrouper les termes de même nature: les termes en x² ensemble, les termes en x ensemble, les nombres ensemble. On additionne leurs coefficients: 3x + 5 − 7x + 2 = (3 − 7)x + (5 + 2) = −4x + 7. En revanche 2x + 3 ne se réduit pas (« des x et des nombres ne se mélangent pas »), et x² + x ne vaut pas 2x² ni x³.</p><div class=\"law\"><b>Suppression des parenthèses.</b> Des parenthèses précédées d’un signe <b>+</b> se suppriment sans rien changer: 4 + (3x − 2) = 4 + 3x − 2. Précédées d’un signe <b>−</b>, on les supprime en <b>changeant le signe de chaque terme</b> à l’intérieur: 5 − (2x − 4) = 5 − 2x + 4 = 9 − 2x.</div><p>Cette règle vient de la distributivité: −(2x − 4) = (−1) × (2x − 4) = −2x + 4.</p><div class=\"ok\"><b>Rédaction attendue au DST.</b> Réduire F = 3x² − (5x − 2) + 4x − (x² + 7).<br>F = 3x² − 5x + 2 + 4x − x² − 7<br>F = (3 − 1)x² + (−5 + 4)x + (2 − 7)<br>F = <b>2x² − x − 5</b>.</div>"
+          "html": "<p><b>Réduire</b> une expression, c’est regrouper les termes de même nature: les termes en x² ensemble, les termes en x ensemble, les nombres ensemble. On additionne leurs coefficients: 3x + 5 − 7x + 2 = (3 − 7)x + (5 + 2) = −4x + 7. En revanche 2x + 3 ne se réduit pas (« des x et des nombres ne se mélangent pas »), et x² + x ne vaut pas 2x² ni x³.</p><div class=\"law\"><b>Suppression des parenthèses.</b> Des parenthèses précédées d’un signe <b>+</b> se suppriment sans rien changer: 4 + (3x − 2) = 4 + 3x − 2. Précédées d’un signe <b>−</b>, on les supprime en <b>changeant le signe de chaque terme</b> à l’intérieur: 5 − (2x − 4) = 5 − 2x + 4 = 9 − 2x.</div><p>Cette règle vient de la distributivité: −(2x − 4) = (−1) × (2x − 4) = −2x + 4.</p><div class=\"ok\"><b>Rédaction attendue au DST.</b> Réduire F = 3x² − (5x − 2) + 4x − (x² + 7).<br>F = 3x² − 5x + 2 + 4x − x² − 7<br>F = (3 − 1)x² + (−5 + 4)x + (2 − 7)<br>F = <b>2x² − x − 5</b>.</div>",
+          "widget": {
+            "id": "labo_balance_eq",
+            "a": 4,
+            "b": 3,
+            "c": 2,
+            "d": 11
+          }
         },
         {
           "heading": "Développer et factoriser: la distributivité",
@@ -2315,27 +2655,18 @@
           "html": "<p>Le calcul littéral sert aussi à <b>démontrer</b> une propriété pour tous les nombres, là où des exemples ne prouvent rien. Vérifier sur 3 exemples ne suffit pas; un seul contre-exemple suffit en revanche à prouver qu’une affirmation est fausse.</p><div class=\"law\"><b>Démarche.</b> 1) Désigner un nombre quelconque par une lettre; 2) traduire l’énoncé en expression; 3) transformer l’expression (réduire, développer, factoriser); 4) conclure par une phrase valable pour tous les nombres.</div><div class=\"ok\"><b>Rédaction attendue au DST.</b> « La somme de trois entiers consécutifs est-elle toujours un multiple de 3? »<br>Soit n un entier. Les trois entiers consécutifs sont n, n + 1 et n + 2. Leur somme vaut n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1).<br>Comme n + 1 est un entier, la somme est le produit de 3 par un entier: c’est <b>toujours un multiple de 3</b>.<br>Programme de calcul: « choisir x, ajouter 3, multiplier par 2, soustraire 2x ». On obtient 2(x + 3) − 2x = 2x + 6 − 2x = 6: le résultat vaut 6 quel que soit le nombre choisi.</div><p>Contre-exemple: « pour tout x, x² ≥ x » est faux, car pour x = 0,5 on a x² = 0,25, plus petit que 0,5.</p>"
         },
         {
-          "heading": "Résoudre une équation du premier degré",
-          "html": "<p>Une <b>équation</b> est une égalité contenant une inconnue. Une <b>solution</b> est une valeur de l’inconnue qui rend l’égalité vraie. Résoudre, c’est trouver toutes les solutions. Les deux côtés du signe = s’appellent les <b>membres</b>.</p><div class=\"law\">On obtient une équation équivalente (mêmes solutions) en <b>ajoutant ou soustrayant</b> un même nombre (ou une même expression) aux deux membres, ou en <b>multipliant ou divisant</b> les deux membres par un même nombre <b>non nul</b>. Image: une balance qui reste en équilibre.</div><div class=\"ok\"><b>Rédaction attendue au DST.</b> Résoudre 5x − 3 = 2x + 9.<br>5x − 3 − 2x = 2x + 9 − 2x, soit 3x − 3 = 9<br>3x − 3 + 3 = 9 + 3, soit 3x = 12<br>3x ÷ 3 = 12 ÷ 3, soit <b>x = 4</b>.<br>Vérification: 5 × 4 − 3 = 17 et 2 × 4 + 9 = 17. La solution de l’équation est 4.<br>Avec parenthèses: 3(x − 2) = 5 − (x + 3) ⇔ 3x − 6 = 2 − x ⇔ 4x = 8 ⇔ x = 2.</div><div class=\"warn\"><b>Erreurs fréquentes.</b> Changer un terme de membre sans changer son signe (5x − 3 = 9 donne 5x = 12, pas 5x = 6); diviser un seul terme: de 3x + 6 = 12 on ne déduit pas x + 6 = 4; écrire « x = 12/3 » sans simplifier; oublier la vérification et la phrase de conclusion.</div>",
-          "fig": {
-            "$fig": "CHAIN",
-            "args": [
-              [
-                "Développer et réduire chaque membre",
-                "Regrouper les x dans un membre",
-                "Isoler x (diviser par son coefficient)",
-                "Vérifier puis conclure"
-              ],
-              {
-                "bw": 160,
-                "h": 92
-              }
-            ]
+          "heading": "Preuves algébriques, double distributivité et pièges de signes",
+          "html": "<div class=\"law\"><b>Double distributivité :</b> Pour tous nombres a, b, c, d :<br><b>(a + b)(c + d) = ac + ad + bc + bd</b>. On trace mentalement 4 flèches et on réduit ensuite les termes en x², en x et constants.</div>\n<div class=\"warn\"><b>Attention aux 3 erreurs les plus fréquentes en 4e :</b>\n<ul>\n  <li><b>Confondre somme et produit</b> : x + x = 2x mais x × x = x².</li>\n  <li><b>Signe « − » devant une parenthèse</b> : 5 − (2x − 3) = 5 − 2x <b>+ 3</b> = 8 − 2x.</li>\n  <li><b>Tester un exemple ne prouve pas</b> : pour prouver qu’une égalité est toujours vraie, on développe et réduit chaque membre avec la lettre x ; un seul contre-exemple suffit par contre à prouver qu’elle est fausse !</li>\n</ul></div>",
+          "checkpoint": {
+            "question": "Quelle est la forme développée et réduite de 5 − 2(x − 3) ?",
+            "options": [
+              "11 − 2x",
+              "−1 − 2x",
+              "3x − 9"
+            ],
+            "answer": 0,
+            "explanation": "−2 × x = −2x et −2 × (−3) = +6, donc 5 − 2x + 6 = 11 − 2x."
           }
-        },
-        {
-          "heading": "Mettre un problème en équation",
-          "html": "<p>Pour résoudre un problème: 1) choisir l’inconnue (« soit x le nombre de… »); 2) traduire l’énoncé par une équation; 3) résoudre; 4) vérifier dans l’énoncé; 5) conclure par une phrase avec l’unité.</p><div class=\"ok\"><b>Problème rédigé.</b> Formules de cinéma: A coûte 30 + 4x euros et B coûte 10x euros pour x séances.<br>Elles coûtent le même prix quand 30 + 4x = 10x ⇔ 30 = 6x ⇔ x = 5.<br>Vérification: A = 30 + 20 = 50 € et B = 50 €. <b>Pour 5 séances, les deux formules coûtent 50 €</b>; au-delà, la formule A devient plus avantageuse.<br>Autre exemple: « le triple d’un nombre augmenté de 7 vaut 31 » donne 3x + 7 = 31, donc x = 8.</div><table class=\"t\"><tr><th>Situation concrète</th><th>Notion utilisée</th><th>Exemple chiffré</th></tr><tr><td>Choisir un abonnement</td><td>Mettre en équation, comparer deux expressions</td><td>Cinéma: formule A = 30 € + 4 € par séance (30 + 4x); formule B = 10 € la séance (10x). Égalité pour x = 5 séances.</td></tr><tr><td>Taxi, livraison, location</td><td>Expression du type a + b × x</td><td>Taxi: 4 € de prise en charge + 1,50 € par km: prix = 4 + 1,5x.</td></tr><tr><td>Tableur</td><td>Formule littérale</td><td>Dans une cellule: =2*A1+3 calcule 2x + 3 pour la valeur x de la case A1.</td></tr><tr><td>Voyage aux États-Unis</td><td>Formule de conversion</td><td>Degrés Fahrenheit: F = 1,8 × C + 32; 25 °C → 77 °F.</td></tr><tr><td>Sport et santé</td><td>Formule</td><td>Fréquence cardiaque maximale ≈ 220 − âge: à 14 ans, ≈ 206 battements/min.</td></tr><tr><td>Jardinage, bricolage</td><td>Développer</td><td>Un potager carré de côté x agrandi de 2 m sur chaque dimension: aire (x + 2)(x + 2) = x² + 4x + 4.</td></tr></table>"
         }
       ],
       "keys": [
@@ -2371,22 +2702,6 @@
           "lessonIndex": 3,
           "heading": "Démontrer avec le calcul littéral",
           "html": "<b>Rédaction attendue au DST.</b> « La somme de trois entiers consécutifs est-elle toujours un multiple de 3? »<br>Soit n un entier. Les trois entiers consécutifs sont n, n + 1 et n + 2. Leur somme vaut n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1).<br>Comme n + 1 est un entier, la somme est le produit de 3 par un entier: c’est <b>toujours un multiple de 3</b>.<br>Programme de calcul: « choisir x, ajouter 3, multiplier par 2, soustraire 2x ». On obtient 2(x + 3) − 2x = 2x + 6 − 2x = 6: le résultat vaut 6 quel que soit le nombre choisi."
-        },
-        {
-          "id": "m_lit:ok3",
-          "kind": "worked_example",
-          "chapterId": "m_lit",
-          "lessonIndex": 4,
-          "heading": "Résoudre une équation du premier degré",
-          "html": "<b>Rédaction attendue au DST.</b> Résoudre 5x − 3 = 2x + 9.<br>5x − 3 − 2x = 2x + 9 − 2x, soit 3x − 3 = 9<br>3x − 3 + 3 = 9 + 3, soit 3x = 12<br>3x ÷ 3 = 12 ÷ 3, soit <b>x = 4</b>.<br>Vérification: 5 × 4 − 3 = 17 et 2 × 4 + 9 = 17. La solution de l’équation est 4.<br>Avec parenthèses: 3(x − 2) = 5 − (x + 3) ⇔ 3x − 6 = 2 − x ⇔ 4x = 8 ⇔ x = 2."
-        },
-        {
-          "id": "m_lit:ok4",
-          "kind": "worked_example",
-          "chapterId": "m_lit",
-          "lessonIndex": 5,
-          "heading": "Mettre un problème en équation",
-          "html": "<b>Problème rédigé.</b> Formules de cinéma: A coûte 30 + 4x euros et B coûte 10x euros pour x séances.<br>Elles coûtent le même prix quand 30 + 4x = 10x ⇔ 30 = 6x ⇔ x = 5.<br>Vérification: A = 30 + 20 = 50 € et B = 50 €. <b>Pour 5 séances, les deux formules coûtent 50 €</b>; au-delà, la formule A devient plus avantageuse.<br>Autre exemple: « le triple d’un nombre augmenté de 7 vaut 31 » donne 3x + 7 = 31, donc x = 8."
         }
       ],
       "pitfalls": [
@@ -2561,14 +2876,14 @@
             "body": "<b>k(a + b) = ka + kb</b>; <b>(a + b)(c + d) = ac + ad + bc + bd</b>. Factoriser = repérer un facteur commun: 6x + 9 = 3(2x + 3)."
           },
           {
-            "kind": "rule",
-            "title": "Règles de l’équation",
-            "body": "Même ajout ou retrait dans les deux membres; même multiplication ou division par un nombre <b>non nul</b>; on vérifie la solution."
-          },
-          {
             "kind": "structure",
             "title": "Démontrer pour tous les nombres",
             "body": "Nommer un nombre quelconque n, traduire, transformer l’expression, conclure. Des exemples ne prouvent rien; un contre-exemple réfute."
+          },
+          {
+            "kind": "rule",
+            "title": "Factoriser par facteur commun",
+            "body": "ka + kb = k(a + b). Si le facteur commun apparaît seul, on fait apparaître « × 1 » : 4x + 4 = 4(x + 1)."
           }
         ],
         "methods": [
@@ -2596,21 +2911,20 @@
             "id": "m_lit:m2",
             "chapterId": "m_lit",
             "subjectId": "maths",
-            "ifAsked": "Résoudre une équation",
-            "method": "Développer et réduire chaque membre, rassembler les termes en x d’un côté et les nombres de l’autre, diviser par le coefficient de x, vérifier. <br><i>Ex. : 6x + 15 = 3(2x + 5) (facteur commun 3).</i>",
-            "trap": "Un terme qui change de membre change de signe; on divise <b>tout</b> le membre, pas un seul terme.",
-            "notionId": "m.4.lit_red_dev",
-            "workedExampleId": "m_lit:ok3"
-          },
-          {
-            "id": "m_lit:m3",
-            "chapterId": "m_lit",
-            "subjectId": "maths",
             "ifAsked": "Prouver qu’un résultat est toujours vrai (programme de calcul, multiples)",
             "method": "Appeler x (ou n) le nombre de départ, écrire l’expression obtenue, la réduire ou la factoriser (ex. 3(n + 1)), puis conclure en phrase.",
             "trap": "Vérifier sur des exemples n’est pas une démonstration.",
             "notionId": "m.4.lit_red_dev",
             "workedExampleId": "m_lit:ok2"
+          },
+          {
+            "id": "m_lit:m3",
+            "chapterId": "m_lit",
+            "subjectId": "maths",
+            "notionId": "m.4.lit_red_dev",
+            "ifAsked": "Développer une double distributivité avec des signes négatifs",
+            "method": "1. Écrire chaque terme avec son signe : (2x − 3)(x − 5).<br>2. Calculer les 4 produits en appliquant la règle des signes.<br>3. Regrouper les x², les x et les constantes.",
+            "trap": "Oublier le signe « − » dans (−3) × (−5) = +15."
           }
         ],
         "fig": {
@@ -2686,34 +3000,6 @@
           "points": 1
         },
         {
-          "id": "m_lit:q3",
-          "type": "tf",
-          "prompt": "x = −2 est solution de 3x + 10 = 4.",
-          "answer": 0,
-          "explanation": "3 × (−2) + 10 = 4 ✓.",
-          "tier": 1,
-          "notionId": "m.4.lit_eq",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "opts": [
-            "Vrai",
-            "Faux"
-          ],
-          "points": 1
-        },
-        {
-          "id": "m_lit:q4",
-          "type": "num",
-          "prompt": "Le triple d’un nombre diminué de 4 vaut 23. Quel est ce nombre?",
-          "answer": 9,
-          "explanation": "3x − 4 = 23 → 3x = 27 → <b>x = 9</b>.",
-          "tier": 2,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "points": 1
-        },
-        {
           "id": "m_lit:q5",
           "type": "qcm",
           "prompt": "(x + 5)² =?",
@@ -2736,18 +3022,6 @@
           ]
         },
         {
-          "id": "m_lit:q6",
-          "type": "num",
-          "prompt": "Résous: 7 − 2x = 15",
-          "answer": -4,
-          "explanation": "−2x = 8 → <b>x = −4</b>.",
-          "tier": 2,
-          "notionId": "m.4.lit_eq",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "points": 1
-        },
-        {
           "id": "m_lit:q7",
           "type": "qcm",
           "prompt": "x × x × 3 s’écrit…",
@@ -2766,41 +3040,6 @@
           "points": 1
         },
         {
-          "id": "m_lit:q8",
-          "type": "num",
-          "prompt": "Le périmètre d’un rectangle de longueur x + 3 et de largeur x vaut 26 cm. Calcule x.",
-          "answer": 5,
-          "explanation": "2(x + 3) + 2x = 26 → 4x + 6 = 26 → <b>x = 5</b>.",
-          "tier": 3,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "unit": "cm",
-          "points": 1,
-          "hints": [
-            "Exprime le périmètre du rectangle en fonction de x : P = 2 × (Longueur + largeur).",
-            "Pose l'équation 2(x + 3) + 2x = 26, réduis le membre de gauche, puis isole x en deux étapes."
-          ]
-        },
-        {
-          "id": "m_lit:q9",
-          "type": "qcm",
-          "prompt": "Quelle expression donne le prix de 3 cahiers à x € et d’un stylo à 2 €?",
-          "answer": 0,
-          "explanation": "3 cahiers: 3x, plus 2 €: <b>3x + 2</b>.",
-          "tier": 1,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "opts": [
-            "3x + 2",
-            "3(x + 2)",
-            "5x",
-            "3 + x + 2"
-          ],
-          "points": 1
-        },
-        {
           "id": "m_lit:q10",
           "type": "tf",
           "prompt": "2(x + 4) et 2x + 4 sont égales pour toute valeur de x.",
@@ -2813,102 +3052,6 @@
           "opts": [
             "Vrai",
             "Faux"
-          ],
-          "points": 1
-        },
-        {
-          "id": "m_lit:q11",
-          "type": "num",
-          "prompt": "Pour x = −3, calcule 2x² − x.",
-          "answer": 21,
-          "explanation": "2 × 9 − (−3) = 18 + 3 = <b>21</b>.",
-          "tier": 3,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "points": 1,
-          "hints": [
-            "Remplace chaque x par −3 en mettant impérativement des parenthèses : 2 × (−3)² − (−3).",
-            "Calcule d'abord (−3)² (un carré est toujours positif), multiplie par 2, puis attention au double signe « − (−3) »."
-          ]
-        },
-        {
-          "id": "m_lit:q12",
-          "type": "num",
-          "prompt": "Formule A: 30 € d’inscription + 4 € par séance. Formule B: 10 € la séance. Pour combien de séances les deux formules coûtent-elles le même prix?",
-          "answer": 5,
-          "explanation": "30 + 4x = 10x → 30 = 6x → <b>x = 5</b> séances. Au-delà, la formule A est plus avantageuse.",
-          "tier": 4,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1,
-          "hints": [
-            "Note x le nombre de séances et écris le coût total de la formule A puis celui de la formule B en fonction de x.",
-            "Résous l'équation 30 + 4x = 10x en regroupant les termes en x d'un même côté pour isoler x."
-          ]
-        },
-        {
-          "id": "m_lit:q13",
-          "type": "num",
-          "prompt": "Un taxi facture 4 € de prise en charge puis 1,50 € par km. La course coûte 19 €. Combien de km ont été parcourus?",
-          "answer": 10,
-          "explanation": "4 + 1,5x = 19 → 1,5x = 15 → <b>x = 10 km</b>.",
-          "tier": 3,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "unit": "km",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1,
-          "hints": [
-            "Traduis le tarif du taxi par l'équation 4 + 1,5x = 19, où x désigne le nombre de kilomètres parcourus.",
-            "Commence par soustraire la prise en charge fixe (4 €) du prix total, puis divise le reste par le tarif au kilomètre."
-          ]
-        },
-        {
-          "id": "m_lit:q14",
-          "type": "num",
-          "prompt": "Aux États-Unis, F = 1,8 × C + 32. Il fait 25 °C. Combien de degrés Fahrenheit cela fait-il?",
-          "answer": 77,
-          "explanation": "1,8 × 25 + 32 = 45 + 32 = <b>77 °F</b>.",
-          "tier": 2,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "unit": "°F",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1
-        },
-        {
-          "id": "m_lit:q15",
-          "type": "qcm",
-          "prompt": "Dans un tableur, la case A1 contient x. Quelle formule calcule « le double de x augmenté de 3 »?",
-          "answer": 0,
-          "explanation": "Double de x: 2*A1, puis + 3.",
-          "tier": 2,
-          "notionId": "m.4.lit_prob",
-          "chapterId": "m_lit",
-          "subjectId": "maths",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "opts": [
-            "=2*A1+3",
-            "=2*(A1+3)",
-            "=A1*A1+3",
-            "=2+A1*3"
           ],
           "points": 1
         },
@@ -2944,6 +3087,502 @@
         "lit_dev",
         "lit_dbl",
         "lit_eval",
+        "lit_fact"
+      ],
+      "ngen": 5,
+      "ndst": 4
+    },
+    {
+      "id": "m_eq",
+      "subjectId": "maths",
+      "level": "4e",
+      "title": "Équations du 1er degré et mise en équation",
+      "theme": "Nombres et calculs",
+      "notions": [
+        "m.4.lit_eq",
+        "m.4.lit_prob"
+      ],
+      "defaultNotion": "m.4.lit_eq",
+      "tagToNotion": {
+        "Équations": "m.4.lit_eq"
+      },
+      "lesson": [
+        {
+          "heading": "Résoudre une équation du premier degré",
+          "html": "<p>Une <b>équation</b> est une égalité contenant une inconnue. Une <b>solution</b> est une valeur de l’inconnue qui rend l’égalité vraie. Résoudre, c’est trouver toutes les solutions. Les deux côtés du signe = s’appellent les <b>membres</b>.</p><div class=\"law\">On obtient une équation équivalente (mêmes solutions) en <b>ajoutant ou soustrayant</b> un même nombre (ou une même expression) aux deux membres, ou en <b>multipliant ou divisant</b> les deux membres par un même nombre <b>non nul</b>. Image: une balance qui reste en équilibre.</div><div class=\"ok\"><b>Rédaction attendue au DST.</b> Résoudre 5x − 3 = 2x + 9.<br>5x − 3 − 2x = 2x + 9 − 2x, soit 3x − 3 = 9<br>3x − 3 + 3 = 9 + 3, soit 3x = 12<br>3x ÷ 3 = 12 ÷ 3, soit <b>x = 4</b>.<br>Vérification: 5 × 4 − 3 = 17 et 2 × 4 + 9 = 17. La solution de l’équation est 4.<br>Avec parenthèses: 3(x − 2) = 5 − (x + 3) ⇔ 3x − 6 = 2 − x ⇔ 4x = 8 ⇔ x = 2.</div><div class=\"warn\"><b>Erreurs fréquentes.</b> Changer un terme de membre sans changer son signe (5x − 3 = 9 donne 5x = 12, pas 5x = 6); diviser un seul terme: de 3x + 6 = 12 on ne déduit pas x + 6 = 4; écrire « x = 12/3 » sans simplifier; oublier la vérification et la phrase de conclusion.</div>",
+          "fig": {
+            "$fig": "CHAIN",
+            "args": [
+              [
+                "Développer et réduire chaque membre",
+                "Regrouper les x dans un membre",
+                "Isoler x (diviser par son coefficient)",
+                "Vérifier puis conclure"
+              ],
+              {
+                "bw": 160,
+                "h": 92
+              }
+            ]
+          },
+          "widget": {
+            "id": "labo_balance_eq",
+            "a": 3,
+            "b": 4,
+            "c": 1,
+            "d": 10
+          }
+        },
+        {
+          "heading": "Mettre un problème en équation",
+          "html": "<p>Pour résoudre un problème: 1) choisir l’inconnue (« soit x le nombre de… »); 2) traduire l’énoncé par une équation; 3) résoudre; 4) vérifier dans l’énoncé; 5) conclure par une phrase avec l’unité.</p><div class=\"ok\"><b>Problème rédigé.</b> Formules de cinéma: A coûte 30 + 4x euros et B coûte 10x euros pour x séances.<br>Elles coûtent le même prix quand 30 + 4x = 10x ⇔ 30 = 6x ⇔ x = 5.<br>Vérification: A = 30 + 20 = 50 € et B = 50 €. <b>Pour 5 séances, les deux formules coûtent 50 €</b>; au-delà, la formule A devient plus avantageuse.<br>Autre exemple: « le triple d’un nombre augmenté de 7 vaut 31 » donne 3x + 7 = 31, donc x = 8.</div><table class=\"t\"><tr><th>Situation concrète</th><th>Notion utilisée</th><th>Exemple chiffré</th></tr><tr><td>Choisir un abonnement</td><td>Mettre en équation, comparer deux expressions</td><td>Cinéma: formule A = 30 € + 4 € par séance (30 + 4x); formule B = 10 € la séance (10x). Égalité pour x = 5 séances.</td></tr><tr><td>Taxi, livraison, location</td><td>Expression du type a + b × x</td><td>Taxi: 4 € de prise en charge + 1,50 € par km: prix = 4 + 1,5x.</td></tr><tr><td>Tableur</td><td>Formule littérale</td><td>Dans une cellule: =2*A1+3 calcule 2x + 3 pour la valeur x de la case A1.</td></tr><tr><td>Voyage aux États-Unis</td><td>Formule de conversion</td><td>Degrés Fahrenheit: F = 1,8 × C + 32; 25 °C → 77 °F.</td></tr><tr><td>Sport et santé</td><td>Formule</td><td>Fréquence cardiaque maximale ≈ 220 − âge: à 14 ans, ≈ 206 battements/min.</td></tr><tr><td>Jardinage, bricolage</td><td>Développer</td><td>Un potager carré de côté x agrandi de 2 m sur chaque dimension: aire (x + 2)(x + 2) = x² + 4x + 4.</td></tr></table>"
+        },
+        {
+          "heading": "Cas particuliers (solution fractionnaire, équation sans solution) et vérification",
+          "html": "<div class=\"law\"><b>Principe de la balance :</b> Une équation conserve exactement les mêmes solutions si l’on ajoute/soustrait le même nombre aux deux membres, ou si l’on multiplie/divise les deux membres par un même nombre <b>non nul</b>.</div>\n<ul>\n  <li><b>Solution fractionnaire exacte</b> : pour 3x = 7, on écrit la valeur exacte <b>x = 7/3</b> (ne pas arrondir sauf si l’énoncé le demande !).</li>\n  <li><b>Vérification systématique</b> : remplacer x par la valeur trouvée séparément dans le membre de gauche puis dans le membre de droite et constater l’égalité.</li>\n</ul>\n<div class=\"ok\"><b>Méthode en 4 étapes pour un problème (DST) :</b> 1. Choix de l’inconnue (« Soit x… ») → 2. Mise en équation → 3. Résolution → 4. Vérification et phrase-réponse avec unité.</div>",
+          "checkpoint": {
+            "question": "Pour résoudre 4x − 5 = 2x + 7, quelle est la meilleure première étape ?",
+            "options": [
+              "Retirer 2x aux deux membres pour obtenir 2x − 5 = 7",
+              "Diviser directement par 4 uniquement le terme 4x",
+              "Additionner 4x et 2x pour obtenir 6x"
+            ],
+            "answer": 0,
+            "explanation": "On regroupe les termes en x d’un côté en appliquant la même opération (−2x) aux deux membres."
+          }
+        }
+      ],
+      "keys": [
+        "Réduire: on regroupe les x², les x et les nombres; 2x + 3 ne se réduit pas.",
+        "−(…): on <b>change tous les signes</b> à l’intérieur: 5 − (2x − 4) = 9 − 2x.",
+        "<b>k(a + b) = ka + kb</b>; <b>(a + b)(c + d) = ac + ad + bc + bd</b> (4 produits).",
+        "Factoriser = trouver un <b>facteur commun</b>; on vérifie en redéveloppant.",
+        "Équation: mêmes opérations sur les <b>deux membres</b>, division par un nombre non nul, puis vérification.",
+        "Problème: « soit x… », équation, résolution, vérification, <b>phrase de conclusion</b>.",
+        "Démontrer « pour tout nombre »: une lettre et un calcul littéral; un contre-exemple suffit pour réfuter."
+      ],
+      "workedExamples": [
+        {
+          "id": "m_eq:ex0",
+          "kind": "worked_example",
+          "chapterId": "m_eq",
+          "lessonIndex": 0,
+          "heading": "Résoudre une équation du premier degré",
+          "html": "<b>Rédaction attendue au DST.</b> Résoudre 5x − 3 = 2x + 9.<br>5x − 3 − 2x = 2x + 9 − 2x, soit 3x − 3 = 9<br>3x − 3 + 3 = 9 + 3, soit 3x = 12<br>3x ÷ 3 = 12 ÷ 3, soit <b>x = 4</b>.<br>Vérification: 5 × 4 − 3 = 17 et 2 × 4 + 9 = 17. La solution de l’équation est 4.<br>Avec parenthèses: 3(x − 2) = 5 − (x + 3) ⇔ 3x − 6 = 2 − x ⇔ 4x = 8 ⇔ x = 2."
+        },
+        {
+          "id": "m_eq:ex1",
+          "kind": "worked_example",
+          "chapterId": "m_eq",
+          "lessonIndex": 1,
+          "heading": "Mettre un problème en équation",
+          "html": "<b>Problème rédigé.</b> Formules de cinéma: A coûte 30 + 4x euros et B coûte 10x euros pour x séances.<br>Elles coûtent le même prix quand 30 + 4x = 10x ⇔ 30 = 6x ⇔ x = 5.<br>Vérification: A = 30 + 20 = 50 € et B = 50 €. <b>Pour 5 séances, les deux formules coûtent 50 €</b>; au-delà, la formule A devient plus avantageuse.<br>Autre exemple: « le triple d’un nombre augmenté de 7 vaut 31 » donne 3x + 7 = 31, donc x = 8."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "m_lit:warn0",
+          "kind": "pitfall",
+          "chapterId": "m_lit",
+          "lessonIndex": 2,
+          "heading": "Développer et factoriser: la distributivité",
+          "html": "<b>Pièges classiques au contrôle.</b> Oublier de distribuer au second terme: 3(x + 4) = 3x + 12, pas 3x + 4. Se tromper de signe avec un facteur négatif: −2(x − 5) = −2x + 10. Oublier un des 4 produits de la double distributivité. Croire que (x + 3)² = x² + 9: il manque le terme 6x, car (x + 3)(x + 3) = x² + 6x + 9."
+        },
+        {
+          "id": "m_lit:warn1",
+          "kind": "pitfall",
+          "chapterId": "m_lit",
+          "lessonIndex": 4,
+          "heading": "Résoudre une équation du premier degré",
+          "html": "<b>Erreurs fréquentes.</b> Changer un terme de membre sans changer son signe (5x − 3 = 9 donne 5x = 12, pas 5x = 6); diviser un seul terme: de 3x + 6 = 12 on ne déduit pas x + 6 = 4; écrire « x = 12/3 » sans simplifier; oublier la vérification et la phrase de conclusion."
+        }
+      ],
+      "laws": [
+        {
+          "id": "m_lit:law0",
+          "kind": "law",
+          "chapterId": "m_lit",
+          "lessonIndex": 1,
+          "heading": "Réduire et supprimer des parenthèses",
+          "html": "<b>Suppression des parenthèses.</b> Des parenthèses précédées d’un signe <b>+</b> se suppriment sans rien changer: 4 + (3x − 2) = 4 + 3x − 2. Précédées d’un signe <b>−</b>, on les supprime en <b>changeant le signe de chaque terme</b> à l’intérieur: 5 − (2x − 4) = 5 − 2x + 4 = 9 − 2x.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_lit:law1",
+          "kind": "law",
+          "chapterId": "m_lit",
+          "lessonIndex": 3,
+          "heading": "Démontrer avec le calcul littéral",
+          "html": "<b>Démarche.</b> 1) Désigner un nombre quelconque par une lettre; 2) traduire l’énoncé en expression; 3) transformer l’expression (réduire, développer, factoriser); 4) conclure par une phrase valable pour tous les nombres.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_lit:law2",
+          "kind": "law",
+          "chapterId": "m_lit",
+          "lessonIndex": 4,
+          "heading": "Résoudre une équation du premier degré",
+          "html": "On obtient une équation équivalente (mêmes solutions) en <b>ajoutant ou soustrayant</b> un même nombre (ou une même expression) aux deux membres, ou en <b>multipliant ou divisant</b> les deux membres par un même nombre <b>non nul</b>. Image: une balance qui reste en équilibre.",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [
+        {
+          "id": "m_lit:formula0",
+          "kind": "formula",
+          "chapterId": "m_lit",
+          "lessonIndex": 2,
+          "heading": "Développer et factoriser: la distributivité",
+          "html": "Simple distributivité: <b>k(a + b) = ka + kb</b> et k(a − b) = ka − kb.<br>Double distributivité: <b>(a + b)(c + d) = ac + ad + bc + bd</b>.",
+          "nestedInLaw": false
+        }
+      ],
+      "flashcards": [
+        [
+          "Réduire 3x + 5 − 7x + 2.",
+          "(3 − 7)x + (5 + 2) = <b>−4x + 7</b>."
+        ],
+        [
+          "Supprimer les parenthèses: 5 − (2x − 4).",
+          "Un « − » devant: on change tous les signes. 5 − 2x + 4 = <b>9 − 2x</b>."
+        ],
+        [
+          "Développer −3(2x − 5).",
+          "−3 × 2x + (−3) × (−5) = <b>−6x + 15</b>."
+        ],
+        [
+          "Énoncer la double distributivité.",
+          "<b>(a + b)(c + d) = ac + ad + bc + bd</b>: chaque terme multiplie chaque terme."
+        ],
+        [
+          "Développer et réduire (x + 2)(x − 3).",
+          "x² − 3x + 2x − 6 = <b>x² − x − 6</b>."
+        ],
+        [
+          "(x + 3)² = x² + 9: vrai ou faux?",
+          "Faux: (x + 3)(x + 3) = x² + 3x + 3x + 9 = <b>x² + 6x + 9</b>."
+        ],
+        [
+          "Factoriser 5x² − 15x.",
+          "Facteur commun 5x: <b>5x(x − 3)</b>."
+        ],
+        [
+          "Calculer 2x² − 3x + 1 pour x = −2.",
+          "2 × 4 + 6 + 1 = <b>15</b> (parenthèses autour de −2!)."
+        ],
+        [
+          "Quelles opérations a-t-on le droit de faire sur une équation?",
+          "Ajouter ou soustraire un même nombre aux deux membres; multiplier ou diviser les deux membres par un même nombre <b>non nul</b>."
+        ],
+        [
+          "Résoudre 5x − 3 = 2x + 9.",
+          "3x = 12, donc <b>x = 4</b> (vérification: 17 = 17)."
+        ],
+        [
+          "Montrer que la somme de 3 entiers consécutifs est un multiple de 3.",
+          "n + (n + 1) + (n + 2) = 3n + 3 = <b>3(n + 1)</b>, produit de 3 par un entier."
+        ],
+        [
+          "Formule A: 30 + 4x; formule B: 10x. Pour combien de séances coûtent-elles pareil?",
+          "30 + 4x = 10x ⇔ 6x = 30 ⇔ <b>x = 5</b> séances (50 € chacune)."
+        ],
+        [
+          "Les 5 étapes de la mise en équation?",
+          "Choisir l’inconnue, traduire, résoudre, <b>vérifier</b>, conclure par une phrase."
+        ]
+      ],
+      "glossary": [
+        [
+          "Expression littérale",
+          "Expression mathématique où des lettres représentent des nombres quelconques (ex. 30 + 4x)."
+        ],
+        [
+          "Réduire",
+          "Regrouper et additionner les termes de même nature pour écrire une expression avec le moins de termes possible."
+        ],
+        [
+          "Développer",
+          "Transformer un produit en somme à l’aide de la distributivité."
+        ],
+        [
+          "Factoriser",
+          "Transformer une somme en produit en mettant en évidence un facteur commun."
+        ],
+        [
+          "Distributivité",
+          "Propriété k(a + b) = ka + kb qui relie multiplication et addition."
+        ],
+        [
+          "Coefficient",
+          "Nombre qui multiplie la lettre dans un terme: 5 dans 5x, −1 dans −x."
+        ],
+        [
+          "Équation",
+          "Égalité contenant une inconnue, vraie seulement pour certaines valeurs."
+        ],
+        [
+          "Inconnue",
+          "Lettre (souvent x) désignant le nombre que l’on cherche dans une équation."
+        ],
+        [
+          "Solution",
+          "Valeur de l’inconnue qui rend l’égalité vraie."
+        ],
+        [
+          "Membre",
+          "Chacun des deux côtés du signe égal dans une égalité."
+        ],
+        [
+          "Contre-exemple",
+          "Cas particulier qui montre qu’une affirmation générale est fausse."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "rule",
+            "title": "Règles de l’équation",
+            "body": "Même ajout ou retrait dans les deux membres; même multiplication ou division par un nombre <b>non nul</b>; on vérifie la solution."
+          },
+          {
+            "kind": "rule",
+            "title": "Tester une valeur dans une équation",
+            "body": "On calcule <b>séparément</b> le membre de gauche et le membre de droite. Si les deux résultats sont égaux, le nombre est solution."
+          },
+          {
+            "kind": "structure",
+            "title": "Mise en équation en 4 étapes",
+            "body": "1. Choix de l’inconnue x · 2. Traduction en équation · 3. Résolution · 4. Vérification + phrase-réponse."
+          },
+          {
+            "kind": "repere",
+            "title": "Valeur exacte prioritaire",
+            "body": "Si a × x = b avec a ≠ 0, la solution exacte est la fraction irréductible <b>x = b/a</b>."
+          }
+        ],
+        "methods": [
+          {
+            "id": "m_eq:m0",
+            "chapterId": "m_eq",
+            "subjectId": "maths",
+            "ifAsked": "Résoudre une équation",
+            "method": "Développer et réduire chaque membre, rassembler les termes en x d’un côté et les nombres de l’autre, diviser par le coefficient de x, vérifier. <br><i>Ex. : 6x + 15 = 3(2x + 5) (facteur commun 3).</i>",
+            "trap": "Un terme qui change de membre change de signe; on divise <b>tout</b> le membre, pas un seul terme.",
+            "notionId": "m.4.lit_eq",
+            "workedExampleId": "m_eq:ex0"
+          },
+          {
+            "id": "m_eq:m1",
+            "chapterId": "m_eq",
+            "subjectId": "maths",
+            "notionId": "m.4.lit_eq",
+            "ifAsked": "Vérifier si un nombre donné est solution d’une équation",
+            "method": "1. Calculer le membre de gauche en remplaçant x par le nombre.<br>2. Calculer séparément le membre de droite.<br>3. Comparer : égaux → solution ; différents → pas solution.",
+            "trap": "Ne pas écrire le signe « = » entre les deux membres avant d’avoir prouvé qu’ils sont égaux."
+          },
+          {
+            "id": "m_eq:m2",
+            "chapterId": "m_eq",
+            "subjectId": "maths",
+            "notionId": "m.4.lit_prob",
+            "ifAsked": "Mettre un problème concret en équation (âges, périmètres, tarifs)",
+            "method": "1. Définir clairement x avec son unité.<br>2. Exprimer les autres quantités en fonction de x.<br>3. Écrire l’égalité traduisant l’énoncé, résoudre, puis vérifier.",
+            "trap": "Oublier de répondre à la question posée (parfois on demande 2x + 5, pas seulement x !)."
+          }
+        ],
+        "fig": {
+          "$fig": "CHAIN",
+          "args": [
+            [
+              "Soit x…",
+              "Traduire en équation",
+              "Résoudre",
+              "Vérifier",
+              "Phrase de conclusion"
+            ],
+            {
+              "bw": 130,
+              "h": 80
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "m_lit:q3",
+          "type": "tf",
+          "prompt": "x = −2 est solution de 3x + 10 = 4.",
+          "answer": 0,
+          "explanation": "3 × (−2) + 10 = 4 ✓.",
+          "tier": 1,
+          "notionId": "m.4.lit_eq",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_lit:q4",
+          "type": "num",
+          "prompt": "Le triple d’un nombre diminué de 4 vaut 23. Quel est ce nombre?",
+          "answer": 9,
+          "explanation": "3x − 4 = 23 → 3x = 27 → <b>x = 9</b>.",
+          "tier": 2,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "points": 1
+        },
+        {
+          "id": "m_lit:q6",
+          "type": "num",
+          "prompt": "Résous: 7 − 2x = 15",
+          "answer": -4,
+          "explanation": "−2x = 8 → <b>x = −4</b>.",
+          "tier": 2,
+          "notionId": "m.4.lit_eq",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "points": 1
+        },
+        {
+          "id": "m_lit:q8",
+          "type": "num",
+          "prompt": "Le périmètre d’un rectangle de longueur x + 3 et de largeur x vaut 26 cm. Calcule x.",
+          "answer": 5,
+          "explanation": "2(x + 3) + 2x = 26 → 4x + 6 = 26 → <b>x = 5</b>.",
+          "tier": 3,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "unit": "cm",
+          "points": 1,
+          "hints": [
+            "Exprime le périmètre du rectangle en fonction de x : P = 2 × (Longueur + largeur).",
+            "Pose l'équation 2(x + 3) + 2x = 26, réduis le membre de gauche, puis isole x en deux étapes."
+          ]
+        },
+        {
+          "id": "m_lit:q9",
+          "type": "qcm",
+          "prompt": "Quelle expression donne le prix de 3 cahiers à x € et d’un stylo à 2 €?",
+          "answer": 0,
+          "explanation": "3 cahiers: 3x, plus 2 €: <b>3x + 2</b>.",
+          "tier": 1,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "opts": [
+            "3x + 2",
+            "3(x + 2)",
+            "5x",
+            "3 + x + 2"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_lit:q11",
+          "type": "num",
+          "prompt": "Pour x = −3, calcule 2x² − x.",
+          "answer": 21,
+          "explanation": "2 × 9 − (−3) = 18 + 3 = <b>21</b>.",
+          "tier": 3,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "points": 1,
+          "hints": [
+            "Remplace chaque x par −3 en mettant impérativement des parenthèses : 2 × (−3)² − (−3).",
+            "Calcule d'abord (−3)² (un carré est toujours positif), multiplie par 2, puis attention au double signe « − (−3) »."
+          ]
+        },
+        {
+          "id": "m_lit:q12",
+          "type": "num",
+          "prompt": "Formule A: 30 € d’inscription + 4 € par séance. Formule B: 10 € la séance. Pour combien de séances les deux formules coûtent-elles le même prix?",
+          "answer": 5,
+          "explanation": "30 + 4x = 10x → 30 = 6x → <b>x = 5</b> séances. Au-delà, la formule A est plus avantageuse.",
+          "tier": 4,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1,
+          "hints": [
+            "Note x le nombre de séances et écris le coût total de la formule A puis celui de la formule B en fonction de x.",
+            "Résous l'équation 30 + 4x = 10x en regroupant les termes en x d'un même côté pour isoler x."
+          ]
+        },
+        {
+          "id": "m_lit:q13",
+          "type": "num",
+          "prompt": "Un taxi facture 4 € de prise en charge puis 1,50 € par km. La course coûte 19 €. Combien de km ont été parcourus?",
+          "answer": 10,
+          "explanation": "4 + 1,5x = 19 → 1,5x = 15 → <b>x = 10 km</b>.",
+          "tier": 3,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "unit": "km",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1,
+          "hints": [
+            "Traduis le tarif du taxi par l'équation 4 + 1,5x = 19, où x désigne le nombre de kilomètres parcourus.",
+            "Commence par soustraire la prise en charge fixe (4 €) du prix total, puis divise le reste par le tarif au kilomètre."
+          ]
+        },
+        {
+          "id": "m_lit:q14",
+          "type": "num",
+          "prompt": "Aux États-Unis, F = 1,8 × C + 32. Il fait 25 °C. Combien de degrés Fahrenheit cela fait-il?",
+          "answer": 77,
+          "explanation": "1,8 × 25 + 32 = 45 + 32 = <b>77 °F</b>.",
+          "tier": 2,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "unit": "°F",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_lit:q15",
+          "type": "qcm",
+          "prompt": "Dans un tableur, la case A1 contient x. Quelle formule calcule « le double de x augmenté de 3 »?",
+          "answer": 0,
+          "explanation": "Double de x: 2*A1, puis + 3.",
+          "tier": 2,
+          "notionId": "m.4.lit_prob",
+          "chapterId": "m_eq",
+          "subjectId": "maths",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "=2*A1+3",
+            "=2*(A1+3)",
+            "=A1*A1+3",
+            "=2+A1*3"
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
         "eq1",
         "eq2"
       ],
@@ -3131,6 +3770,20 @@
         {
           "heading": "Applications concrètes et check-list anti-pièges au contrôle",
           "html": "<p>Sur un terrain de sport, un chantier ou un écran, chaque fois que deux directions sont perpendiculaires (mur et sol, est et nord, longueur et largeur), la distance directe forme l’hypoténuse d’un triangle rectangle. Retenir les <b>triplets pythagoriciens</b> classiques (<b>3-4-5</b> et ses multiples 6-8-10 ou 60-80-100; <b>5-12-13</b>; <b>8-15-17</b>) permet en plus de vérifier ses calculs de tête.</p><table class=\"t\"><tr><th>Situation concrète</th><th>Outil utilisé</th><th>Calcul et résultat</th></tr><tr><td>Télévision, moniteur</td><td>Hypoténuse = diagonale</td><td>Écran 89 cm × 50 cm: √(89² + 50²) = √10 421 ≈ <b>102 cm</b>, soit ≈ 40 pouces (1 pouce = 2,54 cm).</td></tr><tr><td>Maçonnerie, menuiserie</td><td>Réciproque (« règle du 3-4-5 »)</td><td>On reporte 60 cm et 80 cm sur deux murs: 60² + 80² = 10 000 = 100², l’angle est droit si la diagonale mesure <b>100 cm</b>.</td></tr><tr><td>Pompiers, bricolage</td><td>Côté de l’angle droit (soustraction)</td><td>Échelle de 5 m posée à 1,4 m du pied du mur: √(25 − 1,96) = √23,04 = <b>4,8 m</b> de hauteur.</td></tr><tr><td>Rampe d’accès PMR</td><td>Hypoténuse</td><td>Dénivelé 0,5 m sur 6 m horizontaux: longueur de rampe √(6² + 0,5²) = √36,25 ≈ <b>6,02 m</b>.</td></tr><tr><td>Randonnée, navigation GPS</td><td>Distance « à vol d’oiseau »</td><td>3 km vers l’est puis 4 km vers le nord (directions perpendiculaires): √(9 + 16) = <b>5 km</b>.</td></tr><tr><td>Terrain de football</td><td>Hypoténuse</td><td>Rectangle de 105 m × 68 m: diagonale √(11 025 + 4 624) = √15 649 ≈ <b>125 m</b>.</td></tr></table><div class=\"warn\"><b>Les 5 pièges les plus sanctionnés au contrôle:</b><br>1) Oublier la racine carrée finale et répondre « AM = 648,81 cm » au lieu de √648,81 ≈ 25,5 cm.<br>2) Additionner au lieu de soustraire quand on cherche un côté de l’angle droit (et trouver un côté plus grand que l’hypoténuse!).<br>3) Confondre le carré et le double: 13,5² = 13,5 × 13,5 = 182,25 (et non 13,5 × 2 = 27).<br>4) Citer « la réciproque » quand l’égalité est fausse: pour conclure qu’un triangle n’est <b>pas</b> rectangle, c’est la <b>contraposée</b>.<br>5) Se tromper de sommet pour l’angle droit: si BC² = AB² + AC², l’hypoténuse est [BC], donc le triangle est rectangle en <b>A</b> (la lettre absente de [BC]).</div>"
+        },
+        {
+          "heading": "Rigueur de rédaction DST : Théorème direct vs Réciproque vs Contraposée",
+          "html": "<div class=\"law\"><b>Bien distinguer les 3 énoncés au contrôle :</b>\n<ul>\n  <li><b>Théorème direct</b> (on SAIT que le triangle est rectangle) → sert à <b>calculer une longueur</b>.</li>\n  <li><b>Réciproque</b> (on trouve BC² = AB² + AC²) → sert à <b>prouver que le triangle EST rectangle</b>.</li>\n  <li><b>Contraposée</b> (on trouve BC² ≠ AB² + AC²) → sert à <b>prouver que le triangle N’EST PAS rectangle</b>.</li>\n</ul></div>\n<div class=\"ok\"><b>Modèle de rédaction obligatoire (réciproque) :</b><br>« Le plus grand côté est [BC]. On calcule <b>séparément</b> :<br>• D’une part : BC² = 10² = 100.<br>• D’autre part : AB² + AC² = 6² + 8² = 36 + 64 = 100.<br>On constate que BC² = AB² + AC². Donc, d’après la <b>réciproque du théorème de Pythagore</b>, le triangle ABC est rectangle en A. »</div>",
+          "checkpoint": {
+            "question": "Avant de prouver qu’un triangle est rectangle avec la réciproque, quelle est l’erreur à ne JAMAIS faire ?",
+            "options": [
+              "Écrire BC² = AB² + AC² dès la première ligne avant d’avoir calculé séparément",
+              "Identifier d’abord le plus long côté du triangle",
+              "Préciser en quel sommet le triangle est rectangle"
+            ],
+            "answer": 0,
+            "explanation": "On ne doit jamais supposer l’égalité vraie au départ : on calcule toujours séparément « D’une part » et « D’autre part »."
+          }
         }
       ],
       "keys": [
@@ -3805,7 +4458,7 @@
       "id": "m_prop",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Proportionnalité, pourcentages, vitesses et durées",
+      "title": "Proportionnalité et pourcentages",
       "theme": "Grandeurs et mesures",
       "notions": [
         "m.4.prop_4e",
@@ -4606,12 +5259,11 @@
       "id": "m_stat",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Statistiques et probabilités",
+      "title": "Statistiques : moyenne, médiane, étendue et graphiques",
       "theme": "Organisation et gestion de données",
       "notions": [
         "m.4.stat_ind",
-        "m.4.stat_med",
-        "m.4.proba_base"
+        "m.4.stat_med"
       ],
       "defaultNotion": "m.4.stat_ind",
       "tagToNotion": {
@@ -4658,7 +5310,11 @@
         },
         {
           "heading": "Moyenne simple, moyenne pondérée et classes d’intervalles",
-          "html": "<p>La <b>moyenne simple</b> d’une liste brute est la somme de toutes les valeurs divisée par l’effectif total N: sur le diagramme de lecture (12, 8, 15, 10 et 5 min), elle vaut (12 + 8 + 15 + 10 + 5) ÷ 5 = 50 ÷ 5 = <b>10 min</b>; pour les notes 12; 15; 9; 14, elle vaut 50 ÷ 4 = <b>12,5</b>. Quand les données sont regroupées dans un tableau d’effectifs (ou affectées de coefficients), chaque valeur compte autant de fois que son effectif: on calcule une <b>moyenne pondérée</b>.</p><div class=\"formula\">Moyenne pondérée: <b>M = (x<sub>1</sub> × n<sub>1</sub> + x<sub>2</sub> × n<sub>2</sub> + … + x<sub>p</sub> × n<sub>p</sub>) ÷ N</b> avec <b>N = n<sub>1</sub> + n<sub>2</sub> + … + n<sub>p</sub></b>.</div><p><b>Séries regroupées en classes d’intervalles.</b> Si l’énoncé donne des tranches comme [0; 10[ et [10; 20[, on ne connaît pas le détail exact de chaque individu: on remplace alors chaque classe par son <b>centre</b> (ici 5 et 15) pour calculer une valeur approchée de la moyenne.</p><div class=\"ok\"><b>Rédaction attendue au DST.</b> Dans un groupe, 3 élèves ont eu 12, 5 élèves ont eu 14 et 2 élèves ont eu 9. Calculer la moyenne.<br>Effectif total: N = 3 + 5 + 2 = 10 élèves.<br>M = (3 × 12 + 5 × 14 + 2 × 9) ÷ 10 = (36 + 70 + 18) ÷ 10 = 124 ÷ 10 = <b>12,4</b>.</div><div class=\"warn\"><b>Piège classique.</b> Ne jamais diviser par le nombre de colonnes du tableau (ici 3 notes distinctes): (12 + 14 + 9) ÷ 3 ≈ 11,67 ignore les effectifs! À la calculatrice, pense aussi aux parenthèses autour du numérateur avant de taper « ÷ 10 ».</div>"
+          "html": "<p>La <b>moyenne simple</b> d’une liste brute est la somme de toutes les valeurs divisée par l’effectif total N: sur le diagramme de lecture (12, 8, 15, 10 et 5 min), elle vaut (12 + 8 + 15 + 10 + 5) ÷ 5 = 50 ÷ 5 = <b>10 min</b>; pour les notes 12; 15; 9; 14, elle vaut 50 ÷ 4 = <b>12,5</b>. Quand les données sont regroupées dans un tableau d’effectifs (ou affectées de coefficients), chaque valeur compte autant de fois que son effectif: on calcule une <b>moyenne pondérée</b>.</p><div class=\"formula\">Moyenne pondérée: <b>M = (x<sub>1</sub> × n<sub>1</sub> + x<sub>2</sub> × n<sub>2</sub> + … + x<sub>p</sub> × n<sub>p</sub>) ÷ N</b> avec <b>N = n<sub>1</sub> + n<sub>2</sub> + … + n<sub>p</sub></b>.</div><p><b>Séries regroupées en classes d’intervalles.</b> Si l’énoncé donne des tranches comme [0; 10[ et [10; 20[, on ne connaît pas le détail exact de chaque individu: on remplace alors chaque classe par son <b>centre</b> (ici 5 et 15) pour calculer une valeur approchée de la moyenne.</p><div class=\"ok\"><b>Rédaction attendue au DST.</b> Dans un groupe, 3 élèves ont eu 12, 5 élèves ont eu 14 et 2 élèves ont eu 9. Calculer la moyenne.<br>Effectif total: N = 3 + 5 + 2 = 10 élèves.<br>M = (3 × 12 + 5 × 14 + 2 × 9) ÷ 10 = (36 + 70 + 18) ÷ 10 = 124 ÷ 10 = <b>12,4</b>.</div><div class=\"warn\"><b>Piège classique.</b> Ne jamais diviser par le nombre de colonnes du tableau (ici 3 notes distinctes): (12 + 14 + 9) ÷ 3 ≈ 11,67 ignore les effectifs! À la calculatrice, pense aussi aux parenthèses autour du numérateur avant de taper « ÷ 10 ».</div>",
+          "widget": {
+            "id": "labo_probas_stats",
+            "mode": "stats"
+          }
         },
         {
           "heading": "Médiane (effectif impair ou pair) et effectifs cumulés",
@@ -4682,84 +5338,6 @@
         {
           "heading": "Étendue, dispersion et esprit critique (moyenne contre médiane)",
           "html": "<p>Moyenne et médiane sont deux <b>indicateurs de position centrale</b>: ils ne disent rien sur la régularité de la série! Deux élèves ayant l’un (10; 10; 10) et l’autre (2; 10; 18) ont tous deux 10 de moyenne et 10 de médiane, mais des profils opposés. On mesure cet écartement avec un <b>indicateur de dispersion</b>: l’étendue.</p><div class=\"law\"><b>Étendue d’une série.</b> L’étendue est la différence entre la plus grande valeur et la plus petite valeur: <b>Étendue = x<sub>max</sub> − x<sub>min</sub></b>. Plus l’étendue est faible, plus la série est homogène (régulière).</div><div class=\"ok\"><b>Rédaction attendue au DST (avec températures négatives).</b> Relevés d’hiver: −2 °C; 3 °C; 5 °C; −4 °C; 8 °C.<br>Valeur maximale: 8 °C; valeur minimale: −4 °C. Étendue = 8 − (−4) = 8 + 4 = <b>12 °C</b>.</div><div class=\"warn\"><b>Esprit critique: pourquoi la médiane n’est pas toujours égale à la moyenne?</b><br>Observons les 5 salaires d’une petite entreprise: <b>1 800 €; 1 900 €; 2 000 €; 2 100 €; 12 000 €</b>.<br>• La <b>moyenne</b> vaut 19 800 ÷ 5 = <b>3 960 €</b>: tirée vers le haut par le seul salaire de 12 000 €, elle dépasse le salaire de 4 employés sur 5!<br>• La <b>médiane</b> (3<sup>e</sup> valeur) vaut <b>2 000 €</b>: insensible aux valeurs extrêmes, elle reflète beaucoup mieux le salaire « typique ».</div>"
-        },
-        {
-          "heading": "Expériences aléatoires, événements et échelle des probabilités",
-          "html": "<p>Une <b>expérience aléatoire</b> est une expérience dont on connaît à l’avance tous les résultats possibles, appelés <b>issues</b>, sans pouvoir prédire avec certitude laquelle se produira (lancer un dé, tirer une carte, faire tourner une roue). Un <b>événement</b> est une condition regroupant une ou plusieurs issues (un <b>événement élémentaire</b> n’en contient qu’une seule).</p><div class=\"law\"><b>Échelle des probabilités et événement contraire.</b> Pour tout événement A, sa probabilité P(A) vérifie <b>0 ≤ P(A) ≤ 1</b> (une probabilité ne peut <b>jamais</b> valoir −0,2 ni 1,2!).<br>• <b>Événement impossible</b> (aucune issue ne le réalise, ex. obtenir 7 sur un dé à 6 faces): <b>P = 0</b>.<br>• <b>Événement certain</b> (toutes les issues le réalisent, ex. obtenir un entier entre 1 et 6): <b>P = 1</b>.<br>• <b>Événement contraire</b> de A, noté <span style=\"text-decoration:overline\">A</span> (ou « non A »), réalisé exactement quand A ne l’est pas: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>.</div><div class=\"ok\"><b>Application directe.</b> Si la probabilité qu’un bus arrive en retard vaut P(A) = 0,35, la probabilité de l’événement contraire « le bus n’est pas en retard » vaut P(<span style=\"text-decoration:overline\">A</span>) = 1 − 0,35 = <b>0,65</b> (soit 65 %).</div>",
-          "fig": {
-            "$fig": "FLOW",
-            "args": [
-              680,
-              220,
-              [
-                [
-                  "E",
-                  110,
-                  110,
-                  "Expérience aléatoire (dé équilibré à 6 faces)"
-                ],
-                [
-                  "I",
-                  340,
-                  48,
-                  "6 issues équiprobables: 1; 2; 3; 4; 5; 6"
-                ],
-                [
-                  "A",
-                  340,
-                  172,
-                  "Événement A: multiple de 3 (issues 3 et 6)"
-                ],
-                [
-                  "PA",
-                  575,
-                  65,
-                  "P(A) = 2/6 = 1/3"
-                ],
-                [
-                  "PNA",
-                  575,
-                  165,
-                  "Contraire non A: P(non A) = 1 − 1/3 = 2/3"
-                ]
-              ],
-              [
-                [
-                  "E",
-                  "I",
-                  "univers"
-                ],
-                [
-                  "E",
-                  "A",
-                  "événement"
-                ],
-                [
-                  "I",
-                  "PA",
-                  "équiprobabilité"
-                ],
-                [
-                  "A",
-                  "PA",
-                  "2 cas sur 6"
-                ],
-                [
-                  "PA",
-                  "PNA",
-                  "somme = 1"
-                ]
-              ],
-              {
-                "bw": 185,
-                "bh": 54
-              }
-            ]
-          }
-        },
-        {
-          "heading": "Calculer en équiprobabilité et stabilisation des fréquences",
-          "html": "<p>Lorsque l’énoncé précise que le dé est <b>équilibré</b> (non truqué), la pièce <b>parfaite</b> ou les boules <b>indiscernables au toucher</b>, toutes les issues ont exactement la même chance de sortir: on est en situation d’<b>équiprobabilité</b>.</p><div class=\"formula\">En situation d’équiprobabilité: <b>P(A) = nombre d’issues favorables à A ÷ nombre total d’issues possibles</b>.</div><p>Au collège, deux paquets de cartes classiques reviennent régulièrement dans les sujets (4 couleurs: cœur, carreau, trèfle, pique):</p><table class=\"t\"><tr><th>Jeu de cartes</th><th>Composition par couleur</th><th>Nombre d’as</th><th>P(tirer un as)</th></tr><tr><td><b>32 cartes</b></td><td>8 cartes: 7, 8, 9, 10, Valet, Dame, Roi, As</td><td>4 as sur 32</td><td>4 / 32 = <b>1 / 8</b></td></tr><tr><td><b>52 cartes</b></td><td>13 cartes: 2 à 10, Valet, Dame, Roi, As</td><td>4 as sur 52</td><td>4 / 52 = <b>1 / 13</b></td></tr></table><div class=\"ok\"><b>Rédaction attendue au DST.</b> Une urne contient 5 boules rouges, 4 bleues et 3 vertes indiscernables au toucher.<br>Les 5 + 4 + 3 = 12 boules étant indiscernables au toucher, il y a équiprobabilité des 12 issues.<br>• Probabilité de tirer une boule bleue: P(B) = 4 / 12 = <b>1 / 3</b> (toujours donner la fraction irréductible!).<br>• Probabilité que la boule <b>ne soit pas rouge</b>: c’est le contraire de R, donc P(<span style=\"text-decoration:overline\">R</span>) = 1 − 5/12 = <b>7 / 12</b>.</div><p><b>Lien entre statistiques et probabilités: stabilisation des fréquences.</b> Si l’on lance une pièce équilibrée 10 fois, on peut observer 7 fois « Pile » (fréquence 0,7). Mais si l’on simule 10 000 lancers au tableur ou sur Scratch, la fréquence observée de « Pile » se rapproche et se <b>stabilise</b> autour de la probabilité théorique <b>0,5</b>.</p>"
         },
         {
           "heading": "Interpréter les chiffres dans la vie réelle et pièges au DST",
@@ -4799,22 +5377,6 @@
           "lessonIndex": 3,
           "heading": "Étendue, dispersion et esprit critique (moyenne contre médiane)",
           "html": "<b>Rédaction attendue au DST (avec températures négatives).</b> Relevés d’hiver: −2 °C; 3 °C; 5 °C; −4 °C; 8 °C.<br>Valeur maximale: 8 °C; valeur minimale: −4 °C. Étendue = 8 − (−4) = 8 + 4 = <b>12 °C</b>."
-        },
-        {
-          "id": "m_stat:ok3",
-          "kind": "worked_example",
-          "chapterId": "m_stat",
-          "lessonIndex": 4,
-          "heading": "Expériences aléatoires, événements et échelle des probabilités",
-          "html": "<b>Application directe.</b> Si la probabilité qu’un bus arrive en retard vaut P(A) = 0,35, la probabilité de l’événement contraire « le bus n’est pas en retard » vaut P(<span style=\"text-decoration:overline\">A</span>) = 1 − 0,35 = <b>0,65</b> (soit 65 %)."
-        },
-        {
-          "id": "m_stat:ok4",
-          "kind": "worked_example",
-          "chapterId": "m_stat",
-          "lessonIndex": 5,
-          "heading": "Calculer en équiprobabilité et stabilisation des fréquences",
-          "html": "<b>Rédaction attendue au DST.</b> Une urne contient 5 boules rouges, 4 bleues et 3 vertes indiscernables au toucher.<br>Les 5 + 4 + 3 = 12 boules étant indiscernables au toucher, il y a équiprobabilité des 12 issues.<br>• Probabilité de tirer une boule bleue: P(B) = 4 / 12 = <b>1 / 3</b> (toujours donner la fraction irréductible!).<br>• Probabilité que la boule <b>ne soit pas rouge</b>: c’est le contraire de R, donc P(<span style=\"text-decoration:overline\">R</span>) = 1 − 5/12 = <b>7 / 12</b>."
         }
       ],
       "pitfalls": [
@@ -5008,7 +5570,7 @@
           {
             "kind": "formula",
             "title": "Moyenne pondérée et étendue",
-            "body": "<b>Moyenne pondérée</b>: M = (x<sub>1</sub>n<sub>1</sub> + … + x<sub>p</sub>n<sub>p</sub>) ÷ N.<br><b>Étendue</b>: E = x<sub>max</sub> − x<sub>min</sub> (mesure la dispersion; attention aux négatifs!)."
+            "body": "<b>Moyenne pondérée</b> : <span style=\"text-decoration:overline\">x</span> = (x<sub>1</sub>n<sub>1</sub> + … + x<sub>p</sub>n<sub>p</sub>) ÷ N.<br><b>Étendue</b> : E = x<sub>max</sub> − x<sub>min</sub> (mesure la dispersion ; attention aux négatifs !)."
           },
           {
             "kind": "rule",
@@ -5016,9 +5578,9 @@
             "body": "Après tri par <b>ordre croissant</b>: si N est <b>impair</b>, valeur de rang <b>(N + 1) ÷ 2</b>; si N est <b>pair</b>, demi-somme des valeurs de rangs <b>N ÷ 2</b> et <b>N ÷ 2 + 1</b>."
           },
           {
-            "kind": "formula",
-            "title": "Probabilités et événement contraire",
-            "body": "Toujours <b>0 ≤ P(A) ≤ 1</b> (impossible: 0; certain: 1). Équiprobabilité: <b>P(A) = issues favorables ÷ issues possibles</b>. Contraire: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>."
+            "kind": "repere",
+            "title": "Moyenne vs Médiane (esprit critique)",
+            "body": "La <b>moyenne</b> est sensible aux valeurs extrêmes ; la <b>médiane</b> partage l’effectif en deux moitiés (au moins 50 % ≤ Me et 50 % ≥ Me)."
           }
         ],
         "methods": [
@@ -5051,16 +5613,6 @@
             "trap": "Deux séries de même moyenne peuvent avoir des répartitions complètement différentes.",
             "notionId": "m.4.stat_ind",
             "workedExampleId": "m_stat:ok2"
-          },
-          {
-            "id": "m_stat:m3",
-            "chapterId": "m_stat",
-            "subjectId": "maths",
-            "ifAsked": "Calculer la probabilité d’un événement ou de « ne pas obtenir… »",
-            "method": "Citer la condition d’<b>équiprobabilité</b> (« dé équilibré », « boules indiscernables »), compter cas favorables et cas possibles, puis simplifier la fraction. Pour « ne pas obtenir A », calculer <b>1 − P(A)</b>. <br><i>Ex. : si P(A) = 0,35, l’événement contraire a pour probabilité P(non A) = 1 − 0,35 = 0,65.</i>",
-            "trap": "Si tu trouves un nombre négatif ou supérieur à 1, ton calcul est nécessairement faux.",
-            "notionId": "m.4.proba_base",
-            "workedExampleId": "m_stat:ok4"
           }
         ]
       },
@@ -5092,50 +5644,6 @@
             "Ne calcule jamais une médiane dans le désordre : range d'abord les 6 valeurs par ordre croissant.",
             "L'effectif (6) est pair : la médiane est la moyenne entre la 3ᵉ et la 4ᵉ valeur de la série ordonnée."
           ]
-        },
-        {
-          "id": "m_stat:q2",
-          "type": "num",
-          "prompt": "On lance un dé équilibré à 6 faces. Probabilité d’obtenir un multiple de 3?",
-          "answer": "1/3",
-          "explanation": "Issues 3 et 6: 2/6 = <b>1/3</b>.",
-          "tier": 2,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "irreducible": true,
-          "acceptFraction": true,
-          "points": 1
-        },
-        {
-          "id": "m_stat:q3",
-          "type": "num",
-          "prompt": "P(A) = 0,35. Calcule P(non A).",
-          "answer": 0.65,
-          "explanation": "1 − 0,35 = <b>0,65</b>.",
-          "tier": 1,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "points": 1
-        },
-        {
-          "id": "m_stat:q4",
-          "type": "qcm",
-          "prompt": "Une probabilité peut-elle valoir 1,2?",
-          "answer": 0,
-          "explanation": "0 ≤ P ≤ 1.",
-          "tier": 1,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "opts": [
-            "Non, elle est toujours entre 0 et 1",
-            "Oui",
-            "Oui si l’événement est très probable",
-            "Seulement en pourcentage"
-          ],
-          "points": 1
         },
         {
           "id": "m_stat:q5",
@@ -5183,24 +5691,6 @@
           "points": 1
         },
         {
-          "id": "m_stat:q8",
-          "type": "qcm",
-          "prompt": "On tire une carte dans un jeu de 32 cartes. P(tirer un as) =?",
-          "answer": 0,
-          "explanation": "4 as sur 32: 4/32 = 1/8.",
-          "tier": 2,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "opts": [
-            "1/8",
-            "1/32",
-            "1/4",
-            "4/52"
-          ],
-          "points": 1
-        },
-        {
           "id": "m_stat:q9",
           "type": "qcm",
           "prompt": "L’étendue d’une série mesure…",
@@ -5215,22 +5705,6 @@
             "sa valeur centrale",
             "sa fréquence",
             "sa moyenne"
-          ],
-          "points": 1
-        },
-        {
-          "id": "m_stat:q10",
-          "type": "tf",
-          "prompt": "« Obtenir 7 avec un dé à 6 faces » est un événement impossible.",
-          "answer": 0,
-          "explanation": "P = 0.",
-          "tier": 1,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "opts": [
-            "Vrai",
-            "Faux"
           ],
           "points": 1
         },
@@ -5309,48 +5783,6 @@
             "Repère la valeur extrême (12 000 €), très éloignée des quatre autres salaires de l'entreprise.",
             "Choisis l'indicateur central qui reste insensible à une valeur extrême, contrairement à celui qu'elle tire vers le haut."
           ]
-        },
-        {
-          "id": "m_stat:q15",
-          "type": "tf",
-          "prompt": "« 70 % de risque de pluie » signifie qu’il pleuvra pendant 70 % de la journée.",
-          "answer": 1,
-          "explanation": "Non: cela signifie que dans des conditions semblables, il pleut environ 7 fois sur 10.",
-          "tier": 4,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "opts": [
-            "Vrai",
-            "Faux"
-          ],
-          "points": 1,
-          "hints": [
-            "Distingue la probabilité qu'un événement se produise de la durée pendant laquelle il se produit.",
-            "Demande-toi si un pourcentage météorologique mesure la chance qu'il pleuve dans ces conditions ou la fraction du temps où il pleut."
-          ]
-        },
-        {
-          "id": "m_stat:q16",
-          "type": "num",
-          "prompt": "On lance un dé équilibré. Quelle est la probabilité d’obtenir un nombre pair? (donne une fraction irréductible)",
-          "answer": "1/2",
-          "explanation": "3 issues favorables (2, 4, 6) sur 6: 3/6 = <b>1/2</b>.",
-          "tier": 2,
-          "notionId": "m.4.proba_base",
-          "chapterId": "m_stat",
-          "subjectId": "maths",
-          "irreducible": true,
-          "acceptFraction": true,
-          "tag": "Dans la vraie vie",
-          "dstIndices": [
-            4
-          ],
-          "points": 1
         }
       ],
       "dsts": [
@@ -5716,7 +6148,508 @@
       "gen": [
         "stat_mean",
         "stat_med",
-        "stat_et",
+        "stat_et"
+      ],
+      "ngen": 4,
+      "ndst": 4
+    },
+    {
+      "id": "m_proba",
+      "subjectId": "maths",
+      "level": "4e",
+      "title": "Probabilités : expériences aléatoires, arbres et fréquences",
+      "theme": "Organisation et gestion de données",
+      "notions": [
+        "m.4.proba_base"
+      ],
+      "defaultNotion": "m.4.proba_base",
+      "tagToNotion": {
+        "Probabilités": "m.4.proba_base"
+      },
+      "lesson": [
+        {
+          "heading": "Expériences aléatoires, événements et échelle des probabilités",
+          "html": "<p>Une <b>expérience aléatoire</b> est une expérience dont on connaît à l’avance tous les résultats possibles, appelés <b>issues</b>, sans pouvoir prédire avec certitude laquelle se produira (lancer un dé, tirer une carte, faire tourner une roue). Un <b>événement</b> est une condition regroupant une ou plusieurs issues (un <b>événement élémentaire</b> n’en contient qu’une seule).</p><div class=\"law\"><b>Échelle des probabilités et événement contraire.</b> Pour tout événement A, sa probabilité P(A) vérifie <b>0 ≤ P(A) ≤ 1</b> (une probabilité ne peut <b>jamais</b> valoir −0,2 ni 1,2!).<br>• <b>Événement impossible</b> (aucune issue ne le réalise, ex. obtenir 7 sur un dé à 6 faces): <b>P = 0</b>.<br>• <b>Événement certain</b> (toutes les issues le réalisent, ex. obtenir un entier entre 1 et 6): <b>P = 1</b>.<br>• <b>Événement contraire</b> de A, noté <span style=\"text-decoration:overline\">A</span> (ou « non A »), réalisé exactement quand A ne l’est pas: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>.</div><div class=\"ok\"><b>Application directe.</b> Si la probabilité qu’un bus arrive en retard vaut P(A) = 0,35, la probabilité de l’événement contraire « le bus n’est pas en retard » vaut P(<span style=\"text-decoration:overline\">A</span>) = 1 − 0,35 = <b>0,65</b> (soit 65 %).</div>",
+          "fig": {
+            "$fig": "FLOW",
+            "args": [
+              680,
+              220,
+              [
+                [
+                  "E",
+                  110,
+                  110,
+                  "Expérience aléatoire (dé équilibré à 6 faces)"
+                ],
+                [
+                  "I",
+                  340,
+                  48,
+                  "6 issues équiprobables: 1; 2; 3; 4; 5; 6"
+                ],
+                [
+                  "A",
+                  340,
+                  172,
+                  "Événement A: multiple de 3 (issues 3 et 6)"
+                ],
+                [
+                  "PA",
+                  575,
+                  65,
+                  "P(A) = 2/6 = 1/3"
+                ],
+                [
+                  "PNA",
+                  575,
+                  165,
+                  "Contraire non A: P(non A) = 1 − 1/3 = 2/3"
+                ]
+              ],
+              [
+                [
+                  "E",
+                  "I",
+                  "univers"
+                ],
+                [
+                  "E",
+                  "A",
+                  "événement"
+                ],
+                [
+                  "I",
+                  "PA",
+                  "équiprobabilité"
+                ],
+                [
+                  "A",
+                  "PA",
+                  "2 cas sur 6"
+                ],
+                [
+                  "PA",
+                  "PNA",
+                  "somme = 1"
+                ]
+              ],
+              {
+                "bw": 185,
+                "bh": 54
+              }
+            ]
+          },
+          "widget": {
+            "id": "labo_probas_stats",
+            "mode": "probas"
+          }
+        },
+        {
+          "heading": "Calculer en équiprobabilité et stabilisation des fréquences",
+          "html": "<p>Lorsque l’énoncé précise que le dé est <b>équilibré</b> (non truqué), la pièce <b>parfaite</b> ou les boules <b>indiscernables au toucher</b>, toutes les issues ont exactement la même chance de sortir: on est en situation d’<b>équiprobabilité</b>.</p><div class=\"formula\">En situation d’équiprobabilité: <b>P(A) = nombre d’issues favorables à A ÷ nombre total d’issues possibles</b>.</div><p>Au collège, deux paquets de cartes classiques reviennent régulièrement dans les sujets (4 couleurs: cœur, carreau, trèfle, pique):</p><table class=\"t\"><tr><th>Jeu de cartes</th><th>Composition par couleur</th><th>Nombre d’as</th><th>P(tirer un as)</th></tr><tr><td><b>32 cartes</b></td><td>8 cartes: 7, 8, 9, 10, Valet, Dame, Roi, As</td><td>4 as sur 32</td><td>4 / 32 = <b>1 / 8</b></td></tr><tr><td><b>52 cartes</b></td><td>13 cartes: 2 à 10, Valet, Dame, Roi, As</td><td>4 as sur 52</td><td>4 / 52 = <b>1 / 13</b></td></tr></table><div class=\"ok\"><b>Rédaction attendue au DST.</b> Une urne contient 5 boules rouges, 4 bleues et 3 vertes indiscernables au toucher.<br>Les 5 + 4 + 3 = 12 boules étant indiscernables au toucher, il y a équiprobabilité des 12 issues.<br>• Probabilité de tirer une boule bleue: P(B) = 4 / 12 = <b>1 / 3</b> (toujours donner la fraction irréductible!).<br>• Probabilité que la boule <b>ne soit pas rouge</b>: c’est le contraire de R, donc P(<span style=\"text-decoration:overline\">R</span>) = 1 − 5/12 = <b>7 / 12</b>.</div><p><b>Lien entre statistiques et probabilités: stabilisation des fréquences.</b> Si l’on lance une pièce équilibrée 10 fois, on peut observer 7 fois « Pile » (fréquence 0,7). Mais si l’on simule 10 000 lancers au tableur ou sur Scratch, la fréquence observée de « Pile » se rapproche et se <b>stabilise</b> autour de la probabilité théorique <b>0,5</b>.</p>"
+        },
+        {
+          "heading": "Arbre de probabilités, événement contraire et pièges au contrôle",
+          "html": "<div class=\"law\"><b>Propriétés fondamentales :</b> Pour tout événement A :<br><b>0 ≤ P(A) ≤ 1</b> · Somme des probabilités de toutes les issues = <b>1</b> · Événement contraire : <b>P(non A) = 1 − P(A)</b>.</div>\n<p><b>Loi des grands nombres (stabilisation des fréquences) :</b> Plus on répète une expérience aléatoire un grand nombre de fois, plus la <b>fréquence observée</b> d’une issue se rapproche de sa <b>probabilité théorique</b>.</p>\n<div class=\"warn\"><b>Piège classique :</b> Une probabilité ne peut jamais dépasser 1 (ni 100 %). Et « tirer 4 fois Pile de suite » ne rend pas Face plus probable au 5e lancer : une pièce équilibrée n’a pas de mémoire !</div>",
+          "checkpoint": {
+            "question": "Dans une urne de 12 billes dont 3 rouges, quelle est la probabilité de NE PAS tirer une bille rouge ?",
+            "options": [
+              "9/12 = 3/4",
+              "3/12 = 1/4",
+              "1/3"
+            ],
+            "answer": 0,
+            "explanation": "P(non rouge) = 1 − P(rouge) = 1 − 3/12 = 9/12 = 3/4."
+          }
+        }
+      ],
+      "keys": [
+        "Fréquence: <b>f = effectif ÷ effectif total</b> (en %: × 100; la somme de toutes les fréquences vaut <b>1</b> ou <b>100 %</b>).",
+        "Moyenne pondérée: somme des produits (valeur × effectif) divisée par l’<b>effectif total N</b> (jamais par le nombre de colonnes!).",
+        "Médiane: <b>toujours trier par ordre croissant d’abord</b>! N impair → rang <b>(N + 1) ÷ 2</b>; N pair → demi-somme des rangs <b>N ÷ 2</b> et <b>N ÷ 2 + 1</b>.",
+        "Étendue: <b>valeur maximale − valeur minimale</b> (mesure la dispersion; exemple: 8 − (−4) = <b>12 °C</b>).",
+        "Esprit critique: la <b>médiane</b> résiste aux valeurs extrêmes (très hauts salaires), contrairement à la moyenne.",
+        "Probabilités: <b>0 ≤ P(A) ≤ 1</b>; impossible: <b>P = 0</b>; certain: <b>P = 1</b>; contraire: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>.",
+        "Équiprobabilité: <b>P(A) = issues favorables ÷ issues possibles</b> (toujours donner une fraction irréductible; sur un très grand nombre d’essais, la fréquence se stabilise vers P(A))."
+      ],
+      "workedExamples": [
+        {
+          "id": "m_proba:ex0",
+          "kind": "worked_example",
+          "chapterId": "m_proba",
+          "lessonIndex": 0,
+          "heading": "Expériences aléatoires, événements et échelle des probabilités",
+          "html": "<b>Application directe.</b> Si la probabilité qu’un bus arrive en retard vaut P(A) = 0,35, la probabilité de l’événement contraire « le bus n’est pas en retard » vaut P(<span style=\"text-decoration:overline\">A</span>) = 1 − 0,35 = <b>0,65</b> (soit 65 %)."
+        },
+        {
+          "id": "m_proba:ex1",
+          "kind": "worked_example",
+          "chapterId": "m_proba",
+          "lessonIndex": 1,
+          "heading": "Calculer en équiprobabilité et stabilisation des fréquences",
+          "html": "<b>Rédaction attendue au DST.</b> Une urne contient 5 boules rouges, 4 bleues et 3 vertes indiscernables au toucher.<br>Les 5 + 4 + 3 = 12 boules étant indiscernables au toucher, il y a équiprobabilité des 12 issues.<br>• Probabilité de tirer une boule bleue: P(B) = 4 / 12 = <b>1 / 3</b> (toujours donner la fraction irréductible!).<br>• Probabilité que la boule <b>ne soit pas rouge</b>: c’est le contraire de R, donc P(<span style=\"text-decoration:overline\">R</span>) = 1 − 5/12 = <b>7 / 12</b>."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "m_stat:warn0",
+          "kind": "pitfall",
+          "chapterId": "m_stat",
+          "lessonIndex": 1,
+          "heading": "Moyenne simple, moyenne pondérée et classes d’intervalles",
+          "html": "<b>Piège classique.</b> Ne jamais diviser par le nombre de colonnes du tableau (ici 3 notes distinctes): (12 + 14 + 9) ÷ 3 ≈ 11,67 ignore les effectifs! À la calculatrice, pense aussi aux parenthèses autour du numérateur avant de taper « ÷ 10 »."
+        },
+        {
+          "id": "m_stat:warn1",
+          "kind": "pitfall",
+          "chapterId": "m_stat",
+          "lessonIndex": 3,
+          "heading": "Étendue, dispersion et esprit critique (moyenne contre médiane)",
+          "html": "<b>Esprit critique: pourquoi la médiane n’est pas toujours égale à la moyenne?</b><br>Observons les 5 salaires d’une petite entreprise: <b>1 800 €; 1 900 €; 2 000 €; 2 100 €; 12 000 €</b>.<br>• La <b>moyenne</b> vaut 19 800 ÷ 5 = <b>3 960 €</b>: tirée vers le haut par le seul salaire de 12 000 €, elle dépasse le salaire de 4 employés sur 5!<br>• La <b>médiane</b> (3<sup>e</sup> valeur) vaut <b>2 000 €</b>: insensible aux valeurs extrêmes, elle reflète beaucoup mieux le salaire « typique »."
+        },
+        {
+          "id": "m_stat:warn2",
+          "kind": "pitfall",
+          "chapterId": "m_stat",
+          "lessonIndex": 6,
+          "heading": "Interpréter les chiffres dans la vie réelle et pièges au DST",
+          "html": "<b>Les 6 pièges classiques à déjouer au DST:</b><br>1) Calculer une médiane <b>sans ranger la série par ordre croissant</b> au préalable.<br>2) Confondre le <b>rang</b> de la médiane (ex. « la 13<sup>e</sup> valeur ») avec la <b>valeur</b> elle-même (ex. « 12 sur 20 »).<br>3) Diviser une somme pondérée par le nombre de colonnes au lieu de l’effectif total N.<br>4) Oublier le signe « moins par moins » dans une étendue négative: 8 − (−4) = <b>12</b>, et non 4.<br>5) Écrire une probabilité supérieure à 1 (quotient inversé!) ou oublier de simplifier 4/32 en <b>1/8</b> et 3/6 en <b>1/2</b>.<br>6) Appliquer « cas favorables ÷ cas possibles » sur une roue ou une urne truquée où les issues ne sont pas équiprobables."
+        }
+      ],
+      "laws": [
+        {
+          "id": "m_stat:law0",
+          "kind": "law",
+          "chapterId": "m_stat",
+          "lessonIndex": 0,
+          "heading": "Séries statistiques: vocabulaire, effectifs et fréquences",
+          "html": "<b>Fréquence d’une valeur.</b> La fréquence f<sub>i</sub> d’une valeur est le quotient de son effectif par l’effectif total: <b>f<sub>i</sub> = n<sub>i</sub> ÷ N</b>. On a toujours <b>0 ≤ f<sub>i</sub> ≤ 1</b>, et la somme des fréquences de toutes les valeurs vaut exactement <b>1</b> (soit <b>100 %</b> en pourcentage: f<sub>%</sub> = f<sub>i</sub> × 100).",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_stat:law1",
+          "kind": "law",
+          "chapterId": "m_stat",
+          "lessonIndex": 2,
+          "heading": "Médiane (effectif impair ou pair) et effectifs cumulés",
+          "html": "<b>Définition de la médiane.</b> Dans une série préalablement <b>rangée par ordre croissant</b>, la médiane est un nombre qui partage la série en deux sous-groupes de même effectif: <b>au moins 50 %</b> des valeurs sont inférieures ou égales à la médiane, et <b>au moins 50 %</b> sont supérieures ou égales à la médiane.",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_stat:law2",
+          "kind": "law",
+          "chapterId": "m_stat",
+          "lessonIndex": 3,
+          "heading": "Étendue, dispersion et esprit critique (moyenne contre médiane)",
+          "html": "<b>Étendue d’une série.</b> L’étendue est la différence entre la plus grande valeur et la plus petite valeur: <b>Étendue = x<sub>max</sub> − x<sub>min</sub></b>. Plus l’étendue est faible, plus la série est homogène (régulière).",
+          "hasNestedFormula": false
+        },
+        {
+          "id": "m_stat:law3",
+          "kind": "law",
+          "chapterId": "m_stat",
+          "lessonIndex": 4,
+          "heading": "Expériences aléatoires, événements et échelle des probabilités",
+          "html": "<b>Échelle des probabilités et événement contraire.</b> Pour tout événement A, sa probabilité P(A) vérifie <b>0 ≤ P(A) ≤ 1</b> (une probabilité ne peut <b>jamais</b> valoir −0,2 ni 1,2!).<br>• <b>Événement impossible</b> (aucune issue ne le réalise, ex. obtenir 7 sur un dé à 6 faces): <b>P = 0</b>.<br>• <b>Événement certain</b> (toutes les issues le réalisent, ex. obtenir un entier entre 1 et 6): <b>P = 1</b>.<br>• <b>Événement contraire</b> de A, noté <span style=\"text-decoration:overline\">A</span> (ou « non A »), réalisé exactement quand A ne l’est pas: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>.",
+          "hasNestedFormula": false
+        }
+      ],
+      "formulas": [
+        {
+          "id": "m_stat:formula0",
+          "kind": "formula",
+          "chapterId": "m_stat",
+          "lessonIndex": 1,
+          "heading": "Moyenne simple, moyenne pondérée et classes d’intervalles",
+          "html": "Moyenne pondérée: <b>M = (x<sub>1</sub> × n<sub>1</sub> + x<sub>2</sub> × n<sub>2</sub> + … + x<sub>p</sub> × n<sub>p</sub>) ÷ N</b> avec <b>N = n<sub>1</sub> + n<sub>2</sub> + … + n<sub>p</sub></b>.",
+          "nestedInLaw": false
+        },
+        {
+          "id": "m_stat:formula1",
+          "kind": "formula",
+          "chapterId": "m_stat",
+          "lessonIndex": 5,
+          "heading": "Calculer en équiprobabilité et stabilisation des fréquences",
+          "html": "En situation d’équiprobabilité: <b>P(A) = nombre d’issues favorables à A ÷ nombre total d’issues possibles</b>.",
+          "nestedInLaw": false
+        }
+      ],
+      "flashcards": [
+        [
+          "Sur 25 élèves, 10 font du sport en club: quelle est la fréquence en fraction irréductible, en décimal et en pourcentage?",
+          "10 ÷ 25 = <b>2/5</b> = <b>0,4</b> = <b>40 %</b> (et la somme de toutes les fréquences d’une série vaut 1, soit 100 %)."
+        ],
+        [
+          "Dans un groupe, 3 élèves ont 12, 5 ont 14 et 2 ont 9. Quelle est la moyenne du groupe?",
+          "Effectif total N = 3 + 5 + 2 = 10. Moyenne pondérée: (3×12 + 5×14 + 2×9) ÷ 10 = 124 ÷ 10 = <b>12,4</b>."
+        ],
+        [
+          "Comment estimer la moyenne quand les données sont regroupées en classes comme [0; 10[ et [10; 20[?",
+          "On remplace chaque intervalle par le <b>centre de la classe</b> (ici 5 et 15), puis on calcule la moyenne pondérée avec les effectifs."
+        ],
+        [
+          "Quelle est la toute première étape obligatoire avant de chercher une médiane, et quel rang prend-on si N = 25?",
+          "Toujours <b>ranger les valeurs par ordre croissant</b>! N = 25 est impair: rang (25 + 1) ÷ 2 = <b>13<sup>e</sup> valeur</b>."
+        ],
+        [
+          "Déterminer la médiane de la série: 3; 8; 5; 12; 7; 10.",
+          "Série triée: 3; 5; <b>7; 8</b>; 10; 12 (N = 6, pair). Demi-somme des 3<sup>e</sup> et 4<sup>e</sup> valeurs: (7 + 8) ÷ 2 = <b>7,5</b>."
+        ],
+        [
+          "Quelle phrase officielle permet d’interpréter une médiane égale à 12 au DST?",
+          "« <b>Au moins 50 %</b> des valeurs sont inférieures ou égales à 12, et <b>au moins 50 %</b> sont supérieures ou égales à 12. »"
+        ],
+        [
+          "Calculer l’étendue des températures: −2 °C; 3 °C; 5 °C; −4 °C; 8 °C.",
+          "Étendue = max − min = 8 − (−4) = 8 + 4 = <b>12 °C</b> (elle mesure la dispersion de la série)."
+        ],
+        [
+          "Salaires: 1 800; 1 900; 2 000; 2 100; 12 000 €. Pourquoi préférer la médiane à la moyenne?",
+          "La moyenne (3 960 €) est tirée vers le haut par la valeur extrême 12 000 €, alors que la <b>médiane (2 000 €)</b> reste représentative."
+        ],
+        [
+          "Entre quels nombres se situe toujours une probabilité, et que valent celles d’un événement impossible et certain?",
+          "Toujours <b>0 ≤ P(A) ≤ 1</b> (1,2 est impossible!). Événement impossible: <b>P = 0</b>; événement certain: <b>P = 1</b>."
+        ],
+        [
+          "Si P(A) = 0,35, comment calcule-t-on la probabilité de l’événement contraire « non A »?",
+          "<b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b> = 1 − 0,35 = <b>0,65</b>."
+        ],
+        [
+          "On lance un dé équilibré à 6 faces: quelle est la probabilité d’obtenir un multiple de 3? un nombre pair?",
+          "Équiprobabilité (6 issues): multiples de 3 (3 et 6) → 2/6 = <b>1/3</b>; pairs (2, 4, 6) → 3/6 = <b>1/2</b>."
+        ],
+        [
+          "Probabilité de tirer un as dans un jeu de 32 cartes? et dans un jeu de 52 cartes?",
+          "Il y a 4 as dans les deux jeux: 4/32 = <b>1/8</b> (jeu de 32 cartes) et 4/52 = <b>1/13</b> (jeu de 52 cartes)."
+        ],
+        [
+          "Que signifie réellement « 70 % de risque de pluie », et que se passe-t-il sur 10 000 lancers d’une pièce équilibrée?",
+          "Par météo semblable, il pleut environ <b>7 fois sur 10</b> (pas 70 % de la journée!). Sur un grand nombre d’essais, la fréquence observée se <b>stabilise</b> autour de la probabilité théorique (0,5)."
+        ]
+      ],
+      "glossary": [
+        [
+          "Population",
+          "Ensemble complet des individus (élèves, foyers, pièces d’usine) sur lesquels porte une étude statistique."
+        ],
+        [
+          "Caractère",
+          "Propriété étudiée sur chaque individu d’une série: quantitatif quand il est numérique, qualitatif sinon."
+        ],
+        [
+          "Effectif",
+          "Nombre de fois qu’une valeur donnée apparaît dans le relevé statistique; leur somme est notée N."
+        ],
+        [
+          "Fréquence",
+          "Quotient du nombre d’apparitions d’une valeur par le total N, compris entre 0 et 1 (ou exprimé sur 100)."
+        ],
+        [
+          "Moyenne pondérée",
+          "Quotient de la somme des produits (valeur × poids ou nombre d’apparitions) par le total N des données."
+        ],
+        [
+          "Médiane",
+          "Valeur centrale partageant une série rangée dans l’ordre croissant en deux groupes de même taille (50 % de chaque côté)."
+        ],
+        [
+          "Étendue",
+          "Écart entre la plus grande et la plus petite valeur d’une série (max − min), mesurant la dispersion des données."
+        ],
+        [
+          "Issue",
+          "Chacun des résultats élémentaires possibles lors d’une expérience soumise au hasard (comme les faces 1 à 6 d’un dé)."
+        ],
+        [
+          "Événement contraire",
+          "Condition notée non A qui se réalise exactement lorsque A ne se réalise pas; sa chance vaut 1 − P(A)."
+        ],
+        [
+          "Équiprobabilité",
+          "Situation où toutes les issues d’un tirage ont exactement la même chance de se produire (dé équilibré, boules indiscernables)."
+        ]
+      ],
+      "timeline": [],
+      "synth": {
+        "rules": [
+          {
+            "kind": "formula",
+            "title": "Probabilités et événement contraire",
+            "body": "Toujours <b>0 ≤ P(A) ≤ 1</b> (impossible: 0; certain: 1). Équiprobabilité: <b>P(A) = issues favorables ÷ issues possibles</b>. Contraire: <b>P(<span style=\"text-decoration:overline\">A</span>) = 1 − P(A)</b>."
+          },
+          {
+            "kind": "formula",
+            "title": "Situation d’équiprobabilité",
+            "body": "P(A) = (nombre d’issues favorables à A) ÷ (nombre total d’issues possibles)."
+          },
+          {
+            "kind": "rule",
+            "title": "Événement impossible / certain",
+            "body": "P(impossible) = 0 · P(certain) = 1 · Pour tout événement A : 0 ≤ P(A) ≤ 1."
+          },
+          {
+            "kind": "repere",
+            "title": "Lien fréquence ↔ probabilité",
+            "body": "Sur un très grand nombre de répétitions, la fréquence observée se stabilise autour de la probabilité."
+          }
+        ],
+        "methods": [
+          {
+            "id": "m_proba:m0",
+            "chapterId": "m_proba",
+            "subjectId": "maths",
+            "ifAsked": "Calculer la probabilité d’un événement ou de « ne pas obtenir… »",
+            "method": "Citer la condition d’<b>équiprobabilité</b> (« dé équilibré », « boules indiscernables »), compter cas favorables et cas possibles, puis simplifier la fraction. Pour « ne pas obtenir A », calculer <b>1 − P(A)</b>. <br><i>Ex. : si P(A) = 0,35, l’événement contraire a pour probabilité P(non A) = 1 − 0,35 = 0,65.</i>",
+            "trap": "Si tu trouves un nombre négatif ou supérieur à 1, ton calcul est nécessairement faux.",
+            "notionId": "m.4.proba_base",
+            "workedExampleId": "m_proba:ex0"
+          },
+          {
+            "id": "m_proba:m1",
+            "chapterId": "m_proba",
+            "subjectId": "maths",
+            "notionId": "m.4.proba_base",
+            "ifAsked": "Calculer la probabilité d’un événement contraire (« au moins un… », « ne pas obtenir… »)",
+            "method": "1. Identifier l’événement contraire (souvent plus simple à compter).<br>2. Calculer P(contraire).<br>3. Conclure par P(A) = 1 − P(contraire) et simplifier la fraction.",
+            "trap": "Oublier que « ne pas tirer un 6 » correspond à 5 issues sur 6, pas à 1/6."
+          },
+          {
+            "id": "m_proba:m2",
+            "chapterId": "m_proba",
+            "subjectId": "maths",
+            "notionId": "m.4.proba_base",
+            "ifAsked": "Lire un arbre de probabilités ou un tableau à double entrée",
+            "method": "1. Lister toutes les issues équiprobables.<br>2. Repérer celles qui vérifient la condition demandée.<br>3. Diviser le nombre d’issues favorables par le total.",
+            "trap": "Oublier que l’ordre compte parfois (ex. lancer deux dés distincts : (2 ; 5) et (5 ; 2) sont deux issues distinctes)."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "m_stat:q2",
+          "type": "num",
+          "prompt": "On lance un dé équilibré à 6 faces. Probabilité d’obtenir un multiple de 3?",
+          "answer": "1/3",
+          "explanation": "Issues 3 et 6: 2/6 = <b>1/3</b>.",
+          "tier": 2,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "irreducible": true,
+          "acceptFraction": true,
+          "points": 1
+        },
+        {
+          "id": "m_stat:q3",
+          "type": "num",
+          "prompt": "P(A) = 0,35. Calcule P(non A).",
+          "answer": 0.65,
+          "explanation": "1 − 0,35 = <b>0,65</b>.",
+          "tier": 1,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "points": 1
+        },
+        {
+          "id": "m_stat:q4",
+          "type": "qcm",
+          "prompt": "Une probabilité peut-elle valoir 1,2?",
+          "answer": 0,
+          "explanation": "0 ≤ P ≤ 1.",
+          "tier": 1,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "opts": [
+            "Non, elle est toujours entre 0 et 1",
+            "Oui",
+            "Oui si l’événement est très probable",
+            "Seulement en pourcentage"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_stat:q8",
+          "type": "qcm",
+          "prompt": "On tire une carte dans un jeu de 32 cartes. P(tirer un as) =?",
+          "answer": 0,
+          "explanation": "4 as sur 32: 4/32 = 1/8.",
+          "tier": 2,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "opts": [
+            "1/8",
+            "1/32",
+            "1/4",
+            "4/52"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_stat:q10",
+          "type": "tf",
+          "prompt": "« Obtenir 7 avec un dé à 6 faces » est un événement impossible.",
+          "answer": 0,
+          "explanation": "P = 0.",
+          "tier": 1,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1
+        },
+        {
+          "id": "m_stat:q15",
+          "type": "tf",
+          "prompt": "« 70 % de risque de pluie » signifie qu’il pleuvra pendant 70 % de la journée.",
+          "answer": 1,
+          "explanation": "Non: cela signifie que dans des conditions semblables, il pleut environ 7 fois sur 10.",
+          "tier": 4,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "opts": [
+            "Vrai",
+            "Faux"
+          ],
+          "points": 1,
+          "hints": [
+            "Distingue la probabilité qu'un événement se produise de la durée pendant laquelle il se produit.",
+            "Demande-toi si un pourcentage météorologique mesure la chance qu'il pleuve dans ces conditions ou la fraction du temps où il pleut."
+          ]
+        },
+        {
+          "id": "m_stat:q16",
+          "type": "num",
+          "prompt": "On lance un dé équilibré. Quelle est la probabilité d’obtenir un nombre pair? (donne une fraction irréductible)",
+          "answer": "1/2",
+          "explanation": "3 issues favorables (2, 4, 6) sur 6: 3/6 = <b>1/2</b>.",
+          "tier": 2,
+          "notionId": "m.4.proba_base",
+          "chapterId": "m_proba",
+          "subjectId": "maths",
+          "irreducible": true,
+          "acceptFraction": true,
+          "tag": "Dans la vraie vie",
+          "dstIndices": [
+            4
+          ],
+          "points": 1
+        }
+      ],
+      "dsts": [],
+      "gen": [
         "proba"
       ],
       "ngen": 4,
@@ -5726,7 +6659,7 @@
       "id": "m_geo",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Thalès, agrandissements et volumes",
+      "title": "Théorème de Thalès, agrandissements et réductions",
       "theme": "Espace et géométrie",
       "notions": [
         "m.4.thales_tri",
@@ -5823,6 +6756,11 @@
                 "cap": "Configuration de Thalès (triangles emboîtés)"
               }
             ]
+          },
+          "widget": {
+            "id": "labo_thales",
+            "ratio": 0.6,
+            "mode": "triangle"
           }
         },
         {
@@ -7475,6 +8413,20 @@
         {
           "heading": "Applications concrètes dans la vraie vie et erreurs fréquentes au DST",
           "html": "<p>Dans un problème concret, commence toujours par tracer un schéma codé à main levée en traduisant « mur vertical et sol horizontal » par un <b>angle droit</b>:</p><ul><li><b>Sécurité d’une échelle:</b> une échelle de <b>4 m</b> (hypoténuse) est posée contre un mur vertical en faisant un angle de <b>70°</b> avec le sol horizontal. La distance entre le pied de l’échelle et le mur est le côté adjacent à l’angle de 70°: d = 4 × cos(70°) ≈ <b>1,37 m</b>.</li><li><b>Norme d’accessibilité d’une rampe PMR:</b> une rampe d’accès mesure <b>6 m</b> de long (hypoténuse) et son extrémité couvre <b>5,9 m</b> à l’horizontale (côté adjacent à l’angle d’inclinaison α avec le sol). Alors cos(α) = 5,9 ÷ 6, d’où α = arccos(5,9 ÷ 6) ≈ <b>10,5°</b>.</li><li><b>Atelier de menuiserie:</b> pour découper en biais sa plaque rectangulaire avec DC = 100 cm et la coupe AC = 140 cm, le menuisier règle sa scie sur arccos(100 ÷ 140) ≈ <b>44,4°</b>.</li></ul><div class=\"warn\"><b>Les 5 erreurs classiques sanctionnées au contrôle:</b><br>1. <b>Oublier de justifier ou de citer l’angle droit:</b> le cosinus n’existe <i>que</i> dans un triangle rectangle.<br>2. <b>Écrire l’égalité fausse « cos(R̂) = 30,7° »:</b> cos(R̂) vaut 0,86 (nombre entre 0 et 1), c’est l’angle <b>R̂</b> qui vaut environ 30,7°!<br>3. <b>Inverser la fraction (hyp ÷ adj &gt; 1):</b> la calculatrice affiche <code>Math ERROR</code> dès que l’on tape arccos d’un nombre supérieur à 1.<br>4. <b>Confondre côté adjacent et côté opposé</b> (comme dans RST), ou laisser sa calculatrice en mode <b>Radians</b>.<br>5. <b>Arrondir une étape intermédiaire:</b> garde toujours la fraction exacte dans <code>arccos(…)</code> et n’arrondis qu’à la dernière ligne.</div>"
+        },
+        {
+          "heading": "Rigueur trigonométrique : côté adjacent, calculatrice en DEG et rédaction DST",
+          "html": "<div class=\"law\"><b>Définition rigoureuse :</b> Dans un triangle ABC rectangle en A, pour l’angle aigu B̂ :<br><b>cos(B̂) = (côté adjacent à B̂) ÷ (hypoténuse) = AB / BC</b>. Comme l’hypoténuse est toujours le plus grand côté, on a toujours <b>0 &lt; cos(angle aigu) &lt; 1</b>.</div>\n<div class=\"warn\"><b>Vérifications indispensables :</b>\n<ul>\n  <li>Vérifier que la calculatrice est en mode <b>DEG</b> (degrés), jamais en RAD !</li>\n  <li>Pour trouver une <b>longueur</b> : touche <code>cos</code> · Pour trouver un <b>angle</b> : touche <code>arccos</code> (ou <code>cos⁻¹</code>).</li>\n  <li>Ne jamais arrondir les résultats intermédiaires : garder la valeur exacte jusqu’à la dernière ligne.</li>\n</ul></div>",
+          "checkpoint": {
+            "question": "Dans un triangle rectangle, quelle valeur de cos(Â) est impossible pour un angle aigu ?",
+            "options": [
+              "1,25",
+              "0,8",
+              "0,5"
+            ],
+            "answer": 0,
+            "explanation": "L’hypoténuse étant strictement plus longue que le côté adjacent, le cosinus d’un angle aigu est toujours strictement inférieur à 1."
+          }
         }
       ],
       "keys": [
@@ -8964,8 +9916,8 @@
       "id": "m4_espace",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Géométrie dans l’espace: pyramide, cône, patrons et repérage",
-      "theme": "Espace et géométrie — solides",
+      "title": "Géométrie dans l’espace : pyramide, cône, patrons et volumes",
+      "theme": "Espace et géométrie",
       "notions": [
         "m.4.esp_vol",
         "m.4.esp_patron",
@@ -9021,6 +9973,10 @@
                 "cap": "Cône de révolution en perspective cavalière"
               }
             ]
+          },
+          "widget": {
+            "id": "labo_solides",
+            "solid": "pyramide"
           }
         },
         {
@@ -9664,8 +10620,8 @@
       "id": "m4_grandeurs",
       "subjectId": "maths",
       "level": "4e",
-      "title": "Proportionnalité: grandeurs composées, échelles et évolutions",
-      "theme": "Grandeurs et mesures — programme de 4e",
+      "title": "Vitesses, durées, échelles et grandeurs composées",
+      "theme": "Grandeurs et mesures",
       "notions": [
         "m.4.grand_comp",
         "m.4.grand_ech",
@@ -17468,6 +18424,10 @@
               ],
               "Script Scratch traçant un carré de côté 50"
             ]
+          },
+          "widget": {
+            "id": "labo_scratch",
+            "preset": "carre"
           }
         },
         {

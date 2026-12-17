@@ -386,6 +386,18 @@ export async function openUpgradeExplorerChapter(
   const chapterCard = explorerView.locator(
     `[data-testid="explorer-chapter-card"][data-chapter-id="${chapterId}"]`,
   );
+  if (!(await chapterCard.isVisible().catch(() => false))) {
+    for (const shelfId of ['explorer-5e-shelf', 'explorer-annales-shelf']) {
+      const shelf = explorerView.getByTestId(shelfId);
+      if (await shelf.isVisible().catch(() => false)) {
+        const toggle = shelf.locator('button[aria-expanded="false"]').first();
+        if (await toggle.isVisible().catch(() => false)) {
+          await toggle.click();
+        }
+        if (await chapterCard.isVisible().catch(() => false)) break;
+      }
+    }
+  }
   await expect(
     chapterCard,
     `Expected chapter card "${chapterId}" under subject "${subjectId}"`,
@@ -440,10 +452,10 @@ export async function readExplorerGlossaryHeaderAndTabCounts(
   const detail = page.getByTestId('explorer-chapter-detail');
   await expect(detail).toBeVisible();
 
-  const glossaryTab = detail.getByTestId('explorer-tab-glossary');
-  await expect(glossaryTab).toBeVisible();
-  const tabText = (await glossaryTab.innerText()).trim();
-  const tabBadge = glossaryTab.locator('.cap-explorer-tab-count');
+  const coursTab = detail.getByTestId('explorer-tab-cours');
+  await expect(coursTab).toBeVisible();
+  const tabText = (await coursTab.innerText()).trim();
+  const tabBadge = coursTab.locator('.cap-explorer-tab-count');
   let tabCount = NaN;
   if ((await tabBadge.count()) > 0) {
     tabCount = Number.parseInt((await tabBadge.first().innerText()).trim(), 10);
@@ -464,7 +476,7 @@ export async function readExplorerGlossaryHeaderAndTabCounts(
   });
 
   const headerMatch = headerText.match(
-    /(\d+)\s*(?:termes?(?:\s*(?:&|et)\s*rep[èe]res?)?|rep[èe]res?|entr[ée]es?|glossaire|fiches?\s*rep[èe]res?)/i,
+    /(\d+)\s*[ée]tapes?\s+de\s+cours/i,
   );
   const headerCount = headerMatch?.[1]
     ? Number.parseInt(headerMatch[1], 10)
@@ -472,11 +484,11 @@ export async function readExplorerGlossaryHeaderAndTabCounts(
 
   expect(
     Number.isFinite(tabCount),
-    `Could not parse numeric count from Glossaire & Repères tab: "${tabText}"`,
+    `Could not parse numeric count from Comprendre le cours tab: "${tabText}"`,
   ).toBe(true);
   expect(
     Number.isFinite(headerCount),
-    `Could not parse numeric Glossaire/Repères count from chapter header: "${headerText}"`,
+    `Could not parse numeric étapes de cours count from chapter header: "${headerText}"`,
   ).toBe(true);
 
   return { headerCount, tabCount, headerText, tabText };

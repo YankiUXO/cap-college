@@ -1,6 +1,7 @@
 import type {
   AudioDrill,
   CalibrationRecord,
+  ChapterClassStatus,
   ControleBlancResult,
   CustomVocabList,
   ExamPlan,
@@ -12,6 +13,7 @@ import type {
   LangSrsCard,
   LangStatsState,
   NotionProgress,
+  SessionDurationMinutes,
   SessionRecord,
   StreakState,
   StudyPace,
@@ -527,6 +529,70 @@ export function normalizeStudyPace(value: unknown): StudyPace {
   return value === 'fast' ? 'fast' : 'standard';
 }
 
+export function normalizeSessionDuration(value: unknown): SessionDurationMinutes {
+  const n = parseStrictFiniteNumber(value);
+  if (n === 15 || n === 25 || n === 35) return n;
+  return 25;
+}
+
+export function normalizeChapterStatusMap(
+  raw: unknown,
+): Record<string, ChapterClassStatus> {
+  if (!isPlainRecord(raw)) return {};
+  const out: Record<string, ChapterClassStatus> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    const key = k.trim();
+    if (!key || FORBIDDEN_KEYS.has(key)) continue;
+    if (v === 'done' || v === 'current' || v === 'upcoming') {
+      out[key] = v;
+    }
+  }
+  return out;
+}
+
+/**
+ * Legacy composite chapter IDs that were split into focused chapters in 4e.
+ * Used during migration so planned exams and chapter status stay consistent.
+ */
+export const CHAPTER_SPLIT_MAP: Readonly<Record<string, readonly string[]>> = {
+  m_rel: ['m_rel', 'm_frac'],
+  m_lit: ['m_lit', 'm_eq'],
+  m_stat: ['m_stat', 'm_proba'],
+};
+
+const NOTION_TO_SPLIT_CHAPTER: Readonly<Record<string, string>> = {
+  'm.4.frac_ops': 'm_frac',
+  'm.4.lit_eq': 'm_eq',
+  'm.4.lit_prob': 'm_eq',
+  'm.4.proba_base': 'm_proba',
+};
+
+/**
+ * Transparently migrates saved progress (notions & chapterStatus) for chapters
+ * split out of composite legacy chapters (m_rel -> m_frac, m_lit -> m_eq, m_stat -> m_proba).
+ */
+export function migrateSplitChaptersInDb(db: AppDatabase): AppDatabase {
+  for (const [notionId, prog] of Object.entries(db.notions ?? {})) {
+    const targetCh = NOTION_TO_SPLIT_CHAPTER[notionId];
+    if (targetCh && prog && prog.chapterId !== targetCh) {
+      prog.chapterId = targetCh;
+    }
+  }
+  const statusMap = db.settings?.chapterStatus;
+  if (statusMap) {
+    for (const [oldId, targets] of Object.entries(CHAPTER_SPLIT_MAP)) {
+      const st = statusMap[oldId];
+      if (!st) continue;
+      for (const siblingId of targets) {
+        if (!statusMap[siblingId]) {
+          statusMap[siblingId] = st;
+        }
+      }
+    }
+  }
+  return db;
+}
+
 function normalizeScore20(value: unknown): number {
   const n = parseStrictFiniteNumber(value);
   if (n === null) return 0;
@@ -626,6 +692,8 @@ export function createEmptyDatabase(now = Date.now()): AppDatabase {
       dailyReviewCap: 12,
       speechRate: 1.0,
       studyPace: 'standard',
+      sessionDurationMinutes: 25,
+      chapterStatus: {},
       ai: createDefaultAiConfig(now),
       updatedAt: now,
     },
@@ -752,6 +820,12 @@ export function normalizeUserSettings(raw: unknown, fallback: UserSettings): Use
     raw['studyPace'] === 'fast' || raw['studyPace'] === 'standard'
       ? raw['studyPace']
       : normalizeStudyPace(fallback.studyPace);
+  const safeDuration: SessionDurationMinutes = Object.hasOwn(raw, 'sessionDurationMinutes')
+    ? normalizeSessionDuration(raw['sessionDurationMinutes'])
+    : normalizeSessionDuration(fallback.sessionDurationMinutes);
+  const safeChapterStatus: Record<string, ChapterClassStatus> = Object.hasOwn(raw, 'chapterStatus')
+    ? normalizeChapterStatusMap(raw['chapterStatus'])
+    : normalizeChapterStatusMap(fallback.chapterStatus);
   return {
     theme: normalizeTheme(raw['theme'], fallback.theme),
     hasNotebook:
@@ -765,6 +839,8 @@ export function normalizeUserSettings(raw: unknown, fallback: UserSettings): Use
         ? Math.max(0.5, Math.min(2, rawSpeech))
         : fallback.speechRate,
     studyPace: safeStudyPace,
+    sessionDurationMinutes: safeDuration,
+    chapterStatus: safeChapterStatus,
     ...(typeof raw['parentPinHash'] === 'string' && raw['parentPinHash']
       ? { parentPinHash: raw['parentPinHash'] }
       : {}),
@@ -812,6 +888,8 @@ interface PendingSettingsPatch {
   dailyReviewCap?: number;
   speechRate?: number;
   studyPace?: StudyPace;
+  sessionDurationMinutes?: SessionDurationMinutes;
+  chapterStatus?: Record<string, ChapterClassStatus>;
   parentPinHash?: string | null;
   ai?: Partial<UserSettings['ai']>;
 }
@@ -848,6 +926,15 @@ function sanitizePendingSettingsPatch(raw: Record<string, unknown>): PendingSett
     if (p === 'fast' || p === 'standard') {
       out.studyPace = p;
     }
+  }
+  if (Object.hasOwn(raw, 'sessionDurationMinutes')) {
+    const d = parseStrictFiniteNumber(raw['sessionDurationMinutes']);
+    if (d === 15 || d === 25 || d === 35) {
+      out.sessionDurationMinutes = d;
+    }
+  }
+  if (Object.hasOwn(raw, 'chapterStatus') && isPlainRecord(raw['chapterStatus'])) {
+    out.chapterStatus = normalizeChapterStatusMap(raw['chapterStatus']);
   }
   if (Object.hasOwn(raw, 'parentPinHash')) {
     const pin = raw['parentPinHash'];
@@ -934,6 +1021,15 @@ function applyPendingSettingsPatch(
   }
   if (Object.hasOwn(patch, 'studyPace') && patch.studyPace !== undefined) {
     merged['studyPace'] = patch.studyPace;
+  }
+  if (Object.hasOwn(patch, 'sessionDurationMinutes') && patch.sessionDurationMinutes !== undefined) {
+    merged['sessionDurationMinutes'] = patch.sessionDurationMinutes;
+  }
+  if (Object.hasOwn(patch, 'chapterStatus') && patch.chapterStatus !== undefined) {
+    merged['chapterStatus'] = {
+      ...(baseSettings.chapterStatus ?? {}),
+      ...patch.chapterStatus,
+    };
   }
   if (Object.hasOwn(patch, 'parentPinHash')) {
     if (typeof patch.parentPinHash === 'string' && patch.parentPinHash) {
@@ -1213,6 +1309,7 @@ export async function loadDatabase(): Promise<AppDatabase> {
       .map((r) => normalizeUserClassPack(r?.value))
       .filter((v): v is UserClassPack => v !== null);
 
+    migrateSplitChaptersInDb(base);
     memoryFallbackDb = structuredClone(base);
     return base;
   } catch {

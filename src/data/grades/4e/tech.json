@@ -1835,7 +1835,11 @@
         },
         {
           "heading": "2. Variables informatiques, affectation et table de trace pas-à-pas",
-          "html": "<p>Une <b>variable</b> est un espace mémoire nommé (ex. <code>score</code>, <code>vies</code>, <code>places</code>, <code>x</code>) qui conserve une valeur modifiable au cours du programme. Pour suivre son évolution sans erreur, on dresse une <b>table de trace</b> notant la valeur des variables à chaque tour.</p><div class=\"law\"><b>Les trois opérations clés sur une variable:</b><br>1. <b>Affectation directe:</b> <code>mettre [x] à 10</code> écrase l’ancienne valeur et place <code>10</code> dans <code>x</code>.<br>2. <b>Modification additive:</b> <code>ajouter 3 à [score]</code> calcule <code>score + 3</code> (répété 5 fois depuis <code>0</code>, cela donne <code>15</code>); <code>enlever 2 à [x]</code> retranche <code>2</code> (répété 4 fois depuis <code>10</code>, cela donne <code>10 − 8 = 2</code>).<br>3. <b>Réaffectation calculée:</b> <code>x prend la valeur x × 2</code> lit d’abord l’ancienne valeur de <code>x</code> puis la double: en partant de <code>x = 2</code>, répéter 3 fois donne successivement <code>2 → 4 → 8 → 16</code> (et jamais <code>2 × 3 = 6</code>!).</div>"
+          "html": "<p>Une <b>variable</b> est un espace mémoire nommé (ex. <code>score</code>, <code>vies</code>, <code>places</code>, <code>x</code>) qui conserve une valeur modifiable au cours du programme. Pour suivre son évolution sans erreur, on dresse une <b>table de trace</b> notant la valeur des variables à chaque tour.</p><div class=\"law\"><b>Les trois opérations clés sur une variable:</b><br>1. <b>Affectation directe:</b> <code>mettre [x] à 10</code> écrase l’ancienne valeur et place <code>10</code> dans <code>x</code>.<br>2. <b>Modification additive:</b> <code>ajouter 3 à [score]</code> calcule <code>score + 3</code> (répété 5 fois depuis <code>0</code>, cela donne <code>15</code>); <code>enlever 2 à [x]</code> retranche <code>2</code> (répété 4 fois depuis <code>10</code>, cela donne <code>10 − 8 = 2</code>).<br>3. <b>Réaffectation calculée:</b> <code>x prend la valeur x × 2</code> lit d’abord l’ancienne valeur de <code>x</code> puis la double: en partant de <code>x = 2</code>, répéter 3 fois donne successivement <code>2 → 4 → 8 → 16</code> (et jamais <code>2 × 3 = 6</code>!).</div>",
+          "widget": {
+            "id": "labo_scratch",
+            "preset": "compteur"
+          }
         },
         {
           "heading": "3. Structures conditionnelles imbriquées et logique booléenne (ET, OU, NON)",

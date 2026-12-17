@@ -35,6 +35,7 @@ export const HomeView: React.FC = () => {
   const today = isoToday();
   const hasNotebook = db.settings.hasNotebook;
   const studyPace = db.settings.studyPace === 'fast' ? 'fast' : 'standard';
+  const sessionDuration = db.settings.sessionDurationMinutes ?? 25;
 
   const upcomingExams = useMemo(() => {
     return Object.values(db.exams)
@@ -59,6 +60,10 @@ export const HomeView: React.FC = () => {
     .map((sid) => SUBJECT_SHORT[sid] ?? sid)
     .join(' · ');
 
+  const revisionSheetCount = previewSession.cards.filter(
+    (c) => c.phase === 'revision_sheet',
+  ).length;
+
   return (
     <div className="max-w-2xl mx-auto space-y-5 cap-fade-in">
       {/* Main 1-tap Launchpad Card — Zero wizard, zero /20, calm warm paper */}
@@ -69,10 +74,10 @@ export const HomeView: React.FC = () => {
               Ta séance du jour · 4e
             </p>
             <h1 className="text-2xl sm:text-3xl font-extrabold m-0 leading-tight">
-              Prêt pour un petit sprint ?
+              Prêt pour ta séance en 3 actes ?
             </h1>
             <p className="text-sm sm:text-base text-[var(--muted)] m-0 mt-1.5">
-              Des cartes courtes pas à pas, sans mur de texte ni pression.
+              Échauffement mental, fiches de révision, exercices variés et défi guidé — un vrai bloc efficace.
             </p>
           </div>
 
@@ -113,20 +118,54 @@ export const HomeView: React.FC = () => {
 
         <div
           data-testid="home-session-preview"
-          className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] p-4 flex flex-col gap-3"
         >
-          <div className="space-y-0.5 min-w-0">
-            <div className="text-sm font-bold text-[var(--ink)]">
-              ~{previewSession.estimatedMinutes} min · {previewSession.cards.length} cartes rythmées
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-sm font-bold text-[var(--ink)]">
+                ~{previewSession.estimatedMinutes} min · {previewSession.cards.length} cartes en 3 actes
+              </div>
+              <div className="text-xs text-[var(--muted)]">
+                {subjectTags}
+                {revisionSheetCount > 0
+                  ? ` · ${revisionSheetCount} fiche${revisionSheetCount > 1 ? 's' : ''} de révision`
+                  : ''}
+                {studyPace === 'fast' ? ' · positionnement rapide' : ''}
+                {hasNotebook ? ' · 1 pause cahier' : ' · 100 % sur écran'}
+              </div>
             </div>
-            <div className="text-xs text-[var(--muted)]">
-              {subjectTags}
-              {studyPace === 'fast' ? ' · positionnement rapide' : ''}
-              {hasNotebook ? ' · inclut 1 pause cahier' : ' · 100 % sur écran'}
+
+            {/* Discreet 15 / 25 / 35 min duration selector (default 25 min) */}
+            <div
+              role="group"
+              aria-label="Durée cible de la séance"
+              data-testid="home-duration-selector"
+              className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 self-start sm:self-center shrink-0"
+            >
+              {([15, 25, 35] as const).map((mins) => {
+                const active = sessionDuration === mins;
+                return (
+                  <button
+                    key={mins}
+                    type="button"
+                    data-testid={`home-duration-${mins}`}
+                    aria-pressed={active}
+                    onClick={() => updateSettings({ sessionDurationMinutes: mins })}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold border-0 cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'bg-transparent text-[var(--muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {mins} min
+                  </button>
+                );
+              })}
             </div>
           </div>
+
           {upcomingExams[0] && (
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)] self-start sm:self-center max-w-full truncate">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[var(--amber-soft)] text-[var(--amber)] self-start max-w-full truncate">
               Priorité : {upcomingExams[0].exam.title}
             </span>
           )}

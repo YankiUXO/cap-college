@@ -49,6 +49,12 @@ export interface QuestionAudioSpec {
   locale?: string;
 }
 
+export interface DraftingStep {
+  label: string;
+  prompt: string;
+  model?: string;
+}
+
 export interface CanonicalQuestion {
   id: string;
   type: QuestionType;
@@ -89,6 +95,8 @@ export interface CanonicalQuestion {
   points?: number;
   hints?: string[];
   hint?: string;
+  calculator?: 'allowed' | 'forbidden';
+  draftingSteps?: DraftingStep[];
 }
 
 export interface ClozeQuestion extends CanonicalQuestion {
@@ -127,7 +135,18 @@ export type InteractiveLabId =
   | 'labo_syntaxe'
   | 'labo_reecriture'
   | 'labo_lang_builder'
-  | 'labo_lang_choice';
+  | 'labo_lang_choice'
+  | 'labo_relatifs'
+  | 'labo_fractions'
+  | 'labo_balance_eq'
+  | 'labo_thales'
+  | 'labo_solides'
+  | 'labo_probas_stats'
+  | 'labo_lois_elec'
+  | 'labo_mouvement'
+  | 'labo_signaux'
+  | 'labo_phrase_complexe'
+  | 'labo_scratch';
 
 export type InteractiveLabDescriptor =
   | { id: 'labo' }
@@ -145,7 +164,7 @@ export type InteractiveLabDescriptor =
       title?: string;
       zones?: { n: number; x: number; y: number; name: string; desc: string }[];
     }
-  | { id: 'labo_carte_reperes'; map?: 'monde' | 'france' | 'peuplement' | 'ue' }
+  | { id: 'labo_carte_reperes'; map?: 'monde' | 'france' | 'peuplement' | 'ue' | 'urbanisation' | 'mobilites' }
   | {
       id: 'labo_frise';
       title?: string;
@@ -179,11 +198,29 @@ export type InteractiveLabDescriptor =
         rule: string;
         visual?: string;
       }[];
-    };
+    }
+  | { id: 'labo_relatifs'; mode?: 'add' | 'mul' }
+  | { id: 'labo_fractions'; mode?: 'add' | 'mul' }
+  | { id: 'labo_balance_eq'; a?: number; b?: number; c?: number; d?: number }
+  | { id: 'labo_thales'; ratio?: number; mode?: 'triangle' | 'papillon' }
+  | { id: 'labo_solides'; solid?: 'pyramide' | 'cone' }
+  | { id: 'labo_probas_stats'; mode?: 'stats' | 'probas' }
+  | { id: 'labo_lois_elec'; mode?: 'serie' | 'derivation' }
+  | { id: 'labo_mouvement'; mode?: 'chrono' | 'poids' }
+  | { id: 'labo_signaux'; mode?: 'orage' | 'echo' | 'spectre' }
+  | { id: 'labo_phrase_complexe'; mode?: 'analyse' | 'voix' }
+  | { id: 'labo_scratch'; preset?: 'carre' | 'escalier' | 'compteur' };
 
 // ---------------------------------------------------------------------------
 // Chapters, Subjects, Notions DAG & Multi-Grade Packs
 // ---------------------------------------------------------------------------
+
+export interface LessonCheckpoint {
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
 
 export interface LessonBlock {
   heading: string;
@@ -192,6 +229,9 @@ export interface LessonBlock {
   fig2?: SvgAstNode;
   inlineFigs?: Record<string, SvgAstNode>;
   widget?: InteractiveLabDescriptor;
+  methodIds?: string[];
+  workedExampleIds?: string[];
+  checkpoint?: LessonCheckpoint;
 }
 
 export interface PedagogicalBlockBase {
@@ -706,7 +746,8 @@ export type CardPhase =
   | 'fading'
   | 'autonomy'
   | 'paper_pencil'
-  | 'flashcard_recall';
+  | 'flashcard_recall'
+  | 'revision_sheet';
 
 export interface FsrsCardState {
   id: string; // methodId | notionId | vocabId | flashId
@@ -753,12 +794,18 @@ export interface AiConfig {
 
 export type StudyPace = 'standard' | 'fast';
 
+export type ChapterClassStatus = 'done' | 'current' | 'upcoming';
+
+export type SessionDurationMinutes = 15 | 25 | 35;
+
 export interface UserSettings {
   theme: 'light' | 'dark' | 'system';
   hasNotebook: boolean;
   dailyReviewCap: number;
   speechRate: number;
   studyPace?: StudyPace;
+  sessionDurationMinutes?: SessionDurationMinutes;
+  chapterStatus?: Record<string, ChapterClassStatus>;
   parentPinHash?: string;
   ai: AiConfig;
   updatedAt: number;

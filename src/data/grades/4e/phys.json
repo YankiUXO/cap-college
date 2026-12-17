@@ -828,7 +828,11 @@
         },
         {
           "heading": "L’intensité du courant et ses unités",
-          "html": "<div class=\"law\">L’intensité du courant électrique se note <b>I</b>. Son unité est l’<b>ampère</b>, de symbole <b>A</b>.</div>\n<p>On écrit toujours: <b>I = valeur + unité</b> (exemple: I = 62,5 mA). Écrire « I = 62,5 » ou « A = 62,5 I » est faux.</p>\n<h3>Conversions</h3>\n<table class=\"t\"><tr><th>Relation</th><th>Méthode</th><th>Exemples</th></tr>\n<tr><td>1 A = 1 000 mA</td><td>A → mA: <b>× 1 000</b></td><td>0,25 A = 250 mA; 0,08 A = 80 mA</td></tr>\n<tr><td>1 mA = 0,001 A</td><td>mA → A: <b>÷ 1 000</b></td><td>10 mA = 0,01 A; 100 mA = 0,1 A; 1 000 mA = 1 A</td></tr>\n<tr><td>1 kA = 1 000 A</td><td>kA → A: <b>× 1 000</b></td><td>0,01 kA = 10 A; 0,5 kA = 500 A; 5 kA = 5 000 A</td></tr></table>\n<div class=\"ok\">Astuce: on déplace la virgule de <b>3 rangs</b>. Vers la droite pour A → mA, vers la gauche pour mA → A.</div>\n<h3>Ordres de grandeur</h3>\n<table class=\"t\"><tr><th>Appareil</th><th>Intensité</th></tr>\n<tr><td>DEL allumée</td><td>≈ 10 à 25 mA</td></tr><tr><td>Lampe de poche à filament</td><td>≈ 0,1 à 0,5 A</td></tr><tr><td>Chargeur d’ordinateur portable</td><td>jusqu’à ≈ 3,4 A</td></tr><tr><td>Radiateur, bouilloire</td><td>≈ 10 A</td></tr><tr><td>Locomotive (TGV)</td><td>plusieurs centaines d’A</td></tr><tr><td>Centrale électrique, foudre</td><td>plusieurs milliers d’A (kA)</td></tr></table>"
+          "html": "<div class=\"law\">L’intensité du courant électrique se note <b>I</b>. Son unité est l’<b>ampère</b>, de symbole <b>A</b>.</div>\n<p>On écrit toujours: <b>I = valeur + unité</b> (exemple: I = 62,5 mA). Écrire « I = 62,5 » ou « A = 62,5 I » est faux.</p>\n<h3>Conversions</h3>\n<table class=\"t\"><tr><th>Relation</th><th>Méthode</th><th>Exemples</th></tr>\n<tr><td>1 A = 1 000 mA</td><td>A → mA: <b>× 1 000</b></td><td>0,25 A = 250 mA; 0,08 A = 80 mA</td></tr>\n<tr><td>1 mA = 0,001 A</td><td>mA → A: <b>÷ 1 000</b></td><td>10 mA = 0,01 A; 100 mA = 0,1 A; 1 000 mA = 1 A</td></tr>\n<tr><td>1 kA = 1 000 A</td><td>kA → A: <b>× 1 000</b></td><td>0,01 kA = 10 A; 0,5 kA = 500 A; 5 kA = 5 000 A</td></tr></table>\n<div class=\"ok\">Astuce: on déplace la virgule de <b>3 rangs</b>. Vers la droite pour A → mA, vers la gauche pour mA → A.</div>\n<h3>Ordres de grandeur</h3>\n<table class=\"t\"><tr><th>Appareil</th><th>Intensité</th></tr>\n<tr><td>DEL allumée</td><td>≈ 10 à 25 mA</td></tr><tr><td>Lampe de poche à filament</td><td>≈ 0,1 à 0,5 A</td></tr><tr><td>Chargeur d’ordinateur portable</td><td>jusqu’à ≈ 3,4 A</td></tr><tr><td>Radiateur, bouilloire</td><td>≈ 10 A</td></tr><tr><td>Locomotive (TGV)</td><td>plusieurs centaines d’A</td></tr><tr><td>Centrale électrique, foudre</td><td>plusieurs milliers d’A (kA)</td></tr></table>",
+          "widget": {
+            "id": "labo_lois_elec",
+            "mode": "serie"
+          }
         },
         {
           "heading": "Mesurer une intensité avec un ampèremètre",
@@ -4858,6 +4862,10 @@
                 ]
               ]
             }
+          },
+          "widget": {
+            "id": "labo_lois_elec",
+            "mode": "derivation"
           }
         },
         {
@@ -4928,6 +4936,20 @@
         {
           "heading": "Pièges classiques au DST et méthode infaillible",
           "html": "<table class=\"t\"><tr><th>Piège classique au contrôle</th><th>Réflexe correcteur</th></tr><tr><td>Laisser I en milliampères (mA) ou R en kilohms (kΩ) dans U = R × I</td><td>Toujours convertir <b>mA → A (÷ 1 000)</b> et <b>kΩ → Ω (× 1 000)</b> avant le calcul!</td></tr><tr><td>Inverser U ÷ I et I ÷ U en isolant R</td><td>Utiliser un exemple chiffré mental: 6 = 3 × 2, donc 3 = 6 ÷ 2 → <b>R = U ÷ I</b> (et I = U ÷ R).</td></tr><tr><td>Appliquer U = R × I directement avec U<sub>G</sub> alors qu’il y a une DEL et une résistance en série</td><td>Soustraire d’abord U<sub>DEL</sub> par additivité: <b>U<sub>R</sub> = U<sub>G</sub> − U<sub>DEL</sub></b>!</td></tr><tr><td>Écrire qu’un interrupteur ouvert a une tension nulle</td><td>Un interrupteur <b>fermé</b> a U = 0 V; un interrupteur <b>ouvert</b> dans un circuit alimenté a U = U<sub>G</sub>!</td></tr><tr><td>Mesurer une résistance à l’ohmmètre dans un circuit encore branché au générateur</td><td>Toujours <b>sortir le dipôle du circuit</b> avant d’y relier l’ohmmètre.</td></tr></table><div class=\"ok\"><b>Grille de relecture en 5 points</b>: 1) Voltmètre en dérivation (V côté +, COM côté −); 2) Nom exact de la loi citée; 3) Formule littérale écrite; 4) I en A et R en Ω; 5) Résultat final suivi de V, Ω ou A.</div>"
+        },
+        {
+          "heading": "Démarche expérimentale et rédaction complète de la loi d’Ohm (U = R × I)",
+          "html": "<div class=\"law\"><b>Loi d’Ohm :</b> Aux bornes d’un conducteur ohmique (résistance R en ohms Ω), la tension U (en volts V) est proportionnelle à l’intensité I (en ampères A) : <b>U = R × I</b>. Graphiquement, la caractéristique U = f(I) est une <b>droite passant par l’origine</b>.</div>\n<div class=\"ok\"><b>Rédaction en 4 étapes exigée au collège :</b><br>1. <b>Formule</b> : U = R × I (ou I = U / R, ou R = U / I).<br>2. <b>Conversion SI</b> : convertir mA en A (÷ 1 000) et kΩ en Ω (× 1 000).<br>3. <b>Calcul</b> : remplacer par les valeurs numériques.<br>4. <b>Phrase-réponse avec unité</b>.</div>",
+          "checkpoint": {
+            "question": "Une résistance R = 200 Ω est traversée par I = 50 mA. Quelle conversion faut-il faire avant d’appliquer U = R × I ?",
+            "options": [
+              "50 mA = 0,05 A (donc U = 200 × 0,05 = 10 V)",
+              "50 mA = 50 000 A",
+              "Aucune conversion, U = 200 × 50 = 10 000 V"
+            ],
+            "answer": 0,
+            "explanation": "Dans la loi d’Ohm, I doit obligatoirement être en ampères : 50 mA = 0,05 A, donc U = 200 × 0,05 = 10 V."
+          }
         }
       ],
       "keys": [
@@ -7355,6 +7377,10 @@
                 "bw": 165
               }
             ]
+          },
+          "widget": {
+            "id": "labo_signaux",
+            "mode": "orage"
           }
         },
         {
@@ -8359,7 +8385,11 @@
       "lesson": [
         {
           "heading": "Relativité du mouvement et choix du référentiel",
-          "html": "<p>Assise dans un TGV lancé à 300 km/h en ligne droite, Léa regarde son sac posé sur la tablette devant elle, tandis que Tom observe passer le train depuis le quai de la gare. Pour Léa, le sac est <b>immobile</b>; pour Tom, ce même sac file à <b>300 km/h</b>! Qui a raison? Tous les deux, car le mouvement est <b>relatif</b>.</p><div class=\"law\">Avant d’étudier l’immobilité ou le mouvement d’un objet (appelé le <b>système</b>), il est obligatoire de préciser l’objet solide de référence par rapport auquel on l’observe: c’est le <b>référentiel</b>. Un changement de référentiel modifie à la fois l’état de repos/mouvement et la forme de la trajectoire.</div><table class=\"t\"><tr><th>Référentiel choisi</th><th>Objet de référence</th><th>Domaine d’utilisation privilégié</th></tr><tr><td><b>Terrestre</b></td><td>Un objet fixe lié au sol (quai, arbre, bâtiment, route)</td><td>Tous les mouvements du quotidien à la surface de la Terre (piéton, voiture, ballon).</td></tr><tr><td><b>Lié à un véhicule</b></td><td>Le wagon du train, l’habitacle d’un bus ou le cadre d’un vélo</td><td>Mouvements vus par un passager (ex. la valve d’une roue décrit un cercle par rapport au cadre du vélo, mais une arche appelée cycloïde par rapport au sol!).</td></tr><tr><td><b>Géocentrique</b></td><td>Le centre de la Terre (axes pointant vers des étoiles lointaines)</td><td>Révolution de la Lune et trajectoires des satellites artificiels (GPS, ISS).</td></tr><tr><td><b>Héliocentrique</b></td><td>Le centre du Soleil (axes pointant vers des étoiles fixes)</td><td>Mouvement des planètes et des comètes du Système solaire autour du Soleil.</td></tr></table>"
+          "html": "<p>Assise dans un TGV lancé à 300 km/h en ligne droite, Léa regarde son sac posé sur la tablette devant elle, tandis que Tom observe passer le train depuis le quai de la gare. Pour Léa, le sac est <b>immobile</b>; pour Tom, ce même sac file à <b>300 km/h</b>! Qui a raison? Tous les deux, car le mouvement est <b>relatif</b>.</p><div class=\"law\">Avant d’étudier l’immobilité ou le mouvement d’un objet (appelé le <b>système</b>), il est obligatoire de préciser l’objet solide de référence par rapport auquel on l’observe: c’est le <b>référentiel</b>. Un changement de référentiel modifie à la fois l’état de repos/mouvement et la forme de la trajectoire.</div><table class=\"t\"><tr><th>Référentiel choisi</th><th>Objet de référence</th><th>Domaine d’utilisation privilégié</th></tr><tr><td><b>Terrestre</b></td><td>Un objet fixe lié au sol (quai, arbre, bâtiment, route)</td><td>Tous les mouvements du quotidien à la surface de la Terre (piéton, voiture, ballon).</td></tr><tr><td><b>Lié à un véhicule</b></td><td>Le wagon du train, l’habitacle d’un bus ou le cadre d’un vélo</td><td>Mouvements vus par un passager (ex. la valve d’une roue décrit un cercle par rapport au cadre du vélo, mais une arche appelée cycloïde par rapport au sol!).</td></tr><tr><td><b>Géocentrique</b></td><td>Le centre de la Terre (axes pointant vers des étoiles lointaines)</td><td>Révolution de la Lune et trajectoires des satellites artificiels (GPS, ISS).</td></tr><tr><td><b>Héliocentrique</b></td><td>Le centre du Soleil (axes pointant vers des étoiles fixes)</td><td>Mouvement des planètes et des comètes du Système solaire autour du Soleil.</td></tr></table>",
+          "widget": {
+            "id": "labo_mouvement",
+            "mode": "chrono"
+          }
         },
         {
           "heading": "Qualifier un mouvement et lire une chronophotographie",
@@ -8479,6 +8509,20 @@
         {
           "heading": "Pièges classiques au DST et méthode de vérification",
           "html": "<div class=\"warn\"><b>Attention aux deux confusions éliminatoires en contrôle!</b><br>1. Ne confonds jamais <b>direction</b> (« verticale » ou « horizontale ») et <b>sens</b> (« vers le bas » ou « vers la droite »).<br>2. Ne confonds jamais <b>1 h 30 min = 1,5 h</b> avec « 1,3 h » (30 minutes font la moitié d’une heure, pas 3 dixièmes!).</div><table class=\"t\"><tr><th>Erreur fréquente</th><th>Correction rigoureuse</th></tr><tr><td>Oublier de préciser le référentiel en décrivant un mouvement</td><td>Toujours commencer sa phrase par: « <b>Dans le référentiel terrestre</b>, le mouvement est… ».</td></tr><tr><td>Multiplier par 3,6 pour passer de km/h en m/s</td><td>Retenir qu’en 1 s on parcourt un nombre plus petit qu’en 1 h: <b>km/h → m/s: ÷ 3,6</b> (et <b>m/s → km/h: × 3,6</b>).</td></tr><tr><td>Mettre des flèches simples au lieu de doubles flèches dans un DOI</td><td>Une interaction est réciproque: toujours tracer des <b>doubles flèches</b> (pleines = contact, pointillées = distance).</td></tr><tr><td>Faire partir le poids P du sol et la force de la table du centre G</td><td>Le poids (à distance) part du <b>centre de gravité G</b>; l’action du support (contact) part de la <b>surface de contact</b>!</td></tr><tr><td>Laisser la masse en grammes dans P = m × g</td><td>Toujours convertir <b>m en kilogrammes (kg)</b> (g ÷ 1 000) avant de multiplier par g en N/kg.</td></tr></table><div class=\"ok\"><b>Checklist finale</b>: 1) Référentiel nommé; 2) Deux adjectifs (trajectoire + vitesse); 3) Unités cohérentes (m/s ou km/h, masse en kg); 4) Les 4 caractéristiques complètes d’une force; 5) Échelle écrite sur le schéma.</div>"
+        },
+        {
+          "heading": "Référentiel, relativité du mouvement et diagramme objet-interaction (DOI)",
+          "html": "<div class=\"law\"><b>Relativité du mouvement :</b> On ne peut jamais décrire un mouvement sans préciser le <b>référentiel</b> (objet de référence). Un passager assis dans un train est <b>immobile</b> par rapport au train, mais en <b>mouvement rectiligne</b> par rapport au quai.</div>\n<div class=\"ok\"><b>Représenter une force par un segment fléché (4 caractéristiques) :</b> Point d’application · Direction (droite d’action) · Sens · Valeur (intensité en newtons N, proportionnelle à l’échelle choisie).</div>",
+          "checkpoint": {
+            "question": "Quelle grandeur change lorsqu’un astronaute passe de la Terre à la Lune ?",
+            "options": [
+              "Son poids P (en newtons N), car g diminue",
+              "Sa masse m (en kg)",
+              "Ni sa masse ni son poids"
+            ],
+            "answer": 0,
+            "explanation": "La masse m (quantité de matière en kg) est invariante ; le poids P = m × g dépend de l’astre (g = 1,6 N/kg sur la Lune contre 9,8 N/kg sur Terre)."
+          }
         }
       ],
       "keys": [

@@ -799,6 +799,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         next.settings = {
           ...next.settings,
           ...patch,
+          chapterStatus: patch.chapterStatus
+            ? { ...(next.settings.chapterStatus ?? {}), ...patch.chapterStatus }
+            : next.settings.chapterStatus,
           ai: patch.ai
             ? { ...next.settings.ai, ...patch.ai, updatedAt: nextUpdatedAt }
             : next.settings.ai,

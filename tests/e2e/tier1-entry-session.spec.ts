@@ -51,6 +51,7 @@ const test = base.extend<GuardedFixtures>({
 const CANONICAL_PHASES: ReadonlySet<CardPhase> = new Set<CardPhase>([
   'amorce',
   'worked_example',
+  'revision_sheet',
   'fading',
   'autonomy',
   'paper_pencil',

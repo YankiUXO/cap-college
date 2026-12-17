@@ -7348,6 +7348,10 @@
                 "cap": "Découpage visuel d’une phrase complexe"
               }
             ]
+          },
+          "widget": {
+            "id": "labo_phrase_complexe",
+            "mode": "analyse"
           }
         },
         {
@@ -7481,6 +7485,20 @@
         {
           "heading": "Pièges classiques au contrôle de quatrième",
           "html": "<div class=\"warn\"><b>Les 5 pièges majeurs à déjouer:</b><ul><li><b>Piège 1 — Le faux passif en « être + participe passé »:</b> dans <i>« Les témoins <b>sont partis</b> à l’aube »</i>, le sujet fait lui-même l’action de partir: c’est un <b>passé composé à la voix active</b> (verbe intransitif conjugué avec <i>être</i>), absolument pas une voix passive!</li><li><b>Piège 2 — Confondre interrogative indirecte et relative en « où »:</b> <i>« La grotte <b>où</b> il dort »</i> (après le nom <i>grotte</i> = relative) ≠ <i>« J’ignore <b>où</b> il dort »</i> (après le verbe <i>ignore</i> = interrogative indirecte COD).</li><li><b>Piège 3 — Oublier le subjonctif après « bien que » et « afin que »:</b> on écrit toujours <i>« bien qu’il <b>soit</b> tard »</i>, <i>« afin qu’il <b>puisse</b> réussir »</i>.</li><li><b>Piège 4 — Laisser l’inversion du sujet au discours indirect:</b> n’écrivez jamais <i>« Il demanda où allait-il? »</i>, mais <i>« Il demanda <b>où il allait</b>. »</i></li><li><b>Piège 5 — Décaler les temps après un verbe introducteur au présent:</b> si le verbe introducteur est au présent (<i>« Elle promet: “Je reviendrai demain” »</i>), les temps et repères ne changent pas (<i>« Elle promet qu’elle reviendra demain »</i>)!</li></ul></div>"
+        },
+        {
+          "heading": "Méthode d’analyse rigoureuse : relative vs conjonctive complétive (le piège du « que »)",
+          "html": "<div class=\"law\"><b>Comment distinguer « que » pronom relatif et « que » conjonction de subordination ?</b>\n<ul>\n  <li><b>Subordonnée relative</b> : « que » complète un <b>nom (l’antécédent)</b> placé juste devant → ex. <i>le livre <b>que</b> je lis</i>.</li>\n  <li><b>Subordonnée conjonctive complétive</b> : « que » complète un <b>verbe</b> (penser, croire, dire, savoir…) → ex. <i>je pense <b>que</b> tu réussiras</i> (COD du verbe).</li>\n</ul></div>\n<div class=\"ok\"><b>Astuce infaillible en contrôle :</b> Regarde le mot qui précède immédiatement « que » : un <b>nom</b> → relative ; un <b>verbe</b> → conjonctive complétive !</div>",
+          "checkpoint": {
+            "question": "Dans « L’élève comprend que cette règle est simple », la proposition soulignée « que cette règle est simple » est :",
+            "options": [
+              "Une subordonnée conjonctive complétive (COD de « comprend »)",
+              "Une subordonnée relative (complément de l’antécédent)",
+              "Une proposition indépendante coordonnée"
+            ],
+            "answer": 0,
+            "explanation": "« que » suit le verbe « comprend » et introduit son COD : c’est une subordonnée conjonctive complétive."
+          }
         }
       ],
       "keys": [

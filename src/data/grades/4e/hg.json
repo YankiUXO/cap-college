@@ -7614,6 +7614,10 @@
                 "c": "#2563eb"
               }
             ]
+          },
+          "widget": {
+            "id": "labo_carte_reperes",
+            "map": "urbanisation"
           }
         },
         {
@@ -8473,7 +8477,11 @@
       "lesson": [
         {
           "heading": "Un monde en mouvement: ampleur et géographie multipolaire des migrations",
-          "html": "<p>Un <b>migrant international</b> est une personne qui quitte son pays de naissance pour s’installer durablement (pendant <b>plus d’un an</b>) dans un autre État. Selon l’ONU, le monde compte aujourd’hui <b>environ 280 à 290 millions de migrants internationaux</b> (contre 150 millions en 2000): si ce nombre progresse en valeur absolue avec les transports modernes et les réseaux d’information, il ne représente que <b>3,6 % de la population mondiale</b>. Autrement dit, plus de 96 % des êtres humains vivent dans leur pays de naissance ou effectuent des migrations internes à l’intérieur de leurs frontières nationales.</p><p>Contrairement à une idée reçue fréquente, <b>les migrations ne se dirigent pas uniquement du Sud vers le Nord</b>: les flux migratoires sont devenus multipolaires et régionalisés:</p><ul><li><b>Les migrations Sud-Sud (~36 % des flux mondiaux)</b> sont aujourd’hui <b>aussi importantes que les migrations Sud-Nord</b>: travailleurs d’Inde, du Pakistan ou du Bangladesh vers les chantiers et services des monarchies pétrolières du Golfe persique (Émirats arabes unis, Arabie saoudite, Qatar), mobilités intra-africaines vers la Côte d’Ivoire ou l’Afrique du Sud, exilés vénézuéliens accueillis en Colombie.</li><li><b>Les migrations Sud-Nord (~35 %)</b> relient l’Amérique latine aux États-Unis, le Maghreb et l’Afrique subsaharienne à l’Europe occidentale, ou l’Asie du Sud-Est à l’Australie et à l’Amérique du Nord.</li><li><b>Les mobilités Nord-Nord (~22 %)</b> concernent des étudiants (programme européen <i>Erasmus</i>), des chercheurs, des cadres qualifiés ou des retraités héliotropes.</li></ul>"
+          "html": "<p>Un <b>migrant international</b> est une personne qui quitte son pays de naissance pour s’installer durablement (pendant <b>plus d’un an</b>) dans un autre État. Selon l’ONU, le monde compte aujourd’hui <b>environ 280 à 290 millions de migrants internationaux</b> (contre 150 millions en 2000): si ce nombre progresse en valeur absolue avec les transports modernes et les réseaux d’information, il ne représente que <b>3,6 % de la population mondiale</b>. Autrement dit, plus de 96 % des êtres humains vivent dans leur pays de naissance ou effectuent des migrations internes à l’intérieur de leurs frontières nationales.</p><p>Contrairement à une idée reçue fréquente, <b>les migrations ne se dirigent pas uniquement du Sud vers le Nord</b>: les flux migratoires sont devenus multipolaires et régionalisés:</p><ul><li><b>Les migrations Sud-Sud (~36 % des flux mondiaux)</b> sont aujourd’hui <b>aussi importantes que les migrations Sud-Nord</b>: travailleurs d’Inde, du Pakistan ou du Bangladesh vers les chantiers et services des monarchies pétrolières du Golfe persique (Émirats arabes unis, Arabie saoudite, Qatar), mobilités intra-africaines vers la Côte d’Ivoire ou l’Afrique du Sud, exilés vénézuéliens accueillis en Colombie.</li><li><b>Les migrations Sud-Nord (~35 %)</b> relient l’Amérique latine aux États-Unis, le Maghreb et l’Afrique subsaharienne à l’Europe occidentale, ou l’Asie du Sud-Est à l’Australie et à l’Amérique du Nord.</li><li><b>Les mobilités Nord-Nord (~22 %)</b> concernent des étudiants (programme européen <i>Erasmus</i>), des chercheurs, des cadres qualifiés ou des retraités héliotropes.</li></ul>",
+          "widget": {
+            "id": "labo_carte_reperes",
+            "map": "mobilites"
+          }
         },
         {
           "heading": "Pourquoi quitter son pays? Des migrations économiques aux déplacements forcés",
@@ -10650,6 +10658,37 @@
               {
                 "bw": 185,
                 "bh": 58
+              }
+            ]
+          },
+          "widget": {
+            "id": "labo_frise",
+            "title": "Grandes dates des libertés en France",
+            "items": [
+              {
+                "ord": 1,
+                "y": "1789",
+                "txt": "Déclaration des droits de l’homme et du citoyen (DDHC)"
+              },
+              {
+                "ord": 2,
+                "y": "1881",
+                "txt": "Loi sur la liberté de la presse"
+              },
+              {
+                "ord": 3,
+                "y": "1901",
+                "txt": "Loi sur la liberté d’association"
+              },
+              {
+                "ord": 4,
+                "y": "1905",
+                "txt": "Loi de séparation des Églises et de l’État (laïcité)"
+              },
+              {
+                "ord": 5,
+                "y": "1989",
+                "txt": "Convention internationale des droits de l’enfant (CIDE)"
               }
             ]
           }

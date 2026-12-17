@@ -720,6 +720,10 @@ export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): Sync
 
   const fallbackTheme = settingsOlder.theme;
   const mergedTheme = sanitizeTheme(rawNewestSettings?.['theme'], fallbackTheme);
+  const mergedChapterStatus = {
+    ...(settingsOlder.chapterStatus ?? {}),
+    ...(settingsNewest.chapterStatus ?? {}),
+  };
 
   return {
     version: 1,
@@ -736,6 +740,8 @@ export function mergeSyncPayloads(local: SyncPayload, remote: SyncPayload): Sync
       ...structuredClone(settingsNewest),
       theme: mergedTheme,
       studyPace: mergedStudyPace,
+      sessionDurationMinutes: settingsNewest.sessionDurationMinutes ?? settingsOlder.sessionDurationMinutes ?? 25,
+      chapterStatus: mergedChapterStatus,
       updatedAt: Math.max(localSettingsTs, remoteSettingsTs),
       // Keep local API key intact so sync never wipes local secret
       ai: {

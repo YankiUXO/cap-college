@@ -2649,5 +2649,117 @@
       }
     },
     "trapReminder": "Ne pas répondre par le nom d’une pièce (« double paroi ») quand on demande la fonction d’usage."
+  },
+  {
+    "id": "fad_m_frac_1",
+    "subjectId": "maths",
+    "chapterId": "m_frac",
+    "notionId": "m.4.frac_ops",
+    "methodId": "m_frac:m0",
+    "title": "Additionner deux fractions relatives",
+    "tier": 2,
+    "problemStatement": "Calcule et simplifie : −3/4 + 5/6",
+    "workedExampleSummary": "On choisit le dénominateur commun 12, on additionne les numérateurs, puis on simplifie.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Dénominateur commun",
+        "content": "Le plus petit multiple commun de 4 et 6 est 12 : −3/4 = −9/12 et 5/6 = 10/12."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Additionner les numérateurs",
+        "content": "(−9 + 10) / 12 = {{1}} / 12"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "1"
+        ],
+        "hint": "Calcule −9 + 10.",
+        "explanation": "−9 + 10 = 1, donc le résultat irréductible est 1/12.",
+        "numeric": true,
+        "tolerance": 0.001
+      }
+    },
+    "trapReminder": "On n’additionne jamais les dénominateurs entre eux !"
+  },
+  {
+    "id": "fad_m_eq_1",
+    "subjectId": "maths",
+    "chapterId": "m_eq",
+    "notionId": "m.4.lit_eq",
+    "methodId": "m_eq:m0",
+    "title": "Résoudre une équation du 1er degré",
+    "tier": 2,
+    "problemStatement": "Résous l’équation : 5x − 7 = 2x + 8",
+    "workedExampleSummary": "On regroupe les x à gauche, les constantes à droite, puis on divise par le coefficient de x.",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Regrouper les termes en x",
+        "content": "On soustrait 2x aux deux membres : 3x − 7 = 8."
+      },
+      {
+        "mode": "shown",
+        "label": "Étape 2 — Isoler 3x",
+        "content": "On ajoute 7 aux deux membres : 3x = 15."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 3 — Diviser par 3",
+        "content": "x = 15 ÷ 3 = {{1}}"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "5"
+        ],
+        "hint": "Calcule 15 ÷ 3.",
+        "explanation": "x = 5. Vérification : 5×5 − 7 = 18 et 2×5 + 8 = 18.",
+        "numeric": true,
+        "tolerance": 0.001
+      }
+    },
+    "trapReminder": "Chaque opération s’applique de façon identique aux deux membres de l’égalité."
+  },
+  {
+    "id": "fad_m_proba_1",
+    "subjectId": "maths",
+    "chapterId": "m_proba",
+    "notionId": "m.4.proba_base",
+    "methodId": "m_proba:m1",
+    "title": "Probabilité de l’événement contraire",
+    "tier": 2,
+    "problemStatement": "Un sac contient 20 jetons numérotés de 1 à 20. Quelle est la probabilité de NE PAS tirer un multiple de 5 ?",
+    "workedExampleSummary": "Les multiples de 5 sont 5, 10, 15, 20 (4 issues). On utilise P(non A) = 1 − P(A).",
+    "steps": [
+      {
+        "mode": "shown",
+        "label": "Étape 1 — Probabilité de l’événement A",
+        "content": "P(multiple de 5) = 4/20 = 0,2."
+      },
+      {
+        "mode": "faded",
+        "label": "Étape 2 — Événement contraire",
+        "content": "P(non multiple de 5) = 1 − 0,2 = {{1}}"
+      }
+    ],
+    "blanks": {
+      "1": {
+        "expected": [
+          "0,8",
+          "0.8",
+          "4/5"
+        ],
+        "hint": "Calcule 1 − 0,2.",
+        "explanation": "1 − 0,2 = 0,8 (soit 16/20 = 4/5).",
+        "numeric": true,
+        "tolerance": 0.01
+      }
+    },
+    "trapReminder": "La somme P(A) + P(non A) vaut toujours exactement 1."
   }
 ]
