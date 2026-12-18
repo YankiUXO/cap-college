@@ -17,6 +17,8 @@ export type HarnessMode =
   | 'essay_grader'
   | 'lang_coach';
 
+export type TutorIntent = 'companion' | 'exercise_help' | 'deep_dive' | 'quiz_me';
+
 export interface SubjectHarnessProfile {
   subjectId: SubjectId;
   displayName: string;
@@ -51,10 +53,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['num', 'qcm', 'tf', 'text'],
     strictMathVerification: true,
     quickPrompts: [
-      'Explique-moi cette méthode autrement',
-      'Donne-moi un petit exemple pas à pas',
-      'Quel est le piège classique ici ?',
-      'Vérifie ma démarche sans me donner la réponse',
+      'Explique-moi cette notion avec une image du quotidien',
+      'Montre-moi un exemple complet rédigé comme au contrôle',
+      'Quels sont les pièges classiques ici ?',
+      'Allons plus loin : donne-moi un cas niveau Brevet',
     ],
   },
   phys: {
@@ -77,10 +79,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['num', 'qcm', 'tf', 'cloze'],
     strictMathVerification: true,
     quickPrompts: [
-      'Comment savoir quelle formule utiliser ?',
-      'Aide-moi avec les conversions d’unités',
-      'Explique avec une expérience simple',
-      'Quel est le piège fréquent en contrôle ?',
+      'Explique-moi le phénomène physique avec une expérience simple',
+      'Comment choisir la bonne formule et vérifier les unités ?',
+      'Quels sont les pièges fréquents en contrôle ici ?',
+      'Allons plus loin : à quoi ça sert en sciences ou dans la vie ?',
     ],
   },
   svt: {
@@ -102,10 +104,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'tf', 'cloze', 'text', 'essay'],
     strictMathVerification: false,
     quickPrompts: [
-      'Aide-moi à structurer J’observe / Je sais / J’en déduis',
-      'Résume le mécanisme en 3 étapes simples',
-      'Quels mots-clés scientifiques dois-je retenir ?',
-      'Pose-moi une question piège de contrôle',
+      'Explique ce mécanisme biologique ou géologique concrètement',
+      'Décrypte les mots scientifiques difficiles de ce chapitre',
+      'Comment rédiger J’observe / Je sais / J’en déduis en contrôle ?',
+      'Allons plus loin : montre-moi un lien avec le monde réel',
     ],
   },
   fr: {
@@ -127,10 +129,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'cloze', 'text', 'tf', 'essay'],
     strictMathVerification: false,
     quickPrompts: [
-      'Comment reconnaître ce point de grammaire vite ?',
-      'Aide-moi à améliorer ma rédaction',
-      'Donne une astuce anti-faute d’orthographe',
-      'Comment justifier avec une citation ?',
+      'Explique cette règle de grammaire ou ce procédé simplement',
+      'Donne-moi un exemple concret de rédaction et d’analyse',
+      'Quelles astuces anti-pièges en dictée et rédaction ?',
+      'Allons plus loin : montre-moi comment justifier avec une citation',
     ],
   },
   hg: {
@@ -152,10 +154,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'tf', 'cloze', 'text', 'essay'],
     strictMathVerification: false,
     quickPrompts: [
-      'Aide-moi à bâtir le plan d’un développement construit',
-      'Quelles dates ou repères indispensables ici ?',
+      'Raconte-moi le contexte de cette période pour bien comprendre',
+      'Quelles dates, acteurs ou cartes clés dois-je retenir ?',
       'Explique les causes et conséquences simplement',
-      'Vérifie si mon explication est assez précise',
+      'Allons plus loin : aide-moi à bâtir un paragraphe argumenté',
     ],
   },
   en: {
@@ -178,10 +180,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'cloze', 'text', 'tf', 'essay'],
     strictMathVerification: false,
     quickPrompts: [
-      'Explique la différence de temps avec 2 exemples',
-      'Aide-moi à reformuler ma phrase en vrai anglais',
-      'Quels faux amis éviter ici ?',
-      'Fais-moi traduire 3 phrases progressives',
+      'Explique la différence de temps avec 2 exemples clairs',
+      'Donne-moi un moyen simple de traduire cette idée en vrai anglais',
+      'Quels faux amis et pièges de francophone éviter ici ?',
+      'Allons plus loin : montre-moi des tournures naturelles niveau B1',
     ],
   },
   es: {
@@ -204,10 +206,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'cloze', 'text', 'tf', 'essay'],
     strictMathVerification: false,
     quickPrompts: [
-      'Aide-moi à choisir entre ser/estar ou por/para',
-      'Explique la conjugaison avec un moyen mnémotechnique',
-      'Corrige ma phrase en espagnol',
-      'Donne-moi 3 phrases utiles pour un dialogue',
+      'Explique clairement la différence entre ser/estar ou por/para',
+      'Donne-moi un moyen simple et des exemples pour cette conjugaison',
+      'Quels pièges fréquents les Français font-ils ici ?',
+      'Allons plus loin : montre-moi des phrases naturelles pour l’oral',
     ],
   },
   tech: {
@@ -229,10 +231,10 @@ export const SUBJECT_HARNESS_PROFILES: Readonly<Record<SubjectId, SubjectHarness
     preferredQuestionTypes: ['qcm', 'num', 'tf', 'cloze'],
     strictMathVerification: true,
     quickPrompts: [
-      'Donne un exemple d’objet concret du quotidien',
-      'Aide-moi à suivre cet algorithme étape par étape',
-      'Quelle différence entre chaîne d’info et d’énergie ?',
-      'Pose-moi un petit défi binaire ou réseau',
+      'Explique-moi cette notion avec un objet du quotidien (box, drone, smartphone)',
+      'Comment décoder simplement bits, octets ou adresses IPv4 ?',
+      'Quelle différence entre chaîne d’information et chaîne d’énergie ?',
+      'Allons plus loin : montre-moi un cas concret de contrôle ou de Scratch',
     ],
   },
 };
@@ -245,6 +247,9 @@ export interface HarnessScope {
   methodId?: string;
   questionPrompt?: string;
   studentAttempt?: string;
+  tutorIntent?: TutorIntent;
+  stepHeading?: string;
+  feedbackSummary?: string;
   language?: LanguageCode;
   difficulty?: 'standard' | 'approfondissement' | 'defi';
 }
@@ -383,12 +388,18 @@ export function buildDynamicHarness(
   const effectiveDiff = scope.difficulty ?? (pace === 'fast' ? 'defi' : 'standard');
 
   const weakSignals = extractStudentAdaptiveSignals(db, contentIndex, scope.subjectId, scope.chapterId);
+  const effectiveIntent: TutorIntent = scope.tutorIntent ?? 'companion';
   const groundingParts: string[] = [];
   if (chapter) {
     groundingParts.push(extractChapterGrounding(chapter));
   }
   if (notion) {
     groundingParts.push(`Notion ciblée : ${notion.label}.`);
+  }
+  if (scope.stepHeading) {
+    groundingParts.push(
+      `Étape du cours consultée : ${truncateText(stripHtml(scope.stepHeading), 180)}`,
+    );
   }
   if (method) {
     groundingParts.push(
@@ -401,20 +412,36 @@ export function buildDynamicHarness(
   if (scope.studentAttempt) {
     groundingParts.push(`Réponse / essai de l'élève : ${truncateText(scope.studentAttempt, 240)}`);
   }
+  if (scope.feedbackSummary) {
+    groundingParts.push(
+      `Bilan de la correction déjà affichée : ${truncateText(stripHtml(scope.feedbackSummary), 260)}`,
+    );
+  }
   if (weakSignals.length > 0) {
     groundingParts.push(`Profil adaptatif de l'élève :\n- ${weakSignals.join('\n- ')}`);
   }
 
   const groundingSummary = groundingParts.join('\n\n');
 
+  const intentDirectives: Record<TutorIntent, string> = {
+    companion:
+      'Mode actif — COMPAGNON DE COURS : Réponds complètement aux interrogations de l’élève, clarifie le « pourquoi » et le contexte historique, scientifique ou pratique du chapitre, et propose un prolongement curieux si c’est utile sans imposer de question finale.',
+    exercise_help:
+      'Mode actif — AIDE SUR EXERCICE EN COURS : L’élève travaille sur un exercice non encore corrigé. NE DONNE PAS la réponse finale de son exercice, mais explique clairement la méthode avec un exemple parallèle entièrement résolu (autres nombres ou mots), débloque concrètement son point de blocage, puis laisse-le appliquer ou vérifier l’étape suivante.',
+    deep_dive:
+      'Mode actif — ALLER PLUS LOIN (4e → Brevet) : Va plus en profondeur avec l’élève tout en restant limpide pour ses 13 ans : explique les coulisses du concept, les liens avec le monde réel ou d’autres chapitres, et les subtilités qui font la différence au contrôle et au Brevet.',
+    quiz_me:
+      'Mode actif — MINI-DÉFI CHOISI PAR L’ÉLÈVE : L’élève a explicitement demandé de se tester : propose un seul mini-défi ciblé, court et stimulant, puis corrige-le au tour suivant avec bienveillance et une explication complète.',
+  };
+
   const modeDirectives: Record<HarnessMode, string[]> = {
     socratic_tutor: [
-      'MODE TUTEUR SOCRATIQUE :',
-      '1. Ne donne JAMAIS la réponse finale toute faite ni un devoir rédigé à la place de l’élève.',
-      '2. Commence par valoriser en 1 phrase ce qui est juste ou bien tenté.',
-      '3. Donne UN indice précis lié à la méthode du cours, puis pose UNE seule question simple pour débloquer l’étape suivante.',
-      '4. Reste concis (4 à 8 lignes max), clair et chaleureux, adapté à un collégien de 4e.',
-      '5. Si l’élève sort du cadre scolaire, recentre-le gentiment sur le chapitre.',
+      'MODE COMPAGNON PÉDAGOGIQUE 4e — COMPRENDRE & APPROFONDIR :',
+      '1. Réponds D’ABORD directement et substantiellement à la question de l’élève en apportant de vraies informations, des repères de contexte adaptés à un élève de 13 ans (4e), une analogie concrète du quotidien et un exemple chiffré ou textuel précis, tout en gardant un haut niveau d’exigence (vocabulaire exact du programme, raisonnement rigoureux).',
+      '2. N’interroge PAS l’élève systématiquement : NE TERMINE PAS chaque réponse par une question ! La validation de compréhension doit rester subtile et occasionnelle (une phrase d’auto-vérification ou une proposition optionnelle de mise en pratique seulement quand c’est pertinent, jamais un interrogatoire).',
+      '3. Structure tes explications clairement (paragraphes courts, listes à puces ou gras **...** sur les notions clés, 6 à 14 lignes selon le besoin).',
+      '4. Si l’élève sort du cadre scolaire, recentre-le gentiment sur le chapitre.',
+      `5. ${intentDirectives[effectiveIntent]}`,
     ],
     dynamic_exercise: [
       'MODE GÉNÉRATEUR D’EXERCICES INÉDITS :',
@@ -467,13 +494,20 @@ export function buildDynamicHarness(
   const shortChapter = chapter ? truncateText(plainTitle(chapter.title), 32) : '';
   const diffLabel = effectiveDiff === 'defi' ? ' · Défi' : '';
   const badgeLabel = shortChapter
-    ? `Harness ${profile.displayName} · ${shortChapter}${diffLabel}`
-    : `Harness ${profile.displayName}${diffLabel}`;
+    ? `Compagnon ${profile.displayName} · ${shortChapter}${diffLabel}`
+    : `Compagnon ${profile.displayName}${diffLabel}`;
+
+  const tutorGuardrailLabel: Record<TutorIntent, string> = {
+    exercise_help: 'Compagnon d’aide guidée (explique sans spoiler la réponse finale)',
+    deep_dive: 'Compagnon d’approfondissement 4e → Brevet',
+    quiz_me: 'Mode mini-défi choisi par l’élève',
+    companion: 'Compagnon pédagogique (répond clairement, approfondit, vérifie sans harceler)',
+  };
 
   const guardrails = [
     `Programme ${grade} strict (${profile.displayName})`,
     ...(chapter ? [`Ancré sur le cours « ${truncateText(plainTitle(chapter.title), 36)} »`] : []),
-    ...(scope.mode === 'socratic_tutor' ? ['Méthode socratique (ne donne pas la solution brute)'] : []),
+    ...(scope.mode === 'socratic_tutor' ? [tutorGuardrailLabel[effectiveIntent]] : []),
     ...(profile.strictMathVerification &&
     (scope.mode === 'dynamic_exercise' || scope.mode === 'dynamic_dst')
       ? ['Double vérification arithmétique locale']

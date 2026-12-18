@@ -288,10 +288,51 @@ describe('Dynamic Pedagogical Harness & Zero-Eval Math Verifier', () => {
 
     expect(harness.badgeLabel).toContain('Mathématiques');
     expect(harness.badgeLabel).toContain('Défi');
-    expect(harness.systemPrompt).toContain('MODE TUTEUR SOCRATIQUE');
+    expect(harness.systemPrompt).toContain('MODE COMPAGNON PÉDAGOGIQUE 4e');
+    expect(harness.systemPrompt).toContain('NE TERMINE PAS chaque réponse par une question');
     expect(harness.systemPrompt).toContain('Illusion fréquente');
     expect(harness.weakSignals.length).toBeGreaterThanOrEqual(2);
-    expect(harness.guardrails.some((g) => g.includes('socratique'))).toBe(true);
+    expect(harness.guardrails.some((g) => g.includes('Compagnon pédagogique'))).toBe(true);
+
+    // Verify all 4 companion intents + stepHeading & feedbackSummary grounding
+    const companionHarness = buildDynamicHarness(db, index, {
+      mode: 'socratic_tutor',
+      subjectId: 'maths',
+      chapterId: pythChapter.id,
+      tutorIntent: 'companion',
+      stepHeading: 'Triangle rectangle et hypoténuse',
+      feedbackSummary: 'Réponse à corriger',
+    });
+    expect(companionHarness.systemPrompt).toContain('COMPAGNON DE COURS');
+    expect(companionHarness.systemPrompt).toContain('Triangle rectangle et hypoténuse');
+    expect(companionHarness.systemPrompt).toContain('Réponse à corriger');
+
+    const exerciseHelp = buildDynamicHarness(db, index, {
+      mode: 'socratic_tutor',
+      subjectId: 'maths',
+      chapterId: pythChapter.id,
+      tutorIntent: 'exercise_help',
+    });
+    expect(exerciseHelp.systemPrompt).toContain('NE DONNE PAS la réponse finale');
+    expect(exerciseHelp.guardrails.some((g) => g.includes('sans spoiler'))).toBe(true);
+
+    const deepDive = buildDynamicHarness(db, index, {
+      mode: 'socratic_tutor',
+      subjectId: 'maths',
+      chapterId: pythChapter.id,
+      tutorIntent: 'deep_dive',
+    });
+    expect(deepDive.systemPrompt).toContain('ALLER PLUS LOIN');
+    expect(deepDive.guardrails.some((g) => g.includes('4e → Brevet'))).toBe(true);
+
+    const quizMe = buildDynamicHarness(db, index, {
+      mode: 'socratic_tutor',
+      subjectId: 'maths',
+      chapterId: pythChapter.id,
+      tutorIntent: 'quiz_me',
+    });
+    expect(quizMe.systemPrompt).toContain('MINI-DÉFI');
+    expect(quizMe.guardrails.some((g) => g.includes('mini-défi'))).toBe(true);
   });
 
   it('evaluates pure math expressions deterministically without eval and blocks invalid inputs', () => {

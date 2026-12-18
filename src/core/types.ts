@@ -95,7 +95,7 @@ export interface CanonicalQuestion {
   points?: number;
   hints?: string[];
   hint?: string;
-  calculator?: 'allowed' | 'forbidden';
+  calculator?: 'allowed' | 'forbidden' | 'hidden';
   draftingSteps?: DraftingStep[];
 }
 

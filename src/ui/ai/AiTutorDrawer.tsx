@@ -8,7 +8,7 @@ import {
   type SpeechDictationController,
 } from '../../core/voice-capture';
 import type { LanguageCode, SubjectId } from '../../core/types';
-import { buildDynamicHarness } from '../../engines/ai-harness';
+import { buildDynamicHarness, type TutorIntent } from '../../engines/ai-harness';
 import {
   generateDynamicExercises,
   runSocraticTutorTurn,
@@ -16,6 +16,82 @@ import {
 } from '../../engines/ai-workflows';
 import { useDialogA11y } from '../home/ExamModal';
 import { useApp } from '../state/AppContext';
+
+function renderInlineTutorFormatting(text: string): React.ReactNode[] {
+  const tokens: React.ReactNode[] = [];
+  const regex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIdx) {
+      tokens.push(text.slice(lastIdx, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      tokens.push(
+        <strong key={keyIdx++} className="font-bold text-[var(--ink)]">
+          {token.slice(2, -2)}
+        </strong>,
+      );
+    } else if (token.startsWith('`') && token.endsWith('`')) {
+      tokens.push(
+        <code
+          key={keyIdx++}
+          className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)] font-mono text-[0.9em]"
+        >
+          {token.slice(1, -1)}
+        </code>,
+      );
+    }
+    lastIdx = match.index + token.length;
+  }
+  if (lastIdx < text.length) {
+    tokens.push(text.slice(lastIdx));
+  }
+  return tokens;
+}
+
+const FormattedTutorText: React.FC<{ text: string }> = ({ text }) => {
+  const lines = text.split('\n');
+  const blocks: React.ReactNode[] = [];
+  let bulletItems: string[] = [];
+  let keyIdx = 0;
+
+  const flushBullets = () => {
+    if (bulletItems.length === 0) return;
+    blocks.push(
+      <ul key={keyIdx++} className="m-0 pl-5 space-y-1">
+        {bulletItems.map((item, bIdx) => (
+          <li key={bIdx}>{renderInlineTutorFormatting(item)}</li>
+        ))}
+      </ul>,
+    );
+    bulletItems = [];
+  };
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      flushBullets();
+      continue;
+    }
+    const bulletMatch = /^(?:[-•*]|\d+\.)\s+(.*)$/.exec(trimmed);
+    if (bulletMatch && bulletMatch[1]) {
+      bulletItems.push(bulletMatch[1]);
+    } else {
+      flushBullets();
+      blocks.push(
+        <p key={keyIdx++} className="m-0">
+          {renderInlineTutorFormatting(trimmed)}
+        </p>,
+      );
+    }
+  }
+  flushBullets();
+
+  return <div className="space-y-1.5 leading-relaxed">{blocks}</div>;
+};
 
 export interface AiTutorDrawerProps {
   open: boolean;
@@ -26,6 +102,9 @@ export interface AiTutorDrawerProps {
   methodId?: string;
   questionPrompt?: string;
   studentAttempt?: string;
+  isExerciseUnsolved?: boolean;
+  stepHeading?: string;
+  feedbackSummary?: string;
 }
 
 export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
@@ -37,6 +116,9 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
   methodId,
   questionPrompt,
   studentAttempt,
+  isExerciseUnsolved = false,
+  stepHeading,
+  feedbackSummary,
 }) => {
   const { db, contentIndex, isOffline, navigate, launchDynamicExercisesSession } = useApp();
   const [messages, setMessages] = useState<TutorTurnMessage[]>([]);
@@ -45,6 +127,8 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
   const [generatingEx, setGeneratingEx] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showHarnessDetails, setShowHarnessDetails] = useState(false);
+  const defaultIntent: TutorIntent = isExerciseUnsolved ? 'exercise_help' : 'companion';
+  const [tutorIntent, setTutorIntent] = useState<TutorIntent>(defaultIntent);
 
   // Voice input states
   const [recording, setRecording] = useState(false);
@@ -79,17 +163,33 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
         methodId,
         questionPrompt,
         studentAttempt,
+        tutorIntent,
+        stepHeading,
+        feedbackSummary,
       }),
-    [db, contentIndex, subjectId, chapterId, notionId, methodId, questionPrompt, studentAttempt],
+    [
+      db,
+      contentIndex,
+      subjectId,
+      chapterId,
+      notionId,
+      methodId,
+      questionPrompt,
+      studentAttempt,
+      tutorIntent,
+      stepHeading,
+      feedbackSummary,
+    ],
   );
 
-  // Reset conversation when switching chapter/question context
-  const contextKey = `${subjectId}:${chapterId || ''}:${notionId || ''}:${questionPrompt || ''}`;
+  // Reset conversation when switching chapter/question/step context
+  const contextKey = `${subjectId}:${chapterId || ''}:${notionId || ''}:${stepHeading || ''}:${questionPrompt || ''}:${isExerciseUnsolved ? '1' : '0'}`;
   useEffect(() => {
     setMessages([]);
     setError(null);
     setInput('');
-  }, [contextKey]);
+    setTutorIntent(isExerciseUnsolved ? 'exercise_help' : 'companion');
+  }, [contextKey, isExerciseUnsolved]);
 
   // Cleanup any active recording on close/unmount
   useEffect(() => {
@@ -119,7 +219,7 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
   }) => {
     if (!aiReady || loading) return;
     if (isOffline) {
-      setError('Connexion internet requise pour interroger ton tuteur IA.');
+      setError('Connexion internet requise pour échanger avec ton compagnon IA.');
       return;
     }
     const cleanText = (opts.text ?? '').trim();
@@ -148,6 +248,9 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
           methodId,
           questionPrompt,
           studentAttempt,
+          tutorIntent,
+          stepHeading,
+          feedbackSummary,
         },
         history: messages,
         userText: cleanText || undefined,
@@ -158,7 +261,7 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
       });
 
       if (!res.ok) {
-        setError(res.error || 'Le tuteur IA n’a pas pu répondre.');
+        setError(res.error || 'Le compagnon IA n’a pas pu répondre.');
       } else {
         setMessages((prev) => [
           ...prev,
@@ -166,7 +269,7 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
         ]);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur inattendue du tuteur IA.');
+      setError(err instanceof Error ? err.message : 'Erreur inattendue du compagnon IA.');
     } finally {
       setLoading(false);
     }
@@ -313,17 +416,53 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
                 <span data-testid="ai-harness-badge">{harness.badgeLabel}</span>
               </div>
               <h2 id="ai-tutor-title" className="text-lg font-extrabold m-0">
-                Tuteur IA guidé
+                Compagnon IA · Comprendre &amp; Approfondir
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fermer le tuteur IA"
+              aria-label="Fermer le compagnon IA"
               className="cap-btn-soft px-3 py-1.5 text-sm shrink-0"
             >
               ✕
             </button>
+          </div>
+
+          <div
+            data-testid="ai-tutor-intent-bar"
+            role="group"
+            aria-label="Mode du compagnon IA"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {(
+              [
+                {
+                  id: (isExerciseUnsolved ? 'exercise_help' : 'companion') as TutorIntent,
+                  label: '💡 Comprendre',
+                },
+                { id: 'deep_dive' as TutorIntent, label: '🚀 Aller plus loin' },
+                { id: 'quiz_me' as TutorIntent, label: '🎯 Me tester' },
+              ] as const
+            ).map((opt) => {
+              const active = tutorIntent === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  data-testid={`ai-tutor-intent-${opt.id}`}
+                  aria-pressed={active}
+                  onClick={() => setTutorIntent(opt.id)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                      : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -333,8 +472,8 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
               className="text-[11px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] bg-transparent border-0 p-0 cursor-pointer"
             >
               {showHarnessDetails
-                ? 'Masquer les garde-fous du harness ▲'
-                : `Garde-fous actifs (${harness.guardrails.length}) ▼`}
+                ? 'Masquer les repères du compagnon ▲'
+                : `Repères actifs (${harness.guardrails.length}) ▼`}
             </button>
 
             {canGenerateEx && (
@@ -369,7 +508,7 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
               <div className="text-2xl">🔑</div>
               <h3 className="text-base font-extrabold m-0">Assistant IA non activé</h3>
               <p className="text-xs text-[var(--muted)] m-0">
-                Un parent peut activer Gemini BYOK dans Réglages pour débloquer le tuteur dynamique,
+                Un parent peut activer Gemini BYOK dans Réglages pour débloquer le compagnon IA,
                 le coach oral Langues et les exercices inédits.
               </p>
               <button
@@ -389,11 +528,15 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
                 <div className="space-y-3">
                   <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 text-sm text-[var(--ink-soft)] space-y-1.5">
                     <p className="m-0 font-semibold text-[var(--ink)]">
-                      Dis-moi où tu bloques — je te guide étape par étape sans te spoiler la réponse.
+                      {isExerciseUnsolved
+                        ? 'Bloqué sur cet exercice ? Je t’explique la méthode avec un exemple parallèle sans te spoiler la réponse, ou j’approfondis la notion avec toi.'
+                        : 'Pose-moi n’importe quelle question sur le cours : je t’explique le pourquoi avec des exemples concrets, je réponds à tes curiosités et je t’aide à aller plus loin.'}
                     </p>
-                    {questionPrompt && (
+                    {(stepHeading || questionPrompt) && (
                       <p className="m-0 text-xs text-[var(--muted)]">
-                        Contexte chargé : question active + méthode du chapitre.
+                        Contexte chargé :{' '}
+                        {stepHeading ? `étape « ${stepHeading} »` : 'question active + méthode du chapitre'}
+                        .
                       </p>
                     )}
                   </div>
@@ -420,13 +563,13 @@ export const AiTutorDrawer: React.FC<AiTutorDrawerProps> = ({
                   className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       m.role === 'user'
-                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] whitespace-pre-wrap'
                         : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)]'
                     }`}
                   >
-                    {m.text}
+                    {m.role === 'model' ? <FormattedTutorText text={m.text} /> : m.text}
                   </div>
                 </div>
               ))}

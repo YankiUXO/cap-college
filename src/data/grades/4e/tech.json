@@ -3285,7 +3285,7 @@
         },
         {
           "heading": "2. Bits et octets : comment un fil qui ne connaît que « allumé / éteint » code tout",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un fil électrique ou une fibre optique ne sait faire que deux choses : laisser passer un signal (<b>1</b>, allumé) ou ne rien laisser passer (<b>0</b>, éteint). Impossible d’y glisser directement la lettre « A » ou une couleur ! Comment fabriquer tous les nombres, textes et photos avec seulement deux états ?</p>\n<p><b>Étape A — L’analogie des interrupteurs (du bit à l’octet) :</b><br>• Avec <b>1 interrupteur</b> (= <b>1 bit</b>, pour <i>binary digit</i>), tu peux coder <b>2 états</b> : <code>0</code> ou <code>1</code>.<br>• Avec <b>2 interrupteurs</b> (2 bits), tu doubles les possibilités : <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code> → <b>4 états</b> (2²).<br>• Avec <b>3 bits</b> : <b>8 états</b> (2³). Chaque bit ajouté <b>double</b> le nombre de combinaisons !<br>• Les informaticiens ont donc regroupé les bits par paquets de 8 : c’est un <b>octet</b> (= <b>8 bits</b>, noté <i>o</i> ou <i>B</i> en anglais pour <i>Byte</i>). Un octet permet de coder <b>2⁸ = 256 valeurs différentes</b>, numérotées de <b>0 à 255</b>.</p>\n<p><b>Étape B — Lire et écrire un octet grâce au tableau des poids :</b><br>Comme en base 10 où chaque colonne vaut 10 fois plus (unités, dizaines, centaines), en <b>binaire (base 2)</b> chaque colonne vaut <b>2 fois plus</b> en allant vers la gauche : <b>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</b>.<br><i>Exemple concret :</i> que vaut l’octet <code>00101010</code> ? On additionne simplement les colonnes où l’interrupteur vaut <code>1</code> : <b>32 + 8 + 2 = 42</b> !<br><i>À l’envers :</i> pour coder <b>192</b>, on allume 128 (reste 64) puis 64 (reste 0) → <code>11000000</code>.</p>\n<p><b>Étape C — À quoi servent les octets sur le réseau ? (IPv4 & Débit) :</b><br>• Une <b>adresse IPv4</b> (ex. <code>192.168.1.10</code>) identifie chaque machine par <b>4 octets</b> séparés par des points : chaque nombre est donc obligatoirement compris entre <b>0 et 255</b> (<code>192.168.1.300</code> est impossible !). Les 3 premiers nombres (<code>192.168.1</code>) désignent le « quartier » (le réseau local) et le dernier (<code>10</code>) la « maison » (l’hôte).<br>• <b>Le piège du débit :</b> les tailles de fichiers se mesurent en <b>octets</b> (Ko, Mo, Go), mais les débits Internet en <b>bits par seconde</b> (Mbit/s). Puisque <b>1 octet = 8 bits</b>, une connexion de <b>80 Mbit/s</b> télécharge au maximum à <b>80 ÷ 8 = 10 Mo/s</b> !</p>\n<div class=\"formula\"><b>1 octet = 8 bits</b> (2⁸ = 256 valeurs : 0 à 255) &nbsp;|&nbsp; <b>Débit en Mo/s = Débit en Mbit/s ÷ 8</b> &nbsp;|&nbsp; <b>t = Taille (Mbits) ÷ Débit (Mbit/s)</b></div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Une fois les données découpées en paquets de bits et adressées par IPv4, comment ton navigateur retrouve-t-il un site comme « wikipedia.org » sans que tu connaisses son numéro IP ?</p>",
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un câble Ethernet, une puce mémoire ou une fibre optique ne comprennent ni les lettres, ni les sons, ni les couleurs : chaque micro-transistor ne sait faire que comme un minuscule <b>interrupteur</b> — soit le courant/la lumière est coupé (<code>0</code> = OFF), soit il passe (<code>1</code> = ON). Tout ton téléphone repose sur ces milliards de <code>0</code> et de <code>1</code> ultra-rapides.</p>\n<p><b>Étape A — Pourquoi tout coder avec des 0 et des 1 ? (Bit, texte, pixel, son) :</b><br>L’unité élémentaire d’information est le <b>bit</b> (<i>binary digit</i> : <code>0</code> ou <code>1</code>). Comme un seul interrupteur ne donne que 2 choix, l’informatique regroupe les bits par paquets de <b>8 bits</b> appelés <b>1 octet</b> (2⁸ = <b>256 combinaisons possibles</b>, de <b>0</b> à <b>255</b>) :<br>• <b>Texte (code ASCII / UTF-8) :</b> chaque caractère a un numéro d’octet — par exemple la lettre majuscule <code>'A'</code> porte le code <b>65</b> (<code>01000001</code>) et <code>'a'</code> le code <b>97</b>.<br>• <b>Image numérique :</b> chaque point de ton écran (<b>pixel</b>) mélange 3 octets — 1 pour le <b>Rouge</b> (0–255), 1 pour le <b>Vert</b> (0–255) et 1 pour le <b>Bleu</b> (0–255), soit plus de 16 millions de couleurs !<br>• <b>Son &amp; vidéo :</b> l’amplitude sonore est mesurée puis enregistrée sous forme de nombres binaires.</p>\n<p><b>Étape B — Comparer la Base 10 (humains) et la Base 2 (ordinateurs) :</b><br>En <b>base 10</b>, chaque colonne vers la gauche vaut <b>10 fois plus</b> (unités × 1, dizaines × 10, centaines × 100). En <b>binaire (base 2)</b>, chaque colonne vers la gauche vaut <b>2 fois plus</b> : <b>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</b>. Pour convertir un octet en décimal, on additionne simplement les poids des colonnes allumées à <code>1</code> :</p>\n<table class=\"t\">\n  <thead>\n    <tr>\n      <th>Poids en Base 2</th>\n      <th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th>\n      <th>Valeur &amp; sens concret</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Exemple 1 : <code>00101010</code></b></td>\n      <td>0</td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td>\n      <td>32 + 8 + 2 = <b>42</b></td>\n    </tr>\n    <tr>\n      <td><b>Exemple 2 : <code>01000001</code></b></td>\n      <td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td>\n      <td>64 + 1 = <b>65</b> → lettre <code>'A'</code> en <b>ASCII</b></td>\n    </tr>\n    <tr>\n      <td><b>Exemple 3 : <code>11000000</code></b></td>\n      <td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>\n      <td>128 + 64 = <b>192</b> → 1<sup>er</sup> octet IPv4 de ta box</td>\n    </tr>\n  </tbody>\n</table>\n<p><i>Méthode dans l’autre sens (décimal → binaire) :</i> pour coder <b>192</b>, on prend le plus grand poids ≤ 192 : on allume <b>128</b> (reste 64), puis on allume <b>64</b> (reste 0), et tous les autres bits restent à <code>0</code> → <code>11000000</code>.</p>\n<p><b>Étape C — Ordres de grandeur des capacités de stockage (octets) :</b></p>\n<table class=\"t\">\n  <thead>\n    <tr><th>Unité</th><th>Équivalence exacte (système international)</th><th>Exemple du quotidien (13 ans)</th></tr>\n  </thead>\n  <tbody>\n    <tr><td><b>1 bit (b)</b></td><td>0 ou 1 (un choix oui/non)</td><td>État d’un interrupteur logique</td></tr>\n    <tr><td><b>1 octet (o)</b></td><td><b>8 bits</b> (valeurs de 0 à 255)</td><td>1 caractère simple (<code>'A'</code>)</td></tr>\n    <tr><td><b>1 kilo-octet (Ko)</b></td><td>1 000 octets (10³ o)</td><td>1 court message texte (≈ 2 Ko)</td></tr>\n    <tr><td><b>1 méga-octet (Mo)</b></td><td>1 000 Ko = 10⁶ octets</td><td>1 photo smartphone (≈ 3 Mo) ou 1 MP3</td></tr>\n    <tr><td><b>1 giga-octet (Go)</b></td><td>1 000 Mo = 10⁹ octets</td><td>1 film HD en streaming (≈ 3 Go)</td></tr>\n  </tbody>\n</table>\n<p><b>Étape D — Adresse IPv4 et le piège classique du débit (<code>Mbit/s</code> vs <code>Mo/s</code>) :</b><br>• Une <b>adresse IPv4</b> (ex. <code>192.168.1.10</code>) aligne <b>4 octets</b> (= 32 bits) séparés par des points. Chaque nombre étant codé sur 1 octet, il est obligatoirement compris entre <b>0</b> (<code>00000000</code>) et <b>255</b> (<code>11111111</code>) : une adresse comme <code>192.168.1.300</code> est impossible ! Les 3 premiers octets (<code>192.168.1</code>) désignent la rue (le réseau local) et le dernier (<code>10</code>) le numéro de maison (la machine).<br>• <b>Attention au piège d’unité :</b> la taille d’un fichier se mesure en <b>octets</b> (<b>Mo</b>), alors que les fournisseurs Internet annoncent les débits en <b>bits par seconde</b> (<b>Mbit/s</b>, 8 fois plus petits). Avec une ligne à <b>80 Mbit/s</b>, tu télécharges au maximum à <b>80 ÷ 8 = 10 Mo/s</b> !</p>\n<div class=\"formula\"><b>1 octet = 8 bits</b> (0 à 255) &nbsp;|&nbsp; <b>Débit (Mo/s) = Débit (Mbit/s) ÷ 8</b> &nbsp;|&nbsp; <b>Durée t (s) = Taille (Mo) × 8 ÷ Débit (Mbit/s)</b></div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Maintenant que tu sais comment toute donnée devient des suites d’octets adressées en IPv4, comment ton navigateur retrouve-t-il un site comme « wikipedia.org » à l’autre bout de la planète ?</p>",
           "widget": {
             "id": "labo_binaire"
           }
@@ -3481,7 +3481,7 @@
             "id": "t_res:m0",
             "chapterId": "t_res",
             "subjectId": "tech",
-            "ifAsked": "Vérifier si une adresse adresse Internet IPv4 est valide et sans conflit",
+            "ifAsked": "Vérifier si une adresse Internet IPv4 est valide et sans conflit",
             "method": "Contrôler qu’elle comporte exactement <b>4 nombres entiers séparés par 3 points</b>, que chacun vérifie <code>0 ≤ octet ≤ 255</code>, et qu’aucune autre machine du même réseau local ne la possède déjà. <br><i>Ex. : <b>Non</b>, chaque adresse IP doit être <b>unique</b> sur un même réseau. Une IPv4 valide comporte <b>4 octets compris entre 0 et 255</b> séparés par des points (ex. <code>192.168.1.12</code>).</i>",
             "trap": "Valider une adresse contenant un nombre supérieur à 255 (comme 192.168.1.278) ou donner la même IP à deux postes.",
             "notionId": "t.4.res_topo",
@@ -3502,7 +3502,7 @@
             "chapterId": "t_res",
             "subjectId": "tech",
             "ifAsked": "Expliquer ce qui se passe quand on tape l’URL d’un site Web",
-            "method": "Citer dans l’ordre: 1) le <b>navigateur client</b> interroge le <b>serveur serveur de noms de domaine (DNS)</b> pour obtenir l’<b>adresse IP</b> du nom de domaine, 2) le <b>routeur</b> achemine les paquets IP sur Internet, 3) le <b>serveur Web</b> répond via une connexion chiffrée <b>HTTPS</b>. <br><i>Ex. : C’est l’annuaire d’Internet: il <b>traduit le nom de domaine</b> lisible en l’<b>adresse IP</b> numérique du serveur.</i>",
+            "method": "Citer dans l’ordre: 1) le <b>navigateur client</b> interroge le <b>serveur de noms de domaine (DNS)</b> pour obtenir l’<b>adresse IP</b> du nom de domaine, 2) le <b>routeur</b> achemine les paquets IP sur Internet, 3) le <b>serveur Web</b> répond via une connexion chiffrée <b>HTTPS</b>. <br><i>Ex. : C’est l’annuaire d’Internet: il <b>traduit le nom de domaine</b> lisible en l’<b>adresse IP</b> numérique du serveur.</i>",
             "trap": "Croire que le DNS bloque les virus ou que le switch connecte directement à Internet sans routeur.",
             "notionId": "t.4.res_proto",
             "workedExampleId": "t_res:ok0"
@@ -3519,44 +3519,60 @@
           }
         ],
         "fig": {
-          "$fig": "BARS",
+          "$fig": "FLOW",
           "args": [
+            560,
+            260,
             [
               [
-                "128",
-                128
+                "b",
+                130,
+                58,
+                "1. BIT (0 ou 1)\nInterrupteur OFF / ON",
+                "#2563eb"
               ],
               [
-                "64",
-                64
+                "o",
+                430,
+                58,
+                "2. OCTET = 8 bits\n256 valeurs (0 à 255)",
+                "#059669"
               ],
               [
-                "32",
-                32
+                "u",
+                130,
+                200,
+                "3. USAGES CONCRETS\nASCII · Pixel RVB · IPv4",
+                "#7c3aed"
               ],
               [
-                "16",
-                16
+                "d",
+                430,
+                200,
+                "4. DÉBIT INTERNET\nMbit/s ÷ 8 = Mo/s",
+                "#d97706"
+              ]
+            ],
+            [
+              [
+                "b",
+                "o",
+                "× 8 bits"
               ],
               [
-                "8",
-                8
+                "o",
+                "u",
+                "code"
               ],
               [
-                "4",
-                4
-              ],
-              [
-                "2",
-                2
-              ],
-              [
-                "1",
-                1
+                "o",
+                "d",
+                "transfert"
               ]
             ],
             {
-              "t": "Poids des 8 bits d’un octet IPv4 (somme max = 255)"
+              "bw": 210,
+              "bh": 72
             }
           ]
         }

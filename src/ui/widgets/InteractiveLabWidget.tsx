@@ -757,8 +757,8 @@ const LaboOhm: React.FC<{
   // Dynamic characteristic scale so full U=24 V line fits cleanly inside plot
   const iAt24Ma = (24 / Math.max(10, r)) * 1000;
   const iMaxMa = Math.max(250, Math.ceil(iAt24Ma / 50) * 50);
-  const gx = (ma: number) => 210 + (Math.max(0, Math.min(iMaxMa, ma)) / iMaxMa) * 130;
-  const gy = (volts: number) => 142 - (Math.max(0, Math.min(24, volts)) / 24) * 116;
+  const gx = (ma: number) => 66 + (Math.max(0, Math.min(iMaxMa, ma)) / iMaxMa) * 350;
+  const gy = (volts: number) => 170 - (Math.max(0, Math.min(24, volts)) / 24) * 130;
 
   return (
     <div className="space-y-3">
@@ -766,154 +766,166 @@ const LaboOhm: React.FC<{
         Labo interactif — Loi d&apos;Ohm (U = R × I{descriptor.mode === 'power' ? ' & P = U × I' : ''})
       </div>
 
-      <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2">
-        <svg
-          viewBox="0 0 360 170"
-          role="img"
-          aria-label="Circuit électrique et caractéristique U en fonction de I"
-          className="w-full h-auto max-w-full block"
-        >
-          <rect x="0" y="0" width="360" height="170" rx="10" fill="var(--surface)" />
-
-          {/* Left panel: Circuit schematic */}
-          <rect x="6" y="8" width="166" height="154" rx="8" fill="var(--surface-2)" stroke="var(--border)" />
-          <text x="89" y="21" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--muted)">
-            Montage (V en dérivation)
-          </text>
-
-          {/* Main loop */}
-          <rect
-            x="28"
-            y="36"
-            width="92"
-            height="104"
-            fill="none"
-            stroke="var(--ink-soft)"
-            strokeWidth="2"
-          />
-
-          {/* Current arrow I */}
-          <path d="M 48 31 L 56 36 L 48 41" fill="none" stroke="var(--accent)" strokeWidth="2" />
-          <text x="52" y="29" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--accent)">
-            I
-          </text>
-
-          {/* Generator G */}
-          <circle cx="28" cy="88" r="14" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2" />
-          <text x="28" y="91" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--accent)">
-            G
-          </text>
-          <text x="28" y="114" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--ink-soft)">
-            {u} V
-          </text>
-
-          {/* Ammeter A */}
-          <circle cx="80" cy="36" r="11" fill="var(--surface)" stroke="var(--emerald)" strokeWidth="2" />
-          <text x="80" y="39.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--emerald)">
-            A
-          </text>
-          <text x="80" y="56" textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--emerald)">
-            {Math.round(iMa)} mA
-          </text>
-
-          {/* Resistor R */}
-          <rect
-            x="110"
-            y="68"
-            width="20"
-            height="40"
-            rx="3"
-            fill="var(--amber-soft)"
-            stroke="var(--amber)"
-            strokeWidth="2"
-          />
-          <text x="120" y="91" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--amber)">
-            R
-          </text>
-          <text x="90" y="132" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--ink-soft)">
-            R = {r} Ω
-          </text>
-
-          {/* Voltmeter V in parallel across R */}
-          <path
-            d="M 120 56 L 154 56 L 154 120 L 120 120"
-            fill="none"
-            stroke="var(--indigo)"
-            strokeWidth="1.6"
-            strokeDasharray="3 2"
-          />
-          <circle cx="154" cy="88" r="11" fill="var(--surface)" stroke="var(--indigo)" strokeWidth="2" />
-          <text x="154" y="91.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--indigo)">
-            V
-          </text>
-
-          {/* Right panel: Characteristic U = f(I) */}
-          <rect x="182" y="8" width="172" height="154" rx="8" fill="var(--surface-2)" stroke="var(--border)" />
-          <text x="268" y="21" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--muted)">
-            Caractéristique U = f(I)
-          </text>
-
-          {/* Axes */}
-          <line x1="210" y1="142" x2="344" y2="142" stroke="var(--ink-soft)" strokeWidth="1.6" />
-          <line x1="210" y1="142" x2="210" y2="24" stroke="var(--ink-soft)" strokeWidth="1.6" />
-          <text x="345" y="154" textAnchor="end" fontSize="8" fill="var(--muted)">
-            I ({iMaxMa} mA)
-          </text>
-          <text x="206" y="31" textAnchor="end" fontSize="8" fill="var(--muted)">
-            24 V
-          </text>
-          <text x="206" y="145" textAnchor="end" fontSize="8" fill="var(--muted)">
-            0
-          </text>
-
-          {/* Proportional line U = R * I */}
-          <line
-            x1={gx(0)}
-            y1={gy(0)}
-            x2={gx(iAt24Ma)}
-            y2={gy(24)}
-            stroke="var(--accent)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-
-          {/* Active operating point */}
-          <line
-            x1={gx(iMa)}
-            y1={gy(0)}
-            x2={gx(iMa)}
-            y2={gy(u)}
-            stroke="var(--rose)"
-            strokeWidth="1.2"
-            strokeDasharray="3 2"
-          />
-          <line
-            x1={gx(0)}
-            y1={gy(u)}
-            x2={gx(iMa)}
-            y2={gy(u)}
-            stroke="var(--rose)"
-            strokeWidth="1.2"
-            strokeDasharray="3 2"
-          />
-          <circle
-            cx={gx(iMa)}
-            cy={gy(u)}
-            r="4.8"
-            fill="var(--rose)"
-            stroke="var(--surface)"
-            strokeWidth="1.5"
-          />
-          <text
-            x={Math.min(338, gx(iMa) + 6)}
-            y={Math.max(36, gy(u) - 6)}
-            fontSize="8.5"
-            fontWeight="700"
-            fill="var(--rose)"
+      <div className="space-y-3">
+        {/* Panel 1 (stacked top): Circuit schematic */}
+        <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2.5">
+          <svg
+            viewBox="0 0 460 190"
+            role="img"
+            aria-label="Montage électrique : ampèremètre en série et voltmètre en dérivation"
+            className="w-full h-auto max-w-full block"
           >
-            ({Math.round(iMa)} mA ; {u} V)
-          </text>
-        </svg>
+            <rect x="0" y="0" width="460" height="190" rx="10" fill="var(--surface-2)" />
+            <text x="230" y="22" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--muted)">
+              Montage expérimental (A en série · V en dérivation aux bornes de R)
+            </text>
+
+            {/* Main series loop */}
+            <rect
+              x="76"
+              y="48"
+              width="210"
+              height="114"
+              fill="none"
+              stroke="var(--ink-soft)"
+              strokeWidth="2.4"
+            />
+
+            {/* Current arrow I */}
+            <path d="M 122 42 L 134 48 L 122 54" fill="none" stroke="var(--accent)" strokeWidth="2.4" />
+            <text x="128" y="37" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="var(--accent)">
+              I
+            </text>
+
+            {/* Generator G */}
+            <circle cx="76" cy="105" r="20" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2.4" />
+            <text x="76" y="109" textAnchor="middle" fontSize="14" fontWeight="800" fill="var(--accent)">
+              G
+            </text>
+            <text x="46" y="109" textAnchor="end" fontSize="12.5" fontWeight="700" fill="var(--ink)">
+              {u} V
+            </text>
+
+            {/* Ammeter A */}
+            <circle cx="185" cy="48" r="16" fill="var(--surface)" stroke="var(--emerald)" strokeWidth="2.4" />
+            <text x="185" y="53" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--emerald)">
+              A
+            </text>
+            <text x="185" y="80" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--emerald)">
+              {Math.round(iMa)} mA
+            </text>
+
+            {/* Resistor R */}
+            <rect
+              x="270"
+              y="76"
+              width="32"
+              height="58"
+              rx="4"
+              fill="var(--amber-soft)"
+              stroke="var(--amber)"
+              strokeWidth="2.4"
+            />
+            <text x="286" y="110" textAnchor="middle" fontSize="14" fontWeight="800" fill="var(--amber)">
+              R
+            </text>
+            <text x="181" y="152" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink)">
+              R = {r} Ω
+            </text>
+
+            {/* Voltmeter V in parallel across R */}
+            <path
+              d="M 286 64 L 380 64 L 380 146 L 286 146"
+              fill="none"
+              stroke="var(--indigo)"
+              strokeWidth="2.2"
+              strokeDasharray="4 3"
+            />
+            <circle cx="380" cy="105" r="17" fill="var(--surface)" stroke="var(--indigo)" strokeWidth="2.4" />
+            <text x="380" y="110" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--indigo)">
+              V
+            </text>
+            <text x="405" y="109" textAnchor="start" fontSize="12.5" fontWeight="700" fill="var(--indigo)">
+              {u} V
+            </text>
+          </svg>
+        </div>
+
+        {/* Panel 2 (stacked bottom): Characteristic U = f(I) */}
+        <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-2.5">
+          <svg
+            viewBox="0 0 460 210"
+            role="img"
+            aria-label="Graphique de la caractéristique U en fonction de I"
+            className="w-full h-auto max-w-full block"
+          >
+            <rect x="0" y="0" width="460" height="210" rx="10" fill="var(--surface-2)" />
+            <text x="230" y="22" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--muted)">
+              Caractéristique U = f(I) — droite passant par l&apos;origine (proportionnalité)
+            </text>
+
+            {/* Axes */}
+            <line x1="66" y1="170" x2="424" y2="170" stroke="var(--ink-soft)" strokeWidth="2" />
+            <line x1="66" y1="170" x2="66" y2="36" stroke="var(--ink-soft)" strokeWidth="2" />
+            <text x="424" y="194" textAnchor="end" fontSize="12" fontWeight="700" fill="var(--muted)">
+              I max ({iMaxMa} mA)
+            </text>
+            <text x="58" y="45" textAnchor="end" fontSize="12" fontWeight="700" fill="var(--muted)">
+              24 V
+            </text>
+            <text x="58" y="174" textAnchor="end" fontSize="12" fontWeight="700" fill="var(--muted)">
+              0
+            </text>
+
+            {/* Proportional line U = R * I */}
+            <line
+              x1={gx(0)}
+              y1={gy(0)}
+              x2={gx(iAt24Ma)}
+              y2={gy(24)}
+              stroke="var(--accent)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+
+            {/* Active operating point */}
+            <line
+              x1={gx(iMa)}
+              y1={gy(0)}
+              x2={gx(iMa)}
+              y2={gy(u)}
+              stroke="var(--rose)"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+            />
+            <line
+              x1={gx(0)}
+              y1={gy(u)}
+              x2={gx(iMa)}
+              y2={gy(u)}
+              stroke="var(--rose)"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+            />
+            <circle
+              cx={gx(iMa)}
+              cy={gy(u)}
+              r="6"
+              fill="var(--rose)"
+              stroke="var(--surface)"
+              strokeWidth="2"
+            />
+            <text
+              x={Math.min(340, gx(iMa) + 10)}
+              y={Math.max(52, gy(u) - 10)}
+              fontSize="12.5"
+              fontWeight="800"
+              fill="var(--rose)"
+            >
+              ({Math.round(iMa)} mA ; {u} V)
+            </text>
+          </svg>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -958,45 +970,222 @@ const LaboOhm: React.FC<{
 // 4. Labo Binaire (8 bits — mobile-safe min-w-0 px-0.5)
 // ---------------------------------------------------------------------------
 
+const BINARY_PRESETS: readonly { label: string; value: number }[] = [
+  { label: '0', value: 0 },
+  { label: '42 (Réponse)', value: 42 },
+  { label: "65 ('A' ASCII)", value: 65 },
+  { label: '192 (1er octet IPv4)', value: 192 },
+  { label: '255 (Max)', value: 255 },
+];
+
 const LaboBinaire: React.FC = () => {
+  const [tab, setTab] = useState<'octet' | 'debit'>('octet');
   const [bits, setBits] = useState<number[]>([0, 0, 1, 0, 1, 0, 1, 0]);
+  const [sizeMo, setSizeMo] = useState<number>(50);
+  const [speedMbps, setSpeedMbps] = useState<number>(40);
+
   const decimal = bits.reduce((acc, b, idx) => acc + b * 2 ** (7 - idx), 0);
+  const activeWeights = bits
+    .map((b, idx) => (b ? 2 ** (7 - idx) : null))
+    .filter((w): w is number => w !== null);
+  const asciiChar = decimal >= 32 && decimal <= 126 ? String.fromCharCode(decimal) : null;
+
+  const setByteValue = (val: number) => {
+    const clamped = Math.max(0, Math.min(255, Math.round(val)));
+    const next = Array.from({ length: 8 }, (_, idx) => ((clamped >> (7 - idx)) & 1 ? 1 : 0));
+    setBits(next);
+  };
+
   const toggleBit = (idx: number) =>
     setBits((prev) => prev.map((v, i) => (i === idx ? (v ? 0 : 1) : v)));
 
+  const sizeMbits = sizeMo * 8;
+  const speedMoPerSec = speedMbps / 8;
+  const durationSec = speedMbps > 0 ? sizeMbits / speedMbps : 0;
+
   return (
-    <div className="space-y-3">
-      <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
-        Labo interactif — Codage binaire sur 1 octet (8 bits)
-      </div>
-      <div className="grid grid-cols-8 gap-1">
-        {bits.map((bit, idx) => (
+    <div data-testid="labo-binaire" className="space-y-3">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="text-xs font-bold uppercase tracking-wide text-[var(--accent)]">
+          Labo interactif — Bits, Octets, IPv4 &amp; Débit
+        </div>
+        <div className="flex gap-1.5">
           <button
-            key={idx}
             type="button"
-            onClick={() => toggleBit(idx)}
-            className={`min-w-0 px-0.5 py-2 rounded-xl border text-center cursor-pointer transition-colors ${
-              bit
-                ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)] font-extrabold'
-                : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] font-semibold'
+            aria-pressed={tab === 'octet'}
+            onClick={() => setTab('octet')}
+            className={`px-2.5 py-1 rounded-full text-xs font-bold border cursor-pointer ${
+              tab === 'octet'
+                ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)]'
             }`}
           >
-            <div className="text-sm sm:text-base">{bit}</div>
-            <div className="text-[10px] opacity-75">{2 ** (7 - idx)}</div>
+            ⚡ Bit → Octet → IPv4/ASCII
           </button>
-        ))}
+          <button
+            type="button"
+            aria-pressed={tab === 'debit'}
+            onClick={() => setTab('debit')}
+            className={`px-2.5 py-1 rounded-full text-xs font-bold border cursor-pointer ${
+              tab === 'debit'
+                ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)]'
+            }`}
+          >
+            🚀 Débit : Mbit/s ↔ Mo/s
+          </button>
+        </div>
       </div>
-      <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3 text-sm flex justify-between flex-wrap gap-2">
-        <span>
-          Binaire : <strong>{bits.join('')}</strong>
-        </span>
-        <span>
-          Décimal : <strong>{decimal}</strong>
-        </span>
-        <span>
-          Hexa : <strong>0x{decimal.toString(16).toUpperCase().padStart(2, '0')}</strong>
-        </span>
-      </div>
+
+      {tab === 'octet' ? (
+        <div className="space-y-3">
+          <div className="grid grid-cols-8 gap-1">
+            {bits.map((bit, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => toggleBit(idx)}
+                aria-label={`Bit poids ${2 ** (7 - idx)} (${bit ? 'allumé 1' : 'éteint 0'})`}
+                className={`min-w-0 px-0.5 py-2 rounded-xl border text-center cursor-pointer transition-colors ${
+                  bit
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)] font-extrabold'
+                    : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] font-semibold'
+                }`}
+              >
+                <div className="text-sm sm:text-base">{bit}</div>
+                <div className="text-[10px] opacity-80">{2 ** (7 - idx)}</div>
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3 space-y-2 text-xs sm:text-sm">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <span>
+                Décomposition :{' '}
+                <strong>
+                  {activeWeights.length > 0 ? `${activeWeights.join(' + ')} = ${decimal}` : '0'}
+                </strong>
+              </span>
+              <span>
+                Binaire : <strong className="font-mono">{bits.join('')}</strong> · Hexa :{' '}
+                <strong className="font-mono">
+                  0x{decimal.toString(16).toUpperCase().padStart(2, '0')}
+                </strong>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <div className="rounded-lg bg-[var(--surface-2)] border border-[var(--border)] px-2.5 py-1.5 text-xs">
+                <span className="text-[var(--muted)]">Texte ASCII : </span>
+                <strong className="text-[var(--ink)]">
+                  {asciiChar ? `'${asciiChar}' (code ${decimal})` : `Contrôle (${decimal})`}
+                </strong>
+              </div>
+              <div className="rounded-lg bg-[var(--surface-2)] border border-[var(--border)] px-2.5 py-1.5 text-xs flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-4 h-4 rounded border border-[var(--border)] shrink-0"
+                  style={{ backgroundColor: `rgb(${decimal},${decimal},${decimal})` }}
+                />
+                <span>
+                  Niveau de gris RVB : <strong>{decimal}/255</strong>
+                </span>
+              </div>
+              <div className="rounded-lg bg-[var(--emerald-soft)] text-[var(--emerald)] px-2.5 py-1.5 text-xs font-bold">
+                IPv4 : {decimal} ∈ [0..255] (1 octet valide)
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-semibold text-[var(--muted)]">Exemples rapides :</span>
+            {BINARY_PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => setByteValue(p.value)}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
+                  decimal === p.value
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                    : 'bg-[var(--surface)] text-[var(--ink-soft)] border-[var(--border)] hover:border-[var(--accent)]'
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3.5 text-xs sm:text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="space-y-1">
+              <span>
+                Taille du fichier : <strong>{sizeMo} Mo</strong> ({sizeMbits} Mbits)
+              </span>
+              <input
+                type="range"
+                min={5}
+                max={500}
+                step={5}
+                value={sizeMo}
+                onChange={(e) => setSizeMo(Number(e.target.value))}
+                className="w-full"
+              />
+            </label>
+            <label className="space-y-1">
+              <span>
+                Débit connexion : <strong>{speedMbps} Mbit/s</strong> (={' '}
+                {speedMoPerSec.toFixed(1).replace('.', ',')} Mo/s)
+              </span>
+              <input
+                type="range"
+                min={8}
+                max={400}
+                step={8}
+                value={speedMbps}
+                onChange={(e) => setSpeedMbps(Number(e.target.value))}
+                className="w-full"
+              />
+            </label>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { label: 'ADSL (16 Mbit/s)', mbps: 16 },
+              { label: '4G (40 Mbit/s)', mbps: 40 },
+              { label: 'Fibre (400 Mbit/s)', mbps: 400 },
+            ].map((conn) => (
+              <button
+                key={conn.label}
+                type="button"
+                onClick={() => setSpeedMbps(conn.mbps)}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
+                  speedMbps === conn.mbps
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]'
+                    : 'bg-[var(--surface-2)] text-[var(--ink-soft)] border-[var(--border)]'
+                }`}
+              >
+                {conn.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-lg bg-[var(--surface-2)] border border-[var(--border)] p-3 space-y-1">
+            <div>
+              <strong>Étape 1 (octets → bits) :</strong> {sizeMo} Mo × 8 ={' '}
+              <strong>{sizeMbits} Mbits</strong>
+            </div>
+            <div>
+              <strong>Étape 2 (débit réel en Mo/s) :</strong> {speedMbps} Mbit/s ÷ 8 ={' '}
+              <strong>{speedMoPerSec.toFixed(1).replace('.', ',')} Mo/s</strong>
+            </div>
+            <div className="text-[var(--emerald)] font-extrabold pt-0.5">
+              ⏱ Durée de téléchargement : {sizeMbits} ÷ {speedMbps} ={' '}
+              {durationSec.toFixed(1).replace('.', ',')} secondes
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

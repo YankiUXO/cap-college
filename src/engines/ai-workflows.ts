@@ -71,7 +71,7 @@ export async function runSocraticTutorTurn(opts: {
     currentParts.push({ text: cleanText });
   } else if (opts.userAudio) {
     currentParts.push({
-      text: "Écoute ma question vocale et réponds-moi selon la méthode socratique du cours.",
+      text: 'Écoute ma question vocale et réponds-moi clairement comme compagnon pédagogique du cours.',
     });
   }
 
@@ -84,7 +84,7 @@ export async function runSocraticTutorTurn(opts: {
     {
       systemPrompt: harness.systemPrompt,
       messages,
-      maxOutputTokens: 700,
+      maxOutputTokens: 1400,
     },
     opts.config,
     opts.fetchImpl,
@@ -770,8 +770,8 @@ const GENERATED_QUESTIONS_SCHEMA: Record<string, unknown> = {
           tier: { type: 'integer', minimum: 1, maximum: 4 },
           calculator: {
             type: 'string',
-            enum: ['allowed', 'forbidden'],
-            description: 'Optional calculator authorization (forbidden for mental math, allowed for non-exact roots, trigonometry, pi, or complex decimals).',
+            enum: ['allowed', 'forbidden', 'hidden'],
+            description: 'Calculator authorization: hidden when no calculation is needed, forbidden for mental math, allowed for non-exact roots, trigonometry, pi, or complex decimals.',
           },
         },
         required: ['type', 'prompt', 'explanation'],
@@ -840,12 +840,14 @@ export function validateAndSanitizeAiQuestions(
           .map((h) => sanitizeHtml(h.trim()))
           .slice(0, 2)
       : undefined;
-    const calculator: 'allowed' | 'forbidden' | undefined =
+    const calculator: 'allowed' | 'forbidden' | 'hidden' | undefined =
       q['calculator'] === 'allowed'
         ? 'allowed'
         : q['calculator'] === 'forbidden'
           ? 'forbidden'
-          : undefined;
+          : q['calculator'] === 'hidden'
+            ? 'hidden'
+            : undefined;
 
     const base = {
       id: `${opts.idPrefix}_${i + 1}`,

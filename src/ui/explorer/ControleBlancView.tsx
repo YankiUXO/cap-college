@@ -25,6 +25,10 @@ import {
   gradeEssayWithAi,
   type AiEssayGradeResult,
 } from '../../engines/ai-workflows';
+import {
+  resolveCalculatorPolicy,
+  resolveDstQuestionSectionRules,
+} from '../../engines/calculator-policy';
 import { GENERATED_DST_FORMATS, generateOnTheFlyDst } from '../../engines/dst-generator';
 import {
   computeDstRemediation,
@@ -1000,6 +1004,36 @@ export const ControleBlancView: React.FC = () => {
     draftRestored,
   ]);
 
+  const { sectionRules, calcSummary } = useMemo(() => {
+    if (!activeSession) {
+      return {
+        sectionRules: [] as Array<'allowed' | 'forbidden' | null>,
+        calcSummary: { allowed: 0, forbidden: 0 },
+      };
+    }
+    const rules = resolveDstQuestionSectionRules({
+      title: activeSession.dst.title,
+      desc: activeSession.dst.desc,
+      questions: activeSession.questions,
+    });
+    let allowed = 0;
+    let forbidden = 0;
+    activeSession.questions.forEach((q, i) => {
+      const mode = resolveCalculatorPolicy({
+        ...q,
+        subjectId: (q.subjectId || activeSession.dst.subjectId || 'maths') as SubjectId,
+        chapterId: q.chapterId || activeSession.dst.chapterId || '',
+        context: q.context,
+        section: q.section,
+        opts: q.opts,
+        activeSectionRule: rules[i] ?? null,
+      }).mode;
+      if (mode === 'allowed') allowed += 1;
+      else if (mode === 'forbidden') forbidden += 1;
+    });
+    return { sectionRules: rules, calcSummary: { allowed, forbidden } };
+  }, [activeSession]);
+
   const { groups: questionGroups, stickySourceIndices } = useMemo(() => {
     if (!activeSession) {
       return { groups: [] as QuestionRenderGroup[], stickySourceIndices: new Set<number>() };
@@ -1338,6 +1372,10 @@ export const ControleBlancView: React.FC = () => {
             ...q,
             subjectId: (q.subjectId || activeSession?.dst.subjectId || 'maths') as SubjectId,
             chapterId: q.chapterId || activeSession?.dst.chapterId || '',
+            context: q.context,
+            section: q.section,
+            opts: q.opts,
+            activeSectionRule: sectionRules[idx] ?? null,
           }}
           questionKey={`${activeSession?.attemptId ?? 0}-${idx}-${q.id ?? ''}`}
           disabled={Boolean(result)}
@@ -1741,6 +1779,33 @@ export const ControleBlancView: React.FC = () => {
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
                   {getDstFormat(activeDst) === 'court' ? 'Format Court' : 'Format Bilan'}
                 </span>
+                {calcSummary.allowed > 0 && calcSummary.forbidden > 0 && (
+                  <span
+                    data-testid="dst-calc-summary-badge"
+                    className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--ink-soft)] border border-[var(--border)]"
+                  >
+                    🧮 Calculatrice mixte ({calcSummary.allowed} autorisée
+                    {calcSummary.allowed > 1 ? 's' : ''} · {calcSummary.forbidden} sans)
+                  </span>
+                )}
+                {calcSummary.allowed > 0 && calcSummary.forbidden === 0 && (
+                  <span
+                    data-testid="dst-calc-summary-badge"
+                    className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                  >
+                    🧮 Calculatrice collège autorisée ({calcSummary.allowed} calcul
+                    {calcSummary.allowed > 1 ? 's' : ''})
+                  </span>
+                )}
+                {calcSummary.forbidden > 0 && calcSummary.allowed === 0 && (
+                  <span
+                    data-testid="dst-calc-summary-badge"
+                    className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--amber-soft)] text-[var(--amber)]"
+                  >
+                    🧠 Sans calculatrice ({calcSummary.forbidden} calcul
+                    {calcSummary.forbidden > 1 ? 's' : ''})
+                  </span>
+                )}
                 {activeDst.isGenerated && (
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--indigo-soft)] text-[var(--indigo)]">
                     ✨ Généré à la volée

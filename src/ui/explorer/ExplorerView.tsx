@@ -130,6 +130,7 @@ export const ExplorerView: React.FC = () => {
 
   // Optional AI chapter assistant states (hidden when AI is OFF)
   const [aiTutorOpen, setAiTutorOpen] = useState(false);
+  const [tutorStepHeading, setTutorStepHeading] = useState<string | null>(null);
   const [aiExLoading, setAiExLoading] = useState(false);
   const [aiExError, setAiExError] = useState<string | null>(null);
   const aiTutorEnabled = isAiFeatureEnabled(db.settings.ai, 'tutor');
@@ -146,6 +147,7 @@ export const ExplorerView: React.FC = () => {
     setFlippedFlashcards(new Set());
     setCheckpointChoices({});
     setOpenStepExamples(new Set());
+    setTutorStepHeading(null);
     if (selectedChapterId) {
       scrollPageToTop();
     }
@@ -751,10 +753,13 @@ export const ExplorerView: React.FC = () => {
                 <button
                   type="button"
                   data-testid="explorer-ai-tutor-btn"
-                  onClick={() => setAiTutorOpen(true)}
+                  onClick={() => {
+                    setTutorStepHeading(null);
+                    setAiTutorOpen(true);
+                  }}
                   className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/30 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
                 >
-                  🤖 Tuteur IA du chapitre
+                  🤖 Compagnon IA du chapitre
                 </button>
               )}
 
@@ -818,6 +823,7 @@ export const ExplorerView: React.FC = () => {
               onClose={() => setAiTutorOpen(false)}
               subjectId={selectedChapter.subjectId}
               chapterId={selectedChapter.id}
+              stepHeading={tutorStepHeading ?? undefined}
             />
           )}
 
@@ -1067,6 +1073,22 @@ export const ExplorerView: React.FC = () => {
                                       />
                                     )}
                                   </>
+                                )}
+
+                                {aiTutorEnabled && (
+                                  <div className="flex justify-end">
+                                    <button
+                                      type="button"
+                                      data-testid={`explorer-step-tutor-btn-${idx}`}
+                                      onClick={() => {
+                                        setTutorStepHeading(b.heading);
+                                        setAiTutorOpen(true);
+                                      }}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--indigo-soft)] text-[var(--indigo)] border border-[var(--indigo)]/25 hover:bg-[var(--indigo)] hover:text-white transition-colors cursor-pointer"
+                                    >
+                                      💬 Une question sur cette étape ? Demander au compagnon IA
+                                    </button>
+                                  </div>
                                 )}
 
                                 {/* Inline glossary key terms directly in context */}

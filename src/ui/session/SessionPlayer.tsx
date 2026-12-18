@@ -1212,7 +1212,11 @@ export const SessionPlayer: React.FC = () => {
 
             {/* Wave 2: Automatic collège calculator policy & integrated calculator */}
             <CalculatorBadgeBar
-              question={card.question}
+              question={{
+                ...card.question,
+                context: card.question.context,
+                opts: preparedQuestion.opts ?? card.question.opts,
+              }}
               questionKey={cardKey}
               disabled={Boolean(feedback)}
               onInsertResult={
@@ -1412,6 +1416,10 @@ export const SessionPlayer: React.FC = () => {
             typeof answer === 'string' || typeof answer === 'number'
               ? String(answer)
               : undefined
+          }
+          isExerciseUnsolved={Boolean((card.question || card.fadingCard) && !feedback)}
+          feedbackSummary={
+            feedback ? (feedback.correct ? 'Réponse juste' : 'Réponse à corriger') : undefined
           }
         />
       )}

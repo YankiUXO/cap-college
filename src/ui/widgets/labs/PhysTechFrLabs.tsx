@@ -529,20 +529,20 @@ export const LaboScratch: React.FC<{
   const points: [number, number][] = [];
   if (preset === 'carre') {
     const seq: [number, number][] = [
-      [110, 110],
-      [210, 110],
-      [210, 30],
-      [110, 30],
-      [110, 110],
+      [155, 136],
+      [285, 136],
+      [285, 28],
+      [155, 28],
+      [155, 136],
     ];
     for (let i = 0; i <= Math.min(step, 4); i += 1) points.push(seq[i]!);
   } else if (preset === 'escalier') {
     const seq: [number, number][] = [
-      [60, 118],
-      [110, 118],
-      [110, 92],
-      [160, 92],
-      [160, 66],
+      [85, 138],
+      [165, 138],
+      [165, 102],
+      [245, 102],
+      [245, 66],
     ];
     for (let i = 0; i <= Math.min(step, 4); i += 1) points.push(seq[i]!);
   }
@@ -583,7 +583,7 @@ export const LaboScratch: React.FC<{
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="space-y-3">
         {/* Script blocks */}
         <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3 font-mono text-xs space-y-1.5">
           <div className="px-2.5 py-1 rounded bg-[var(--amber-soft)] text-[var(--amber)] font-bold">
@@ -620,15 +620,15 @@ export const LaboScratch: React.FC<{
           )}
         </div>
 
-        {/* SVG Stage */}
-        <svg viewBox="0 0 320 140" className="w-full rounded-xl bg-[var(--svg-bg)] border border-[var(--border)]">
+        {/* SVG Stage (full width stacked) */}
+        <svg viewBox="0 0 440 165" className="w-full h-auto rounded-xl bg-[var(--svg-bg)] border border-[var(--border)] block">
           {preset === 'compteur' ? (
             <g>
-              <text x="160" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--svg-muted)">
+              <text x="220" y="54" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--svg-muted)">
                 Valeur de la variable [score]
               </text>
-              <rect x="95" y="68" width="130" height="44" rx="12" fill="var(--emerald-soft)" stroke="var(--emerald)" strokeWidth="2" />
-              <text x="160" y="96" textAnchor="middle" fontSize="22" fontWeight="900" fill="var(--emerald)">
+              <rect x="135" y="70" width="170" height="52" rx="12" fill="var(--emerald-soft)" stroke="var(--emerald)" strokeWidth="2.2" />
+              <text x="220" y="103" textAnchor="middle" fontSize="24" fontWeight="900" fill="var(--emerald)">
                 {varScore}
               </text>
             </g>
@@ -639,7 +639,7 @@ export const LaboScratch: React.FC<{
                   points={points.map(([x, y]) => `${x},${y}`).join(' ')}
                   fill="none"
                   stroke="var(--svg-accent)"
-                  strokeWidth="3"
+                  strokeWidth="3.5"
                   strokeLinejoin="round"
                 />
               )}
@@ -647,7 +647,7 @@ export const LaboScratch: React.FC<{
                 <circle
                   cx={points[points.length - 1]![0]}
                   cy={points[points.length - 1]![1]}
-                  r="6"
+                  r="7"
                   fill="var(--emerald)"
                 />
               )}

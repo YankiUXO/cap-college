@@ -425,7 +425,7 @@ function dot(x: number, y: number): string {
 function wrap(w: number, h: number, inner: string): string {
   const W = finitePos(w, 240);
   const H = finitePos(h, 120);
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 }
 
 function comp(spec: unknown, x: number, y: number, ang: number, side: string): string {
@@ -744,7 +744,7 @@ function svgw(w: number, h: number, inner: string, idPrefix?: string): string {
   const H = finitePos(h, 240);
   const mid = `${normalizeIdPrefix(idPrefix)}-ah`;
   const body = String(inner ?? '').replace(/url\(#ah\)/g, `url(#${mid})`);
-  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${ARROW}"/></marker></defs>${body}</svg></div>`;
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" width="100%" style="height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${ARROW}"/></marker></defs>${body}</svg></div>`;
 }
 
 export interface TimelineOptions {
@@ -877,11 +877,54 @@ export interface ChainOptions {
 export function CHAIN(steps: readonly string[], o: ChainOptions = {}): string {
   if (!Array.isArray(steps) || steps.length === 0) return '';
   const opts = asObj(o);
-  const bw = clampPos(opts['bw'], 150, 1, 1e4);
-  const g = 46;
-  const W = steps.length * (bw + g) - g + 20;
-  const H = clampPos(opts['h'], 90, 1, 1e4);
   const colors = Array.isArray(opts['c']) ? opts['c'] : [];
+  const prefix = typeof opts['idPrefix'] === 'string' ? opts['idPrefix'] : undefined;
+
+  if (steps.length >= 4) {
+    const perRow = Math.ceil(steps.length / 2);
+    const bw = 190;
+    const g = 34;
+    const rowH = 62;
+    const rowGap = 38;
+    const padX = 12;
+    const padY = 12;
+    const W = perRow * (bw + g) - g + padX * 2;
+    const H = padY * 2 + rowH * 2 + rowGap;
+    let s = '';
+
+    steps.forEach((t, i) => {
+      const row = i < perRow ? 0 : 1;
+      const col = row === 0 ? i : i - perRow;
+      const x = padX + col * (bw + g);
+      const y = padY + row * (rowH + rowGap);
+      const c = safeColor(colors[i], palAt(i));
+      s +=
+        `<rect x="${x}" y="${y}" width="${bw}" height="${rowH}" rx="10" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-width="2"/>` +
+        TX(x + bw / 2, y + rowH / 2, t, { fs: 12.5, n: Math.round(bw / 8.2) });
+
+      if (i < steps.length - 1) {
+        if (i !== perRow - 1) {
+          const midY = y + rowH / 2;
+          s += `<line x1="${x + bw + 4}" y1="${midY}" x2="${x + bw + g - 4}" y2="${midY}" stroke="${ARROW}" stroke-width="2.4" marker-end="url(#ah)"/>`;
+        } else {
+          // Serpentine elbow connector from end of row 1 down to start of row 2
+          const endRow1X = x + bw / 2;
+          const endRow1Y = y + rowH + 3;
+          const bendY = padY + rowH + rowGap / 2;
+          const startRow2X = padX + bw / 2;
+          const startRow2Y = padY + rowH + rowGap - 4;
+          s += `<path d="M${endRow1X},${endRow1Y} L${endRow1X},${bendY} L${startRow2X},${bendY} L${startRow2X},${startRow2Y}" fill="none" stroke="${ARROW}" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah)"/>`;
+        }
+      }
+    });
+
+    return svgw(W, H, s, prefix);
+  }
+
+  const bw = clampPos(opts['bw'], 165, 1, 1e4);
+  const g = 42;
+  const W = steps.length * (bw + g) - g + 20;
+  const H = clampPos(opts['h'], 92, 1, 1e4);
   let s = '';
 
   steps.forEach((t, i) => {
@@ -889,13 +932,13 @@ export function CHAIN(steps: readonly string[], o: ChainOptions = {}): string {
     const c = safeColor(colors[i], palAt(i));
     s +=
       `<rect x="${x}" y="10" width="${bw}" height="${Math.max(1, H - 20)}" rx="10" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-width="2"/>` +
-      TX(x + bw / 2, H / 2, t, { fs: 12.5, n: Math.round(bw / 7.5) });
+      TX(x + bw / 2, H / 2, t, { fs: 12.5, n: Math.round(bw / 7.8) });
     if (i < steps.length - 1) {
       s += `<line x1="${x + bw + 4}" y1="${H / 2}" x2="${x + bw + g - 4}" y2="${H / 2}" stroke="${ARROW}" stroke-width="2.5" marker-end="url(#ah)"/>`;
     }
   });
 
-  return svgw(W, H, s, typeof opts['idPrefix'] === 'string' ? opts['idPrefix'] : undefined);
+  return svgw(W, H, s, prefix);
 }
 
 export interface CycleOptions {
@@ -1144,7 +1187,7 @@ function wrapV9(
   }
   return (
     `<div class="fig v9-svg-fig">` +
-    `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block;margin:0 auto" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">` +
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" style="width:100%;height:auto;display:block;margin:0 auto" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">` +
     scoped +
     `</svg>` +
     (capStr ? `<div class="cap v9-cap">${esc(capStr)}</div>` : '') +
@@ -1779,15 +1822,17 @@ export function SOLIDE(cfg: SolideConfig = {}, idPrefix?: string): string {
             : 'patron_pave';
   }
   const quiz = Boolean(c['quiz']);
-  const w = 440,
-    h = 220;
+  let w = 400;
+  let h = quiz ? 200 : 288;
   const pref = prefixOf(c, idPrefix);
   let g = '';
 
   if (kind === 'patron_cube') {
-    const s = 42,
-      ox = 80,
-      oy = 84;
+    w = 400;
+    h = 260;
+    const s = 44,
+      ox = 112,
+      oy = 74;
     const cells: [number, number][] = [
       [0, 0],
       [1, 0],
@@ -1804,153 +1849,159 @@ export function SOLIDE(cfg: SolideConfig = {}, idPrefix?: string): string {
     g += `<line x1="${ox + s}" y1="${oy}" x2="${ox + s}" y2="${oy + s}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`;
     g += `<line x1="${ox + 2 * s}" y1="${oy}" x2="${ox + 2 * s}" y2="${oy + s}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`;
     g += `<line x1="${ox + 3 * s}" y1="${oy}" x2="${ox + 3 * s}" y2="${oy + s}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`;
-    g += `<text x="348" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron du cube</text>`;
-    g += `<text x="348" y="112" text-anchor="middle" font-size="11" fill="${V9_INK}" font-family="${V9_FONT}">6 faces carrées égales</text>`;
-    g += `<text x="348" y="132" text-anchor="middle" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">Pointillés = arêtes de pliage</text>`;
+    g += `<rect x="28" y="190" width="344" height="54" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="200" y="212" text-anchor="middle" font-size="13" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron du cube : 6 faces carrées égales</text>`;
+    g += `<text x="200" y="232" text-anchor="middle" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">Pointillés rouges = arêtes de pliage</text>`;
     return wrapV9(w, h, g, c['cap'] || 'Patron 2D d’un cube (6 faces carrées)', 'Patron 2D du cube', pref);
   } else if (kind === 'patron_pave') {
+    w = 440;
+    h = 225;
     const L = 74,
       l = 42,
       hh = 34,
       ox = 48,
-      oy = 90;
+      oy = 88;
     g += `<rect x="${ox}" y="${oy}" width="${l}" height="${hh}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
     g += `<rect x="${ox + l}" y="${oy}" width="${L}" height="${hh}" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2"/>`;
     g += `<rect x="${ox + l + L}" y="${oy}" width="${l}" height="${hh}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
     g += `<rect x="${ox + 2 * l + L}" y="${oy}" width="${L}" height="${hh}" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2"/>`;
     g += `<rect x="${ox + l}" y="${oy - l}" width="${L}" height="${l}" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="2"/>`;
     g += `<rect x="${ox + l}" y="${oy + hh}" width="${L}" height="${l}" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="2"/>`;
-    g += `<text x="${ox + l + L / 2}" y="${oy - l / 2 + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">L × l</text>`;
-    g += `<text x="${ox + l + L / 2}" y="${oy + hh / 2 + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">L × h</text>`;
-    g += `<text x="${ox + l / 2}" y="${oy + hh / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">l×h</text>`;
-    g += `<text x="220" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Patron 2D du pavé droit : 6 faces rectangulaires (3 paires égales)</text>`;
+    g += `<text x="${ox + l + L / 2}" y="${oy - l / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">L × l</text>`;
+    g += `<text x="${ox + l + L / 2}" y="${oy + hh / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">L × h</text>`;
+    g += `<text x="${ox + l / 2}" y="${oy + hh / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">l×h</text>`;
+    g += `<text x="220" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Patron 2D du pavé droit : 6 faces rectangulaires (3 paires)</text>`;
     return wrapV9(w, h, g, c['cap'] || 'Patron 2D d’un pavé droit', 'Patron 2D du pavé droit', pref);
   } else if (kind === 'patron_cylindre') {
-    g += `<rect x="75" y="78" width="210" height="72" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<circle cx="180" cy="48" r="30" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2"/>`;
-    g += `<circle cx="180" cy="180" r="30" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="180" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Face latérale : L = 2 × π × r</text>`;
-    g += `<text x="58" y="118" text-anchor="end" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">h</text>`;
-    g += `<text x="360" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron du cylindre</text>`;
-    g += `<text x="360" y="126" text-anchor="middle" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">2 disques + 1 rectangle</text>`;
+    w = 400;
+    h = 285;
+    g += `<rect x="95" y="78" width="210" height="72" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<circle cx="200" cy="48" r="30" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2"/>`;
+    g += `<circle cx="200" cy="180" r="30" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2"/>`;
+    g += `<text x="200" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Face latérale : L = 2 × π × r</text>`;
+    g += `<text x="80" y="118" text-anchor="end" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">h</text>`;
+    g += `<rect x="30" y="220" width="340" height="50" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="200" y="250" text-anchor="middle" font-size="12.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron du cylindre : 2 disques + 1 rectangle</text>`;
     return wrapV9(w, h, g, c['cap'] || 'Patron 2D d’un cylindre de révolution', 'Patron 2D du cylindre', pref);
   } else if (kind === 'patron_pyramide') {
-    const cx = 175,
-      cy = 110,
-      s = 54;
+    w = 400;
+    h = 290;
+    const cx = 200,
+      cy = 112,
+      s = 56;
     g += `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<polygon points="${cx - s / 2},${cy - s / 2} ${cx + s / 2},${cy - s / 2} ${cx},${cy - s / 2 - 58}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
-    g += `<polygon points="${cx - s / 2},${cy + s / 2} ${cx + s / 2},${cy + s / 2} ${cx},${cy + s / 2 + 58}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
-    g += `<polygon points="${cx - s / 2},${cy - s / 2} ${cx - s / 2},${cy + s / 2} ${cx - s / 2 - 58},${cy}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
-    g += `<polygon points="${cx + s / 2},${cy - s / 2} ${cx + s / 2},${cy + s / 2} ${cx + s / 2 + 58},${cy}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Base</text>`;
-    g += `<text x="355" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron de pyramide</text>`;
-    g += `<text x="355" y="118" text-anchor="middle" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">1 base carrée</text>`;
-    g += `<text x="355" y="136" text-anchor="middle" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">+ 4 triangles isocèles</text>`;
+    g += `<polygon points="${cx - s / 2},${cy - s / 2} ${cx + s / 2},${cy - s / 2} ${cx},${cy - s / 2 - 60}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
+    g += `<polygon points="${cx - s / 2},${cy + s / 2} ${cx + s / 2},${cy + s / 2} ${cx},${cy + s / 2 + 60}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
+    g += `<polygon points="${cx - s / 2},${cy - s / 2} ${cx - s / 2},${cy + s / 2} ${cx - s / 2 - 60},${cy}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
+    g += `<polygon points="${cx + s / 2},${cy - s / 2} ${cx + s / 2},${cy + s / 2} ${cx + s / 2 + 60},${cy}" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>`;
+    g += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Base</text>`;
+    g += `<rect x="30" y="222" width="340" height="52" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="200" y="253" text-anchor="middle" font-size="12.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Patron : 1 base carrée + 4 triangles isocèles</text>`;
     return wrapV9(w, h, g, c['cap'] || 'Patron 2D d’une pyramide régulière à base carrée', 'Patron 2D de la pyramide', pref);
   }
 
   if (kind === 'prisme') {
     const f1: [number, number][] = [
-      [75, 168],
-      [195, 168],
-      [135, 88],
+      [113, 170],
+      [233, 170],
+      [173, 90],
     ];
     const f2: [number, number][] = [
-      [130, 126],
-      [250, 126],
-      [190, 46],
+      [168, 128],
+      [288, 128],
+      [228, 48],
     ];
     g += `<polygon points="${f2.map((q) => q.join(',')).join(' ')}" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
     g += `<line x1="${f1[0]![0]}" y1="${f1[0]![1]}" x2="${f2[0]![0]}" y2="${f2[0]![1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
     g += `<line x1="${f1[1]![0]}" y1="${f1[1]![1]}" x2="${f2[1]![0]}" y2="${f2[1]![1]}" stroke="#2563eb" stroke-width="2.2"/>`;
     g += `<line x1="${f1[2]![0]}" y1="${f1[2]![1]}" x2="${f2[2]![0]}" y2="${f2[2]![1]}" stroke="#2563eb" stroke-width="2.2"/>`;
     g += `<polygon points="${f1.map((q) => q.join(',')).join(' ')}" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2.4"/>`;
-    g += `<text x="135" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['base'] || 'Base (A_base)')}</text>`;
-    g += `<text x="232" y="154" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
+    g += `<text x="173" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['base'] || 'Base (A_base)')}</text>`;
+    g += `<text x="272" y="156" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
     if (!quiz) {
-      g += `<rect x="275" y="58" width="152" height="82" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="351" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Prisme droit</text>`;
-      g += `<text x="351" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = A_base × h</text>`;
+      g += `<rect x="44" y="196" width="312" height="76" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Prisme droit</text>`;
+      g += `<text x="200" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = A_base × h</text>`;
     }
   } else if (kind === 'pave') {
-    g += `<rect x="85" y="75" width="130" height="85" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<polyline points="85,75 130,42 260,42 215,75" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<polyline points="260,42 260,127 215,160" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<line x1="130" y1="42" x2="130" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<line x1="130" y1="127" x2="260" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<line x1="85" y1="160" x2="130" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<text x="150" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['L'] || 'L')}</text>`;
-    g += `<text x="246" y="156" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['l'] || 'l')}</text>`;
-    g += `<text x="72" y="122" text-anchor="end" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
+    g += `<rect x="113" y="75" width="130" height="85" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<polyline points="113,75 158,42 288,42 243,75" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<polyline points="288,42 288,127 243,160" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<line x1="158" y1="42" x2="158" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+    g += `<line x1="158" y1="127" x2="288" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+    g += `<line x1="113" y1="160" x2="158" y2="127" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+    g += `<text x="178" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['L'] || 'L')}</text>`;
+    g += `<text x="276" y="156" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['l'] || 'l')}</text>`;
+    g += `<text x="98" y="122" text-anchor="end" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
     if (!quiz) {
-      g += `<rect x="285" y="60" width="140" height="75" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="355" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Volume du pavé</text>`;
-      g += `<text x="355" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = L × l × h</text>`;
+      g += `<rect x="44" y="196" width="312" height="76" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Volume du pavé droit</text>`;
+      g += `<text x="200" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = L × l × h</text>`;
     }
   } else if (kind === 'cylindre') {
-    g += `<ellipse cx="155" cy="58" rx="60" ry="18" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<line x1="95" y1="58" x2="95" y2="158" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<line x1="215" y1="58" x2="215" y2="158" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<path d="M95,158 A60,18 0 0,0 215,158" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<path d="M95,158 A60,18 0 0,1 215,158" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<line x1="155" y1="58" x2="215" y2="58" stroke="#dc2626" stroke-width="2"/>`;
-    g += `<line x1="155" y1="58" x2="155" y2="158" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>`;
-    g += `<text x="185" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'r')}</text>`;
-    g += `<text x="165" y="112" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
+    g += `<ellipse cx="200" cy="58" rx="64" ry="18" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<line x1="136" y1="58" x2="136" y2="158" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<line x1="264" y1="58" x2="264" y2="158" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<path d="M136,158 A64,18 0 0,0 264,158" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<path d="M136,158 A64,18 0 0,1 264,158" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+    g += `<line x1="200" y1="58" x2="264" y2="58" stroke="#dc2626" stroke-width="2"/>`;
+    g += `<line x1="200" y1="58" x2="200" y2="158" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+    g += `<text x="232" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'r')}</text>`;
+    g += `<text x="210" y="114" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
     if (!quiz) {
-      g += `<rect x="255" y="60" width="165" height="80" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="337" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Cylindre de révolution</text>`;
-      g += `<text x="337" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = π × r² × h</text>`;
+      g += `<rect x="44" y="192" width="312" height="78" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Cylindre de révolution</text>`;
+      g += `<text x="200" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = π × r² × h</text>`;
     }
   } else if (kind === 'pyramide') {
-    const sx = 165,
+    const sx = 200,
       sy = 34;
     const b: [number, number][] = [
-      [85, 165],
-      [205, 165],
-      [245, 130],
-      [125, 130],
+      [120, 165],
+      [240, 165],
+      [280, 130],
+      [160, 130],
     ];
     g += `<polygon points="${b.map((q) => q.join(',')).join(' ')}" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>`;
     g += `<line x1="${sx}" y1="${sy}" x2="${b[0]![0]}" y2="${b[0]![1]}" stroke="#2563eb" stroke-width="2.2"/>`;
     g += `<line x1="${sx}" y1="${sy}" x2="${b[1]![0]}" y2="${b[1]![1]}" stroke="#2563eb" stroke-width="2.2"/>`;
     g += `<line x1="${sx}" y1="${sy}" x2="${b[2]![0]}" y2="${b[2]![1]}" stroke="#2563eb" stroke-width="2.2"/>`;
     g += `<line x1="${sx}" y1="${sy}" x2="${b[3]![0]}" y2="${b[3]![1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<line x1="${sx}" y1="${sy}" x2="165" y2="147" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
-    g += `<rect x="165" y="138" width="9" height="9" fill="none" stroke="#dc2626" stroke-width="1.6"/>`;
+    g += `<line x1="${sx}" y1="${sy}" x2="200" y2="147" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
+    g += `<rect x="200" y="138" width="9" height="9" fill="none" stroke="#dc2626" stroke-width="1.6"/>`;
     g += `<text x="${sx}" y="${sy - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">S (sommet)</text>`;
-    g += `<text x="174" y="105" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
+    g += `<text x="210" y="105" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
     if (!quiz) {
-      g += `<rect x="268" y="58" width="156" height="82" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="346" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Pyramide</text>`;
-      g += `<text x="346" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = (A_base × h) / 3</text>`;
+      g += `<rect x="44" y="192" width="312" height="78" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Pyramide</text>`;
+      g += `<text x="200" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = (A_base × h) / 3</text>`;
     }
   } else if (kind === 'cone') {
-    g += `<path d="M95,158 L155,36 L215,158" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<path d="M95,158 A60,18 0 0,0 215,158" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<path d="M95,158 A60,18 0 0,1 215,158" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
-    g += `<line x1="155" y1="36" x2="155" y2="158" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
-    g += `<line x1="155" y1="158" x2="215" y2="158" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="164" y="105" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
-    g += `<text x="185" y="152" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'r')}</text>`;
+    g += `<path d="M136,158 L200,36 L264,158" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<path d="M136,158 A64,18 0 0,0 264,158" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<path d="M136,158 A64,18 0 0,1 264,158" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,4"/>`;
+    g += `<line x1="200" y1="36" x2="200" y2="158" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
+    g += `<line x1="200" y1="158" x2="264" y2="158" stroke="#059669" stroke-width="2"/>`;
+    g += `<text x="210" y="105" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['h'] || 'h')}</text>`;
+    g += `<text x="232" y="152" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'r')}</text>`;
     if (!quiz) {
-      g += `<rect x="255" y="58" width="165" height="82" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="337" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Cône de révolution</text>`;
-      g += `<text x="337" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = (π × r² × h) / 3</text>`;
+      g += `<rect x="44" y="192" width="312" height="78" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Cône de révolution</text>`;
+      g += `<text x="200" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">V = (π × r² × h) / 3</text>`;
     }
   } else {
-    g += `<circle cx="145" cy="110" r="68" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="2.4"/>`;
-    g += `<path d="M77,110 A68,20 0 0,0 213,110" fill="none" stroke="#2563eb" stroke-width="1.8"/>`;
-    g += `<path d="M77,110 A68,20 0 0,1 213,110" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,4"/>`;
-    g += `<circle cx="145" cy="110" r="3.5" fill="#dc2626"/>`;
-    g += `<line x1="145" y1="110" x2="205" y2="78" stroke="#dc2626" stroke-width="2.2"/>`;
-    g += `<text x="178" y="88" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'R')}</text>`;
+    h = quiz ? 200 : 300;
+    g += `<circle cx="200" cy="98" r="68" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="2.4"/>`;
+    g += `<path d="M132,98 A68,20 0 0,0 268,98" fill="none" stroke="#2563eb" stroke-width="1.8"/>`;
+    g += `<path d="M132,98 A68,20 0 0,1 268,98" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,4"/>`;
+    g += `<circle cx="200" cy="98" r="3.5" fill="#dc2626"/>`;
+    g += `<line x1="200" y1="98" x2="260" y2="66" stroke="#dc2626" stroke-width="2.2"/>`;
+    g += `<text x="234" y="76" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">${esc(c['r'] || 'R')}</text>`;
     if (!quiz) {
-      g += `<rect x="240" y="52" width="184" height="114" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-      g += `<text x="332" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Sphère &amp; Boule</text>`;
-      g += `<text x="332" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Aire = 4 × π × R²</text>`;
-      g += `<text x="332" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_SOFT}" font-family="${V9_FONT}">Volume = (4/3) × π × R³</text>`;
+      g += `<rect x="40" y="186" width="320" height="96" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+      g += `<text x="200" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Sphère &amp; Boule</text>`;
+      g += `<text x="200" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Aire = 4 × π × R²</text>`;
+      g += `<text x="200" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="${V9_SOFT}" font-family="${V9_FONT}">Volume = (4/3) × π × R³</text>`;
     }
   }
   return wrapV9(w, h, g, c['cap'], 'Solide en perspective cavalière', pref);
@@ -2101,8 +2152,8 @@ export interface ChaineIeConfig {
 export function CHAINE_IE(cfg: ChaineIeConfig = {}, idPrefix?: string): string {
   const c = asObj(cfg);
   const quiz = Boolean(c['quiz']);
-  const w = 680,
-    h = 235;
+  const w = 720,
+    h = 266;
   let g =
     defsArrow('v9ci', '#2563eb') +
     defsArrow('v9ce', '#d97706') +
@@ -2116,54 +2167,54 @@ export function CHAINE_IE(cfg: ChaineIeConfig = {}, idPrefix?: string): string {
   const tra = String(c['tra'] || 'Engrenages / Axe');
   const act = String(c['act'] || 'Action attendue');
 
-  g += `<rect x="14" y="14" width="652" height="92" rx="12" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/>`;
-  g += `<text x="26" y="32" font-size="11.5" font-weight="700" fill="#2563eb" font-family="${V9_FONT}">${quiz ? 'CHAÎNE A (?)' : 'CHAÎNE D’INFORMATION (flux de données &amp; ordres)'}</text>`;
+  g += `<rect x="14" y="12" width="692" height="104" rx="12" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/>`;
+  g += `<text x="26" y="33" font-size="12.5" font-weight="700" fill="#2563eb" font-family="${V9_FONT}">${quiz ? 'CHAÎNE A (?)' : 'CHAÎNE D’INFORMATION (flux de données &amp; ordres)'}</text>`;
   const infoBoxes: [number, string, string][] = quiz
     ? [
-        [68, 'Bloc 1 (?)', acq],
-        [265, 'Bloc 2 (?)', trt],
-        [462, 'Bloc 3 (?)', com],
+        [52, 'Bloc 1 (?)', acq],
+        [274, 'Bloc 2 (?)', trt],
+        [496, 'Bloc 3 (?)', com],
       ]
     : [
-        [68, 'ACQUÉRIR', acq],
-        [265, 'TRAITER', trt],
-        [462, 'COMMUNIQUER', com],
+        [52, 'ACQUÉRIR', acq],
+        [274, 'TRAITER', trt],
+        [496, 'COMMUNIQUER', com],
       ];
   infoBoxes.forEach(([x, title, sub], i) => {
-    g += `<rect x="${x}" y="44" width="150" height="50" rx="8" fill="${V9_SURF}" stroke="#2563eb" stroke-width="2"/>`;
-    g += `<text x="${x + 75}" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">${title}</text>`;
-    g += `<text x="${x + 75}" y="82" text-anchor="middle" font-size="10.5" fill="${V9_INK}" font-family="${V9_FONT}">${esc(sub)}</text>`;
+    g += `<rect x="${x}" y="46" width="172" height="58" rx="8" fill="${V9_SURF}" stroke="#2563eb" stroke-width="2"/>`;
+    g += `<text x="${x + 86}" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">${title}</text>`;
+    g += `<text x="${x + 86}" y="89" text-anchor="middle" font-size="12" fill="${V9_INK}" font-family="${V9_FONT}">${esc(sub)}</text>`;
     if (i < 2)
-      g += `<line x1="${x + 150}" y1="69" x2="${x + 195}" y2="69" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9ci)"/>`;
+      g += `<line x1="${x + 172}" y1="75" x2="${x + 218}" y2="75" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9ci)"/>`;
   });
 
-  g += `<path d="M537,94 L537,118 L210,118 L210,144" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#v9ci)"/>`;
-  g += `<text x="374" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb" font-family="${V9_FONT}">${quiz ? 'Flux de commande' : 'Ordres de commande'}</text>`;
+  g += `<path d="M582,104 L582,130 L226,130 L226,162" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#v9ci)"/>`;
+  g += `<text x="404" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb" font-family="${V9_FONT}">${quiz ? 'Flux de commande' : 'Ordres de commande'}</text>`;
 
-  g += `<rect x="14" y="126" width="652" height="96" rx="12" fill="rgba(217,119,6,0.06)" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>`;
-  g += `<text x="26" y="143" font-size="11.5" font-weight="700" fill="#d97706" font-family="${V9_FONT}">${quiz ? 'CHAÎNE B (?)' : 'CHAÎNE D’ÉNERGIE (flux de puissance)'}</text>`;
+  g += `<rect x="14" y="142" width="692" height="110" rx="12" fill="rgba(217,119,6,0.06)" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>`;
+  g += `<text x="26" y="162" font-size="12.5" font-weight="700" fill="#d97706" font-family="${V9_FONT}">${quiz ? 'CHAÎNE B (?)' : 'CHAÎNE D’ÉNERGIE (flux de puissance)'}</text>`;
   const enBoxes: [number, string, string][] = quiz
     ? [
         [24, 'Bloc 4 (?)', ali],
-        [154, 'Bloc 5 (?)', dis],
-        [284, 'Bloc 6 (?)', con],
-        [414, 'Bloc 7 (?)', tra],
+        [162, 'Bloc 5 (?)', dis],
+        [300, 'Bloc 6 (?)', con],
+        [438, 'Bloc 7 (?)', tra],
       ]
     : [
         [24, 'ALIMENTER', ali],
-        [154, 'DISTRIBUER', dis],
-        [284, 'CONVERTIR', con],
-        [414, 'TRANSMETTRE', tra],
+        [162, 'DISTRIBUER', dis],
+        [300, 'CONVERTIR', con],
+        [438, 'TRANSMETTRE', tra],
       ];
   enBoxes.forEach(([x, title, sub], i) => {
-    g += `<rect x="${x}" y="152" width="112" height="54" rx="8" fill="${V9_SURF}" stroke="#d97706" stroke-width="2"/>`;
-    g += `<text x="${x + 56}" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706" font-family="${V9_FONT}">${title}</text>`;
-    g += `<text x="${x + 56}" y="191" text-anchor="middle" font-size="9.5" fill="${V9_INK}" font-family="${V9_FONT}">${esc(sub)}</text>`;
+    g += `<rect x="${x}" y="174" width="120" height="62" rx="8" fill="${V9_SURF}" stroke="#d97706" stroke-width="2"/>`;
+    g += `<text x="${x + 60}" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706" font-family="${V9_FONT}">${title}</text>`;
+    g += `<text x="${x + 60}" y="218" text-anchor="middle" font-size="12" fill="${V9_INK}" font-family="${V9_FONT}">${esc(sub)}</text>`;
     if (i < 3)
-      g += `<line x1="${x + 112}" y1="179" x2="${x + 128}" y2="179" stroke="#d97706" stroke-width="2.4" marker-end="url(#v9ce)"/>`;
+      g += `<line x1="${x + 120}" y1="205" x2="${x + 134}" y2="205" stroke="#d97706" stroke-width="2.4" marker-end="url(#v9ce)"/>`;
   });
-  g += `<line x1="526" y1="179" x2="546" y2="179" stroke="#059669" stroke-width="2.4" marker-end="url(#v9ca)"/>`;
-  g += `<rect x="548" y="152" width="108" height="54" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
+  g += `<line x1="558" y1="205" x2="578" y2="205" stroke="#059669" stroke-width="2.4" marker-end="url(#v9ca)"/>`;
+  g += `<rect x="580" y="174" width="116" height="62" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
   const actWords = act.split(/\s+/);
   let actL1 = act;
   let actL2 = '';
@@ -2173,10 +2224,10 @@ export function CHAINE_IE(cfg: ChaineIeConfig = {}, idPrefix?: string): string {
     actL2 = actWords.slice(mid).join(' ');
   }
   if (actL2) {
-    g += `<text x="602" y="174" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL1)}</text>`;
-    g += `<text x="602" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL2)}</text>`;
+    g += `<text x="638" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL1)}</text>`;
+    g += `<text x="638" y="218" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL2)}</text>`;
   } else {
-    g += `<text x="602" y="183" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL1)}</text>`;
+    g += `<text x="638" y="209" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="${V9_FONT}">${esc(actL1)}</text>`;
   }
 
   return wrapV9(w, h, g, c['cap'], "Chaîne d'information et chaîne d'énergie", prefixOf(c, idPrefix));
@@ -2200,7 +2251,7 @@ export interface FuncSysmlConfig {
 export function FUNC_SYSML(cfg: FuncSysmlConfig = {}, idPrefix?: string): string {
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'bete');
-  const w = 520,
+  let w = 520,
     h = 230;
   let g = '';
   const obj = String(c['obj'] || 'Objet technique');
@@ -2218,36 +2269,37 @@ export function FUNC_SYSML(cfg: FuncSysmlConfig = {}, idPrefix?: string): string
       [430, 180],
     ];
     g += `<path d="M135,52 Q260,115 385,52" fill="none" stroke="#dc2626" stroke-width="2.4"/>`;
-    g += `<text x="260" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" font-family="${V9_FONT}">FP : ${esc(c['fp'] || 'Fonction principale')}</text>`;
+    g += `<text x="260" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626" font-family="${V9_FONT}">FP : ${esc(c['fp'] || 'Fonction principale')}</text>`;
     g += `<line x1="135" y1="172" x2="205" y2="138" stroke="#059669" stroke-width="2"/>`;
     g += `<line x1="385" y1="172" x2="315" y2="138" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="155" y="150" font-size="11" font-weight="700" fill="#059669" font-family="${V9_FONT}">FC1</text>`;
-    g += `<text x="342" y="150" font-size="11" font-weight="700" fill="#059669" font-family="${V9_FONT}">FC2</text>`;
+    g += `<text x="155" y="150" font-size="12" font-weight="700" fill="#059669" font-family="${V9_FONT}">FC1</text>`;
+    g += `<text x="342" y="150" font-size="12" font-weight="700" fill="#059669" font-family="${V9_FONT}">FC2</text>`;
     ext.slice(0, 4).forEach((lbl, i) => {
       const pt = pos[i]!;
-      g += `<rect x="${pt[0] - 62}" y="${pt[1] - 18}" width="124" height="36" rx="18" fill="${V9_SURF2}" stroke="${V9_BDR}" stroke-width="1.8"/>`;
-      g += `<text x="${pt[0]}" y="${pt[1] + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="${V9_INK}" font-family="${V9_FONT}">${esc(lbl)}</text>`;
+      g += `<rect x="${pt[0] - 66}" y="${pt[1] - 19}" width="132" height="38" rx="19" fill="${V9_SURF2}" stroke="${V9_BDR}" stroke-width="1.8"/>`;
+      g += `<text x="${pt[0]}" y="${pt[1] + 5}" text-anchor="middle" font-size="12" font-weight="600" fill="${V9_INK}" font-family="${V9_FONT}">${esc(lbl)}</text>`;
     });
   } else if (mode === 'sysml') {
+    w = 460;
+    h = 354;
     g += defsArrow('v9sy', '#7c3aed');
-    g += `<rect x="20" y="34" width="210" height="148" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>`;
-    g += `<text x="125" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e" font-family="${V9_FONT}">«requirement»</text>`;
-    g += `<text x="125" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(c['reqTitle'] || 'Exigence 1.1 : Réguler')}</text>`;
-    g += `<line x1="20" y1="86" x2="230" y2="86" stroke="#d97706" stroke-width="1.4"/>`;
-    g += `<text x="32" y="108" font-size="10.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">id = &quot;${esc(c['reqId'] || 'REQ-01')}&quot;</text>`;
-    g += `<text x="32" y="130" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">text = &quot;${esc(c['reqTxt'] || 'Maintenir T° entre 18 et 28 °C')}&quot;</text>`;
-    g += `<text x="32" y="152" font-size="10" font-weight="600" fill="#92400e" font-family="${V9_FONT}">Critère : précision ±1 °C</text>`;
-    g += `<line x1="292" y1="108" x2="234" y2="108" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#v9sy)"/>`;
-    g += `<text x="263" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">«satisfy»</text>`;
-    g += `<rect x="294" y="34" width="206" height="148" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<text x="397" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">«block»</text>`;
-    g += `<text x="397" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(obj)}</text>`;
-    g += `<line x1="294" y1="86" x2="500" y2="86" stroke="#2563eb" stroke-width="1.4"/>`;
-    g += `<text x="306" y="108" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">parts :</text>`;
-    g += `<text x="306" y="128" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">• Capteur T° / Humidité</text>`;
-    g += `<text x="306" y="146" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">• Microcontrôleur + Vérin</text>`;
-    g += `<text x="306" y="166" font-size="10" font-weight="600" fill="#065f46" font-family="${V9_FONT}">flux : Énergie + Information</text>`;
-    g += `<text x="260" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Diagramme SysML (Exigences req &amp; Définition de blocs bdd)</text>`;
+    g += `<rect x="28" y="14" width="404" height="128" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>`;
+    g += `<text x="230" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e" font-family="${V9_FONT}">«requirement»</text>`;
+    g += `<text x="230" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(c['reqTitle'] || 'Exigence 1.1 : Réguler')}</text>`;
+    g += `<line x1="28" y1="68" x2="432" y2="68" stroke="#d97706" stroke-width="1.4"/>`;
+    g += `<text x="44" y="90" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">id = &quot;${esc(c['reqId'] || 'REQ-01')}&quot; · Critère : précision ±1 °C</text>`;
+    g += `<text x="44" y="116" font-size="12" fill="#0f172a" font-family="${V9_FONT}">text = &quot;${esc(c['reqTxt'] || 'Maintenir T° entre 18 et 28 °C')}&quot;</text>`;
+
+    g += `<line x1="230" y1="184" x2="230" y2="146" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#v9sy)"/>`;
+    g += `<text x="242" y="170" font-size="12" font-weight="800" fill="#5b21b6" font-family="${V9_FONT}">«satisfy»</text>`;
+
+    g += `<rect x="28" y="186" width="404" height="132" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<text x="230" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">«block»</text>`;
+    g += `<text x="230" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(obj)}</text>`;
+    g += `<line x1="28" y1="240" x2="432" y2="240" stroke="#2563eb" stroke-width="1.4"/>`;
+    g += `<text x="44" y="262" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">parts : Capteur T°/Humidité · Microcontrôleur · Vérin</text>`;
+    g += `<text x="44" y="290" font-size="12" font-weight="600" fill="#065f46" font-family="${V9_FONT}">flux : Énergie + Information</text>`;
+    g += `<text x="230" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Diagramme SysML (Exigences req &amp; Définition de blocs bdd)</text>`;
   } else {
     const qui = String(c['qui'] || 'Utilisateur');
     const quoi = String(c['quoi'] || 'Matière d’œuvre');
@@ -2884,26 +2936,28 @@ export function GENETIQUE(cfg: GenetiqueConfig = {}, idPrefix?: string): string 
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'chromosomes');
   const quiz = Boolean(c['quiz']);
-  const w = 560,
-    h = 195;
+  const w = 460;
+  let h = 366;
   let g = defsArrow('v9gn', '#2563eb');
   if (mode === 'mitose_meiose') {
-    g += `<rect x="20" y="16" width="248" height="162" rx="12" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.6"/>`;
-    g += `<text x="144" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">MITOSE (croissance)</text>`;
-    g += `<circle cx="144" cy="70" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="144" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46 chr.</text>`;
-    g += `<line x1="130" y1="90" x2="96" y2="122" stroke="#2563eb" stroke-width="2" marker-end="url(#v9gn)"/>`;
-    g += `<line x1="158" y1="90" x2="192" y2="122" stroke="#2563eb" stroke-width="2" marker-end="url(#v9gn)"/>`;
-    g += `<circle cx="88" cy="144" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="88" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46</text>`;
-    g += `<circle cx="200" cy="144" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="200" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46</text>`;
+    h = 366;
+    g += `<rect x="20" y="14" width="420" height="160" rx="12" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.6"/>`;
+    g += `<text x="230" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">MITOSE (croissance : 2 cellules identiques)</text>`;
+    g += `<circle cx="230" cy="74" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="230" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46 chr.</text>`;
+    g += `<line x1="212" y1="96" x2="156" y2="124" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9gn)"/>`;
+    g += `<line x1="248" y1="96" x2="304" y2="124" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9gn)"/>`;
+    g += `<circle cx="144" cy="146" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="144" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46 chr.</text>`;
+    g += `<circle cx="316" cy="146" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="316" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">46 chr.</text>`;
 
-    g += `<rect x="292" y="16" width="248" height="162" rx="12" fill="rgba(124,58,237,0.06)" stroke="#7c3aed" stroke-width="1.6"/>`;
-    g += `<text x="416" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#7c3aed" font-family="${V9_FONT}">MÉIOSE (gamètes)</text>`;
-    g += `<circle cx="416" cy="70" r="20" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="416" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">46 chr.</text>`;
-    [332, 388, 444, 500].forEach((tx) => {
-      g += `<line x1="416" y1="90" x2="${tx}" y2="126" stroke="#7c3aed" stroke-width="1.6"/>`;
-      g += `<circle cx="${tx}" cy="146" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="${tx}" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">23</text>`;
+    g += `<rect x="20" y="188" width="420" height="164" rx="12" fill="rgba(124,58,237,0.06)" stroke="#7c3aed" stroke-width="1.6"/>`;
+    g += `<text x="230" y="212" text-anchor="middle" font-size="13" font-weight="800" fill="#7c3aed" font-family="${V9_FONT}">MÉIOSE (gamètes : 4 cellules à 23 chromosomes)</text>`;
+    g += `<circle cx="230" cy="248" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="230" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">46 chr.</text>`;
+    [84, 180, 276, 372].forEach((tx) => {
+      g += `<line x1="230" y1="270" x2="${tx}" y2="304" stroke="#7c3aed" stroke-width="1.8"/>`;
+      g += `<circle cx="${tx}" cy="324" r="19" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/><text x="${tx}" y="329" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">23</text>`;
     });
   } else {
+    h = 328;
     const a1 = String(c['a1'] || 'A');
     const a2 = String(c['a2'] || 'O');
     const pairKey = [a1, a2].sort().join('');
@@ -2918,21 +2972,21 @@ export function GENETIQUE(cfg: GenetiqueConfig = {}, idPrefix?: string): string 
               ? 'B'
               : a1;
     const drawChr = (x: number, col: string, allele: string): string => {
-      let s = `<rect x="${x}" y="32" width="22" height="114" rx="11" fill="${col}" stroke="${V9_INK}" stroke-width="1.6"/>`;
-      s += `<rect x="${x}" y="76" width="22" height="18" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>`;
-      s += `<text x="${x + 11}" y="89" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(allele)}</text>`;
+      let s = `<rect x="${x}" y="26" width="26" height="114" rx="13" fill="${col}" stroke="${V9_INK}" stroke-width="1.8"/>`;
+      s += `<rect x="${x}" y="72" width="26" height="22" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>`;
+      s += `<text x="${x + 13}" y="87" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(allele)}</text>`;
       return s;
     };
-    g += drawChr(76, '#93c5fd', a1);
-    g += drawChr(120, '#fca5a5', a2);
-    g += `<text x="109" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Chromosomes homologues (n°9)</text>`;
-    g += `<rect x="215" y="28" width="330" height="126" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="230" y="56" font-size="11" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">Gène : portion d’ADN codant un caractère</text>`;
-    g += `<text x="230" y="86" font-size="11" fill="${V9_INK}" font-family="${V9_FONT}">Allèles : versions du gène (ex. A, B, O)</text>`;
+    g += drawChr(186, '#93c5fd', a1);
+    g += drawChr(248, '#fca5a5', a2);
+    g += `<text x="230" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Paire de chromosomes homologues (n°9)</text>`;
+    g += `<rect x="20" y="186" width="420" height="126" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">Gène : portion d’ADN codant un caractère</text>`;
+    g += `<text x="230" y="246" text-anchor="middle" font-size="12" fill="${V9_INK}" font-family="${V9_FONT}">Allèles : versions possibles d’un même gène (ex. A, B, O)</text>`;
     const resTxt = quiz
       ? `Génotype (${esc(a1)} // ${esc(a2)}) → Phénotype : ?`
       : `Génotype (${esc(a1)} // ${esc(a2)}) → Phénotype [${esc(pheno)}]${pheno === 'A' && pairKey === 'AO' ? ' (A dominant)' : ''}`;
-    g += `<text x="230" y="118" font-size="11" font-weight="700" fill="#059669" font-family="${V9_FONT}">${resTxt}</text>`;
+    g += `<text x="230" y="280" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669" font-family="${V9_FONT}">${resTxt}</text>`;
   }
   return wrapV9(w, h, g, c['cap'], 'Schéma de génétique', prefixOf(c, idPrefix));
 }
@@ -3016,39 +3070,43 @@ export interface PhysioConfig {
 export function PHYSIO(cfg: PhysioConfig = {}, idPrefix?: string): string {
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'nerveux');
-  const w = 560,
+  let w = 560,
     h = 195;
   let g =
     defsArrow('v9ph', '#2563eb') +
     defsArrow('v9pr', '#dc2626') +
     defsArrow('v9pg', '#059669');
   if (mode === 'alveole') {
-    g += `<ellipse cx="145" cy="95" rx="78" ry="56" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>`;
-    g += `<text x="145" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1" font-family="${V9_FONT}">Alvéole pulmonaire</text>`;
-    g += `<text x="145" y="106" text-anchor="middle" font-size="11" fill="#0369a1" font-family="${V9_FONT}">(Air riche en O₂)</text>`;
-    g += `<rect x="285" y="55" width="245" height="80" rx="40" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>`;
-    g += `<text x="408" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Capillaire sanguin</text>`;
-    g += `<text x="408" y="110" text-anchor="middle" font-size="10.5" fill="#991b1b" font-family="${V9_FONT}">Sang → vers les muscles</text>`;
-    g += `<line x1="215" y1="78" x2="290" y2="78" stroke="#2563eb" stroke-width="3" marker-end="url(#v9ph)"/>`;
-    g += `<text x="252" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">O₂</text>`;
-    g += `<line x1="290" y1="112" x2="215" y2="112" stroke="#dc2626" stroke-width="3" marker-end="url(#v9pr)"/>`;
-    g += `<text x="252" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">CO₂</text>`;
+    w = 440;
+    h = 304;
+    g += `<ellipse cx="220" cy="68" rx="135" ry="48" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>`;
+    g += `<text x="220" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1" font-family="${V9_FONT}">Alvéole pulmonaire</text>`;
+    g += `<text x="220" y="84" text-anchor="middle" font-size="12" fill="#0369a1" font-family="${V9_FONT}">Air riche en dioxygène (O₂)</text>`;
+
+    g += `<line x1="168" y1="118" x2="168" y2="188" stroke="#2563eb" stroke-width="3" marker-end="url(#v9ph)"/>`;
+    g += `<text x="150" y="158" text-anchor="end" font-size="12.5" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">O₂</text>`;
+    g += `<line x1="272" y1="188" x2="272" y2="118" stroke="#dc2626" stroke-width="3" marker-end="url(#v9pr)"/>`;
+    g += `<text x="290" y="158" text-anchor="start" font-size="12.5" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">CO₂</text>`;
+
+    g += `<rect x="44" y="194" width="352" height="90" rx="45" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>`;
+    g += `<text x="220" y="232" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Capillaire sanguin</text>`;
+    g += `<text x="220" y="254" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Sang enrichi en O₂ → vers les muscles</text>`;
   } else if (mode === 'muscle') {
-    g += `<rect x="24" y="42" width="170" height="110" rx="36" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>`;
-    g += `<text x="109" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Capillaire sanguin</text>`;
-    g += `<text x="109" y="108" text-anchor="middle" font-size="10.5" fill="#991b1b" font-family="${V9_FONT}">Sang entrant riche en O₂</text>`;
-    g += `<text x="109" y="126" text-anchor="middle" font-size="10.5" fill="#991b1b" font-family="${V9_FONT}">et nutriments (glucose)</text>`;
+    w = 440;
+    h = 318;
+    g += `<rect x="40" y="16" width="360" height="96" rx="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>`;
+    g += `<text x="220" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Capillaire sanguin</text>`;
+    g += `<text x="220" y="76" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Sang entrant riche en O₂ et glucose</text>`;
 
-    g += `<rect x="330" y="34" width="206" height="126" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>`;
-    g += `<text x="433" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" font-family="${V9_FONT}">Cellule musculaire</text>`;
-    g += `<text x="433" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">Glucose + O₂ → Énergie</text>`;
-    g += `<text x="433" y="120" text-anchor="middle" font-size="10.5" fill="#065f46" font-family="${V9_FONT}">Contraction + Chaleur</text>`;
-    g += `<text x="433" y="142" text-anchor="middle" font-size="10" fill="#991b1b" font-family="${V9_FONT}">Produit CO₂ + déchets</text>`;
+    g += `<line x1="150" y1="114" x2="150" y2="178" stroke="#2563eb" stroke-width="2.8" marker-end="url(#v9ph)"/>`;
+    g += `<text x="136" y="151" text-anchor="end" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">O₂ + Glucose</text>`;
+    g += `<line x1="290" y1="178" x2="290" y2="114" stroke="#dc2626" stroke-width="2.8" marker-end="url(#v9pr)"/>`;
+    g += `<text x="304" y="151" text-anchor="start" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">CO₂ + Déchets</text>`;
 
-    g += `<line x1="196" y1="74" x2="326" y2="74" stroke="#2563eb" stroke-width="2.8" marker-end="url(#v9ph)"/>`;
-    g += `<text x="261" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">O₂ + Glucose</text>`;
-    g += `<line x1="326" y1="120" x2="196" y2="120" stroke="#dc2626" stroke-width="2.8" marker-end="url(#v9pr)"/>`;
-    g += `<text x="261" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">CO₂ + Déchets</text>`;
+    g += `<rect x="40" y="184" width="360" height="118" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>`;
+    g += `<text x="220" y="216" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" font-family="${V9_FONT}">Cellule musculaire</text>`;
+    g += `<text x="220" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">Glucose + O₂ → Énergie (contraction + chaleur)</text>`;
+    g += `<text x="220" y="268" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Rejette CO₂ et autres déchets dans le sang</text>`;
   } else if (mode === 'cycle') {
     g += `<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Cycle ovarien et utérin (28 jours en moyenne)</text>`;
     const x0 = 40,
@@ -3108,7 +3166,7 @@ export function GEOLOGIE(cfg: GeologieConfig = {}, idPrefix?: string): string {
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'tectonique');
   const quiz = Boolean(c['quiz']);
-  const w = 540,
+  let w = 540,
     h = 210;
   let g = defsArrow('v9ge', '#dc2626') + defsArrow('v9gb', '#2563eb');
   if (mode === 'seisme') {
@@ -3122,27 +3180,31 @@ export function GEOLOGIE(cfg: GeologieConfig = {}, idPrefix?: string): string {
     g += `<line x1="248" y1="124" x2="248" y2="66" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,3"/>`;
     g += `<circle cx="248" cy="62" r="6" fill="#2563eb"/>`;
     g += `<text x="248" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb" font-family="${V9_FONT}">${quiz ? 'Point A (?)' : 'ÉPICENTRE (dégâts maximaux en surface)'}</text>`;
-    g += `<text x="328" y="138" font-size="11.5" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">${quiz ? '← Point B (?)' : '← FOYER (rupture de faille)'}</text>`;
-    g += `<text x="112" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b" font-family="${V9_FONT}">Ondes sismiques</text>`;
+    g += `<text x="328" y="138" font-size="12" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">${quiz ? '← Point B (?)' : '← FOYER (rupture de faille)'}</text>`;
+    g += `<text x="112" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b" font-family="${V9_FONT}">Ondes sismiques</text>`;
   } else if (mode === 'volcan') {
-    g += `<rect x="16" y="14" width="246" height="182" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="139" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Volcan EFFUSIF</text>`;
-    g += `<polygon points="48,154 126,84 152,84 230,154" fill="#78716c" stroke="#44403c" stroke-width="1.8"/>`;
-    g += `<rect x="133" y="84" width="12" height="72" fill="#ef4444"/>`;
-    g += `<path d="M139,84 Q170,96 205,150" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>`;
-    g += `<path d="M139,84 Q108,96 76,150" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
-    g += `<text x="139" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Magma fluide • Coulées de lave</text>`;
-    g += `<text x="139" y="187" text-anchor="middle" font-size="9.5" fill="${V9_MUTED}" font-family="${V9_FONT}">Ex. Piton de la Fournaise</text>`;
+    w = 460;
+    h = 396;
+    // Top card: Volcan EFFUSIF
+    g += `<rect x="20" y="14" width="420" height="176" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Volcan EFFUSIF</text>`;
+    g += `<polygon points="120,138 214,68 246,68 340,138" fill="#78716c" stroke="#44403c" stroke-width="1.8"/>`;
+    g += `<rect x="224" y="68" width="12" height="72" fill="#ef4444"/>`;
+    g += `<path d="M230,68 Q270,84 316,134" fill="none" stroke="#f97316" stroke-width="5.5" stroke-linecap="round"/>`;
+    g += `<path d="M230,68 Q190,84 148,134" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>`;
+    g += `<text x="230" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Magma fluide · Coulées de lave</text>`;
+    g += `<text x="230" y="179" text-anchor="middle" font-size="12" fill="${V9_MUTED}" font-family="${V9_FONT}">Ex. Piton de la Fournaise</text>`;
 
-    g += `<rect x="278" y="14" width="246" height="182" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="401" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Volcan EXPLOSIF</text>`;
-    g += `<polygon points="314,154 388,82 414,82 488,154" fill="#64748b" stroke="#334155" stroke-width="1.8"/>`;
-    g += `<rect x="395" y="86" width="12" height="68" fill="#b91c1c"/>`;
-    g += `<ellipse cx="401" cy="82" rx="16" ry="9" fill="#991b1b"/>`;
-    g += `<ellipse cx="401" cy="58" rx="34" ry="15" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`;
-    g += `<path d="M412,86 Q448,104 476,144" fill="none" stroke="#64748b" stroke-width="6" stroke-dasharray="6,3"/>`;
-    g += `<text x="401" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Magma visqueux • Dôme &amp; nuée ardente</text>`;
-    g += `<text x="401" y="187" text-anchor="middle" font-size="9.5" fill="${V9_MUTED}" font-family="${V9_FONT}">Ex. Montagne Pelée, Vésuve</text>`;
+    // Bottom card: Volcan EXPLOSIF
+    g += `<rect x="20" y="206" width="420" height="176" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="230" text-anchor="middle" font-size="13.5" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Volcan EXPLOSIF</text>`;
+    g += `<polygon points="120,330 214,264 246,264 340,330" fill="#64748b" stroke="#334155" stroke-width="1.8"/>`;
+    g += `<rect x="224" y="268" width="12" height="62" fill="#b91c1c"/>`;
+    g += `<ellipse cx="230" cy="264" rx="18" ry="10" fill="#991b1b"/>`;
+    g += `<ellipse cx="230" cy="244" rx="42" ry="14" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`;
+    g += `<path d="M242,268 Q284,288 320,324" fill="none" stroke="#64748b" stroke-width="6.5" stroke-dasharray="6,3"/>`;
+    g += `<text x="230" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Magma visqueux · Dôme &amp; nuée ardente</text>`;
+    g += `<text x="230" y="371" text-anchor="middle" font-size="12" fill="${V9_MUTED}" font-family="${V9_FONT}">Ex. Montagne Pelée, Vésuve</text>`;
   } else if (mode === 'serre') {
     g += `<rect x="16" y="14" width="508" height="182" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
     g += `<circle cx="64" cy="48" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>`;
@@ -3218,75 +3280,79 @@ export function CARTE_GEO(cfg: CarteGeoConfig = {}, idPrefix?: string): string {
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'monde_maritime');
   const quiz = Boolean(c['quiz']);
-  const w = 560,
+  let w = 560,
     h = 245;
   let g = defsArrow('v9cg', '#dc2626');
 
   if (mode === 'ue') {
-    g += `<rect x="16" y="14" width="330" height="218" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
-    g += `<polygon points="56,160 112,152 118,194 64,202" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>`;
-    g += `<polygon points="104,100 162,92 174,146 122,158 98,130" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>`;
-    g += `<polygon points="162,74 226,70 232,126 168,128" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>`;
-    g += `<polygon points="226,72 288,74 294,122 232,124" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>`;
-    g += `<polygon points="178,130 218,132 238,192 214,198 188,158" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>`;
+    w = 460;
+    h = 382;
+    g += `<rect x="20" y="14" width="420" height="218" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
+    g += `<polygon points="96,160 152,152 158,194 104,202" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>`;
+    g += `<polygon points="144,100 202,92 214,146 162,158 138,130" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>`;
+    g += `<polygon points="202,74 266,70 272,126 208,128" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>`;
+    g += `<polygon points="266,72 328,74 334,122 272,124" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>`;
+    g += `<polygon points="218,130 258,132 278,192 254,198 228,158" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/>`;
     const pts: [number, number, string, string, number][] = [
-      [154, 92, quiz ? '1' : 'Bruxelles', '#dc2626', 6],
-      [130, 114, quiz ? '2' : 'Paris', '#2563eb', 5],
-      [202, 86, quiz ? '3' : 'Berlin', '#059669', 5],
-      [168, 118, quiz ? '4' : 'Strasbourg', '#7c3aed', 5],
-      [88, 178, quiz ? '5' : 'Madrid', '#d97706', 4.5],
-      [212, 168, quiz ? '6' : 'Rome', '#dc2626', 4.5],
+      [194, 92, quiz ? '1' : 'Bruxelles', '#dc2626', 6],
+      [170, 114, quiz ? '2' : 'Paris', '#2563eb', 5],
+      [242, 86, quiz ? '3' : 'Berlin', '#059669', 5],
+      [208, 122, quiz ? '4' : 'Strasbourg', '#7c3aed', 5],
+      [128, 178, quiz ? '5' : 'Madrid', '#d97706', 4.5],
+      [252, 168, quiz ? '6' : 'Rome', '#dc2626', 4.5],
     ];
     pts.forEach(([x, y, lbl, col, r]) => {
       g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="1.4"/>`;
-      g += `<text x="${x + 8}" y="${y + 4}" font-size="9.5" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(lbl)}</text>`;
+      g += `<text x="${x + 9}" y="${y + 4}" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${esc(lbl)}</text>`;
     });
-    g += `<rect x="358" y="18" width="188" height="208" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="372" y="42" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Union européenne (UE)</text>`;
-    g += `<text x="372" y="68" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">• 27 États membres</text>`;
-    g += `<text x="372" y="92" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">${quiz ? '• Siège Commission : ville n°1 (?)' : '• Bruxelles : Commission'}</text>`;
-    g += `<text x="372" y="114" font-size="10.5" fill="${V9_SOFT}" font-family="${V9_FONT}">${quiz ? '• Siège Parlement : ville n°4 (?)' : '• Strasbourg : Parlement'}</text>`;
-    g += `<text x="372" y="140" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">• Espace Schengen</text>`;
-    g += `<text x="372" y="162" font-size="10.5" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">• Zone euro (20 pays)</text>`;
-    g += `<text x="372" y="192" font-size="10" fill="${V9_MUTED}" font-family="${V9_FONT}">Mégalopole européenne</text>`;
-    g += `<text x="372" y="208" font-size="10" fill="${V9_MUTED}" font-family="${V9_FONT}">(Londres → Milan)</text>`;
+    g += `<rect x="20" y="244" width="420" height="124" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Union européenne (UE) — 27 États membres</text>`;
+    g += `<text x="36" y="294" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">${quiz ? '• Commission : ville n°1 (?)' : '• Bruxelles : Commission'}</text>`;
+    g += `<text x="242" y="294" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">${quiz ? '• Parlement : ville n°4 (?)' : '• Strasbourg : Parlement'}</text>`;
+    g += `<text x="36" y="320" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">• Espace Schengen</text>`;
+    g += `<text x="242" y="320" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">• Zone euro (20 pays)</text>`;
+    g += `<text x="230" y="350" text-anchor="middle" font-size="12" fill="${V9_MUTED}" font-family="${V9_FONT}">Mégalopole européenne : de Londres à Milan</text>`;
   } else if (mode === 'france') {
-    g += `<rect x="16" y="14" width="320" height="218" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
-    g += `<polygon points="168,34 252,58 272,115 248,184 185,204 106,184 96,120 74,82 126,56" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/>`;
+    w = 460;
+    h = 378;
+    g += `<rect x="20" y="14" width="420" height="218" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
+    g += `<polygon points="228,34 312,58 332,115 308,184 245,204 166,184 156,120 134,82 186,56" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/>`;
     const pts: [number, number, string, string, number][] = [
-      [172, 84, quiz ? '1' : 'Paris (pôle mondial)', '#dc2626', 7],
-      [218, 136, quiz ? '2' : 'Lyon', '#2563eb', 5],
-      [234, 178, quiz ? '3' : 'Marseille', '#2563eb', 5],
-      [126, 158, quiz ? '4' : 'Bordeaux / Toulouse', '#2563eb', 5],
-      [176, 44, quiz ? '5' : 'Lille / Mer du Nord', '#059669', 5],
+      [232, 84, quiz ? '1' : 'Paris (pôle mondial)', '#dc2626', 7],
+      [278, 136, quiz ? '2' : 'Lyon', '#2563eb', 5],
+      [294, 178, quiz ? '3' : 'Marseille', '#2563eb', 5],
+      [186, 158, quiz ? '4' : 'Bordeaux / Toulouse', '#2563eb', 5],
+      [236, 44, quiz ? '5' : 'Lille / Mer du Nord', '#059669', 5],
     ];
-    g += `<line x1="172" y1="84" x2="218" y2="136" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
-    g += `<line x1="218" y1="136" x2="234" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
-    g += `<line x1="172" y1="84" x2="126" y2="158" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+    g += `<line x1="232" y1="84" x2="278" y2="136" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
+    g += `<line x1="278" y1="136" x2="294" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;
+    g += `<line x1="232" y1="84" x2="186" y2="158" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`;
     pts.forEach(([x, y, lbl, col, r]) => {
       g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="1.5"/>`;
-      g += `<text x="${x + 9}" y="${y + 4}" font-size="10.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${esc(lbl)}</text>`;
+      g += `<text x="${x + 10}" y="${y + 4}" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${esc(lbl)}</text>`;
     });
-    g += `<rect x="350" y="18" width="196" height="208" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="364" y="42" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Légende (France)</text>`;
-    g += `<circle cx="372" cy="68" r="6" fill="#dc2626"/><text x="386" y="72" font-size="11" fill="${V9_SOFT}" font-family="${V9_FONT}">Métropole mondiale</text>`;
-    g += `<circle cx="372" cy="96" r="5" fill="#2563eb"/><text x="386" y="100" font-size="11" fill="${V9_SOFT}" font-family="${V9_FONT}">Métropoles régionales</text>`;
-    g += `<line x1="364" y1="126" x2="384" y2="126" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/><text x="390" y="130" font-size="11" fill="${V9_SOFT}" font-family="${V9_FONT}">Axes LGV &amp; flux</text>`;
-    g += `<text x="364" y="164" font-size="10.5" fill="${V9_MUTED}" font-family="${V9_FONT}">Façades maritimes :</text>`;
-    g += `<text x="364" y="182" font-size="10.5" font-weight="600" fill="#0284c7" font-family="${V9_FONT}">Manche • Atlantique • Méd.</text>`;
+    g += `<rect x="20" y="244" width="420" height="120" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="268" text-anchor="middle" font-size="13" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Organisation urbaine et axes (France)</text>`;
+    g += `<circle cx="44" cy="292" r="6" fill="#dc2626"/><text x="58" y="296" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">Métropole mondiale</text>`;
+    g += `<circle cx="242" cy="292" r="5.5" fill="#2563eb"/><text x="256" y="296" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">Métropoles régionales</text>`;
+    g += `<line x1="36" y1="322" x2="58" y2="322" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/><text x="66" y="326" font-size="12" fill="${V9_SOFT}" font-family="${V9_FONT}">Axes LGV &amp; flux</text>`;
+    g += `<text x="242" y="326" font-size="12" font-weight="600" fill="#0284c7" font-family="${V9_FONT}">Manche • Atlantique • Méd.</text>`;
+    g += `<text x="230" y="350" text-anchor="middle" font-size="12" fill="${V9_MUTED}" font-family="${V9_FONT}">3 façades maritimes ouvertes sur l’Europe et le monde</text>`;
   } else if (mode === 'metropole') {
-    g += `<circle cx="170" cy="122" r="92" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>`;
-    g += `<circle cx="170" cy="122" r="58" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
-    g += `<circle cx="170" cy="122" r="26" fill="#fecaca" stroke="#dc2626" stroke-width="2.2"/>`;
-    g += `<text x="170" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Centre</text>`;
-    g += `<text x="170" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e" font-family="${V9_FONT}">Banlieues</text>`;
-    g += `<text x="170" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" font-family="${V9_FONT}">Couronne périurbaine</text>`;
-    g += `<rect x="295" y="34" width="248" height="176" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<text x="310" y="60" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Organisation d’une aire urbaine</text>`;
-    g += `<text x="310" y="88" font-size="11" font-weight="700" fill="#dc2626" font-family="${V9_FONT}">● Ville-centre : emplois, CBD, services</text>`;
-    g += `<text x="310" y="116" font-size="11" font-weight="700" fill="#d97706" font-family="${V9_FONT}">● Banlieues : habitat collectif/pavillons</text>`;
-    g += `<text x="310" y="144" font-size="11" font-weight="700" fill="#16a34a" font-family="${V9_FONT}">● Périurbain : migrations pendulaires</text>`;
-    g += `<text x="310" y="176" font-size="10.5" fill="${V9_MUTED}" font-family="${V9_FONT}">Plus de 55 % de l’humanité vit en ville.</text>`;
+    w = 460;
+    h = 374;
+    g += `<circle cx="230" cy="116" r="96" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>`;
+    g += `<circle cx="230" cy="116" r="60" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
+    g += `<circle cx="230" cy="116" r="28" fill="#fecaca" stroke="#dc2626" stroke-width="2.2"/>`;
+    g += `<text x="230" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Centre</text>`;
+    g += `<text x="230" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e" font-family="${V9_FONT}">Banlieues</text>`;
+    g += `<text x="230" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="${V9_FONT}">Couronne périurbaine</text>`;
+    g += `<rect x="20" y="224" width="420" height="136" rx="10" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
+    g += `<text x="230" y="248" text-anchor="middle" font-size="13" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Organisation d’une aire urbaine</text>`;
+    g += `<text x="36" y="274" font-size="12" font-weight="700" fill="#dc2626" font-family="${V9_FONT}">● Ville-centre : emplois, quartier d’affaires (CBD), services</text>`;
+    g += `<text x="36" y="298" font-size="12" font-weight="700" fill="#d97706" font-family="${V9_FONT}">● Banlieues : habitat collectif ou pavillonnaire, zones d’activités</text>`;
+    g += `<text x="36" y="322" font-size="12" font-weight="700" fill="#16a34a" font-family="${V9_FONT}">● Périurbain : espaces ruraux et migrations pendulaires</text>`;
+    g += `<text x="230" y="346" text-anchor="middle" font-size="12" fill="${V9_MUTED}" font-family="${V9_FONT}">Plus de 55 % de l’humanité vit en ville.</text>`;
   } else {
     g += `<rect x="14" y="16" width="532" height="186" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
     g += `<polygon points="48,54 135,44 148,100 105,115 72,96" fill="#cbd5e1" stroke="#64748b"/>`;
@@ -3333,7 +3399,7 @@ export function CARTE_HIST(cfg: CarteHistConfig = {}, idPrefix?: string): string
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'guerre_froide');
   const quiz = Boolean(c['quiz']);
-  const w = 540,
+  let w = 540,
     h = 215;
   let g = defsArrow('v9ch', '#dc2626');
   if (mode === 'europe_1945') {
@@ -3346,54 +3412,58 @@ export function CARTE_HIST(cfg: CarteHistConfig = {}, idPrefix?: string): string
     g += `<polygon points="256,36 498,36 498,154 260,148" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/>`;
     g += `<line x1="209" y1="26" x2="209" y2="168" stroke="#0f172a" stroke-width="3.6" stroke-dasharray="6,4"/>`;
     g += `<circle cx="222" cy="74" r="5.5" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>`;
-    g += `<text x="230" y="70" font-size="10" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${quiz ? 'Ville ?' : 'Berlin (divisée)'}</text>`;
-    g += `<text x="128" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">${quiz ? 'Zone Ouest' : 'Alliés (Ouest)'}</text>`;
-    g += `<text x="376" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">${quiz ? 'Zone Est' : 'URSS &amp; Bloc de l’Est'}</text>`;
-    g += `<text x="270" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">${quiz ? 'Europe divisée en 1945 : quelle frontière idéologique sépare les deux zones ?' : 'Europe 1945–1949 : Libération, Allemagne divisée (RFA/RDA) et Rideau de fer'}</text>`;
+    g += `<text x="230" y="70" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">${quiz ? 'Ville ?' : 'Berlin (divisée)'}</text>`;
+    g += `<text x="128" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">${quiz ? 'Zone Ouest' : 'Alliés (Ouest)'}</text>`;
+    g += `<text x="376" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">${quiz ? 'Zone Est' : 'URSS &amp; Bloc de l’Est'}</text>`;
+    g += `<text x="270" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">${quiz ? 'Europe divisée en 1945 : quelle frontière idéologique sépare les deux zones ?' : 'Europe 1945–1949 : Libération, Allemagne divisée (RFA/RDA) et Rideau de fer'}</text>`;
   } else if (mode === 'colonial') {
     g += `<rect x="14" y="14" width="512" height="164" rx="12" fill="#e0f2fe" stroke="${V9_BDR}"/>`;
     g += `<polygon points="150,24 236,24 230,62 156,62" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>`;
-    g += `<text x="193" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">Métropoles (FR / UK)</text>`;
+    g += `<text x="193" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" font-family="${V9_FONT}">Métropoles (FR / UK)</text>`;
     g += `<polygon points="146,72 206,72 202,130 162,126 142,100" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>`;
-    g += `<text x="174" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">AOF / Maghreb</text>`;
+    g += `<text x="174" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">AOF / Maghreb</text>`;
     g += `<polygon points="206,74 248,80 232,162 198,156 202,130" fill="#fca5a5" stroke="#dc2626" stroke-width="1.8"/>`;
-    g += `<text x="224" y="122" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Égypte / Cap</text>`;
+    g += `<text x="224" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Égypte / Cap</text>`;
     g += `<polygon points="314,68 386,72 368,134 328,124" fill="#fca5a5" stroke="#dc2626" stroke-width="1.8"/>`;
-    g += `<text x="352" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Indes (UK)</text>`;
+    g += `<text x="352" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">Indes (UK)</text>`;
     g += `<polygon points="396,86 446,92 438,142 402,136" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.8"/>`;
-    g += `<text x="421" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">Indochine</text>`;
+    g += `<text x="421" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">Indochine</text>`;
     g += `<path d="M180,58 Q232,74 268,84 Q304,96 346,112" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#v9ch)"/>`;
-    g += `<text x="270" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Empires coloniaux au XIXe–XXe s. : France (bleu) &amp; Royaume-Uni (rouge)</text>`;
+    g += `<text x="270" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="${V9_INK}" font-family="${V9_FONT}">Empires coloniaux au XIXe–XXe s. : France (bleu) &amp; Royaume-Uni (rouge)</text>`;
   } else if (mode === 'ww1') {
-    g += `<rect x="14" y="14" width="512" height="160" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<rect x="36" y="42" width="135" height="96" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<text x="103" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">TRIPLE-ENTENTE</text>`;
-    g += `<text x="103" y="98" text-anchor="middle" font-size="10.5" fill="#1e3a8a" font-family="${V9_FONT}">France • Royaume-Uni</text>`;
-    g += `<text x="103" y="116" text-anchor="middle" font-size="10.5" fill="#1e3a8a" font-family="${V9_FONT}">Russie (+ USA 1917)</text>`;
+    w = 460;
+    h = 298;
+    g += `<rect x="14" y="10" width="432" height="278" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
 
-    g += `<rect x="206" y="42" width="145" height="96" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>`;
-    g += `<text x="278" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">EMPIRES CENTRAUX</text>`;
-    g += `<text x="278" y="98" text-anchor="middle" font-size="10.5" fill="#991b1b" font-family="${V9_FONT}">Allemagne</text>`;
-    g += `<text x="278" y="116" text-anchor="middle" font-size="10.5" fill="#991b1b" font-family="${V9_FONT}">Autriche-Hongrie • Ottoman</text>`;
+    g += `<rect x="28" y="24" width="404" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<text x="230" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">TRIPLE-ENTENTE</text>`;
+    g += `<text x="230" y="76" text-anchor="middle" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">France • Royaume-Uni • Russie (+ États-Unis en 1917)</text>`;
 
-    g += `<rect x="382" y="42" width="126" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
-    g += `<text x="445" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" font-family="${V9_FONT}">FRONTS CLÉS</text>`;
-    g += `<text x="445" y="98" text-anchor="middle" font-size="10.5" fill="#92400e" font-family="${V9_FONT}">Verdun / Somme (1916)</text>`;
-    g += `<text x="445" y="116" text-anchor="middle" font-size="10.5" fill="#92400e" font-family="${V9_FONT}">Armistice 11 nov. 1918</text>`;
+    g += `<rect x="28" y="112" width="404" height="74" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>`;
+    g += `<text x="230" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">EMPIRES CENTRAUX</text>`;
+    g += `<text x="230" y="164" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Allemagne • Autriche-Hongrie • Empire ottoman</text>`;
+
+    g += `<rect x="28" y="200" width="404" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
+    g += `<text x="230" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" font-family="${V9_FONT}">FRONTS &amp; DATES CLÉS</text>`;
+    g += `<text x="230" y="252" text-anchor="middle" font-size="12" fill="#92400e" font-family="${V9_FONT}">Verdun &amp; Somme (1916) • Armistice du 11 novembre 1918</text>`;
   } else {
-    g += `<rect x="14" y="14" width="512" height="160" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
-    g += `<rect x="32" y="38" width="212" height="112" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<text x="138" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">BLOC DE L’OUEST (USA)</text>`;
-    g += `<text x="138" y="94" text-anchor="middle" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">OTAN (1949) • Plan Marshall</text>`;
-    g += `<text x="138" y="118" text-anchor="middle" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">Démocraties libérales • RFA</text>`;
+    w = 460;
+    h = 294;
+    g += `<rect x="14" y="10" width="432" height="274" rx="12" fill="${V9_SURF2}" stroke="${V9_BDR}"/>`;
 
-    g += `<line x1="270" y1="26" x2="270" y2="162" stroke="#0f172a" stroke-width="4" stroke-dasharray="6,4"/>`;
-    g += `<text x="270" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">Rideau de fer &amp; Mur de Berlin (1961–1989)</text>`;
+    g += `<rect x="28" y="24" width="404" height="94" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<text x="230" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">BLOC DE L’OUEST (États-Unis)</text>`;
+    g += `<text x="230" y="78" text-anchor="middle" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">OTAN (1949) • Plan Marshall</text>`;
+    g += `<text x="230" y="100" text-anchor="middle" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">Démocraties libérales • RFA</text>`;
 
-    g += `<rect x="296" y="38" width="212" height="112" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>`;
-    g += `<text x="402" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">BLOC DE L’EST (URSS)</text>`;
-    g += `<text x="402" y="94" text-anchor="middle" font-size="11" fill="#991b1b" font-family="${V9_FONT}">Pacte de Varsovie (1955)</text>`;
-    g += `<text x="402" y="118" text-anchor="middle" font-size="11" fill="#991b1b" font-family="${V9_FONT}">Démocraties populaires • RDA</text>`;
+    g += `<line x1="28" y1="147" x2="432" y2="147" stroke="#0f172a" stroke-width="3.2" stroke-dasharray="6,4"/>`;
+    g += `<rect x="74" y="133" width="312" height="26" rx="13" fill="${V9_SURF}" stroke="#dc2626" stroke-width="1.6"/>`;
+    g += `<text x="230" y="150" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626" font-family="${V9_FONT}">Rideau de fer &amp; Mur de Berlin (1961–1989)</text>`;
+
+    g += `<rect x="28" y="174" width="404" height="94" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>`;
+    g += `<text x="230" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">BLOC DE L’EST (URSS)</text>`;
+    g += `<text x="230" y="228" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Pacte de Varsovie (1955)</text>`;
+    g += `<text x="230" y="250" text-anchor="middle" font-size="12" fill="#991b1b" font-family="${V9_FONT}">Démocraties populaires • RDA</text>`;
   }
   return wrapV9(w, h, g, c['cap'], 'Carte historique schématique', prefixOf(c, idPrefix));
 }
@@ -3657,20 +3727,22 @@ export function TENSE_AXIS(cfg: TenseAxisConfig = {}, idPrefix?: string): string
   let g = defsArrow('v9tx', V9_INK);
 
   if (mode === 'es_subjuntivo') {
-    g += `<rect x="20" y="20" width="248" height="134" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
-    g += `<text x="144" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">INDICATIVO (Réalité)</text>`;
-    g += `<text x="144" y="74" text-anchor="middle" font-size="11" fill="#0f172a" font-family="${V9_FONT}">Fait certain, constaté</text>`;
-    g += `<text x="144" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">Sé que hablas español.</text>`;
-    g += `<text x="144" y="126" text-anchor="middle" font-size="10" fill="#334155" font-family="${V9_FONT}">-AR → -a/-as | -ER/-IR → -e/-es</text>`;
+    const sw = 460;
+    const sh = 278;
+    g += `<rect x="24" y="16" width="412" height="114" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<text x="230" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">INDICATIVO (Réalité)</text>`;
+    g += `<text x="230" y="68" text-anchor="middle" font-size="12" fill="#0f172a" font-family="${V9_FONT}">Fait certain, constaté</text>`;
+    g += `<text x="230" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">Sé que hablas español.</text>`;
+    g += `<text x="230" y="114" text-anchor="middle" font-size="12" fill="#334155" font-family="${V9_FONT}">-AR → -a / -as · -ER / -IR → -e / -es</text>`;
 
-    g += `<rect x="292" y="20" width="248" height="134" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>`;
-    g += `<text x="416" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6" font-family="${V9_FONT}">SUBJUNTIVO (Souhait / Ordre)</text>`;
-    g += `<text x="416" y="74" text-anchor="middle" font-size="11" fill="#0f172a" font-family="${V9_FONT}">Désir, doute, défense (¡No…!)</text>`;
-    g += `<text x="416" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">Quiero que hables / ¡No hables!</text>`;
-    g += `<text x="416" y="126" text-anchor="middle" font-size="10" fill="#334155" font-family="${V9_FONT}">Voyelle inversée : -AR → -e | -ER/-IR → -a</text>`;
+    g += `<rect x="24" y="146" width="412" height="116" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>`;
+    g += `<text x="230" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6" font-family="${V9_FONT}">SUBJUNTIVO (Souhait / Ordre)</text>`;
+    g += `<text x="230" y="198" text-anchor="middle" font-size="12" fill="#0f172a" font-family="${V9_FONT}">Désir, doute, défense (¡No…!)</text>`;
+    g += `<text x="230" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6" font-family="${V9_FONT}">Quiero que hables / ¡No hables!</text>`;
+    g += `<text x="230" y="244" text-anchor="middle" font-size="12" fill="#334155" font-family="${V9_FONT}">Voyelle inversée : -AR → -e · -ER / -IR → -a</text>`;
     return wrapV9(
-      w,
-      h,
+      sw,
+      sh,
       g,
       c['cap'] ||
         'Opposition Indicativo (réalité) vs Subjuntivo (souhait, conseil, défense)',
@@ -3742,106 +3814,112 @@ export function SYNTAX_LANG(cfg: SyntaxLangConfig = {}, idPrefix?: string): stri
   const c = asObj(cfg);
   const mode = String(c['mode'] || 'en_wh');
   const quiz = Boolean(c['quiz']);
-  const w = 560,
+  let w = 560,
     h = 170;
   let g = defsArrow('v9sl', '#2563eb');
   if (mode === 'en_modals' || mode === 'en_modaux') {
-    const modals: [number, string, string, string, string, string, string][] = [
-      [18, 'MUST / MUSTN’T', 'Obligation / Interdiction', 'You must listen.', '#fee2e2', '#dc2626', '#991b1b'],
-      [152, 'SHOULD', 'Conseil (devrait)', 'You should revise.', '#fef3c7', '#d97706', '#92400e'],
-      [286, 'CAN / COULD', 'Capacité / Permission', 'She can swim.', '#dcfce7', '#059669', '#065f46'],
-      [420, 'MAY / MIGHT', 'Possibilité (peut-être)', 'It might rain.', '#dbeafe', '#2563eb', '#1e3a8a'],
+    w = 460;
+    h = 330;
+    const modals: [string, string, string, string, string, string][] = [
+      ['MUST / MUSTN’T', 'Obligation / Interdiction', 'You must listen.', '#fee2e2', '#dc2626', '#991b1b'],
+      ['SHOULD / SHOULDN’T', 'Conseil (devrait)', 'You should revise.', '#fef3c7', '#d97706', '#92400e'],
+      ['CAN / COULD', 'Capacité / Permission', 'She can swim.', '#dcfce7', '#059669', '#065f46'],
+      ['MAY / MIGHT', 'Possibilité (peut-être)', 'It might rain.', '#dbeafe', '#2563eb', '#1e3a8a'],
     ];
-    modals.forEach(([x, m, role, ex, bg, bd, fg]) => {
-      g += `<rect x="${x}" y="22" width="122" height="104" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`;
-      g += `<text x="${x + 61}" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="${fg}" font-family="${V9_FONT}">${m}</text>`;
-      g += `<text x="${x + 61}" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${quiz ? '?' : role}</text>`;
-      g += `<text x="${x + 61}" y="104" text-anchor="middle" font-size="9.5" font-style="italic" fill="${fg}" font-family="${V9_FONT}">${quiz ? '' : ex}</text>`;
+    modals.forEach(([m, role, ex, bg, bd, fg], i) => {
+      const y = 14 + i * 68;
+      g += `<rect x="20" y="${y}" width="420" height="58" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`;
+      g += `<text x="36" y="${y + 24}" font-size="12.5" font-weight="800" fill="${fg}" font-family="${V9_FONT}">${m}</text>`;
+      g += `<text x="36" y="${y + 44}" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${quiz ? '?' : role}</text>`;
+      g += `<text x="424" y="${y + 34}" text-anchor="end" font-size="12" font-style="italic" font-weight="700" fill="${fg}" font-family="${V9_FONT}">${quiz ? '' : ex}</text>`;
     });
-    g += `<text x="280" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Règle d’or : Modal (invariable, jamais de -s) + Base Verbale (sans TO)</text>`;
+    g += `<text x="230" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Règle d’or : Modal (invariable, sans -s) + Base Verbale (sans TO)</text>`;
   } else if (mode === 'es_gustar') {
-    g += `<rect x="18" y="28" width="154" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
-    g += `<text x="95" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">1. Pronom COI</text>`;
-    g += `<text x="95" y="78" text-anchor="middle" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">me / te / le</text>`;
-    g += `<text x="95" y="98" text-anchor="middle" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">nos / os / les</text>`;
+    w = 460;
+    h = 304;
+    g += `<rect x="24" y="14" width="412" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
+    g += `<text x="230" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">1. Pronom COI</text>`;
+    g += `<text x="230" y="64" text-anchor="middle" font-size="12" fill="#0f172a" font-family="${V9_FONT}">me / te / le / nos / os / les</text>`;
 
-    g += `<line x1="172" y1="74" x2="198" y2="74" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9sl)"/>`;
+    g += `<line x1="230" y1="84" x2="230" y2="104" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9sl)"/>`;
 
-    g += `<rect x="200" y="28" width="150" height="92" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="275" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" font-family="${V9_FONT}">2. GUSTA / GUSTAN</text>`;
-    g += `<text x="275" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">gusta + sg / infinitif</text>`;
-    g += `<text x="275" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">gustan + pluriel</text>`;
+    g += `<rect x="24" y="106" width="412" height="72" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
+    g += `<text x="230" y="130" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46" font-family="${V9_FONT}">2. GUSTA / GUSTAN</text>`;
+    g += `<text x="230" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">gusta + sing. ou infinitif · gustan + pluriel</text>`;
 
-    g += `<line x1="350" y1="74" x2="376" y2="74" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9sl)"/>`;
+    g += `<line x1="230" y1="180" x2="230" y2="200" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v9sl)"/>`;
 
-    g += `<rect x="378" y="28" width="164" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
-    g += `<text x="460" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" font-family="${V9_FONT}">3. Sujet inversé</text>`;
-    g += `<text x="460" y="78" text-anchor="middle" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">el fútbol / bailar</text>`;
-    g += `<text x="460" y="98" text-anchor="middle" font-size="10.5" fill="#0f172a" font-family="${V9_FONT}">los deportes</text>`;
+    g += `<rect x="24" y="202" width="412" height="66" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
+    g += `<text x="230" y="226" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" font-family="${V9_FONT}">3. Sujet inversé (placé après le verbe)</text>`;
+    g += `<text x="230" y="252" text-anchor="middle" font-size="12" fill="#0f172a" font-family="${V9_FONT}">el fútbol / bailar (gusta) · los deportes (gustan)</text>`;
 
-    g += `<text x="280" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Ex. : (A mí) me gusta el cine • (A ti) te gustan los libros.</text>`;
+    g += `<text x="230" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Ex. : (A mí) me gusta el cine · (A ti) te gustan los libros.</text>`;
   } else if (mode === 'es_diphtongues') {
-    const groups: [number, string, string, string, string, string, string][] = [
-      [18, 'E → IE', 'querer → quiero', 'pensar → pienso', '#dbeafe', '#2563eb', '#1e3a8a'],
-      [198, 'O → UE', 'poder → puedo', 'volver → vuelvo', '#dcfce7', '#059669', '#065f46'],
-      [378, 'E → I (affaib.)', 'pedir → pido', 'servir → sirvo', '#fef3c7', '#d97706', '#92400e'],
+    w = 460;
+    h = 292;
+    const groups: [string, string, string, string, string, string][] = [
+      ['E → IE', 'querer → quiero', 'pensar → pienso', '#dbeafe', '#2563eb', '#1e3a8a'],
+      ['O → UE', 'poder → puedo', 'volver → vuelvo', '#dcfce7', '#059669', '#065f46'],
+      ['E → I (affaib.)', 'pedir → pido', 'servir → sirvo', '#fef3c7', '#d97706', '#92400e'],
     ];
-    groups.forEach(([x, title, ex1, ex2, bg, bd, fg]) => {
-      g += `<rect x="${x}" y="22" width="164" height="104" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`;
-      g += `<text x="${x + 82}" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="${fg}" font-family="${V9_FONT}">${title}</text>`;
-      g += `<text x="${x + 82}" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${ex1}</text>`;
-      g += `<text x="${x + 82}" y="102" text-anchor="middle" font-size="11" fill="#0f172a" font-family="${V9_FONT}">${ex2}</text>`;
+    groups.forEach(([title, ex1, ex2, bg, bd, fg], i) => {
+      const y = 14 + i * 80;
+      g += `<rect x="24" y="${y}" width="412" height="68" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`;
+      g += `<text x="42" y="${y + 40}" font-size="13" font-weight="800" fill="${fg}" font-family="${V9_FONT}">${title}</text>`;
+      g += `<text x="210" y="${y + 30}" font-size="12" font-weight="700" fill="#0f172a" font-family="${V9_FONT}">${ex1}</text>`;
+      g += `<text x="210" y="${y + 52}" font-size="12" fill="#0f172a" font-family="${V9_FONT}">${ex2}</text>`;
     });
-    g += `<text x="280" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Attention : PAS de diphtongue à nosotros (queremos) et vosotros (queréis) !</text>`;
+    g += `<text x="230" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="${V9_INK}" font-family="${V9_FONT}">Règle : PAS de diphtongue à nosotros ni vosotros !</text>`;
   } else if (mode === 'es_ser_estar') {
-    g += `<rect x="18" y="20" width="166" height="128" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
-    g += `<text x="101" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">SER</text>`;
+    w = 460;
+    h = 308;
+    g += `<rect x="24" y="14" width="412" height="86" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
+    g += `<text x="230" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">SER</text>`;
     if (quiz) {
-      g += `<text x="101" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">?</text>`;
+      g += `<text x="230" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">?</text>`;
     } else {
-      g += `<text x="30" y="72" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• Identité, origine</text>`;
-      g += `<text x="30" y="94" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• Caractère durable</text>`;
-      g += `<text x="30" y="116" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• Heure, date, métier</text>`;
+      g += `<text x="40" y="62" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">• Identité, origine, nationalité, métier</text>`;
+      g += `<text x="40" y="84" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">• Caractère durable, heure et date</text>`;
     }
 
-    g += `<rect x="197" y="20" width="166" height="128" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
-    g += `<text x="280" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46" font-family="${V9_FONT}">ESTAR</text>`;
+    g += `<rect x="24" y="112" width="412" height="86" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2"/>`;
+    g += `<text x="230" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46" font-family="${V9_FONT}">ESTAR</text>`;
     if (quiz) {
-      g += `<text x="280" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#065f46" font-family="${V9_FONT}">?</text>`;
+      g += `<text x="230" y="170" text-anchor="middle" font-size="22" font-weight="800" fill="#065f46" font-family="${V9_FONT}">?</text>`;
     } else {
-      g += `<text x="209" y="72" font-size="11" fill="#065f46" font-family="${V9_FONT}">• Lieu (où ?)</text>`;
-      g += `<text x="209" y="94" font-size="11" fill="#065f46" font-family="${V9_FONT}">• État / humeur</text>`;
-      g += `<text x="209" y="116" font-size="11" fill="#065f46" font-family="${V9_FONT}">• Estar + gérondif</text>`;
+      g += `<text x="40" y="160" font-size="12" fill="#065f46" font-family="${V9_FONT}">• Lieu / localisation (¿Dónde está?)</text>`;
+      g += `<text x="40" y="182" font-size="12" fill="#065f46" font-family="${V9_FONT}">• État / humeur passager · Estar + gérondif</text>`;
     }
 
-    g += `<rect x="376" y="20" width="166" height="128" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
-    g += `<text x="459" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" font-family="${V9_FONT}">HAY</text>`;
+    g += `<rect x="24" y="210" width="412" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
+    g += `<text x="230" y="234" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" font-family="${V9_FONT}">HAY</text>`;
     if (quiz) {
-      g += `<text x="459" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#92400e" font-family="${V9_FONT}">?</text>`;
+      g += `<text x="230" y="268" text-anchor="middle" font-size="22" font-weight="800" fill="#92400e" font-family="${V9_FONT}">?</text>`;
     } else {
-      g += `<text x="388" y="72" font-size="11" fill="#92400e" font-family="${V9_FONT}">• « Il y a » (invariable)</text>`;
-      g += `<text x="388" y="94" font-size="11" fill="#92400e" font-family="${V9_FONT}">• + un/una, nombre</text>`;
-      g += `<text x="388" y="116" font-size="11" fill="#92400e" font-family="${V9_FONT}">• Jamais devant el/la</text>`;
+      g += `<text x="40" y="258" font-size="12" fill="#92400e" font-family="${V9_FONT}">• « Il y a » (invariable) + un/una/nombre</text>`;
+      g += `<text x="40" y="280" font-size="12" fill="#92400e" font-family="${V9_FONT}">• Jamais devant el / la / los / las</text>`;
     }
   } else if (mode === 'es_por_para') {
-    g += `<rect x="24" y="24" width="244" height="122" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>`;
-    g += `<text x="146" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">${quiz ? 'POR' : 'POR (cause, moyen, passage)'}</text>`;
+    w = 460;
+    h = 280;
+    g += `<rect x="24" y="14" width="412" height="120" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>`;
+    g += `<text x="230" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">${quiz ? 'POR' : 'POR (cause, moyen, passage)'}</text>`;
     if (quiz) {
-      g += `<text x="146" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">?</text>`;
+      g += `<text x="230" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b" font-family="${V9_FONT}">?</text>`;
     } else {
-      g += `<text x="40" y="78" font-size="11" fill="#991b1b" font-family="${V9_FONT}">• Cause : gracias por tu ayuda</text>`;
-      g += `<text x="40" y="102" font-size="11" fill="#991b1b" font-family="${V9_FONT}">• Passage : paso por el parque</text>`;
-      g += `<text x="40" y="126" font-size="11" fill="#991b1b" font-family="${V9_FONT}">• Moment : por la mañana</text>`;
+      g += `<text x="42" y="66" font-size="12" fill="#991b1b" font-family="${V9_FONT}">• Cause : gracias por tu ayuda</text>`;
+      g += `<text x="42" y="90" font-size="12" fill="#991b1b" font-family="${V9_FONT}">• Passage : paso por el parque</text>`;
+      g += `<text x="42" y="114" font-size="12" fill="#991b1b" font-family="${V9_FONT}">• Moment : por la mañana</text>`;
     }
 
-    g += `<rect x="292" y="24" width="244" height="122" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
-    g += `<text x="414" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">${quiz ? 'PARA' : 'PARA (but, destinataire, délai)'}</text>`;
+    g += `<rect x="24" y="146" width="412" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>`;
+    g += `<text x="230" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">${quiz ? 'PARA' : 'PARA (but, destinataire, délai)'}</text>`;
     if (quiz) {
-      g += `<text x="414" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">?</text>`;
+      g += `<text x="230" y="220" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a" font-family="${V9_FONT}">?</text>`;
     } else {
-      g += `<text x="308" y="78" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• But : estudio para aprobar</text>`;
-      g += `<text x="308" y="102" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• Destinataire : es para ti</text>`;
-      g += `<text x="308" y="126" font-size="11" fill="#1e3a8a" font-family="${V9_FONT}">• Date limite : para mañana</text>`;
+      g += `<text x="42" y="198" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">• But : estudio para aprobar</text>`;
+      g += `<text x="42" y="222" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">• Destinataire : es para ti</text>`;
+      g += `<text x="42" y="246" font-size="12" fill="#1e3a8a" font-family="${V9_FONT}">• Date limite : para mañana</text>`;
     }
   } else if (mode === 'en_passive') {
     g += `<rect x="30" y="22" width="140" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="100" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="${V9_FONT}">Shakespeare</text>`;

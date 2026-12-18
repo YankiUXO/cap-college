@@ -451,16 +451,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* 7. .fig & inline SVGs (+ svg-builders .figs / .v9-cap) */
-.cap-richtext svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-}
-
-.cap-svg-box svg {
+.cap-richtext svg,
+.cap-svg-box svg,
+.cap-richtext .fig svg {
   width: 100%;
-  max-width: 780px;
+  max-width: 680px;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -486,9 +481,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .cap-richtext .figs,
 .cap-svg-box .figs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  width: 100%;
   margin: 0.85rem 0;
 }
 
@@ -675,7 +672,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 .cap-svg-lightbox-canvas svg {
-  width: 100%;
+  width: min(100%, 960px);
   max-width: 100%;
   max-height: 78vh;
   height: auto;
@@ -1022,10 +1019,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
   .cap-explorer-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cap-fig-pair {
-    grid-template-columns: 1fr;
   }
 }
 
