@@ -28,7 +28,18 @@
       "lesson": [
         {
           "heading": "Les trois états physiques et le modèle particulaire",
-          "html": "<p>Observe un glaçon plongé dans un verre d’eau pétillante: le glaçon est à l’état <b>solide</b>, la boisson est à l’état <b>liquide</b> et les bulles qui s’échappent sont à l’état <b>gazeux</b>. En 4e, on relie désormais les propriétés visibles à notre échelle (échelle <b>macroscopique</b>) au comportement de minuscules entités invisibles à l’œil nu (échelle <b>microscopique</b>) grâce au <b>modèle particulaire</b>.</p><div class=\"law\">Dans le <b>modèle particulaire</b>, toute matière est représentée par de petites particules indéformables. D’un état physique à un autre, les particules elles-mêmes ne changent ni de taille ni de masse: seuls leur <b>espacement</b>, leur <b>organisation</b> et leur <b>agitation</b> évoluent.</div><table class=\"t\"><tr><th>État physique</th><th>Propriétés macroscopiques observables</th><th>Disposition microscopique des particules</th></tr><tr><td><b>Solide</b> compact (glace, fer, sel)</td><td>Possède une <b>forme propre</b> et un <b>volume propre</b>; quasiment incompressible (on peut le saisir entre les doigts).</td><td>État <b>compact et ordonné</b>: les particules sont très proches, liées fortement et vibrent à peine sur place.</td></tr><tr><td><b>Liquide</b> (eau liquide, huile, éthanol)</td><td>Pas de forme propre (épouse le récipient), mais possède un <b>volume propre</b>; au repos, sa <b>surface libre est plane et horizontale</b>.</td><td>État <b>compact et désordonné</b>: les particules restent en contact mais glissent les unes sur les autres.</td></tr><tr><td><b>Gaz</b> (vapeur d’eau, air, dioxygène)</td><td><b>Ni forme propre ni volume propre</b>: occupe tout l’espace offert (<b>expansible</b>) et son volume diminue si on pousse le piston d’une seringue bouchée (<b>compressible</b>).</td><td>État <b>dispersé et très agité</b>: les particules sont très éloignées, filent dans toutes les directions et rebondissent sur les parois.</td></tr></table><p>Attention au cas des <b>solides divisés</b> (sable, farine, sel en poudre): en tas ou dans un verre, l’ensemble épouse la forme du récipient, mais chaque grain pris isolément garde bien sa forme propre!</p>"
+          "html": "<p>Observe un glaçon plongé dans un verre d’eau pétillante: le glaçon est à l’état <b>solide</b>, la boisson est à l’état <b>liquide</b> et les bulles qui s’échappent sont à l’état <b>gazeux</b>. En 4e, on relie désormais les propriétés visibles à notre échelle (échelle <b>macroscopique</b>) au comportement de minuscules entités invisibles à l’œil nu (échelle <b>microscopique</b>) grâce au <b>modèle particulaire</b>.</p><div class=\"law\">Dans le <b>modèle particulaire</b>, toute matière est représentée par de petites particules indéformables. D’un état physique à un autre, les particules elles-mêmes ne changent ni de taille ni de masse: seuls leur <b>espacement</b>, leur <b>organisation</b> et leur <b>agitation</b> évoluent.</div><table class=\"t\"><tr><th>État physique</th><th>Propriétés macroscopiques observables</th><th>Disposition microscopique des particules</th></tr><tr><td><b>Solide</b> compact (glace, fer, sel)</td><td>Possède une <b>forme propre</b> et un <b>volume propre</b>; quasiment incompressible (on peut le saisir entre les doigts).</td><td>État <b>compact et ordonné</b>: les particules sont très proches, liées fortement et vibrent à peine sur place.</td></tr><tr><td><b>Liquide</b> (eau liquide, huile, éthanol)</td><td>Pas de forme propre (épouse le récipient), mais possède un <b>volume propre</b>; au repos, sa <b>surface libre est plane et horizontale</b>.</td><td>État <b>compact et désordonné</b>: les particules restent en contact mais glissent les unes sur les autres.</td></tr><tr><td><b>Gaz</b> (vapeur d’eau, air, dioxygène)</td><td><b>Ni forme propre ni volume propre</b>: occupe tout l’espace offert (<b>expansible</b>) et son volume diminue si on pousse le piston d’une seringue bouchée (<b>compressible</b>).</td><td>État <b>dispersé et très agité</b>: les particules sont très éloignées, filent dans toutes les directions et rebondissent sur les parois.</td></tr></table><p>Attention au cas des <b>solides divisés</b> (sable, farine, sel en poudre): en tas ou dans un verre, l’ensemble épouse la forme du récipient, mais chaque grain pris isolément garde bien sa forme propre!</p>",
+          "checkpoint": {
+            "question": "Lorsqu’un glaçon fond puis se vaporise, qu’advient-il des particules qui le constituent selon le modèle particulaire ?",
+            "options": [
+              "Elles se déforment et changent de masse selon le récipient",
+              "Seuls leur espacement et leur agitation varient (masse constante)",
+              "Elles deviennent plus légères et plus petites à l’état gazeux",
+              "Elles restent immobiles à l’état liquide comme à l’état solide"
+            ],
+            "answer": 1,
+            "explanation": "Dans le modèle particulaire, les particules sont indéformables : lors d’un changement d’état, elles gardent la même taille et la même masse ; seuls leur espacement, leur organisation et leur agitation évoluent."
+          }
         },
         {
           "heading": "Changements d’état, paliers de température et conservation",
@@ -46,15 +57,47 @@
                 "center": "Cycle des états"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "On chauffe un liquide inconnu à pression normale : pendant toute son ébullition, sa température continue d’augmenter sans palier horizontal. Que conclure ?",
+            "options": [
+              "C’est un corps pur qui change de nature chimique en bouillant",
+              "Sa masse augmente progressivement même dans un récipient fermé",
+              "C’est un mélange, sans palier de température constant"
+            ],
+            "answer": 2,
+            "explanation": "Sous pression atmosphérique normale (1 013 hPa), seul un corps pur présente un palier de température horizontal pendant son changement d’état ; si la température varie encore, il s’agit d’un mélange."
           }
         },
         {
           "heading": "Mesurer masse et volume et relier les deux grandeurs",
-          "html": "<p>Au laboratoire, confondre la <b>masse</b> (quantité de matière liée aux particules) et le <b>volume</b> (espace occupé) est une erreur fréquente. Chacune de ces grandeurs possède son instrument, son protocole et ses unités.</p><h3>Protocoles expérimentaux rigoureux</h3><ul><li><b>Mesurer la masse d’un liquide ou d’une poudre</b>: on pose le bécher vide sur la <b>balance électronique</b>, on appuie sur le bouton <b>Tare</b> (affichage remis à 0,0 g), puis on verse l’échantillon pour lire directement sa masse <b>m</b>.</li><li><b>Mesurer un volume liquide</b>: on utilise une <b>éprouvette graduée</b> posée sur une table horizontale. La surface de l’eau forme une légère courbure appelée <b>ménisque</b>: on place son œil exactement en face du <b>bas du ménisque</b> (après avoir vérifié la valeur d’une petite division!).</li><li><b>Volume d’un solide quelconque par déplacement d’eau</b>: on verse un volume initial d’eau <b>V<sub>1</sub></b>, on immerge délicatement le solide (sans éclaboussure et s’il ne se dissout pas), on lit le nouveau volume <b>V<sub>2</sub></b> et on calcule <b>V<sub>solide</sub> = V<sub>2</sub> − V<sub>1</sub></b>.</li></ul><table class=\"t\"><tr><th>Grandeur</th><th>Unité SI</th><th>Conversions indispensables en 4e</th></tr><tr><td><b>Masse (m)</b></td><td>kilogramme (<b>kg</b>)</td><td>1 kg = 1 000 g &nbsp;|&nbsp; 1 g = 1 000 mg &nbsp;|&nbsp; 1 t = 1 000 kg</td></tr><tr><td><b>Volume (V)</b></td><td>mètre cube (<b>m³</b>)</td><td>1 m³ = 1 000 dm³ = 1 000 L &nbsp;|&nbsp; <b>1 L = 1 dm³ = 1 000 mL</b> &nbsp;|&nbsp; <b>1 mL = 1 cm³</b></td></tr></table><div class=\"law\"><b>Pont vers la 4e — La masse volumique (ρ)</b>: à température donnée, la masse d’un échantillon homogène est proportionnelle à son volume. Le quotient caractérise le matériau:<div class=\"formula\">ρ = m ÷ V &nbsp;&nbsp; (soit m = ρ × V &nbsp; et &nbsp; V = m ÷ ρ)</div>Pour l’eau liquide pure: <b>ρ<sub>eau</sub> = 1,0 g/cm³ = 1,0 kg/L = 1 000 kg/m³</b>. Un corps insoluble <b>flotte</b> sur l’eau si <b>ρ &lt; 1,0 g/cm³</b> (huile: 0,92 g/cm³; glace: 0,92 g/cm³) et <b>coule</b> si <b>ρ &gt; 1,0 g/cm³</b> (fer: 7,9 g/cm³).</div><div class=\"ok\"><b>Exemple rédigé type DST (déplacement d’eau + identification)</b><br><i>Énoncé</i>: Un élève pèse un boulon métallique: m = 39,5 g. Il le plonge dans une éprouvette contenant V<sub>1</sub> = 30 mL d’eau; le niveau monte à V<sub>2</sub> = 35 mL. Calcule la masse volumique du boulon.<br>1. <b>Données et volume</b>: m = 39,5 g; V = V<sub>2</sub> − V<sub>1</sub> = 35 − 30 = 5 mL. Or 1 mL = 1 cm³, donc V = 5 cm³.<br>2. <b>Formule littérale</b>: ρ = m ÷ V.<br>3. <b>Application numérique</b>: ρ = 39,5 ÷ 5 = <b>7,9 g/cm³</b>.<br>4. <b>Conclusion</b>: La masse volumique du boulon vaut <b>7,9 g/cm³</b> (il s’agit d’acier/fer, et comme 7,9 g/cm³ &gt; 1,0 g/cm³, il coule dans l’eau).</div>"
+          "html": "<p>Au laboratoire, confondre la <b>masse</b> (quantité de matière liée aux particules) et le <b>volume</b> (espace occupé) est une erreur fréquente. Chacune de ces grandeurs possède son instrument, son protocole et ses unités.</p><h3>Protocoles expérimentaux rigoureux</h3><ul><li><b>Mesurer la masse d’un liquide ou d’une poudre</b>: on pose le bécher vide sur la <b>balance électronique</b>, on appuie sur le bouton <b>Tare</b> (affichage remis à 0,0 g), puis on verse l’échantillon pour lire directement sa masse <b>m</b>.</li><li><b>Mesurer un volume liquide</b>: on utilise une <b>éprouvette graduée</b> posée sur une table horizontale. La surface de l’eau forme une légère courbure appelée <b>ménisque</b>: on place son œil exactement en face du <b>bas du ménisque</b> (après avoir vérifié la valeur d’une petite division!).</li><li><b>Volume d’un solide quelconque par déplacement d’eau</b>: on verse un volume initial d’eau <b>V<sub>1</sub></b>, on immerge délicatement le solide (sans éclaboussure et s’il ne se dissout pas), on lit le nouveau volume <b>V<sub>2</sub></b> et on calcule <b>V<sub>solide</sub> = V<sub>2</sub> − V<sub>1</sub></b>.</li></ul><table class=\"t\"><tr><th>Grandeur</th><th>Unité SI</th><th>Conversions indispensables en 4e</th></tr><tr><td><b>Masse (m)</b></td><td>kilogramme (<b>kg</b>)</td><td>1 kg = 1 000 g &nbsp;|&nbsp; 1 g = 1 000 mg &nbsp;|&nbsp; 1 t = 1 000 kg</td></tr><tr><td><b>Volume (V)</b></td><td>mètre cube (<b>m³</b>)</td><td>1 m³ = 1 000 dm³ = 1 000 L &nbsp;|&nbsp; <b>1 L = 1 dm³ = 1 000 mL</b> &nbsp;|&nbsp; <b>1 mL = 1 cm³</b></td></tr></table><div class=\"law\"><b>Pont vers la 4e — La masse volumique (ρ)</b>: à température donnée, la masse d’un échantillon homogène est proportionnelle à son volume. Le quotient caractérise le matériau:<div class=\"formula\">ρ = m ÷ V &nbsp;&nbsp; (soit m = ρ × V &nbsp; et &nbsp; V = m ÷ ρ)</div>Pour l’eau liquide pure: <b>ρ<sub>eau</sub> = 1,0 g/cm³ = 1,0 kg/L = 1 000 kg/m³</b>. Un corps insoluble <b>flotte</b> sur l’eau si <b>ρ &lt; 1,0 g/cm³</b> (huile: 0,92 g/cm³; glace: 0,92 g/cm³) et <b>coule</b> si <b>ρ &gt; 1,0 g/cm³</b> (fer: 7,9 g/cm³).</div><div class=\"ok\"><b>Exemple rédigé type DST (déplacement d’eau + identification)</b><br><i>Énoncé</i>: Un élève pèse un boulon métallique: m = 39,5 g. Il le plonge dans une éprouvette contenant V<sub>1</sub> = 30 mL d’eau; le niveau monte à V<sub>2</sub> = 35 mL. Calcule la masse volumique du boulon.<br>1. <b>Données et volume</b>: m = 39,5 g; V = V<sub>2</sub> − V<sub>1</sub> = 35 − 30 = 5 mL. Or 1 mL = 1 cm³, donc V = 5 cm³.<br>2. <b>Formule littérale</b>: ρ = m ÷ V.<br>3. <b>Application numérique</b>: ρ = 39,5 ÷ 5 = <b>7,9 g/cm³</b>.<br>4. <b>Conclusion</b>: La masse volumique du boulon vaut <b>7,9 g/cm³</b> (il s’agit d’acier/fer, et comme 7,9 g/cm³ &gt; 1,0 g/cm³, il coule dans l’eau).</div>",
+          "checkpoint": {
+            "question": "Un boulon insoluble de masse m = 27 g fait monter l’eau d’une éprouvette graduée de V₁ = 40 mL à V₂ = 50 mL. Quelle est sa masse volumique ρ ?",
+            "options": [
+              "0,54 g/cm³ (en divisant par 50 mL)",
+              "0,675 g/cm³ (en divisant par 40 mL)",
+              "270 g/cm³ (en multipliant 27 par 10)",
+              "2,7 g/cm³ (car V = 10 mL = 10 cm³)"
+            ],
+            "answer": 3,
+            "explanation": "Par déplacement d’eau, le volume du solide vaut V = V₂ − V₁ = 50 − 40 = 10 mL = 10 cm³. Avec ρ = m ÷ V, on obtient 27 ÷ 10 = 2,7 g/cm³."
+          }
         },
         {
           "heading": "Corps purs, mélanges, miscibilité et dissolution",
-          "html": "<p>Un <b>corps pur</b> est constitué d’une seule espèce chimique (eau distillée, dioxygène pur, fer pur), tandis qu’un <b>mélange</b> réunit au moins deux espèces chimiques différentes (eau minérale, air, laiton).</p><ul><li><b>Mélange homogène</b>: on ne distingue pas ses constituants à l’œil nu après agitation (eau sucrée, eau + sirop de menthe: deux liquides <b>miscibles</b>).</li><li><b>Mélange hétérogène</b>: on distingue au moins deux constituants à l’œil nu (eau boueuse, jus d’orange avec pulpe, eau + huile: deux liquides <b>non miscibles</b> séparables avec une <b>ampoule à décanter</b>, l’huile moins dense surnageant au-dessus de l’eau).</li></ul><div class=\"law\"><b>Dissolution et conservation de la masse</b>: lorsqu’un solide ou un gaz (le <b>soluté</b>) se disperse à l’échelle microscopique dans un liquide (le <b>solvant</b>, l’eau pour une <i>solution aqueuse</i>), on obtient une <b>solution</b>. Toutes les particules du soluté sont présentes dans le liquide: la masse totale se conserve!<div class=\"formula\">m<sub>solution</sub> = m<sub>solvant</sub> + m<sub>soluté</sub></div></div><p>On ne peut pas dissoudre une quantité infinie de soluté dans un volume donné de solvant: la masse maximale dissoute par litre de solvant s’appelle la <b>solubilité</b> (à 20 °C dans l’eau: environ <b>360 g/L</b> pour le sel et près de <b>2 000 g/L</b> pour le sucre). Au-delà de cette limite, la solution est <b>saturée</b>: l’excédent de solide reste visible au fond et le mélange global devient hétérogène.</p><div class=\"ok\"><b>Exemple rédigé type DST (masse et saturation d’une solution)</b><br><i>Énoncé</i>: On verse 15 g de sel puis 85 g de sel supplémentaire (soit 100 g au total) dans V = 250 mL d’eau (ρ<sub>eau</sub> = 1,0 g/mL; solubilité du sel = 360 g/L). Tout le sel peut-il se dissoudre? Quelle est la masse finale dans le bécher?<br>1. <b>Conversion SI / litre</b>: V = 250 mL = 0,25 L; masse de l’eau m<sub>eau</sub> = 250 g.<br>2. <b>Masse maximale dissoluble</b>: m<sub>max</sub> = s × V = 360 g/L × 0,25 L = <b>90 g</b>.<br>3. <b>Analyse et conclusion</b>: Comme 100 g &gt; 90 g, la solution est <b>saturée</b>: 90 g de sel sont dissous et 10 g restent solides au fond. La masse totale dans le bécher reste conservée: m<sub>totale</sub> = 250 + 100 = <b>350 g</b>.</div>"
+          "html": "<p>Un <b>corps pur</b> est constitué d’une seule espèce chimique (eau distillée, dioxygène pur, fer pur), tandis qu’un <b>mélange</b> réunit au moins deux espèces chimiques différentes (eau minérale, air, laiton).</p><ul><li><b>Mélange homogène</b>: on ne distingue pas ses constituants à l’œil nu après agitation (eau sucrée, eau + sirop de menthe: deux liquides <b>miscibles</b>).</li><li><b>Mélange hétérogène</b>: on distingue au moins deux constituants à l’œil nu (eau boueuse, jus d’orange avec pulpe, eau + huile: deux liquides <b>non miscibles</b> séparables avec une <b>ampoule à décanter</b>, l’huile moins dense surnageant au-dessus de l’eau).</li></ul><div class=\"law\"><b>Dissolution et conservation de la masse</b>: lorsqu’un solide ou un gaz (le <b>soluté</b>) se disperse à l’échelle microscopique dans un liquide (le <b>solvant</b>, l’eau pour une <i>solution aqueuse</i>), on obtient une <b>solution</b>. Toutes les particules du soluté sont présentes dans le liquide: la masse totale se conserve!<div class=\"formula\">m<sub>solution</sub> = m<sub>solvant</sub> + m<sub>soluté</sub></div></div><p>On ne peut pas dissoudre une quantité infinie de soluté dans un volume donné de solvant: la masse maximale dissoute par litre de solvant s’appelle la <b>solubilité</b> (à 20 °C dans l’eau: environ <b>360 g/L</b> pour le sel et près de <b>2 000 g/L</b> pour le sucre). Au-delà de cette limite, la solution est <b>saturée</b>: l’excédent de solide reste visible au fond et le mélange global devient hétérogène.</p><div class=\"ok\"><b>Exemple rédigé type DST (masse et saturation d’une solution)</b><br><i>Énoncé</i>: On verse 15 g de sel puis 85 g de sel supplémentaire (soit 100 g au total) dans V = 250 mL d’eau (ρ<sub>eau</sub> = 1,0 g/mL; solubilité du sel = 360 g/L). Tout le sel peut-il se dissoudre? Quelle est la masse finale dans le bécher?<br>1. <b>Conversion SI / litre</b>: V = 250 mL = 0,25 L; masse de l’eau m<sub>eau</sub> = 250 g.<br>2. <b>Masse maximale dissoluble</b>: m<sub>max</sub> = s × V = 360 g/L × 0,25 L = <b>90 g</b>.<br>3. <b>Analyse et conclusion</b>: Comme 100 g &gt; 90 g, la solution est <b>saturée</b>: 90 g de sel sont dissous et 10 g restent solides au fond. La masse totale dans le bécher reste conservée: m<sub>totale</sub> = 250 + 100 = <b>350 g</b>.</div>",
+          "checkpoint": {
+            "question": "On verse 50 g de sel dans 100 mL (100 g) d’eau à 20 °C, sachant que la solubilité du sel vaut 360 g/L (soit 36 g maximum dans 100 mL). Quel est l’état final du bécher ?",
+            "options": [
+              "36 g dissous, 14 g solides au fond (solution saturée) et masse totale 150 g",
+              "50 g dissous entièrement (solution homogène) et masse totale 150 g",
+              "36 g dissous, 14 g solides au fond et masse totale ramenée à 136 g",
+              "Aucun sel ne se dissout car la solution est déjà saturée dès 1 g versé"
+            ],
+            "answer": 0,
+            "explanation": "Comme 50 g dépasse la limite de solubilité (36 g pour 100 mL), la solution est saturée : 36 g se dissolvent, 14 g restent visibles au fond et la masse totale reste conservée (100 + 50 = 150 g)."
+          }
         },
         {
           "heading": "Techniques de séparation et tests d’identification",
@@ -72,11 +115,32 @@
                 "bw": 170
               }
             ]
+          },
+          "checkpoint": {
+            "question": "On filtre une eau boueuse et salée et on recueille un filtrat parfaitement limpide. Quelle affirmation est exacte à propos de ce filtrat ?",
+            "options": [
+              "C’est de l’eau pure, car tout liquide limpide et incolore est un corps pur",
+              "Il contient encore le sel dissous : seule la distillation en extrait l’eau pure",
+              "Le papier filtre a retenu le sel dissous dans le résidu et laissé passer la boue",
+              "Une simple ampoule à décanter suffit ensuite pour séparer le sel dissous"
+            ],
+            "answer": 1,
+            "explanation": "La filtration retient uniquement les particules solides en suspension (la boue) et ne retire jamais les espèces dissoutes : pour séparer l’eau du sel, il faut distiller le filtrat."
           }
         },
         {
           "heading": "Pièges classiques au DST et méthode de vérification",
-          "html": "<div class=\"warn\"><b>Piège n°1 au collège: confondre « fondre » (fusion) et « se dissoudre » (dissolution)!</b><br>• <b>Fondre</b> nécessite de <b>chauffer un seul corps</b> qui passe de l’état solide à l’état liquide (le chocolat fond au soleil, la glace fond à 0 °C).<br>• <b>Se dissoudre</b> nécessite <b>deux corps</b> (un soluté dispersé dans un solvant liquide, sans forcément chauffer: le sel se dissout dans l’eau froide, il ne fond qu’au-dessus de 800 °C!).</div><table class=\"t\"><tr><th>Erreur fréquente en contrôle</th><th>Correction attendue sur la copie</th></tr><tr><td>Écrire qu’une eau limpide et incolore est forcément un corps pur</td><td>Faux: l’eau minérale ou l’eau salée filtrée est limpide (<b>mélange homogène</b>) mais laisse un résidu blanc après vaporisation.</td></tr><tr><td>Croire que le sucre dissous « disparaît » et ne pèse plus rien</td><td>Le sucre devient invisible à l’œil nu mais ses molécules sont intactes: <b>m<sub>solution</sub> = m<sub>eau</sub> + m<sub>sucre</sub></b>.</td></tr><tr><td>Lire le haut du ménisque ou tenir l’éprouvette à la main</td><td>Poser l’éprouvette à plat et placer l’œil en face du <b>bas du ménisque</b>.</td></tr><tr><td>Confondre 1 mL et 1 dm³ dans un calcul de ρ</td><td>Retenir les deux égalités phares: <b>1 L = 1 dm³</b> et <b>1 mL = 1 cm³</b>.</td></tr><tr><td>Vouloir dessaler l’eau de mer par filtration</td><td>Les ions du sel dissous traversent le filtre: seule la <b>distillation</b> sépare l’eau pure du sel dissous.</td></tr></table><div class=\"ok\"><b>Méthode express en 5 réflexes au DST</b>: 1) Préciser l’échelle (macroscopique ou particules); 2) Justifier un corps pur par l’existence d’un <b>palier horizontal</b>; 3) Poser la formule littérale avant les nombres; 4) Vérifier la cohérence des unités (g avec cm³ donne g/cm³); 5) Rédiger une phrase-réponse complète avec l’unité.</div>"
+          "html": "<div class=\"warn\"><b>Piège n°1 au collège: confondre « fondre » (fusion) et « se dissoudre » (dissolution)!</b><br>• <b>Fondre</b> nécessite de <b>chauffer un seul corps</b> qui passe de l’état solide à l’état liquide (le chocolat fond au soleil, la glace fond à 0 °C).<br>• <b>Se dissoudre</b> nécessite <b>deux corps</b> (un soluté dispersé dans un solvant liquide, sans forcément chauffer: le sel se dissout dans l’eau froide, il ne fond qu’au-dessus de 800 °C!).</div><table class=\"t\"><tr><th>Erreur fréquente en contrôle</th><th>Correction attendue sur la copie</th></tr><tr><td>Écrire qu’une eau limpide et incolore est forcément un corps pur</td><td>Faux: l’eau minérale ou l’eau salée filtrée est limpide (<b>mélange homogène</b>) mais laisse un résidu blanc après vaporisation.</td></tr><tr><td>Croire que le sucre dissous « disparaît » et ne pèse plus rien</td><td>Le sucre devient invisible à l’œil nu mais ses molécules sont intactes: <b>m<sub>solution</sub> = m<sub>eau</sub> + m<sub>sucre</sub></b>.</td></tr><tr><td>Lire le haut du ménisque ou tenir l’éprouvette à la main</td><td>Poser l’éprouvette à plat et placer l’œil en face du <b>bas du ménisque</b>.</td></tr><tr><td>Confondre 1 mL et 1 dm³ dans un calcul de ρ</td><td>Retenir les deux égalités phares: <b>1 L = 1 dm³</b> et <b>1 mL = 1 cm³</b>.</td></tr><tr><td>Vouloir dessaler l’eau de mer par filtration</td><td>Les ions du sel dissous traversent le filtre: seule la <b>distillation</b> sépare l’eau pure du sel dissous.</td></tr></table><div class=\"ok\"><b>Méthode express en 5 réflexes au DST</b>: 1) Préciser l’échelle (macroscopique ou particules); 2) Justifier un corps pur par l’existence d’un <b>palier horizontal</b>; 3) Poser la formule littérale avant les nombres; 4) Vérifier la cohérence des unités (g avec cm³ donne g/cm³); 5) Rédiger une phrase-réponse complète avec l’unité.</div>",
+          "checkpoint": {
+            "question": "Sur sa copie de DST, un élève écrit : « Dans le verre d’eau froide, le sucre fond rapidement. » Quelle erreur précise lui reproche le correcteur ?",
+            "options": [
+              "Confondre fusion (un corps chauffé) et dissolution (soluté dans un solvant)",
+              "Croire que l’eau froide dissout plus vite le sucre que l’eau chaude",
+              "Oublier que la masse du sucre disparaît totalement quand il devient invisible"
+            ],
+            "answer": 0,
+            "explanation": "Piège classique au collège : « fondre » (fusion) concerne un seul corps passant du solide au liquide par chauffage, tandis que le sucre dans l’eau subit une dissolution."
+          }
         }
       ],
       "keys": [
@@ -824,6 +888,17 @@
                 ]
               ]
             }
+          },
+          "checkpoint": {
+            "question": "Dans une boucle fermée comportant une pile, une lampe en bon état et une diode, la lampe reste éteinte. Quelle est la cause ?",
+            "options": [
+              "Une diode ne laisse passer le courant que dans un montage en dérivation",
+              "Le courant sort par la borne − de la pile et s’arrête avant la lampe",
+              "La diode est en sens bloquant, opposée au sens conventionnel (+ vers −)",
+              "Les fils de connexion en cuivre agissent comme des isolants électriques"
+            ],
+            "answer": 2,
+            "explanation": "À l’extérieur du générateur, le courant circule de la borne + vers la borne − ; une diode ne conduit le courant que si la pointe de son triangle suit ce sens passant."
           }
         },
         {
@@ -832,6 +907,17 @@
           "widget": {
             "id": "labo_lois_elec",
             "mode": "serie"
+          },
+          "checkpoint": {
+            "question": "Une DEL allumée est traversée par une intensité de 18 mA. Comment noter et convertir correctement cette mesure en ampères (A) ?",
+            "options": [
+              "I = 0,018 A",
+              "A = 0,018 I",
+              "I = 18 000 A",
+              "I = 0,18 A"
+            ],
+            "answer": 0,
+            "explanation": "On écrit toujours I = valeur + unité ; pour passer des milliampères (mA) aux ampères (A), on divise par 1 000 (3 rangs vers la gauche) : 18 mA = 0,018 A."
           }
         },
         {
@@ -868,6 +954,17 @@
                 ]
               ]
             }
+          },
+          "checkpoint": {
+            "question": "Sur un multimètre utilisé en ampèremètre sur le calibre 200 mA, l’écran affiche « 1. » à gauche. Que signifie cet affichage ?",
+            "options": [
+              "L’intensité mesurée vaut exactement 1 A dans toute la boucle",
+              "Les bornes mA et COM sont inversées : il suffit d’inverser les fils",
+              "L’ampèremètre a été branché en série au lieu d’être en dérivation",
+              "Calibre trop petit (dépassement) : ouvrir le circuit et passer sur 10 A"
+            ],
+            "answer": 3,
+            "explanation": "L’affichage « 1. » signale un dépassement de calibre (intensité supérieure à 200 mA) : on ouvre le circuit pour passer sur la borne 10 A et le calibre 10 A."
           }
         },
         {
@@ -905,6 +1002,16 @@
                 ]
               ]
             }
+          },
+          "checkpoint": {
+            "question": "Dans un circuit en série comprenant une pile et deux lampes L₁ et L₂ différentes, on mesure I₁ = 150 mA juste avant L₁. Que mesure-t-on après L₂ ?",
+            "options": [
+              "Moins de 150 mA, car une partie du courant est usée par les lampes",
+              "150 mA exactement, d’après la loi d’unicité de l’intensité en série",
+              "75 mA, car les deux lampes se partagent l’intensité par moitié"
+            ],
+            "answer": 1,
+            "explanation": "Le courant ne s’use pas : dans un circuit en série (une seule boucle), la loi d’unicité impose la même intensité (150 mA) en tout point, quel que soit l’ordre des dipôles."
           }
         },
         {
@@ -947,15 +1054,47 @@
                 ]
               ]
             }
+          },
+          "checkpoint": {
+            "question": "Dans un circuit en dérivation à deux branches dérivées, l’intensité principale vaut I = 0,65 A et la première branche reçoit I₁ = 0,25 A. Que vaut I₂ ?",
+            "options": [
+              "0,65 A (intensité identique dans toutes les branches dérivées)",
+              "0,90 A (en additionnant 0,65 A et 0,25 A)",
+              "0,40 A (d’après la loi d’additivité I = I₁ + I₂)",
+              "0,325 A (le courant se partage toujours en deux parts égales)"
+            ],
+            "answer": 2,
+            "explanation": "D’après la loi d’additivité des intensités en dérivation, I = I₁ + I₂ ; on calcule donc l’intensité dans l’autre branche par soustraction : I₂ = 0,65 − 0,25 = 0,40 A."
           }
         },
         {
           "heading": "L’intensité nominale (le robot)",
-          "html": "<div class=\"law\">L’<b>intensité nominale</b> est l’intensité dont un appareil a besoin pour <b>fonctionner normalement</b>. Elle est indiquée sur le culot de la lampe.</div>\n<table class=\"t\"><tr><th>Comparaison</th><th>Éclat de la lampe</th></tr>\n<tr><td>I nettement inférieure à I<sub>nom</sub></td><td>Brille faiblement</td></tr>\n<tr><td>I proche de I<sub>nom</sub></td><td>Brille normalement</td></tr>\n<tr><td>I supérieure à I<sub>nom</sub></td><td><b>Surintensité</b>: brille très fort, risque de griller</td></tr></table>\n<p><b>Le robot de Chloé</b>: deux lampes en série (300 mA et 200 mA). On mesure 185,6 mA partout → l’hypothèse « intensités différentes » est <b>réfutée</b>. La lampe de 200 mA brille le plus, car 185,6 mA est proche de 200 mA; celle de 300 mA brille faiblement.</p>"
+          "html": "<div class=\"law\">L’<b>intensité nominale</b> est l’intensité dont un appareil a besoin pour <b>fonctionner normalement</b>. Elle est indiquée sur le culot de la lampe.</div>\n<table class=\"t\"><tr><th>Comparaison</th><th>Éclat de la lampe</th></tr>\n<tr><td>I nettement inférieure à I<sub>nom</sub></td><td>Brille faiblement</td></tr>\n<tr><td>I proche de I<sub>nom</sub></td><td>Brille normalement</td></tr>\n<tr><td>I supérieure à I<sub>nom</sub></td><td><b>Surintensité</b>: brille très fort, risque de griller</td></tr></table>\n<p><b>Le robot de Chloé</b>: deux lampes en série (300 mA et 200 mA). On mesure 185,6 mA partout → l’hypothèse « intensités différentes » est <b>réfutée</b>. La lampe de 200 mA brille le plus, car 185,6 mA est proche de 200 mA; celle de 300 mA brille faiblement.</p>",
+          "checkpoint": {
+            "question": "Deux lampes d’intensités nominales différentes (100 mA et 300 mA) sont branchées en série dans un circuit où I = 95 mA. Quel éclat observe-t-on ?",
+            "options": [
+              "La lampe 100 mA brille normalement ; celle de 300 mA brille faiblement",
+              "La lampe 300 mA brille le plus fort car son intensité nominale est élevée",
+              "Les deux lampes ont le même éclat car elles reçoivent la même intensité"
+            ],
+            "answer": 0,
+            "explanation": "En série, les deux lampes reçoivent 95 mA : celle de 100 mA est proche de son intensité nominale (éclat normal), tandis que celle de 300 mA est très en dessous de I_nom (éclat faible)."
+          }
         },
         {
           "heading": "Les pièges du DST et la méthode",
-          "html": "<table class=\"t\"><tr><th>Piège</th><th>Ce qu’il faut faire</th></tr>\n<tr><td>Oublier l’unité ou additionner des mA et des A</td><td>Tout convertir dans la même unité <b>avant</b> de calculer, et toujours écrire l’unité</td></tr>\n<tr><td>Croire que la lampe la plus proche de la borne + brille plus</td><td>En série, l’intensité est la même partout: la position ne compte pas</td></tr>\n<tr><td>Croire que le courant « s’use » après une lampe</td><td>Non: même intensité avant et après un dipôle en série</td></tr>\n<tr><td>Brancher l’ampèremètre en dérivation</td><td>Toujours <b>en série</b>, entrée A/mA, sortie COM</td></tr>\n<tr><td>Choisir un calibre inférieur à la valeur</td><td>Plus petit calibre <b>supérieur</b> à la valeur</td></tr>\n<tr><td>Confondre les deux lois</td><td>Série = <b>même</b> intensité; dérivation = <b>somme</b></td></tr>\n<tr><td>Ne pas justifier</td><td>Toujours <b>nommer la loi</b> utilisée</td></tr>\n<tr><td>Confondre intensité nominale et intensité mesurée</td><td>L’intensité réelle est celle du circuit; on la <b>compare</b> à la nominale</td></tr></table>\n<div class=\"ok\"><b>Méthode de réponse</b>: 1) Série ou dérivation? 2) Quelle loi? 3) Formule 4) Calcul 5) Résultat avec unité + phrase.</div>"
+          "html": "<table class=\"t\"><tr><th>Piège</th><th>Ce qu’il faut faire</th></tr>\n<tr><td>Oublier l’unité ou additionner des mA et des A</td><td>Tout convertir dans la même unité <b>avant</b> de calculer, et toujours écrire l’unité</td></tr>\n<tr><td>Croire que la lampe la plus proche de la borne + brille plus</td><td>En série, l’intensité est la même partout: la position ne compte pas</td></tr>\n<tr><td>Croire que le courant « s’use » après une lampe</td><td>Non: même intensité avant et après un dipôle en série</td></tr>\n<tr><td>Brancher l’ampèremètre en dérivation</td><td>Toujours <b>en série</b>, entrée A/mA, sortie COM</td></tr>\n<tr><td>Choisir un calibre inférieur à la valeur</td><td>Plus petit calibre <b>supérieur</b> à la valeur</td></tr>\n<tr><td>Confondre les deux lois</td><td>Série = <b>même</b> intensité; dérivation = <b>somme</b></td></tr>\n<tr><td>Ne pas justifier</td><td>Toujours <b>nommer la loi</b> utilisée</td></tr>\n<tr><td>Confondre intensité nominale et intensité mesurée</td><td>L’intensité réelle est celle du circuit; on la <b>compare</b> à la nominale</td></tr></table>\n<div class=\"ok\"><b>Méthode de réponse</b>: 1) Série ou dérivation? 2) Quelle loi? 3) Formule 4) Calcul 5) Résultat avec unité + phrase.</div>",
+          "checkpoint": {
+            "question": "Au DST sur un circuit en dérivation, un élève additionne directement I₁ = 150 mA et I₂ = 0,4 A et écrit « I = 150,4 ». Quels pièges de méthode a-t-il manqués ?",
+            "options": [
+              "Il aurait dû appliquer l’unicité et garder les mA sans conversion",
+              "Il aurait dû multiplier 150 par 0,4 puis supprimer l’unité finale",
+              "Il aurait dû inverser les bornes COM et A avant d’additionner I₁ et I₂",
+              "Il a mêlé mA et A sans convertir (0,4 A = 400 mA) et omis la loi et l’unité"
+            ],
+            "answer": 3,
+            "explanation": "Réflexe DST : toujours nommer la loi (ici additivité), convertir dans la même unité avant tout calcul (150 mA + 400 mA = 550 mA = 0,55 A) et conclure par une phrase avec l’unité."
+          }
         },
         {
           "heading": "Mini-labo: observe les lois",
@@ -4815,7 +4954,18 @@
       "lesson": [
         {
           "heading": "La tension électrique, ses unités et les cas particuliers",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si l’intensité est le débit d’eau, la tension U (en volts V) est la « hauteur de chute » qui pousse le courant entre deux points : c’est pour cela qu’un voltmètre se branche toujours en dérivation entre deux bornes.</p>\n<p>Une pile plate posée seule sur la paillasse porte l’inscription <b>4,5 V</b>: aucun courant ne circule (<b>I = 0 A</b>), et pourtant il existe déjà une <b>tension électrique</b> entre ses deux lames! Par analogie avec une cascade d’eau, l’intensité <b>I</b> correspond au débit d’eau qui s’écoule, tandis que la tension <b>U</b> correspond à la <b>différence de hauteur</b> entre le bassin du haut et celui du bas.</p><div class=\"law\">La <b>tension électrique</b>, notée <b>U</b>, traduit la différence d’état électrique <b>entre les deux bornes</b> d’un dipôle. Son unité légale (SI) est le <b>volt</b>, de symbole <b>V</b>. Rigueur de vocabulaire: un courant <i>traverse</i> un dipôle, mais une tension existe toujours <i>aux bornes</i> d’un dipôle.</div><table class=\"t\"><tr><th>Conversions usuelles</th><th>Ordres de grandeur à connaître</th></tr><tr><td><b>1 V = 1 000 mV</b> (V → mV: × 1 000)</td><td>Pile bâton: 1,5 V &nbsp;|&nbsp; Port USB: 5 V &nbsp;|&nbsp; Pile rectangulaire: 9 V</td></tr><tr><td><b>1 mV = 0,001 V</b> (mV → V: ÷ 1 000)</td><td>Batterie de voiture: 12 V &nbsp;|&nbsp; Seuil de sécurité en milieu humide: <b>24 V</b></td></tr><tr><td><b>1 kV = 1 000 V</b> (kV → V: × 1 000)</td><td>Prise du secteur domestique: <b>230 V</b> (danger mortel d’électrocution) &nbsp;|&nbsp; Ligne THT: 400 kV</td></tr></table><h3>Quatre cas particuliers classiques au contrôle</h3><table class=\"t\"><tr><th>Situation du dipôle</th><th>Tension U à ses bornes</th><th>Explication physique</th></tr><tr><td>Générateur isolé (hors circuit)</td><td><b>U ≠ 0 V</b> (ex. 4,5 V)</td><td>La différence d’état électrique existe entre ses bornes + et − même sans courant.</td></tr><tr><td>Récepteur isolé (lampe hors circuit)</td><td><b>U = 0 V</b></td><td>Sans générateur, ses deux bornes sont au même état électrique.</td></tr><tr><td>Fil de connexion ou <b>interrupteur fermé</b></td><td><b>U = 0 V</b></td><td>Ses deux extrémités se touchent électriquement: aucune différence d’état.</td></tr><tr><td><b>Interrupteur ouvert</b> dans un circuit alimenté</td><td><b>U = U<sub>G</sub> ≠ 0 V</b></td><td>Ses deux bornes sont reliées chacune à une borne du générateur: toute la tension du générateur s’y retrouve!</td></tr></table>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si l’intensité est le débit d’eau, la tension U (en volts V) est la « hauteur de chute » qui pousse le courant entre deux points : c’est pour cela qu’un voltmètre se branche toujours en dérivation entre deux bornes.</p>\n<p>Une pile plate posée seule sur la paillasse porte l’inscription <b>4,5 V</b>: aucun courant ne circule (<b>I = 0 A</b>), et pourtant il existe déjà une <b>tension électrique</b> entre ses deux lames! Par analogie avec une cascade d’eau, l’intensité <b>I</b> correspond au débit d’eau qui s’écoule, tandis que la tension <b>U</b> correspond à la <b>différence de hauteur</b> entre le bassin du haut et celui du bas.</p><div class=\"law\">La <b>tension électrique</b>, notée <b>U</b>, traduit la différence d’état électrique <b>entre les deux bornes</b> d’un dipôle. Son unité légale (SI) est le <b>volt</b>, de symbole <b>V</b>. Rigueur de vocabulaire: un courant <i>traverse</i> un dipôle, mais une tension existe toujours <i>aux bornes</i> d’un dipôle.</div><table class=\"t\"><tr><th>Conversions usuelles</th><th>Ordres de grandeur à connaître</th></tr><tr><td><b>1 V = 1 000 mV</b> (V → mV: × 1 000)</td><td>Pile bâton: 1,5 V &nbsp;|&nbsp; Port USB: 5 V &nbsp;|&nbsp; Pile rectangulaire: 9 V</td></tr><tr><td><b>1 mV = 0,001 V</b> (mV → V: ÷ 1 000)</td><td>Batterie de voiture: 12 V &nbsp;|&nbsp; Seuil de sécurité en milieu humide: <b>24 V</b></td></tr><tr><td><b>1 kV = 1 000 V</b> (kV → V: × 1 000)</td><td>Prise du secteur domestique: <b>230 V</b> (danger mortel d’électrocution) &nbsp;|&nbsp; Ligne THT: 400 kV</td></tr></table><h3>Quatre cas particuliers classiques au contrôle</h3><table class=\"t\"><tr><th>Situation du dipôle</th><th>Tension U à ses bornes</th><th>Explication physique</th></tr><tr><td>Générateur isolé (hors circuit)</td><td><b>U ≠ 0 V</b> (ex. 4,5 V)</td><td>La différence d’état électrique existe entre ses bornes + et − même sans courant.</td></tr><tr><td>Récepteur isolé (lampe hors circuit)</td><td><b>U = 0 V</b></td><td>Sans générateur, ses deux bornes sont au même état électrique.</td></tr><tr><td>Fil de connexion ou <b>interrupteur fermé</b></td><td><b>U = 0 V</b></td><td>Ses deux extrémités se touchent électriquement: aucune différence d’état.</td></tr><tr><td><b>Interrupteur ouvert</b> dans un circuit alimenté</td><td><b>U = U<sub>G</sub> ≠ 0 V</b></td><td>Ses deux bornes sont reliées chacune à une borne du générateur: toute la tension du générateur s’y retrouve!</td></tr></table>",
+          "checkpoint": {
+            "question": "Dans un circuit alimenté par une pile de 4,5 V, l’interrupteur est ouvert et la lampe est éteinte (I = 0 A). Quelle est la tension U aux bornes de l’interrupteur ouvert ?",
+            "options": [
+              "0 V, car aucun courant électrique ne circule dans la boucle ouverte",
+              "4,5 V, car ses deux bornes restent reliées à celles du générateur",
+              "2,25 V, car la lampe éteinte et l’interrupteur se partagent 4,5 V",
+              "0 V également aux bornes de la pile isolée posée sur la paillasse"
+            ],
+            "answer": 1,
+            "explanation": "Une tension existe entre deux bornes même sans courant : dans un circuit alimenté, un interrupteur fermé (ou un fil) a U = 0 V, tandis qu’un interrupteur ouvert porte toute la tension du générateur (4,5 V)."
+          }
         },
         {
           "heading": "Mesurer une tension avec un voltmètre",
@@ -4871,11 +5021,32 @@
           "widget": {
             "id": "labo_lois_elec",
             "mode": "derivation"
+          },
+          "checkpoint": {
+            "question": "Par erreur, un élève branche le voltmètre en série dans une boucle avec une pile de 6 V et une lampe, au lieu de le mettre en dérivation. Qu’observe-t-on ?",
+            "options": [
+              "La lampe brille très fort et la pile chauffe par court-circuit",
+              "Le voltmètre affiche 0 V car le sélecteur est en tension continue V⎓",
+              "La lampe grille instantanément à cause de la résistance nulle du voltmètre",
+              "La lampe reste éteinte (I ≈ 0 A) et le voltmètre affiche environ 6 V"
+            ],
+            "answer": 3,
+            "explanation": "Un voltmètre possède une très grande résistance interne : branché par erreur en série, il bloque le courant (la lampe reste éteinte sans griller) et mesure la tension de la pile comme un interrupteur ouvert."
           }
         },
         {
           "heading": "Tension nominale et adaptation des récepteurs",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi une pile de 9 V grille-t-elle une ampoule marquée <code>3,5 V</code> alors qu’elle ne fait briller qu’à peine une ampoule de <code>12 V</code> ? Chaque récepteur porte une <b>tension nominale</b> gravée dessus : c’est la tension exacte prévue pour un fonctionnement optimal et sûr.</p>\n<div class=\"law\">La <b>tension nominale</b>, notée <b>U<sub>nom</sub></b>, est la tension indiquée par le constructeur sur un récepteur (culot d’une lampe, plaque d’un moteur) pour qu’il fonctionne normalement et en sécurité.</div><table class=\"t\"><tr><th>Comparaison entre U reçue et U<sub>nom</sub></th><th>Qualification</th><th>Conséquence observable sur une lampe</th></tr><tr><td><b>U &lt; U<sub>nom</sub></b> (ex. lampe 6 V sous 3 V)</td><td><b>Sous-tension</b></td><td>L’intensité est inférieure à I<sub>nom</sub>: la lampe brille faiblement (lueur orangée).</td></tr><tr><td><b>U ≈ U<sub>nom</sub></b> (ex. lampe 6 V sous 6 V)</td><td><b>Adaptation</b></td><td>Fonctionnement normal prévu par le fabricant (I ≈ I<sub>nom</sub>, durée de vie optimale).</td></tr><tr><td><b>U &gt; U<sub>nom</sub></b> (ex. lampe 6 V sous 12 V)</td><td><b>Surtension</b></td><td>Surintensité associée (I &gt; I<sub>nom</sub>): éclat éblouissant, surchauffe et <b>destruction rapide du filament</b>.</td></tr></table>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi une pile de 9 V grille-t-elle une ampoule marquée <code>3,5 V</code> alors qu’elle ne fait briller qu’à peine une ampoule de <code>12 V</code> ? Chaque récepteur porte une <b>tension nominale</b> gravée dessus : c’est la tension exacte prévue pour un fonctionnement optimal et sûr.</p>\n<div class=\"law\">La <b>tension nominale</b>, notée <b>U<sub>nom</sub></b>, est la tension indiquée par le constructeur sur un récepteur (culot d’une lampe, plaque d’un moteur) pour qu’il fonctionne normalement et en sécurité.</div><table class=\"t\"><tr><th>Comparaison entre U reçue et U<sub>nom</sub></th><th>Qualification</th><th>Conséquence observable sur une lampe</th></tr><tr><td><b>U &lt; U<sub>nom</sub></b> (ex. lampe 6 V sous 3 V)</td><td><b>Sous-tension</b></td><td>L’intensité est inférieure à I<sub>nom</sub>: la lampe brille faiblement (lueur orangée).</td></tr><tr><td><b>U ≈ U<sub>nom</sub></b> (ex. lampe 6 V sous 6 V)</td><td><b>Adaptation</b></td><td>Fonctionnement normal prévu par le fabricant (I ≈ I<sub>nom</sub>, durée de vie optimale).</td></tr><tr><td><b>U &gt; U<sub>nom</sub></b> (ex. lampe 6 V sous 12 V)</td><td><b>Surtension</b></td><td>Surintensité associée (I &gt; I<sub>nom</sub>): éclat éblouissant, surchauffe et <b>destruction rapide du filament</b>.</td></tr></table>",
+          "checkpoint": {
+            "question": "On alimente directement une lampe de tension nominale U_nom = 3,5 V avec une pile de 9 V. Comment qualifie-t-on cette situation et que risque la lampe ?",
+            "options": [
+              "Sous-tension : la lampe brille faiblement avec une lueur orangée",
+              "Adaptation : la lampe fonctionne normalement avec une durée de vie optimale",
+              "Surtension : éclat éblouissant, surintensité et destruction rapide du filament"
+            ],
+            "answer": 2,
+            "explanation": "Comme la tension reçue (9 V) dépasse nettement U_nom (3,5 V), la lampe est en surtension (avec I supérieure à I_nom), ce qui provoque une surchauffe et détruit rapidement le filament."
+          }
         },
         {
           "heading": "Lois des tensions: série, dérivation et circuit mixte",
@@ -4902,6 +5073,17 @@
           "widget": {
             "id": "labo_ohm",
             "mode": "ohm"
+          },
+          "checkpoint": {
+            "question": "Un générateur (U_G = 12 V) alimente en dérivation un moteur M seul dans une branche, et deux lampes L₁ et L₂ en série dans l’autre. Si U₁ = 4,5 V, que valent U_M et U₂ ?",
+            "options": [
+              "U_M = 12 V (unicité en dérivation) et U₂ = 7,5 V (additivité en série)",
+              "U_M = 4,5 V (unicité) et U₂ = 4,5 V (partage égal entre lampes)",
+              "U_M = 7,5 V (additivité) et U₂ = 12 V (unicité en dérivation)",
+              "U_M = 12 V et U₂ = 12 V (chaque dipôle reçoit la tension du générateur)"
+            ],
+            "answer": 0,
+            "explanation": "En dérivation, chaque branche reçoit U_G = 12 V (loi d’unicité), donc U_M = 12 V ; dans la seconde branche en série, la loi d’additivité donne U₂ = 12 − 4,5 = 7,5 V."
           }
         },
         {
@@ -4914,6 +5096,17 @@
                 "R"
               ]
             }
+          },
+          "checkpoint": {
+            "question": "Quel est l’effet d’un conducteur ohmique de grande résistance R inséré en série dans une boucle, et comment mesurer sa valeur R à l’ohmmètre ?",
+            "options": [
+              "Il augmente l’intensité I ; on mesure R en dérivation dans le circuit allumé",
+              "Il diminue I et chauffe (effet Joule) ; on mesure R en Ω hors circuit",
+              "Il supprime l’effet Joule ; on mesure R en série dans le circuit fermé",
+              "Il laisse I inchangée ; on mesure R aux bornes du générateur en marche"
+            ],
+            "answer": 1,
+            "explanation": "Plus la résistance R est grande, plus elle limite le courant I (protégeant par exemple une DEL) tout en convertissant l’énergie électrique en chaleur (effet Joule) ; l’ohmmètre se branche toujours sur le composant isolé hors circuit."
           }
         },
         {
@@ -4936,24 +5129,46 @@
                 "cur": "I"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Lorsqu’on trace la caractéristique U = f(I) d’un dipôle et qu’on obtient une droite passant par l’origine (0 ; 0), que démontre ce graphique ?",
+            "options": [
+              "C’est une DEL dont la tension ne varie pas avec l’intensité",
+              "C’est une lampe à incandescence dont le filament chauffe beaucoup",
+              "C’est un conducteur ohmique obéissant à la loi d’Ohm U = R × I"
+            ],
+            "answer": 2,
+            "explanation": "Une droite passant par l’origine montre que U est proportionnelle à I : le dipôle est un conducteur ohmique et le coefficient de proportionnalité (pente U ÷ I avec I en A) vaut sa résistance R."
           }
         },
         {
           "heading": "Pièges classiques au DST et méthode infaillible",
-          "html": "<table class=\"t\"><tr><th>Piège classique au contrôle</th><th>Réflexe correcteur</th></tr><tr><td>Laisser I en milliampères (mA) ou R en kilohms (kΩ) dans U = R × I</td><td>Toujours convertir <b>mA → A (÷ 1 000)</b> et <b>kΩ → Ω (× 1 000)</b> avant le calcul!</td></tr><tr><td>Inverser U ÷ I et I ÷ U en isolant R</td><td>Utiliser un exemple chiffré mental: 6 = 3 × 2, donc 3 = 6 ÷ 2 → <b>R = U ÷ I</b> (et I = U ÷ R).</td></tr><tr><td>Appliquer U = R × I directement avec U<sub>G</sub> alors qu’il y a une DEL et une résistance en série</td><td>Soustraire d’abord U<sub>DEL</sub> par additivité: <b>U<sub>R</sub> = U<sub>G</sub> − U<sub>DEL</sub></b>!</td></tr><tr><td>Écrire qu’un interrupteur ouvert a une tension nulle</td><td>Un interrupteur <b>fermé</b> a U = 0 V; un interrupteur <b>ouvert</b> dans un circuit alimenté a U = U<sub>G</sub>!</td></tr><tr><td>Mesurer une résistance à l’ohmmètre dans un circuit encore branché au générateur</td><td>Toujours <b>sortir le dipôle du circuit</b> avant d’y relier l’ohmmètre.</td></tr></table><div class=\"ok\"><b>Grille de relecture en 5 points</b>: 1) Voltmètre en dérivation (V côté +, COM côté −); 2) Nom exact de la loi citée; 3) Formule littérale écrite; 4) I en A et R en Ω; 5) Résultat final suivi de V, Ω ou A.</div>"
+          "html": "<table class=\"t\"><tr><th>Piège classique au contrôle</th><th>Réflexe correcteur</th></tr><tr><td>Laisser I en milliampères (mA) ou R en kilohms (kΩ) dans U = R × I</td><td>Toujours convertir <b>mA → A (÷ 1 000)</b> et <b>kΩ → Ω (× 1 000)</b> avant le calcul!</td></tr><tr><td>Inverser U ÷ I et I ÷ U en isolant R</td><td>Utiliser un exemple chiffré mental: 6 = 3 × 2, donc 3 = 6 ÷ 2 → <b>R = U ÷ I</b> (et I = U ÷ R).</td></tr><tr><td>Appliquer U = R × I directement avec U<sub>G</sub> alors qu’il y a une DEL et une résistance en série</td><td>Soustraire d’abord U<sub>DEL</sub> par additivité: <b>U<sub>R</sub> = U<sub>G</sub> − U<sub>DEL</sub></b>!</td></tr><tr><td>Écrire qu’un interrupteur ouvert a une tension nulle</td><td>Un interrupteur <b>fermé</b> a U = 0 V; un interrupteur <b>ouvert</b> dans un circuit alimenté a U = U<sub>G</sub>!</td></tr><tr><td>Mesurer une résistance à l’ohmmètre dans un circuit encore branché au générateur</td><td>Toujours <b>sortir le dipôle du circuit</b> avant d’y relier l’ohmmètre.</td></tr></table><div class=\"ok\"><b>Grille de relecture en 5 points</b>: 1) Voltmètre en dérivation (V côté +, COM côté −); 2) Nom exact de la loi citée; 3) Formule littérale écrite; 4) I en A et R en Ω; 5) Résultat final suivi de V, Ω ou A.</div>",
+          "checkpoint": {
+            "question": "On branche en série une DEL (U_DEL = 2,0 V ; I = 20 mA) et une résistance R sur une pile U_G = 9,0 V. Quel piège classique éviter pour calculer R ?",
+            "options": [
+              "Soustraire d’abord U_DEL à U_G pour calculer U_R = 7,0 V",
+              "Convertir l’intensité 20 mA en 0,020 A avant la division",
+              "Vérifier sa formule isolée R = U ÷ I à l’aide de 6 = 3 × 2",
+              "Appliquer R = U_G ÷ I avec 9,0 V sans soustraire d’abord U_DEL"
+            ],
+            "answer": 3,
+            "explanation": "Piège classique : en série avec la DEL, la résistance ne reçoit que U_R = U_G − U_DEL = 7,0 V (jamais 9,0 V) ; on divise ensuite 7,0 V par 0,020 A pour trouver 350 Ω."
+          }
         },
         {
           "heading": "Démarche expérimentale et rédaction complète de la loi d’Ohm (U = R × I)",
           "html": "<div class=\"law\"><b>Loi d’Ohm :</b> Aux bornes d’un conducteur ohmique (résistance R en ohms Ω), la tension U (en volts V) est proportionnelle à l’intensité I (en ampères A) : <b>U = R × I</b>. Graphiquement, la caractéristique U = f(I) est une <b>droite passant par l’origine</b>.</div>\n<div class=\"ok\"><b>Rédaction en 4 étapes exigée au collège :</b><br>1. <b>Formule</b> : U = R × I (ou I = U / R, ou R = U / I).<br>2. <b>Conversion SI</b> : convertir mA en A (÷ 1 000) et kΩ en Ω (× 1 000).<br>3. <b>Calcul</b> : remplacer par les valeurs numériques.<br>4. <b>Phrase-réponse avec unité</b>.</div>",
           "checkpoint": {
-            "question": "Une résistance R = 200 Ω est traversée par I = 50 mA. Quelle conversion faut-il faire avant d’appliquer U = R × I ?",
+            "question": "Une résistance R = 2,5 kΩ est traversée par I = 4 mA. Quelle conversion SI préalable exige la rédaction en 4 étapes de la loi d’Ohm U = R × I ?",
             "options": [
-              "50 mA = 0,05 A (donc U = 200 × 0,05 = 10 V)",
-              "50 mA = 50 000 A",
-              "Aucune conversion, U = 200 × 50 = 10 000 V"
+              "R = 2 500 Ω et I = 0,004 A, soit U = 2 500 × 0,004 = 10 V",
+              "Aucune conversion nécessaire : U = 2,5 × 4 = 10 V directement",
+              "Convertir R = 2 500 Ω seulement et garder I = 4 mA tel quel",
+              "Convertir R en mΩ et multiplier I par 1 000 avant le calcul"
             ],
             "answer": 0,
-            "explanation": "Dans la loi d’Ohm, I doit obligatoirement être en ampères : 50 mA = 0,05 A, donc U = 200 × 0,05 = 10 V."
+            "explanation": "La rédaction exigée au collège impose de passer en unités SI avant le calcul : 2,5 kΩ = 2 500 Ω et 4 mA = 0,004 A, ce qui donne U = 2 500 × 0,004 = 10 V."
           }
         }
       ],
@@ -6315,11 +6530,32 @@
               ],
               "Modèles moléculaires usuels (code couleur international)"
             ]
+          },
+          "checkpoint": {
+            "question": "Un élève affirme que « l’air ne pèse rien » et que c’est un corps pur de dioxygène. Quelle réponse rectifie ces deux erreurs ?",
+            "options": [
+              "L’air est sans masse, mais il mélange 78 % d’O₂ et 21 % de N₂",
+              "L’air pèse ≈ 1,2 g/L et c’est un corps pur constitué de diazote N₂",
+              "L’air pèse ≈ 1,2 g/L et mêle environ 78 % de N₂ et 21 % d’O₂"
+            ],
+            "answer": 2,
+            "explanation": "À 20 °C et pression normale, 1 L d’air a une masse d’environ 1,2 g ; l’air sec est un mélange homogène composé d’environ 78 % de diazote (N₂), 21 % de dioxygène (O₂) et 1 % d’autres gaz."
           }
         },
         {
           "heading": "Atomes, modèles moléculaires et formules chimiques",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> En chimie, une formule comme <code>CO₂</code> ou <code>H₂O</code> est une recette miniature : les lettres indiquent la nature des atomes (Carbone noir, Oxygène rouge, Hydrogène blanc, Azote bleu) et les petits nombres en bas (indices) donnent leur quantité dans une seule molécule.</p>\n<div class=\"law\">Toute la matière de l’Univers est construite à partir d’une centaine de briques élémentaires appelées <b>atomes</b>. Une <b>molécule</b> est un assemblage précis d’atomes liés chimiquement entre eux. Chaque type d’atome est représenté par un <b>symbole chimique</b> (une lettre majuscule, parfois suivie d’une minuscule) et modélisé par une sphère de couleur conventionnelle.</div><table class=\"t\"><tr><th>Nom de l’atome</th><th>Symbole</th><th>Sphère du modèle</th><th>Exemples de molécules contenant cet atome</th></tr><tr><td><b>Hydrogène</b></td><td><b>H</b></td><td>Blanche</td><td>Dihydrogène <b>H<sub>2</sub></b>, eau <b>H<sub>2</sub>O</b>, méthane <b>CH<sub>4</sub></b></td></tr><tr><td><b>Carbone</b></td><td><b>C</b></td><td>Noire</td><td>Dioxyde de carbone <b>CO<sub>2</sub></b>, monoxyde de carbone <b>CO</b>, butane <b>C<sub>4</sub>H<sub>10</sub></b></td></tr><tr><td><b>Oxygène</b></td><td><b>O</b></td><td>Rouge</td><td>Dioxygène <b>O<sub>2</sub></b>, eau <b>H<sub>2</sub>O</b>, dioxyde de carbone <b>CO<sub>2</sub></b></td></tr><tr><td><b>Azote</b></td><td><b>N</b></td><td>Bleue (<i>Nitrogenium</i>)</td><td>Diazote <b>N<sub>2</sub></b>, ammoniac <b>NH<sub>3</sub></b></td></tr></table><h3>Lire sans erreur les indices et les coefficients</h3><ul><li>L’<b>indice</b> placé en bas à droite d’un symbole indique le nombre d’atomes de cet élément <b>dans une seule molécule</b> (l’indice <b>1</b> est toujours sous-entendu: dans <b>CO<sub>2</sub></b>, il y a <b>1</b> atome C et <b>2</b> atomes O).</li><li>Le <b>coefficient</b> placé en grand <b>devant</b> la formule multiplie toute la molécule: écrire <b>3 H<sub>2</sub>O</b> signifie « 3 molécules d’eau séparées », soit au total 3 × 2 = <b>6 atomes H</b> et 3 × 1 = <b>3 atomes O</b>!</li></ul>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> En chimie, une formule comme <code>CO₂</code> ou <code>H₂O</code> est une recette miniature : les lettres indiquent la nature des atomes (Carbone noir, Oxygène rouge, Hydrogène blanc, Azote bleu) et les petits nombres en bas (indices) donnent leur quantité dans une seule molécule.</p>\n<div class=\"law\">Toute la matière de l’Univers est construite à partir d’une centaine de briques élémentaires appelées <b>atomes</b>. Une <b>molécule</b> est un assemblage précis d’atomes liés chimiquement entre eux. Chaque type d’atome est représenté par un <b>symbole chimique</b> (une lettre majuscule, parfois suivie d’une minuscule) et modélisé par une sphère de couleur conventionnelle.</div><table class=\"t\"><tr><th>Nom de l’atome</th><th>Symbole</th><th>Sphère du modèle</th><th>Exemples de molécules contenant cet atome</th></tr><tr><td><b>Hydrogène</b></td><td><b>H</b></td><td>Blanche</td><td>Dihydrogène <b>H<sub>2</sub></b>, eau <b>H<sub>2</sub>O</b>, méthane <b>CH<sub>4</sub></b></td></tr><tr><td><b>Carbone</b></td><td><b>C</b></td><td>Noire</td><td>Dioxyde de carbone <b>CO<sub>2</sub></b>, monoxyde de carbone <b>CO</b>, butane <b>C<sub>4</sub>H<sub>10</sub></b></td></tr><tr><td><b>Oxygène</b></td><td><b>O</b></td><td>Rouge</td><td>Dioxygène <b>O<sub>2</sub></b>, eau <b>H<sub>2</sub>O</b>, dioxyde de carbone <b>CO<sub>2</sub></b></td></tr><tr><td><b>Azote</b></td><td><b>N</b></td><td>Bleue (<i>Nitrogenium</i>)</td><td>Diazote <b>N<sub>2</sub></b>, ammoniac <b>NH<sub>3</sub></b></td></tr></table><h3>Lire sans erreur les indices et les coefficients</h3><ul><li>L’<b>indice</b> placé en bas à droite d’un symbole indique le nombre d’atomes de cet élément <b>dans une seule molécule</b> (l’indice <b>1</b> est toujours sous-entendu: dans <b>CO<sub>2</sub></b>, il y a <b>1</b> atome C et <b>2</b> atomes O).</li><li>Le <b>coefficient</b> placé en grand <b>devant</b> la formule multiplie toute la molécule: écrire <b>3 H<sub>2</sub>O</b> signifie « 3 molécules d’eau séparées », soit au total 3 × 2 = <b>6 atomes H</b> et 3 × 1 = <b>3 atomes O</b>!</li></ul>",
+          "checkpoint": {
+            "question": "Que représente exactement l’écriture chimique 2 CO₂ dans le modèle moléculaire ?",
+            "options": [
+              "Une seule molécule avec 2 atomes de carbone et 2 atomes d’oxygène",
+              "Deux molécules totalisant 2 atomes C (noirs) et 4 atomes O (rouges)",
+              "Une seule molécule avec 1 atome de carbone et 4 atomes d’oxygène",
+              "Deux molécules totalisant 2 atomes de carbone et 2 atomes d’oxygène"
+            ],
+            "answer": 1,
+            "explanation": "Le coefficient 2 devant CO₂ multiplie toute la molécule (2 molécules séparées) et l’indice 2 ne porte que sur O : soit 2 × 1 = 2 atomes C et 2 × 2 = 4 atomes O."
+          }
         },
         {
           "heading": "Transformation chimique et loi de conservation de Lavoisier",
@@ -6344,6 +6580,16 @@
                 "cap": "Combustion complète du méthane: conservation des atomes (1 C, 4 H, 4 O)"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Lors d’une transformation chimique en système fermé, que deviennent les atomes et la masse totale selon Lavoisier ?",
+            "options": [
+              "Les atomes se réarrangent en conservant nature, nombre et masse totale",
+              "Les molécules restent intactes sans former aucune nouvelle espèce",
+              "De nouveaux atomes sont créés dans les produits et la masse augmente"
+            ],
+            "answer": 0,
+            "explanation": "D’après la loi de Lavoisier, les molécules des réactifs sont détruites et leurs atomes se réarrangent pour former les produits : les atomes et la masse totale se conservent (m_réactifs = m_produits)."
           }
         },
         {
@@ -6353,15 +6599,47 @@
             "id": "labo_chimie",
             "tab": "eq",
             "eq": "methane"
+          },
+          "checkpoint": {
+            "question": "Une chaudière à gaz mal aérée présente une flamme jaune-orangée et produit de la suie noire. Quel gaz mortel risque de se dégager ?",
+            "options": [
+              "Du dioxygène pur (O₂), qui ravive une bûchette incandescente",
+              "Uniquement du dioxyde de carbone (CO₂), qui trouble l’eau de chaux",
+              "Du diazote (N₂), qui bleuit le sulfate de cuivre anhydre blanc",
+              "Du monoxyde de carbone (CO), gaz inodore et très toxique"
+            ],
+            "answer": 3,
+            "explanation": "Quand le dioxygène manque, la combustion devient incomplète (flamme jaune, suie noire) et forme du monoxyde de carbone (CO), un gaz incolore, inodore et mortel."
           }
         },
         {
           "heading": "Identifier un matériau grâce à sa masse volumique",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi une petite pièce d’or est-elle beaucoup plus lourde qu’un bloc de liège géant ? Ce n’est pas qu’une question de taille, mais de <b>masse volumique</b> <code>ρ = m ÷ V</code> (la masse contenue dans 1 cm³) : chaque matériau pur possède sa propre signature, et tout corps moins dense que l’eau (<code>ρ &lt; 1 g/cm³</code>) flotte !</p>\n<div class=\"law\">Chaque corps pur solide, liquide ou gazeux possède à température et pression données une <b>masse volumique ρ</b> (lettre grecque « rhô ») caractéristique, égale au quotient de sa masse <b>m</b> par son volume <b>V</b>:<div class=\"formula\">ρ = m ÷ V &nbsp;&nbsp; (soit m = ρ × V &nbsp; et &nbsp; V = m ÷ ρ)</div>Unité SI: <b>kg/m³</b>. Unités courantes au laboratoire: <b>g/cm³</b> ou <b>g/L</b> (avec <b>1 g/cm³ = 1 kg/L = 1 000 kg/m³</b>).</div><table class=\"t\"><tr><th>Substance (à 20 °C)</th><th>Éthanol</th><th>Huile</th><th>Eau pure</th><th>Aluminium</th><th>Fer</th><th>Cuivre</th><th>Or pur</th></tr><tr><td><b>ρ (en g/cm³)</b></td><td>0,79</td><td>0,92</td><td><b>1,00</b></td><td>2,7</td><td>7,9</td><td>8,9</td><td>19,3</td></tr></table><div class=\"ok\"><b>Exemple rédigé n°1 — Loi de Lavoisier sur une combustion</b><br><i>Énoncé</i>: Dans un flacon fermé contenant 16,0 g de dioxygène pur, on fait brûler complètement 6,0 g de carbone jusqu’à disparition totale des deux réactifs. Quelle masse de dioxyde de carbone obtient-on?<br>1. <b>Loi physique</b>: d’après la loi de conservation de la masse (Lavoisier), la masse totale des réactifs consommés égale celle des produits formés.<br>2. <b>Formule littérale</b>: m<sub>CO2</sub> = m<sub>carbone</sub> + m<sub>dioxygène</sub>.<br>3. <b>Application numérique</b>: m<sub>CO2</sub> = 6,0 + 16,0 = <b>22,0 g</b>.<br>4. <b>Conclusion</b>: Il s’est formé exactement <b>22,0 g</b> de dioxyde de carbone.</div><div class=\"ok\"><b>Exemple rédigé n°2 — Identifier un métal avec ρ = m ÷ V</b><br><i>Énoncé</i>: Une médaille présentée comme étant en or pur a une masse m = 53,4 g et un volume V = 6,0 cm³. Est-elle vraiment en or?<br>1. <b>Données</b>: m = 53,4 g; V = 6,0 cm³; ρ<sub>or</sub> = 19,3 g/cm³.<br>2. <b>Formule littérale</b>: ρ = m ÷ V.<br>3. <b>Application numérique</b>: ρ = 53,4 ÷ 6,0 = <b>8,9 g/cm³</b>.<br>4. <b>Conclusion</b>: Comme 8,9 g/cm³ ≠ 19,3 g/cm³, la médaille n’est pas en or pur: sa masse volumique correspond à celle du <b>cuivre</b> (8,9 g/cm³).</div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi une petite pièce d’or est-elle beaucoup plus lourde qu’un bloc de liège géant ? Ce n’est pas qu’une question de taille, mais de <b>masse volumique</b> <code>ρ = m ÷ V</code> (la masse contenue dans 1 cm³) : chaque matériau pur possède sa propre signature, et tout corps moins dense que l’eau (<code>ρ &lt; 1 g/cm³</code>) flotte !</p>\n<div class=\"law\">Chaque corps pur solide, liquide ou gazeux possède à température et pression données une <b>masse volumique ρ</b> (lettre grecque « rhô ») caractéristique, égale au quotient de sa masse <b>m</b> par son volume <b>V</b>:<div class=\"formula\">ρ = m ÷ V &nbsp;&nbsp; (soit m = ρ × V &nbsp; et &nbsp; V = m ÷ ρ)</div>Unité SI: <b>kg/m³</b>. Unités courantes au laboratoire: <b>g/cm³</b> ou <b>g/L</b> (avec <b>1 g/cm³ = 1 kg/L = 1 000 kg/m³</b>).</div><table class=\"t\"><tr><th>Substance (à 20 °C)</th><th>Éthanol</th><th>Huile</th><th>Eau pure</th><th>Aluminium</th><th>Fer</th><th>Cuivre</th><th>Or pur</th></tr><tr><td><b>ρ (en g/cm³)</b></td><td>0,79</td><td>0,92</td><td><b>1,00</b></td><td>2,7</td><td>7,9</td><td>8,9</td><td>19,3</td></tr></table><div class=\"ok\"><b>Exemple rédigé n°1 — Loi de Lavoisier sur une combustion</b><br><i>Énoncé</i>: Dans un flacon fermé contenant 16,0 g de dioxygène pur, on fait brûler complètement 6,0 g de carbone jusqu’à disparition totale des deux réactifs. Quelle masse de dioxyde de carbone obtient-on?<br>1. <b>Loi physique</b>: d’après la loi de conservation de la masse (Lavoisier), la masse totale des réactifs consommés égale celle des produits formés.<br>2. <b>Formule littérale</b>: m<sub>CO2</sub> = m<sub>carbone</sub> + m<sub>dioxygène</sub>.<br>3. <b>Application numérique</b>: m<sub>CO2</sub> = 6,0 + 16,0 = <b>22,0 g</b>.<br>4. <b>Conclusion</b>: Il s’est formé exactement <b>22,0 g</b> de dioxyde de carbone.</div><div class=\"ok\"><b>Exemple rédigé n°2 — Identifier un métal avec ρ = m ÷ V</b><br><i>Énoncé</i>: Une médaille présentée comme étant en or pur a une masse m = 53,4 g et un volume V = 6,0 cm³. Est-elle vraiment en or?<br>1. <b>Données</b>: m = 53,4 g; V = 6,0 cm³; ρ<sub>or</sub> = 19,3 g/cm³.<br>2. <b>Formule littérale</b>: ρ = m ÷ V.<br>3. <b>Application numérique</b>: ρ = 53,4 ÷ 6,0 = <b>8,9 g/cm³</b>.<br>4. <b>Conclusion</b>: Comme 8,9 g/cm³ ≠ 19,3 g/cm³, la médaille n’est pas en or pur: sa masse volumique correspond à celle du <b>cuivre</b> (8,9 g/cm³).</div>",
+          "checkpoint": {
+            "question": "Un cylindre métallique homogène a une masse m = 21,6 g et un volume V = 8,0 cm³ (ρ_Al = 2,7 g/cm³ ; ρ_Fe = 7,9 g/cm³ ; ρ_Cu = 8,9 g/cm³). Quel est ce métal ?",
+            "options": [
+              "Aluminium, car ρ = 21,6 ÷ 8,0 = 2,7 g/cm³",
+              "Fer, car ρ = 8,0 ÷ 21,6 ≈ 0,37 g/cm³",
+              "Cuivre, car 21,6 − 8,0 = 13,6 g/cm³",
+              "Or pur, car sa masse dépasse 20 g"
+            ],
+            "answer": 0,
+            "explanation": "On identifie le matériau avec la masse volumique caractéristique : ρ = m ÷ V = 21,6 ÷ 8,0 = 2,7 g/cm³, ce qui correspond à l’aluminium."
+          }
         },
         {
           "heading": "Méthode pour équilibrer une équation et pièges du DST",
-          "html": "<h3>Comment ajuster une équation chimique sans jamais se tromper?</h3><ol><li>Écrire les formules exactes des réactifs à gauche de la flèche et des produits à droite: <b>interdiction absolue de modifier un indice</b> (remplacer H<sub>2</sub>O par H<sub>2</sub>O<sub>2</sub> changerait l’espèce chimique!).</li><li>Compter les atomes de carbone <b>C</b>, puis d’hydrogène <b>H</b>, en plaçant des <b>coefficients entiers devant</b> les molécules CO<sub>2</sub> et H<sub>2</sub>O.</li><li>Terminer toujours par le dioxygène <b>O<sub>2</sub></b> (car il ne contient qu’un seul type d’atome), puis refaire le bilan complet de chaque élément à gauche et à droite.</li></ol><table class=\"t\"><tr><th>Piège fréquent en contrôle</th><th>Ce qu’il faut écrire sur sa copie</th></tr><tr><td>Écrire C + O → CO<sub>2</sub> pour la combustion du carbone</td><td>Dans l’air, l’oxygène existe sous forme de molécules de <b>dioxygène O<sub>2</sub></b>: C + <b>O<sub>2</sub></b> → CO<sub>2</sub>.</td></tr><tr><td>Croire que le diazote N<sub>2</sub> participe à la combustion</td><td>Le diazote est un gaz quasi inerte: il entre et ressort sans réagir (seul <b>O<sub>2</sub></b> est le comburant).</td></tr><tr><td>Confondre CO<sub>2</sub> (effet de serre) et CO (gaz mortel)</td><td><b>CO<sub>2</sub></b> trouble l’eau de chaux; <b>CO</b> (monoxyde de carbone, combustion incomplète) est un poison aigu inodore.</td></tr><tr><td>Croire que la masse diminue quand du bois brûle à l’air libre</td><td>La masse totale se conserve, mais les gaz formés (CO<sub>2</sub> et vapeur d’eau) se sont échappés dans l’atmosphère!</td></tr></table>"
+          "html": "<h3>Comment ajuster une équation chimique sans jamais se tromper?</h3><ol><li>Écrire les formules exactes des réactifs à gauche de la flèche et des produits à droite: <b>interdiction absolue de modifier un indice</b> (remplacer H<sub>2</sub>O par H<sub>2</sub>O<sub>2</sub> changerait l’espèce chimique!).</li><li>Compter les atomes de carbone <b>C</b>, puis d’hydrogène <b>H</b>, en plaçant des <b>coefficients entiers devant</b> les molécules CO<sub>2</sub> et H<sub>2</sub>O.</li><li>Terminer toujours par le dioxygène <b>O<sub>2</sub></b> (car il ne contient qu’un seul type d’atome), puis refaire le bilan complet de chaque élément à gauche et à droite.</li></ol><table class=\"t\"><tr><th>Piège fréquent en contrôle</th><th>Ce qu’il faut écrire sur sa copie</th></tr><tr><td>Écrire C + O → CO<sub>2</sub> pour la combustion du carbone</td><td>Dans l’air, l’oxygène existe sous forme de molécules de <b>dioxygène O<sub>2</sub></b>: C + <b>O<sub>2</sub></b> → CO<sub>2</sub>.</td></tr><tr><td>Croire que le diazote N<sub>2</sub> participe à la combustion</td><td>Le diazote est un gaz quasi inerte: il entre et ressort sans réagir (seul <b>O<sub>2</sub></b> est le comburant).</td></tr><tr><td>Confondre CO<sub>2</sub> (effet de serre) et CO (gaz mortel)</td><td><b>CO<sub>2</sub></b> trouble l’eau de chaux; <b>CO</b> (monoxyde de carbone, combustion incomplète) est un poison aigu inodore.</td></tr><tr><td>Croire que la masse diminue quand du bois brûle à l’air libre</td><td>La masse totale se conserve, mais les gaz formés (CO<sub>2</sub> et vapeur d’eau) se sont échappés dans l’atmosphère!</td></tr></table>",
+          "checkpoint": {
+            "question": "Pour équilibrer une équation chimique où il manque un oxygène à droite, un élève remplace H₂O par H₂O₂. Pourquoi est-ce interdit ?",
+            "options": [
+              "Parce que le diazote N₂ de l’air réagit toujours avant l’oxygène",
+              "Parce qu’il faut équilibrer le carbone en dernier après le dioxygène O₂",
+              "Parce qu’on change l’espèce chimique : seuls les coefficients s’ajustent"
+            ],
+            "answer": 2,
+            "explanation": "On ne modifie jamais un indice dans une formule (H₂O₂ n’est plus de l’eau !) : pour équilibrer une équation chimique, on place uniquement des coefficients entiers devant les formules."
+          }
         }
       ],
       "keys": [
@@ -7396,6 +7674,16 @@
           "widget": {
             "id": "labo_signaux",
             "mode": "orage"
+          },
+          "checkpoint": {
+            "question": "Lors d’un orage, un même impact de foudre produit simultanément l’éclair et le tonnerre, mais on voit l’éclair bien avant d’entendre le tonnerre. Quelle en est la chaîne explicative ?",
+            "options": [
+              "Le récepteur sonore (tympan) met plusieurs secondes à décoder le signal lumineux",
+              "La lumière file à 300 000 km/s jusqu’à l’œil, contre 340 m/s pour le son",
+              "L’émetteur foudre produit d’abord l’éclair, puis émet le son plusieurs secondes après"
+            ],
+            "answer": 1,
+            "explanation": "Dans cette chaîne de communication (émetteur foudre → signal → milieu air → récepteurs œil/tympan), le signal lumineux (300 000 km/s) arrive quasi instantanément, alors que le signal sonore (340 m/s) arrive en retard."
           }
         },
         {
@@ -7408,6 +7696,17 @@
                 "cap": "Propagation rectiligne de la lumière"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Une fiche d’astronomie indique qu’une étoile se trouve à 12 al (années-lumière) de la Terre. Que signifie exactement cette mesure ?",
+            "options": [
+              "L’étoile brillera encore pendant exactement 12 ans",
+              "Sa lumière se propage à une célérité de 12 km/s",
+              "L’étoile est un objet diffusant éclairé par la Lune",
+              "La distance parcourue par la lumière en 12 ans"
+            ],
+            "answer": 3,
+            "explanation": "L’année-lumière (al) est une unité de distance (1 al ≈ 9,46 × 10¹² km) égale au trajet de la lumière dans le vide en 1 an : la lumière d’une étoile à 12 al met 12 ans à nous parvenir."
           }
         },
         {
@@ -7439,6 +7738,16 @@
                 "t": "Vitesse du son selon le milieu matériel"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Un réveil qui sonne est placé sous une cloche en verre reliée à une pompe à vide. Qu’observe-t-on lorsqu’on aspire tout l’air sous la cloche ?",
+            "options": [
+              "On voit encore le marteau frapper, mais le son devient inaudible sans air",
+              "On n’entend plus le réveil et le marteau devient invisible à travers le verre",
+              "Le son s’amplifie car la vibration se déplace à 5 000 m/s dans le vide"
+            ],
+            "answer": 0,
+            "explanation": "La lumière traverse le vide (on continue de voir le réveil), tandis que le son est une vibration mécanique qui exige un milieu matériel (gaz, liquide ou solide) et ne se propage pas dans le vide."
           }
         },
         {
@@ -7451,15 +7760,47 @@
                 "cap": "Oscillogramme d’un signal sonore périodique"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Un dauphin émet un signal acoustique de fréquence f = 45 000 Hz (45 kHz) à un niveau sonore de 70 dB. Comment caractériser ce signal ?",
+            "options": [
+              "Un infrason inférieur à 20 Hz, dangereux dès 85 dB",
+              "Un son audible grave car 70 dB est sous le seuil de douleur",
+              "Un ultrason (au-dessus de 20 000 Hz), inaudible pour nous",
+              "Un son audible très aigu compris entre 20 Hz et 20 000 Hz"
+            ],
+            "answer": 2,
+            "explanation": "L’oreille humaine n’entend que les fréquences de 20 Hz à 20 000 Hz : à 45 000 Hz, il s’agit d’un ultrason inaudible (le décibel dB mesure le niveau sonore, pas la fréquence)."
           }
         },
         {
           "heading": "Calculer une distance ou une durée: trajet simple et écho (sonar, laser)",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Quand un sonar de sous-marin ou une chauve-souris envoie un bip et capte son <b>écho</b> 2 secondes plus tard, attention au piège n°1 des contrôles : le signal a parcouru un <b>aller-retour</b> ! La distance de l’obstacle vaut donc la moitié du trajet total : <code>d = (v × t_écho) ÷ 2</code>.</p>\n<div class=\"law\">Pour un signal se propageant à vitesse constante <b>v</b>:<ul><li><b>Trajet simple aller</b> (lumière d’un astre, tonnerre d’un orage): <b>d = v × t</b> (soit <b>t = d ÷ v</b> et <b>v = d ÷ t</b>).</li><li><b>Trajet aller-retour par réflexion / écho</b> (sonar marin, radar de recul, télémétrie laser Terre–Lune, échographie): pendant la durée <b>Δt</b> entre l’émission et le retour de l’écho, le signal parcourt <b>2 × d</b>, donc:</li></ul><div class=\"formula\">d = (v × Δt) ÷ 2</div></div><div class=\"ok\"><b>Exemple rédigé n°1 — Orage (trajet simple du son)</b><br><i>Énoncé</i>: Tu vois un éclair puis tu entends le tonnerre t = 4,5 s plus tard (v<sub>son</sub> = 340 m/s). À quelle distance est tombée la foudre?<br>1. <b>Analyse physique</b>: la lumière voyageant à 300 000 km/s nous parvient quasi instantanément; le retard de 4,5 s correspond à la durée de trajet du son.<br>2. <b>Formule littérale</b>: d = v<sub>son</sub> × t.<br>3. <b>Application numérique</b>: d = 340 m/s × 4,5 s = <b>1 530 m</b> (soit environ <b>1,53 km</b>).<br>4. <b>Conclusion</b>: L’impact de foudre s’est produit à environ <b>1 530 m</b>.</div><div class=\"ok\"><b>Exemple rédigé n°2 — Sondeur sonar d’un navire (aller-retour d’écho!)</b><br><i>Énoncé</i>: Le sonar d’un bateau émet une salve d’ultrasons verticalement vers le fond marin (v<sub>eau</sub> = 1 500 m/s) et capte l’écho après Δt = 0,80 s. Quelle est la profondeur d de l’océan sous la coque?<br>1. <b>Données</b>: v<sub>eau</sub> = 1 500 m/s; durée aller-retour Δt = 0,80 s.<br>2. <b>Formule littérale</b>: l’onde descend jusqu’au fond puis remonte jusqu’au capteur, donc <b>d = (v<sub>eau</sub> × Δt) ÷ 2</b>.<br>3. <b>Application numérique</b>: d = (1 500 × 0,80) ÷ 2 = 1 200 ÷ 2 = <b>600 m</b>.<br>4. <b>Conclusion</b>: La profondeur de la mer à cet endroit est de <b>600 m</b>.</div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Quand un sonar de sous-marin ou une chauve-souris envoie un bip et capte son <b>écho</b> 2 secondes plus tard, attention au piège n°1 des contrôles : le signal a parcouru un <b>aller-retour</b> ! La distance de l’obstacle vaut donc la moitié du trajet total : <code>d = (v × t_écho) ÷ 2</code>.</p>\n<div class=\"law\">Pour un signal se propageant à vitesse constante <b>v</b>:<ul><li><b>Trajet simple aller</b> (lumière d’un astre, tonnerre d’un orage): <b>d = v × t</b> (soit <b>t = d ÷ v</b> et <b>v = d ÷ t</b>).</li><li><b>Trajet aller-retour par réflexion / écho</b> (sonar marin, radar de recul, télémétrie laser Terre–Lune, échographie): pendant la durée <b>Δt</b> entre l’émission et le retour de l’écho, le signal parcourt <b>2 × d</b>, donc:</li></ul><div class=\"formula\">d = (v × Δt) ÷ 2</div></div><div class=\"ok\"><b>Exemple rédigé n°1 — Orage (trajet simple du son)</b><br><i>Énoncé</i>: Tu vois un éclair puis tu entends le tonnerre t = 4,5 s plus tard (v<sub>son</sub> = 340 m/s). À quelle distance est tombée la foudre?<br>1. <b>Analyse physique</b>: la lumière voyageant à 300 000 km/s nous parvient quasi instantanément; le retard de 4,5 s correspond à la durée de trajet du son.<br>2. <b>Formule littérale</b>: d = v<sub>son</sub> × t.<br>3. <b>Application numérique</b>: d = 340 m/s × 4,5 s = <b>1 530 m</b> (soit environ <b>1,53 km</b>).<br>4. <b>Conclusion</b>: L’impact de foudre s’est produit à environ <b>1 530 m</b>.</div><div class=\"ok\"><b>Exemple rédigé n°2 — Sondeur sonar d’un navire (aller-retour d’écho!)</b><br><i>Énoncé</i>: Le sonar d’un bateau émet une salve d’ultrasons verticalement vers le fond marin (v<sub>eau</sub> = 1 500 m/s) et capte l’écho après Δt = 0,80 s. Quelle est la profondeur d de l’océan sous la coque?<br>1. <b>Données</b>: v<sub>eau</sub> = 1 500 m/s; durée aller-retour Δt = 0,80 s.<br>2. <b>Formule littérale</b>: l’onde descend jusqu’au fond puis remonte jusqu’au capteur, donc <b>d = (v<sub>eau</sub> × Δt) ÷ 2</b>.<br>3. <b>Application numérique</b>: d = (1 500 × 0,80) ÷ 2 = 1 200 ÷ 2 = <b>600 m</b>.<br>4. <b>Conclusion</b>: La profondeur de la mer à cet endroit est de <b>600 m</b>.</div>",
+          "checkpoint": {
+            "question": "Le sonar d’un navire émet des ultrasons vers le fond marin (v_eau = 1 500 m/s) et capte l’écho après Δt = 1,2 s. Quelle est la profondeur d ?",
+            "options": [
+              "1 800 m (en oubliant l’aller-retour)",
+              "900 m (car d = v_eau × Δt ÷ 2)",
+              "204 m (en utilisant la vitesse dans l’air)",
+              "408 m (vitesse dans l’air sans diviser par 2)"
+            ],
+            "answer": 1,
+            "explanation": "Un écho parcourt un aller-retour (descente puis remontée) à la vitesse du son dans l’eau : d = (v_eau × Δt) ÷ 2 = (1 500 × 1,2) ÷ 2 = 900 m."
+          }
         },
         {
           "heading": "Pièges classiques au DST et méthode de relecture",
-          "html": "<table class=\"t\"><tr><th>Piège très fréquent au contrôle</th><th> parade immédiate</th></tr><tr><td>Répondre que l’année-lumière est une unité de temps à cause du mot « année »</td><td>L’année-lumière est une <b>unité de distance</b> (≈ 9,46 × 10<sup>12</sup> km)!</td></tr><tr><td>Oublier de <b>diviser par 2</b> dans un exercice de sonar, d’échographie ou de tir laser Terre–Lune</td><td>Dès que l’énoncé parle d’<b>écho</b>, de <b>réflexion</b> ou d’<b>aller-retour</b>, écrire <b>d = (v × Δt) ÷ 2</b>.</td></tr><tr><td>Multiplier c = 300 000 km/s par t en minutes ou mélanger km/s et m</td><td>Associer toujours <b>m/s avec m et s</b>, ou <b>km/s avec km et s</b> (convertir les minutes en secondes: × 60!).</td></tr><tr><td>Confondre fréquence (Hz) et niveau d’intensité sonore (dB)</td><td><b>Hz</b> = grave/aigu (fréquence); <b>dB</b> = faible/fort (niveau sonore et danger pour l’oreille).</td></tr><tr><td>Utiliser 340 m/s pour un sonar sous-marin</td><td>340 m/s vaut dans l’<b>air</b>; dans l’<b>eau</b>, le son va plus de quatre fois plus vite (≈ <b>1 500 m/s</b>)!</td></tr></table><div class=\"ok\"><b>Checklist en 5 points avant de rendre sa copie</b>: 1) Repérer si le trajet est simple ou aller-retour; 2) Choisir la bonne célérité selon le signal et le milieu; 3) Convertir toutes les durées en secondes (s); 4) Écrire la relation littérale avant les valeurs; 5) Conclure avec l’unité adaptée (m, km ou s).</div>"
+          "html": "<table class=\"t\"><tr><th>Piège très fréquent au contrôle</th><th> parade immédiate</th></tr><tr><td>Répondre que l’année-lumière est une unité de temps à cause du mot « année »</td><td>L’année-lumière est une <b>unité de distance</b> (≈ 9,46 × 10<sup>12</sup> km)!</td></tr><tr><td>Oublier de <b>diviser par 2</b> dans un exercice de sonar, d’échographie ou de tir laser Terre–Lune</td><td>Dès que l’énoncé parle d’<b>écho</b>, de <b>réflexion</b> ou d’<b>aller-retour</b>, écrire <b>d = (v × Δt) ÷ 2</b>.</td></tr><tr><td>Multiplier c = 300 000 km/s par t en minutes ou mélanger km/s et m</td><td>Associer toujours <b>m/s avec m et s</b>, ou <b>km/s avec km et s</b> (convertir les minutes en secondes: × 60!).</td></tr><tr><td>Confondre fréquence (Hz) et niveau d’intensité sonore (dB)</td><td><b>Hz</b> = grave/aigu (fréquence); <b>dB</b> = faible/fort (niveau sonore et danger pour l’oreille).</td></tr><tr><td>Utiliser 340 m/s pour un sonar sous-marin</td><td>340 m/s vaut dans l’<b>air</b>; dans l’<b>eau</b>, le son va plus de quatre fois plus vite (≈ <b>1 500 m/s</b>)!</td></tr></table><div class=\"ok\"><b>Checklist en 5 points avant de rendre sa copie</b>: 1) Repérer si le trajet est simple ou aller-retour; 2) Choisir la bonne célérité selon le signal et le milieu; 3) Convertir toutes les durées en secondes (s); 4) Écrire la relation littérale avant les valeurs; 5) Conclure avec l’unité adaptée (m, km ou s).</div>",
+          "checkpoint": {
+            "question": "Au DST, un élève écrit que « l’année-lumière mesure une durée » et calcule la distance Soleil–Terre en 8 min par d = 300 000 × 8. Quelles erreurs éviter ?",
+            "options": [
+              "Diviser le trajet simple par 2 et prendre v_son = 340 m/s",
+              "Convertir la durée en décibels (dB) et la célérité en m/s",
+              "C’est une unité de distance, et convertir 8 min en s (× 60)"
+            ],
+            "answer": 2,
+            "explanation": "Deux pièges classiques au contrôle : l’année-lumière est une unité de distance (≈ 9,46 × 10¹² km) et il faut toujours convertir les minutes en secondes (× 60) pour associer km/s et s."
+          }
         }
       ],
       "keys": [
@@ -8409,6 +8750,17 @@
           "widget": {
             "id": "labo_mouvement",
             "mode": "chrono"
+          },
+          "checkpoint": {
+            "question": "Pour décrire la trajectoire d’un satellite artificiel (GPS ou station ISS) ou de la Lune autour de la Terre, quel référentiel faut-il choisir ?",
+            "options": [
+              "Le référentiel terrestre (lié au sol)",
+              "Le référentiel lié à un véhicule (wagon ou vélo)",
+              "Le référentiel héliocentrique (centré sur le Soleil)",
+              "Le référentiel géocentrique (centré sur la Terre)"
+            ],
+            "answer": 3,
+            "explanation": "Le référentiel géocentrique (centré sur le centre de la Terre avec des axes pointant vers des étoiles lointaines) est utilisé pour étudier la Lune et les satellites en orbite terrestre."
           }
         },
         {
@@ -8450,11 +8802,33 @@
                 "cap": "Analyse d’un mouvement par chronophotographie"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Sur la chronophotographie d’une voiture sur route droite (intervalle Δt constant entre clichés), les points s’écartent de plus en plus. Quel est son mouvement ?",
+            "options": [
+              "Rectiligne accéléré",
+              "Rectiligne uniforme",
+              "Circulaire accéléré",
+              "Rectiligne ralenti"
+            ],
+            "answer": 0,
+            "explanation": "Une trajectoire en ligne droite se dit « rectiligne », et des distances qui augmentent à intervalles Δt égaux indiquent une vitesse croissante (« accéléré »)."
           }
         },
         {
           "heading": "Vitesse moyenne, conversions m/s ↔ km/h et durées décimales",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour comparer un sprinteur à <code>10 m/s</code> et un scooter à <code>36 km/h</code>, la <b>vitesse moyenne v = d / t</b> impose de passer dans la même unité via le facteur magique <b>3,6</b> : multiplier les <code>m/s</code> par <code>3,6</code> donne des <code>km/h</code>, diviser les <code>km/h</code> par <code>3,6</code> donne des <code>m/s</code> !</p>\n<div class=\"law\">Lorsqu’un mobile parcourt une distance <b>d</b> pendant une durée <b>t</b>, sa <b>vitesse moyenne v</b> est définie par la relation:<div class=\"formula\">v = d ÷ t &nbsp;&nbsp; (soit d = v × t &nbsp; et &nbsp; t = d ÷ v)</div>Unité SI: le <b>mètre par seconde (m/s)</b> (d en m et t en s). Unité courante: le <b>kilomètre par heure (km/h)</b> (d en km et t en h).</div><h3>Conversions incontournables (vitesse et temps)</h3><ul><li>Comme 1 m/s correspond à 3 600 m en 1 h (3 600 s), soit 3,6 km en 1 h: <b>1 m/s = 3,6 km/h</b>. Pour passer de <b>m/s à km/h</b> on multiplie par <b>3,6</b>; pour passer de <b>km/h à m/s</b> on divise par <b>3,6</b> (ex. 90 km/h ÷ 3,6 = 25 m/s).</li><li><b>Durées en heures décimales</b>: 1 h = 60 min = 3 600 s, donc pour convertir des minutes en heures on divise par <b>60</b>! Retenir: <b>15 min = 0,25 h</b> · <b>30 min = 0,5 h</b> · <b>45 min = 0,75 h</b> · <b>1 h 15 min = 1,25 h</b> · <b>1 h 30 min = 1,5 h</b>.</li></ul><div class=\"ok\"><b>Exemple rédigé type DST (vitesse moyenne et conversion)</b><br><i>Énoncé</i>: Un cycliste parcourt d = 27 km en 1 h 15 min. Calcule sa vitesse moyenne en km/h puis en m/s.<br>1. <b>Conversion de la durée en heures décimales</b>: t = 1 h + (15 ÷ 60) h = 1 + 0,25 = <b>1,25 h</b>.<br>2. <b>Formule et calcul en km/h</b>: v = d ÷ t = 27 ÷ 1,25 = <b>21,6 km/h</b>.<br>3. <b>Conversion en m/s</b>: v = 21,6 ÷ 3,6 = <b>6,0 m/s</b>.<br>4. <b>Conclusion</b>: Sa vitesse moyenne est de <b>21,6 km/h</b>, soit <b>6,0 m/s</b>.</div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour comparer un sprinteur à <code>10 m/s</code> et un scooter à <code>36 km/h</code>, la <b>vitesse moyenne v = d / t</b> impose de passer dans la même unité via le facteur magique <b>3,6</b> : multiplier les <code>m/s</code> par <code>3,6</code> donne des <code>km/h</code>, diviser les <code>km/h</code> par <code>3,6</code> donne des <code>m/s</code> !</p>\n<div class=\"law\">Lorsqu’un mobile parcourt une distance <b>d</b> pendant une durée <b>t</b>, sa <b>vitesse moyenne v</b> est définie par la relation:<div class=\"formula\">v = d ÷ t &nbsp;&nbsp; (soit d = v × t &nbsp; et &nbsp; t = d ÷ v)</div>Unité SI: le <b>mètre par seconde (m/s)</b> (d en m et t en s). Unité courante: le <b>kilomètre par heure (km/h)</b> (d en km et t en h).</div><h3>Conversions incontournables (vitesse et temps)</h3><ul><li>Comme 1 m/s correspond à 3 600 m en 1 h (3 600 s), soit 3,6 km en 1 h: <b>1 m/s = 3,6 km/h</b>. Pour passer de <b>m/s à km/h</b> on multiplie par <b>3,6</b>; pour passer de <b>km/h à m/s</b> on divise par <b>3,6</b> (ex. 90 km/h ÷ 3,6 = 25 m/s).</li><li><b>Durées en heures décimales</b>: 1 h = 60 min = 3 600 s, donc pour convertir des minutes en heures on divise par <b>60</b>! Retenir: <b>15 min = 0,25 h</b> · <b>30 min = 0,5 h</b> · <b>45 min = 0,75 h</b> · <b>1 h 15 min = 1,25 h</b> · <b>1 h 30 min = 1,5 h</b>.</li></ul><div class=\"ok\"><b>Exemple rédigé type DST (vitesse moyenne et conversion)</b><br><i>Énoncé</i>: Un cycliste parcourt d = 27 km en 1 h 15 min. Calcule sa vitesse moyenne en km/h puis en m/s.<br>1. <b>Conversion de la durée en heures décimales</b>: t = 1 h + (15 ÷ 60) h = 1 + 0,25 = <b>1,25 h</b>.<br>2. <b>Formule et calcul en km/h</b>: v = d ÷ t = 27 ÷ 1,25 = <b>21,6 km/h</b>.<br>3. <b>Conversion en m/s</b>: v = 21,6 ÷ 3,6 = <b>6,0 m/s</b>.<br>4. <b>Conclusion</b>: Sa vitesse moyenne est de <b>21,6 km/h</b>, soit <b>6,0 m/s</b>.</div>",
+          "checkpoint": {
+            "question": "Une voiture roule à une vitesse moyenne de 72 km/h. Quelle est sa vitesse en m/s, et quelle durée décimale vaut 1 h 45 min ?",
+            "options": [
+              "259,2 m/s et 1,45 h",
+              "7,2 m/s et 1,75 h",
+              "20 m/s et 1,75 h",
+              "20 m/s et 1,45 h"
+            ],
+            "answer": 2,
+            "explanation": "On divise par 3,6 pour passer de km/h à m/s : 72 ÷ 3,6 = 20 m/s. Pour convertir 45 min en heures, on divise par 60 : 45 ÷ 60 = 0,75 h, donc 1 h 45 min = 1,75 h."
+          }
         },
         {
           "heading": "Actions mécaniques, interactions et Diagramme Objet-Interactions (DOI)",
@@ -8511,6 +8885,16 @@
                 "cap": "Diagramme Objet-Interaction (contact vs à distance)"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans le Diagramme Objet-Interactions (DOI) d’un ballon posé immobile sur la pelouse, comment relie-t-on le ballon au sol et à la Terre ?",
+            "options": [
+              "Par des flèches simples partant du sol et de la Terre vers le ballon",
+              "Double flèche pleine (↔) pour le sol et pointillés (⇠⇢) pour la Terre",
+              "Double flèche pointillée (⇠⇢) pour le sol et pleine (↔) pour la Terre"
+            ],
+            "answer": 1,
+            "explanation": "Dans un DOI, toute interaction est réciproque (double flèche) : le contact avec le sol se trace en trait plein (↔), tandis que l’action à distance de la Terre se trace en pointillés (⇠⇢)."
           }
         },
         {
@@ -8524,24 +8908,47 @@
                 "cap": "Représentation vectorielle des forces (Poids et Réaction)"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Une caisse de masse m = 10 kg sur Terre (g_Terre = 9,8 N/kg) est transportée sur la Lune (g_Lune = 1,6 N/kg). Que valent sa masse et son poids sur la Lune ?",
+            "options": [
+              "Masse = 1,6 kg et poids = 98 N",
+              "Masse = 10 kg et poids = 98 N",
+              "Masse = 10 kg et poids = 0 N (sans air)",
+              "Masse = 10 kg et poids P = 10 × 1,6 = 16 N"
+            ],
+            "answer": 3,
+            "explanation": "La masse m (10 kg) est invariable partout dans l’Univers, alors que le poids P = m × g (en newtons N) dépend de l’astre : sur la Lune, P = 10 × 1,6 = 16 N."
           }
         },
         {
           "heading": "Pièges classiques au DST et méthode de vérification",
-          "html": "<div class=\"warn\"><b>Attention aux deux confusions éliminatoires en contrôle!</b><br>1. Ne confonds jamais <b>direction</b> (« verticale » ou « horizontale ») et <b>sens</b> (« vers le bas » ou « vers la droite »).<br>2. Ne confonds jamais <b>1 h 30 min = 1,5 h</b> avec « 1,3 h » (30 minutes font la moitié d’une heure, pas 3 dixièmes!).</div><table class=\"t\"><tr><th>Erreur fréquente</th><th>Correction rigoureuse</th></tr><tr><td>Oublier de préciser le référentiel en décrivant un mouvement</td><td>Toujours commencer sa phrase par: « <b>Dans le référentiel terrestre</b>, le mouvement est… ».</td></tr><tr><td>Multiplier par 3,6 pour passer de km/h en m/s</td><td>Retenir qu’en 1 s on parcourt un nombre plus petit qu’en 1 h: <b>km/h → m/s: ÷ 3,6</b> (et <b>m/s → km/h: × 3,6</b>).</td></tr><tr><td>Mettre des flèches simples au lieu de doubles flèches dans un DOI</td><td>Une interaction est réciproque: toujours tracer des <b>doubles flèches</b> (pleines = contact, pointillées = distance).</td></tr><tr><td>Faire partir le poids P du sol et la force de la table du centre G</td><td>Le poids (à distance) part du <b>centre de gravité G</b>; l’action du support (contact) part de la <b>surface de contact</b>!</td></tr><tr><td>Laisser la masse en grammes dans P = m × g</td><td>Toujours convertir <b>m en kilogrammes (kg)</b> (g ÷ 1 000) avant de multiplier par g en N/kg.</td></tr></table><div class=\"ok\"><b>Checklist finale</b>: 1) Référentiel nommé; 2) Deux adjectifs (trajectoire + vitesse); 3) Unités cohérentes (m/s ou km/h, masse en kg); 4) Les 4 caractéristiques complètes d’une force; 5) Échelle écrite sur le schéma.</div>"
+          "html": "<div class=\"warn\"><b>Attention aux deux confusions éliminatoires en contrôle!</b><br>1. Ne confonds jamais <b>direction</b> (« verticale » ou « horizontale ») et <b>sens</b> (« vers le bas » ou « vers la droite »).<br>2. Ne confonds jamais <b>1 h 30 min = 1,5 h</b> avec « 1,3 h » (30 minutes font la moitié d’une heure, pas 3 dixièmes!).</div><table class=\"t\"><tr><th>Erreur fréquente</th><th>Correction rigoureuse</th></tr><tr><td>Oublier de préciser le référentiel en décrivant un mouvement</td><td>Toujours commencer sa phrase par: « <b>Dans le référentiel terrestre</b>, le mouvement est… ».</td></tr><tr><td>Multiplier par 3,6 pour passer de km/h en m/s</td><td>Retenir qu’en 1 s on parcourt un nombre plus petit qu’en 1 h: <b>km/h → m/s: ÷ 3,6</b> (et <b>m/s → km/h: × 3,6</b>).</td></tr><tr><td>Mettre des flèches simples au lieu de doubles flèches dans un DOI</td><td>Une interaction est réciproque: toujours tracer des <b>doubles flèches</b> (pleines = contact, pointillées = distance).</td></tr><tr><td>Faire partir le poids P du sol et la force de la table du centre G</td><td>Le poids (à distance) part du <b>centre de gravité G</b>; l’action du support (contact) part de la <b>surface de contact</b>!</td></tr><tr><td>Laisser la masse en grammes dans P = m × g</td><td>Toujours convertir <b>m en kilogrammes (kg)</b> (g ÷ 1 000) avant de multiplier par g en N/kg.</td></tr></table><div class=\"ok\"><b>Checklist finale</b>: 1) Référentiel nommé; 2) Deux adjectifs (trajectoire + vitesse); 3) Unités cohérentes (m/s ou km/h, masse en kg); 4) Les 4 caractéristiques complètes d’une force; 5) Échelle écrite sur le schéma.</div>",
+          "checkpoint": {
+            "question": "Dans la checklist DST, un élève écrit pour une durée « 1 h 30 min = 1,3 h » et écrit pour une force « Direction : vers le bas ». Quels deux pièges vient-il de déclencher ?",
+            "options": [
+              "1 h 30 min vaut 1,5 h (30 ÷ 60) et « vers le bas » est un sens, pas une direction",
+              "1 h 30 min vaut 1,30 h et la direction doit s’exprimer en newtons sur le DOI",
+              "Il faut multiplier par 3,6 pour passer de km/h à m/s et mettre une flèche simple",
+              "La direction « verticale » part du sol et le poids s’exprime en grammes"
+            ],
+            "answer": 0,
+            "explanation": "Deux confusions éliminatoires signalées dans la checklist DST : 30 min font 0,5 h (donc 1 h 30 min = 1,5 h, jamais 1,3 h), et « verticale » est la direction alors que « vers le bas » est le sens."
+          }
         },
         {
           "heading": "Référentiel, relativité du mouvement et diagramme objet-interaction (DOI)",
           "html": "<div class=\"law\"><b>Relativité du mouvement :</b> On ne peut jamais décrire un mouvement sans préciser le <b>référentiel</b> (objet de référence). Un passager assis dans un train est <b>immobile</b> par rapport au train, mais en <b>mouvement rectiligne</b> par rapport au quai.</div>\n<div class=\"ok\"><b>Représenter une force par un segment fléché (4 caractéristiques) :</b> Point d’application · Direction (droite d’action) · Sens · Valeur (intensité en newtons N, proportionnelle à l’échelle choisie).</div>",
           "checkpoint": {
-            "question": "Quelle grandeur change lorsqu’un astronaute passe de la Terre à la Lune ?",
+            "question": "Un élève écrit sans rien préciser : « Le passager assis dans le train est immobile. » Pourquoi cette affirmation est-elle incomplète selon la relativité du mouvement ?",
             "options": [
-              "Son poids P (en newtons N), car g diminue",
-              "Sa masse m (en kg)",
-              "Ni sa masse ni son poids"
+              "Une force doit toujours préciser ses 4 caractéristiques en newtons",
+              "Un objet dans un train a forcément une trajectoire circulaire",
+              "Il faut préciser le référentiel (par rapport au train ou au quai)",
+              "Il manque l’échelle du segment fléché pour mesurer la longueur"
             ],
-            "answer": 0,
-            "explanation": "La masse m (quantité de matière en kg) est invariante ; le poids P = m × g dépend de l’astre (g = 1,6 N/kg sur la Lune contre 9,8 N/kg sur Terre)."
+            "answer": 2,
+            "explanation": "On ne peut jamais décrire un mouvement sans préciser le référentiel (objet de référence) : un passager assis est immobile par rapport au train, mais en mouvement rectiligne par rapport au quai."
           }
         }
       ],

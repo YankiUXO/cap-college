@@ -1269,7 +1269,7 @@ export const ExplorerView: React.FC = () => {
                                   >
                                     <div className="flex items-center justify-between gap-2 flex-wrap">
                                       <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--accent)]">
-                                        ✅ Vérifie que tu as compris
+                                        ✅ Vérifie que tu as compris — Étape {idx + 1}
                                       </span>
                                       {cpPassed && (
                                         <span className="text-xs font-bold text-[var(--emerald)]">

@@ -25,7 +25,18 @@
       "lesson": [
         {
           "heading": "Architecture de la phrase: phrase verbale, non verbale, types et formes",
-          "html": "<p>En quatrième, chaque dictée, réécriture ou analyse littéraire s’appuie sur la charpente syntaxique construite en cinquième. Avant d’analyser une phrase complexe ou l’effet d’une réplique, il faut identifier immédiatement le <b>noyau de la phrase</b>, son <b>type</b> et ses <b>formes</b>.</p><div class=\"law\"><b>Phrase verbale et phrase non verbale:</b> une <b>phrase verbale</b> s’organise autour d’au moins un verbe conjugué à un mode personnel (<i>« L’orage éclate sur la lande. »</i>). Une <b>phrase non verbale</b> (souvent nominale) est dépourvue de verbe conjugué et s’organise autour d’un nom, d’un adjectif ou d’un adverbe: on la rencontre dans les titres de presse (<i>« Tempête historique en Bretagne. »</i>), les didascalies théâtrales ou les descriptions rapides créant un effet de saisie sur le vif.</div><p>Toute phrase possède obligatoirement <b>un seul type</b> (lié à l’acte de parole du locuteur), combinable avec une ou plusieurs <b>formes</b>:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Catégorie</th><th>Dénomination officielle</th><th>Indices grammaticaux</th><th>Exemple et valeur</th></tr><tr><td><b>Type (1 seul)</b></td><td>Déclaratif</td><td>Ordre Sujet + Verbe, point final</td><td><i>« Le chevalier franchit le pont-levis. »</i> (asserter un fait)</td></tr><tr><td><b>Type (1 seul)</b></td><td>Interrogatif</td><td>Point d’interrogation, inversion du sujet ou mot interrogatif</td><td><i>« Viendras-tu? »</i> (totale: oui/non); <i>« Où vas-tu? »</i> (partielle)</td></tr><tr><td><b>Type (1 seul)</b></td><td>Impératif (ou injonctif)</td><td>Verbe à l’impératif sans sujet exprimé, ou infinitif/subjonctif d’ordre</td><td><i>« Ferme la porte! »</i> (ordre, conseil, prière ou défense)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Négative</td><td>Corrélation adverbiale: <i>ne… pas, ne… plus, ne… jamais, ne… rien, ne… personne</i></td><td><i>« Il n’entendit aucun bruit dans la cour. »</i> (ne jamais oublier <i>n’</i> à l’écrit!)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Exclamative</td><td>Point d’exclamation final, adverbe ou déterminant exclamatif (<i>quel, comme, que</i>)</td><td><i>« Ferme la porte! »</i> (type impératif + forme exclamative: émotion vive)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Passive</td><td>Auxiliaire <i>être</i> + participe passé accordé + complément d’agent (<i>par, de</i>)</td><td><i>« La souris est mangée par le chat. »</i> (le sujet subit l’action)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Emphatique</td><td>Extraction par présentatif (<i>C’est… qui, C’est… que</i>) ou détachement</td><td><i>« C’est Yvain qui défend la fontaine. »</i> (mise en relief d’un groupe)</td></tr></table></div>"
+          "html": "<p>En quatrième, chaque dictée, réécriture ou analyse littéraire s’appuie sur la charpente syntaxique construite en cinquième. Avant d’analyser une phrase complexe ou l’effet d’une réplique, il faut identifier immédiatement le <b>noyau de la phrase</b>, son <b>type</b> et ses <b>formes</b>.</p><div class=\"law\"><b>Phrase verbale et phrase non verbale:</b> une <b>phrase verbale</b> s’organise autour d’au moins un verbe conjugué à un mode personnel (<i>« L’orage éclate sur la lande. »</i>). Une <b>phrase non verbale</b> (souvent nominale) est dépourvue de verbe conjugué et s’organise autour d’un nom, d’un adjectif ou d’un adverbe: on la rencontre dans les titres de presse (<i>« Tempête historique en Bretagne. »</i>), les didascalies théâtrales ou les descriptions rapides créant un effet de saisie sur le vif.</div><p>Toute phrase possède obligatoirement <b>un seul type</b> (lié à l’acte de parole du locuteur), combinable avec une ou plusieurs <b>formes</b>:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Catégorie</th><th>Dénomination officielle</th><th>Indices grammaticaux</th><th>Exemple et valeur</th></tr><tr><td><b>Type (1 seul)</b></td><td>Déclaratif</td><td>Ordre Sujet + Verbe, point final</td><td><i>« Le chevalier franchit le pont-levis. »</i> (asserter un fait)</td></tr><tr><td><b>Type (1 seul)</b></td><td>Interrogatif</td><td>Point d’interrogation, inversion du sujet ou mot interrogatif</td><td><i>« Viendras-tu? »</i> (totale: oui/non); <i>« Où vas-tu? »</i> (partielle)</td></tr><tr><td><b>Type (1 seul)</b></td><td>Impératif (ou injonctif)</td><td>Verbe à l’impératif sans sujet exprimé, ou infinitif/subjonctif d’ordre</td><td><i>« Ferme la porte! »</i> (ordre, conseil, prière ou défense)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Négative</td><td>Corrélation adverbiale: <i>ne… pas, ne… plus, ne… jamais, ne… rien, ne… personne</i></td><td><i>« Il n’entendit aucun bruit dans la cour. »</i> (ne jamais oublier <i>n’</i> à l’écrit!)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Exclamative</td><td>Point d’exclamation final, adverbe ou déterminant exclamatif (<i>quel, comme, que</i>)</td><td><i>« Ferme la porte! »</i> (type impératif + forme exclamative: émotion vive)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Passive</td><td>Auxiliaire <i>être</i> + participe passé accordé + complément d’agent (<i>par, de</i>)</td><td><i>« La souris est mangée par le chat. »</i> (le sujet subit l’action)</td></tr><tr><td><b>Forme (cumulable)</b></td><td>Emphatique</td><td>Extraction par présentatif (<i>C’est… qui, C’est… que</i>) ou détachement</td><td><i>« C’est Yvain qui défend la fontaine. »</i> (mise en relief d’un groupe)</td></tr></table></div>",
+          "checkpoint": {
+            "question": "Selon le classement officiel rappelé dans cette étape, comment analyse-t-on la phrase « Écoute ce bruit ! » ?",
+            "options": [
+              "Type exclamatif et forme impérative",
+              "Type impératif et forme exclamative",
+              "Type déclaratif et forme exclamative",
+              "Phrase non verbale de type exclamatif"
+            ],
+            "answer": 1,
+            "explanation": "Toute phrase possède un seul type (ici impératif, avec un verbe à l’impératif sans sujet exprimé), combinable avec la forme exclamative marquée par le point d’exclamation."
+          }
         },
         {
           "heading": "Le groupe nominal et ses trois expansions: enrichir un portrait ou un décor",
@@ -87,23 +98,76 @@
                 "bh": 42
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans le groupe nominal « une maison de pierre qui domine la vallée », quelle est la fonction précise du groupe « de pierre » ?",
+            "options": [
+              "Complément du nom « maison »",
+              "Groupe prépositionnel",
+              "Épithète liée du nom « maison »",
+              "Complément de l’antécédent « maison »"
+            ],
+            "answer": 0,
+            "explanation": "« Groupe prépositionnel » est sa nature (classe grammaticale), tandis que sa fonction dans le groupe nominal est complément du nom « maison », introduit par la préposition « de »."
           }
         },
         {
           "heading": "La chaîne des accords: groupe nominal et sujet-verbe à pièges",
-          "html": "<p>En français écrit, l’accord obéit à deux chaînes grammaticales indépendantes qu’il faut tracer méthodiquement lors de toute relecture de dictée:</p><div class=\"law\"><b>1. Dans le groupe nominal:</b> le déterminant et tous les adjectifs épithètes s’accordent en <b>genre</b> (masculin/féminin) et en <b>nombre</b> (singulier/pluriel) avec le <b>nom noyau</b>.<br><b>2. Autour du verbe:</b> le verbe conjugué s’accorde exclusivement en personne et en nombre avec le <b>noyau de son sujet</b> (identifié par la question <i>« Qui est-ce qui + verbe? »</i> ou l’encadrement <i>« C’est… qui »</i>).</div><p>Quatre configurations pièges concentrent l’essentiel des fautes en début de quatrième:</p><ul><li><b>Le complément du nom « écran »:</b> dans <i>« Les enfants de ma voisine <b>sont</b> très gentils »</i>, le singulier <i>ma voisine</i> n’est qu’un complément du nom placé juste devant le verbe. Le vrai noyau du sujet est <i>Les enfants</i> (masculin pluriel): le verbe prend la 3<sup>e</sup> personne du pluriel (<i>sont</i>).</li><li><b>Le pronom personnel COD « écran »:</b> dans <i>« Pierre les <b>écoute</b> attentivement »</i>, le pronom <i>les</i> remplace un COD pluriel (il écoute <i>eux</i>), jamais le sujet! Le sujet reste <i>Pierre</i> (3<sup>e</sup> personne du singulier: <i>écoute</i>, jamais <i>-ent</i>).</li><li><b>Le sujet inversé:</b> après un complément circonstanciel de lieu en tête de phrase ou dans une question, le sujet passe derrière le verbe: <i>« Au détour du sentier <b>surgissent</b> trois cavaliers masqués. »</i></li><li><b>Le pronom relatif « qui » sujet:</b> le verbe de la relative hérite de la personne et du nombre de l’antécédent de <i>qui</i>: <i>« C’est moi qui <b>suis</b> prêt »</i>, <i>« C’est toi qui <b>prends</b> la garde »</i>, <i>« Ce sont eux qui <b>veillent</b> »</i>.</li></ul>"
+          "html": "<p>En français écrit, l’accord obéit à deux chaînes grammaticales indépendantes qu’il faut tracer méthodiquement lors de toute relecture de dictée:</p><div class=\"law\"><b>1. Dans le groupe nominal:</b> le déterminant et tous les adjectifs épithètes s’accordent en <b>genre</b> (masculin/féminin) et en <b>nombre</b> (singulier/pluriel) avec le <b>nom noyau</b>.<br><b>2. Autour du verbe:</b> le verbe conjugué s’accorde exclusivement en personne et en nombre avec le <b>noyau de son sujet</b> (identifié par la question <i>« Qui est-ce qui + verbe? »</i> ou l’encadrement <i>« C’est… qui »</i>).</div><p>Quatre configurations pièges concentrent l’essentiel des fautes en début de quatrième:</p><ul><li><b>Le complément du nom « écran »:</b> dans <i>« Les enfants de ma voisine <b>sont</b> très gentils »</i>, le singulier <i>ma voisine</i> n’est qu’un complément du nom placé juste devant le verbe. Le vrai noyau du sujet est <i>Les enfants</i> (masculin pluriel): le verbe prend la 3<sup>e</sup> personne du pluriel (<i>sont</i>).</li><li><b>Le pronom personnel COD « écran »:</b> dans <i>« Pierre les <b>écoute</b> attentivement »</i>, le pronom <i>les</i> remplace un COD pluriel (il écoute <i>eux</i>), jamais le sujet! Le sujet reste <i>Pierre</i> (3<sup>e</sup> personne du singulier: <i>écoute</i>, jamais <i>-ent</i>).</li><li><b>Le sujet inversé:</b> après un complément circonstanciel de lieu en tête de phrase ou dans une question, le sujet passe derrière le verbe: <i>« Au détour du sentier <b>surgissent</b> trois cavaliers masqués. »</i></li><li><b>Le pronom relatif « qui » sujet:</b> le verbe de la relative hérite de la personne et du nombre de l’antécédent de <i>qui</i>: <i>« C’est moi qui <b>suis</b> prêt »</i>, <i>« C’est toi qui <b>prends</b> la garde »</i>, <i>« Ce sont eux qui <b>veillent</b> »</i>.</li></ul>",
+          "checkpoint": {
+            "question": "Dans « Le cri des mouettes les … dès l’aube » (verbe « réveiller » au présent), quelle forme verbale déjoue les groupes « écrans » ?",
+            "options": [
+              "« réveillent », accordé avec le pronom « les »",
+              "« réveillent », accordé avec « des mouettes »",
+              "« réveille », accordé avec le noyau « Le cri »"
+            ],
+            "answer": 2,
+            "explanation": "Ni le complément du nom « des mouettes » ni le pronom personnel COD « les » ne commandent l’accord : c’est le noyau du sujet « Le cri » (3e pers. sg.) qui impose « réveille »."
+          }
         },
         {
           "heading": "Les temps du récit au passé: imparfait d’arrière-plan et passé simple de premier plan",
-          "html": "<p>Un récit au passé repose sur le duo complémentaire de l’<b>imparfait</b> et du <b>passé simple</b> de l’indicatif. Pour justifier leur emploi dans une question de lecture, il ne suffit pas de nommer le temps: il faut préciser sa <b>valeur narrative</b>.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Tiroir verbal</th><th>Plan du récit</th><th>Valeurs précises à nommer au contrôle</th><th>Terminaisons régulières et pièges morphologiques</th></tr><tr><td><b>Imparfait</b></td><td><b>Arrière-plan</b> (toile de fond)</td><td>Description d’un décor ou portrait, action durable en cours (non bornée), action répétée (imparfait d’habitude)</td><td>Toujours <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.<br><b>Piège du 2<sup>e</sup> groupe:</b> ne jamais oublier l’infixe <b>-iss-</b> (<i>nous fin<b>iss</b>ions, vous chois<b>iss</b>iez, ils bond<b>iss</b>aient</i>). Verbes en <i>-ger/-cer</i>: <i>il mangeait, il lançait</i>.</td></tr><tr><td><b>Passé simple</b></td><td><b>Premier plan</b> (moteur de l’action)</td><td>Action brève, soudaine et bornée (passé simple de rupture), ou succession rapide d’actions faisant avancer l’intrigue</td><td>1<sup>er</sup> gr.: <i>-ai, -as, <b>-a</b>, -âmes, -âtes, <b>-èrent</b></i> (jamais de <i>-t</i> à <i>il cria</i>!).<br>2<sup>e</sup> et 3<sup>e</sup> gr.: séries en <b>-i</b> (<i>il finit, il prit, ils virent</i>), en <b>-u</b> (<i>il fut, il put, il courut</i>) et en <b>-in</b> (<i>il vint, ils tinrent</i>).</td></tr></table></div><p>Observez le contraste dans la phrase modèle: <i>« Le soleil <b>brillait</b> paisiblement sur la clairière quand soudain un cri <b>retentit</b>. »</i> L’imparfait <i>brillait</i> installe le cadre lumineux durable d’arrière-plan, tandis que le passé simple <i>retentit</i>, souligné par l’adverbe <i>soudain</i>, provoque la rupture de premier plan qui déclenche l’action.</p>"
+          "html": "<p>Un récit au passé repose sur le duo complémentaire de l’<b>imparfait</b> et du <b>passé simple</b> de l’indicatif. Pour justifier leur emploi dans une question de lecture, il ne suffit pas de nommer le temps: il faut préciser sa <b>valeur narrative</b>.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Tiroir verbal</th><th>Plan du récit</th><th>Valeurs précises à nommer au contrôle</th><th>Terminaisons régulières et pièges morphologiques</th></tr><tr><td><b>Imparfait</b></td><td><b>Arrière-plan</b> (toile de fond)</td><td>Description d’un décor ou portrait, action durable en cours (non bornée), action répétée (imparfait d’habitude)</td><td>Toujours <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.<br><b>Piège du 2<sup>e</sup> groupe:</b> ne jamais oublier l’infixe <b>-iss-</b> (<i>nous fin<b>iss</b>ions, vous chois<b>iss</b>iez, ils bond<b>iss</b>aient</i>). Verbes en <i>-ger/-cer</i>: <i>il mangeait, il lançait</i>.</td></tr><tr><td><b>Passé simple</b></td><td><b>Premier plan</b> (moteur de l’action)</td><td>Action brève, soudaine et bornée (passé simple de rupture), ou succession rapide d’actions faisant avancer l’intrigue</td><td>1<sup>er</sup> gr.: <i>-ai, -as, <b>-a</b>, -âmes, -âtes, <b>-èrent</b></i> (jamais de <i>-t</i> à <i>il cria</i>!).<br>2<sup>e</sup> et 3<sup>e</sup> gr.: séries en <b>-i</b> (<i>il finit, il prit, ils virent</i>), en <b>-u</b> (<i>il fut, il put, il courut</i>) et en <b>-in</b> (<i>il vint, ils tinrent</i>).</td></tr></table></div><p>Observez le contraste dans la phrase modèle: <i>« Le soleil <b>brillait</b> paisiblement sur la clairière quand soudain un cri <b>retentit</b>. »</i> L’imparfait <i>brillait</i> installe le cadre lumineux durable d’arrière-plan, tandis que le passé simple <i>retentit</i>, souligné par l’adverbe <i>soudain</i>, provoque la rupture de premier plan qui déclenche l’action.</p>",
+          "checkpoint": {
+            "question": "Dans « Les guetteurs observaient la plaine quand une flèche siffla », quelle valeur narrative justifie le passé simple « siffla » ?",
+            "options": [
+              "Une action répétée par habitude dans le passé",
+              "Une description durable qui sert de toile de fond",
+              "Une action inachevée qui encadre toute la scène",
+              "Une action soudaine et bornée de premier plan (rupture)"
+            ],
+            "answer": 3,
+            "explanation": "Le passé simple « siffla » marque un événement bref et soudain de premier plan (rupture), qui contraste avec l’imparfait d’arrière-plan « observaient »."
+          }
         },
         {
           "heading": "Héritage littéraire de 5e: de la quête chevaleresque au récit de 4e",
-          "html": "<p>Les œuvres lues en cinquième — le <b>roman de chevalerie</b> médiéval, le <b>récit d’aventures</b> (<i>L’Île au trésor</i> de R. L. Stevenson) et la <b>comédie</b> issue de la farce (<i>La Farce de Maître Pathelin</i>, Molière) — fournissent les repères narratifs indispensables pour aborder le réalisme et le fantastique en quatrième. Relisons cet extrait adapté en français moderne d’<b><i>Yvain ou le Chevalier au lion</i></b> de <b>Chrétien de Troyes</b> (vers 1177), où le héros ose verser l’eau de la fontaine merveilleuse en forêt de Brocéliande:</p><blockquote>« Je vis sur le pin un bassin d’or fin qui pendait à une longue chaîne. Je le remplis à la fontaine bouillonnante et répandis l’eau sur le perron d’émeraude. Aussitôt le ciel s’obscurcit; les éclairs frappèrent mes yeux et la tempête abattit les grands arbres. Quand le vent s’apaisa enfin, un chevalier aux armes vermeilles surgit au galop: il me défia d’une voix terrible pour venger sa terre dévastée. »<br>— D’après Chrétien de Troyes, <i>Yvain ou le Chevalier au lion</i> (XII<sup>e</sup> siècle).</blockquote><p>Cet épisode condense l’art de la <b>quête chevaleresque</b>: le héros courtois recherche la <b>prouesse</b> en affrontant le merveilleux et le danger pour prouver sa valeur et sa <b>loyauté</b>.</p><div class=\"ok\"><b>Exemple type résolu pas-à-pas (Rédaction attendue au DST):</b><br><i>Consignes sur l’extrait: 1) Relevez et classez les expansions dans « un bassin d’or fin qui pendait à une longue chaîne ». 2) Justifiez l’alternance entre « pendait » et « s’obscurcit / frappèrent ». 3) Réécrivez « Le chevalier de la forêt défend sa fontaine » en remplaçant « Le chevalier » par « Les gardiens ».</i><br><br><b>Corrigé rédigé:</b><br>1) Autour du nom noyau <i>bassin</i>, on relève deux expansions: le groupe prépositionnel <i>« d’or fin »</i> est un <b>complément du nom</b> (au sein duquel l’adjectif <i>fin</i> est <b>épithète</b> du nom <i>or</i>), et la proposition <i>« qui pendait à une longue chaîne »</i> est une <b>proposition subordonnée relative</b>, fonction <b>complément de l’antécédent</b> <i>bassin</i>.<br>2) Le verbe <i>« pendait »</i> est à l’<b>imparfait de description</b>: il plante le décor immobile d’arrière-plan avant le geste du héros. À l’inverse, les <b>passés simples</b> <i>« s’obscurcit »</i> et <i>« frappèrent »</i> expriment des actions soudaines et bornées de <b>premier plan</b> qui déclenchent l’élément perturbateur.<br>3) <i>« Les gardiens de la forêt <b>défendent leur</b> fontaine. »</i> (Le noyau sujet pluriel <i>Les gardiens</i> commande la terminaison <i>-ent</i> malgré l’écran singulier <i>la forêt</i>; le possessif <i>sa</i> devient <i>leur</i> au singulier devant le nom unique <i>fontaine</i>.)</div>"
+          "html": "<p>Les œuvres lues en cinquième — le <b>roman de chevalerie</b> médiéval, le <b>récit d’aventures</b> (<i>L’Île au trésor</i> de R. L. Stevenson) et la <b>comédie</b> issue de la farce (<i>La Farce de Maître Pathelin</i>, Molière) — fournissent les repères narratifs indispensables pour aborder le réalisme et le fantastique en quatrième. Relisons cet extrait adapté en français moderne d’<b><i>Yvain ou le Chevalier au lion</i></b> de <b>Chrétien de Troyes</b> (vers 1177), où le héros ose verser l’eau de la fontaine merveilleuse en forêt de Brocéliande:</p><blockquote>« Je vis sur le pin un bassin d’or fin qui pendait à une longue chaîne. Je le remplis à la fontaine bouillonnante et répandis l’eau sur le perron d’émeraude. Aussitôt le ciel s’obscurcit; les éclairs frappèrent mes yeux et la tempête abattit les grands arbres. Quand le vent s’apaisa enfin, un chevalier aux armes vermeilles surgit au galop: il me défia d’une voix terrible pour venger sa terre dévastée. »<br>— D’après Chrétien de Troyes, <i>Yvain ou le Chevalier au lion</i> (XII<sup>e</sup> siècle).</blockquote><p>Cet épisode condense l’art de la <b>quête chevaleresque</b>: le héros courtois recherche la <b>prouesse</b> en affrontant le merveilleux et le danger pour prouver sa valeur et sa <b>loyauté</b>.</p><div class=\"ok\"><b>Exemple type résolu pas-à-pas (Rédaction attendue au DST):</b><br><i>Consignes sur l’extrait: 1) Relevez et classez les expansions dans « un bassin d’or fin qui pendait à une longue chaîne ». 2) Justifiez l’alternance entre « pendait » et « s’obscurcit / frappèrent ». 3) Réécrivez « Le chevalier de la forêt défend sa fontaine » en remplaçant « Le chevalier » par « Les gardiens ».</i><br><br><b>Corrigé rédigé:</b><br>1) Autour du nom noyau <i>bassin</i>, on relève deux expansions: le groupe prépositionnel <i>« d’or fin »</i> est un <b>complément du nom</b> (au sein duquel l’adjectif <i>fin</i> est <b>épithète</b> du nom <i>or</i>), et la proposition <i>« qui pendait à une longue chaîne »</i> est une <b>proposition subordonnée relative</b>, fonction <b>complément de l’antécédent</b> <i>bassin</i>.<br>2) Le verbe <i>« pendait »</i> est à l’<b>imparfait de description</b>: il plante le décor immobile d’arrière-plan avant le geste du héros. À l’inverse, les <b>passés simples</b> <i>« s’obscurcit »</i> et <i>« frappèrent »</i> expriment des actions soudaines et bornées de <b>premier plan</b> qui déclenchent l’élément perturbateur.<br>3) <i>« Les gardiens de la forêt <b>défendent leur</b> fontaine. »</i> (Le noyau sujet pluriel <i>Les gardiens</i> commande la terminaison <i>-ent</i> malgré l’écran singulier <i>la forêt</i>; le possessif <i>sa</i> devient <i>leur</i> au singulier devant le nom unique <i>fontaine</i>.)</div>",
+          "checkpoint": {
+            "question": "Dans la réécriture corrigée « Les gardiens de la forêt défendent leur fontaine », pourquoi écrit-on « défendent » au pluriel mais « leur » au singulier ?",
+            "options": [
+              "Car « la forêt » est au singulier et commande le possessif « leur »",
+              "Car le noyau « Les gardiens » impose « défendent » et il n’y a qu’une fontaine",
+              "Car devant un nom féminin, le déterminant « leur » reste invariable",
+              "Car « leur » est ici un pronom personnel COI placé devant le verbe"
+            ],
+            "answer": 1,
+            "explanation": "Le noyau du sujet « Les gardiens » (pluriel) commande « défendent » malgré l’écran « de la forêt », tandis que le nom unique « fontaine » impose le déterminant possessif singulier « leur »."
+          }
         },
         {
           "heading": "Méthode de vérification et pièges classiques au contrôle",
-          "html": "<div class=\"warn\"><b>Les 4 pièges classiques à déjouer dès le premier devoir de 4<sup>e</sup>:</b><ul><li><b>Piège 1 — Confondre nature et fonction dans le GN:</b> « adjectif qualificatif » et « proposition subordonnée relative » sont des <b>natures</b> (classes grammaticales), tandis qu’« épithète », « complément du nom » et « complément de l’antécédent » sont des <b>fonctions</b>. Lisez deux fois le mot exact de la consigne!</li><li><b>Piège 2 — Oublier « -iss- » au 2<sup>e</sup> groupe à l’imparfait:</b> écrire <i>« nous finions »</i> au lieu de <i>« nous fin<b>iss</b>ions »</i> change de verbe ou crée un barbarisme; testez toujours le participe présent en <i>-issant</i> (<i>finir → finissant → nous finissions</i>).</li><li><b>Piège 3 — Inverser les rôles à la forme passive:</b> dans <i>« La souris est mangée par le chat »</i>, le sujet grammatical est bien <i>La souris</i> (c’est elle qui accorde <i>est mangée</i>), tandis que <i>par le chat</i> est le <b>complément d’agent</b> qui accomplit réellement l’action.</li><li><b>Piège 4 — Se laisser piéger par les homophones d’accord:</b> remplacez mentalement <i>sont</i> par <i>étaient</i> (verbe <i>être</i>), <i>ont</i> par <i>avaient</i> (verbe <i>avoir</i>), <i>est</i> par <i>était</i>, et <i>a</i> par <i>avait</i> avant de poser le point final.</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 4 pièges classiques à déjouer dès le premier devoir de 4<sup>e</sup>:</b><ul><li><b>Piège 1 — Confondre nature et fonction dans le GN:</b> « adjectif qualificatif » et « proposition subordonnée relative » sont des <b>natures</b> (classes grammaticales), tandis qu’« épithète », « complément du nom » et « complément de l’antécédent » sont des <b>fonctions</b>. Lisez deux fois le mot exact de la consigne!</li><li><b>Piège 2 — Oublier « -iss- » au 2<sup>e</sup> groupe à l’imparfait:</b> écrire <i>« nous finions »</i> au lieu de <i>« nous fin<b>iss</b>ions »</i> change de verbe ou crée un barbarisme; testez toujours le participe présent en <i>-issant</i> (<i>finir → finissant → nous finissions</i>).</li><li><b>Piège 3 — Inverser les rôles à la forme passive:</b> dans <i>« La souris est mangée par le chat »</i>, le sujet grammatical est bien <i>La souris</i> (c’est elle qui accorde <i>est mangée</i>), tandis que <i>par le chat</i> est le <b>complément d’agent</b> qui accomplit réellement l’action.</li><li><b>Piège 4 — Se laisser piéger par les homophones d’accord:</b> remplacez mentalement <i>sont</i> par <i>étaient</i> (verbe <i>être</i>), <i>ont</i> par <i>avaient</i> (verbe <i>avoir</i>), <i>est</i> par <i>était</i>, et <i>a</i> par <i>avait</i> avant de poser le point final.</li></ul></div>",
+          "checkpoint": {
+            "question": "Quel test de vérification empêche l’erreur d’écrire « nous bondions » à la place de la forme correcte de « bondir » à l’imparfait ?",
+            "options": [
+              "Remplacer par « vendre » pour vérifier la terminaison : « nous vendions »",
+              "Ajouter un accent circonflexe sur le « i » : « nous bondîons »",
+              "Tester le participe présent en « -issant » pour garder « -iss- » : « nous bondissions »"
+            ],
+            "answer": 2,
+            "explanation": "Les verbes du 2e groupe possèdent le suffixe « -iss- » au participe présent (« bondissant ») et le conservent à l’imparfait (« nous bondissions »), sinon la forme est fautive."
+          }
         }
       ],
       "keys": [
@@ -498,15 +562,47 @@
                 "cap": "Courbe dramatique du récit réaliste ou fantastique"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans une nouvelle, quel procédé de rythme narratif consiste à condenser plusieurs années d’événements en une ou deux phrases ?",
+            "options": [
+              "L’ellipse",
+              "La scène",
+              "L’analepse",
+              "Le sommaire"
+            ],
+            "answer": 3,
+            "explanation": "Le sommaire résume une longue durée en quelques phrases (comme les dix ans de misère dans La Parure), alors que l’ellipse passe complètement une période sous silence."
           }
         },
         {
           "heading": "Voix narrative et focalisations: qui raconte et qui perçoit?",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dans un récit, ne confonds jamais l’<b>auteur</b> (la personne réelle), le <b>narrateur</b> (la voix qui raconte, « je » ou « il ») et le <b>point de vue (focalisation)</b> : <b>zéro</b> quand le narrateur sait tout comme une caméra surplombante, <b>interne</b> à travers les pensées d’un seul personnage, ou <b>externe</b> en pur observateur sans accès aux pensées.</p>\n<p>En analyse littéraire, confondre l’écrivain et la voix qui raconte est une erreur majeure: il faut toujours distinguer l’instance réelle et les instances de papier.</p><div class=\"law\"><b>Auteur ≠ Narrateur ≠ Personnage:</b> l’<b>auteur</b> est la personne réelle qui écrit et publie l’œuvre (Guy de Maupassant, 1850-1893). Le <b>narrateur</b> est la voix fictive qui raconte l’histoire: il est <b>intérieur</b> à l’histoire s’il est un personnage (récit à la 1<sup>re</sup> personne « je », témoin ou héros), ou <b>extérieur</b> s’il n’appartient pas à l’univers raconté (récit à la 3<sup>e</sup> personne « il/elle »).</div><p>Indépendamment de la personne grammaticale, le <b>point de vue</b> (ou <b>focalisation</b>) désigne l’angle de perception choisi:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Point de vue (focalisation)</th><th>Formule de savoir</th><th>Indices précis à relever dans le texte</th><th>Effet produit sur le lecteur</th></tr><tr><td><b>Interne</b></td><td>Narrateur = Personnage</td><td>Verbes de perception et de pensée d’un seul personnage (<i>il aperçut, il craignait</i>), modalisateurs</td><td>Identification, partage du suspense ou du doute fantastique</td></tr><tr><td><b>Externe</b></td><td>Narrateur &lt; Personnage</td><td>Description strictement extérieure des gestes et paroles, comme l’objectif neutre d’une caméra, sans accès aux pensées</td><td>Effet d’étrangeté, mystère, attente intrigante en début de scène</td></tr><tr><td><b>Omniscient (zéro)</b></td><td>Narrateur &gt; Personnage</td><td>Accès simultané aux pensées secrètes de plusieurs personnages, à leur passé caché et à leur destin futur</td><td>Vision panoramique, maîtrise sociale et ironie dramatique</td></tr></table></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dans un récit, ne confonds jamais l’<b>auteur</b> (la personne réelle), le <b>narrateur</b> (la voix qui raconte, « je » ou « il ») et le <b>point de vue (focalisation)</b> : <b>zéro</b> quand le narrateur sait tout comme une caméra surplombante, <b>interne</b> à travers les pensées d’un seul personnage, ou <b>externe</b> en pur observateur sans accès aux pensées.</p>\n<p>En analyse littéraire, confondre l’écrivain et la voix qui raconte est une erreur majeure: il faut toujours distinguer l’instance réelle et les instances de papier.</p><div class=\"law\"><b>Auteur ≠ Narrateur ≠ Personnage:</b> l’<b>auteur</b> est la personne réelle qui écrit et publie l’œuvre (Guy de Maupassant, 1850-1893). Le <b>narrateur</b> est la voix fictive qui raconte l’histoire: il est <b>intérieur</b> à l’histoire s’il est un personnage (récit à la 1<sup>re</sup> personne « je », témoin ou héros), ou <b>extérieur</b> s’il n’appartient pas à l’univers raconté (récit à la 3<sup>e</sup> personne « il/elle »).</div><p>Indépendamment de la personne grammaticale, le <b>point de vue</b> (ou <b>focalisation</b>) désigne l’angle de perception choisi:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Point de vue (focalisation)</th><th>Formule de savoir</th><th>Indices précis à relever dans le texte</th><th>Effet produit sur le lecteur</th></tr><tr><td><b>Interne</b></td><td>Narrateur = Personnage</td><td>Verbes de perception et de pensée d’un seul personnage (<i>il aperçut, il craignait</i>), modalisateurs</td><td>Identification, partage du suspense ou du doute fantastique</td></tr><tr><td><b>Externe</b></td><td>Narrateur &lt; Personnage</td><td>Description strictement extérieure des gestes et paroles, comme l’objectif neutre d’une caméra, sans accès aux pensées</td><td>Effet d’étrangeté, mystère, attente intrigante en début de scène</td></tr><tr><td><b>Omniscient (zéro)</b></td><td>Narrateur &gt; Personnage</td><td>Accès simultané aux pensées secrètes de plusieurs personnages, à leur passé caché et à leur destin futur</td><td>Vision panoramique, maîtrise sociale et ironie dramatique</td></tr></table></div>",
+          "checkpoint": {
+            "question": "Un récit écrit à la 3e personne (« il ») ne donne accès qu’aux perceptions, pensées et doutes d’un seul personnage. Quel est son point de vue ?",
+            "options": [
+              "Focalisation interne",
+              "Focalisation externe",
+              "Focalisation zéro (omnisciente)",
+              "Aucune, car « il » interdit l’accès aux pensées"
+            ],
+            "answer": 0,
+            "explanation": "La focalisation est indépendante de la personne grammaticale : dès que la scène est filtrée par la conscience d’un seul personnage, même en « il », elle est interne."
+          }
         },
         {
           "heading": "La nouvelle réaliste au XIXe siècle: peindre le vrai sans idéalisme",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Au XIXᵉ siècle, Balzac, Flaubert et Maupassant refusent les héros idéalisés pour peindre la société telle qu’elle est — argent, bourgeoisie, monde ouvrier, petits détails véridiques du quotidien : c’est l’esthétique du <b>réalisme</b> (et du <b>naturalisme</b> chez Zola).</p>\n<p>Dans le sillage d’Honoré de Balzac (<i>Le Père Goriot</i>), de Gustave Flaubert (<i>Un cœur simple</i>) et d’Émile Zola pour le naturalisme (<i>Germinal</i>), <b>Guy de Maupassant</b> assigne au récit <b>réaliste</b> une ambition claire: représenter fidèlement la société contemporaine dans sa vérité quotidienne et sociale, y compris ses médiocrités, ses injustices et le poids de l’argent.</p><p>Pour créer l’<b>illusion du réel</b>, l’écrivain multiplie les <b>effets de réel</b>: lieux vérifiables (la rue des Martyrs, les Champs-Élysées à Paris, les fermes cauchoises en Normandie), dates, sommes d’argent exactes, métiers modestes (employés de ministère, paysans), portraits physiques révélant le milieu social et paroles reproduisant l’accent ou le niveau de langue des personnages.</p><p>Dans <b><i>La Parure</i></b> (1884), Mathilde Loisel emprunte une rivière de diamants à son amie fortunée Mme Forestier pour briller au bal du ministère. Le bijou est perdu; le couple s’endette de trente-six mille francs et sacrifie dix années dans la misère pour le remplacer, jusqu’à la rencontre finale qui offre un modèle absolu de <b>chute</b> réaliste:</p><blockquote>« Mme Forestier, fort émue, lui prit les deux mains:<br>— Oh! ma pauvre Mathilde! Mais la mienne était fausse. Elle valait au plus cinq cents francs!… »<br>— Guy de Maupassant, <i>La Parure</i> (1884).</blockquote><p>En deux phrases brèves, la chute inverse cruellement tout le sens des dix années de sacrifice et dénonce la vanité des apparences sociales (tout comme <i>Aux champs</i> oppose la dignité paysanne des Tuvache au calcul matériel des Vallin).</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Au XIXᵉ siècle, Balzac, Flaubert et Maupassant refusent les héros idéalisés pour peindre la société telle qu’elle est — argent, bourgeoisie, monde ouvrier, petits détails véridiques du quotidien : c’est l’esthétique du <b>réalisme</b> (et du <b>naturalisme</b> chez Zola).</p>\n<p>Dans le sillage d’Honoré de Balzac (<i>Le Père Goriot</i>), de Gustave Flaubert (<i>Un cœur simple</i>) et d’Émile Zola pour le naturalisme (<i>Germinal</i>), <b>Guy de Maupassant</b> assigne au récit <b>réaliste</b> une ambition claire: représenter fidèlement la société contemporaine dans sa vérité quotidienne et sociale, y compris ses médiocrités, ses injustices et le poids de l’argent.</p><p>Pour créer l’<b>illusion du réel</b>, l’écrivain multiplie les <b>effets de réel</b>: lieux vérifiables (la rue des Martyrs, les Champs-Élysées à Paris, les fermes cauchoises en Normandie), dates, sommes d’argent exactes, métiers modestes (employés de ministère, paysans), portraits physiques révélant le milieu social et paroles reproduisant l’accent ou le niveau de langue des personnages.</p><p>Dans <b><i>La Parure</i></b> (1884), Mathilde Loisel emprunte une rivière de diamants à son amie fortunée Mme Forestier pour briller au bal du ministère. Le bijou est perdu; le couple s’endette de trente-six mille francs et sacrifie dix années dans la misère pour le remplacer, jusqu’à la rencontre finale qui offre un modèle absolu de <b>chute</b> réaliste:</p><blockquote>« Mme Forestier, fort émue, lui prit les deux mains:<br>— Oh! ma pauvre Mathilde! Mais la mienne était fausse. Elle valait au plus cinq cents francs!… »<br>— Guy de Maupassant, <i>La Parure</i> (1884).</blockquote><p>En deux phrases brèves, la chute inverse cruellement tout le sens des dix années de sacrifice et dénonce la vanité des apparences sociales (tout comme <i>Aux champs</i> oppose la dignité paysanne des Tuvache au calcul matériel des Vallin).</p>",
+          "checkpoint": {
+            "question": "Dans une nouvelle réaliste comme « La Parure », à quoi servent les « effets de réel » (noms de rues parisiennes, sommes exactes, métiers) ?",
+            "options": [
+              "À dépayser le lecteur dans un univers légendaire hors du temps",
+              "À créer l’illusion du réel en ancrant le récit dans la société contemporaine",
+              "À idéaliser les héros pour qu’ils ressemblent à des chevaliers médiévaux"
+            ],
+            "answer": 1,
+            "explanation": "Les détails précis et vérifiables (lieux, sommes d’argent exactes, métiers modestes) produisent l’illusion du réel et ancrent la fiction dans la vérité sociale du XIXe siècle."
+          }
         },
         {
           "heading": "Le registre fantastique: l’intrusion de l’étrange et l’hésitation",
@@ -568,19 +664,61 @@
                 "bh": 48
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Qu’est-ce qui distingue fondamentalement le registre fantastique du merveilleux et du récit étrange ou policier ?",
+            "options": [
+              "Un univers féerique où la magie est acceptée d’emblée sans surprise",
+              "Une énigme policière qui reçoit une explication logique certaine à la fin",
+              "L’hésitation persistante entre cause rationnelle et surnaturelle dans un cadre réel",
+              "L’absence totale de narrateur à la 1re personne et de modalisateurs"
+            ],
+            "answer": 2,
+            "explanation": "Le fantastique naît de l’irruption d’un phénomène inexplicable dans un cadre quotidien réaliste, maintenant le doute entre explication rationnelle (folie, rêve) et surnaturel jusqu’à une fin ouverte."
           }
         },
         {
           "heading": "Trois chefs-d’œuvre du fantastique: Gautier, Mérimée et Maupassant",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Observer comment Gautier (<i>La Cafetière</i>), Mérimée (<i>La Vénus d’Ille</i>) et Maupassant (<i>Le Horla</i>) distillent la peur par étapes (cadre réaliste, indice discret, bascule finale sans solution certaine) t’offre des exemples parfaits à citer au contrôle.</p>\n<p>Trois nouvelles canoniques du XIX<sup>e</sup> siècle illustrent la progression de l’angoisse fantastique:</p><ul><li><b>Théophile Gautier, <i>La Cafetière</i> (1831):</b> invité en Normandie, le narrateur voit à minuit le feu s’allumer seul, la cafetière se mouvoir et les ancêtres peints sortir de leurs cadres — notamment la douce Angela avec qui il valse jusqu’à l’aube. Au matin, on le retrouve évanoui, mais le dessin qu’il trace ressemble trait pour trait à la sœur morte de son hôte: rêve fiévreux ou visite spectrale?</li><li><b>Prosper Mérimée, <i>La Vénus d’Ille</i> (1837):</b> un archéologue parisien observe dans le Roussillon une statue antique de Vénus en bronze à l’expression cruelle. Pour jouer au jeu de paume le matin de ses noces, le jeune Alphonse passe sa bague de diamant à l’annulaire de la statue, qui semble replier le doigt; au matin suivant, le marié est retrouvé broyé dans son lit nuptial comme par un cercle de fer, la bague au pied du lit.</li><li><b>Guy de Maupassant, <i>Le Horla</i> (1887):</b> rédigé sous forme de <b>journal intime</b>, le récit enferme le lecteur dans la conscience d’un homme persuadé qu’un être invisible boit son eau et gouverne sa volonté:</li></ul><blockquote>« 5 juillet. — Ai-je perdu la raison? Ce qui s’est passé, ce que j’ai vu la nuit dernière est tellement étrange, que ma tête s’égare quand j’y songe! Comme je fais maintenant chaque soir, j’avais fermé ma porte à clef; puis, ayant soif, je bus un demi-verre d’eau, et je remarquai par hasard que ma carafe était pleine jusqu’au bouchon de cristal. […] Je me réveillai plein d’émoi, la gorge sèche. J’allumai une bougie et je courus à la table: la carafe était vide! On a bu toute l’eau! Qui? »<br>— Guy de Maupassant, <i>Le Horla</i> (1887).</blockquote>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Observer comment Gautier (<i>La Cafetière</i>), Mérimée (<i>La Vénus d’Ille</i>) et Maupassant (<i>Le Horla</i>) distillent la peur par étapes (cadre réaliste, indice discret, bascule finale sans solution certaine) t’offre des exemples parfaits à citer au contrôle.</p>\n<p>Trois nouvelles canoniques du XIX<sup>e</sup> siècle illustrent la progression de l’angoisse fantastique:</p><ul><li><b>Théophile Gautier, <i>La Cafetière</i> (1831):</b> invité en Normandie, le narrateur voit à minuit le feu s’allumer seul, la cafetière se mouvoir et les ancêtres peints sortir de leurs cadres — notamment la douce Angela avec qui il valse jusqu’à l’aube. Au matin, on le retrouve évanoui, mais le dessin qu’il trace ressemble trait pour trait à la sœur morte de son hôte: rêve fiévreux ou visite spectrale?</li><li><b>Prosper Mérimée, <i>La Vénus d’Ille</i> (1837):</b> un archéologue parisien observe dans le Roussillon une statue antique de Vénus en bronze à l’expression cruelle. Pour jouer au jeu de paume le matin de ses noces, le jeune Alphonse passe sa bague de diamant à l’annulaire de la statue, qui semble replier le doigt; au matin suivant, le marié est retrouvé broyé dans son lit nuptial comme par un cercle de fer, la bague au pied du lit.</li><li><b>Guy de Maupassant, <i>Le Horla</i> (1887):</b> rédigé sous forme de <b>journal intime</b>, le récit enferme le lecteur dans la conscience d’un homme persuadé qu’un être invisible boit son eau et gouverne sa volonté:</li></ul><blockquote>« 5 juillet. — Ai-je perdu la raison? Ce qui s’est passé, ce que j’ai vu la nuit dernière est tellement étrange, que ma tête s’égare quand j’y songe! Comme je fais maintenant chaque soir, j’avais fermé ma porte à clef; puis, ayant soif, je bus un demi-verre d’eau, et je remarquai par hasard que ma carafe était pleine jusqu’au bouchon de cristal. […] Je me réveillai plein d’émoi, la gorge sèche. J’allumai une bougie et je courus à la table: la carafe était vide! On a bu toute l’eau! Qui? »<br>— Guy de Maupassant, <i>Le Horla</i> (1887).</blockquote>",
+          "checkpoint": {
+            "question": "Dans l’extrait du 5 juillet du « Horla » de Maupassant, comment la forme du journal intime renforce-t-elle l’effet fantastique ?",
+            "options": [
+              "Elle enferme le lecteur dans la conscience troublée du narrateur, qui doute de sa raison",
+              "Elle apporte le rapport neutre d’un médecin prouvant l’existence d’un monstre",
+              "Elle permet de résumer dix ans de vie quotidienne sans montrer d’émotions"
+            ],
+            "answer": 0,
+            "explanation": "Le journal intime place le lecteur au cœur de la subjectivité du narrateur, seul face à la carafe vide et aux questions anxieuses sur son propre égarement mental."
+          }
         },
         {
           "heading": "Sujet type résolu pas-à-pas: analyse littéraire et écrit d’imagination",
-          "html": "<div class=\"ok\"><b>1. Question d’analyse rédigée (modèle attendu au DST / Brevet):</b><br><i>Question: Par quels procédés l’extrait du 5 juillet dans Le Horla fait-il naître le registre fantastique?</i><br><b>Réponse modèle:</b> Tout d’abord, Maupassant ancre la scène dans un quotidien réaliste rassurant grâce à des gestes précis et banals (<i>« j’avais fermé ma porte à clef »</i>, <i>« ma carafe était pleine »</i>), ce qui rend la disparition de l’eau logiquement impossible. Ensuite, l’emploi de la <b>première personne</b> et de la <b>focalisation interne</b> dans le journal intime enferme le lecteur dans les perceptions troublées du narrateur. Enfin, la multiplication des <b>phrases interrogatives et exclamatives</b> (<i>« Ai-je perdu la raison? »</i>, <i>« On a bu toute l’eau! Qui? »</i>) ainsi que le champ lexical de l’égarement mental installent l’<b>hésitation</b> caractéristique du fantastique entre somnambulisme et présence surnaturelle.<br><br><b>2. Canevas gagnant pour un sujet d’imagination fantastique:</b><br>1) <b>Ancrage réaliste</b> précis à l’imparfait (lieu clos, heure tardive, solitude); 2) <b>Rupture sensorielle</b> au passé simple (bruit, ombre, objet déplacé); 3) <b>Modalisateurs du doute</b> (<i>il me sembla, peut-être le vent</i>) et montée graduelle de la peur physique; 4) <b>Fin ouverte</b> laissant un indice troublant sans jamais exhiber de monstre explicite.</div>"
+          "html": "<div class=\"ok\"><b>1. Question d’analyse rédigée (modèle attendu au DST / Brevet):</b><br><i>Question: Par quels procédés l’extrait du 5 juillet dans Le Horla fait-il naître le registre fantastique?</i><br><b>Réponse modèle:</b> Tout d’abord, Maupassant ancre la scène dans un quotidien réaliste rassurant grâce à des gestes précis et banals (<i>« j’avais fermé ma porte à clef »</i>, <i>« ma carafe était pleine »</i>), ce qui rend la disparition de l’eau logiquement impossible. Ensuite, l’emploi de la <b>première personne</b> et de la <b>focalisation interne</b> dans le journal intime enferme le lecteur dans les perceptions troublées du narrateur. Enfin, la multiplication des <b>phrases interrogatives et exclamatives</b> (<i>« Ai-je perdu la raison? »</i>, <i>« On a bu toute l’eau! Qui? »</i>) ainsi que le champ lexical de l’égarement mental installent l’<b>hésitation</b> caractéristique du fantastique entre somnambulisme et présence surnaturelle.<br><br><b>2. Canevas gagnant pour un sujet d’imagination fantastique:</b><br>1) <b>Ancrage réaliste</b> précis à l’imparfait (lieu clos, heure tardive, solitude); 2) <b>Rupture sensorielle</b> au passé simple (bruit, ombre, objet déplacé); 3) <b>Modalisateurs du doute</b> (<i>il me sembla, peut-être le vent</i>) et montée graduelle de la peur physique; 4) <b>Fin ouverte</b> laissant un indice troublant sans jamais exhiber de monstre explicite.</div>",
+          "checkpoint": {
+            "question": "Selon le canevas d’un sujet d’imagination fantastique, comment doit s’achever le récit pour rester fidèle au genre ?",
+            "options": [
+              "Par l’apparition explicite d’un monstre qui attaque le personnage",
+              "Par une explication scientifique certaine qui élucide le mystère",
+              "Par un dénouement féerique récompensant moralement le héros",
+              "Par une fin ouverte laissant un indice troublant sans tout expliquer"
+            ],
+            "answer": 3,
+            "explanation": "Exhiber un monstre ou fournir une preuve rationnelle définitive détruirait l’hésitation : il faut une fin ouverte avec un indice ambigu qui entretient le doute du lecteur."
+          }
         },
         {
           "heading": "Pièges classiques au contrôle de lecture et de rédaction",
-          "html": "<div class=\"warn\"><b>Les 4 erreurs qui font perdre des points en 4<sup>e</sup>:</b><ul><li><b>Piège 1 — Confondre l’auteur et le narrateur:</b> n’écrivez jamais <i>« Maupassant voit sa carafe vide »</i>! Écrivez toujours: <i>« Le narrateur constate… »</i> ou <i>« Maupassant met en scène un narrateur qui… »</i>.</li><li><b>Piège 2 — Confondre personne grammaticale et focalisation:</b> un récit à la 3<sup>e</sup> personne (<i>« Il »</i>) peut parfaitement adopter une <b>focalisation interne</b> si la scène est perçue uniquement à travers les yeux et les pensées d’un seul personnage (comme Mathilde au bal dans <i>La Parure</i>).</li><li><b>Piège 3 — Basculer dans le merveilleux ou l’horreur en rédaction:</b> faire surgir un loup-garou avéré, un magicien ou une explication scientifique certaine détruit l’<b>hésitation</b> et fait sortir votre copie du registre fantastique!</li><li><b>Piège 4 — Relever un modalisateur sans l’interpréter:</b> citer <i>« peut-être »</i> ou <i>« semblait »</i> ne suffit pas; précisez toujours qu’il exprime l’incertitude du personnage et nourrit le doute du lecteur.</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 4 erreurs qui font perdre des points en 4<sup>e</sup>:</b><ul><li><b>Piège 1 — Confondre l’auteur et le narrateur:</b> n’écrivez jamais <i>« Maupassant voit sa carafe vide »</i>! Écrivez toujours: <i>« Le narrateur constate… »</i> ou <i>« Maupassant met en scène un narrateur qui… »</i>.</li><li><b>Piège 2 — Confondre personne grammaticale et focalisation:</b> un récit à la 3<sup>e</sup> personne (<i>« Il »</i>) peut parfaitement adopter une <b>focalisation interne</b> si la scène est perçue uniquement à travers les yeux et les pensées d’un seul personnage (comme Mathilde au bal dans <i>La Parure</i>).</li><li><b>Piège 3 — Basculer dans le merveilleux ou l’horreur en rédaction:</b> faire surgir un loup-garou avéré, un magicien ou une explication scientifique certaine détruit l’<b>hésitation</b> et fait sortir votre copie du registre fantastique!</li><li><b>Piège 4 — Relever un modalisateur sans l’interpréter:</b> citer <i>« peut-être »</i> ou <i>« semblait »</i> ne suffit pas; précisez toujours qu’il exprime l’incertitude du personnage et nourrit le doute du lecteur.</li></ul></div>",
+          "checkpoint": {
+            "question": "Dans une copie d’analyse sur « Le Horla », quelle formulation évite le piège classique de confusion entre auteur et narrateur ?",
+            "options": [
+              "« Maupassant ferme sa porte à clef et voit sa carafe vide. »",
+              "« Le narrateur constate avec stupeur que sa carafe d’eau est vide. »",
+              "« L’écrivain note dans son journal réel qu’un esprit boit son eau. »"
+            ],
+            "answer": 1,
+            "explanation": "Il ne faut jamais attribuer à l’auteur réel (Maupassant) les actes d’un personnage fictif : on distingue l’écrivain de la voix fictive qui raconte (le narrateur)."
+          }
         }
       ],
       "keys": [
@@ -1823,11 +1961,33 @@
                 "cap": "Analyse visuelle des groupes et fonctions dans la phrase"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans « Ce vieux manuscrit fascine l’historien » puis « L’historien étudie ce vieux manuscrit », que peut-on dire de « ce vieux manuscrit » ?",
+            "options": [
+              "Sa nature (groupe nominal) reste identique, seule sa fonction change (sujet puis COD)",
+              "Sa nature change d’une phrase à l’autre : sujet d’abord, puis COD ensuite",
+              "Sa fonction reste identique dans les deux phrases, seule sa nature varie",
+              "Nature et fonction sont deux synonymes qui désignent le sens du mot"
+            ],
+            "answer": 0,
+            "explanation": "La classe grammaticale (nature : groupe nominal) est permanente comme une carte d’identité, alors que la fonction (sujet, puis COD) change selon le rôle joué dans la phrase."
           }
         },
         {
           "heading": "Les dix classes grammaticales: cinq variables et cinq invariables",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Retiens l’image simple : la <b>classe grammaticale (nature)</b> est la carte d’identité permanente d’un mot (Nom, Verbe, Adjectif, Déterminant, Pronom = 5 variables ; Adverbe, Préposition, Conjonction de coordination, Conjonction de subordination, Interjection = 5 invariables). Sa <b>fonction</b> change selon son rôle dans la phrase (sujet, COD, attribut…).</p>\n<p>Tous les mots de la langue française se répartissent en dix classes grammaticales:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Famille</th><th>Classe grammaticale</th><th>Sous-catégories et exemples clés</th></tr><tr><td><b>Variable</b></td><td><b>Nom</b></td><td>Commun (<i>forêt, courage</i>) ou propre (<i>Cosette, Paris</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Déterminant</b></td><td>Article défini (<i>le, la, les, du, au</i>), indéfini (<i>un, des</i>), partitif (<i>du pain</i>), possessif (<i>mon, leur, leurs</i>), démonstratif (<i>ce, cet, cette, ces</i>), indéfini (<i>chaque, plusieurs, aucun</i>), interrogatif/exclamatif (<i>quel</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Adjectif qualificatif</b></td><td>S’accorde avec le nom qu’il caractérise (<i>sombre, glaciale, attentifs</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Pronom</b></td><td>Personnel (<i>je, me, le, la, les, lui, leur, en, y</i>), démonstratif (<i>celui-ci, cela</i>), possessif (<i>le mien</i>), <b>relatif</b> (<i>qui, que, quoi, <b>dont</b>, où, lequel</i>), indéfini (<i>on, chacun, rien</i>), interrogatif</td></tr><tr><td><b>Variable</b></td><td><b>Verbe</b></td><td>Noyau de la proposition verbale, conjugué selon la personne, le mode et le temps</td></tr><tr><td><b>Invariable</b></td><td><b>Adverbe</b></td><td>Modifie un verbe, un adjectif ou un autre adverbe: manière (<i><b>rapidement</b>, bien</i>), intensité (<i>très, si</i>), temps/lieu (<i>hier, ici</i>), négation (<i>ne… pas</i>), liaison (<i>cependant, en effet</i>)</td></tr><tr><td><b>Invariable</b></td><td><b>Préposition</b></td><td>Introduit un groupe: <i>à, de, par, pour, sans, sous, avec, dans, en, chez, vers, <b>malgré</b></i></td></tr><tr><td><b>Invariable</b></td><td><b>Conjonction de coordination</b></td><td>Relie deux éléments de même niveau: <i>mais, ou, et, donc, or, ni, <b>car</b></i></td></tr><tr><td><b>Invariable</b></td><td><b>Conjonction de subordination</b></td><td>Introduit une subordonnée dépendante: <i>que, quand, lorsque, comme, si, parce que, bien que, afin que</i></td></tr><tr><td><b>Invariable</b></td><td><b>Interjection / Onomatopée</b></td><td>Cris, émotions ou bruits (<i>Hélas! Oh! Crac!</i>)</td></tr></table></div><p><b>Trois homonymes grammaticaux décisifs:</b> devant un nom, <i>le, la, les, leur(s)</i> sont des <b>déterminants</b> (<i>leurs copies</i>); devant un verbe, ce sont des <b>pronoms personnels</b> (<i>je leur parle</i>, invariable!). De même, <b><i>car</i></b> est une conjonction de coordination tandis que <b><i>parce que</i></b> est une locution conjonctive de subordination.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Retiens l’image simple : la <b>classe grammaticale (nature)</b> est la carte d’identité permanente d’un mot (Nom, Verbe, Adjectif, Déterminant, Pronom = 5 variables ; Adverbe, Préposition, Conjonction de coordination, Conjonction de subordination, Interjection = 5 invariables). Sa <b>fonction</b> change selon son rôle dans la phrase (sujet, COD, attribut…).</p>\n<p>Tous les mots de la langue française se répartissent en dix classes grammaticales:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Famille</th><th>Classe grammaticale</th><th>Sous-catégories et exemples clés</th></tr><tr><td><b>Variable</b></td><td><b>Nom</b></td><td>Commun (<i>forêt, courage</i>) ou propre (<i>Cosette, Paris</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Déterminant</b></td><td>Article défini (<i>le, la, les, du, au</i>), indéfini (<i>un, des</i>), partitif (<i>du pain</i>), possessif (<i>mon, leur, leurs</i>), démonstratif (<i>ce, cet, cette, ces</i>), indéfini (<i>chaque, plusieurs, aucun</i>), interrogatif/exclamatif (<i>quel</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Adjectif qualificatif</b></td><td>S’accorde avec le nom qu’il caractérise (<i>sombre, glaciale, attentifs</i>)</td></tr><tr><td><b>Variable</b></td><td><b>Pronom</b></td><td>Personnel (<i>je, me, le, la, les, lui, leur, en, y</i>), démonstratif (<i>celui-ci, cela</i>), possessif (<i>le mien</i>), <b>relatif</b> (<i>qui, que, quoi, <b>dont</b>, où, lequel</i>), indéfini (<i>on, chacun, rien</i>), interrogatif</td></tr><tr><td><b>Variable</b></td><td><b>Verbe</b></td><td>Noyau de la proposition verbale, conjugué selon la personne, le mode et le temps</td></tr><tr><td><b>Invariable</b></td><td><b>Adverbe</b></td><td>Modifie un verbe, un adjectif ou un autre adverbe: manière (<i><b>rapidement</b>, bien</i>), intensité (<i>très, si</i>), temps/lieu (<i>hier, ici</i>), négation (<i>ne… pas</i>), liaison (<i>cependant, en effet</i>)</td></tr><tr><td><b>Invariable</b></td><td><b>Préposition</b></td><td>Introduit un groupe: <i>à, de, par, pour, sans, sous, avec, dans, en, chez, vers, <b>malgré</b></i></td></tr><tr><td><b>Invariable</b></td><td><b>Conjonction de coordination</b></td><td>Relie deux éléments de même niveau: <i>mais, ou, et, donc, or, ni, <b>car</b></i></td></tr><tr><td><b>Invariable</b></td><td><b>Conjonction de subordination</b></td><td>Introduit une subordonnée dépendante: <i>que, quand, lorsque, comme, si, parce que, bien que, afin que</i></td></tr><tr><td><b>Invariable</b></td><td><b>Interjection / Onomatopée</b></td><td>Cris, émotions ou bruits (<i>Hélas! Oh! Crac!</i>)</td></tr></table></div><p><b>Trois homonymes grammaticaux décisifs:</b> devant un nom, <i>le, la, les, leur(s)</i> sont des <b>déterminants</b> (<i>leurs copies</i>); devant un verbe, ce sont des <b>pronoms personnels</b> (<i>je leur parle</i>, invariable!). De même, <b><i>car</i></b> est une conjonction de coordination tandis que <b><i>parce que</i></b> est une locution conjonctive de subordination.</p>",
+          "checkpoint": {
+            "question": "Quelle est la classe grammaticale exacte du mot « leur » dans « Le professeur leur rend les copies » ?",
+            "options": [
+              "Déterminant possessif (variable)",
+              "Adverbe de manière (invariable)",
+              "Pronom personnel (invariable ici, placé devant le verbe)",
+              "Conjonction de coordination (invariable)"
+            ],
+            "answer": 2,
+            "explanation": "Placé devant le verbe « rend », « leur » remplace « aux élèves » : c’est un pronom personnel toujours invariable (sans « -s »), contrairement au déterminant placé devant un nom."
+          }
         },
         {
           "heading": "Les quatre manipulations syntaxiques du grammairien",
@@ -1890,23 +2050,77 @@
                 ]
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans « Pendant la pause, il téléphone à son cousin », quelles manipulations prouvent que « à son cousin » est un COI et non un complément circonstanciel ?",
+            "options": [
+              "Il se déplace librement en tête de phrase et s’efface sans altérer la construction",
+              "Il s’encadre par « C’est … qui » et commande l’accord du verbe",
+              "Il se pronominalise par « le » devant le verbe (« il le téléphone »)",
+              "Il se pronominalise par « lui » (« il lui téléphone ») et ne se déplace pas librement"
+            ],
+            "answer": 3,
+            "explanation": "Un COI construit avec « à » se remplace par un pronom comme « lui », « leur » ou « y » et reste attaché au verbe, tandis qu’un complément circonstanciel est librement mobile et supprimable."
           }
         },
         {
           "heading": "Les fonctions autour du verbe et à l’intérieur du groupe nominal",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dans une phrase, certains groupes dépendent directement du verbe (<b>COD</b> sans préposition, <b>COI</b> avec préposition <i>à/de</i>, ou <b>attribut du sujet</b> derrière un verbe d’état comme <i>être, sembler, paraître</i>), tandis que d’autres enrichissent un nom à l’intérieur du <b>groupe nominal</b> (épithète, complément du nom).</p>\n<p>Autour du verbe conjugué s’articulent les fonctions essentielles (non supprimables ni déplaçables):</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Fonction essentielle</th><th>Construction et test d’identification</th><th>Exemples types de contrôle</th></tr><tr><td><b>Sujet</b></td><td>Commande l’accord du verbe; encadrable par <i>« C’est … qui »</i></td><td><i>« <b>Le vent d’hiver</b> souffle fort. »</i></td></tr><tr><td><b>COD</b> (objet direct)</td><td>Complète directement un verbe d’action transitif direct; pronominalisable par <i>le, la, les</i></td><td><i>« Il ouvre <b>son carnet</b> »</i> → <i>Il <b>l’</b>ouvre.</i></td></tr><tr><td><b>COI</b> (objet indirect)</td><td>Relié au verbe par une préposition (<i>à, de</i>); pronominalisable par <i>lui, leur, en, y</i></td><td><i>« Elle pense <b>à ses vacances</b> »</i> → <i>Elle <b>y</b> pense.</i></td></tr><tr><td><b>COS</b> (objet second)</td><td>COI placé auprès d’un verbe qui possède déjà un COD (<i>donner, offrir, rendre, dire… à</i>)</td><td><i>« Le professeur rend les copies [COD] <b>aux élèves</b> [COS]. »</i></td></tr><tr><td><b>Attribut du sujet</b></td><td>Exprime une caractéristique du sujet par l’intermédiaire d’un <b>verbe attributif (d’état)</b>: <i>être, sembler, <b>devenir</b>, paraître, demeurer, rester, avoir l’air</i></td><td><i>« Le ciel devient <b>sombre</b>. »</i> (<i>Le ciel = sombre</i>; accord obligatoire avec le sujet!)</td></tr></table></div><p>À l’intérieur du groupe nominal, rappelons les trois fonctions d’expansion: <b>épithète</b> liée ou détachée (<i>« <b>Tremblante</b>, l’enfant avança »</i>), <b>complément du nom</b> introduit par une préposition (<i>« la porte <b>du garage</b> »</i> = <i>de + le garage</i>) et <b>complément de l’antécédent</b> pour la subordonnée relative.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Dans une phrase, certains groupes dépendent directement du verbe (<b>COD</b> sans préposition, <b>COI</b> avec préposition <i>à/de</i>, ou <b>attribut du sujet</b> derrière un verbe d’état comme <i>être, sembler, paraître</i>), tandis que d’autres enrichissent un nom à l’intérieur du <b>groupe nominal</b> (épithète, complément du nom).</p>\n<p>Autour du verbe conjugué s’articulent les fonctions essentielles (non supprimables ni déplaçables):</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Fonction essentielle</th><th>Construction et test d’identification</th><th>Exemples types de contrôle</th></tr><tr><td><b>Sujet</b></td><td>Commande l’accord du verbe; encadrable par <i>« C’est … qui »</i></td><td><i>« <b>Le vent d’hiver</b> souffle fort. »</i></td></tr><tr><td><b>COD</b> (objet direct)</td><td>Complète directement un verbe d’action transitif direct; pronominalisable par <i>le, la, les</i></td><td><i>« Il ouvre <b>son carnet</b> »</i> → <i>Il <b>l’</b>ouvre.</i></td></tr><tr><td><b>COI</b> (objet indirect)</td><td>Relié au verbe par une préposition (<i>à, de</i>); pronominalisable par <i>lui, leur, en, y</i></td><td><i>« Elle pense <b>à ses vacances</b> »</i> → <i>Elle <b>y</b> pense.</i></td></tr><tr><td><b>COS</b> (objet second)</td><td>COI placé auprès d’un verbe qui possède déjà un COD (<i>donner, offrir, rendre, dire… à</i>)</td><td><i>« Le professeur rend les copies [COD] <b>aux élèves</b> [COS]. »</i></td></tr><tr><td><b>Attribut du sujet</b></td><td>Exprime une caractéristique du sujet par l’intermédiaire d’un <b>verbe attributif (d’état)</b>: <i>être, sembler, <b>devenir</b>, paraître, demeurer, rester, avoir l’air</i></td><td><i>« Le ciel devient <b>sombre</b>. »</i> (<i>Le ciel = sombre</i>; accord obligatoire avec le sujet!)</td></tr></table></div><p>À l’intérieur du groupe nominal, rappelons les trois fonctions d’expansion: <b>épithète</b> liée ou détachée (<i>« <b>Tremblante</b>, l’enfant avança »</i>), <b>complément du nom</b> introduit par une préposition (<i>« la porte <b>du garage</b> »</i> = <i>de + le garage</i>) et <b>complément de l’antécédent</b> pour la subordonnée relative.</p>",
+          "checkpoint": {
+            "question": "Dans la phrase « L’élève confie son projet à sa professeure », quelle est la fonction du groupe « à sa professeure » ?",
+            "options": [
+              "Complément d’objet direct (COD)",
+              "Complément d’objet second (COS)",
+              "Attribut du sujet",
+              "Complément du nom « projet »"
+            ],
+            "answer": 1,
+            "explanation": "Le verbe « confier » possède déjà un COD (« son projet ») : le groupe « à sa professeure », relié au verbe par la préposition « à », est un complément d’objet second (COS)."
+          }
         },
         {
           "heading": "Les compléments circonstanciels et l’analyse des propositions",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si un complément répond à <i>où, quand, comment, pourquoi</i> et qu’on peut le déplacer en tête de phrase ou le supprimer sans détruire la grammaire, c’est un <b>complément circonstanciel</b> — souple et mobile.</p>\n<p>Les <b>compléments circonstanciels (CC)</b> sont mobiles et supprimables. Ils précisent le cadre ou la logique de l’action: <b>temps</b> (<i>« <b>Chaque matin</b>, il révise »</i>), <b>lieu</b> (<i>sous le porche</i>), <b>manière</b> (<i>avec calme, rapidement</i>), <b>moyen</b> (<i>avec une clé</i>), <b>cause</b> (<i>faute de temps</i>), <b>but</b> (<i>pour réussir</i>) ou <b>concession / opposition</b> (<i>« <b>Malgré la pluie</b>, nous sommes sortis »</i>: la cause attendue n’empêche pas l’action).</p><div class=\"law\"><b>Compter et relier les propositions:</b> dans une phrase, il y a exactement <b>autant de propositions que de verbes conjugués à un mode personnel</b>. Dans <i>« [Quand il pleut], [je reste chez moi] et [je lis un roman] »</i>, les trois verbes conjugués (<i>pleut, reste, lis</i>) forment <b>3 propositions</b>.<br>• <b>Juxtaposition:</b> liaison par <code>,</code> <code>;</code> <code>:</code>.<br>• <b>Coordination:</b> liaison par <i>mais, ou, et, donc, or, ni, car</i>.<br>• <b>Subordination:</b> une proposition subordonnée dépend d’une principale: <b>relative</b> après un nom antécédent (<i>« Le livre <b>que tu m’as prêté</b> est passionnant »</i>; <i>« L’ami <b>dont</b> je te parle »</i>), <b>conjonctive complétive</b> COD après un verbe (<i>« Je pense <b>que tu as raison</b> »</i>), ou <b>conjonctive circonstancielle</b> CC (<i>« <b>Quand il pleut</b>, je reste… »</i>).</div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si un complément répond à <i>où, quand, comment, pourquoi</i> et qu’on peut le déplacer en tête de phrase ou le supprimer sans détruire la grammaire, c’est un <b>complément circonstanciel</b> — souple et mobile.</p>\n<p>Les <b>compléments circonstanciels (CC)</b> sont mobiles et supprimables. Ils précisent le cadre ou la logique de l’action: <b>temps</b> (<i>« <b>Chaque matin</b>, il révise »</i>), <b>lieu</b> (<i>sous le porche</i>), <b>manière</b> (<i>avec calme, rapidement</i>), <b>moyen</b> (<i>avec une clé</i>), <b>cause</b> (<i>faute de temps</i>), <b>but</b> (<i>pour réussir</i>) ou <b>concession / opposition</b> (<i>« <b>Malgré la pluie</b>, nous sommes sortis »</i>: la cause attendue n’empêche pas l’action).</p><div class=\"law\"><b>Compter et relier les propositions:</b> dans une phrase, il y a exactement <b>autant de propositions que de verbes conjugués à un mode personnel</b>. Dans <i>« [Quand il pleut], [je reste chez moi] et [je lis un roman] »</i>, les trois verbes conjugués (<i>pleut, reste, lis</i>) forment <b>3 propositions</b>.<br>• <b>Juxtaposition:</b> liaison par <code>,</code> <code>;</code> <code>:</code>.<br>• <b>Coordination:</b> liaison par <i>mais, ou, et, donc, or, ni, car</i>.<br>• <b>Subordination:</b> une proposition subordonnée dépend d’une principale: <b>relative</b> après un nom antécédent (<i>« Le livre <b>que tu m’as prêté</b> est passionnant »</i>; <i>« L’ami <b>dont</b> je te parle »</i>), <b>conjonctive complétive</b> COD après un verbe (<i>« Je pense <b>que tu as raison</b> »</i>), ou <b>conjonctive circonstancielle</b> CC (<i>« <b>Quand il pleut</b>, je reste… »</i>).</div>",
+          "checkpoint": {
+            "question": "Combien de propositions contient la phrase « Avant de partir, il vérifie son sac, ferme la porte et descend l’escalier pour rejoindre ses amis » ?",
+            "options": [
+              "5 propositions, une par verbe (infinitifs compris)",
+              "4 propositions, en incluant le groupe « Avant de partir »",
+              "3 propositions, car seuls trois verbes sont conjugués à un mode personnel",
+              "1 seule proposition, car le sujet « il » n’est écrit qu’une fois"
+            ],
+            "answer": 2,
+            "explanation": "Une phrase compte autant de propositions que de verbes conjugués à un mode personnel (« vérifie », « ferme », « descend ») : les infinitifs « partir » et « rejoindre » ne forment pas de proposition."
+          }
         },
         {
           "heading": "Exemple type résolu sur un extrait des Misérables de Victor Hugo",
-          "html": "<blockquote>« Quoique la nuit fût très noire, l’enfant trouva la source, saisit l’anse de fer qui glaçait ses doigts, mais elle demeurait immobile au milieu des grands arbres silencieux. »<br>— D’après Victor Hugo, <i>Les Misérables</i> (1862, II, 3 — Cosette à Montfermeil).</blockquote><div class=\"ok\"><b>Questions types DST et rédaction attendue:</b><br><i>1) Donnez la classe grammaticale et la fonction de: « très », « de fer », « immobile », « Quoique la nuit fût très noire ».</i><br>• <i>« très »</i>: <b>adverbe</b> d’intensité; modifie l’adjectif <i>noire</i>.<br>• <i>« de fer »</i>: <b>groupe prépositionnel</b>; fonction <b>complément du nom</b> <i>anse</i>.<br>• <i>« immobile »</i>: <b>adjectif qualificatif</b>; fonction <b>attribut du sujet</b> <i>elle</i> (construit avec le verbe d’état <i>demeurait</i>).<br>• <i>« Quoique la nuit fût très noire »</i>: <b>proposition subordonnée conjonctive circonstancielle</b>; fonction <b>CC de concession</b>.<br><br><i>2) Combien cette phrase compte-t-elle de propositions? Précisez leurs liens.</i><br>Elle compte <b>5 verbes conjugués</b> (<i>fût, trouva, saisit, glaçait, demeurait</i>), donc <b>5 propositions</b>: la subordonnée de concession <i>[Quoique la nuit fût très noire]</i> dépend de la principale <i>[l’enfant trouva la source]</i>, laquelle est <b>juxtaposée</b> par une virgule à <i>[saisit l’anse de fer]</i>, complétée par la <b>subordonnée relative</b> <i>[qui glaçait ses doigts]</i>, puis <b>coordonnée</b> par la conjonction <i>mais</i> à la proposition indépendante <i>[elle demeurait immobile…]</i>.</div>"
+          "html": "<blockquote>« Quoique la nuit fût très noire, l’enfant trouva la source, saisit l’anse de fer qui glaçait ses doigts, mais elle demeurait immobile au milieu des grands arbres silencieux. »<br>— D’après Victor Hugo, <i>Les Misérables</i> (1862, II, 3 — Cosette à Montfermeil).</blockquote><div class=\"ok\"><b>Questions types DST et rédaction attendue:</b><br><i>1) Donnez la classe grammaticale et la fonction de: « très », « de fer », « immobile », « Quoique la nuit fût très noire ».</i><br>• <i>« très »</i>: <b>adverbe</b> d’intensité; modifie l’adjectif <i>noire</i>.<br>• <i>« de fer »</i>: <b>groupe prépositionnel</b>; fonction <b>complément du nom</b> <i>anse</i>.<br>• <i>« immobile »</i>: <b>adjectif qualificatif</b>; fonction <b>attribut du sujet</b> <i>elle</i> (construit avec le verbe d’état <i>demeurait</i>).<br>• <i>« Quoique la nuit fût très noire »</i>: <b>proposition subordonnée conjonctive circonstancielle</b>; fonction <b>CC de concession</b>.<br><br><i>2) Combien cette phrase compte-t-elle de propositions? Précisez leurs liens.</i><br>Elle compte <b>5 verbes conjugués</b> (<i>fût, trouva, saisit, glaçait, demeurait</i>), donc <b>5 propositions</b>: la subordonnée de concession <i>[Quoique la nuit fût très noire]</i> dépend de la principale <i>[l’enfant trouva la source]</i>, laquelle est <b>juxtaposée</b> par une virgule à <i>[saisit l’anse de fer]</i>, complétée par la <b>subordonnée relative</b> <i>[qui glaçait ses doigts]</i>, puis <b>coordonnée</b> par la conjonction <i>mais</i> à la proposition indépendante <i>[elle demeurait immobile…]</i>.</div>",
+          "checkpoint": {
+            "question": "Dans l’extrait analysé des « Misérables » (« elle demeurait immobile »), quelles sont la nature et la fonction exactes du mot « immobile » ?",
+            "options": [
+              "Nom commun, COD du verbe « demeurait »",
+              "Adverbe de manière, complément circonstanciel",
+              "Adjectif qualificatif, épithète liée de « elle »",
+              "Adjectif qualificatif, attribut du sujet « elle »"
+            ],
+            "answer": 3,
+            "explanation": "Le verbe « demeurait » est un verbe d’état : l’adjectif qualificatif « immobile » exprime une caractéristique du sujet « elle » par son intermédiaire, il est donc attribut du sujet."
+          }
         },
         {
           "heading": "Pièges classiques au contrôle de grammaire",
-          "html": "<div class=\"warn\"><b>Les 5 confusions à bannir absolument:</b><ul><li><b>Piège 1 — Confondre COD et attribut du sujet:</b> dans <i>« Le ciel devient sombre »</i> ou <i>« Elle deviendra chirurgienne »</i>, le sujet et le mot désignent le même être (pas de mise au passif possible): c’est un <b>attribut du sujet</b>, jamais un COD!</li><li><b>Piège 2 — Prendre un COI pour un CC:</b> dans <i>« Elle pense à ses vacances »</i>, le groupe <i>à ses vacances</i> ne peut être ni déplacé en tête (<i>« À ses vacances, elle pense »</i> est forcé) ni supprimé sans tronquer la construction de <i>penser à</i>: c’est un <b>COI</b>.</li><li><b>Piège 3 — Confondre « que » relatif et « que » conjonction:</b> regardez le mot placé juste avant! Un <b>nom</b> (<i>le livre <b>que</b> tu m’as prêté</i>) = pronom relatif → <b>subordonnée relative</b>; un <b>verbe</b> (<i>je crois <b>que</b> tu as raison</i>) = conjonction de subordination → <b>subordonnée complétive COD</b>.</li><li><b>Piège 4 — Compter un infinitif comme une proposition:</b> dans <i>« Il sort pour prendre l’air »</i>, seul <i>sort</i> est conjugué (1 seule proposition: phrase simple).</li><li><b>Piège 5 — Oublier que « du » et « au » cachent une préposition:</b> <i>du garage</i> = <i>de + le garage</i> (complément du nom); <i>aux élèves</i> = <i>à + les élèves</i> (COI ou COS).</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 5 confusions à bannir absolument:</b><ul><li><b>Piège 1 — Confondre COD et attribut du sujet:</b> dans <i>« Le ciel devient sombre »</i> ou <i>« Elle deviendra chirurgienne »</i>, le sujet et le mot désignent le même être (pas de mise au passif possible): c’est un <b>attribut du sujet</b>, jamais un COD!</li><li><b>Piège 2 — Prendre un COI pour un CC:</b> dans <i>« Elle pense à ses vacances »</i>, le groupe <i>à ses vacances</i> ne peut être ni déplacé en tête (<i>« À ses vacances, elle pense »</i> est forcé) ni supprimé sans tronquer la construction de <i>penser à</i>: c’est un <b>COI</b>.</li><li><b>Piège 3 — Confondre « que » relatif et « que » conjonction:</b> regardez le mot placé juste avant! Un <b>nom</b> (<i>le livre <b>que</b> tu m’as prêté</i>) = pronom relatif → <b>subordonnée relative</b>; un <b>verbe</b> (<i>je crois <b>que</b> tu as raison</i>) = conjonction de subordination → <b>subordonnée complétive COD</b>.</li><li><b>Piège 4 — Compter un infinitif comme une proposition:</b> dans <i>« Il sort pour prendre l’air »</i>, seul <i>sort</i> est conjugué (1 seule proposition: phrase simple).</li><li><b>Piège 5 — Oublier que « du » et « au » cachent une préposition:</b> <i>du garage</i> = <i>de + le garage</i> (complément du nom); <i>aux élèves</i> = <i>à + les élèves</i> (COI ou COS).</li></ul></div>",
+          "checkpoint": {
+            "question": "Quel piège classique faut-il déjouer pour analyser « brillante avocate » dans la phrase « Elle deviendra brillante avocate » ?",
+            "options": [
+              "Le prendre pour un COD, alors que « devenir » introduit un attribut du sujet",
+              "Le prendre pour un COI, alors qu’il n’y a aucune préposition devant le nom",
+              "Le prendre pour un complément circonstanciel de temps non déplaçable"
+            ],
+            "answer": 0,
+            "explanation": "Après un verbe d’état comme « devenir », « rester » ou « sembler », le groupe désigne le sujet lui-même (sans mise au passif possible) : c’est un attribut du sujet, jamais un COD."
+          }
         }
       ],
       "keys": [
@@ -2748,11 +2962,33 @@
                 "cap": "Emploi des temps du récit: imparfait vs passé simple"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Selon la règle des paires temporelles, à quel temps simple correspond le « passé antérieur » et quelle valeur exprime-t-il ?",
+            "options": [
+              "À l’imparfait, pour décrire une action durable en cours",
+              "Au passé simple, pour exprimer l’antériorité ou l’accompli",
+              "Au présent, pour présenter un fait habituel et répétitif",
+              "Au futur simple, pour exprimer une demande atténuée"
+            ],
+            "answer": 1,
+            "explanation": "Chaque temps composé associe l’auxiliaire au temps simple correspondant et le participe passé : le passé antérieur (auxiliaire au passé simple) marque l’antériorité par rapport au passé simple."
           }
         },
         {
           "heading": "Morphologie complète du passé simple: les quatre séries vocaliques",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Même s’il paraît intimidant, le <b>passé simple</b> suit seulement 4 voyelles-repères (<code>-a-</code> pour les verbes en <i>-er</i>, <code>-i-</code>, <code>-u-</code> ou <code>-in-</code> pour <i>venir/tenir</i>). Connaître ces 4 modèles évite toutes les confusions entre 1ʳᵉ et 3ᵉ personne.</p>\n<p>Temps roi du premier plan narratif à l’écrit, le <b>passé simple</b> s’organise autour de quatre voyelles dominantes qu’il faut identifier sans hésiter en lecture comme en réécriture:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Série</th><th>Verbes concernés</th><th>Terminaisons complètes</th><th>Formes clés du 3<sup>e</sup> groupe à savoir par cœur</th></tr><tr><td><b>Type en -a</b></td><td>Tous les verbes en <i>-er</i> (y compris <i>aller</i>)</td><td><i>-ai, -as, <b>-a</b>, -âmes, -âtes, <b>-èrent</b></i></td><td><i>il chanta, nous chantâmes, ils chantèrent; il alla, ils allèrent</i> (jamais de <i>-t</i> à la 3<sup>e</sup> sg.!)</td></tr><tr><td><b>Type en -i</b></td><td>Tout le 2<sup>e</sup> groupe + nombreux verbes du 3<sup>e</sup> groupe</td><td><i>-is, -is, <b>-it</b>, -îmes, -îtes, <b>-irent</b></i></td><td>2<sup>e</sup> gr.: <i>ils <b>finirent</b></i>. 3<sup>e</sup> gr.: <i>prendre → il <b>prit</b></i>, <i>faire → il <b>fit</b></i>, <i>voir → il vit</i>, <i>dire → il dit</i>, <i>mettre → il mit</i>, <i>écrire → il écrivit</i>, <i>naître → il naquit</i></td></tr><tr><td><b>Type en -u</b></td><td>Nombreux verbes fréquents du 3<sup>e</sup> groupe</td><td><i>-us, -us, <b>-ut</b>, -ûmes, -ûtes, <b>-urent</b></i></td><td><i>être → il fut</i>, <i>avoir → il eut</i>, <i>pouvoir → il put</i>, <i>vouloir → il voulut</i>, <i>devoir → il dut</i>, <i>savoir → il sut</i>, <i>lire → il lut</i>, <i>vivre → il vécut</i>, <i>mourir → il mourut</i></td></tr><tr><td><b>Type en -in</b></td><td><i>Venir</i>, <i>tenir</i> et tous leurs composés</td><td><i>-ins, -ins, <b>-int</b>, -înmes, -întes, <b>-inrent</b></i></td><td><i>venir → je vins, il vint, nous vînmes, ils vinrent</i>; <i>devenir → il devint</i>; <i>retenir → il retint</i></td></tr></table></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Même s’il paraît intimidant, le <b>passé simple</b> suit seulement 4 voyelles-repères (<code>-a-</code> pour les verbes en <i>-er</i>, <code>-i-</code>, <code>-u-</code> ou <code>-in-</code> pour <i>venir/tenir</i>). Connaître ces 4 modèles évite toutes les confusions entre 1ʳᵉ et 3ᵉ personne.</p>\n<p>Temps roi du premier plan narratif à l’écrit, le <b>passé simple</b> s’organise autour de quatre voyelles dominantes qu’il faut identifier sans hésiter en lecture comme en réécriture:</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Série</th><th>Verbes concernés</th><th>Terminaisons complètes</th><th>Formes clés du 3<sup>e</sup> groupe à savoir par cœur</th></tr><tr><td><b>Type en -a</b></td><td>Tous les verbes en <i>-er</i> (y compris <i>aller</i>)</td><td><i>-ai, -as, <b>-a</b>, -âmes, -âtes, <b>-èrent</b></i></td><td><i>il chanta, nous chantâmes, ils chantèrent; il alla, ils allèrent</i> (jamais de <i>-t</i> à la 3<sup>e</sup> sg.!)</td></tr><tr><td><b>Type en -i</b></td><td>Tout le 2<sup>e</sup> groupe + nombreux verbes du 3<sup>e</sup> groupe</td><td><i>-is, -is, <b>-it</b>, -îmes, -îtes, <b>-irent</b></i></td><td>2<sup>e</sup> gr.: <i>ils <b>finirent</b></i>. 3<sup>e</sup> gr.: <i>prendre → il <b>prit</b></i>, <i>faire → il <b>fit</b></i>, <i>voir → il vit</i>, <i>dire → il dit</i>, <i>mettre → il mit</i>, <i>écrire → il écrivit</i>, <i>naître → il naquit</i></td></tr><tr><td><b>Type en -u</b></td><td>Nombreux verbes fréquents du 3<sup>e</sup> groupe</td><td><i>-us, -us, <b>-ut</b>, -ûmes, -ûtes, <b>-urent</b></i></td><td><i>être → il fut</i>, <i>avoir → il eut</i>, <i>pouvoir → il put</i>, <i>vouloir → il voulut</i>, <i>devoir → il dut</i>, <i>savoir → il sut</i>, <i>lire → il lut</i>, <i>vivre → il vécut</i>, <i>mourir → il mourut</i></td></tr><tr><td><b>Type en -in</b></td><td><i>Venir</i>, <i>tenir</i> et tous leurs composés</td><td><i>-ins, -ins, <b>-int</b>, -înmes, -întes, <b>-inrent</b></i></td><td><i>venir → je vins, il vint, nous vînmes, ils vinrent</i>; <i>devenir → il devint</i>; <i>retenir → il retint</i></td></tr></table></div>",
+          "checkpoint": {
+            "question": "Parmi ces phrases au passé simple à la 3e personne du singulier, laquelle respecte exactement les quatre séries vocaliques ?",
+            "options": [
+              "« Il allat vite prévenir le guetteur. »",
+              "« Elle mourit seule avant l’aube. »",
+              "« Il vécut longtemps et retint sa leçon. »",
+              "« Il prenit sa cape et sortit aussitôt. »"
+            ],
+            "answer": 2,
+            "explanation": "« Vivre » suit la série en -u (« il vécut ») et « retenir » la série en -in (« il retint »). À l’inverse, « aller » fait « il alla » (sans -t), « mourir » fait « elle mourut » et « prendre » fait « il prit »."
+          }
         },
         {
           "heading": "L’orchestration des quatre temps dans un récit au passé",
@@ -2796,11 +3032,33 @@
                 "hint": "1er groupe: -ons; 2e groupe: -issons."
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans la phrase « Il comprit soudain que l’orage éclaterait avant la nuit », quelle valeur possède le conditionnel « éclaterait » ?",
+            "options": [
+              "Un futur dans le passé envisagé depuis « comprit »",
+              "Une action antérieure déjà achevée avant « comprit »",
+              "Un décor durable servant d’arrière-plan à la scène",
+              "Un ordre atténué adressé directement au lecteur"
+            ],
+            "answer": 0,
+            "explanation": "Subordonné à un verbe au passé (« comprit »), « éclaterait » exprime une action postérieure vue depuis ce moment passé (au présent : « Il comprend que l’orage éclatera ») : c’est le futur dans le passé."
           }
         },
         {
           "heading": "Futur simple, conditionnel présent et subjonctif présent: radicaux et emplois",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Attention à l’homophonie à l’oral entre <i>je chanterai</i> (<b>futur simple</b> = certitude future) et <i>je chanterais</i> (<b>conditionnel présent</b> = hypothèse, politesse ou futur dans le passé) : remplacer mentalement par « nous » (<i>-ons</i> vs <i>-ions</i>) enlève immédiatement le doute d’un <i>-s</i> ou non !</p>\n<div class=\"law\"><b>Futur simple (-ai) ≠ Conditionnel présent (-ais):</b> tous deux partagent exactement le <b>même radical terminé par -r-</b> (attention aux radicaux irréguliers: <i>venir → je <b>viendrai</b> / viendrais</i>, <i>aller → j’irai</i>, <i>faire → je ferai</i>, <i>voir → je verrai</i>, <i>pouvoir → je pourrai</i>, <i>courir → je courrai</i>, <i>envoyer → j’enverrai</i>). À la 1<sup>re</sup> personne du singulier, le futur prend <b>-ai</b> (certitude: <i>demain je viendrai</i> → <i>nous viendrons</i>) tandis que le conditionnel prend <b>-ais</b> (hypothèse ou politesse: <i>je voudrais</i> → <i>nous voudrions</i>).</div><p><b>Concordance de l’hypothèse avec « si »:</b> <b><i>Si</i> + imparfait → conditionnel présent</b> dans la principale (<i>« Si j’<b>avais</b> faim, je <b>mangerais</b> »</i>). Retenez la maxime salvatrice: <i>les « si » d’hypothèse n’admettent jamais les « -rais »!</i></p><p><b>Le subjonctif présent:</b> formé en général sur le radical de <i>ils</i> au présent (<i>-e, -es, -e, -ions, -iez, -ent</i>), il s’impose après les verbes de volonté, souhait, crainte ou nécessité (<i>il faut que, je crains que</i>) et les conjonctions <i>bien que, quoique, pour que, afin que, avant que</i>. Révisez ses huit grands irréguliers: <i>être (que je <b>sois</b>, qu’il soit, que nous soyons)</i>, <i>avoir (que j’aie, qu’il ait)</i>, <i>aller (que j’aille)</i>, <i>faire (que je fasse)</i>, <i>pouvoir (que je puisse)</i>, <i>savoir (que je sache)</i>, <i>vouloir (que je veuille)</i>, <i>falloir (qu’il faille)</i>.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Attention à l’homophonie à l’oral entre <i>je chanterai</i> (<b>futur simple</b> = certitude future) et <i>je chanterais</i> (<b>conditionnel présent</b> = hypothèse, politesse ou futur dans le passé) : remplacer mentalement par « nous » (<i>-ons</i> vs <i>-ions</i>) enlève immédiatement le doute d’un <i>-s</i> ou non !</p>\n<div class=\"law\"><b>Futur simple (-ai) ≠ Conditionnel présent (-ais):</b> tous deux partagent exactement le <b>même radical terminé par -r-</b> (attention aux radicaux irréguliers: <i>venir → je <b>viendrai</b> / viendrais</i>, <i>aller → j’irai</i>, <i>faire → je ferai</i>, <i>voir → je verrai</i>, <i>pouvoir → je pourrai</i>, <i>courir → je courrai</i>, <i>envoyer → j’enverrai</i>). À la 1<sup>re</sup> personne du singulier, le futur prend <b>-ai</b> (certitude: <i>demain je viendrai</i> → <i>nous viendrons</i>) tandis que le conditionnel prend <b>-ais</b> (hypothèse ou politesse: <i>je voudrais</i> → <i>nous voudrions</i>).</div><p><b>Concordance de l’hypothèse avec « si »:</b> <b><i>Si</i> + imparfait → conditionnel présent</b> dans la principale (<i>« Si j’<b>avais</b> faim, je <b>mangerais</b> »</i>). Retenez la maxime salvatrice: <i>les « si » d’hypothèse n’admettent jamais les « -rais »!</i></p><p><b>Le subjonctif présent:</b> formé en général sur le radical de <i>ils</i> au présent (<i>-e, -es, -e, -ions, -iez, -ent</i>), il s’impose après les verbes de volonté, souhait, crainte ou nécessité (<i>il faut que, je crains que</i>) et les conjonctions <i>bien que, quoique, pour que, afin que, avant que</i>. Révisez ses huit grands irréguliers: <i>être (que je <b>sois</b>, qu’il soit, que nous soyons)</i>, <i>avoir (que j’aie, qu’il ait)</i>, <i>aller (que j’aille)</i>, <i>faire (que je fasse)</i>, <i>pouvoir (que je puisse)</i>, <i>savoir (que je sache)</i>, <i>vouloir (que je veuille)</i>, <i>falloir (qu’il faille)</i>.</p>",
+          "checkpoint": {
+            "question": "Comment compléter correctement : « Demain, c’est promis, je … tôt, et si tu avais besoin d’aide, je … te soutenir » (verbes « venir » puis « pouvoir ») ?",
+            "options": [
+              "viendrais … pourrais",
+              "viendrai … pourrai",
+              "viendrais … pourrai",
+              "viendrai … pourrais"
+            ],
+            "answer": 3,
+            "explanation": "La promesse exprime une certitude au futur simple (« je viendrai », comme « nous viendrons »), tandis que le système hypothétique « si + imparfait » exige le conditionnel présent (« je pourrais », comme « nous pourrions »)."
+          }
         },
         {
           "heading": "L’accord du participe passé et le test des consonnes muettes",
@@ -2883,15 +3141,48 @@
                 "bh": 42
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Comment accorder correctement les participes passés dans : « Les décisions qu’il a … (prendre) après avoir … (écouter) les témoins » ?",
+            "options": [
+              "pris … écoutés",
+              "prises … écouté",
+              "pris … écouté",
+              "prises … écoutés"
+            ],
+            "answer": 1,
+            "explanation": "Avec « avoir », « prises » s’accorde au féminin pluriel avec le COD « qu’ » (= « les décisions ») placé avant le verbe (et prend un -s comme « prise »), alors que « écouté » reste invariable car son COD « les témoins » est après."
           }
         },
         {
           "heading": "Exercices types résolus pas-à-pas: réécriture et justification des temps",
-          "html": "<div class=\"ok\"><b>1. Réécriture type DST / Brevet (/10 points):</b><br><i>Consigne: Réécrivez ce passage aux temps du récit au passé (imparfait / passé simple / plus-que-parfait) en remplaçant « Le voyageur » par « Les voyageuses ».</i><br>Texte initial: <i>« Le voyageur s’approche de l’auberge qui brille dans la brume; il prend la lettre qu’il a glissée dans sa poche et frappe trois coups. »</i><br><b>Corrigé expliqué:</b> <i>« Les voyageuses <b>s’approchèrent</b> de l’auberge qui <b>brillait</b> dans la brume; <b>elles prirent</b> la lettre qu’<b>elles avaient glissée</b> dans <b>leur</b> poche et <b>frappèrent</b> trois coups. »</i><br>• Actions de premier plan au passé simple pluriel: <i>s’approchèrent, prirent, frappèrent</i>; décor durable à l’imparfait: <i>brillait</i>; antériorité au plus-que-parfait: <i>avaient glissée</i> (accord féminin singulier avec le COD <i>que = la lettre</i> placé avant l’auxiliaire <i>avoir</i>, jamais avec <i>elles</i>!); une poche par personne → singulier distributif <i>leur poche</i>.<br><br><b>2. Rédaction attendue pour justifier un temps en lecture:</b><br>Toujours suivre la formule en 3 temps: <b>Identifier le mode et le temps</b> + <b>Citer le verbe</b> + <b>Expliquer sa valeur précise dans le contexte</b> (ex.: <i>« Le verbe “avait marché” est conjugué au plus-que-parfait de l’indicatif; il exprime l’antériorité de la longue errance de Valjean par rapport à son entrée chez l’évêque. »</i>).</div>"
+          "html": "<div class=\"ok\"><b>1. Réécriture type DST / Brevet (/10 points):</b><br><i>Consigne: Réécrivez ce passage aux temps du récit au passé (imparfait / passé simple / plus-que-parfait) en remplaçant « Le voyageur » par « Les voyageuses ».</i><br>Texte initial: <i>« Le voyageur s’approche de l’auberge qui brille dans la brume; il prend la lettre qu’il a glissée dans sa poche et frappe trois coups. »</i><br><b>Corrigé expliqué:</b> <i>« Les voyageuses <b>s’approchèrent</b> de l’auberge qui <b>brillait</b> dans la brume; <b>elles prirent</b> la lettre qu’<b>elles avaient glissée</b> dans <b>leur</b> poche et <b>frappèrent</b> trois coups. »</i><br>• Actions de premier plan au passé simple pluriel: <i>s’approchèrent, prirent, frappèrent</i>; décor durable à l’imparfait: <i>brillait</i>; antériorité au plus-que-parfait: <i>avaient glissée</i> (accord féminin singulier avec le COD <i>que = la lettre</i> placé avant l’auxiliaire <i>avoir</i>, jamais avec <i>elles</i>!); une poche par personne → singulier distributif <i>leur poche</i>.<br><br><b>2. Rédaction attendue pour justifier un temps en lecture:</b><br>Toujours suivre la formule en 3 temps: <b>Identifier le mode et le temps</b> + <b>Citer le verbe</b> + <b>Expliquer sa valeur précise dans le contexte</b> (ex.: <i>« Le verbe “avait marché” est conjugué au plus-que-parfait de l’indicatif; il exprime l’antériorité de la longue errance de Valjean par rapport à son entrée chez l’évêque. »</i>).</div>",
+          "checkpoint": {
+            "question": "Dans la réécriture corrigée « Les voyageuses prirent la lettre qu’elles avaient glissée dans leur poche », pourquoi « glissée » ne prend-il pas de « -s » ?",
+            "options": [
+              "Car le participe passé avec « avoir » est toujours invariable",
+              "Car le plus-que-parfait interdit tout accord au pluriel",
+              "Car il s’accorde avec le COD « la lettre » (féminin singulier), jamais avec « elles »",
+              "Car il s’accorde avec « leur poche » placé juste après le verbe"
+            ],
+            "answer": 2,
+            "explanation": "Avec l’auxiliaire « avoir », le participe passé « glissée » s’accorde uniquement avec le COD « qu’ » (« la lettre », féminin singulier) placé devant lui, et jamais avec le sujet pluriel « elles »."
+          }
         },
         {
           "heading": "Pièges classiques en dictée et en réécriture",
-          "html": "<div class=\"warn\"><b>Les 5 fautes éliminatoires à traquer en relecture:</b><ul><li><b>Piège 1 — Confondre passé simple et participe passé:</b> <i>« Il <b>prit</b> son manteau »</i> (passé simple: terminaison <i>-t</i>) mais <i>« Il a <b>pris</b> son manteau »</i> (participe passé: <i>-s</i> prouvé par <i>prise</i>).</li><li><b>Piège 2 — Ajouter un « -t » au passé simple du 1<sup>er</sup> groupe:</b> on écrit <i>« il chant<b>a</b>, il all<b>a</b>, il cri<b>a</b> »</i> sans <i>-t</i> (le <i>-t</i> appartient à l’auxiliaire <i>avoir</i> dans <i>a-t-il</i>).</li><li><b>Piège 3 — Accorder après « avoir » avec « leur » COI:</b> dans <i>« Je leur ai parlé »</i>, on parle <i>à quelqu’un</i>: <i>leur</i> est COI, pas COD, donc <b><i>parlé</i> reste invariable</b>!</li><li><b>Piège 4 — Écrire « si j’aurais »:</b> après un <i>si</i> de condition, seul l’indicatif est correct (<i>si je viens → je verrai</i>; <i>si je venais → je verrais</i>; <i>si j’étais venu → j’aurais vu</i>).</li><li><b>Piège 5 — Oublier l’accent circonflexe à « nous / vous » au passé simple:</b> <i>nous chant<b>â</b>mes, vous pr<b>î</b>tes, nous voul<b>û</b>mes, nous v<b>î</b>nmes</i>.</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 5 fautes éliminatoires à traquer en relecture:</b><ul><li><b>Piège 1 — Confondre passé simple et participe passé:</b> <i>« Il <b>prit</b> son manteau »</i> (passé simple: terminaison <i>-t</i>) mais <i>« Il a <b>pris</b> son manteau »</i> (participe passé: <i>-s</i> prouvé par <i>prise</i>).</li><li><b>Piège 2 — Ajouter un « -t » au passé simple du 1<sup>er</sup> groupe:</b> on écrit <i>« il chant<b>a</b>, il all<b>a</b>, il cri<b>a</b> »</i> sans <i>-t</i> (le <i>-t</i> appartient à l’auxiliaire <i>avoir</i> dans <i>a-t-il</i>).</li><li><b>Piège 3 — Accorder après « avoir » avec « leur » COI:</b> dans <i>« Je leur ai parlé »</i>, on parle <i>à quelqu’un</i>: <i>leur</i> est COI, pas COD, donc <b><i>parlé</i> reste invariable</b>!</li><li><b>Piège 4 — Écrire « si j’aurais »:</b> après un <i>si</i> de condition, seul l’indicatif est correct (<i>si je viens → je verrai</i>; <i>si je venais → je verrais</i>; <i>si j’étais venu → j’aurais vu</i>).</li><li><b>Piège 5 — Oublier l’accent circonflexe à « nous / vous » au passé simple:</b> <i>nous chant<b>â</b>mes, vous pr<b>î</b>tes, nous voul<b>û</b>mes, nous v<b>î</b>nmes</i>.</li></ul></div>",
+          "checkpoint": {
+            "question": "Laquelle de ces phrases évite toutes les fautes classiques de dictée et de réécriture ?",
+            "options": [
+              "« Je leur ai parlé dès qu’il arriva, puis il prit son sac. »",
+              "« Je leur ai parlés dès qu’il arriva, puis il prit son sac. »",
+              "« Si j’aurais su, je lui aurais tout raconté. »",
+              "« Il a prit son sac et il allat vite vers la gare. »"
+            ],
+            "answer": 0,
+            "explanation": "Dans « Je leur ai parlé », « leur » est COI (donc « parlé » reste invariable) ; au passé simple, le 1er groupe ne prend jamais de « -t » (« il arriva ») et « prendre » fait « il prit » (à distinguer du participe « a pris »)."
+          }
         }
       ],
       "keys": [
@@ -3972,11 +4263,33 @@
                 "cap": "Versification: alexandrin (6 // 6) et disposition des rimes"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "En appliquant la règle du « e » caduc, combien de syllabes prononcées compte ce vers et quel est son mètre : « Sous l’arbre du jardin, l’onde coule et murmure » ?",
+            "options": [
+              "10 syllabes : c’est un décasyllabe",
+              "12 syllabes : c’est un alexandrin",
+              "14 syllabes : un vers libre sans mètre fixe",
+              "8 syllabes : c’est un octosyllabe"
+            ],
+            "answer": 1,
+            "explanation": "On compte les « e » devant consonne (« arbre du », « onde coule »), on élide « coule » devant la voyelle « et », et on ignore le « e » final de « murmure » : on obtient 12 syllabes, soit un alexandrin."
           }
         },
         {
           "heading": "Dire l’amour et le monde: le registre lyrique du XVIe au XXe siècle",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Le <b>lyrisme</b> ne parle pas seulement d’amour : c’est l’expression personnelle de sentiments profonds (joie, nostalgie, révolte face au temps qui passe) traduite par des sonorités, du rythme et des images poétiques.</p>\n<p>Issu du mythe d’Orphée chantant ses émotions en s’accompagnant de sa <i>lyre</i>, le <b>registre lyrique</b> exprime avec musicalité les élans intimes d’un <i>« je »</i> à vocation universelle: l’amour exalté ou contrarié, le deuil, la nature confidente et la fuite du temps.</p><ul><li><b>Renaissance et Pléiade (XVI<sup>e</sup> siècle):</b> dans son ode en octosyllabes <i>« Mignonne, allons voir si la rose… »</i> (1552), <b>Pierre de Ronsard</b> compare la beauté de Cassandre à la fleur éclose au matin et fanée dès le soir pour l’inviter à cueillir sa jeunesse (thème antique du <i>carpe diem</i>). À Lyon, <b>Louise Labé</b> peint le déchirement amoureux par des <b>antithèses</b> brûlantes: <i>« Je vis, je meurs; je me brûle et me noie; / J’ai chaud extrême en endurant froidure »</i> (<i>Sonnets</i>, 1555).</li><li><b>Romantisme et modernité (XIX<sup>e</sup> siècle):</b> après les grands chants élégiaques de Lamartine (<i>« Le Lac »</i>) et de <b>Victor Hugo</b> pleurant sa fille Léopoldine (<i>« Demain, dès l’aube… »</i>), <b>Charles Baudelaire</b> transfigure la mélancolie dans <i>Les Fleurs du mal</i> (1857) en peignant un coucher de soleil tragique: <i>« Le soleil s’est noyé dans son sang qui se fige. »</i></li><li><b>Vers libre et surréalisme (XX<sup>e</sup> siècle):</b> libérés du décompte fixe et parfois de la ponctuation (Apollinaire, <i>Alcools</i>, 1913), les poètes modernes réinventent l’image amoureuse par des rapprochements fulgurants, telle la célèbre ouverture de <b>Paul Éluard</b>: <i>« La terre est bleue comme une orange »</i> (<i>L’Amour la poésie</i>, 1929).</li></ul>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Le <b>lyrisme</b> ne parle pas seulement d’amour : c’est l’expression personnelle de sentiments profonds (joie, nostalgie, révolte face au temps qui passe) traduite par des sonorités, du rythme et des images poétiques.</p>\n<p>Issu du mythe d’Orphée chantant ses émotions en s’accompagnant de sa <i>lyre</i>, le <b>registre lyrique</b> exprime avec musicalité les élans intimes d’un <i>« je »</i> à vocation universelle: l’amour exalté ou contrarié, le deuil, la nature confidente et la fuite du temps.</p><ul><li><b>Renaissance et Pléiade (XVI<sup>e</sup> siècle):</b> dans son ode en octosyllabes <i>« Mignonne, allons voir si la rose… »</i> (1552), <b>Pierre de Ronsard</b> compare la beauté de Cassandre à la fleur éclose au matin et fanée dès le soir pour l’inviter à cueillir sa jeunesse (thème antique du <i>carpe diem</i>). À Lyon, <b>Louise Labé</b> peint le déchirement amoureux par des <b>antithèses</b> brûlantes: <i>« Je vis, je meurs; je me brûle et me noie; / J’ai chaud extrême en endurant froidure »</i> (<i>Sonnets</i>, 1555).</li><li><b>Romantisme et modernité (XIX<sup>e</sup> siècle):</b> après les grands chants élégiaques de Lamartine (<i>« Le Lac »</i>) et de <b>Victor Hugo</b> pleurant sa fille Léopoldine (<i>« Demain, dès l’aube… »</i>), <b>Charles Baudelaire</b> transfigure la mélancolie dans <i>Les Fleurs du mal</i> (1857) en peignant un coucher de soleil tragique: <i>« Le soleil s’est noyé dans son sang qui se fige. »</i></li><li><b>Vers libre et surréalisme (XX<sup>e</sup> siècle):</b> libérés du décompte fixe et parfois de la ponctuation (Apollinaire, <i>Alcools</i>, 1913), les poètes modernes réinventent l’image amoureuse par des rapprochements fulgurants, telle la célèbre ouverture de <b>Paul Éluard</b>: <i>« La terre est bleue comme une orange »</i> (<i>L’Amour la poésie</i>, 1929).</li></ul>",
+          "checkpoint": {
+            "question": "Quel trait définit précisément le registre lyrique étudié du XVIe au XXe siècle ?",
+            "options": [
+              "L’expression musicale des sentiments intimes d’un « je » (amour, deuil, fuite du temps) à portée universelle",
+              "L’obligation d’utiliser uniquement des alexandrins réguliers à rimes suivies",
+              "Le récit neutre d’événements historiques datés sans aucune émotion personnelle",
+              "L’hésitation angoissante face à un phénomène surnaturel dans une maison réaliste"
+            ],
+            "answer": 0,
+            "explanation": "Issu du mythe d’Orphée et de sa lyre, le lyrisme exprime par la musique du vers (régulier ou libre au XXe siècle) des émotions intimes qui rejoignent l’expérience humaine universelle."
+          }
         },
         {
           "heading": "Les douze figures de style incontournables en quatrième",
@@ -3989,6 +4302,17 @@
                 "cap": "Figures de style essentielles: comparaison, métaphore, personnification, hyperbole"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Quelle figure de style reconnaît-on dans « un silence assourdissant » (ou « cette obscure clarté »), où deux contraires sont soudés dans le même groupe nominal ?",
+            "options": [
+              "Une antithèse",
+              "Une litote",
+              "Un euphémisme",
+              "Un oxymore"
+            ],
+            "answer": 3,
+            "explanation": "Lorsque deux termes de sens opposé sont directement soudés dans un même groupe syntaxique (« obscure clarté », « silence assourdissant »), il s’agit d’un oxymore (dans l’antithèse, les contraires restent séparés)."
           }
         },
         {
@@ -4044,19 +4368,61 @@
                 "bh": 44
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Au théâtre, comment nomme-t-on une parole qu’un personnage adresse au public, censée ne pas être entendue des autres personnages présents sur scène ?",
+            "options": [
+              "Une didascalie",
+              "Un monologue",
+              "Un aparté",
+              "Une stichomythie"
+            ],
+            "answer": 2,
+            "explanation": "L’aparté exploite la double énonciation théâtrale : un personnage parle à part devant d’autres comédiens sur scène, mais son propos vise directement le public dans la salle."
           }
         },
         {
           "heading": "Grands dramaturges au programme: Corneille, Molière et Rostand",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> À travers Corneille (conflit honneur/passion), Molière (comique de caractère et satire sociale) et Rostand (<i>Cyrano de Bergerac</i>, panache et lyrisme théâtral), on apprend à justifier l’effet d’une scène en reliant texte et mise en scène (<b>didascalies</b>).</p>\n<ul><li><b>Pierre Corneille, <i>Le Cid</i> (1637, tragi-comédie classique):</b> Rodrigue aime passionnément Chimène, mais pour laver l’affront fait à son vieux père Don Diègue, il doit provoquer en duel le père de Chimène. Seul en scène dans ses célèbres stances (monologue délibératif), il incarne le <b>dilemme cornélien</b> déchirant l’<b>amour</b> et l’<b>honneur</b>.</li><li><b>Molière, <i>Le Malade imaginaire</i> (1673) et <i>L’Avare</i> (1668):</b> la comédie classique corrige les défauts humains par le rire en combinant les <b>quatre ressorts du comique</b>: de <b>gestes</b> (bastonnades, grimaces), de <b>mots</b> (jargon pseudo-latin des médecins entourant l’hypocondriaque Argan), de <b>situation</b> (quiproquos, ruses de Toinette déguisée en médecin) et de <b>caractère</b> (obsession maniaque d’Argan ou d’Harpagon).</li><li><b>Edmond Rostand, <i>Cyrano de Bergerac</i> (1897, comédie héroïque):</b> dans la célèbre scène du balcon (acte III, scène 7), Cyrano, complexé par son nez mais poète éblouissant, prête dans l’ombre sa voix au beau Christian muet pour parler d’amour à Roxane — prodige absolu de lyrisme et de double énonciation:</li></ul><blockquote>« CYRANO, <i>sous le balcon, à mi-voix</i>. — Un baiser, mais à tout prendre, qu’est-ce? / Un serment fait d’un peu plus près, une promesse / Plus précise, un aveu qui veut se confirmer, / Un point rose qu’on met sur l’i du verbe aimer; / C’est un secret qui prend la bouche pour oreille… »<br>— Edmond Rostand, <i>Cyrano de Bergerac</i> (1897, III, 7).</blockquote>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> À travers Corneille (conflit honneur/passion), Molière (comique de caractère et satire sociale) et Rostand (<i>Cyrano de Bergerac</i>, panache et lyrisme théâtral), on apprend à justifier l’effet d’une scène en reliant texte et mise en scène (<b>didascalies</b>).</p>\n<ul><li><b>Pierre Corneille, <i>Le Cid</i> (1637, tragi-comédie classique):</b> Rodrigue aime passionnément Chimène, mais pour laver l’affront fait à son vieux père Don Diègue, il doit provoquer en duel le père de Chimène. Seul en scène dans ses célèbres stances (monologue délibératif), il incarne le <b>dilemme cornélien</b> déchirant l’<b>amour</b> et l’<b>honneur</b>.</li><li><b>Molière, <i>Le Malade imaginaire</i> (1673) et <i>L’Avare</i> (1668):</b> la comédie classique corrige les défauts humains par le rire en combinant les <b>quatre ressorts du comique</b>: de <b>gestes</b> (bastonnades, grimaces), de <b>mots</b> (jargon pseudo-latin des médecins entourant l’hypocondriaque Argan), de <b>situation</b> (quiproquos, ruses de Toinette déguisée en médecin) et de <b>caractère</b> (obsession maniaque d’Argan ou d’Harpagon).</li><li><b>Edmond Rostand, <i>Cyrano de Bergerac</i> (1897, comédie héroïque):</b> dans la célèbre scène du balcon (acte III, scène 7), Cyrano, complexé par son nez mais poète éblouissant, prête dans l’ombre sa voix au beau Christian muet pour parler d’amour à Roxane — prodige absolu de lyrisme et de double énonciation:</li></ul><blockquote>« CYRANO, <i>sous le balcon, à mi-voix</i>. — Un baiser, mais à tout prendre, qu’est-ce? / Un serment fait d’un peu plus près, une promesse / Plus précise, un aveu qui veut se confirmer, / Un point rose qu’on met sur l’i du verbe aimer; / C’est un secret qui prend la bouche pour oreille… »<br>— Edmond Rostand, <i>Cyrano de Bergerac</i> (1897, III, 7).</blockquote>",
+          "checkpoint": {
+            "question": "Dans « Le Malade imaginaire » de Molière, lorsque Toinette se déguise en médecin pour duper Argan qui ne la reconnaît pas, quel ressort comique domine ?",
+            "options": [
+              "Le comique de situation, fondé sur la ruse et le déguisement",
+              "Le dilemme cornélien opposant l’amour et le devoir familial",
+              "Le lyrisme héroïque d’une tirade amoureuse sous un balcon",
+              "L’ironie tragique d’un monologue délibératif en stances"
+            ],
+            "answer": 0,
+            "explanation": "Les quiproquos et les ruses comme le déguisement de Toinette relèvent du comique de situation, que Molière associe dans ses comédies aux comiques de gestes, de mots et de caractère."
+          }
         },
         {
           "heading": "Méthode résolue pas-à-pas: commenter un procédé poétique ou théâtral",
-          "html": "<div class=\"ok\"><b>La méthode C-N-I attendue au DST et au Brevet (Citer → Nommer → Interpréter):</b><br><i>Question: Comment Cyrano sublime-t-il le baiser dans sa tirade sous le balcon? Appuyez-vous sur deux procédés précis.</i><br><br><b>Réponse modèle rédigée:</b> Dans cette tirade en alexandrins à rimes suivies, Cyrano transfigure un geste physique en idéal spirituel et amoureux. D’abord, il ouvre son propos par une <b>question rhétorique</b> (<i>« Un baiser, mais à tout prendre, qu’est-ce? »</i>) qui pique la curiosité de Roxane. Ensuite, il déploie une série de <b>métaphores</b> délicates et précieuses, définissant le baiser comme <i>« un point rose qu’on met sur l’i du verbe aimer »</i> puis comme <i>« un secret qui prend la bouche pour oreille »</i>: le rapprochement entre la parole tendre et l’écriture poétique révèle indirectement au spectateur que c’est l’âme de Cyrano, cachée dans l’ombre selon la <b>double énonciation</b> signalée par la didascalie <i>« sous le balcon »</i>, qui déclare ici sa véritable passion.</div>"
+          "html": "<div class=\"ok\"><b>La méthode C-N-I attendue au DST et au Brevet (Citer → Nommer → Interpréter):</b><br><i>Question: Comment Cyrano sublime-t-il le baiser dans sa tirade sous le balcon? Appuyez-vous sur deux procédés précis.</i><br><br><b>Réponse modèle rédigée:</b> Dans cette tirade en alexandrins à rimes suivies, Cyrano transfigure un geste physique en idéal spirituel et amoureux. D’abord, il ouvre son propos par une <b>question rhétorique</b> (<i>« Un baiser, mais à tout prendre, qu’est-ce? »</i>) qui pique la curiosité de Roxane. Ensuite, il déploie une série de <b>métaphores</b> délicates et précieuses, définissant le baiser comme <i>« un point rose qu’on met sur l’i du verbe aimer »</i> puis comme <i>« un secret qui prend la bouche pour oreille »</i>: le rapprochement entre la parole tendre et l’écriture poétique révèle indirectement au spectateur que c’est l’âme de Cyrano, cachée dans l’ombre selon la <b>double énonciation</b> signalée par la didascalie <i>« sous le balcon »</i>, qui déclare ici sa véritable passion.</div>",
+          "checkpoint": {
+            "question": "Selon la méthode C-N-I attendue au DST et au Brevet, quelles sont les trois étapes obligatoires pour commenter un procédé ?",
+            "options": [
+              "Copier la réplique, Noter la rime, puis Indiquer le mètre",
+              "Citer le texte exact, Nommer le procédé précis, puis Interpréter son effet",
+              "Classer le genre, Narrer l’intrigue, puis Identifier la date"
+            ],
+            "answer": 1,
+            "explanation": "La méthode C-N-I évite les remarques incomplètes : on cite l’extrait exact entre guillemets, on nomme précisément l’outil employé (métaphore, didascalie…) et on interprète l’effet produit."
+          }
         },
         {
           "heading": "Pièges classiques au contrôle de poésie et de théâtre",
-          "html": "<div class=\"warn\"><b>Les 5 erreurs fréquentes à éviter:</b><ul><li><b>Piège 1 — Compter les syllabes comme en prose:</b> n’oubliez jamais l’élision du <i>-e</i> devant voyelle ni le caractère muet du <i>-e / -es / -ent</i> final du vers avant de nommer le mètre!</li><li><b>Piège 2 — Nommer une figure sans l’interpréter:</b> écrire <i>« Il y a une hyperbole l. 4 »</i> sans expliquer l’effet d’exagération comique ou tragique fait perdre la moitié des points.</li><li><b>Piège 3 — Confondre antithèse et oxymore:</b> dans l’<b>antithèse</b>, les deux contraires restent séparés dans la phrase (<i>« Je vis, je meurs »</i>); dans l’<b>oxymore</b>, ils sont soudés dans le même groupe nominal (<i>« une obscure clarté »</i>).</li><li><b>Piège 4 — Confondre tirade, monologue et aparté:</b> dans une <b>tirade</b>, le personnage parle longuement devant d’autres personnages; dans un <b>monologue</b>, il est seul en scène; dans un <b>aparté</b>, d’autres personnages sont présents mais ne sont pas censés l’entendre.</li><li><b>Piège 5 — Inverser allitération et assonance:</b> l’allitération répète une <b>consonne</b> (moyen mnémotechnique: <i>a<b>ll</b>itération</i> commence par deux consonnes identiques), l’assonance répète un son <b>voyelle</b>.</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 5 erreurs fréquentes à éviter:</b><ul><li><b>Piège 1 — Compter les syllabes comme en prose:</b> n’oubliez jamais l’élision du <i>-e</i> devant voyelle ni le caractère muet du <i>-e / -es / -ent</i> final du vers avant de nommer le mètre!</li><li><b>Piège 2 — Nommer une figure sans l’interpréter:</b> écrire <i>« Il y a une hyperbole l. 4 »</i> sans expliquer l’effet d’exagération comique ou tragique fait perdre la moitié des points.</li><li><b>Piège 3 — Confondre antithèse et oxymore:</b> dans l’<b>antithèse</b>, les deux contraires restent séparés dans la phrase (<i>« Je vis, je meurs »</i>); dans l’<b>oxymore</b>, ils sont soudés dans le même groupe nominal (<i>« une obscure clarté »</i>).</li><li><b>Piège 4 — Confondre tirade, monologue et aparté:</b> dans une <b>tirade</b>, le personnage parle longuement devant d’autres personnages; dans un <b>monologue</b>, il est seul en scène; dans un <b>aparté</b>, d’autres personnages sont présents mais ne sont pas censés l’entendre.</li><li><b>Piège 5 — Inverser allitération et assonance:</b> l’allitération répète une <b>consonne</b> (moyen mnémotechnique: <i>a<b>ll</b>itération</i> commence par deux consonnes identiques), l’assonance répète un son <b>voyelle</b>.</li></ul></div>",
+          "checkpoint": {
+            "question": "Comment distinguer à coup sûr une « tirade » d’un « monologue » dans une scène de théâtre ?",
+            "options": [
+              "Dans une tirade, le personnage est seul ; dans un monologue, il s’adresse à un rival",
+              "La tirade est dite à voix basse pour le public ; le monologue est dit à voix haute",
+              "Dans une tirade, d’autres personnages l’écoutent ; dans un monologue, il est seul en scène"
+            ],
+            "answer": 2,
+            "explanation": "Tirade et monologue sont deux longues prises de parole, mais le monologue suppose un personnage seul sur scène, alors que la tirade s’adresse à des interlocuteurs présents."
+          }
         }
       ],
       "keys": [
@@ -4935,11 +5301,33 @@
       "lesson": [
         {
           "heading": "De la gazette aux réseaux sociaux: liberté et responsabilité d’informer",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Face à une info qui circule en ligne, le bon réflexe de 4e est la règle des 3 questions : Qui parle ? D’où vient la preuve ? Dans quel but ce titre a-t-il été choisi ?</p>\n<p>Chaque jour, des centaines de notifications se disputent notre attention sur écran, mêlant enquêtes rigoureuses, publicités déguisées et rumeurs virales. Comprendre comment se fabrique une <b>information</b> fiable est devenu une compétence citoyenne vitale.</p><p>En France, l’histoire de la presse s’ouvre en <b>1631</b> avec <i>La Gazette</i> de <b>Théophraste Renaudot</b>, s’affirme en <b>1789</b> avec l’<b>article 11 de la Déclaration des droits de l’homme et du citoyen</b> (<i>« La libre communication des pensées et des opinions est un des droits les plus précieux de l’homme »</i>) et reçoit son cadre juridique durable par la <b>loi du 29 juillet 1881 sur la liberté de la presse</b>, qui garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine.</p><p>Deux figures incarnent l’exigence du journalisme français: le <b>13 janvier 1898</b>, <b>Émile Zola</b> publie en une du quotidien <i>L’Aurore</i> sa célèbre lettre ouverte <i>« J’accuse…! »</i> pour défendre le capitaine Alfred Dreyfus injustement condamné; au XX<sup>e</sup> siècle, le grand reporter <b>Albert Londres</b> (1884-1932) définit la mission du journaliste sur le terrain dans <i>Terre d’ébène</i> (1929): <i>« Notre métier n’est pas de faire plaisir, non plus de faire du tort, il est de porter la plume dans la plaie. »</i> Aujourd’hui encore, une rédaction professionnelle s’appuie sur des envoyés spéciaux et des agences de presse comme l’<b>AFP</b> (Agence France-Presse), qui vérifient les faits avant publication — à l’inverse des réseaux sociaux où tout compte peut diffuser un message sans comité de vérification.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Face à une info qui circule en ligne, le bon réflexe de 4e est la règle des 3 questions : Qui parle ? D’où vient la preuve ? Dans quel but ce titre a-t-il été choisi ?</p>\n<p>Chaque jour, des centaines de notifications se disputent notre attention sur écran, mêlant enquêtes rigoureuses, publicités déguisées et rumeurs virales. Comprendre comment se fabrique une <b>information</b> fiable est devenu une compétence citoyenne vitale.</p><p>En France, l’histoire de la presse s’ouvre en <b>1631</b> avec <i>La Gazette</i> de <b>Théophraste Renaudot</b>, s’affirme en <b>1789</b> avec l’<b>article 11 de la Déclaration des droits de l’homme et du citoyen</b> (<i>« La libre communication des pensées et des opinions est un des droits les plus précieux de l’homme »</i>) et reçoit son cadre juridique durable par la <b>loi du 29 juillet 1881 sur la liberté de la presse</b>, qui garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine.</p><p>Deux figures incarnent l’exigence du journalisme français: le <b>13 janvier 1898</b>, <b>Émile Zola</b> publie en une du quotidien <i>L’Aurore</i> sa célèbre lettre ouverte <i>« J’accuse…! »</i> pour défendre le capitaine Alfred Dreyfus injustement condamné; au XX<sup>e</sup> siècle, le grand reporter <b>Albert Londres</b> (1884-1932) définit la mission du journaliste sur le terrain dans <i>Terre d’ébène</i> (1929): <i>« Notre métier n’est pas de faire plaisir, non plus de faire du tort, il est de porter la plume dans la plaie. »</i> Aujourd’hui encore, une rédaction professionnelle s’appuie sur des envoyés spéciaux et des agences de presse comme l’<b>AFP</b> (Agence France-Presse), qui vérifient les faits avant publication — à l’inverse des réseaux sociaux où tout compte peut diffuser un message sans comité de vérification.</p>",
+          "checkpoint": {
+            "question": "Que garantit et que limite la loi française du 29 juillet 1881 sur la liberté de la presse ?",
+            "options": [
+              "Elle autorise tout propos sans limite, même les injures publiques",
+              "Elle impose une censure préalable de l’État avant chaque parution",
+              "Elle garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine",
+              "Elle oblige tout citoyen sur les réseaux sociaux à publier via l’AFP"
+            ],
+            "answer": 2,
+            "explanation": "La loi du 29 juillet 1881 consacre la liberté de la presse en France tout en l’encadrant par la responsabilité juridique : diffamation, injure et incitation à la haine restent punies."
+          }
         },
         {
           "heading": "Les genres journalistiques: informer ou commenter l’actualité?",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Face à un même fait divers, un journaliste peut rédiger une courte brève factuelle, un reportage vécu sur place ou une tribune défendant une opinion : savoir distinguer <b>texte d’information</b> et <b>texte de commentaire</b> est le premier réflexe de citoyen critique.</p>\n<div class=\"law\"><b>Deux visées fondamentales à distinguer:</b> un média combine des articles à <b>visée informative</b> (rapporter des faits vérifiés avec exactitude et neutralité) et des articles à <b>visée argumentative ou d’opinion</b> (éclairer l’actualité en engageant un point de vue personnel ou éditorial).</div><div class=\"table-scroll\"><table class=\"t\"><tr><th>Famille</th><th>Genre journalistique</th><th>Caractéristiques précises</th></tr><tr><td><b>Informer</b></td><td><b>Dépêche d’agence</b></td><td>Texte court, brut et strictement factuel rédigé par une agence (AFP, Reuters) à destination des rédactions.</td></tr><tr><td><b>Informer</b></td><td><b>Brève / Filet</b></td><td>Court texte d’actualité donnant l’essentiel d’un fait en quelques phrases (la brève n’a pas de titre).</td></tr><tr><td><b>Informer</b></td><td><b>Reportage</b></td><td>Récit de terrain où le journaliste décrit ce qu’il a vu et recueille la parole des témoins (<i>choses vues et entendues</i>).</td></tr><tr><td><b>Informer</b></td><td><b>Enquête / Interview</b></td><td>Investigation longue croisant documents et preuves, ou entretien restituant les réponses d’un interlocuteur.</td></tr><tr><td><b>Commenter</b></td><td><b>Éditorial</b></td><td>Article placé en ouverture du journal qui expose la position officielle de la rédaction sur un sujet majeur.</td></tr><tr><td><b>Commenter</b></td><td><b>Chronique / Billet d’humeur</b></td><td>Rendez-vous régulier signé d’un spécialiste, ou court texte incisif, ironique et très subjectif sur un fait du jour.</td></tr><tr><td><b>Commenter</b></td><td><b>Tribune libre / Critique</b></td><td>Texte d’opinion confié à une personnalité extérieure (comme <i>« J’accuse…! »</i>), ou jugement argumenté sur une œuvre culturelle.</td></tr><tr><td><b>Commenter</b></td><td><b>Dessin de presse</b></td><td>Regard satirique et humoristique condensant un point de vue critique en une image frappante.</td></tr></table></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Face à un même fait divers, un journaliste peut rédiger une courte brève factuelle, un reportage vécu sur place ou une tribune défendant une opinion : savoir distinguer <b>texte d’information</b> et <b>texte de commentaire</b> est le premier réflexe de citoyen critique.</p>\n<div class=\"law\"><b>Deux visées fondamentales à distinguer:</b> un média combine des articles à <b>visée informative</b> (rapporter des faits vérifiés avec exactitude et neutralité) et des articles à <b>visée argumentative ou d’opinion</b> (éclairer l’actualité en engageant un point de vue personnel ou éditorial).</div><div class=\"table-scroll\"><table class=\"t\"><tr><th>Famille</th><th>Genre journalistique</th><th>Caractéristiques précises</th></tr><tr><td><b>Informer</b></td><td><b>Dépêche d’agence</b></td><td>Texte court, brut et strictement factuel rédigé par une agence (AFP, Reuters) à destination des rédactions.</td></tr><tr><td><b>Informer</b></td><td><b>Brève / Filet</b></td><td>Court texte d’actualité donnant l’essentiel d’un fait en quelques phrases (la brève n’a pas de titre).</td></tr><tr><td><b>Informer</b></td><td><b>Reportage</b></td><td>Récit de terrain où le journaliste décrit ce qu’il a vu et recueille la parole des témoins (<i>choses vues et entendues</i>).</td></tr><tr><td><b>Informer</b></td><td><b>Enquête / Interview</b></td><td>Investigation longue croisant documents et preuves, ou entretien restituant les réponses d’un interlocuteur.</td></tr><tr><td><b>Commenter</b></td><td><b>Éditorial</b></td><td>Article placé en ouverture du journal qui expose la position officielle de la rédaction sur un sujet majeur.</td></tr><tr><td><b>Commenter</b></td><td><b>Chronique / Billet d’humeur</b></td><td>Rendez-vous régulier signé d’un spécialiste, ou court texte incisif, ironique et très subjectif sur un fait du jour.</td></tr><tr><td><b>Commenter</b></td><td><b>Tribune libre / Critique</b></td><td>Texte d’opinion confié à une personnalité extérieure (comme <i>« J’accuse…! »</i>), ou jugement argumenté sur une œuvre culturelle.</td></tr><tr><td><b>Commenter</b></td><td><b>Dessin de presse</b></td><td>Regard satirique et humoristique condensant un point de vue critique en une image frappante.</td></tr></table></div>",
+          "checkpoint": {
+            "question": "Parmi ces genres journalistiques, lequel vise à commenter l’actualité (texte d’opinion) et non à informer de façon purement factuelle ?",
+            "options": [
+              "L’éditorial, qui expose la position officielle de la rédaction",
+              "La dépêche d’agence (AFP ou Reuters)",
+              "La brève factuelle sans titre",
+              "Le reportage de terrain relatant des faits observés"
+            ],
+            "answer": 0,
+            "explanation": "À la différence de la dépêche, de la brève et du reportage (qui visent à rapporter des faits vérifiés), l’éditorial engage la ligne et le point de vue argumenté de la rédaction."
+          }
         },
         {
           "heading": "Architecture de la Une, titraille et règle des 5 W",
@@ -4965,11 +5353,33 @@
                 ]
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans un article de presse, quel rôle jouent le « chapeau » (ou chapô) et la méthode de la pyramide inversée ?",
+            "options": [
+              "Placer les faits les plus importants à la toute fin pour créer du suspense",
+              "Résumer d’emblée l’essentiel de l’événement (les 5 W) dès le début de l’article",
+              "Afficher uniquement le nom du journal, le logo, la date et le prix en haut de la Une",
+              "Séparer le bas du corps d’article en colonnes à l’aide de petits intertitres"
+            ],
+            "answer": 1,
+            "explanation": "Le chapeau (en gras sous le titre) applique la pyramide inversée et la règle des 5 W (Qui, Quoi, Où, Quand, Pourquoi) pour livrer immédiatement l’essentiel avant les détails secondaires."
           }
         },
         {
           "heading": "Angle journalistique, objectivité et indices de subjectivité",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Aucun média n’est totalement neutre par miracle : observer le choix des photos, des mots flatteurs ou péjoratifs (<b>indices de subjectivité</b>) et des experts interrogés permet d’identifier l’<b>angle</b> choisi par la rédaction.</p>\n<p>Face à un vaste événement (par exemple la piétonnisation d’un centre-ville), aucun journal ne peut tout traiter: chaque rédaction choisit une facette précise appelée l’<b>angle journalistique</b> (l’impact sur la qualité de l’air, l’inquiétude des livreurs, le budget des travaux) en cohérence avec sa <b>ligne éditoriale</b>.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Nature de l’énoncé</th><th>Critères d’identification</th><th>Exemples analysés</th></tr><tr><td><b>Fait objectif</b></td><td>Donnée vérifiable, datée, localisée ou mesurable, attribuée à une source précise</td><td><i>« Le musée a accueilli 42 000 visiteurs en novembre selon la mairie. »</i></td></tr><tr><td><b>Opinion subjective</b></td><td>Jugement de valeur personnel, émotion ou interprétation discutable</td><td><i>« Ce film est un chef-d’œuvre absolu! »</i>; <i>« <b>Hélas</b>, le projet a échoué. »</i></td></tr></table></div><p>Pour prouver au contrôle qu’un journaliste engage sa subjectivité, relevez quatre familles d’indices linguistiques: 1) le <b>lexique évaluatif</b>, <b>mélioratif</b> (valorisant: <i>prouesse, triomphe, remarquable</i>) ou <b>péjoratif</b> (dévalorisant: <i>fiasco, brouillon, naufrage</i>); 2) les <b>modalisateurs</b> exprimant un sentiment ou un jugement (<i>hélas, malheureusement, heureusement</i>) ou un degré de certitude (<i>sans doute, probablement</i>); 3) la <b>ponctuation expressive</b> (points d’exclamation, guillemets de mise à distance <i>« soi-disant »</i>); 4) attention toutefois au <b>conditionnel journalistique</b> (<i>« Le suspect aurait quitté le pays »</i>), qui ne marque pas une opinion mais la <b>prudence déontologique</b> face à un fait non encore formellement confirmé!</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Aucun média n’est totalement neutre par miracle : observer le choix des photos, des mots flatteurs ou péjoratifs (<b>indices de subjectivité</b>) et des experts interrogés permet d’identifier l’<b>angle</b> choisi par la rédaction.</p>\n<p>Face à un vaste événement (par exemple la piétonnisation d’un centre-ville), aucun journal ne peut tout traiter: chaque rédaction choisit une facette précise appelée l’<b>angle journalistique</b> (l’impact sur la qualité de l’air, l’inquiétude des livreurs, le budget des travaux) en cohérence avec sa <b>ligne éditoriale</b>.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Nature de l’énoncé</th><th>Critères d’identification</th><th>Exemples analysés</th></tr><tr><td><b>Fait objectif</b></td><td>Donnée vérifiable, datée, localisée ou mesurable, attribuée à une source précise</td><td><i>« Le musée a accueilli 42 000 visiteurs en novembre selon la mairie. »</i></td></tr><tr><td><b>Opinion subjective</b></td><td>Jugement de valeur personnel, émotion ou interprétation discutable</td><td><i>« Ce film est un chef-d’œuvre absolu! »</i>; <i>« <b>Hélas</b>, le projet a échoué. »</i></td></tr></table></div><p>Pour prouver au contrôle qu’un journaliste engage sa subjectivité, relevez quatre familles d’indices linguistiques: 1) le <b>lexique évaluatif</b>, <b>mélioratif</b> (valorisant: <i>prouesse, triomphe, remarquable</i>) ou <b>péjoratif</b> (dévalorisant: <i>fiasco, brouillon, naufrage</i>); 2) les <b>modalisateurs</b> exprimant un sentiment ou un jugement (<i>hélas, malheureusement, heureusement</i>) ou un degré de certitude (<i>sans doute, probablement</i>); 3) la <b>ponctuation expressive</b> (points d’exclamation, guillemets de mise à distance <i>« soi-disant »</i>); 4) attention toutefois au <b>conditionnel journalistique</b> (<i>« Le suspect aurait quitté le pays »</i>), qui ne marque pas une opinion mais la <b>prudence déontologique</b> face à un fait non encore formellement confirmé!</p>",
+          "checkpoint": {
+            "question": "Dans un article de presse, que traduit l’emploi du conditionnel journalistique dans « Trois œuvres auraient été dérobées cette nuit » ?",
+            "options": [
+              "Que le journaliste souhaite que le vol ait réellement eu lieu",
+              "Que le journaliste exprime une opinion personnelle admirative",
+              "Que le fait est déjà définitivement prouvé par un jugement officiel",
+              "Que l’information n’est pas encore formellement confirmée (prudence déontologique)"
+            ],
+            "answer": 3,
+            "explanation": "Le conditionnel journalistique (« aurait ») ne révèle ni un souhait ni un jugement de valeur : il marque la prudence professionnelle face à une information en attente de confirmation."
+          }
         },
         {
           "heading": "Rumeurs, infox, images détournées et protocole de vérification",
@@ -5044,15 +5454,47 @@
                 "bh": 44
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Pourquoi une photographie parfaitement authentique (sans aucun trucage numérique) peut-elle tout de même servir à fabriquer une infox ?",
+            "options": [
+              "Parce que toute photo compressée en ligne devient un trucage numérique",
+              "Parce qu’une photo sans légende relève automatiquement du dessin satirique",
+              "Parce qu’elle peut être sortie de son contexte (autre date, autre lieu ou légende fausse)",
+              "Parce que la viralité suffit à prouver que l’événement est récent"
+            ],
+            "answer": 2,
+            "explanation": "La désinformation par l’image utilise souvent une vraie photo prise lors d’un autre événement ou d’un autre pays, détournée par un recadrage ou une légende mensongère : la recherche inversée permet de le vérifier."
           }
         },
         {
           "heading": "Sujet guidé type DST: comparer le traitement médiatique d’un même fait",
-          "html": "<div class=\"ok\"><b>Corpus comparé:</b><br>• <i>Titre A (dépêche quotidienne):</i> « Collèges: 180 établissements expérimentent la pause numérique intégrale depuis la rentrée de septembre. »<br>• <i>Titre B (billet d’opinion):</i> « Portables confisqués au collège: hélas, un gadget autoritaire qui ne réglera rien! »<br><br><b>Question: Comparez la visée et les procédés d’écriture de ces deux titres portant sur le même sujet.</b><br><b>Rédaction attendue:</b> Ces deux titres traitent d’un même fait d’actualité (l’interdiction des téléphones dans certains collèges), mais adoptent deux angles et deux visées opposés. Le <b>titre A</b> a une <b>visée strictement informative</b>: rédigé sous forme de phrase verbale déclarative au présent, il répond avec neutralité aux questions fondamentales (<i>Qui / Où?</i> « 180 établissements »; <i>Quoi?</i> « la pause numérique »; <i>Quand?</i> « depuis la rentrée ») à l’aide d’un chiffre précis et sans aucun jugement de valeur. À l’inverse, le <b>titre B</b> relève de l’<b>opinion polémique</b>: construit autour d’une phrase nominale exclamative, il emploie l’adverbe <b>modalisateur</b> de regret <i>« hélas »</i>, le vocabulaire <b>péjoratif</b> (<i>« confisqués », « gadget autoritaire »</i>) et la négation catégorique <i>« ne… rien »</i> afin de discréditer la mesure auprès du lecteur.</div>"
+          "html": "<div class=\"ok\"><b>Corpus comparé:</b><br>• <i>Titre A (dépêche quotidienne):</i> « Collèges: 180 établissements expérimentent la pause numérique intégrale depuis la rentrée de septembre. »<br>• <i>Titre B (billet d’opinion):</i> « Portables confisqués au collège: hélas, un gadget autoritaire qui ne réglera rien! »<br><br><b>Question: Comparez la visée et les procédés d’écriture de ces deux titres portant sur le même sujet.</b><br><b>Rédaction attendue:</b> Ces deux titres traitent d’un même fait d’actualité (l’interdiction des téléphones dans certains collèges), mais adoptent deux angles et deux visées opposés. Le <b>titre A</b> a une <b>visée strictement informative</b>: rédigé sous forme de phrase verbale déclarative au présent, il répond avec neutralité aux questions fondamentales (<i>Qui / Où?</i> « 180 établissements »; <i>Quoi?</i> « la pause numérique »; <i>Quand?</i> « depuis la rentrée ») à l’aide d’un chiffre précis et sans aucun jugement de valeur. À l’inverse, le <b>titre B</b> relève de l’<b>opinion polémique</b>: construit autour d’une phrase nominale exclamative, il emploie l’adverbe <b>modalisateur</b> de regret <i>« hélas »</i>, le vocabulaire <b>péjoratif</b> (<i>« confisqués », « gadget autoritaire »</i>) et la négation catégorique <i>« ne… rien »</i> afin de discréditer la mesure auprès du lecteur.</div>",
+          "checkpoint": {
+            "question": "Dans le corpus comparé de cette étape, quels indices montrent que le Titre B (« Portables confisqués… : hélas, un gadget autoritaire qui ne réglera rien ! ») relève de l’opinion polémique ?",
+            "options": [
+              "Le modalisateur « hélas », le lexique péjoratif (« gadget autoritaire ») et la forme exclamative",
+              "La phrase verbale déclarative au présent et le chiffre précis de « 180 établissements »",
+              "L’emploi du conditionnel journalistique et d’une dépêche d’agence neutre"
+            ],
+            "answer": 0,
+            "explanation": "À l’opposé du Titre A neutre et chiffré, le Titre B cumule phrase nominale exclamative, modalisateur de regret (« hélas »), vocabulaire péjoratif et négation catégorique (« ne… rien ») pour discréditer la mesure."
+          }
         },
         {
           "heading": "Pièges classiques au contrôle et réflexes de relecture",
-          "html": "<div class=\"warn\"><b>Les 5 erreurs récurrentes à éviter:</b><ul><li><b>Piège 1 — Confondre chapeau, manchette, intertitre et légende:</b> la <b>manchette</b> est le bandeau du journal tout en haut de la Une; le <b>chapeau</b> est le résumé en gras sous le titre; l’<b>intertitre</b> découpe le corps de l’article; la <b>légende</b> accompagne uniquement l’image.</li><li><b>Piège 2 — Mesurer la vérité au nombre de « vues » ou de « j’aime »:</b> la viralité mesure l’émotion suscitée, jamais l’exactitude; seul le <b>recoupement des sources</b> valide un fait.</li><li><b>Piège 3 — Croire qu’une vraie photo dit toujours vrai:</b> vérifiez systématiquement si l’image n’a pas été détournée hors de sa date ou de son lieu d’origine.</li><li><b>Piège 4 — Mal interpréter le conditionnel de presse:</b> dans <i>« Deux alpinistes seraient portés disparus »</i>, le conditionnel marque une information non encore confirmée officiellement, pas un souhait.</li><li><b>Piège 5 — Affirmer « c’est subjectif » sans preuve grammaticale:</b> citez toujours le mot exact (adjectif péjoratif/mélioratif ou modalisateur comme <i>hélas</i>) qui trahit le jugement.</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 5 erreurs récurrentes à éviter:</b><ul><li><b>Piège 1 — Confondre chapeau, manchette, intertitre et légende:</b> la <b>manchette</b> est le bandeau du journal tout en haut de la Une; le <b>chapeau</b> est le résumé en gras sous le titre; l’<b>intertitre</b> découpe le corps de l’article; la <b>légende</b> accompagne uniquement l’image.</li><li><b>Piège 2 — Mesurer la vérité au nombre de « vues » ou de « j’aime »:</b> la viralité mesure l’émotion suscitée, jamais l’exactitude; seul le <b>recoupement des sources</b> valide un fait.</li><li><b>Piège 3 — Croire qu’une vraie photo dit toujours vrai:</b> vérifiez systématiquement si l’image n’a pas été détournée hors de sa date ou de son lieu d’origine.</li><li><b>Piège 4 — Mal interpréter le conditionnel de presse:</b> dans <i>« Deux alpinistes seraient portés disparus »</i>, le conditionnel marque une information non encore confirmée officiellement, pas un souhait.</li><li><b>Piège 5 — Affirmer « c’est subjectif » sans preuve grammaticale:</b> citez toujours le mot exact (adjectif péjoratif/mélioratif ou modalisateur comme <i>hélas</i>) qui trahit le jugement.</li></ul></div>",
+          "checkpoint": {
+            "question": "En contrôle de 4e, quelle réponse est jugée rigoureuse pour prouver qu’un article de presse est subjectif ?",
+            "options": [
+              "« L’article a reçu des milliers de partages et de vues, donc il manque de neutralité. »",
+              "« L’article est subjectif car l’auteur emploie le modalisateur « hélas » et l’adjectif péjoratif « désastreux ». »",
+              "« Le journaliste utilise le conditionnel (« serait »), ce qui prouve son avis personnel. »",
+              "« Le texte est forcément subjectif parce qu’il comporte une manchette et des intertitres. »"
+            ],
+            "answer": 1,
+            "explanation": "Affirmer qu’un texte est subjectif ne suffit jamais : il faut citer les preuves grammaticales ou lexicales exactes (modalisateur comme « hélas », adjectif mélioratif ou péjoratif) qui trahissent le jugement."
+          }
         }
       ],
       "keys": [
@@ -5842,55 +6284,194 @@
       "lesson": [
         {
           "heading": "À quoi sert un paragraphe argumenté?",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Convaincre dans un paragraphe argumenté ne consiste pas à aligner son opinion : on construit un bloc solide en 3 étages — Idée directrice → Argument expliqué → Exemple précis tiré du texte ou de la culture.</p>\n<p>Un paragraphe argumenté répond à une question en défendant une idée par un raisonnement et des preuves. Il ne raconte pas simplement le texte: il montre <b>pourquoi</b> un jugement est justifié. Au collège, la longueur et la forme dépendent de la consigne du professeur. Dans ce pack, on vise un paragraphe continu de 150 à 220 mots, avec au moins deux éléments précis du texte.</p><p>Deux tâches sont possibles: <b>analyser</b> une œuvre (« Comment le récit dénonce-t-il l’injustice? ») ou <b>défendre une position</b> à partir d’une œuvre (« La force suffit-elle à rendre une décision juste? »). Dans les deux cas, il faut répondre exactement à la question et exploiter le texte.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Convaincre dans un paragraphe argumenté ne consiste pas à aligner son opinion : on construit un bloc solide en 3 étages — Idée directrice → Argument expliqué → Exemple précis tiré du texte ou de la culture.</p>\n<p>Un paragraphe argumenté répond à une question en défendant une idée par un raisonnement et des preuves. Il ne raconte pas simplement le texte: il montre <b>pourquoi</b> un jugement est justifié. Au collège, la longueur et la forme dépendent de la consigne du professeur. Dans ce pack, on vise un paragraphe continu de 150 à 220 mots, avec au moins deux éléments précis du texte.</p><p>Deux tâches sont possibles: <b>analyser</b> une œuvre (« Comment le récit dénonce-t-il l’injustice? ») ou <b>défendre une position</b> à partir d’une œuvre (« La force suffit-elle à rendre une décision juste? »). Dans les deux cas, il faut répondre exactement à la question et exploiter le texte.</p>",
+          "checkpoint": {
+            "question": "Quelle est la fonction principale d’un paragraphe argumenté au collège ?",
+            "options": [
+              "Résumer chronologiquement tout le texte étudié",
+              "Répondre précisément à une question par un raisonnement et des preuves",
+              "Réciter la biographie de l’auteur sans mentionner l’œuvre",
+              "Donner son avis personnel sans s’appuyer sur des éléments du texte"
+            ],
+            "answer": 1,
+            "explanation": "Un paragraphe argumenté ne se contente pas de raconter le texte ni de livrer une opinion gratuite : il répond exactement à la question en justifiant une idée par un raisonnement et au moins deux preuves du texte."
+          }
         },
         {
           "heading": "Les quatre éléments à distinguer",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un paragraphe argumenté solide repose toujours sur 4 briques distinctes : l’<b>idée directrice</b> (ce que tu affirmes), l’<b>argument</b> (pourquoi), la <b>citation ou l’exemple précis</b> (la preuve du texte), et l’<b>interprétation</b> (ce que cette preuve démontre).</p>\n<table class=\"t\"><tr><th>Élément</th><th>Rôle</th><th>Exemple original</th></tr><tr><td>Thèse</td><td>La réponse que je défends</td><td>La solidarité ne dépend pas de la puissance de chacun.</td></tr><tr><td>Argument</td><td>La raison générale qui soutient ma réponse</td><td>Une personne apparemment faible peut posséder une compétence utile.</td></tr><tr><td>Preuve / exemple</td><td>Un fait précis qui rend l’argument vérifiable</td><td>Dans Le Lion et le Rat, le rat ronge le filet qui retient le lion.</td></tr><tr><td>Analyse</td><td>Le lien expliqué entre la preuve et l’idée</td><td>Les dents du rat réussissent là où les rugissements échouent: la puissance physique n’est donc pas la seule forme d’efficacité.</td></tr></table>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un paragraphe argumenté solide repose toujours sur 4 briques distinctes : l’<b>idée directrice</b> (ce que tu affirmes), l’<b>argument</b> (pourquoi), la <b>citation ou l’exemple précis</b> (la preuve du texte), et l’<b>interprétation</b> (ce que cette preuve démontre).</p>\n<table class=\"t\"><tr><th>Élément</th><th>Rôle</th><th>Exemple original</th></tr><tr><td>Thèse</td><td>La réponse que je défends</td><td>La solidarité ne dépend pas de la puissance de chacun.</td></tr><tr><td>Argument</td><td>La raison générale qui soutient ma réponse</td><td>Une personne apparemment faible peut posséder une compétence utile.</td></tr><tr><td>Preuve / exemple</td><td>Un fait précis qui rend l’argument vérifiable</td><td>Dans Le Lion et le Rat, le rat ronge le filet qui retient le lion.</td></tr><tr><td>Analyse</td><td>Le lien expliqué entre la preuve et l’idée</td><td>Les dents du rat réussissent là où les rugissements échouent: la puissance physique n’est donc pas la seule forme d’efficacité.</td></tr></table>",
+          "checkpoint": {
+            "question": "Parmi les quatre briques d’un paragraphe argumenté, laquelle établit le lien expliqué entre la preuve tirée du texte et l’idée défendue ?",
+            "options": [
+              "L’analyse",
+              "La thèse",
+              "La preuve brute",
+              "L’argument général"
+            ],
+            "answer": 0,
+            "explanation": "La thèse formule la réponse, l’argument donne une raison générale, la preuve fournit un fait ou une citation vérifiable, et l’analyse explique ce que cette preuve démontre."
+          }
         },
         {
           "heading": "Lire la consigne: les bons réflexes",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> La moitié des hors-sujets au Brevet viennent d’une consigne lue trop vite : repérer le mot interrogatif exact, l’objet étudié et la consigne double (« relevez puis interprétez ») t’évite de raconter le texte au lieu d’y répondre.</p>\n<ol><li>Entourer le <b>verbe de consigne</b>: montrer, expliquer, justifier, discuter.</li><li>Souligner le <b>thème</b>: injustice, flatterie, solidarité…</li><li>Repérer la <b>question précise</b> et ses limites: « toujours », « seulement », « peut-on » changent la réponse attendue.</li><li>Repérer les contraintes: longueur, nombre de preuves, texte imposé, paragraphe unique.</li><li>Reformuler la tâche en une phrase: « Je dois montrer que…, en m’appuyant sur… ».</li></ol><p>« Montrer que » demande de démontrer une idée donnée. « Pensez-vous que » autorise une position personnelle justifiée. « Dans quelle mesure » appelle généralement une réponse nuancée. On ne récite pas un cours sans lien avec le sujet.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> La moitié des hors-sujets au Brevet viennent d’une consigne lue trop vite : repérer le mot interrogatif exact, l’objet étudié et la consigne double (« relevez puis interprétez ») t’évite de raconter le texte au lieu d’y répondre.</p>\n<ol><li>Entourer le <b>verbe de consigne</b>: montrer, expliquer, justifier, discuter.</li><li>Souligner le <b>thème</b>: injustice, flatterie, solidarité…</li><li>Repérer la <b>question précise</b> et ses limites: « toujours », « seulement », « peut-on » changent la réponse attendue.</li><li>Repérer les contraintes: longueur, nombre de preuves, texte imposé, paragraphe unique.</li><li>Reformuler la tâche en une phrase: « Je dois montrer que…, en m’appuyant sur… ».</li></ol><p>« Montrer que » demande de démontrer une idée donnée. « Pensez-vous que » autorise une position personnelle justifiée. « Dans quelle mesure » appelle généralement une réponse nuancée. On ne récite pas un cours sans lien avec le sujet.</p>",
+          "checkpoint": {
+            "question": "Face à une consigne contenant l’expression « Dans quelle mesure… » ou un mot absolu comme « toujours », quel réflexe faut-il adopter avant d’écrire ?",
+            "options": [
+              "Réciter l’ensemble du cours sans tenir compte du verbe de consigne",
+              "Répondre uniquement par « oui » ou « non » en ignorant ces termes",
+              "Repérer ces limites pour construire une réponse précise et nuancée"
+            ],
+            "answer": 2,
+            "explanation": "Des mots comme « toujours », « seulement » ou « dans quelle mesure » délimitent exactement le problème posé : les souligner évite le hors-sujet et oriente vers une démonstration nuancée."
+          }
         },
         {
           "heading": "Lire le texte pour trouver des preuves",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Affirmer sans prouver ne rapporte presque rien : apprendre à prélever des <b>citations courtes entre guillemets</b> (même 3 mots significatifs ou un procédé grammatical précis) ancre aussitôt ta réponse dans le texte.</p>\n<p>Première lecture: comprendre la situation, les personnages et l’issue. Deuxième lecture: repérer les paroles, les actes, les oppositions et les changements. Troisième lecture: sélectionner les éléments qui répondent à la question.</p><p>Une preuve peut être une <b>courte citation exacte</b>, une action précisément reformulée, un contraste ou un procédé dont l’effet est expliqué. Il n’est pas obligatoire de nommer une figure de style si l’on ne sait pas expliquer son rôle.</p><p>Pour chaque preuve, se demander: <b>« Qu’est-ce que cela montre? Pourquoi est-ce utile pour répondre? »</b> Une citation sans explication ne démontre rien. Ne pas inventer une intention ou un événement absent du texte.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Affirmer sans prouver ne rapporte presque rien : apprendre à prélever des <b>citations courtes entre guillemets</b> (même 3 mots significatifs ou un procédé grammatical précis) ancre aussitôt ta réponse dans le texte.</p>\n<p>Première lecture: comprendre la situation, les personnages et l’issue. Deuxième lecture: repérer les paroles, les actes, les oppositions et les changements. Troisième lecture: sélectionner les éléments qui répondent à la question.</p><p>Une preuve peut être une <b>courte citation exacte</b>, une action précisément reformulée, un contraste ou un procédé dont l’effet est expliqué. Il n’est pas obligatoire de nommer une figure de style si l’on ne sait pas expliquer son rôle.</p><p>Pour chaque preuve, se demander: <b>« Qu’est-ce que cela montre? Pourquoi est-ce utile pour répondre? »</b> Une citation sans explication ne démontre rien. Ne pas inventer une intention ou un événement absent du texte.</p>",
+          "checkpoint": {
+            "question": "Pour sélectionner et exploiter une preuve efficace dans le texte, quelle règle de méthode est exacte ?",
+            "options": [
+              "Il faut nommer des figures de style même si l’on ne sait pas expliquer leur rôle",
+              "Une longue citation recopiée sans commentaire suffit à valider l’argument",
+              "Il est préférable d’inventer une intention probable du personnage hors du texte",
+              "On peut choisir une courte citation ou une action précise, à condition d’expliquer ce qu’elle montre"
+            ],
+            "answer": 3,
+            "explanation": "Une preuve (courte citation exacte, geste précis ou opposition) ne démontre rien seule : il faut toujours se demander « Qu’est-ce que cela montre ? » et ne rien inventer hors du texte."
+          }
         },
         {
           "heading": "Préparer un brouillon utile en quelques minutes",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Passer 3 minutes à jeter ses idées et numéroter l’ordre logique au brouillon garantit une copie claire reliée par des <b>connecteurs logiques</b> (<i>Tout d’abord, En effet, Cependant, Ainsi</i>) au lieu d’un bloc confus écrit au fil de la plume.</p>\n<p>Tracer trois colonnes: <b>idée / preuve / explication</b>. Choisir deux ensembles solides plutôt que quatre idées vagues. Écrire ensuite une phrase de réponse à la question et un ordre logique.</p><table class=\"t\"><tr><th>Idée</th><th>Preuve</th><th>Ce que je démontre</th></tr><tr><td>La puissance ne garantit pas l’efficacité</td><td>Le lion ne se libère pas par ses rugissements</td><td>Sa force habituelle ne suffit pas face au filet.</td></tr><tr><td>Le plus petit peut aider</td><td>Le rat ronge une maille</td><td>Une compétence adaptée compte plus que la taille.</td></tr></table><p>Le brouillon n’est pas la copie complète. Des mots-clés et quelques phrases essentielles suffisent. Vérifier que les deux arguments ne disent pas exactement la même chose.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Passer 3 minutes à jeter ses idées et numéroter l’ordre logique au brouillon garantit une copie claire reliée par des <b>connecteurs logiques</b> (<i>Tout d’abord, En effet, Cependant, Ainsi</i>) au lieu d’un bloc confus écrit au fil de la plume.</p>\n<p>Tracer trois colonnes: <b>idée / preuve / explication</b>. Choisir deux ensembles solides plutôt que quatre idées vagues. Écrire ensuite une phrase de réponse à la question et un ordre logique.</p><table class=\"t\"><tr><th>Idée</th><th>Preuve</th><th>Ce que je démontre</th></tr><tr><td>La puissance ne garantit pas l’efficacité</td><td>Le lion ne se libère pas par ses rugissements</td><td>Sa force habituelle ne suffit pas face au filet.</td></tr><tr><td>Le plus petit peut aider</td><td>Le rat ronge une maille</td><td>Une compétence adaptée compte plus que la taille.</td></tr></table><p>Le brouillon n’est pas la copie complète. Des mots-clés et quelques phrases essentielles suffisent. Vérifier que les deux arguments ne disent pas exactement la même chose.</p>",
+          "checkpoint": {
+            "question": "Lorsqu’on prépare son brouillon en trois colonnes (idée / preuve / explication), quelle stratégie le rend vraiment efficace ?",
+            "options": [
+              "Choisir deux ensembles distincts et solides en notes brèves avec un ordre logique",
+              "Rédiger entièrement toutes les phrases au propre directement dans le tableau",
+              "Multiplier quatre ou cinq idées vagues pour montrer l’étendue de sa réflexion",
+              "Répéter le même argument sous deux formulations proches pour gagner de la place"
+            ],
+            "answer": 0,
+            "explanation": "Le brouillon n’est pas la copie rédigée : noter en mots-clés deux arguments vraiment distincts, appuyés sur des preuves précises et classés logiquement, assure une rédaction claire en quelques minutes."
+          }
         },
         {
           "heading": "Construire le paragraphe: réponse, preuve, explication, bilan",
-          "html": "<ol><li><b>Phrase d’ouverture:</b> répondre clairement à la question en nommant le texte si nécessaire.</li><li><b>Premier argument:</b> donner une raison et l’expliquer.</li><li><b>Preuve:</b> intégrer une citation ou un élément précis.</li><li><b>Analyse:</b> montrer comment cette preuve confirme l’argument.</li><li><b>Second mouvement:</b> développer une autre raison avec une autre preuve et son analyse.</li><li><b>Bilan:</b> reformuler ce qui est démontré, sans introduire un nouvel argument.</li></ol><p>Cette structure est un outil, pas une formule rigide. Si la consigne demande un seul paragraphe, ne pas transformer la réponse en dissertation avec trois titres, une longue introduction et plusieurs parties séparées.</p>"
+          "html": "<ol><li><b>Phrase d’ouverture:</b> répondre clairement à la question en nommant le texte si nécessaire.</li><li><b>Premier argument:</b> donner une raison et l’expliquer.</li><li><b>Preuve:</b> intégrer une citation ou un élément précis.</li><li><b>Analyse:</b> montrer comment cette preuve confirme l’argument.</li><li><b>Second mouvement:</b> développer une autre raison avec une autre preuve et son analyse.</li><li><b>Bilan:</b> reformuler ce qui est démontré, sans introduire un nouvel argument.</li></ol><p>Cette structure est un outil, pas une formule rigide. Si la consigne demande un seul paragraphe, ne pas transformer la réponse en dissertation avec trois titres, une longue introduction et plusieurs parties séparées.</p>",
+          "checkpoint": {
+            "question": "Que faut-il respecter impérativement dans le bilan final et la mise en forme d’un paragraphe argumenté unique ?",
+            "options": [
+              "Ajouter une nouvelle idée inédite dans la toute dernière phrase",
+              "Reformuler ce qui est démontré sans nouvel argument, en un seul bloc continu",
+              "Séparer le paragraphe en trois parties avec titres et sous-titres"
+            ],
+            "answer": 1,
+            "explanation": "Le bilan reformule l’acquis de la démonstration sans introduire d’argument nouveau non prouvé, et la consigne « un seul paragraphe » interdit de le transformer en dissertation à titres."
+          }
         },
         {
           "heading": "Utiliser les connecteurs à bon escient",
-          "html": "<table class=\"t\"><tr><th>Relation</th><th>Connecteurs</th><th>Précaution</th></tr><tr><td>Organiser</td><td>D’abord, ensuite, enfin</td><td>Ne pas faire une simple liste.</td></tr><tr><td>Ajouter</td><td>De plus, en outre, également</td><td>La deuxième idée doit apporter quelque chose.</td></tr><tr><td>Expliquer une cause</td><td>Car, parce que, en effet</td><td>« En effet » explique ce qui précède.</td></tr><tr><td>Conséquence</td><td>Donc, ainsi, par conséquent</td><td>La conclusion doit découler de l’idée précédente.</td></tr><tr><td>Illustrer</td><td>Par exemple, comme le montre…</td><td>Faire suivre l’exemple d’une analyse.</td></tr><tr><td>Nuancer / opposer</td><td>Cependant, pourtant, même si</td><td>Une nuance ne doit pas contredire toute la réponse.</td></tr></table>"
+          "html": "<table class=\"t\"><tr><th>Relation</th><th>Connecteurs</th><th>Précaution</th></tr><tr><td>Organiser</td><td>D’abord, ensuite, enfin</td><td>Ne pas faire une simple liste.</td></tr><tr><td>Ajouter</td><td>De plus, en outre, également</td><td>La deuxième idée doit apporter quelque chose.</td></tr><tr><td>Expliquer une cause</td><td>Car, parce que, en effet</td><td>« En effet » explique ce qui précède.</td></tr><tr><td>Conséquence</td><td>Donc, ainsi, par conséquent</td><td>La conclusion doit découler de l’idée précédente.</td></tr><tr><td>Illustrer</td><td>Par exemple, comme le montre…</td><td>Faire suivre l’exemple d’une analyse.</td></tr><tr><td>Nuancer / opposer</td><td>Cependant, pourtant, même si</td><td>Une nuance ne doit pas contredire toute la réponse.</td></tr></table>",
+          "checkpoint": {
+            "question": "Dans un paragraphe argumenté, quel connecteur logique introduit l’explication (la cause) qui justifie l’affirmation précédente ?",
+            "options": [
+              "« Par conséquent »",
+              "« Cependant »",
+              "« Ainsi »",
+              "« En effet »"
+            ],
+            "answer": 3,
+            "explanation": "« En effet », « car » et « parce que » expliquent la cause de l’idée précédente, tandis que « ainsi » et « par conséquent » marquent une conséquence et « cependant » une nuance ou opposition."
+          }
         },
         {
           "heading": "Citer sans recopier: mode d’emploi",
-          "html": "<p>Choisir quelques mots utiles, les placer entre guillemets et les intégrer à sa phrase: <i>La formule « On a souvent besoin d’un plus petit que soi » remet en cause le mépris des plus faibles.</i> On explique ensuite le sens de la citation.</p><p>Si l’on coupe un passage, signaler la coupure par […]. Si l’on reformule, ne pas utiliser de guillemets. Une citation doit rester exacte. Les textes des DST sont numérotés pour faciliter les références: on peut écrire « au vers 2 », mais le numéro seul n’est pas une preuve.</p><p>Éviter: « L’auteur dit que c’est pas bien ». Préférer: « Le récit dénonce une décision fondée sur la force plutôt que sur des preuves. »</p>"
+          "html": "<p>Choisir quelques mots utiles, les placer entre guillemets et les intégrer à sa phrase: <i>La formule « On a souvent besoin d’un plus petit que soi » remet en cause le mépris des plus faibles.</i> On explique ensuite le sens de la citation.</p><p>Si l’on coupe un passage, signaler la coupure par […]. Si l’on reformule, ne pas utiliser de guillemets. Une citation doit rester exacte. Les textes des DST sont numérotés pour faciliter les références: on peut écrire « au vers 2 », mais le numéro seul n’est pas une preuve.</p><p>Éviter: « L’auteur dit que c’est pas bien ». Préférer: « Le récit dénonce une décision fondée sur la force plutôt que sur des preuves. »</p>",
+          "checkpoint": {
+            "question": "Quelle règle d’usage des guillemets et des références faut-il respecter quand on cite ou reformule un texte ?",
+            "options": [
+              "Écrire « au vers 2 » suffit comme preuve sans reprendre ni analyser le passage",
+              "Mettre des guillemets même lorsque l’on reformule l’idée avec ses propres mots",
+              "Réserver les guillemets aux mots exacts du texte (avec […] si l’on coupe)",
+              "Laisser toujours la citation isolée hors de sa phrase sans jamais l’intégrer"
+            ],
+            "answer": 2,
+            "explanation": "Une citation entre guillemets doit être exacte (toute coupure étant signalée par […]) et intégrée à la phrase ; si l’on reformule, on retire les guillemets, et un simple numéro de vers ne remplace pas une preuve."
+          }
         },
         {
           "heading": "Passer du résumé à l’analyse: avant / après",
-          "html": "<p><b>Résumé insuffisant:</b> « Le rat sort de terre. Le lion ne le mange pas. Ensuite, le lion est pris dans un filet et le rat le libère. » Ce passage raconte, mais ne répond pas à une question.</p><p><b>Analyse:</b> « La fable montre que la solidarité peut renverser les rapports de force. Le lion épargne d’abord le rat, puis dépend de lui pour retrouver sa liberté. Ce renversement prouve que le plus puissant peut avoir besoin du plus faible. » Les événements sont conservés, mais chacun sert une idée.</p>"
+          "html": "<p><b>Résumé insuffisant:</b> « Le rat sort de terre. Le lion ne le mange pas. Ensuite, le lion est pris dans un filet et le rat le libère. » Ce passage raconte, mais ne répond pas à une question.</p><p><b>Analyse:</b> « La fable montre que la solidarité peut renverser les rapports de force. Le lion épargne d’abord le rat, puis dépend de lui pour retrouver sa liberté. Ce renversement prouve que le plus puissant peut avoir besoin du plus faible. » Les événements sont conservés, mais chacun sert une idée.</p>",
+          "checkpoint": {
+            "question": "Comment passer d’un simple résumé chronologique à une véritable analyse dans « Le Lion et le Rat » ?",
+            "options": [
+              "Supprimer tous les événements du récit pour rester dans des généralités abstraites",
+              "Conserver les événements précis du texte, mais les faire servir à prouver une idée",
+              "Raconter toute la fable étape par étape en ajoutant plus de verbes d’action"
+            ],
+            "answer": 1,
+            "explanation": "Analyser ne consiste pas à effacer le récit : on garde les actions précises du texte (le lion épargne le rat puis est sauvé par lui), mais en montrant explicitement quelle idée ce renversement prouve."
+          }
         },
         {
           "heading": "Un exemple entièrement commenté",
-          "html": "<p><b>Question:</b> La force est-elle toujours le meilleur moyen de résoudre une difficulté?</p><p><b>Exemple:</b> La force n’est pas toujours le meilleur moyen de résoudre une difficulté, comme le montre <i>Le Lion et le Rat</i>. D’abord, la puissance du lion ne lui permet pas de se libérer: ses « rugissements » restent inefficaces contre les filets. Cette impuissance révèle qu’une qualité utile dans une situation peut devenir inutile dans une autre. Ensuite, le rat réussit grâce à ses dents et à son effort patient. Sa petite taille ne l’empêche donc pas d’apporter une aide décisive. Le contraste entre les deux animaux conduit le lecteur à ne pas mépriser les plus faibles. Ainsi, la fable invite à préférer une action adaptée et la coopération à la seule démonstration de puissance.</p><p><b>Pourquoi cela fonctionne:</b> la première phrase répond; « d’abord » et « ensuite » organisent deux raisons; les événements sont précis; chaque preuve est interprétée; la dernière phrase conclut. Cet exemple court montre la structure, mais les DST demandent un développement plus long.</p>"
+          "html": "<p><b>Question:</b> La force est-elle toujours le meilleur moyen de résoudre une difficulté?</p><p><b>Exemple:</b> La force n’est pas toujours le meilleur moyen de résoudre une difficulté, comme le montre <i>Le Lion et le Rat</i>. D’abord, la puissance du lion ne lui permet pas de se libérer: ses « rugissements » restent inefficaces contre les filets. Cette impuissance révèle qu’une qualité utile dans une situation peut devenir inutile dans une autre. Ensuite, le rat réussit grâce à ses dents et à son effort patient. Sa petite taille ne l’empêche donc pas d’apporter une aide décisive. Le contraste entre les deux animaux conduit le lecteur à ne pas mépriser les plus faibles. Ainsi, la fable invite à préférer une action adaptée et la coopération à la seule démonstration de puissance.</p><p><b>Pourquoi cela fonctionne:</b> la première phrase répond; « d’abord » et « ensuite » organisent deux raisons; les événements sont précis; chaque preuve est interprétée; la dernière phrase conclut. Cet exemple court montre la structure, mais les DST demandent un développement plus long.</p>",
+          "checkpoint": {
+            "question": "Dans l’exemple entièrement commenté sur « Le Lion et le Rat », qu’est-ce qui rend l’évocation des « rugissements » convaincante ?",
+            "options": [
+              "Le fait que cette preuve soit aussitôt interprétée pour montrer les limites de la force",
+              "Le fait que le paragraphe raconte longuement la capture du lion du début à la fin",
+              "Le fait que le mot « rugissements » remplace la phrase de réponse initiale",
+              "Le fait que la dernière phrase ouvre sur une nouvelle fable sans conclure"
+            ],
+            "answer": 0,
+            "explanation": "Entre une première phrase qui répond directement et un bilan final, l’exemple réussi cite un élément précis (« rugissements ») puis l’analyse aussitôt (« Cette impuissance révèle qu’une qualité utile… »)."
+          }
         },
         {
           "heading": "Les erreurs fréquentes et leur correction",
-          "html": "<table class=\"t\"><tr><th>Erreur</th><th>Pourquoi cela gêne</th><th>Réflexe correct</th></tr><tr><td>Raconter tout le texte</td><td>La question n’est pas traitée</td><td>Sélectionner seulement les faits qui prouvent une idée.</td></tr><tr><td>Donner son avis sans raison</td><td>Une opinion seule n’est pas un argument</td><td>Ajouter « parce que » et développer.</td></tr><tr><td>Empiler des citations</td><td>Le raisonnement reste absent</td><td>Expliquer ce que chaque citation démontre.</td></tr><tr><td>Répéter le même argument</td><td>Le texte n’avance pas</td><td>Choisir deux raisons distinctes.</td></tr><tr><td>Confondre auteur et personnage</td><td>Une parole du personnage n’est pas forcément approuvée</td><td>Identifier qui parle et le regard du récit.</td></tr><tr><td>Prendre une morale ironique au pied de la lettre</td><td>On peut inverser le sens de la critique</td><td>Comparer la formule avec le dénouement.</td></tr><tr><td>Écrire « ça prouve que » sans préciser</td><td>Le lien logique est vague</td><td>Nommer exactement ce qui est démontré.</td></tr><tr><td>Faire des phrases trop longues</td><td>Les liens et accords deviennent confus</td><td>Une idée principale par phrase.</td></tr><tr><td>Introduire une idée nouvelle à la fin</td><td>Elle reste sans preuve</td><td>Conclure sur ce qui a déjà été établi.</td></tr></table>"
+          "html": "<table class=\"t\"><tr><th>Erreur</th><th>Pourquoi cela gêne</th><th>Réflexe correct</th></tr><tr><td>Raconter tout le texte</td><td>La question n’est pas traitée</td><td>Sélectionner seulement les faits qui prouvent une idée.</td></tr><tr><td>Donner son avis sans raison</td><td>Une opinion seule n’est pas un argument</td><td>Ajouter « parce que » et développer.</td></tr><tr><td>Empiler des citations</td><td>Le raisonnement reste absent</td><td>Expliquer ce que chaque citation démontre.</td></tr><tr><td>Répéter le même argument</td><td>Le texte n’avance pas</td><td>Choisir deux raisons distinctes.</td></tr><tr><td>Confondre auteur et personnage</td><td>Une parole du personnage n’est pas forcément approuvée</td><td>Identifier qui parle et le regard du récit.</td></tr><tr><td>Prendre une morale ironique au pied de la lettre</td><td>On peut inverser le sens de la critique</td><td>Comparer la formule avec le dénouement.</td></tr><tr><td>Écrire « ça prouve que » sans préciser</td><td>Le lien logique est vague</td><td>Nommer exactement ce qui est démontré.</td></tr><tr><td>Faire des phrases trop longues</td><td>Les liens et accords deviennent confus</td><td>Une idée principale par phrase.</td></tr><tr><td>Introduire une idée nouvelle à la fin</td><td>Elle reste sans preuve</td><td>Conclure sur ce qui a déjà été établi.</td></tr></table>",
+          "checkpoint": {
+            "question": "Selon le tableau des erreurs fréquentes, quel réflexe évite de prendre une morale ironique au pied de la lettre ?",
+            "options": [
+              "Recopier la morale deux fois de suite entre guillemets en bilan",
+              "Supposer que chaque parole d’un personnage exprime l’avis de l’auteur",
+              "Remplacer l’analyse par la formule « ça prouve que l’auteur a raison »",
+              "Comparer la formule de la morale avec ce que montre le dénouement"
+            ],
+            "answer": 3,
+            "explanation": "Une morale ou sentence finale peut être ironique et inverser le sens de la critique : la confronter au dénouement réel du récit évite le contresens."
+          }
         },
         {
           "heading": "Gérer son temps et relire efficacement",
-          "html": "<p>Pour un DST de 40 minutes: environ <b>8 min</b> pour lire et analyser, <b>7 min</b> pour préparer le brouillon, <b>20 min</b> pour rédiger, <b>5 min</b> pour relire. Ajuster selon les consignes du professeur.</p><p>Relire en trois passages: <b>sens</b> (ai-je répondu? mes preuves sont-elles expliquées?), <b>construction</b> (ordre, connecteurs, répétitions), <b>langue</b> (sujet-verbe, accords dans le groupe nominal, temps, ponctuation, citations).</p><p>Dernier test: si je supprime le texte de départ, mon paragraphe contient-il encore des références précises permettant de comprendre ma démonstration? Si non, mes exemples sont probablement trop vagues.</p>"
+          "html": "<p>Pour un DST de 40 minutes: environ <b>8 min</b> pour lire et analyser, <b>7 min</b> pour préparer le brouillon, <b>20 min</b> pour rédiger, <b>5 min</b> pour relire. Ajuster selon les consignes du professeur.</p><p>Relire en trois passages: <b>sens</b> (ai-je répondu? mes preuves sont-elles expliquées?), <b>construction</b> (ordre, connecteurs, répétitions), <b>langue</b> (sujet-verbe, accords dans le groupe nominal, temps, ponctuation, citations).</p><p>Dernier test: si je supprime le texte de départ, mon paragraphe contient-il encore des références précises permettant de comprendre ma démonstration? Si non, mes exemples sont probablement trop vagues.</p>",
+          "checkpoint": {
+            "question": "À quoi sert le « dernier test » conseillé en fin de relecture (« si je supprime le texte de départ… ») ?",
+            "options": [
+              "À vérifier qu’aucune citation entre guillemets n’apparaît dans sa copie",
+              "À compter si le devoir comporte exactement trois parties bien séparées",
+              "À vérifier que les références restent assez précises sans le texte sous les yeux"
+            ],
+            "answer": 2,
+            "explanation": "Si la démonstration devient floue dès qu’on cache le texte d’origine, c’est que les exemples sont trop vagues : ce test contrôle la précision et l’autonomie de la copie lors des trois passages de relecture."
+          }
         },
         {
           "heading": "Barème et utilisation des corrigés",
-          "html": "<table class=\"t\"><tr><th>Critère</th><th>Points</th><th>Repères</th></tr><tr><td>Réponse claire et pertinente à la question</td><td>4</td><td>0: hors sujet; 2: réponse partielle; 4: position claire, précise et tenue.</td></tr><tr><td>Arguments développés et reliés à la question</td><td>5</td><td>0: aucune raison; 2: raisons seulement nommées; 3-4: explications solides; 5: raisonnement convaincant et nuancé.</td></tr><tr><td>Preuves précises et analyse du texte</td><td>5</td><td>0: aucune preuve; 2: référence vague; 3: deux éléments précis; 4-5: preuves expliquées, citations exactes et bien intégrées.</td></tr><tr><td>Organisation et cohérence du paragraphe</td><td>3</td><td>0: liste incohérente; 1: ordre hésitant; 2: progression lisible; 3: connecteurs pertinents et bilan final.</td></tr><tr><td>Langue, syntaxe et présentation</td><td>3</td><td>0: compréhension difficile; 1: nombreuses maladresses; 2: ensemble clair; 3: phrases maîtrisées, accords et ponctuation soignés.</td></tr></table><p>Les rédactions ne sont <b>pas corrigées automatiquement</b> par comparaison avec un modèle. Après remise, l’élève accède à un exemple, à son analyse et à une grille pour une autoévaluation ou une évaluation par un adulte. Plusieurs réponses sont possibles si elles sont cohérentes et appuyées sur le texte. Une note saisie est identifiée comme manuelle.</p>"
+          "html": "<table class=\"t\"><tr><th>Critère</th><th>Points</th><th>Repères</th></tr><tr><td>Réponse claire et pertinente à la question</td><td>4</td><td>0: hors sujet; 2: réponse partielle; 4: position claire, précise et tenue.</td></tr><tr><td>Arguments développés et reliés à la question</td><td>5</td><td>0: aucune raison; 2: raisons seulement nommées; 3-4: explications solides; 5: raisonnement convaincant et nuancé.</td></tr><tr><td>Preuves précises et analyse du texte</td><td>5</td><td>0: aucune preuve; 2: référence vague; 3: deux éléments précis; 4-5: preuves expliquées, citations exactes et bien intégrées.</td></tr><tr><td>Organisation et cohérence du paragraphe</td><td>3</td><td>0: liste incohérente; 1: ordre hésitant; 2: progression lisible; 3: connecteurs pertinents et bilan final.</td></tr><tr><td>Langue, syntaxe et présentation</td><td>3</td><td>0: compréhension difficile; 1: nombreuses maladresses; 2: ensemble clair; 3: phrases maîtrisées, accords et ponctuation soignés.</td></tr></table><p>Les rédactions ne sont <b>pas corrigées automatiquement</b> par comparaison avec un modèle. Après remise, l’élève accède à un exemple, à son analyse et à une grille pour une autoévaluation ou une évaluation par un adulte. Plusieurs réponses sont possibles si elles sont cohérentes et appuyées sur le texte. Une note saisie est identifiée comme manuelle.</p>",
+          "checkpoint": {
+            "question": "D’après le barème sur 20 et le fonctionnement des corrigés, qu’est-ce qui rapporte le plus de points et comment la copie est-elle évaluée ?",
+            "options": [
+              "Le nombre exact de mots, noté automatiquement par comparaison stricte à un modèle unique",
+              "Les arguments développés (5 pts) et l’analyse de preuves précises (5 pts), plusieurs réponses cohérentes étant valables",
+              "La simple récitation du cours de grammaire (10 pts), vérifiée mot à mot par ordinateur",
+              "Uniquement la présentation et l’orthographe (15 pts), indépendamment du sujet posé"
+            ],
+            "answer": 1,
+            "explanation": "Arguments développés (5 pts) et preuves précises analysées (5 pts) représentent la moitié du barème ; il n’existe pas un corrigé unique figé, mais une grille permettant l’autoévaluation ou l’évaluation adulte."
+          }
         }
       ],
       "keys": [
@@ -7382,6 +7963,17 @@
           "widget": {
             "id": "labo_phrase_complexe",
             "mode": "analyse"
+          },
+          "checkpoint": {
+            "question": "Comment sont reliées les deux propositions dans la phrase « Les volets claquent : la tempête se lève » ?",
+            "options": [
+              "Par subordination, car les deux-points jouent le rôle d’un pronom relatif",
+              "Par coordination, car les deux-points remplacent la conjonction « mais »",
+              "Par juxtaposition via les deux-points, qui expriment ici une cause implicite",
+              "Il s’agit d’une phrase simple contenant une seule proposition indépendante"
+            ],
+            "answer": 2,
+            "explanation": "La phrase compte deux verbes conjugués (« claquent », « se lève ») séparés par une ponctuation faible (les deux-points) sans mot-lien : c’est une juxtaposition exprimant ici une cause ou explication implicite."
           }
         },
         {
@@ -7474,11 +8066,33 @@
                 "bh": 42
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans « Le commissaire ignore où le témoin se cache », quelles sont la nature et la fonction de la proposition « où le témoin se cache » ?",
+            "options": [
+              "Subordonnée relative, complément de l’antécédent",
+              "Subordonnée conjonctive circonstancielle, CC de lieu",
+              "Proposition indépendante coordonnée au verbe « ignore »",
+              "Subordonnée interrogative indirecte (complétive), COD de « ignore »"
+            ],
+            "answer": 3,
+            "explanation": "Placée juste après le verbe d’ignorance « ignore » (sans nom antécédent devant « où »), cette proposition essentielle est une subordonnée interrogative indirecte exerçant la fonction COD de « ignore »."
           }
         },
         {
           "heading": "Les subordonnées conjonctives circonstancielles et le choix du mode",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Les subordonnées conjonctives circonstancielles expriment cause, but, conséquence, condition, temps ou opposition/concession — et le mot introducteur commande souvent le mode : par exemple, <i>pour que / bien que / avant que</i> exigent le <b>subjonctif</b> !</p>\n<p>Contrairement aux complétives, les <b>subordonnées conjonctives circonstancielles</b> sont en général supprimables et déplaçables: elles exercent la fonction de <b>complément circonstanciel</b> du verbe principal.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Relation logique</th><th>Subordonnants principaux</th><th>Mode obligatoire</th><th>Exemple analysé</th></tr><tr><td><b>Temps</b></td><td><i>quand, lorsque, dès que, alors que</i><br><i>avant que, jusqu’à ce que</i></td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« Il lisait <b>pendant que</b> la pluie tombait. »</i><br><i>« Rentrez <b>avant que</b> l’orage n’éclate. »</i></td></tr><tr><td><b>Cause</b></td><td><i>parce que, puisque, comme, vu que</i></td><td>Indicatif</td><td><i>« <b>Comme</b> le pont était coupé, ils firent un détour. »</i></td></tr><tr><td><b>Conséquence</b></td><td><i>si bien que, de sorte que</i>; corrélation <i><b>si… que</b>, tellement… que, tant… que</i></td><td>Indicatif</td><td><i>« Il ventait <b>si fort que</b> les tuiles s’envolèrent. »</i></td></tr><tr><td><b>But</b></td><td><i>pour que, <b>afin que</b>, de crainte que</i></td><td><b>Subjonctif</b></td><td><i>« Il s’entraîne chaque soir <b>afin qu’il réussisse</b>. »</i></td></tr><tr><td><b>Opposition / Concession</b></td><td><i>alors que, tandis que</i> (opposition)<br><i><b>bien que</b>, quoique</i> (concession)</td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« <b>Bien qu’il fasse</b> froid, l’équipe poursuit la marche. »</i></td></tr><tr><td><b>Condition (hypothèse)</b></td><td><i><b>si</b></i> (+ présent ou imparfait)<br><i>à condition que, pourvu que</i></td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« <b>Si</b> tu relis attentivement, tu éviteras ce piège. »</i></td></tr></table></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Les subordonnées conjonctives circonstancielles expriment cause, but, conséquence, condition, temps ou opposition/concession — et le mot introducteur commande souvent le mode : par exemple, <i>pour que / bien que / avant que</i> exigent le <b>subjonctif</b> !</p>\n<p>Contrairement aux complétives, les <b>subordonnées conjonctives circonstancielles</b> sont en général supprimables et déplaçables: elles exercent la fonction de <b>complément circonstanciel</b> du verbe principal.</p><div class=\"table-scroll\"><table class=\"t\"><tr><th>Relation logique</th><th>Subordonnants principaux</th><th>Mode obligatoire</th><th>Exemple analysé</th></tr><tr><td><b>Temps</b></td><td><i>quand, lorsque, dès que, alors que</i><br><i>avant que, jusqu’à ce que</i></td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« Il lisait <b>pendant que</b> la pluie tombait. »</i><br><i>« Rentrez <b>avant que</b> l’orage n’éclate. »</i></td></tr><tr><td><b>Cause</b></td><td><i>parce que, puisque, comme, vu que</i></td><td>Indicatif</td><td><i>« <b>Comme</b> le pont était coupé, ils firent un détour. »</i></td></tr><tr><td><b>Conséquence</b></td><td><i>si bien que, de sorte que</i>; corrélation <i><b>si… que</b>, tellement… que, tant… que</i></td><td>Indicatif</td><td><i>« Il ventait <b>si fort que</b> les tuiles s’envolèrent. »</i></td></tr><tr><td><b>But</b></td><td><i>pour que, <b>afin que</b>, de crainte que</i></td><td><b>Subjonctif</b></td><td><i>« Il s’entraîne chaque soir <b>afin qu’il réussisse</b>. »</i></td></tr><tr><td><b>Opposition / Concession</b></td><td><i>alors que, tandis que</i> (opposition)<br><i><b>bien que</b>, quoique</i> (concession)</td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« <b>Bien qu’il fasse</b> froid, l’équipe poursuit la marche. »</i></td></tr><tr><td><b>Condition (hypothèse)</b></td><td><i><b>si</b></i> (+ présent ou imparfait)<br><i>à condition que, pourvu que</i></td><td>Indicatif<br><b>Subjonctif</b></td><td><i>« <b>Si</b> tu relis attentivement, tu éviteras ce piège. »</i></td></tr></table></div>",
+          "checkpoint": {
+            "question": "Laquelle de ces phrases contient une subordonnée circonstancielle de concession exigeant obligatoirement le mode subjonctif ?",
+            "options": [
+              "« Parce qu’il est tard, la bibliothèque ferme ses portes. »",
+              "« Bien qu’il soit tard, ils achèvent leur révision. »",
+              "« Tandis qu’il travaille, ses amis se reposent. »",
+              "« Il a tant révisé qu’il a réussi sans peine. »"
+            ],
+            "answer": 1,
+            "explanation": "Les conjonctions de concession « bien que » et « quoique » imposent le subjonctif (« soit »), contrairement à la cause (« parce que »), l’opposition (« tandis que ») ou la conséquence (« tant… que ») qui prennent l’indicatif."
+          }
         },
         {
           "heading": "Voix active et voix passive: concordance des temps et complément d’agent",
@@ -7502,25 +8116,69 @@
                 ]
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Quelle est la transposition exacte à la voix passive de la phrase active au plus-que-parfait : « Un célèbre artisan avait sculpté ces statues » ?",
+            "options": [
+              "« Ces statues ont été sculptées par un célèbre artisan. »",
+              "« Ces statues étaient sculptées par un célèbre artisan. »",
+              "« Ces statues avaient été sculptées par un célèbre artisan. »",
+              "« Ces statues avaient été sculpté par un célèbre artisan. »"
+            ],
+            "answer": 2,
+            "explanation": "À la voix passive, l’auxiliaire « être » se conjugue exactement au même temps que le verbe actif (ici le plus-que-parfait : « avaient été ») et le participe passé s’accorde avec le nouveau sujet féminin pluriel (« sculptées »)."
           }
         },
         {
           "heading": "Les quatre formes du discours rapporté: direct, indirect, indirect libre et narrativisé",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour rapporter les paroles d’un personnage, un écrivain choisit entre 4 outils précis : le <b>discours direct</b> vif entre guillemets, l’<b>indirect</b> subordonné (<i>Il dit qu’il viendrait</i>), l’<b>indirect libre</b> qui mêle voix du narrateur et émotion du héros, ou le <b>discours narrativisé</b> résumé.</p>\n<p>Dans un roman ou une nouvelle, le narrateur dispose de quatre manières de restituer les paroles ou les pensées d’un personnage:</p><ol><li><b>Le discours direct:</b> reproduit les paroles exactes entre guillemets ou après un tiret et deux-points, en conservant les pronoms <i>je/tu</i>, le présent/futur et l’expressivité (<i>« Il affirma: “Je suis innocent.” »</i>). Effet de théâtre vivant.</li><li><b>Le discours indirect:</b> intègre les paroles dans une subordonnée complétive COD (<i>qu’il…, si…, où…</i>) ou un infinitif (<i>de + infinitif</i> pour un ordre à l’impératif), <b>sans guillemets, sans inversion du sujet ni point d’interrogation</b>.</li><li><b>Le discours indirect libre:</b> joyau du roman réaliste du XIX<sup>e</sup> siècle (Flaubert, Zola, Maupassant dans <i>La Parure</i>), il fusionne la narration et la pensée intime du personnage: <b>ni guillemets ni verbe subordonnant</b>, <b>3<sup>e</sup> personne et temps du récit</b> (imparfait, conditionnel), mais <b>ponctuation expressive</b> (<code>?</code>, <code>!</code>) et exclamations affectives du personnage: <i>« Mathilde regarda sa robe modeste. Pourquoi n’était-elle pas née riche? Elle aurait tant aimé briller au bal! »</i></li><li><b>Le récit de paroles (discours narrativisé):</b> résume globalement un échange en une phrase narrative sans détailler les propos (<i>« Le voyageur raconta longuement sa mésaventure »</i>), ce qui accélère le rythme.</li></ol><div class=\"table-scroll\"><table class=\"t\"><tr><th>Discours direct (repère initial)</th><th>Transposition au discours indirect (verbe introducteur au passé)</th></tr><tr><td>Présent (<i>« Je sais »</i>)</td><td><b>Imparfait</b> (<i>Il dit qu’il <b>savait</b></i>)</td></tr><tr><td>Passé composé (<i>« Avez-vous vu le phare? »</i>)</td><td><b>Plus-que-parfait</b> + <b><i>si</i></b> (<i>Il demanda <b>si</b> nous <b>avions vu</b> le phare</i>)</td></tr><tr><td>Futur simple (<i>« Je reviendrai »</i>)</td><td><b>Conditionnel présent</b> (<i>Elle promit qu’elle <b>reviendrait</b></i>)</td></tr><tr><td>Impératif (<i>« Partez vite! »</i>)</td><td><b>De + infinitif</b> (<i>Il leur ordonna <b>de partir</b> vite</i>)</td></tr><tr><td><i>ici / aujourd’hui / hier / demain</i></td><td><i><b>là / ce jour-là / la veille / le lendemain</b></i></td></tr></table></div>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour rapporter les paroles d’un personnage, un écrivain choisit entre 4 outils précis : le <b>discours direct</b> vif entre guillemets, l’<b>indirect</b> subordonné (<i>Il dit qu’il viendrait</i>), l’<b>indirect libre</b> qui mêle voix du narrateur et émotion du héros, ou le <b>discours narrativisé</b> résumé.</p>\n<p>Dans un roman ou une nouvelle, le narrateur dispose de quatre manières de restituer les paroles ou les pensées d’un personnage:</p><ol><li><b>Le discours direct:</b> reproduit les paroles exactes entre guillemets ou après un tiret et deux-points, en conservant les pronoms <i>je/tu</i>, le présent/futur et l’expressivité (<i>« Il affirma: “Je suis innocent.” »</i>). Effet de théâtre vivant.</li><li><b>Le discours indirect:</b> intègre les paroles dans une subordonnée complétive COD (<i>qu’il…, si…, où…</i>) ou un infinitif (<i>de + infinitif</i> pour un ordre à l’impératif), <b>sans guillemets, sans inversion du sujet ni point d’interrogation</b>.</li><li><b>Le discours indirect libre:</b> joyau du roman réaliste du XIX<sup>e</sup> siècle (Flaubert, Zola, Maupassant dans <i>La Parure</i>), il fusionne la narration et la pensée intime du personnage: <b>ni guillemets ni verbe subordonnant</b>, <b>3<sup>e</sup> personne et temps du récit</b> (imparfait, conditionnel), mais <b>ponctuation expressive</b> (<code>?</code>, <code>!</code>) et exclamations affectives du personnage: <i>« Mathilde regarda sa robe modeste. Pourquoi n’était-elle pas née riche? Elle aurait tant aimé briller au bal! »</i></li><li><b>Le récit de paroles (discours narrativisé):</b> résume globalement un échange en une phrase narrative sans détailler les propos (<i>« Le voyageur raconta longuement sa mésaventure »</i>), ce qui accélère le rythme.</li></ol><div class=\"table-scroll\"><table class=\"t\"><tr><th>Discours direct (repère initial)</th><th>Transposition au discours indirect (verbe introducteur au passé)</th></tr><tr><td>Présent (<i>« Je sais »</i>)</td><td><b>Imparfait</b> (<i>Il dit qu’il <b>savait</b></i>)</td></tr><tr><td>Passé composé (<i>« Avez-vous vu le phare? »</i>)</td><td><b>Plus-que-parfait</b> + <b><i>si</i></b> (<i>Il demanda <b>si</b> nous <b>avions vu</b> le phare</i>)</td></tr><tr><td>Futur simple (<i>« Je reviendrai »</i>)</td><td><b>Conditionnel présent</b> (<i>Elle promit qu’elle <b>reviendrait</b></i>)</td></tr><tr><td>Impératif (<i>« Partez vite! »</i>)</td><td><b>De + infinitif</b> (<i>Il leur ordonna <b>de partir</b> vite</i>)</td></tr><tr><td><i>ici / aujourd’hui / hier / demain</i></td><td><i><b>là / ce jour-là / la veille / le lendemain</b></i></td></tr></table></div>",
+          "checkpoint": {
+            "question": "À quels indices reconnaît-on le « discours indirect libre » dans « Paul hésita devant la porte. Allait-il vraiment oser entrer ? Il ne le supporterait pas ! » ?",
+            "options": [
+              "La 3e personne et les temps du récit sans guillemets ni « que », mêlés aux marques « ? » et « ! »",
+              "La présence obligatoire de guillemets ouvrant des paroles prononcées au présent",
+              "L’intégration des pensées dans une subordonnée complétive après « il se demanda si »",
+              "Un simple résumé narratif de la scène sans aucune exclamation ni interrogation"
+            ],
+            "answer": 0,
+            "explanation": "Le discours indirect libre fusionne narration et pensée intime : il emploie la 3e personne et l’imparfait/conditionnel sans guillemets ni mot subordonnant, mais conserve la ponctuation expressive (« ? », « ! »)."
+          }
         },
         {
           "heading": "Sujet guidé type DST et Brevet: analyse logique et réécritures croisées",
-          "html": "<div class=\"ok\"><b>Trois exercices résolus pas-à-pas:</b><br><b>1) Analyser une phrase à trois subordonnées:</b> <i>« L’auteur [dont je te parle] affirme [que son roman a été écrit [alors qu’il traversait une crise]]. »</i><br>• <i>[dont je te parle]</i>: subordonnée <b>relative</b> (pronom relatif <i>dont</i>), fonction <b>complément de l’antécédent</b> <i>auteur</i>.<br>• <i>[que son roman a été écrit…]</i>: subordonnée <b>conjonctive complétive</b>, fonction <b>COD</b> du verbe <i>affirme</i>.<br>• <i>[alors qu’il traversait une crise]</i>: subordonnée <b>conjonctive circonstancielle</b>, fonction <b>CC de temps</b> de <i>a été écrit</i>.<br><br><b>2) Transposer au discours indirect au passé:</b> <i>« Le guide nous demanda: “Avez-vous vu le phare hier? Revenez demain!” »</i><br>→ <i>« Le guide nous demanda <b>si nous avions vu</b> le phare <b>la veille</b> et nous conseilla <b>de revenir le lendemain</b>. »</i> (Suppression des deux-points, des guillemets et des points <code>? /!</code>; interrogation totale → <i>si</i> + ordre sujet-verbe; passé composé → plus-que-parfait; impératif → <i>de + infinitif</i>; décalage temporel complet.)</div>"
+          "html": "<div class=\"ok\"><b>Trois exercices résolus pas-à-pas:</b><br><b>1) Analyser une phrase à trois subordonnées:</b> <i>« L’auteur [dont je te parle] affirme [que son roman a été écrit [alors qu’il traversait une crise]]. »</i><br>• <i>[dont je te parle]</i>: subordonnée <b>relative</b> (pronom relatif <i>dont</i>), fonction <b>complément de l’antécédent</b> <i>auteur</i>.<br>• <i>[que son roman a été écrit…]</i>: subordonnée <b>conjonctive complétive</b>, fonction <b>COD</b> du verbe <i>affirme</i>.<br>• <i>[alors qu’il traversait une crise]</i>: subordonnée <b>conjonctive circonstancielle</b>, fonction <b>CC de temps</b> de <i>a été écrit</i>.<br><br><b>2) Transposer au discours indirect au passé:</b> <i>« Le guide nous demanda: “Avez-vous vu le phare hier? Revenez demain!” »</i><br>→ <i>« Le guide nous demanda <b>si nous avions vu</b> le phare <b>la veille</b> et nous conseilla <b>de revenir le lendemain</b>. »</i> (Suppression des deux-points, des guillemets et des points <code>? /!</code>; interrogation totale → <i>si</i> + ordre sujet-verbe; passé composé → plus-que-parfait; impératif → <i>de + infinitif</i>; décalage temporel complet.)</div>",
+          "checkpoint": {
+            "question": "En réécriture au discours indirect avec un verbe introducteur au passé, comment transpose-t-on : « Il demanda : « Avez-vous fini hier ? Partez vite ! » » ?",
+            "options": [
+              "« Il demanda si avions-nous fini hier et ordonna de partir vite ! »",
+              "« Il demanda si nous avions fini la veille et nous ordonna de partir vite. »",
+              "« Il demanda que nous avions fini la veille et nous ordonna de partir vite. »",
+              "« Il demanda si nous avons fini la veille et nous ordonna de partir vite ? »"
+            ],
+            "answer": 1,
+            "explanation": "On supprime guillemets et points ?/!, l’interrogation totale devient « si » + ordre sujet-verbe, le passé composé passe au plus-que-parfait, « hier » devient « la veille » et l’impératif devient « de + infinitif »."
+          }
         },
         {
           "heading": "Pièges classiques au contrôle de quatrième",
-          "html": "<div class=\"warn\"><b>Les 5 pièges majeurs à déjouer:</b><ul><li><b>Piège 1 — Le faux passif en « être + participe passé »:</b> dans <i>« Les témoins <b>sont partis</b> à l’aube »</i>, le sujet fait lui-même l’action de partir: c’est un <b>passé composé à la voix active</b> (verbe intransitif conjugué avec <i>être</i>), absolument pas une voix passive!</li><li><b>Piège 2 — Confondre interrogative indirecte et relative en « où »:</b> <i>« La grotte <b>où</b> il dort »</i> (après le nom <i>grotte</i> = relative) ≠ <i>« J’ignore <b>où</b> il dort »</i> (après le verbe <i>ignore</i> = interrogative indirecte COD).</li><li><b>Piège 3 — Oublier le subjonctif après « bien que » et « afin que »:</b> on écrit toujours <i>« bien qu’il <b>soit</b> tard »</i>, <i>« afin qu’il <b>puisse</b> réussir »</i>.</li><li><b>Piège 4 — Laisser l’inversion du sujet au discours indirect:</b> n’écrivez jamais <i>« Il demanda où allait-il? »</i>, mais <i>« Il demanda <b>où il allait</b>. »</i></li><li><b>Piège 5 — Décaler les temps après un verbe introducteur au présent:</b> si le verbe introducteur est au présent (<i>« Elle promet: “Je reviendrai demain” »</i>), les temps et repères ne changent pas (<i>« Elle promet qu’elle reviendra demain »</i>)!</li></ul></div>"
+          "html": "<div class=\"warn\"><b>Les 5 pièges majeurs à déjouer:</b><ul><li><b>Piège 1 — Le faux passif en « être + participe passé »:</b> dans <i>« Les témoins <b>sont partis</b> à l’aube »</i>, le sujet fait lui-même l’action de partir: c’est un <b>passé composé à la voix active</b> (verbe intransitif conjugué avec <i>être</i>), absolument pas une voix passive!</li><li><b>Piège 2 — Confondre interrogative indirecte et relative en « où »:</b> <i>« La grotte <b>où</b> il dort »</i> (après le nom <i>grotte</i> = relative) ≠ <i>« J’ignore <b>où</b> il dort »</i> (après le verbe <i>ignore</i> = interrogative indirecte COD).</li><li><b>Piège 3 — Oublier le subjonctif après « bien que » et « afin que »:</b> on écrit toujours <i>« bien qu’il <b>soit</b> tard »</i>, <i>« afin qu’il <b>puisse</b> réussir »</i>.</li><li><b>Piège 4 — Laisser l’inversion du sujet au discours indirect:</b> n’écrivez jamais <i>« Il demanda où allait-il? »</i>, mais <i>« Il demanda <b>où il allait</b>. »</i></li><li><b>Piège 5 — Décaler les temps après un verbe introducteur au présent:</b> si le verbe introducteur est au présent (<i>« Elle promet: “Je reviendrai demain” »</i>), les temps et repères ne changent pas (<i>« Elle promet qu’elle reviendra demain »</i>)!</li></ul></div>",
+          "checkpoint": {
+            "question": "Pourquoi la phrase « Les alpinistes sont revenus avant l’orage » n’est-elle PAS à la voix passive malgré l’auxiliaire « être » ?",
+            "options": [
+              "Parce que le sujet « Les alpinistes » est un nom humain au pluriel",
+              "Parce que la phrase contient un complément circonstanciel de temps",
+              "Parce que la voix passive interdit l’auxiliaire « être » au présent",
+              "Parce que « revenir » est intransitif : c’est un passé composé à la voix active"
+            ],
+            "answer": 3,
+            "explanation": "Un verbe intransitif comme « partir », « arriver » ou « revenir » n’a pas de COD et ne peut pas passer au passif : ici les alpinistes accomplissent eux-mêmes l’action au passé composé actif."
+          }
         },
         {
           "heading": "Méthode d’analyse rigoureuse : relative vs conjonctive complétive (le piège du « que »)",
           "html": "<div class=\"law\"><b>Comment distinguer « que » pronom relatif et « que » conjonction de subordination ?</b>\n<ul>\n  <li><b>Subordonnée relative</b> : « que » complète un <b>nom (l’antécédent)</b> placé juste devant → ex. <i>le livre <b>que</b> je lis</i>.</li>\n  <li><b>Subordonnée conjonctive complétive</b> : « que » complète un <b>verbe</b> (penser, croire, dire, savoir…) → ex. <i>je pense <b>que</b> tu réussiras</i> (COD du verbe).</li>\n</ul></div>\n<div class=\"ok\"><b>Astuce infaillible en contrôle :</b> Regarde le mot qui précède immédiatement « que » : un <b>nom</b> → relative ; un <b>verbe</b> → conjonctive complétive !</div>",
           "checkpoint": {
-            "question": "Dans « L’élève comprend que cette règle est simple », la proposition soulignée « que cette règle est simple » est :",
+            "question": "Dans « L’élève comprend que cette règle est simple », la proposition « que cette règle est simple » est :",
             "options": [
               "Une subordonnée conjonctive complétive (COD de « comprend »)",
               "Une subordonnée relative (complément de l’antécédent)",

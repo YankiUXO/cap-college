@@ -1,0 +1,821 @@
+{
+  "s_5e::0": {
+    "expectedHeading": "Des organes en activité permanente qui échangent avec le sang",
+    "question": "Lorsqu’on compare 100 mL de sang entrant dans un muscle actif et 100 mL de sang en sortant, que révèle le dosage ?",
+    "options": [
+      "Le sang sortant s’est enrichi en dioxygène et en glucose, tout en perdant son dioxyde de carbone.",
+      "Le sang sortant s’est appauvri en O₂ et en glucose, et enrichi en CO₂ à cause de la respiration cellulaire.",
+      "La teneur en O₂ diminue fortement, mais le glucose et le CO₂ restent constants entre l’entrée et la sortie."
+    ],
+    "answer": 1,
+    "explanation": "Les cellules musculaires prélèvent du glucose et du O₂ dans le sang pour libérer de l’énergie utilisable et de la chaleur, tout en y rejetant du CO₂ et de l’eau."
+  },
+  "s_5e::1": {
+    "expectedHeading": "Approvisionner le sang en dioxygène: voies respiratoires et alvéoles",
+    "question": "Quelles propriétés des alvéoles pulmonaires rendent la diffusion du dioxygène vers le sang extrêmement rapide ?",
+    "options": [
+      "Des anneaux cartilagineux rigides qui compriment l’air inspiré à chaque contraction du diaphragme.",
+      "Des cils vibratiles qui transportent activement le diazote et le CO₂ jusqu’aux globules rouges.",
+      "Une immense surface d’environ 100 m², une paroi inférieure à 1 µm et un dense réseau de capillaires."
+    ],
+    "answer": 2,
+    "explanation": "Nos 300 millions d’alvéoles offrent près de 100 m² de surface d’échange, séparés du sang capillaire par une barrière très fine (inférieure à 1 µm)."
+  },
+  "s_5e::2": {
+    "expectedHeading": "Transformer les aliments en nutriments: enzymes et protocole témoin",
+    "question": "Lors de la digestion in vitro de l’amidon par l’amylase à 37 °C (tube A), quel est le rôle précis du tube B (amidon + eau distillée à 37 °C) ?",
+    "options": [
+      "Servir de lot témoin sans enzyme à 37 °C pour prouver que l’amidon ne se transforme pas seul en sucres.",
+      "Vérifier que la température de 0 °C ralentit l’action de l’amylase sans détruire la molécule.",
+      "Montrer que l’ébullition à 100 °C détruit définitivement l’enzyme et bloque la digestion.",
+      "Tester si la bile produite par le foie contient des enzymes capables de découper les protéines."
+    ],
+    "answer": 0,
+    "explanation": "Un protocole rigoureux ne fait varier qu’un seul facteur entre le lot test (tube A) et le témoin (tube B) : sans enzyme à la même température, l’eau iodée reste bleu-noir."
+  },
+  "s_5e::3": {
+    "expectedHeading": "Absorption intestinale, microbiote et surfaces d’échange comparées",
+    "question": "Quelles sont les trois propriétés communes à toute surface d’échange biologique efficace (alvéoles pulmonaires ou villosités intestinales) ?",
+    "options": [
+      "Une paroi musculaire épaisse de plusieurs centimètres, une température de 37 °C et la présence d’enzymes.",
+      "Une très grande surface souvent plissée, une paroi extrêmement fine et une riche vascularisation.",
+      "Un conduit rigide protégé par du cartilage, un faible débit sanguin et un stockage durable des fibres."
+    ],
+    "answer": 1,
+    "explanation": "Que ce soit dans les poumons (~100 m², paroi inférieure à 1 µm) ou l’intestin grêle (~200 m², 25 à 40 µm), ces trois caractéristiques maximisent la vitesse des transferts de matière."
+  },
+  "s_5e::4": {
+    "expectedHeading": "Le cœur et la double circulation sanguine en circuit fermé",
+    "question": "Quel est le trajet exact du sang appauvri en dioxygène revenant des organes, et comment le cœur empêche-t-il son mélange avec le sang oxygéné ?",
+    "options": [
+      "Il entre dans l’oreillette gauche par les veines pulmonaires, et des valvules le mélangent dans l’aorte.",
+      "Il arrive directement dans le ventricule gauche, dont la paroi trois fois plus épaisse l’envoie aux alvéoles.",
+      "Il arrive au cœur droit par les veines caves puis part aux poumons par les artères pulmonaires, isolé du cœur gauche par le septum."
+    ],
+    "answer": 2,
+    "explanation": "Le septum interventriculaire sépare hermétiquement la pompe droite (sang pauvre en O₂ envoyé aux poumons) de la pompe gauche (sang réoxygéné propulsé dans l’aorte)."
+  },
+  "s_5e::5": {
+    "expectedHeading": "Exploiter des mesures sanguines au contrôle et éviter les pièges",
+    "question": "Quelle affirmation corrige une erreur fréquente au contrôle sur la circulation sanguine et les échanges musculaires ?",
+    "options": [
+      "Une artère part toujours d’un ventricule : les artères pulmonaires transportent donc du sang pauvre en O₂ vers les poumons.",
+      "Les aliments broyés dans l’estomac rejoignent directement les muscles sans passer par une paroi absorbante.",
+      "Un muscle détruit le dioxygène consommé sans produire aucun déchet dans le sang veineux."
+    ],
+    "answer": 0,
+    "explanation": "On définit une artère par son sens de départ depuis un ventricule (et non par sa teneur en O₂) ; les nutriments et gaz transitent en circuit fermé dans le sang, qui évacue ensuite le CO₂ et l’urée."
+  },
+  "s_geo::0": {
+    "expectedHeading": "Structure interne du globe: lithosphère rigide et asthénosphère ductile",
+    "question": "De quoi est constituée la lithosphère et par quel comportement mécanique s’oppose-t-elle à l’asthénosphère ?",
+    "options": [
+      "Elle ne contient que la croûte terrestre, et elle flotte sur un manteau entièrement liquide.",
+      "Elle associe la croûte et le sommet rigide du manteau supérieur, au-dessus d’une asthénosphère solide mais ductile.",
+      "Elle s’étend de 150 à 700 km de profondeur, et se déforme lentement sans jamais casser."
+    ],
+    "answer": 1,
+    "explanation": "La lithosphère (0 à 70–150 km) est rigide et découpée en plaques cassantes, alors que l’asthénosphère sous-jacente reste solide mais se déforme très lentement sous l’effet de la chaleur interne."
+  },
+  "s_geo::1": {
+    "expectedHeading": "Mouvements aux frontières des plaques et preuves géodésiques (Wegener, GPS)",
+    "question": "Qu’observe-t-on dans une zone de convergence par subduction (fosse du Pérou-Chili) par opposition à une dorsale océanique ?",
+    "options": [
+      "Deux plaques continentales légères s’écartent et forment un nouveau plancher basaltique océanique.",
+      "Deux stations GPS sur la même plaque s’éloignent de 50 km par an sans déclencher de volcanisme.",
+      "Une lithosphère océanique dense plonge sous une autre plaque, créant séismes profonds et volcans explosifs."
+    ],
+    "answer": 2,
+    "explanation": "À la différence des dorsales divergentes qui créent de la lithosphère océanique, une fosse de subduction recycle une plaque océanique devenue froide et dense (Nazca sous Amérique du Sud)."
+  },
+  "s_geo::2": {
+    "expectedHeading": "Mécanisme des séismes: rupture au foyer, ondes et échelles de mesure",
+    "question": "Comment se distinguent le foyer, l’épicentre, la magnitude et l’intensité d’un séisme ?",
+    "options": [
+      "La rupture a lieu en profondeur au foyer à la verticale de l’épicentre ; la magnitude (unique) mesure l’énergie libérée, l’intensité les dégâts locaux.",
+      "Le foyer se situe en surface au-dessus de l’épicentre ; la magnitude varie selon la solidité des immeubles de chaque ville.",
+      "L’épicentre est le point profond de rupture de la faille ; l’intensité reste identique à toute distance grâce aux ondes."
+    ],
+    "answer": 0,
+    "explanation": "Le séisme rompt la faille au foyer en profondeur et frappe en premier l’épicentre en surface ; un séisme n’a qu’une magnitude (énergie au foyer), alors que son intensité EMS-98 varie selon les lieux."
+  },
+  "s_geo::3": {
+    "expectedHeading": "Deux dynamismes éruptifs dictés par la viscosité du magma",
+    "question": "Quel facteur explique la différence entre une éruption effusive (coulées fluides au Piton de la Fournaise) et une éruption explosive (nuées ardentes à la Montagne Pelée) ?",
+    "options": [
+      "Un magma effusif est plus froid et riche en silice, ce qui bloque les gaz sous très forte pression.",
+      "Un magma riche en silice est visqueux et piège les gaz jusqu’à l’explosion, contrairement à un magma fluide.",
+      "Le volcanisme effusif naît dans les zones de subduction, là où les gaz dissous sont totalement absents."
+    ],
+    "answer": 1,
+    "explanation": "Comme le montre la modélisation (eau fluide face à purée épaisse), la viscosité du magma contrôle le dégazage : fluide (pauvre en silice) il coule en volcans rouges, visqueux il explose en volcans gris."
+  },
+  "s_geo::4": {
+    "expectedHeading": "Aléa, enjeux et prévention face aux colères de la Terre",
+    "question": "Pourquoi l’action publique privilégie-t-elle l’évacuation préventive face aux volcans mais la construction parasismique face aux séismes ?",
+    "options": [
+      "Parce que la montée du magma émet des signes précurseurs détectables avant l’éruption, alors qu’on ne sait pas prévoir la date d’un séisme.",
+      "Parce que les séismes ont toujours une magnitude inférieure aux éruptions et ne menacent jamais les enjeux humains.",
+      "Parce qu’on prévoit l’heure exacte des séismes plusieurs semaines à l’avance, mais aucun signe n’annonce une éruption."
+    ],
+    "answer": 0,
+    "explanation": "Microséismes, gonflement des pentes et fumerolles permettent de déclencher une alerte volcanique avant l’éruption ; pour les séismes, imprévisibles à court terme, il faut réduire la vulnérabilité des bâtiments."
+  },
+  "s_geo::5": {
+    "expectedHeading": "Exploiter des sismogrammes ou mesures GPS au contrôle et éviter les pièges",
+    "question": "Dans l’exercice type DST, la station A reçoit les premières ondes en 5 s (amplitude 18 mm) et la station B, située 150 km plus loin, les reçoit 25 s plus tard (amplitude 3 mm). Quelle conclusion est rigoureuse ?",
+    "options": [
+      "L’épicentre est proche de A et les ondes sismiques se propagent à v = 150 km ÷ 25 s = 6 km/s.",
+      "L’épicentre est proche de B et la magnitude du séisme diminue de 18 à 3 avec la distance.",
+      "Les ondes voyagent à 150 × 25 = 3 750 km/s sur un océan de magma entièrement liquide."
+    ],
+    "answer": 0,
+    "explanation": "Plus la station est proche de l’épicentre, plus le délai d’arrivée est court et l’amplitude élevée ; la vitesse se calcule par v = d ÷ t (et non d × t), tandis que la magnitude reste unique."
+  },
+  "s_rep::0": {
+    "expectedHeading": "La puberté: un éveil morphologique et physiologique déclenché par le cerveau",
+    "question": "Comment l’hypophyse (à la base du cerveau) déclenche-t-elle la puberté dans les testicules ou les ovaires ?",
+    "options": [
+      "Elle envoie un message électrique direct dans les nerfs jusqu’aux caractères sexuels secondaires.",
+      "Elle libère dans le sang deux hormones (FSH et LH) qui n’agissent que sur les gonades dotées de récepteurs complémentaires.",
+      "Elle reçoit la testostérone et les œstrogènes pour fabriquer elle-même des spermatozoïdes et des ovules."
+    ],
+    "answer": 1,
+    "explanation": "Une hormone est une molécule messagère libérée dans le sang qui modifie à distance l’activité des seules cellules cibles portant des récepteurs spécifiques (ici les gonades pour FSH et LH)."
+  },
+  "s_rep::1": {
+    "expectedHeading": "Prouver le rôle d’une hormone: expériences d’ablation, greffe et injection",
+    "question": "Dans la démarche expérimentale comparant 4 lots d’animaux impubères, que prouve précisément le lot 3 (ablation des testicules puis greffe sous la peau du cou sans nerfs) ?",
+    "options": [
+      "Que les testicules ne jouent aucun rôle dans l’apparition des caractères sexuels secondaires.",
+      "Que les connexions nerveuses du bassin sont indispensables pour transmettre l’ordre de la puberté.",
+      "Que les testicules agissent à distance par voie sanguine (et non nerveuse) grâce à la revascularisation du greffon.",
+      "Qu’une simple injection témoin d’eau physiologique suffit à remplacer totalement l’action d’un organe."
+    ],
+    "answer": 2,
+    "explanation": "Le greffon placé sous la peau du cou étant revascularisé mais dépourvu de nerfs, le rétablissement des caractères sexuels prouve que la commande testiculaire circule par le sang."
+  },
+  "s_rep::2": {
+    "expectedHeading": "Organisation comparée des appareils reproducteurs masculin et féminin",
+    "question": "Quelle comparaison caractérise exactement les gamètes et leur rythme de production chez l’homme et la femme ?",
+    "options": [
+      "Les spermatozoïdes sont produits en continu dès la puberté, tandis que les ovules sont libérés de façon cyclique jusqu’à la ménopause.",
+      "Les ovaires produisent des milliards d’ovules mobiles chaque jour jusqu’à un âge avancé dans les tubes séminifères.",
+      "Les testicules contiennent dès la naissance un stock fini de spermatozoïdes immobiles qui s’épuise vers 50 ans."
+    ],
+    "answer": 0,
+    "explanation": "À partir de la puberté, la production masculine dans les testicules est continue, alors que la femme libère en moyenne un ovule riche en réserves tous les 28 jours jusqu’à l’épuisement de son stock à la ménopause."
+  },
+  "s_rep::3": {
+    "expectedHeading": "Synchronisation hormonale du cycle ovarien et du cycle utérin (28 jours)",
+    "question": "Au cours d’un cycle régulier de 28 jours, quel enchaînement hormonal synchronise l’ovaire et l’utérus de J14 à J28 ?",
+    "options": [
+      "Un pic d’œstrogènes provoque les règles à J14, puis le corps jaune détruit totalement l’endomètre jusqu’à J28.",
+      "L’ovulation survient à J1 grâce à la progestérone, puis la muqueuse utérine s’amincit à 1 mm jusqu’à J28.",
+      "La glaire cervicale devient imperméable à J14, et la hausse brutale de progestérone à J28 déclenche les règles.",
+      "Un pic de LH déclenche l’ovulation vers J14, puis le corps jaune sécrète la progestérone qui épaissit l’endomètre."
+    ],
+    "answer": 3,
+    "explanation": "Le pic de LH provoque l’expulsion de l’ovule vers J14 ; ensuite, le corps jaune produit de la progestérone pour préparer la « dentelle utérine », et c’est sa chute en fin de cycle qui déclenche les règles."
+  },
+  "s_rep::4": {
+    "expectedHeading": "De la fécondation à l’accouchement: grossesse et échanges placentaires",
+    "question": "Quel est le rôle exact de l’hormone HCG dès la nidation, et comment fonctionne le placenta pendant la grossesse ?",
+    "options": [
+      "L’HCG maintient le corps jaune (donc la progestérone et l’arrêt des règles), et le placenta assure les échanges sans mélanger les deux sangs.",
+      "L’HCG détruit le corps jaune pour déclencher les règles, et le placenta mélange directement le sang maternel au sang fœtal.",
+      "L’HCG permet la fécondation dans le vagin, et le placenta bloque intégralement l’alcool, la nicotine et tous les virus."
+    ],
+    "answer": 0,
+    "explanation": "Sécrétée par le jeune embryon implanté dans l’utérus, l’HCG maintient le taux de progestérone (arrêt des règles) ; le placenta sépare les deux sangs tout en permettant les échanges (mais laisse passer substances toxiques et certains virus)."
+  },
+  "s_rep::5": {
+    "expectedHeading": "Contraception, prévention des IST et rédaction d’une étude hormonale au DST",
+    "question": "En vue du DST, comment calculer la date d’ovulation sur un cycle de 32 jours et quelle précaution protège à la fois contre une grossesse et contre les IST ?",
+    "options": [
+      "L’ovulation a toujours lieu à J14 quelle que soit la durée du cycle, et la pilule bloque toutes les IST.",
+      "L’ovulation survient à J16 (la moitié de 32), et le dispositif intra-utérin (DIU) empêche la transmission du VIH.",
+      "L’ovulation survient 14 jours avant la fin du cycle (soit J18), et seul le préservatif assure cette double protection."
+    ],
+    "answer": 2,
+    "explanation": "La phase lutéale dure environ 14 jours fixes avant les règles suivantes (32 − 14 = J18) ; parmi les contraceptifs, seul le préservatif empêche aussi la transmission sexuelle des IST."
+  },
+  "s_nerf::0": {
+    "expectedHeading": "De la perception du stimulus à la commande du mouvement volontaire",
+    "question": "Dans la commande d’un mouvement volontaire, comment s’organisent les sens de circulation et les deux ensembles du système nerveux ?",
+    "options": [
+      "Un nerf sensitif transporte le message vers les centres nerveux (cerveau et moelle épinière), puis un nerf moteur commande le muscle effecteur.",
+      "La moelle épinière appartient au système nerveux périphérique et renvoie le message vers le récepteur sensoriel.",
+      "Un nerf moteur capte directement la lumière sur la rétine pour déclencher la contraction avant tout passage cérébral."
+    ],
+    "answer": 0,
+    "explanation": "Le système nerveux central (encéphale + moelle épinière) intègre le message sensitif centripète venu du récepteur et élabore un ordre moteur centrifuge acheminé au muscle par les nerfs périphériques."
+  },
+  "s_nerf::1": {
+    "expectedHeading": "Démontrer le trajet des messages: imagerie cérébrale et expériences de section",
+    "question": "À la suite de la section d’un nerf optique, pourquoi la stimulation électrique du bout central (relié au cerveau) provoque-t-elle une sensation lumineuse mais pas celle du bout périphérique ?",
+    "options": [
+      "Parce que le nerf optique est un nerf moteur qui descend du cortex occipital vers les muscles de l’œil.",
+      "Parce que le nerf optique est purement sensitif et ne conduit le message nerveux que dans un seul sens, de l’œil vers le cerveau.",
+      "Parce que la stimulation du bout périphérique active l’hémisphère moteur gauche du pied par plasticité cérébrale."
+    ],
+    "answer": 1,
+    "explanation": "Les expériences historiques de section et de stimulation (Magendie) prouvent le sens unique de conduction : un nerf sensitif n’achemine des signaux que vers les centres nerveux."
+  },
+  "s_nerf::2": {
+    "expectedHeading": "Le neurone et le franchissement chimique de la synapse",
+    "question": "Comment change la nature du message nerveux lorsqu’il passe de l’axone d’un neurone à la fente synaptique (20 à 50 nm) ?",
+    "options": [
+      "Il est chimique le long de l’axone (via la myéline), puis devient un arc électrique direct dans la fente.",
+      "Il reste purement électrique d’un bout à l’autre grâce au contact physique étroit entre les deux neurones.",
+      "Il est électrique le long de l’axone, puis chimique dans la fente grâce aux neurotransmetteurs fixés en face."
+    ],
+    "answer": 2,
+    "explanation": "Les membranes de deux neurones ne se touchent pas à la synapse : le signal électrique déclenche l’exocytose de neurotransmetteurs chimiques qui font naître un nouveau signal électrique en face."
+  },
+  "s_nerf::3": {
+    "expectedHeading": "Signal axonal vs transmission synaptique et action des psychotropes",
+    "question": "Pourquoi la synapse est-elle la cible privilégiée des substances psychoactives (alcool, THC) et pourquoi impose-t-elle un sens unique ?",
+    "options": [
+      "Le signal y file à 100 m/s grâce à des vésicules réparties des deux côtés de la jonction.",
+      "Les vésicules sont d’un seul côté et les drogues perturbent les neurotransmetteurs sur les récepteurs.",
+      "Le THC accélère le codage électrique le long des os en supprimant tout délai synaptique.",
+      "Les anesthésiques locaux circulent dans le sang veineux sans toucher la membrane des axones."
+    ],
+    "answer": 1,
+    "explanation": "La disposition asymétrique (vésicules présynaptiques, récepteurs postsynaptiques) rend la synapse unidirectionnelle ; l’alcool et le THC y perturbent les neurotransmetteurs, allongeant le temps de réaction et altérant vigilance et mémoire."
+  },
+  "s_nerf::4": {
+    "expectedHeading": "Sécurité routière (distance de réaction) et hygiène nerveuse",
+    "question": "Un collégien consulte son smartphone juste avant de dormir et écoute son casque à très fort volume. Quels risques biologiques précis cela crée-t-il pour son système nerveux ?",
+    "options": [
+      "La lumière bleue bloque la mélatonine du sommeil, et les sons supérieurs à 85 dB détruisent les cellules ciliées auditives.",
+      "La lumière bleue déclenche un excès d’hormone de croissance, et les sons inférieurs à 85 dB paralysent les cils bronchiques.",
+      "Les écrans réduisent le temps de réaction à 0 seconde sur la route tout en renforçant le sommeil paradoxal nocturne."
+    ],
+    "answer": 0,
+    "explanation": "Couper les écrans au moins 1 h avant le coucher préserve la mélatonine et les phases de sommeil (~9 h nécessaires à 13–14 ans), tandis que limiter le volume sous 85 dB protège définitivement l’audition."
+  },
+  "s_nerf::5": {
+    "expectedHeading": "Rédiger un cas d’accidentologie au contrôle et éviter les pièges",
+    "question": "Lors d’un exercice type contrôle, un conducteur roule à 72 km/h (avec une distance de freinage d_F = 20 m) et met 1,8 s à réagir sous l’effet de l’alcool. Quelle est sa distance d’arrêt d_A ?",
+    "options": [
+      "149,6 m, car on calcule directement 72 × 1,8 + 20 sans modifier les unités.",
+      "36 m, car on ignore d_F dès que l’alcool ralentit la vitesse mécanique des freins.",
+      "56 m, car on convertit d’abord 72 km/h en 20 m/s (÷ 3,6), puis d_A = (20 × 1,8) + 20 = 36 + 20."
+    ],
+    "answer": 2,
+    "explanation": "Il faut impérativement convertir la vitesse en m/s (72 ÷ 3,6 = 20 m/s) avant de calculer d_R = v × t_R = 36 m, puis d’additionner d_F = 20 m pour obtenir d_A = 56 m."
+  },
+  "s_imm::0": {
+    "expectedHeading": "Diversité du monde microbien: microbiote allié et agents pathogènes",
+    "question": "Comment se multiplient une bactérie autonome et un virus, et quel rôle joue la majorité des micro-organismes de notre corps ?",
+    "options": [
+      "Les bactéries doivent éclater une cellule hôte pour se diviser, et tous les micro-organismes sont des agents pathogènes.",
+      "La bactérie se divise seule sans noyau, le virus parasite une cellule hôte, et le microbiote allié protège le corps.",
+      "Le virus est une grande cellule autonome qui fabrique des vitamines essentielles dans notre tube digestif."
+    ],
+    "answer": 1,
+    "explanation": "La grande majorité des microbes sont bénéfiques (microbiote cutané et intestinal) ; parmi les pathogènes, les bactéries (1 à 5 µm) se divisent seules tandis que les virus (0,02 à 0,3 µm) détournent une cellule hôte."
+  },
+  "s_imm::1": {
+    "expectedHeading": "Contamination, barrières naturelles, infection et gestes d’hygiène",
+    "question": "Quelle distinction exacte sépare la contamination de l’infection, puis l’asepsie de l’antisepsie ?",
+    "options": [
+      "La contamination est l’entrée du microbe et l’infection sa multiplication ; l’asepsie prévient et l’antisepsie désinfecte.",
+      "L’infection désigne la piqûre initiale sur peau saine, et l’asepsie consiste à poser de l’alcool sur une plaie ouverte.",
+      "Les barrières chimiques comme l’acidité gastrique (pH 2) déclenchent l’infection en laissant entrer larmes et salive."
+    ],
+    "answer": 0,
+    "explanation": "Tant que peau et muqueuses sont respectées par des gestes d’asepsie, il n’y a pas de contamination ; en cas de brèche contaminée, l’antisepsie locale bloque la multiplication (infection)."
+  },
+  "s_imm::2": {
+    "expectedHeading": "La réponse immunitaire innée: réaction inflammatoire et phagocytose",
+    "question": "Dans la réaction inflammatoire et la phagocytose, quel enchaînement décrit fidèlement cette réponse immunitaire innée ?",
+    "options": [
+      "Les capillaires se ferment (pâleur et froid) et des globules rouges digèrent les bactéries hors du tissu.",
+      "Des lymphocytes fabriquent des anticorps spécifiques en quelques secondes avant toute traversée de la peau.",
+      "Les capillaires se dilatent (rougeur, œdème) et les phagocytes adhèrent au microbe, l’ingèrent et le digèrent.",
+      "Le microbe est expulsé sans être ingéré grâce aux cils vibratiles respiratoires et à l’acidité de l’estomac."
+    ],
+    "answer": 2,
+    "explanation": "Identique quel que soit l’intrus, la réaction inflammatoire attire des phagocytes (granulocytes, macrophages) hors des capillaires dilatés pour éliminer rapidement le microbe par phagocytose."
+  },
+  "s_imm::3": {
+    "expectedHeading": "La réponse adaptative spécifique: lymphocytes B (anticorps) et lymphocytes T",
+    "question": "Comment l’immunité adaptative cible-t-elle précisément un agent infectieux après quelques jours dans les ganglions lymphatiques ?",
+    "options": [
+      "Les lymphocytes B détruisent directement nos cellules infectées par contact, tandis que les phagocytes deviennent séropositifs.",
+      "Les lymphocytes B libèrent des anticorps contre les antigènes libres, et les lymphocytes T détruisent les cellules infectées.",
+      "Un seul type d’anticorps en Y neutralise indifféremment tous les antigènes viraux, bactériens et toxiques sans sélection."
+    ],
+    "answer": 1,
+    "explanation": "Chaque clone de lymphocyte reconnaît un antigène précis : les LB libèrent des anticorps qui neutralisent microbes et toxines libres, tandis que les LT tueurs détruisent les cellules infectées."
+  },
+  "s_imm::4": {
+    "expectedHeading": "Mémoire immunitaire, vaccination (Pasteur) et immunité collective",
+    "question": "Quel double mécanisme explique le succès d’une campagne de vaccination, de l’échelle individuelle (Pasteur) à l’échelle de la population ?",
+    "options": [
+      "Le vaccin injecte des microbes virulents qui détruisent tous les antigènes de manière non spécifique pendant 48 heures.",
+      "Une seule injection élimine définitivement toutes les maladies infectieuses sans jamais créer de lymphocytes mémoire.",
+      "L’antigène atténué forme des lymphocytes mémoire spécifiques, et une large couverture crée l’immunité collective."
+    ],
+    "answer": 2,
+    "explanation": "Comme démontré par Pasteur, le vaccin prépare une mémoire spécifique rapide et intense ; lorsque la majorité de la population est immunisée, la transmission s’interrompt et protège les personnes fragiles."
+  },
+  "s_imm::5": {
+    "expectedHeading": "Bactéries vs virus, antibiogramme (Fleming) et antibiorésistance",
+    "question": "Quelle combinaison décrit exactement la cible, l’action et le principe de lecture d’un antibiotique sur un antibiogramme ?",
+    "options": [
+      "Il agit de façon préventive sur les virus, et son disque reste entouré d’un tapis continu de colonies (0 mm).",
+      "Il cible uniquement les bactéries, produit une auréole claire d’inhibition et doit être suivi jusqu’au bout.",
+      "Il correspond à un désinfectant local appliqué sur une plaie, dont la protection dure plusieurs années.",
+      "Il stimule les lymphocytes mémoire contre la grippe, mais doit être arrêté dès le premier jour d’amélioration."
+    ],
+    "answer": 1,
+    "explanation": "Les antibiotiques ciblent des structures bactériennes absentes chez les virus ; sur boîte de Petri, l’auréole claire montre la destruction des bactéries, et respecter la durée prescrite évite la sélection de souches résistantes."
+  },
+  "s_imm::6": {
+    "expectedHeading": "Lire un antibiogramme au contrôle et déjouer les pièges classiques",
+    "question": "Sur l’antibiogramme type contrôle (seuils : A ≥ 21 mm, B ≥ 17 mm, C ≥ 23 mm), on mesure 0 mm pour A, 11 mm pour B et 29 mm pour C. Quelle décision et quelle règle d’immunologie sont exactes ?",
+    "options": [
+      "Prescrire uniquement C (29 mm ≥ 23 mm), et ne jamais confondre l’antigène porté par le microbe avec l’anticorps fabriqué par les LB.",
+      "Prescrire B car 11 mm montre une efficacité partielle suffisante, et utiliser l’antibiotique comme vaccin contre une angine virale.",
+      "Prescrire A avec C contre la grippe, en considérant que l’anticorps est la carte d’identité portée par le virus."
+    ],
+    "answer": 0,
+    "explanation": "Seul l’antibiotique C dépasse le seuil critique d’efficacité (29 mm ≥ 23 mm) ; de plus, on ne vaccine pas pour guérir une maladie déjà déclarée et les antibiotiques sont sans effet sur les virus."
+  },
+  "s4_risques::0": {
+    "expectedHeading": "Du phénomène naturel à la catastrophe: l’équation du risque majeur",
+    "question": "Deux villes de même taille subissent le même séisme de magnitude 6,5 : l’une compte des milliers de victimes, l’autre aucun effondrement mortel. Comment l’équation du risque majeur l’explique-t-elle ?",
+    "options": [
+      "L’aléa naturel était nul dans la seconde ville parce qu’un PPR avait empêché la faille de rompre.",
+      "Pour un même aléa, la différence vient d’une vulnérabilité bien plus faible des enjeux exposés.",
+      "Les hôpitaux et les écoles d’une ville ne font pas partie des enjeux exposés lors d’un séisme."
+    ],
+    "answer": 1,
+    "explanation": "Le risque majeur dépend de l’aléa, des enjeux exposés (habitants, bâtiments, réseaux) et de leur vulnérabilité : des constructions renforcées et la préparation réduisent fortement les bilans humains."
+  },
+  "s4_risques::1": {
+    "expectedHeading": "Gérer les aléas géologiques: crise volcanique prévisible vs séisme imprévisible",
+    "question": "Pourquoi l’évacuation d’une commune située à 9 km d’un volcan explosif doit-elle être ordonnée avant le début de l’éruption ?",
+    "options": [
+      "Parce qu’aucun capteur (sismomètre, GPS ou analyse de gaz) ne permet de surveiller la montée du magma.",
+      "Parce que les normes parasismiques avec chaînages en béton armé empêchent d’évacuer après l’éruption.",
+      "Parce qu’une nuée ardente à 180 km/h balaie 9 km en 3 minutes, mais les signes précurseurs alertent avant."
+    ],
+    "answer": 2,
+    "explanation": "Contrairement aux séismes dont la date reste imprévisible, la remontée du magma s’annonce par des microséismes, un gonflement du cône et des gaz, rendant l’évacuation préventive vitale et possible."
+  },
+  "s4_risques::2": {
+    "expectedHeading": "Aléas météorologiques, artificialisation des sols et littoral menacé",
+    "question": "Quelle distinction sépare météorologie et climatologie, et que démontre la comparaison entre un bac de terre forestière et une plaque bitumée ?",
+    "options": [
+      "La météorologie prévoit le temps à court terme et l’imperméabilisation des sols empêche l’infiltration (485 mL ruissellent contre 110 mL), aggravant les crues éclair.",
+      "La climatologie prévoit la trajectoire d’un cyclone 48 h avant et la plaque bitumée absorbe 485 mL d’eau pour freiner les inondations.",
+      "La météorologie calcule les moyennes sur 30 ans et la mousse forestière multiplie par quatre le ruissellement torrentiel en aval.",
+      "Les PPRI rendent les cônes volcaniques constructibles et les radars Doppler empêchent toute érosion des dunes littorales."
+    ],
+    "answer": 0,
+    "explanation": "La météorologie étudie le temps local à court terme (contrairement aux moyennes climatiques sur 30 ans) ; le modèle prouve en isolant la perméabilité que le bétonnage décuple le ruissellement."
+  },
+  "s4_risques::3": {
+    "expectedHeading": "Effet de serre additionnel, archives glaciaires et cycle du carbone",
+    "question": "Que révèlent les bulles d’air piégées dans les carottes glaciaires antarctiques sur l’effet de serre additionnel ?",
+    "options": [
+      "Sans effet de serre naturel, la Terre atteindrait +15 °C et le CO₂ reste bloqué à 280 ppm depuis 1850.",
+      "Après avoir oscillé entre 180 et 280 ppm sur 800 000 ans, le CO₂ a dépassé 420 ppm à cause de l’homme.",
+      "La combustion des énergies fossiles refroidit les océans et freine la dilatation thermique de l’eau."
+    ],
+    "answer": 1,
+    "explanation": "L’effet de serre naturel maintient une moyenne viable de +15 °C (au lieu de −18 °C), mais le surplus humain de CO₂ et de CH₄ dérègle ce bilan et provoque fonte des glaces et dilatation marine."
+  },
+  "s4_risques::4": {
+    "expectedHeading": "Érosion actuelle de la biodiversité et solutions écologiques durables",
+    "question": "Comment le réchauffement océanique et la fragmentation des habitats terrestres menacent-ils la biodiversité, et quelles solutions durables y répondent ?",
+    "options": [
+      "La fragmentation enrichit la diversité génétique en isolant les forêts grâce aux autoroutes clôturées.",
+      "Le blanchissement des coraux multiplie les micro-algues symbiotiques et les ressources récifales.",
+      "La surpêche industrielle et l’introduction d’espèces envahissantes accélèrent le renouvellement marin.",
+      "Le réchauffement rompt la symbiose corallienne ; aires protégées et corridors restaurent les habitats."
+    ],
+    "answer": 3,
+    "explanation": "La fragmentation appauvrit génétiquement les populations (corrigée par les corridors/écoducs) et le réchauffement détruit l’habitat récifal en provoquant le blanchissement des coraux."
+  },
+  "s4_risques::5": {
+    "expectedHeading": "Argumenter sur un dossier climat / biodiversité au DST et éviter les pièges",
+    "question": "Dans une argumentation type DST, quelle phrase associe correctement lecture de données écologiques et rectification des pièges classiques sur le climat et les risques ?",
+    "options": [
+      "Une semaine de neige en avril réfute le réchauffement climatique, et une digue en béton protège toujours les plages sans accélérer l’érosion.",
+      "Le réchauffement climatique provient du trou de la couche d’ozone, et un PPRI empêche physiquement l’eau de sortir du lit de la rivière.",
+      "La perte de 85 % de micro-algues explique le recul des coraux et des poissons récifaux ; de plus, un PPRI réduit les enjeux sans supprimer l’aléa."
+    ],
+    "answer": 2,
+    "explanation": "Une météo ponctuelle ne contredit pas une tendance climatique sur 30 ans, l’effet de serre additionnel est dû aux GES (non à l’ozone), et un PPRI limite l’exposition humaine en zone inondable sans supprimer la crue."
+  },
+  "e_5e::0": {
+    "expectedHeading": "Prononciation, accent tonique et ponctuation expressive en espagnol",
+    "question": "Pourquoi « el pantalón » porte-t-il un accent écrit (tilde) sur « ó », alors que « los zapatos » et « el profesor » n’en portent pas ?",
+    "options": [
+      "Parce que tout mot terminé par -n devient muet en espagnol, et que les mots masculins avec el exigent toujours une tilde.",
+      "Parce que « pantalón » se termine par -n mais est accentué sur la dernière syllabe, contrairement à la règle générale.",
+      "Parce que « profesor » finit par une consonne non voyelle et reçoit naturellement l’accent sur son avant-dernière syllabe."
+    ],
+    "answer": 1,
+    "explanation": "Un mot fini par voyelle, -n ou -s porte normalement l’accent tonique sur l’avant-dernière syllabe (za-pa-tos) ; comme « pan-ta-lón » frappe la dernière, la tilde est obligatoire (alors que pro-fe-sor fini par -r est régulier)."
+  },
+  "e_5e::1": {
+    "expectedHeading": "Articles, genre, formation du pluriel et contractions obligatoires",
+    "question": "Quelle phrase respecte à la fois le genre des exceptions, le pluriel en -z et les contractions obligatoires ?",
+    "options": [
+      "Voy a el instituto y guardo la mapa de el libro con unos lápizes.",
+      "Vengo de la clase con el mano frío y compro unos pantalónes.",
+      "Voy al instituto, estudio el mapa del libro y compro unos lápices.",
+      "Vengo del clases con los problemas y voy al tienda del barrio."
+    ],
+    "answer": 2,
+    "explanation": "On contracte obligatoirement a + el → al et de + el → del (mais jamais devant la ou las) ; mapa est masculin (el mapa) et un nom en -z forme son pluriel en -ces (lápices)."
+  },
+  "e_5e::2": {
+    "expectedHeading": "Compter de 0 à 1 000 et dire l'heure dans le monde hispanique",
+    "question": "Comment écrire 22, 115 et « Il est 7 h 45 ; le cours commence à 11 h 30 » sans erreur en espagnol ?",
+    "options": [
+      "veintidós · ciento quince · Son las ocho menos cuarto ; la clase empieza a las once y media.",
+      "veinte y dos · ciento y quince · Es las siete y cuarenta y cinco ; la clase empieza son las once y media.",
+      "veintidos · cien quince · Son las siete menos cuarto horas ; la clase empieza a la once y media."
+    ],
+    "answer": 0,
+    "explanation": "De 20 à 29, les nombres sont soudés (veintidós avec tilde), on ne met jamais y après ciento (ciento quince), on soustrait à l’heure suivante après la demie (Son las ocho menos cuarto) et on utilise a las pour un horaire."
+  },
+  "e_5e::3": {
+    "expectedHeading": "Poser des questions, exprimer la possession et vivre au collège ou en boutique",
+    "question": "En boutique, quelle réplique emploie correctement les mots interrogatifs, l’accord du verbe costar et les possessifs ?",
+    "options": [
+      "¿Dónde vas y porque compras esta falda? ¿Cuánto cuesta tus zapatos blancos?",
+      "¿Adónde vas y por qué compras esta falda? — Porque es barata. ¿Cuánto cuestan tus zapatos?",
+      "¿Adonde vas y por que buscas tu deberes? ¿Cuántas cuesta la camiseta azul?"
+    ],
+    "answer": 1,
+    "explanation": "Avec un verbe de mouvement, on emploie ¿Adónde? ; la question « pourquoi » s’écrit en deux mots accentués (¿por qué?, face à porque), et cuestan s’accorde avec le sujet pluriel tus zapatos."
+  },
+  "e_5e::4": {
+    "expectedHeading": "Exemple type résolu au DST: compléter et rédiger un échange quotidien",
+    "question": "Dans le sujet type DST « ¿Dónde compras tus zapatos y ___ vas a esa tienda? — ___ los precios son ___ », comment justifier chaque choix ?",
+    "options": [
+      "porque (question directe) · Por qué (réponse) · barata (accord avec tienda)",
+      "por que (sans accent) · Porque (réponse) · barato (adjectif invariable)",
+      "por qué (question) · Porque (réponse) · baratos (accord avec los precios)"
+    ],
+    "answer": 2,
+    "explanation": "L’interrogation directe exige ¿por qué? (deux mots et tilde) là où l’explication utilise porque (un mot sans accent), et l’adjectif baratos s’accorde au masculin pluriel avec los precios."
+  },
+  "e_5e::5": {
+    "expectedHeading": "Méthode express et pièges francophones à éviter absolument",
+    "question": "Lors de la relecture au contrôle, quelle phrase déjoue les pièges classiques sur su/sus, tú/tu et l’heure ?",
+    "options": [
+      "Son las nueve ; tú buscas tu cuaderno y mis primos ordenan su casa.",
+      "Son las nueve horas ; tu buscas tú cuaderno y mis primos ordenan sus casa.",
+      "Es las nueve ; tú ordenas tus cuaderno y Lucía busca su zapatos."
+    ],
+    "answer": 0,
+    "explanation": "On ne traduit jamais le mot horas après l’heure, tú (pronom sujet) prend l’accent contrairement au possessif tu, et su casa reste au singulier car il n’y a qu’une seule maison possédée."
+  },
+  "e_pres::0": {
+    "expectedHeading": "Pronoms sujets, vouvoiement et verbes réguliers ou pronominaux",
+    "question": "Comment s’adresse-t-on à un professeur (vouvoiement singulier) puis à un groupe d’amis en Amérique latine au présent ?",
+    "options": [
+      "On utilise usted avec la 2ᵉ pers. sing. (¿Cómo estás?), puis vosotros avec -áis en Amérique latine.",
+      "On utilise usted avec la 3ᵉ pers. sing. (¿Cómo está usted?), et ustedes avec la 3ᵉ pers. plur. en Amérique latine.",
+      "On utilise tú avec la 3ᵉ pers. plur., puis os llamáis pour tout groupe en Amérique latine."
+    ],
+    "answer": 1,
+    "explanation": "En espagnol, usted commande la 3ᵉ personne du singulier et ustedes la 3ᵉ personne du pluriel ; en Amérique latine, vosotros n’est pas employé et ustedes sert pour tout groupe."
+  },
+  "e_pres::1": {
+    "expectedHeading": "La mécanique des verbes à diphtongue et à affaiblissement (« règle de la botte »)",
+    "question": "En appliquant la « règle de la botte », quelle série contient exclusivement des formes exactes des quatre types d’alternance ?",
+    "options": [
+      "él quiere · nosotros podemos · vosotros jugáis · ellos piden",
+      "nosotros queremos · vosotros puedéis · tú juegas · nosotros pidimos",
+      "tú queres · nosotros podemos · él juga · ellos peden",
+      "yo quero · vosotros podéis · nosotros juegamos · tú pedes"
+    ],
+    "answer": 0,
+    "explanation": "Seules les personnes 1, 2, 3 et 6 (dans la botte) modifient leur radical (quiere, piden) ; nosotros et vosotros conservent toujours la voyelle de l’infinitif (podemos, jugáis)."
+  },
+  "e_pres::2": {
+    "expectedHeading": "Irréguliers de la première personne (-go, -zco) et irréguliers totaux",
+    "question": "Quelle série conjugue sans aucune faute d’accent ni de radical les irréguliers du présent ?",
+    "options": [
+      "yo salgo · yo conozco · yo sé · ellos están · vosotros vais",
+      "yo salo · yo conoco · yo se · ellos estan · vosotros váis",
+      "yo hago · tú tenges · él dice · vosotros veís · ellos van"
+    ],
+    "answer": 0,
+    "explanation": "Conocer et saber donnent conozco et sé (avec accent diacritique) à yo, estar porte 4 accents (estás, está, estáis, están) tandis que ir et veis/dais n’en portent aucun."
+  },
+  "e_pres::3": {
+    "expectedHeading": "La vie à la maison entre Barcelone et Bogotá: lexique actif en situation",
+    "question": "Dans le dialogue entre Barcelone et Bogotá, comment dire correctement « Je fais mon lit à l’étage, je mets la table et mon frère fait la vaisselle » ?",
+    "options": [
+      "Haco mi cama arriba, pono la mesa y mi hermano frega los platos.",
+      "Hago mi cama arriba, pongo la mesa y mi hermano friega los platos.",
+      "Hago mi cama abajo, pongo el salón y mi hermano friegan los platos."
+    ],
+    "answer": 1,
+    "explanation": "À yo, hacer et poner sont irréguliers en -go (hago la cama, pongo la mesa) ; fregar diphtongue en ie à la 3ᵉ personne du singulier (mi hermano friega los platos)."
+  },
+  "e_pres::4": {
+    "expectedHeading": "Exemple type résolu au DST: transposer les personnes au présent",
+    "question": "Dans la transposition type DST vers « nosotros » de « hago mi cama, salgo de casa y vuelvo a las tres ; friego los platos y juego », que devient la phrase ?",
+    "options": [
+      "hacemos nuestra cama, salimos de casa y vuelvemos a las tres ; friegamos los platos y juegamos.",
+      "hagomos nuestra cama, salgomos de casa y volvemos a las tres ; fregamos los platos y jugamos.",
+      "hacemos nuestra cama, salimos de casa y volvemos a las tres ; fregamos los platos y jugamos."
+    ],
+    "answer": 2,
+    "explanation": "À nosotros, on sort complètement de la botte et l’irrégularité -go propre à yo disparaît : tous les radicaux redeviennent identiques à l’infinitif (hacemos, salimos, volvemos, fregamos, jugamos)."
+  },
+  "e_pres::5": {
+    "expectedHeading": "Pièges classiques au contrôle et interférences francophones",
+    "question": "Quelle phrase évite les interférences francophones sur les verbes pronominaux négatifs et la conjugaison de « ustedes » ?",
+    "options": [
+      "Nosotros no nos levantamos tarde y ustedes juegan en el jardín.",
+      "Nosotros nos no levantamos tarde y ustedes jugáis en el jardín.",
+      "Yo no me llamo Ana, pero nosotros quieremos dormir y él juga al fútbol."
+    ],
+    "answer": 0,
+    "explanation": "La négation no précède toujours le pronom réfléchi (no nos levantamos), ustedes exige la 3ᵉ personne du pluriel (juegan), et nosotros ne diphtongue jamais (queremos)."
+  },
+  "e_ser::0": {
+    "expectedHeading": "Le grand duel de l'espagnol: traduire « être » par ser ou par estar",
+    "question": "Dans quels cas précis doit-on choisir « ser » ou « estar » et comment change le sens de « listo » et « rico » ?",
+    "options": [
+      "Madrid es en España (position fixe), ser listo signifie « être prêt » et estar rico « être riche ».",
+      "Madrid está en España (localisation spatiale), ser listo signifie « être intelligent » et estar rico « être délicieux ».",
+      "La fiesta está en el patio (événement), mi madre es una médica et ser aburrido signifie « s’ennuyer ».",
+      "Son las tres utilise estar (heure passagère), tandis que hoy Pablo es triste exprime l’identité."
+    ],
+    "answer": 1,
+    "explanation": "Toute localisation géographique exige estar (même permanente), l’heure et un événement prennent ser, et des adjectifs comme listo ou rico changent de sens selon le verbe."
+  },
+  "e_ser::1": {
+    "expectedHeading": "Localiser ou exprimer l'existence: la frontière exacte entre estar et hay",
+    "question": "Comment appliquer le test du déterminant pour ne jamais confondre « estar » et « hay » dans une description de ville ?",
+    "options": [
+      "En la plaza hay el médico y las playas están muchos turistas hoy.",
+      "En la playa están unos turistas y mi mochila hay debajo de la mesa.",
+      "Cerca de aquí hayn dos museos y ¿dónde hay mi cuaderno ahora mismo?",
+      "Cerca de aquí hay muchos turistas y los turistas están en la playa."
+    ],
+    "answer": 3,
+    "explanation": "hay (toujours invariable au présent) annonce une existence devant un groupe indéterminé (un, dos, muchos…), alors que está / están situe un élément précis introduit par el/la/los/las ou un possessif."
+  },
+  "e_ser::2": {
+    "expectedHeading": "La tournure affective inversée: gustar, encantar, interesar et doler",
+    "question": "Comment traduire sans faute « Ma sœur adore nager et danser, et mes parents ont mal aux pieds » ?",
+    "options": [
+      "A mi hermana le encanta nadar y bailar, y a mis padres les duelen los pies.",
+      "A mi hermana le encantan nadar y bailar, y a mis padres les duele los pies.",
+      "Mi hermana encanta nadar y bailar, y mis padres duelen los pies."
+    ],
+    "answer": 0,
+    "explanation": "Avec gustar, encantar et doler, le pronom COI (le / les) reste obligatoire même après A mi hermana / A mis padres ; le verbe reste au singulier devant des infinitifs (encanta) mais s’accorde avec los pies (duelen)."
+  },
+  "e_ser::3": {
+    "expectedHeading": "Portrait, loisirs et consultation médicale à Séville: lexique en situation",
+    "question": "Au centre de santé de Séville, quelle réplique décrit correctement les symptômes avec le bon verbe et le bon genre grammatical ?",
+    "options": [
+      "Hoy soy enfermo, tengo calor y me duele el mano derecho y los pies.",
+      "Hoy estoy cansado, toso mucho y me gustan mucho la garganta y el estómago.",
+      "Hoy estoy enfermo, tengo fiebre y me duelen la mano derecha y las piernas."
+    ],
+    "answer": 2,
+    "explanation": "Un état de santé momentané demande estar (estoy enfermo), « avoir de la fièvre » se dit tener fiebre, la mano est féminin (la mano derecha) et la coordination de deux éléments appelle duelen."
+  },
+  "e_ser::4": {
+    "expectedHeading": "Exemple type résolu au DST: arbitrer entre ser, estar, hay et gustar / doler",
+    "question": "Dans la phrase modèle du DST « Guadalajara ___ (1) en México, en su centro ___ (2) muchas plazas, y a Sofía no ___ (3: gustar) los medicamentos », quels choix sont justes ?",
+    "options": [
+      "(1) es (ville permanente) · (2) están (accord avec plazas) · (3) la gusta (accord avec Sofía)",
+      "(1) está (localisation géographique) · (2) hay (existence indéterminée) · (3) le gustan (COI le + pluriel medicamentos)",
+      "(1) hay (localisation) · (2) está (plazas sans article) · (3) le gusta (devant un nom pluriel)"
+    ],
+    "answer": 1,
+    "explanation": "On retient está pour situer une ville sur la carte, hay invariable devant muchas plazas (quantifieur indéfini), et le gustan avec le COI le et l’accord pluriel sur los medicamentos."
+  },
+  "e_ser::5": {
+    "expectedHeading": "Pièges francophones mortels au contrôle et comment les déjouer",
+    "question": "Quelle phrase réussit le sans-faute en déjouant les pièges francophones sur la profession, gustar, hay et la mano ?",
+    "options": [
+      "Yo me gusta leer y nadar ; mi madre es una médica, hay aquí y tiene los manos fríos.",
+      "A mi hermana la gustan leer y nadar ; Madrid es en España y hay el médico en la clínica.",
+      "A mí me gusta leer y nadar ; mi madre es médica, está aquí y tiene las manos frías."
+    ],
+    "answer": 2,
+    "explanation": "On évite le pronom sujet devant gustar (A mí me gusta, au singulier devant des infinitifs), on supprime l’article devant la profession seule (es médica), et on accorde la mano au féminin."
+  },
+  "e_pret::0": {
+    "expectedHeading": "Valeur du pretérito indefinido, marqueurs révolus et contraste avec le français",
+    "question": "Dans quel contexte et avec quel marqueur temporel l’espagnol impose-t-il le pretérito indefinido au lieu d’un temps composé ?",
+    "options": [
+      "Pour une action passée qui dure encore aujourd’hui, introduite par hace que dos días.",
+      "Pour une habitude présente tous les matins, sans aucun repère temporel précis.",
+      "Pour un fait achevé dans une période révolue, avec ayer, el verano pasado ou hace dos días."
+    ],
+    "answer": 2,
+    "explanation": "Là où le français emploie le passé composé (« Hier j’ai bronzé ; je suis arrivé il y a deux jours »), l’espagnol choisit le temps simple pretérito indefinido (avec hace sans que)."
+  },
+  "e_pret::1": {
+    "expectedHeading": "Verbes réguliers (-ar, -er, -ir) et rôle décisif de l'accent écrit",
+    "question": "Pourquoi l’accent écrit sur -é et -ó est-il décisif au pretérito indefinido régulier, et qu’advient-il des verbes à diphtongue en -ar et -er ?",
+    "options": [
+      "L’accent ne change pas le temps du verbe, et pensar ou volver gardent leur diphtongue au passé (piensé, vuelviste).",
+      "L’accent distingue présent et passé (hablo ≠ habló ; tomo ≠ tomó), et les verbes en -ar et -er ne diphtonguent jamais (pensé, volviste).",
+      "Seuls les verbes en -ir portent un accent à nosotros (vivímos), tandis que -er prend les terminaisons de -ar."
+    ],
+    "answer": 1,
+    "explanation": "Aux 1ʳᵉ et 3ᵉ personnes du singulier régulières (-é, -ó, -í, -ió), la tilde change la personne et le temps ; de plus, -er et -ir partagent les mêmes terminaisons et les diphtongues disparaissent en -ar/-er."
+  },
+  "e_pret::2": {
+    "expectedHeading": "Modifications orthographiques à yo et inflexions de troisième personne (-ir)",
+    "question": "Quelle série conjugue sans faute « empezar » à yo, « pedir » à ellos, « dormir » à él et « oír » à ellos au pretérito indefinido ?",
+    "options": [
+      "yo empecé · ellos pidieron · él durmió · ellos oyeron",
+      "yo empezé · ellos pedieron · él dormió · ellos oieron",
+      "yo empecé · nosotros pidimos · él durmió · tú oyste"
+    ],
+    "answer": 0,
+    "explanation": "Devant -é à yo, -zar s’écrit -cé (empecé) ; les verbes en -ir à alternance ferment e → i et o → u uniquement aux 3ᵉ personnes (pidieron, durmió), et le i entre voyelles devient y aux 3ᵉ personnes (oyeron)."
+  },
+  "e_pret::3": {
+    "expectedHeading": "Les prétérits forts (sans accent écrit) et l'identité complète de ser et ir",
+    "question": "Parmi ces phrases au pretérito indefinido, laquelle conjugue sans aucune erreur les prétérits forts et distingue l’emploi de ser / ir ?",
+    "options": [
+      "El viaje fué genial, ella hico la maleta y mis amigos dijieron que tuvieron suerte.",
+      "Ayer yo fuí al museo, vió un cuadro, tuvó suerte y mis padres pusieron las flores.",
+      "Él hació la cena, ellos tradujieron el texto y tú dió un recuerdo a tu hermano.",
+      "El viaje fue inolvidable (ser), ellas fueron a Cusco (ir), él hizo su maleta y dijeron la verdad."
+    ],
+    "answer": 3,
+    "explanation": "Les prétérits forts et les monosyllabes (fui, fue, di, dio, vi, vio) ne portent jamais de tilde ; hacer s’écrit hizo à la 3ᵉ pers. sing., les radicaux en -j- perdent le i (dijeron) et fue/fueron valent ser ou ir selon le contexte."
+  },
+  "e_pret::4": {
+    "expectedHeading": "Carnet de voyage d'Andalousie au Pérou et exemple type résolu au DST",
+    "question": "Dans la transposition type DST au passé de « Llego al aeropuerto, voy a Lima en avión, tengo mucha suerte y mis amigos dicen que es genial », quelle suite est juste ?",
+    "options": [
+      "llegé al aeropuerto, fuí a Lima en avión, tuvé mucha suerte y dijeron que fué genial.",
+      "llegué al aeropuerto, fui a Lima en avión, tuve mucha suerte y dijeron que fue genial.",
+      "llegué al aeropuerto, fue a Lima en avión, tenguí mucha suerte y dijieron que es genial."
+    ],
+    "answer": 1,
+    "explanation": "On combine la modification -gar → -gué à yo (llegué), les formes sans accent des prétérits forts et de ser/ir (fui, tuve, fue), ainsi que le radical en -j- sans i (dijeron)."
+  },
+  "e_pret::5": {
+    "expectedHeading": "Les 6 pièges classiques au contrôle sur le pretérito indefinido",
+    "question": "Lors de la relecture de sa copie sur le pretérito indefinido, quelle phrase ne contient AUCUN des 6 pièges classiques ?",
+    "options": [
+      "Ayer tomé el sol, ella hico su maleta y yo dió un recuerdo a mi primo.",
+      "Anoche nosotros hemos comido en Cusco, yo busqué el hotel y ellos dijieron la verdad.",
+      "El año pasado comimos paella, yo llegué tarde, busqué la plaza y ella hizo una foto."
+    ],
+    "answer": 2,
+    "explanation": "Après un marqueur révolu (El año pasado), on emploie le temps simple comimos ; on écrit llegué et busqué à yo, hizo (avec z) pour hacer et zéro accent sur les prétérits forts ou monosyllabes."
+  },
+  "e_obl::0": {
+    "expectedHeading": "Exprimer l'obligation: tener que, hay que et deber suivis de l'infinitif",
+    "question": "Comment distinguer avec précision les trois tournures d’obligation « tener que », « hay que » et « deber » ?",
+    "options": [
+      "Yo hay que estudiar (obligation personnelle) et debemos que reciclar (conseil moral).",
+      "Hay que reciclar (règle générale), tengo que estudiar (sujet + que), debemos proteger (direct).",
+      "Tenemos estudiar (sans que) et hay que reciclan (accord au pluriel avec les citoyens).",
+      "Deber exige la préposition a devant l’infinitif, et hay que se conjugue à chaque personne."
+    ],
+    "answer": 1,
+    "explanation": "hay que + infinitif reste strictement impersonnel et invariable (« il faut »), tener que se conjugue pour un sujet précis avec que obligatoire, et deber se construit sans que."
+  },
+  "e_obl::1": {
+    "expectedHeading": "Projeter une action imminente: le futur proche (ir a + infinitif)",
+    "question": "Quelle phrase utilise sans faute le futur proche espagnol pour annoncer une action écologique demain ?",
+    "options": [
+      "Mañana nosotros vamos a usar la bici y tú vas a ahorrar energía.",
+      "Mañana nosotros vamos usar la bici y tú vas ahorrar energía.",
+      "Mañana nosotros vamos a usamos la bici y ustedes vais a tomar el metro."
+    ],
+    "answer": 0,
+    "explanation": "Le futur proche associe toujours ir conjugué au présent + la préposition obligatoire a + le verbe à l’infinitif (vamos a usar, vas a ahorrar)."
+  },
+  "e_obl::2": {
+    "expectedHeading": "Donner un ordre ou un conseil direct: l'impératif affirmatif (tú et vosotros)",
+    "question": "Quelle série applique exactement les règles de l’impératif affirmatif à tú, à vosotros et de l’enclise du pronom ?",
+    "options": [
+      "¡Cierras la puerta! · ¡Ahorrar agua! · ¡Me di la verdad!",
+      "¡Cierra la puerta! · ¡Ahorráis agua! · ¡Ház cuidado y levántate!",
+      "¡Cierra la puerta! · ¡Ahorrad agua! · ¡Haz los deberes y dime la verdad!"
+    ],
+    "answer": 2,
+    "explanation": "À tú, l’impératif régulier conserve la diphtongue sans -s (cierra), hacer forme l’irrégulier court haz, le pronom se soude après le verbe par enclise (dime) et vosotros remplace toujours -r par -d (ahorrad)."
+  },
+  "e_obl::3": {
+    "expectedHeading": "Se repérer en ville et protéger l'environnement: lexique actif en contexte",
+    "question": "Pour indiquer un itinéraire écocitoyen à Valence, quelle phrase utilise exactement le lexique de la ville et de l’écologie ?",
+    "options": [
+      "Sigue a la izquierda y gira todo recto ; hay que malgastar el agua para proteger la planeta.",
+      "La tienda está lejos a la plaza ; recicla el calentamiento global con el transporte solar.",
+      "Sigue todo recto, gira a la derecha cerca de la estación y protege el planeta reduciendo la contaminación."
+    ],
+    "answer": 2,
+    "explanation": "On associe sigue todo recto et gira a la derecha/izquierda avec cerca de / lejos de ; il faut aussi retenir le masculin el planeta et le faux ami la contaminación (« la pollution »)."
+  },
+  "e_obl::4": {
+    "expectedHeading": "Exemple type résolu au DST: transformer des consignes et rédiger une affiche",
+    "question": "Dans la consigne type DST transformant « Hay que hacer esfuerzos y poner los residuos en la basura » en slogan à l’impératif familier (tú), quelle réponse est attendue ?",
+    "options": [
+      "¡Haz esfuerzos y pon los residuos en la basura!",
+      "¡Hace esfuerzos y pone los residuos en la basura!",
+      "¡Haces esfuerzos y poned los residuos en la basura!"
+    ],
+    "answer": 0,
+    "explanation": "Alors que les verbes réguliers reprennent la 3ᵉ personne du singulier (¡Ahorra!), hacer et poner appartiennent aux 8 irréguliers courts à tú : haz et pon."
+  },
+  "e_obl::5": {
+    "expectedHeading": "Pièges francophones fréquents et méthode de relecture rapide",
+    "question": "Avant de rendre ton devoir, quelle correction élimine l’ensemble des calques francophones (futur proche, impératif pronominal et genre) ?",
+    "options": [
+      "¡Me di! Hoy voy viajar en bici para salvar la planeta contra la contaminación.",
+      "¡Dime! Hoy yo hay que viajar en bici porque debemos que proteger el planeta.",
+      "¡Dime! Hoy voy a viajar en bici porque debemos proteger el planeta."
+    ],
+    "answer": 2,
+    "explanation": "À l’impératif affirmatif, le pronom se soude à la fin (¡Dime!), le futur proche exige toujours a (voy a viajar), deber se passe de que, et planeta est masculin (el planeta)."
+  },
+  "e4_imp_por::0": {
+    "expectedHeading": "Le pretérito imperfecto: régularité remarquable, accents écrits et trois seuls irréguliers",
+    "question": "Comment fonctionnent les accents écrits, les trois seuls irréguliers et « había » au pretérito imperfecto ?",
+    "options": [
+      "En -ar, seul nosotros porte un accent (hablábamos, éramos, íbamos) ; -er/-ir et ver (veía) gardent í aux 6 personnes ; había est invariable.",
+      "En -ar, toutes les personnes portent la tilde (hablába, hablabás), ir donne iba sans accent à nosotros, et había devient habían au pluriel.",
+      "Le verbe ver perd son e à l’imparfait (vía, víamos) et jugar diphtongue à la 1ʳᵉ personne (juegaba).",
+      "Les verbes réguliers en -er/-ir ne prennent un accent qu’à nosotros (vivíamos) et jamais aux autres personnes."
+    ],
+    "answer": 0,
+    "explanation": "Temps le plus régulier de l’espagnol (sans aucune diphtongue), l’imperfecto ne compte que trois irréguliers (ser, ir, ver), accentue nosotros en -aba (hablábamos) et toutes les personnes en -ía, et garde había invariable."
+  },
+  "e4_imp_por::1": {
+    "expectedHeading": "Construire un récit au passé: orchestrer l'imperfecto et l'indefinido",
+    "question": "Dans un récit au passé, quel contraste justifie le choix entre imperfecto et indefinido dans « Antes hacía sol, pero de repente sonó el teléfono » ?",
+    "options": [
+      "Hacía sol exprime un fait soudain achevé, tandis que sonó el teléfono décrit le décor météorologique habituel.",
+      "Hacía sol pose le décor d’arrière-plan (imperfecto), et de repente sonó introduit l’événement ponctuel de rupture (indefinido).",
+      "Antes déclenche toujours l’indefinido, tandis que de repente et ayer imposent l’imperfecto de durée."
+    ],
+    "answer": 1,
+    "explanation": "L’imperfecto joue le caméraman du décor, de la météo ou des habitudes (antes, todos los veranos, mientras), là où l’indefinido photographie l’action datée ou la rupture soudaine (ayer, de repente)."
+  },
+  "e4_imp_por::2": {
+    "expectedHeading": "Maîtriser l'opposition por et para: cause et traversée face au but et à la destination",
+    "question": "Quelle phrase applique exactement la logique de « por » (cause, moyen, lieu traversé ou substitution) face à « para » (but, destinataire, destination, opinion) ?",
+    "options": [
+      "Gracias para tu regalo ; estudio por sacar buena nota y hablo para teléfono.",
+      "El tren sale por Sevilla ; este cuaderno es por mi hermana y por mí es fácil.",
+      "Gracias por tu regalo ; paseamos por la playa y este cuaderno es para mi hermana."
+    ],
+    "answer": 2,
+    "explanation": "POR regarde vers la cause (gracias por) et le lieu traversé (paseamos por la playa), tandis que PARA vise le but, la destination ou le destinataire (para mi hermana)."
+  },
+  "e4_imp_por::3": {
+    "expectedHeading": "Comparer et nuancer: comparatifs réguliers, irréguliers et superlatifs",
+    "question": "Quelle série traduit sans faute les comparaisons et le superlatif relatif devant un nombre, un nom pluriel et un groupe de référence ?",
+    "options": [
+      "más que veinte alumnos · tan museos como Madrid · es más mayor que yo · la más alta en la clase",
+      "más de veinte alumnos · tanto museos como Madrid · es más bueno que yo · la más alta de la clase",
+      "más de veinticinco alumnos · tantos museos como en Madrid · mi hermana es mayor que yo · la más inteligente de su clase",
+      "menos que diez días · tantas paisajes como tú · es peor de ti · la más inteligente en su clase"
+    ],
+    "answer": 2,
+    "explanation": "Devant un chiffre on écrit más de / menos de ; tanto s’accorde avec le nom (tantos museos) ; mayor remplace *más grande pour l’âge sans jamais ajouter más ; et le superlatif s’introduit par de (de su clase)."
+  },
+  "e4_imp_por::4": {
+    "expectedHeading": "Exemple type résolu au DST: récit de vacances et comparaison de deux régions",
+    "question": "Dans le corrigé type DST comparant Galice et Andalousie, comment justifier « íbamos », « para descansar », « tantos paisajes » et « menos de diez días » ?",
+    "options": [
+      "Habitude passée avec accent sur nosotros (íbamos), but suivi d’un infinitif (para), nom masculin pluriel (tantos paisajes) et nombre (menos de).",
+      "Action ponctuelle passée (íbamos), lieu traversé (para), adjectif invariable (tantos) et comparaison négative (menos que).",
+      "Imparfait régulier sans accent (íbamos), destinataire (para), nom féminin (tantos) et comparaison générale (menos de)."
+    ],
+    "answer": 0,
+    "explanation": "todos los veranos appelle l’imparfait accentué íbamos, le but exige para + infinitif, paisajes (masc. plur.) accorde tantos … como, et tout chiffre après más/menos impose de."
+  },
+  "e4_imp_por::5": {
+    "expectedHeading": "Pièges classiques au contrôle: les 5 fautes francophones à bannir",
+    "question": "Lors de ta vérification finale, quelle phrase évite les 5 pièges classiques du chapitre (comparatif irrégulier, por/para, superlatif et accent d’imparfait) ?",
+    "options": [
+      "Por mí, su trabajo es más mejor y nosotros siempre viajabamos por Sevilla.",
+      "Para mí, ella es la mejor de la clase y siempre viajábamos juntos por la tarde.",
+      "Gracias para tu ayuda ; en clase somos más que veinte y el proyecto es más bueno."
+    ],
+    "answer": 1,
+    "explanation": "On écrit Para mí (« selon moi »), mejor sans más devant, le superlatif avec de (de la clase), la tilde sur nosotros à l’imparfait (viajábamos) et por la tarde pour un moment de la journée."
+  }
+}

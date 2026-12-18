@@ -1,0 +1,422 @@
+{
+  "g_5e::0": {
+    "expectedHeading": "Foyers de peuplement et transition démographique dans le monde",
+    "question": "Selon la transition démographique actuelle, quelle région du monde connaît aujourd’hui la croissance démographique la plus rapide ?",
+    "options": [
+      "L’Europe occidentale, où la fécondité dépasse quatre enfants par femme",
+      "L’Afrique subsaharienne, avec une fécondité souvent supérieure à quatre enfants par femme",
+      "L’Asie de l’Est (Japon et Chine), portée par une très forte natalité",
+      "Les pays émergents comme le Brésil, qui comptent plus de cinq enfants par femme"
+    ],
+    "answer": 1,
+    "explanation": "En Afrique subsaharienne (Niger, Nigéria), la fécondité dépasse souvent 4 enfants par femme, créant une population très jeune. À l’inverse, l’Europe, le Japon et la Chine vieillissent, tandis que le Brésil achève sa transition (~2 enfants par femme)."
+  },
+  "g_5e::1": {
+    "expectedHeading": "Richesse et développement: PIB, IDH et contrastes socio-spatiaux",
+    "question": "Quels sont les trois critères combinés par l’IDH (Indice de développement humain, compris entre 0 et 1) ?",
+    "options": [
+      "La santé (espérance de vie), l’éducation (scolarisation) et le niveau de vie (revenu)",
+      "Le PIB total en milliards de dollars, les exportations et le nombre d’habitants",
+      "La croissance économique annuelle, le taux de chômage et la dette publique"
+    ],
+    "answer": 0,
+    "explanation": "Créé par le PNUD en 1990, l’IDH mesure le développement humain (et non la seule richesse marchande du PIB) en combinant santé, éducation et niveau de vie entre 0 et 1."
+  },
+  "g_5e::2": {
+    "expectedHeading": "Eau, alimentation et énergie: gérer durablement des ressources sous tension",
+    "question": "Quel secteur absorbe environ 70 % de l’eau douce disponible à l’échelle mondiale ?",
+    "options": [
+      "La consommation domestique des habitants des grandes métropoles",
+      "Le refroidissement des centrales électriques utilisant du charbon",
+      "L’industrie textile et la fabrication de composants électroniques",
+      "L’agriculture irriguée, exposée au stress hydrique dans les régions arides"
+    ],
+    "answer": 3,
+    "explanation": "L’agriculture irriguée consomme environ 70 % de l’eau douce disponible, générant de forts conflits d’usage dans les régions arides (Sahel, Moyen-Orient, Asie centrale)."
+  },
+  "g_5e::3": {
+    "expectedHeading": "Changement climatique, risques globaux et développement durable",
+    "question": "D’après l’équation « Risque majeur = Aléa × Vulnérabilité », pourquoi un cyclone fait-il souvent plus de victimes humaines dans un PMA que dans un pays développé ?",
+    "options": [
+      "Parce que les vents des cyclones sont toujours plus puissants au-dessus des PMA",
+      "Parce que les pays développés ne connaissent aucun dégât matériel lors des catastrophes",
+      "Parce que les populations des PMA sont plus vulnérables (normes, alertes et secours plus faibles)",
+      "Parce que l’aléa naturel crée à lui seul une catastrophe, sans lien avec l’aménagement"
+    ],
+    "answer": 2,
+    "explanation": "Un aléa ne devient catastrophe qu’en frappant une société vulnérable : le manque de bâtiments aux normes, d’alerte précoce et de secours explique le bilan humain plus lourd des PMA, alors que les pays riches subissent surtout des pertes financières."
+  },
+  "g_5e::4": {
+    "expectedHeading": "Méthode DST: analyser un tableau statistique ou une carte mondiale de l’IDH",
+    "question": "En méthode DST, après avoir présenté un tableau statistique (source ONU/PNUD, unités) et dégagé le contraste général entre l’Allemagne (IDH 0,95) et le Niger (IDH 0,40), que faut-il faire ?",
+    "options": [
+      "Recopier toutes les données du tableau ligne par ligne sans les interpréter",
+      "Citer des chiffres précis opposés et les expliquer avec la transition démographique et l’IDH",
+      "Donner son opinion personnelle sur ces deux pays sans mentionner aucun chiffre"
+    ],
+    "answer": 1,
+    "explanation": "L’analyse statistique exige quatre gestes : présenter le document, dégager la tendance, appuyer sur des chiffres précis opposés (0,95 contre 0,40) et expliquer à l’aide des notions du cours."
+  },
+  "g_5e::5": {
+    "expectedHeading": "Pièges classiques à éviter en contrôle de géographie",
+    "question": "Laquelle de ces affirmations évite un piège classique lors d’un contrôle de géographie ?",
+    "options": [
+      "Si le rythme d’accroissement mondial ralentit, la population totale diminue déjà",
+      "Un séisme en plein désert inhabité constitue un risque majeur très élevé",
+      "Un projet durable doit concilier les trois piliers : économique, social et environnemental",
+      "Le gaz naturel fait partie des énergies renouvelables au même titre que l’éolien"
+    ],
+    "answer": 2,
+    "explanation": "Le développement durable ne se réduit jamais à la seule écologie : il unit efficacité économique, équité sociale et préservation environnementale. Par ailleurs, une population croît tant que les naissances dépassent les décès, le risque suppose des enjeux humains et le gaz naturel reste fossile."
+  },
+  "g_urb::0": {
+    "expectedHeading": "Une planète majoritairement urbaine: rythmes et contrastes Nords / Suds",
+    "question": "Quelle région connaît aujourd’hui la croissance urbaine (rythme annuel d’augmentation des citadins) la plus rapide ?",
+    "options": [
+      "L’Europe occidentale, où la transition urbaine vient à peine de commencer",
+      "L’Amérique du Nord, dont les campagnes connaissent encore un exode rural massif",
+      "L’Afrique et l’Asie, portées par un fort exode rural et un accroissement naturel élevé",
+      "L’Amérique latine, qui affiche désormais un taux d’urbanisation inférieur à 30 %"
+    ],
+    "answer": 2,
+    "explanation": "Si les Nords et l’Amérique latine ont déjà le taux d’urbanisation le plus élevé (75 à 82 %), la croissance urbaine la plus rapide se situe aujourd’hui en Afrique et en Asie, où se concentre la majorité des nouvelles mégapoles."
+  },
+  "g_urb::1": {
+    "expectedHeading": "La métropolisation et l’archipel mégalopolitain mondial",
+    "question": "Pourquoi Lagos (16 M hab.) et Kinshasa sont-elles des mégapoles mais pas des villes mondiales comme Londres ou Tokyo ?",
+    "options": [
+      "Parce qu’une mégapole doit obligatoirement dépasser le seuil de 30 millions d’habitants",
+      "Parce qu’une ville mondiale désigne un corridor continu reliant plusieurs pays comme BosWash",
+      "Parce qu’aucune métropole située hors d’Europe ou d’Asie de l’Est ne peut être une mégapole",
+      "Parce que leur taille démographique ne s’accompagne pas encore d’un commandement financier mondial"
+    ],
+    "answer": 3,
+    "explanation": "Une mégapole se définit par la taille (plus de 10 millions d’habitants), alors qu’une ville mondiale concentre des fonctions de commandement planétaires (bourses, sièges de firmes) au sein de l’archipel mégalopolitain mondial."
+  },
+  "g_urb::2": {
+    "expectedHeading": "Études de cas croisées: Londres et New York face à Mumbai et Lagos",
+    "question": "Que montre la comparaison entre Londres / New York et Mumbai / Lagos au cœur de leurs agglomérations ?",
+    "options": [
+      "Toutes ont un CBD vertical, mais Mumbai et Lagos juxtaposent tours vitrées et grands bidonvilles",
+      "Seules Londres et New York possèdent un quartier d’affaires financier tourné vers la mondialisation",
+      "À Mumbai et Lagos, la forte croissance économique a déjà supprimé l’économie informelle et les bidonvilles"
+    ],
+    "answer": 0,
+    "explanation": "La mondialisation façonne des quartiers d’affaires verticaux partout (City, Manhattan, Bandra-Kurla, Victoria Island), mais la dualité spatiale est extrême dans les Suds, avec de vastes bidonvilles comme Dharavi (Mumbai) ou Makoko (Lagos)."
+  },
+  "g_urb::3": {
+    "expectedHeading": "Étalement urbain, fragmentation et défis de la ville durable",
+    "question": "Quel problème majeur provoque l’étalement urbain (périurbanisation) autour des métropoles ?",
+    "options": [
+      "La disparition totale des quartiers d’affaires (CBD) situés au centre-ville",
+      "L’imperméabilisation des terres agricoles et l’allongement des trajets pendulaires en voiture",
+      "La suppression des résidences fermées sécurisées (gated communities) dans le monde",
+      "La baisse du nombre d’automobiles et des émissions de CO₂ dans les banlieues"
+    ],
+    "answer": 1,
+    "explanation": "La périurbanisation consomme des espaces agricoles et allonge les mobilités pendulaires polluantes. La ville durable y répond en densifiant le bâti, en développant les transports collectifs propres et en préservant la mixité sociale."
+  },
+  "g_urb::4": {
+    "expectedHeading": "Méthode DST: développement construit et croquis des espaces urbains",
+    "question": "Sur le croquis géographique d’une métropole, que doivent représenter les flèches doubles tracées depuis les périphéries vers le centre ?",
+    "options": [
+      "Les mobilités pendulaires quotidiennes des habitants le long des axes de transport",
+      "Les échanges financiers mondiaux entre New York, Londres et Tokyo",
+      "L’emplacement précis des bidonvilles historiques comme Dharavi ou Makoko"
+    ],
+    "answer": 0,
+    "explanation": "Sur un croquis urbain, le cœur rouge figure le CBD, les plages orangée, jaune et vert pâle montrent ville-centre, banlieues et périurbain, tandis que les flèches doubles représentent les mobilités pendulaires."
+  },
+  "g_urb::5": {
+    "expectedHeading": "Pièges classiques à éviter au contrôle",
+    "question": "Quel énoncé corrige une erreur fréquente sur l’organisation des villes et la ville durable ?",
+    "options": [
+      "Dans les mégapoles des Suds, les bidonvilles se trouvent toujours rejetés loin du centre",
+      "Un écoquartier réservé aux ménages très aisés oublie la mixité sociale exigée par la ville durable",
+      "Le taux d’urbanisation de l’Afrique dépasse déjà 80 %, devant celui de l’Amérique du Nord",
+      "Les termes « mégapole » et « mégalopole » désignent exactement la même réalité géographique"
+    ],
+    "answer": 1,
+    "explanation": "La ville durable doit intégrer des logements sociaux pour assurer la mixité sociale ; par ailleurs, des bidonvilles comme Dharavi ou Makoko sont centraux, et l’Europe et l’Amérique du Nord gardent le taux d’urbanisation le plus élevé (~80 %)."
+  },
+  "g_mob::0": {
+    "expectedHeading": "Un monde en mouvement: ampleur et géographie multipolaire des migrations",
+    "question": "Quelle proportion de la population mondiale vit hors de son pays de naissance en tant que migrant international, et quelle est la direction principale des flux ?",
+    "options": [
+      "Environ 3,6 % de l’humanité ; les flux Sud-Sud (~36 %) sont aussi nombreux que les flux Sud-Nord (~35 %)",
+      "Environ 25 % de l’humanité ; la quasi-totalité des migrations se dirige uniquement du Sud vers le Nord",
+      "Environ 10 % de l’humanité ; les mobilités entre pays développés (Nord-Nord) n’existent plus"
+    ],
+    "answer": 0,
+    "explanation": "Plus de 96 % des humains restent dans leur pays de naissance : les 280 à 290 millions de migrants internationaux (3,6 %) dessinent une géographie multipolaire où les migrations Sud-Sud égalent les migrations Sud-Nord."
+  },
+  "g_mob::1": {
+    "expectedHeading": "Pourquoi quitter son pays? Des migrations économiques aux déplacements forcés",
+    "question": "Selon la Convention de Genève de 1951 (HCR), qui bénéficie juridiquement du statut de réfugié ?",
+    "options": [
+      "Tout travailleur qualifié qui quitte son pays pour un meilleur salaire (fuite des cerveaux)",
+      "Toute personne qui vient de déposer un dossier en attendant qu’il soit examiné",
+      "Une personne reconnue comme fuyant la guerre ou des persécutions, protégée contre le refoulement",
+      "Uniquement les habitants déplacés à l’intérieur de leur propre pays après une sécheresse"
+    ],
+    "answer": 2,
+    "explanation": "Contrairement au demandeur d’asile qui attend une décision ou au migrant économique, le réfugié reconnu fuit la guerre ou des persécutions (politiques, religieuses, etc.) et bénéficie du principe de non-refoulement."
+  },
+  "g_mob::2": {
+    "expectedHeading": "Effets territoriaux et frontières sous tension: Méditerranée et Mexique–États-Unis",
+    "question": "Pourquoi la frontière entre le Mexique et les États-Unis (3 145 km) présente-t-elle un « double visage paradoxal » ?",
+    "options": [
+      "Elle est ouverte librement aux piétons sans visa mais fermée aux camions de marchandises",
+      "Elle facilite les flux commerciaux légaux mais multiplie murs et contrôles contre les migrants",
+      "Elle est surveillée par l’agence européenne Frontex pour sécuriser l’espace Schengen",
+      "Elle bloque les remises financières envoyées par les migrants vers l’Amérique latine"
+    ],
+    "answer": 1,
+    "explanation": "Traversée légalement par des millions de camions et navetteurs, cette frontière oppose des postes commerciaux ultra-connectés au Border Wall et aux patrouilles (Border Patrol) qui repoussent les migrants vers le désert."
+  },
+  "g_mob::3": {
+    "expectedHeading": "Le tourisme international: essor massif, bassins majeurs et défis du surtourisme",
+    "question": "Quelle conséquence sociale et urbaine caractérise directement le « surtourisme » dans des villes comme Venise ou Barcelone ?",
+    "options": [
+      "La disparition immédiate de toutes les compagnies aériennes low cost en Europe",
+      "La fermeture des stations balnéaires méditerranéennes aux visiteurs étrangers",
+      "La chute brutale des recettes touristiques mondiales sous les 25 millions de dollars",
+      "La flambée des loyers liée aux locations saisonnières, qui chasse les habitants permanents"
+    ],
+    "answer": 3,
+    "explanation": "Malgré d’importantes recettes et créations d’emplois, le surtourisme entraîne bétonnage, pollution, surconsommation d’eau et hausse des loyers, obligeant certaines villes comme Venise à instaurer billetterie et régulation."
+  },
+  "g_mob::4": {
+    "expectedHeading": "Méthode DST: lire une carte de flux et comparer deux mobilités en Méditerranée",
+    "question": "Que permet de montrer l’étude comparée des mobilités en Méditerranée sur une carte de flux ?",
+    "options": [
+      "Que touristes européens et exilés du Sahel franchissent cette mer avec les mêmes droits et les mêmes ferries",
+      "Que la Méditerranée a cessé d’être une région touristique au profit de l’Afrique subsaharienne",
+      "Que cet espace est à la fois le 1er foyer touristique mondial et une frontière fermée risquée pour les exilés"
+    ],
+    "answer": 2,
+    "explanation": "La lecture d’une carte de flux (sens, épaisseur des flèches, barrières) révèle le contraste méditerranéen : passage aisé pour des centaines de millions de touristes, mais frontière surveillée par Frontex et périlleuse pour les migrants sans visa."
+  },
+  "g_mob::5": {
+    "expectedHeading": "Pièges classiques à éviter au contrôle",
+    "question": "Quelle différence exacte faut-il retenir entre l’Union européenne et l’espace Schengen pour éviter un piège en contrôle ?",
+    "options": [
+      "L’UE compte 27 membres, tandis que l’espace Schengen réunit 29 États (avec Suisse et Norvège, sans Irlande)",
+      "L’espace Schengen et l’Union européenne regroupent exactement les mêmes 27 États membres sans exception",
+      "L’Union européenne compte 29 États membres, alors que l’espace Schengen en exclut la France et l’Italie",
+      "L’espace Schengen est un accord mondial de l’ONU gérant les remises de plus de 650 milliards de dollars"
+    ],
+    "answer": 0,
+    "explanation": "Ne confondez pas UE (27 États membres) et espace Schengen de libre circulation (29 États incluant par exemple la Suisse et la Norvège, mais pas l’Irlande)."
+  },
+  "g_mer::0": {
+    "expectedHeading": "La maritimisation de l’économie mondiale: conteneurs et câbles sous-marins",
+    "question": "Par quel moyen technique circulent aujourd’hui entre 95 % et 99 % du trafic mondial d’Internet et des transactions financières intercontinentales ?",
+    "options": [
+      "Par les constellations de satellites placées en orbite au-dessus des océans",
+      "Par des porte-conteneurs géants de 24 000 EVP assurant l’intermodalité",
+      "Par des relais radio installés uniquement le long des côtes continentales",
+      "Par environ 1,4 million de kilomètres de câbles sous-marins de fibre optique"
+    ],
+    "answer": 3,
+    "explanation": "Contrairement à une idée reçue, ce ne sont pas les satellites mais les câbles sous-marins de fibre optique qui acheminent la quasi-totalité des données numériques mondiales entre les continents."
+  },
+  "g_mer::1": {
+    "expectedHeading": "Grandes routes, façades maritimes et passages stratégiques",
+    "question": "Quel passage stratégique relie directement le Golfe Persique à l’océan Indien et concentre 20 à 30 % du pétrole maritime mondial ?",
+    "options": [
+      "Le canal de Panama, voie artificielle à écluses menacée par la sécheresse",
+      "Le détroit d’Ormuz, verrou énergétique majeur au large de l’Iran",
+      "Le détroit de Malacca, situé entre l’Europe et la mer Méditerranée",
+      "La Northern Range, grande façade portuaire allant du Havre à Hambourg"
+    ],
+    "answer": 1,
+    "explanation": "Passage naturel très sensible, le détroit d’Ormuz assure le transit de 20 à 30 % du pétrole maritime mondial et d’une large part du gaz liquéfié, alors que Malacca borde l’Asie du Sud-Est et que Panama relie Atlantique et Pacifique."
+  },
+  "g_mer::2": {
+    "expectedHeading": "Ressources océaniques et partage juridique: la ZEE et Montego Bay (1982)",
+    "question": "Selon la convention de Montego Bay (1982), quelle règle s’applique dans la ZEE (jusqu’à 200 milles marins), et quel rang occupe la France ?",
+    "options": [
+      "L’État y exerce une souveraineté totale pouvant interdire le passage de tout navire étranger ; la France est 10e",
+      "Les ressources halieutiques et pétrolières y sont ouvertes à tous les pays sans autorisation ; la France est 1re",
+      "L’État y exploite seul les ressources en laissant la liberté de navigation ; grâce aux outre-mer, la France est 2e"
+    ],
+    "answer": 2,
+    "explanation": "Dans sa ZEE (≈ 370 km), l’État côtier dispose de droits exclusifs sur les ressources mais ne peut bloquer la navigation ni les câbles étrangers. Ses territoires ultramarins confèrent à la France la 2e ZEE du monde (~10,2 millions de km²)."
+  },
+  "g_mer::3": {
+    "expectedHeading": "Tensions géopolitiques et fragilités environnementales des océans",
+    "question": "Quelle rivalité géopolitique illustre la militarisation croissante des espaces maritimes dans le monde ?",
+    "options": [
+      "La construction par la Chine d’îles artificielles en mer de Chine méridionale (« ligne en neuf traits »)",
+      "L’interdiction complète des navires marchands dans les eaux internationales de la haute mer",
+      "Le refus par les États-Unis et l’ONU de signer le moindre accord sur les océans en 2023",
+      "La disparition de la piraterie maritime et la fin du recul de la banquise arctique"
+    ],
+    "answer": 0,
+    "explanation": "En revendiquant près de 80 % de la mer de Chine méridionale (archipels Paracels et Spratleys), la Chine entre en conflit avec les ZEE du Viêt Nam et des Philippines et suscite des patrouilles pour la liberté de navigation."
+  },
+  "g_mer::4": {
+    "expectedHeading": "Méthode DST: étudier un passage stratégique et légender un croquis maritime",
+    "question": "D’après l’étude multiscalaire du canal de Suez et de la mer Rouge, que provoque un blocage de cet axe stratégique (comme l’Ever Given en 2021) ?",
+    "options": [
+      "Le déchargement immédiat des porte-conteneurs vers l’avion dans les écluses du canal de Suez",
+      "Le détour des navires par le cap de Bonne-Espérance au sud de l’Afrique, allongeant le trajet de 10 à 14 jours",
+      "L’arrêt définitif des exportations asiatiques vers la Northern Range européenne au profit de Panama"
+    ],
+    "answer": 1,
+    "explanation": "Le canal de Suez (193 km sans écluses) et le détroit de Bab el-Mandeb voient passer environ 12 % du commerce mondial : toute fermeture impose un contournement coûteux de l’Afrique, retardant les livraisons de 10 à 14 jours."
+  },
+  "g_mer::5": {
+    "expectedHeading": "Pièges classiques à éviter au contrôle",
+    "question": "Parmi ces énoncés sur les mers et océans, lequel évite les confusions classiques du contrôle ?",
+    "options": [
+      "Une ZEE de 200 milles marins mesure exactement 200 kilomètres depuis le littoral",
+      "Le passage de Suez est un détroit naturel, tandis que celui d’Ormuz est un canal artificiel",
+      "200 milles marins valent environ 370 km, un canal est artificiel et un grand port dépend de son hinterland",
+      "La puissance de Shanghai ou de Rotterdam s’explique uniquement par la profondeur de leur rade"
+    ],
+    "answer": 2,
+    "explanation": "Un mille marin équivaut à 1,852 km (soit ≈ 370 km pour 200 milles), un canal (Suez, Panama) est creusé par l’homme contrairement à un détroit naturel (Ormuz, Malacca), et un port puissant rayonne grâce à son arrière-pays (hinterland)."
+  },
+  "emc4_lib::0": {
+    "expectedHeading": "Le socle républicain: DDHC de 1789, libertés individuelles et collectives",
+    "question": "Selon l’article 4 de la DDHC de 1789, comment sont fixées les limites des libertés individuelles et collectives en démocratie ?",
+    "options": [
+      "Elles restent illimitées tant que personne ne se plaint devant un tribunal administratif",
+      "Elles sont décidées librement par chaque citoyen sans aucune règle écrite commune",
+      "Elles consistent à faire ce qui ne nuit pas à autrui et ne sont bornées que par la loi",
+      "Elles réservent les droits collectifs (association 1901, syndicats) aux seuls élus"
+    ],
+    "answer": 2,
+    "explanation": "L’article 4 de la DDHC garantit la liberté « de faire tout ce qui ne nuit pas à autrui » en confiant à la seule loi le soin de fixer ses bornes afin de protéger les droits de chacun et l’ordre public."
+  },
+  "emc4_lib::1": {
+    "expectedHeading": "La laïcité en France: liberté de conscience, neutralité et École publique",
+    "question": "Quelle règle distingue la loi de 1905 de la loi du 15 mars 2004 concernant la laïcité en France ?",
+    "options": [
+      "La loi de 1905 impose la neutralité de l’État ; celle de 2004 interdit les signes ostensibles aux élèves du public",
+      "La loi de 1905 interdit tout culte dans la rue ; celle de 2004 interdit les signes religieux dans les entreprises",
+      "La loi de 1905 limite la liberté de conscience ; celle de 2004 permet de refuser un cours pour motif religieux"
+    ],
+    "answer": 0,
+    "explanation": "La loi du 9 décembre 1905 garantit la liberté de conscience et la neutralité des services publics ; à l’école, au collège et au lycée publics, la loi de 2004 protège les élèves contre tout prosélytisme (et la Charte de 2013 interdit de contester un enseignement)."
+  },
+  "emc4_lib::2": {
+    "expectedHeading": "Liberté de la presse, droit à la caricature et limites pénales de l’expression",
+    "question": "Que sanctionne précisément la loi française en matière de liberté d’expression et de droit à l’image ?",
+    "options": [
+      "La satire ou la caricature d’une idée politique ou religieuse, interdite pour blasphème",
+      "Toute critique adressée à l’action du gouvernement dans un journal ou à la radio",
+      "Uniquement les propos tenus dans la presse écrite, mais jamais sur les réseaux sociaux",
+      "La diffamation, l’injure, la provocation à la haine et la photo d’un mineur sans accord parental"
+    ],
+    "answer": 3,
+    "explanation": "La loi de 1881 protège le droit à la caricature des idées (il n’existe pas de délit de blasphème), mais punit la diffamation, l’injure et la haine, y compris en ligne ; l’article 9 du Code civil exige l’accord des parents pour diffuser l’image d’un mineur."
+  },
+  "emc4_lib::3": {
+    "expectedHeading": "Réseaux sociaux, infox, algorithmes et démarche de l’esprit critique",
+    "question": "Quel effet produisent les algorithmes de recommandation des réseaux sociaux face à la circulation des infox ?",
+    "options": [
+      "Ils appliquent la charte de Munich pour supprimer automatiquement toute fausse information",
+      "Ils enferment dans des « bulles de filtres » en privilégiant les contenus clivants pour retenir l’attention",
+      "Ils mettent systématiquement en avant les enquêtes recoupées par Les Décodeurs ou AFP Factuel",
+      "Ils ne modifient jamais l’ordre des vidéos et affichent d’abord les sources officielles datées"
+    ],
+    "answer": 1,
+    "explanation": "Conçus pour maximiser le temps d’écran et les clics, les algorithmes amplifient les contenus choquants et similaires à nos goûts (« bulles de filtres »). Il faut donc identifier la source, vérifier la date, distinguer fait et opinion et recouper l’info."
+  },
+  "emc4_lib::4": {
+    "expectedHeading": "Méthode EMC: résoudre un cas pratique de conflit de libertés",
+    "question": "Dans le cas pratique de l’élève qui filme un camarade et l’accuse faussement de vol en ligne, quels textes limitent sa liberté d’expression ?",
+    "options": [
+      "L’article 9 du Code civil (droit à l’image d’un mineur) et la loi de 1881 (injure et diffamation)",
+      "La loi Waldeck-Rousseau de 1884 sur les syndicats et la Charte de la laïcité de 2013",
+      "Aucun texte juridique, car l’article 11 de la DDHC rend la liberté d’expression absolue"
+    ],
+    "answer": 0,
+    "explanation": "Conformément aux articles 4 et 11 de la DDHC, la liberté d’expression s’arrête là où elle nuit à autrui : diffuser l’image d’un mineur sans accord (art. 9 du Code civil) avec insultes et fausses accusations relève de l’injure et de la diffamation (loi de 1881)."
+  },
+  "emc4_lib::5": {
+    "expectedHeading": "Pièges classiques à éviter en EMC",
+    "question": "Quelle phrase évite les confusions classiques évaluées en contrôle d’EMC sur les libertés ?",
+    "options": [
+      "La diffamation est une simple insulte grossière sans mention d’aucun fait précis",
+      "Un pseudonyme en ligne n’empêche pas la police d’identifier l’auteur sur réquisition judiciaire",
+      "Le secret de la correspondance et la liberté de conscience sont des libertés collectives",
+      "La neutralité de la loi de 1905 interdit aux adultes d’exprimer leur foi dans la rue"
+    ],
+    "answer": 1,
+    "explanation": "En ligne, l’anonymat d’un pseudonyme est levé sur réquisition judiciaire via les données de connexion. De plus, la diffamation impute un fait précis, la conscience relève des libertés individuelles et la loi de 1905 encadre l’État, pas les passants adultes."
+  },
+  "emc4_just::0": {
+    "expectedHeading": "Le rôle du droit et les principes fondamentaux d’un État de droit",
+    "question": "Dans un État de droit, que garantit précisément la présomption d’innocence (article 9 de la DDHC) ?",
+    "options": [
+      "Toute personne soupçonnée reste réputée innocente tant qu’un tribunal ne l’a pas déclarée coupable",
+      "La personne accusée doit elle-même apporter la preuve matérielle qu’elle n’a rien commis",
+      "Le gouvernement peut ordonner au juge du siège de condamner immédiatement un suspect",
+      "Un citoyen victime d’un vol peut se faire justice lui-même avant l’arrivée de la police"
+    ],
+    "answer": 0,
+    "explanation": "L’article 9 de la DDHC place la charge de la preuve sur l’accusation : nul n’est coupable avant un jugement définitif rendu par des juges indépendants après un débat contradictoire avec un avocat."
+  },
+  "emc4_just::1": {
+    "expectedHeading": "L’organisation des juridictions: justice civile, pénale et administrative",
+    "question": "Devant quelle juridiction est jugé un majeur accusé d’un délit (vol, escroquerie, cyberharcèlement) ?",
+    "options": [
+      "Le tribunal administratif, chargé de régler les litiges avec la mairie ou la préfecture",
+      "Le conseil de prud’hommes, qui accorde des dommages et intérêts au civil",
+      "Le tribunal correctionnel, compétent au pénal pour les délits passibles jusqu’à 10 ans de prison"
+    ],
+    "answer": 2,
+    "explanation": "La justice pénale classe les infractions en contraventions (tribunal de police), délits (tribunal correctionnel) et crimes (cour d’assises avec jury populaire, ou cour criminelle)."
+  },
+  "emc4_just::2": {
+    "expectedHeading": "Les acteurs d’un procès pénal: qui fait quoi dans la salle d’audience?",
+    "question": "Dans une salle d’audience pénale, quelle fonction précise distingue le procureur de la République du magistrat du siège ?",
+    "options": [
+      "Le procureur plaide pour la défense de l’accusé, tandis que le juge du siège représente la victime",
+      "Le procureur poursuit et requiert une peine au nom de la société sans juger ; le siège tranche l’affaire",
+      "Le procureur délibère en secret et prononce la condamnation à la place du président du tribunal",
+      "Le procureur se contente d’authentifier par écrit les débats à la manière du greffier"
+    ],
+    "answer": 1,
+    "explanation": "Appartenant au parquet (« magistrature debout »), le procureur défend l’intérêt général en dirigeant l’enquête et en proposant une peine, mais seuls les juges du siège (« magistrature assise ») décident du verdict."
+  },
+  "emc4_just::3": {
+    "expectedHeading": "La justice pénale des mineurs (CJPM 2021) et la protection de l’enfance",
+    "question": "D’après le Code de la justice pénale des mineurs (CJPM, 2021), quel seuil d’âge fixe la présomption de discernement, et qui assume les indemnisations civiles ?",
+    "options": [
+      "La présomption de discernement est fixée à 16 ans, et le mineur paie seul tous les dégâts",
+      "La présomption est fixée à 10 ans, et les parents purgent la peine de prison à sa place",
+      "Il n’existe aucune distinction d’âge avant 18 ans et les audiences ont lieu en public",
+      "Elle est fixée à 13 ans, avec priorité éducative, et les parents restent civilement responsables"
+    ],
+    "answer": 3,
+    "explanation": "Depuis 2021, le CJPM présume le discernement à partir de 13 ans, privilégie les mesures éducatives (PJJ) à huis clos avec avocat obligatoire, et distingue responsabilité pénale personnelle du mineur et responsabilité civile des parents (qui indemnisent)."
+  },
+  "emc4_just::4": {
+    "expectedHeading": "Méthode EMC: analyser une situation judiciaire impliquant un mineur",
+    "question": "Dans le cas pratique de Lucas (14 ans, vitres d’abribus brisées et filmées), devant quelle juridiction comparaît-il et dans quelles conditions ?",
+    "options": [
+      "Sans procès devant le tribunal correctionnel, car les images de vidéosurveillance prouvent déjà sa culpabilité",
+      "En audience publique devant la cour d’assises des mineurs, sans assistance d’un avocat",
+      "À huis clos avec un avocat obligatoire devant le juge des enfants ou le tribunal pour enfants"
+    ],
+    "answer": 2,
+    "explanation": "Un mineur de 14 ans bénéficie de la présomption d’innocence (art. 9 DDHC) et relève obligatoirement d’une juridiction spécialisée à huis clos avec avocat, prioritairement pour une mesure éducative de réparation."
+  },
+  "emc4_just::5": {
+    "expectedHeading": "Pièges classiques à éviter au contrôle",
+    "question": "Quelle affirmation rectifie une confusion classique entre cour d’appel, Cour de cassation et juge des enfants ?",
+    "options": [
+      "La cour d’appel rejuge faits et droit, la Cour de cassation contrôle la loi, et le juge des enfants protège au civil",
+      "La Cour de cassation constitue un troisième degré qui réinterroge les témoins pour rejuger tous les faits",
+      "La cour d’appel ne peut jamais rejuger une affaire pénale déjà tranchée par le tribunal correctionnel",
+      "Le juge des enfants exerce uniquement une mission pénale de sanction sans lien avec la protection de l’ASE"
+    ],
+    "answer": 0,
+    "explanation": "La cour d’appel réexamine entièrement l’affaire (2nd degré) tandis que la Cour de cassation vérifie l’application des règles de droit ; enfin, le juge des enfants protège aussi au civil les mineurs en danger (assistance éducative, ASE, numéro 119)."
+  }
+}

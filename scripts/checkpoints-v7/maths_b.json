@@ -1,0 +1,586 @@
+{
+  "m_geo::0": {
+    "expectedHeading": "Théorème de Thalès dans le triangle: configuration et rapports",
+    "question": "Dans un triangle ABC, on a M ∈ [AB], N ∈ [AC] et (MN) // (BC). Quelle égalité de rapports donne le théorème de Thalès ?",
+    "options": [
+      "AM/AB = AN/AC = BC/MN",
+      "AM/AB = AN/AC = MN/BC",
+      "AM/MN = AN/BC = AB/AC",
+      "AM/AC = AN/AB = MN/BC"
+    ],
+    "answer": 1,
+    "explanation": "Les trois rapports partent du petit triangle AMN au numérateur vers le grand triangle ABC au dénominateur : les deux premiers partent du sommet commun A (AM/AB et AN/AC) et le troisième compare les côtés parallèles (MN/BC)."
+  },
+  "m_geo::1": {
+    "expectedHeading": "Calculer une longueur avec Thalès: rédaction et piège du segment partiel",
+    "question": "Dans un triangle ABC, M ∈ [AB], N ∈ [AC] et (MN) // (BC). On donne AM = 4 cm, MB = 8 cm et BC = 15 cm. Que vaut MN ?",
+    "options": [
+      "7,5 cm",
+      "10 cm",
+      "5 cm"
+    ],
+    "answer": 2,
+    "explanation": "Il faut d’abord calculer le grand côté entier AB = AM + MB = 4 + 8 = 12 cm, jamais utiliser le segment partiel MB. Par Thalès, 4/12 = MN/15, donc MN = (4 × 15) ÷ 12 = 5 cm."
+  },
+  "m_geo::2": {
+    "expectedHeading": "Agrandissement et réduction de rapport k: longueurs, aires et volumes",
+    "question": "On réalise un agrandissement de rapport k = 3 d’une figure d’aire 12 cm² possédant un angle de 50°. Quelles sont les nouvelles valeurs ?",
+    "options": [
+      "Aire = 108 cm² et angle = 50°",
+      "Aire = 36 cm² et angle = 50°",
+      "Aire = 108 cm² et angle = 150°",
+      "Aire = 324 cm² et angle = 50°"
+    ],
+    "answer": 0,
+    "explanation": "Dans un agrandissement de rapport k = 3, les mesures d’angles sont conservées (50°) et les aires sont multipliées par k² = 3² = 9, soit 12 × 9 = 108 cm²."
+  },
+  "m_geo::3": {
+    "expectedHeading": "Synthèse des applications concrètes et check-list au DST",
+    "question": "En modélisme à l’échelle de réduction k = 1/87, quelle longueur mesure la maquette d’un wagon réel de 26,1 m (et pourquoi convertir d’abord) ?",
+    "options": [
+      "0,3 cm, car on divise 26,1 par 87 sans changer d’unité",
+      "30 cm, après avoir converti 26,1 m en 2 610 cm puis divisé par 87",
+      "2 270,7 m, car on multiplie la longueur réelle par 87"
+    ],
+    "answer": 1,
+    "explanation": "Toutes les longueurs doivent être converties dans la même unité avant d’appliquer la formule : 26,1 m = 2 610 cm, puis une réduction de rapport 1/87 donne 2 610 ÷ 87 = 30 cm."
+  },
+  "m4_quadri::0": {
+    "expectedHeading": "Définition, nommage circulaire et propriétés du parallélogramme",
+    "question": "Dans un parallélogramme ABCD, l’angle Â mesure 68°. Que valent les angles Ĉ et B̂, et quelles sont les diagonales ?",
+    "options": [
+      "Ĉ = 112°, B̂ = 68°, diagonales [AB] et [CD]",
+      "Ĉ = 68°, B̂ = 112°, diagonales [AC] et [BD]",
+      "Ĉ = 68°, B̂ = 68°, diagonales [AC] et [BD]",
+      "Ĉ = 112°, B̂ = 112°, diagonales [AD] et [BC]"
+    ],
+    "answer": 1,
+    "explanation": "En suivant le nommage circulaire ABCD, les diagonales sont [AC] et [BD]. Les angles opposés sont égaux (Ĉ = Â = 68°) et deux angles consécutifs sont supplémentaires (B̂ = 180° − 68° = 112°)."
+  },
+  "m4_quadri::1": {
+    "expectedHeading": "Démontrer qu’un quadrilatère est un parallélogramme: les 5 critères",
+    "question": "Parmi les informations suivantes sur un quadrilatère ABCD, laquelle suffit TOUJOURS à prouver qu’il est un parallélogramme (sans devoir préciser « non croisé ») ?",
+    "options": [
+      "(AB) // (DC) et AD = BC",
+      "AB = DC et AD = BC uniquement",
+      "Un seul couple d’angles opposés mesure 90°",
+      "Les diagonales [AC] et [BD] ont le même milieu"
+    ],
+    "answer": 3,
+    "explanation": "Un quadrilatère dont les diagonales se coupent en leur milieu est automatiquement non croisé et est un parallélogramme. En revanche, (AB) // (DC) avec AD = BC peut former un trapèze isocèle, et AB = DC avec AD = BC peut former un quadrilatère croisé."
+  },
+  "m4_quadri::2": {
+    "expectedHeading": "Utiliser un parallélogramme connu comme tremplin de démonstration",
+    "question": "On sait déjà que KLMN est un parallélogramme de centre O, avec KL = 8 cm et KM = 13 cm. Quelle affirmation peut-on en déduire directement ?",
+    "options": [
+      "NM = 8 cm et O est le milieu de [KM], donc KO = 6,5 cm",
+      "LM = 8 cm et les diagonales [KM] et [LN] sont perpendiculaires",
+      "KM = LN = 13 cm car un parallélogramme a toujours ses diagonales égales"
+    ],
+    "answer": 0,
+    "explanation": "Dans un parallélogramme, les côtés opposés [KL] et [NM] ont la même longueur (8 cm) et les diagonales [KM] et [LN] se coupent en leur milieu O (KO = 13 ÷ 2 = 6,5 cm), sans être forcément égales ni perpendiculaires."
+  },
+  "m4_quadri::3": {
+    "expectedHeading": "Du parallélogramme au rectangle, au losange et au carré",
+    "question": "Si un parallélogramme possède deux côtés consécutifs de même longueur ET un angle droit, quelle est sa nature précise et combien d’axes de symétrie possède-t-il ?",
+    "options": [
+      "Un losange uniquement, avec 2 axes de symétrie",
+      "Un rectangle uniquement, avec 2 axes de symétrie",
+      "Un carré, avec 4 axes de symétrie",
+      "Un parallélogramme quelconque, sans axe de symétrie"
+    ],
+    "answer": 2,
+    "explanation": "Un parallélogramme avec 2 côtés consécutifs égaux est un losange, et avec 1 angle droit c’est un rectangle : en cumulant les deux, c’est un carré, qui possède 4 axes de symétrie."
+  },
+  "m4_quadri::4": {
+    "expectedHeading": "Carte mentale et stratégie de choix selon les codages de l’énoncé",
+    "question": "Tu sais déjà qu’un quadrilatère est un losange et tu veux prouver que c’est un carré selon la carte mentale des codages. Quelle unique propriété supplémentaire suffit-il de démontrer ?",
+    "options": [
+      "Que ses diagonales se coupent en leur milieu",
+      "Que ses diagonales sont perpendiculaires",
+      "Que ses quatre côtés ont la même longueur",
+      "Qu’il possède un angle droit (ou des diagonales de même longueur)"
+    ],
+    "answer": 3,
+    "explanation": "Un losange a déjà ses diagonales de même milieu, perpendiculaires, et ses 4 côtés égaux : il ne lui manque qu’une propriété du rectangle (1 angle droit ou des diagonales de même longueur) pour être un carré."
+  },
+  "m4_quadri::5": {
+    "expectedHeading": "Rédactions attendues au DST (bonus rectangle FIED) et pièges classiques",
+    "question": "Pourquoi est-il faux de conclure directement qu’un quadrilatère quelconque est un rectangle uniquement parce que ses diagonales ont la même longueur (ou un losange uniquement parce qu’elles sont perpendiculaires) ?",
+    "options": [
+      "Parce qu’un trapèze isocèle a aussi des diagonales égales et un cerf-volant a aussi des diagonales perpendiculaires : il faut d’abord prouver l’étape « parallélogramme »",
+      "Parce que les diagonales d’un rectangle sont toujours perpendiculaires et jamais de même longueur",
+      "Parce qu’il faut d’abord vérifier que les quatre côtés sont de longueurs toutes différentes"
+    ],
+    "answer": 0,
+    "explanation": "Sans l’étape préalable « parallélogramme » (diagonales de même milieu), des diagonales égales peuvent former un trapèze isocèle et des diagonales perpendiculaires un cerf-volant."
+  },
+  "m4_cosinus::0": {
+    "expectedHeading": "Repérer l’hypoténuse et le côté adjacent dans un triangle rectangle",
+    "question": "Dans le triangle TIR rectangle en I, quels sont respectivement l’hypoténuse et le côté adjacent à l’angle aigu T̂ ?",
+    "options": [
+      "Hypoténuse [IR] et côté adjacent [IT]",
+      "Hypoténuse [TR] et côté adjacent [IT]",
+      "Hypoténuse [TR] et côté adjacent [IR]",
+      "Hypoténuse [IT] et côté adjacent [TR]"
+    ],
+    "answer": 1,
+    "explanation": "L’hypoténuse [TR] fait face à l’angle droit en I. Le côté de l’angle droit qui touche le sommet T est [IT] : c’est donc le côté adjacent à T̂ (tandis que [IR] est adjacent à R̂)."
+  },
+  "m4_cosinus::1": {
+    "expectedHeading": "Définition du cosinus, propriétés fondamentales et réglage Degrés",
+    "question": "Si l’on double toutes les longueurs d’un triangle rectangle ayant un angle de 60°, que devient cos(60°) et dans quel mode doit être réglée la calculatrice ?",
+    "options": [
+      "cos(60°) reste égal à 0,5 (sans unité) et la calculatrice doit être en mode DEG",
+      "cos(60°) est doublé pour valoir 1 et la calculatrice doit être en mode RAD",
+      "cos(60°) vaut 0,5 cm et la calculatrice doit être en mode GRAD"
+    ],
+    "answer": 0,
+    "explanation": "Le cosinus est un quotient sans unité qui ne dépend que de l’angle (le facteur d’agrandissement k se simplifie), donc cos(60°) = 0,5 reste inchangé, avec la calculatrice réglée en degrés (DEG)."
+  },
+  "m4_cosinus::2": {
+    "expectedHeading": "Les trois situations de calcul avec l’astuce du produit en croix",
+    "question": "Dans un triangle rectangle, tu connais l’angle aigu Â = 35° et son côté adjacent (6 cm), et tu cherches l’hypoténuse. Quelle opération donne le produit en croix ?",
+    "options": [
+      "hypoténuse = 6 × cos(35°)",
+      "hypoténuse = cos(35°) ÷ 6",
+      "hypoténuse = 6 ÷ cos(35°)",
+      "hypoténuse = arccos(6)"
+    ],
+    "answer": 2,
+    "explanation": "Dans cos(35°)/1 = 6/hypoténuse, le produit en croix isole le dénominateur : hypoténuse = 6 ÷ cos(35°), ce qui donne bien une longueur supérieure à 6 cm."
+  },
+  "m4_cosinus::3": {
+    "expectedHeading": "Calculer une longueur: rédactions modèles (OAB et cône de sel OES)",
+    "question": "Pour calculer le côté de l’angle droit OA dans le triangle OAB rectangle en O (hypoténuse AB = 5,2 cm et Â = 42°), quelle est la valeur exacte avant l’arrondi et quel contrôle valide OA ≈ 3,86 cm ?",
+    "options": [
+      "OA = 5,2 ÷ cos(42°) cm, et on vérifie que le résultat dépasse 5,2 cm",
+      "OA = 5,2 × cos(42°) cm, et on vérifie que 3,86 cm est bien plus court que l’hypoténuse 5,2 cm",
+      "OA = cos(42°) ÷ 5,2 cm, et on vérifie que le résultat est compris entre 0 et 1"
+    ],
+    "answer": 1,
+    "explanation": "Comme cos(OÂB) = OA/AB, la valeur exacte est OA = 5,2 × cos(42°) cm (≈ 3,86 cm), et on contrôle que le côté de l’angle droit reste strictement inférieur à l’hypoténuse AB = 5,2 cm."
+  },
+  "m4_cosinus::4": {
+    "expectedHeading": "Calculer la mesure d’un angle aigu et déjouer le piège de l’angle indirect",
+    "question": "Dans le triangle RST rectangle en S, on connaît RS = 3 cm et l’hypoténuse RT = 6 cm, et on cherche l’angle aigu T̂ (en face de [RS]). Comment le trouver avec le cosinus ?",
+    "options": [
+      "Calculer arccos(3 ÷ 6) = 60°, car cos(T̂) = RS / RT",
+      "Calculer d’abord R̂ = arccos(3 ÷ 6) = 60° grâce au côté adjacent [RS], puis T̂ = 90° − 60° = 30°",
+      "Calculer d’abord R̂ = arccos(3 ÷ 6) = 60°, puis T̂ = 180° − 60° = 120°",
+      "Calculer arccos(6 ÷ 3) puis diviser par 2"
+    ],
+    "answer": 1,
+    "explanation": "[RS] est adjacent à R̂ (et opposé à T̂). On calcule donc cos(R̂) = 3/6 = 0,5 soit R̂ = 60°, puis on utilise la complémentarité des angles aigus dans le triangle rectangle : T̂ = 90° − 60° = 30°."
+  },
+  "m4_cosinus::5": {
+    "expectedHeading": "Applications concrètes dans la vraie vie et erreurs fréquentes au DST",
+    "question": "Une élève tape arccos(6 ÷ 5,9) pour trouver la pente d’une rampe d’accès de 6 m couvrant 5,9 m au sol, et sa calculatrice affiche « Math ERROR ». Pourquoi ?",
+    "options": [
+      "Parce qu’elle a inversé la fraction en faisant hypoténuse ÷ adjacent, ce qui donne un nombre supérieur à 1",
+      "Parce que le cosinus d’un angle aigu doit toujours être saisi avec le symbole °",
+      "Parce qu’elle aurait dû arrondir 5,9 ÷ 6 à 0,98 avant d’utiliser arccos"
+    ],
+    "answer": 0,
+    "explanation": "Le côté adjacent (5,9 m) va au numérateur et l’hypoténuse (6 m) au dénominateur : arccos(5,9 ÷ 6) ≈ 10,5°. Inverser le rapport donne un nombre supérieur à 1, impossible pour un cosinus."
+  },
+  "m4_cosinus::6": {
+    "expectedHeading": "Rigueur trigonométrique : côté adjacent, calculatrice en DEG et rédaction DST",
+    "question": "Dans un triangle rectangle, quelle valeur de cos(Â) est impossible pour un angle aigu ?",
+    "options": [
+      "0,8",
+      "0,5",
+      "1,25"
+    ],
+    "answer": 2,
+    "explanation": "L’hypoténuse étant strictement plus longue que le côté adjacent, le cosinus d’un angle aigu est toujours strictement compris entre 0 et 1 : 1,25 est donc impossible."
+  },
+  "m4_transfo::0": {
+    "expectedHeading": "La translation: glissement rectiligne, vecteur et construction",
+    "question": "Si B’ est l’image de B par la translation qui transforme A en A’ (avec B non aligné avec A et A’), quel quadrilatère est un parallélogramme ?",
+    "options": [
+      "ABA’B’",
+      "AA’BB’",
+      "AB’A’B",
+      "ABB’A’"
+    ],
+    "answer": 3,
+    "explanation": "En suivant le contour dans l’ordre, on va de A à B, puis de B à B’ (même déplacement que de A vers A’), puis de B’ à A’ : c’est donc ABB’A’ qui est un parallélogramme."
+  },
+  "m4_transfo::1": {
+    "expectedHeading": "Propriétés de conservation et comparaison des transformations du collège",
+    "question": "Parmi les trois isométries du collège, quelle est la seule qui inverse l’orientation des figures (effet miroir) et dont l’image d’une droite (d) est en général sécante à (d) ?",
+    "options": [
+      "La symétrie axiale",
+      "La symétrie centrale",
+      "La translation"
+    ],
+    "answer": 0,
+    "explanation": "Contrairement à la symétrie centrale (demi-tour) et à la translation (glissement), la symétrie axiale correspond à un pliage : elle inverse l’orientation et l’image d’une droite n’est parallèle à (d) que si (d) est parallèle à l’axe."
+  },
+  "m4_transfo::2": {
+    "expectedHeading": "Triangles égaux (superposables) et les trois cas d’égalité",
+    "question": "Pourquoi deux triangles ayant leurs trois angles égaux deux à deux (par exemple deux triangles équilatéraux de côtés 3 cm et 8 cm) ne sont-ils pas forcément des triangles égaux ?",
+    "options": [
+      "Parce que les critères d’égalité (CCC, CAC, ACA) exigent au moins une égalité de longueur : avoir les mêmes angles prouve seulement qu’ils sont semblables",
+      "Parce qu’il faut aussi que les deux triangles aient le même périmètre, même si leurs angles sont différents",
+      "Parce que deux triangles équilatéraux ne peuvent jamais être superposés, même avec des côtés égaux"
+    ],
+    "answer": 0,
+    "explanation": "Des angles égaux deux à deux assurent seulement la même forme (triangles semblables). Pour être égaux (superposables), il faut en plus au moins une égalité de longueur (CCC, CAC ou ACA)."
+  },
+  "m4_transfo::3": {
+    "expectedHeading": "Triangles semblables: angles égaux et proportionnalité des côtés",
+    "question": "Un triangle a pour côtés 9 cm, 5 cm et 7 cm, et un second a pour côtés 14 cm, 10 cm et 18 cm. Comment vérifier s’ils sont semblables et que conclut-on ?",
+    "options": [
+      "On divise dans l’ordre de l’énoncé (14÷9 ≠ 10÷5), donc ils ne sont pas semblables",
+      "On range d’abord les côtés par ordre croissant (5, 7, 9 et 10, 14, 18) : 10÷5 = 14÷7 = 18÷9 = 2, donc ils sont semblables",
+      "On compare seulement les deux plus petits côtés (10÷5 = 14÷7 = 2), le troisième est automatiquement proportionnel"
+    ],
+    "answer": 1,
+    "explanation": "Il faut toujours trier les trois longueurs dans l’ordre croissant avant de comparer les trois quotients : ici 10÷5 = 14÷7 = 18÷9 = 2, les côtés sont proportionnels donc les triangles sont semblables."
+  },
+  "m4_transfo::4": {
+    "expectedHeading": "Méthode complète sur l’exercice du contrôle court (triangles retournés)",
+    "question": "Dans les triangles semblables ABC et EDC (où l’angle Ĉ est commun et CDÊ = AB̂C, avec (DE) non parallèle à (AB)), quel est le côté homologue à [DC] ?",
+    "options": [
+      "Le côté [AC], car le point D appartient au segment [AC]",
+      "Le côté [AB], car il est situé en face de l’angle Ĉ",
+      "Le côté [BC], car les sommets homologues alignés sont E ↔ A, D ↔ B et C ↔ C"
+    ],
+    "answer": 2,
+    "explanation": "Les triangles sont retournés : comme Ĉ ↔ Ĉ et D̂ ↔ B̂, le sommet E correspond à A. En superposant EDC sur ABC, le côté [DC] correspond bien à [BC] (et non à [AC])."
+  },
+  "m4_transfo::5": {
+    "expectedHeading": "Lien avec Thalès, effet sur les aires et pièges classiques au contrôle",
+    "question": "Un triangle T’ est une réduction d’un triangle T de rapport k = 0,3. Par quel facteur l’aire de T est-elle multipliée, et comment tester sans erreur la proportionnalité de deux triangles ?",
+    "options": [
+      "L’aire est multipliée par 0,3, et on compare des quotients arrondis au dixième",
+      "L’aire est multipliée par 0,3² = 0,09, et on compare les produits en croix exacts sans arrondir",
+      "L’aire est multipliée par 0,6, car un triangle possède une base et une hauteur",
+      "L’aire est divisée par 0,09, et on additionne les longueurs des côtés"
+    ],
+    "answer": 1,
+    "explanation": "Quand les longueurs sont multipliées par k = 0,3, base et hauteur sont multipliées par 0,3, donc l’aire est multipliée par 0,3² = 0,09. Pour tester la proportionnalité, on compare toujours les produits en croix exacts."
+  },
+  "m4_espace::0": {
+    "expectedHeading": "Rappels indispensables: aires planes, solides droits et unités de volume",
+    "question": "Combien de litres d’eau contient un réservoir de 2,4 m³, et de combien de rangs décale-t-on la virgule à chaque saut d’unité de volume ?",
+    "options": [
+      "240 L, car on décale la virgule de 2 rangs (× 100)",
+      "24 L, car 1 m³ vaut 10 dm³",
+      "2 400 L, car on décale la virgule de 3 rangs (1 m³ = 1 000 dm³ = 1 000 L)"
+    ],
+    "answer": 2,
+    "explanation": "Pour passer des m³ aux dm³, chaque unité de volume vaut 1 000 fois la suivante (3 rangs de virgule) : 2,4 m³ = 2 400 dm³ = 2 400 L."
+  },
+  "m4_espace::1": {
+    "expectedHeading": "Pyramide et cône de révolution: vocabulaire, hauteur et formule du tiers",
+    "question": "Quel est le volume exact d’un cône de révolution de rayon r = 6 cm et de hauteur h = 5 cm ?",
+    "options": [
+      "180π cm³",
+      "60π cm³",
+      "10π cm³",
+      "30π cm³"
+    ],
+    "answer": 1,
+    "explanation": "Le volume d’un cône vaut le tiers du cylindre de même base et même hauteur : V = (π × r² × h) ÷ 3 = (π × 6² × 5) ÷ 3 = 180π ÷ 3 = 60π cm³."
+  },
+  "m4_espace::2": {
+    "expectedHeading": "Résoudre un problème d’espace en DST: pyramide extraite et transvasement",
+    "question": "Dans un problème de transvasement avec un vase conique de diamètre 10 cm, un élève utilise 10 cm à la place du rayon 5 cm dans V = (π × r² × h) ÷ 3. Quel est l’impact sur le volume calculé ?",
+    "options": [
+      "Le volume obtenu est multiplié par 2",
+      "Le volume obtenu est divisé par 2",
+      "Le volume obtenu est multiplié par 4 (car 2² = 4)"
+    ],
+    "answer": 2,
+    "explanation": "Comme le rayon est élevé au carré dans la formule du cône, remplacer r par le diamètre 2r remplace r² par (2r)² = 4r², ce qui multiplie faussement le volume par 4."
+  },
+  "m4_espace::3": {
+    "expectedHeading": "Génératrice et construction du patron d’un cône de révolution",
+    "question": "Pour construire le patron d’un cône de révolution de rayon r = 8 cm et de hauteur h = 6 cm, quels sont le rayon g (génératrice) et l’angle α du secteur circulaire ?",
+    "options": [
+      "g = 14 cm et α = 205°",
+      "g = 10 cm et α = 216°",
+      "g = 6 cm et α = 270°",
+      "g = 10 cm et α = 288°"
+    ],
+    "answer": 3,
+    "explanation": "Par Pythagore, g² = h² + r² = 6² + 8² = 100 donc la génératrice vaut g = 10 cm. L’arc devant égaler le périmètre de base 2πr, l’angle du secteur vaut α = 360° × (r ÷ g) = 360° × 8 ÷ 10 = 288°."
+  },
+  "m4_espace::4": {
+    "expectedHeading": "Se repérer dans un pavé droit: abscisse, ordonnée et altitude",
+    "question": "Dans un pavé droit où l’origine choisie est le sommet H, avec 5 graduations vers G (abscisse), 2 vers E (ordonnée) et 3 vers C (altitude/cote), quelles sont les coordonnées du sommet C ?",
+    "options": [
+      "(3 ; 0 ; 0)",
+      "(0 ; 3 ; 0)",
+      "(0 ; 0 ; 3)",
+      "(5 ; 2 ; 3)"
+    ],
+    "answer": 2,
+    "explanation": "Un point de l’espace est repéré par le triplet ordonné (abscisse ; ordonnée ; altitude). Comme C est situé directement à 3 unités sur le 3e axe issu de H, ses coordonnées sont C(0 ; 0 ; 3)."
+  },
+  "m4_espace::5": {
+    "expectedHeading": "Se repérer sur une sphère: coordonnées géographiques terrestres",
+    "question": "Deux villes ont pour coordonnées géographiques (45° N ; 65° O) et (45° N ; 0°). Que partagent-elles sur le globe terrestre ?",
+    "options": [
+      "Elles sont sur le même méridien (45° N mesure la longitude par rapport à Greenwich)",
+      "Elles sont sur le même parallèle à 45° Nord de l’Équateur, et la seconde se trouve sur le méridien de Greenwich (0°)",
+      "Elles sont toutes les deux sur l’Équateur, dans des hémisphères Est et Ouest opposés"
+    ],
+    "answer": 1,
+    "explanation": "La première coordonnée est la latitude (Nord/Sud par rapport à l’Équateur, de 0° à 90°) : ayant toutes deux 45° N, elles sont sur le même parallèle. La seconde est la longitude (0° sur le méridien de Greenwich)."
+  },
+  "m4_grandeurs::0": {
+    "expectedHeading": "Reconnaître la proportionnalité, quatrième proportionnelle et graphique",
+    "question": "Sur un graphique repéré, quelle condition précise permet d’affirmer que deux grandeurs représentées sont proportionnelles ?",
+    "options": [
+      "Les points sont alignés sur une droite passant exactement par l’origine O(0 ; 0)",
+      "Les points forment une droite croissante, même si elle coupe l’axe vertical à 5",
+      "La courbe monte régulièrement sans jamais redescendre"
+    ],
+    "answer": 0,
+    "explanation": "La proportionnalité se traduit graphiquement par des points alignés avec l’origine O(0 ; 0) du repère : une droite ne passant pas par l’origine ne représente pas une situation proportionnelle."
+  },
+  "m4_grandeurs::1": {
+    "expectedHeading": "Grandeurs quotients: vitesse, débit, masse volumique et prix unitaire",
+    "question": "Un cycliste parcourt 81 km en 2 h 15 min. Quelles sont ses vitesses moyennes en km/h et en m/s ?",
+    "options": [
+      "37,7 km/h et 10,5 m/s (en prenant 2 h 15 min = 2,15 h)",
+      "36 km/h et 129,6 m/s (on multiplie par 3,6)",
+      "36 km/h et 10 m/s (car 2 h 15 min = 2,25 h et on divise par 3,6)"
+    ],
+    "answer": 2,
+    "explanation": "Comme 15 min = 15 ÷ 60 = 0,25 h, la durée vaut 2,25 h, donc v = 81 ÷ 2,25 = 36 km/h. Pour convertir des km/h en m/s, on divise par 3,6 : 36 ÷ 3,6 = 10 m/s."
+  },
+  "m4_grandeurs::2": {
+    "expectedHeading": "Grandeurs produits: énergie électrique (kWh), surfaces et trafic",
+    "question": "Un radiateur électrique de puissance 2 000 W fonctionne pendant 2 h 30 min. Quelle énergie consomme-t-il ?",
+    "options": [
+      "5 kWh",
+      "5 kW/h",
+      "4,6 kWh",
+      "5 000 kWh"
+    ],
+    "answer": 0,
+    "explanation": "On convertit d’abord 2 000 W = 2 kW et 2 h 30 min = 2,5 h. L’énergie est une grandeur produit : E = P × t = 2 × 2,5 = 5 kWh (et jamais « kW/h »)."
+  },
+  "m4_grandeurs::3": {
+    "expectedHeading": "Échelle d’un plan, d’une carte routière ou d’une vue au microscope",
+    "question": "Sur une carte routière à l’échelle 1 / 250 000, deux villes sont distantes de 6 cm. Quelle est la distance réelle en kilomètres ?",
+    "options": [
+      "1,5 km",
+      "15 km",
+      "1 500 km",
+      "150 km"
+    ],
+    "answer": 1,
+    "explanation": "1 cm sur la carte représente 250 000 cm réels, donc 6 cm représentent 6 × 250 000 = 1 500 000 cm. Comme 1 km = 100 000 cm (5 rangs), la distance réelle vaut 1 500 000 ÷ 100 000 = 15 km."
+  },
+  "m4_annales_dst::0": {
+    "expectedHeading": "Piloter un DST de 55 minutes (et le contrôle bilan de 2 h) en conditions réelles",
+    "question": "Lors d’un DST de 55 minutes en classe, quelle stratégie te permet de sécuriser un maximum de points sur ta copie ?",
+    "options": [
+      "Écrire uniquement le résultat final avec son unité comme sur le portail, sans perdre de temps à rédiger les hypothèses ni le nom du théorème",
+      "Rester sur une question bonus difficile jusqu’à la résoudre complètement avant de passer aux autres exercices",
+      "Lire le barème en 3 minutes, sécuriser d’abord les exercices accessibles en rédigeant (hypothèses, propriété, calcul, conclusion avec unité) et ne jamais rester bloqué plus de 5 minutes"
+    ],
+    "answer": 2,
+    "explanation": "En classe, jusqu’à la moitié des points récompense la rédaction (hypothèses, nom exact de la propriété, calcul détaillé, conclusion avec unité). Sécuriser d’abord les exercices indépendants évite de perdre du temps sur un blocage isolé."
+  },
+  "m4_annales_dst::1": {
+    "expectedHeading": "Rédactions officielles attendues en géométrie plane et dans l’espace",
+    "question": "Dans un triangle ABC où le plus long côté est [AC], on calcule séparément AC² = 19 600 et AB² + BC² = 19 625. Quel outil exact faut-il citer pour conclure ?",
+    "options": [
+      "La contraposée du théorème de Pythagore, pour prouver que le triangle ABC n’est pas rectangle",
+      "La réciproque du théorème de Pythagore, pour prouver que le triangle ABC n’est pas rectangle",
+      "Le théorème direct de Pythagore, en écrivant dès la première ligne AC² ≠ AB² + BC²"
+    ],
+    "answer": 0,
+    "explanation": "On sépare toujours les deux calculs. Quand on constate que AC² ≠ AB² + BC², c’est la contraposée du théorème de Pythagore (et non sa réciproque) qui prouve que le triangle n’est pas rectangle."
+  },
+  "m4_annales_dst::2": {
+    "expectedHeading": "Maîtriser les exercices sans calculatrice: fractions géantes et calcul littéral",
+    "question": "Pour démontrer en devoir surveillé qu’une égalité littérale est vraie pour TOUT nombre x, ou au contraire qu’elle est FAUSSE en général, quelle méthode est rigoureuse ?",
+    "options": [
+      "Vérifier l’égalité avec trois nombres choisis au hasard suffit à prouver qu’elle est toujours vraie",
+      "Un calcul avec la lettre x est indispensable pour prouver qu’elle est toujours vraie ; un seul contre-exemple chiffré suffit pour prouver qu’elle est fausse",
+      "Il faut obligatoirement utiliser la lettre x pour prouver qu’elle est fausse, car un exemple chiffré ne prouve rien"
+    ],
+    "answer": 1,
+    "explanation": "Tester des exemples chiffrés ne prouve jamais une égalité pour tout x (il faut un calcul littéral). En revanche, un seul contre-exemple où les deux membres donnent des valeurs différentes suffit à prouver qu’une affirmation générale est fausse."
+  },
+  "m4_annales_dst::3": {
+    "expectedHeading": "Problèmes concrets: durées, mélanges, évolutions et mise en équation",
+    "question": "Le prix d’un abonnement atteint 120 € après une hausse de 20 €. Quel est le pourcentage d’augmentation ?",
+    "options": [
+      "Environ 16,7 %, car on divise la hausse 20 € par le prix final 120 €",
+      "Environ 14,3 %, car on divise 20 € par 140 €",
+      "20 %, car on retrouve d’abord le prix initial (120 − 20 = 100 €) puis on calcule 20 ÷ 100"
+    ],
+    "answer": 2,
+    "explanation": "Un taux d’évolution se rapporte toujours au prix initial (jamais au prix final) : le prix initial valait 120 − 20 = 100 €, soit une hausse de 20 ÷ 100 = 20 %."
+  },
+  "m4_annales_dst::4": {
+    "expectedHeading": "Protocole d’auto-contrôle en 5 minutes et points vérifiés des corrigés de 4e",
+    "question": "Lors des 5 minutes d’auto-contrôle en fin de DST, comment vérifier rapidement que ton développement de A = (−3x + 1)(2x − 1) − (4 − 2x) ne contient aucune erreur de signe ?",
+    "options": [
+      "En testant une valeur comme x = −1 dans l’expression de départ ET dans ta forme développée réduite pour vérifier qu’elles donnent le même résultat",
+      "En arrondissant toutes les fractions et les racines carrées au centième",
+      "En vérifiant uniquement que les termes en x² se sont annulés"
+    ],
+    "answer": 0,
+    "explanation": "Le test numérique éclair consiste à substituer la même valeur (ex. x = −1) dans l’expression de l’énoncé et dans la forme réduite : si les deux valeurs diffèrent, tu repères aussitôt une faute de signe."
+  },
+  "m4_annales_dst::5": {
+    "expectedHeading": "Les 10 pièges récurrents des DST de 4e à déjouer absolument",
+    "question": "Parmi les pièges classiques des DST : quel est le signe d’un produit de 1 025 facteurs non nuls dont exactement 25 sont positifs, et que vaut −6² − (−2)² ?",
+    "options": [
+      "Produit négatif et −40",
+      "Produit positif et +32",
+      "Produit positif et −40",
+      "Produit négatif et +32"
+    ],
+    "answer": 2,
+    "explanation": "Il reste 1 025 − 25 = 1 000 facteurs négatifs (nombre pair), donc le produit est positif. De plus, −6² = −36 (le carré ne porte pas sur le signe moins) et (−2)² = +4, donc −36 − 4 = −40."
+  },
+  "m4_annales_ie::0": {
+    "expectedHeading": "Réussir une Interrogation Écrite rapide (15 à 30 min) et exploiter les sujets jumeaux",
+    "question": "Selon la boucle d’entraînement des interrogations écrites (IE) de 15 à 30 minutes, comment exploiter efficacement les sujets jumeaux (versions A et B) ?",
+    "options": [
+      "Passer d’abord la première version à froid, analyser chaque erreur avec le chapitre lié, puis refaire la version jumelle trois jours plus tard (à J+3)",
+      "Lire d’abord le corrigé complet des deux versions avant de commencer pour mémoriser les résultats",
+      "Enchaîner les deux versions le même jour sans analyser ses erreurs entre les deux"
+    ],
+    "answer": 0,
+    "explanation": "La méthode des sujets jumeaux consiste à se tester à froid sur la première version, corriger immédiatement chaque hésitation via le cours ciblé, puis valider des réflexes sûrs sur la version jumelle à J+3."
+  },
+  "m4_annales_ie::1": {
+    "expectedHeading": "Automatismes mentaux: signes imbriqués, barres de fraction et puissances de 10",
+    "question": "Quel est l’inverse de la somme (1/2 + 1/3), et que vaut le quotient 10³ ÷ 10⁻² ?",
+    "options": [
+      "5 et 10¹",
+      "6/5 et 10¹",
+      "5 et 10⁵",
+      "6/5 et 10⁵"
+    ],
+    "answer": 3,
+    "explanation": "On réduit d’abord la somme en une seule fraction : 1/2 + 1/3 = 5/6, dont l’inverse est 6/5 (ne jamais additionner les inverses). Pour les puissances de 10, on soustrait les exposants : 10³ ÷ 10⁻² = 10^(3 − (−2)) = 10⁵."
+  },
+  "m4_annales_ie::2": {
+    "expectedHeading": "Rédiger court mais complet en géométrie flash (n°11 et n°12)",
+    "question": "Sans calculatrice, entre quels entiers consécutifs se situe √85, et que vaut (√85)² pour tester un triangle de côtés 6 cm, √85 cm et 11 cm ?",
+    "options": [
+      "Entre 9 et 10 (car 9² = 81 et 10² = 100), et (√85)² = 85",
+      "Entre 8 et 9 (car √85 ≈ 8,5), et (√85)² = 85²",
+      "Entre 42 et 43 (car 85 ÷ 2 = 42,5), et (√85)² = 170"
+    ],
+    "answer": 0,
+    "explanation": "On encadre 85 entre deux carrés parfaits consécutifs : 9² = 81 et 10² = 100, donc √85 est compris entre 9 et 10. Par définition, (√85)² = 85, ce qui permet de vérifier que 6² + (√85)² = 36 + 85 = 121 = 11²."
+  },
+  "m4_annales_ie::3": {
+    "expectedHeading": "Substitution, équations rapides et pourcentages sous pression (n°8, n°9, n°10)",
+    "question": "En IE sur les pourcentages, un bijou soldé à −20 % est payé 64 €. Quel calcul permet de retrouver son prix initial avant la remise ?",
+    "options": [
+      "64 × 1,20 = 76,80 €",
+      "64 ÷ 0,80 = 80 €",
+      "64 × 0,80 = 51,20 €",
+      "64 + 20 = 84 €"
+    ],
+    "answer": 1,
+    "explanation": "Une remise de 20 % correspond au coefficient multiplicateur 1 − 20/100 = 0,80. Pour retrouver le prix initial à partir du prix final, on divise : 64 ÷ 0,80 = 80 € (et jamais × 1,20)."
+  },
+  "m4_annales_ie::4": {
+    "expectedHeading": "Calculatrice scientifique, repositionnement de virgule et consignes d’arrondi",
+    "question": "Quelle est l’écriture scientifique correcte de 0,045 × 10⁻⁷, et quelle saisie calcule correctement le carré de −4 à la calculatrice ?",
+    "options": [
+      "4,5 × 10⁻⁵ et −4^2",
+      "45 × 10⁻¹⁰ et (−4)^2",
+      "4,5 × 10⁻⁹ et (−4)^2",
+      "4,5 × 10⁻⁹ et −4^2"
+    ],
+    "answer": 2,
+    "explanation": "On réécrit d’abord 0,045 = 4,5 × 10⁻², puis on additionne les exposants : −2 + (−7) = −9, soit 4,5 × 10⁻⁹. À la calculatrice, les parenthèses dans (−4)^2 sont indispensables, sinon −4^2 calcule −16."
+  },
+  "m4_annales_ie::5": {
+    "expectedHeading": "Erreurs fatales d’inattention en IE et check-list éclair de 90 secondes",
+    "question": "Lors de ta relecture éclair de 90 secondes en fin d’IE, quelle affirmation respecte les règles de vigilance (inverse/opposé et solution d’équation) ?",
+    "options": [
+      "L’inverse de −4/21 est −21/4, et une solution rationnelle d’équation s’écrit en fraction exacte (−5/3) sans tronquer à −1,66",
+      "L’inverse de −4/21 est +4/21, et une solution d’équation doit toujours être tronquée à −1,66",
+      "L’inverse de −4/21 est +21/4, et 81 km/h vaut 81 × 3,6 = 291,6 m/s"
+    ],
+    "answer": 0,
+    "explanation": "L’inverse conserve le signe négatif en retournant la fraction (−21/4, tandis que +4/21 est l’opposé). De plus, il ne faut jamais tronquer une fraction solution comme −5/3."
+  },
+  "m4_algo::0": {
+    "expectedHeading": "Variables, affectation et exécution séquentielle en Scratch",
+    "question": "Un script Scratch exécute dans l’ordre : mettre [a] à (6), ajouter (4) à [a], mettre [a] à ((a) × (2)), puis mettre [a] à (5). Quelle est la valeur finale de la variable a ?",
+    "options": [
+      "25",
+      "5",
+      "20",
+      "17"
+    ],
+    "answer": 1,
+    "explanation": "La variable a vaut successivement 6, puis 10, puis 20, mais l’instruction finale « mettre [a] à (5) » remplace intégralement son contenu par 5 (piège d’écrasement, à ne pas confondre avec « ajouter »)."
+  },
+  "m4_algo::1": {
+    "expectedHeading": "Traduire un script de calcul par une expression littérale et une équation",
+    "question": "Un script exécute : mettre [x] à (réponse), mettre [y] à ((x) + (4)), puis mettre [y] à ((2) × (y)). Quelle expression donne y en fonction de x, et quel nombre x donne 20 à la fin ?",
+    "options": [
+      "2x + 4, donc x = 8",
+      "x + 8, donc x = 12",
+      "2(x + 4) = 2x + 8, donc x = 6"
+    ],
+    "answer": 2,
+    "explanation": "L’emboîtement des blocs joue le rôle de parenthèses : la seconde instruction multiplie tout y par 2, soit 2(x + 4) = 2x + 8. On résout ensuite 2x + 8 = 20, ce qui donne 2x = 12 soit x = 6."
+  },
+  "m4_algo::2": {
+    "expectedHeading": "Instructions conditionnelles et tests booléens (« si … alors … sinon … »)",
+    "question": "Dans l’instruction conditionnelle « si (x > 12) alors [mettre r à 3 × x] sinon [mettre r à x + 8] », que vaut r lorsqu’on saisit la valeur frontière x = 12 ?",
+    "options": [
+      "20, car l’inégalité stricte 12 > 12 est fausse et seule la branche « sinon » s’exécute",
+      "36, car 12 est égal au seuil 12 donc la branche « alors » s’exécute",
+      "44, car le programme exécute d’abord « alors » puis enchaîne avec « sinon »"
+    ],
+    "answer": 0,
+    "explanation": "Les deux branches d’un bloc « si … alors … sinon … » sont mutuellement exclusives. Comme le test booléen strict 12 > 12 est faux, seule la branche « sinon » est exécutée : r = 12 + 8 = 20."
+  },
+  "m4_algo::3": {
+    "expectedHeading": "Boucles bornées, boucles conditionnelles et tableau de trace d’exécution",
+    "question": "En dressant un tableau de trace d’exécution, quelle valeur finale affiche ce script : mettre [u] à (1), puis répéter (3) fois : [mettre [u] à ((2 × u) + 3)] ?",
+    "options": [
+      "13",
+      "5",
+      "15",
+      "29"
+    ],
+    "answer": 3,
+    "explanation": "La trace tour par tour à partir de u = 1 donne : fin du tour 1 → 2×1 + 3 = 5 ; fin du tour 2 → 2×5 + 3 = 13 ; fin du tour 3 → 2×13 + 3 = 29."
+  },
+  "m4_algo::4": {
+    "expectedHeading": "Tracés géométriques au stylo: polygones réguliers et spirales",
+    "question": "Pour tracer un pentagone régulier fermé (5 côtés égaux, angle intérieur géométrique de 108°) au stylo dans Scratch, de quel angle le lutin doit-il tourner à chaque sommet ?",
+    "options": [
+      "108°, car c’est la mesure de chaque angle intérieur du pentagone",
+      "72°, car le lutin tourne de l’angle extérieur 360° ÷ 5 (180° − 108°)",
+      "60°, car 360° ÷ 6 = 60°"
+    ],
+    "answer": 1,
+    "explanation": "Pour refermer un polygone régulier à n côtés, le lutin accomplit un tour complet de 360° : il tourne à chaque sommet de l’angle extérieur 360° ÷ 5 = 72° (et non de l’angle intérieur 108°)."
+  },
+  "m4_algo::5": {
+    "expectedHeading": "Repérage et orientation du lutin sur la scène Scratch",
+    "question": "Un lutin se trouve en (−20 ; 50) après le bloc « s’orienter à (0) ». Vers où pointe-t-il, et quelles sont ses coordonnées après « ajouter (60) à x » puis « ajouter (−30) à y » ?",
+    "options": [
+      "Il pointe vers la droite et arrive en (40 ; 20)",
+      "Il pointe vers le haut et arrive en (60 ; −30)",
+      "Il pointe vers le haut et arrive en (40 ; 20)",
+      "Il pointe vers la gauche et arrive en (40 ; 80)"
+    ],
+    "answer": 2,
+    "explanation": "Dans Scratch, l’orientation 0 pointe vers le haut (90 pointe vers la droite). Les blocs « ajouter … à x/y » effectuent une translation depuis (−20 ; 50) : x = −20 + 60 = 40 et y = 50 − 30 = 20."
+  }
+}

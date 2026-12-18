@@ -1,0 +1,578 @@
+{
+  "a_5e::0": {
+    "expectedHeading": "Identité, âge et états physiques: le duel fondamental be vs have got",
+    "question": "Comment traduire sans erreur « Elle a 13 ans et elle a froid, mais elle a les yeux bleus » ?",
+    "options": [
+      "She is 13 and she is cold, but she has got blue eyes.",
+      "She has got 13 years and she has cold, but she has got blue eyes.",
+      "She is 13 and she has got cold, but she is blue eyes.",
+      "She is 13 and she has cold, but she have got blue eyes."
+    ],
+    "answer": 0,
+    "explanation": "L’âge et les sensations physiques (cold, hungry, thirsty) se construisent toujours avec be, tandis que les traits physiques (blue eyes) emploient have got / has got."
+  },
+  "a_5e::1": {
+    "expectedHeading": "Décrire un collège britannique ou une maison à Dublin: there is, there are et articles",
+    "question": "Quelle phrase respecte l’accord de « there is / there are » ainsi que les déterminants (a, an, any) ?",
+    "options": [
+      "There are a uniform shop and two classrooms, and there isn’t any stairs.",
+      "There is an uniform shop and two classrooms, and there aren’t some stairs.",
+      "There is a uniform shop and two classrooms, and there aren’t any stairs.",
+      "There are an uniform shop and two classrooms, and there aren’t any stairs."
+    ],
+    "answer": 2,
+    "explanation": "Dans une énumération, le premier nom singulier (a uniform shop, avec son consonne /j/ donc « a ») impose There is, et la forme négative plurielle prend any (aren’t any stairs)."
+  },
+  "a_5e::2": {
+    "expectedHeading": "Exprimer l'appartenance sans confondre le genre: adjectifs possessifs et génitif saxon",
+    "question": "Comment traduire « Ma sœur nettoie sa chambre et utilise l’ordinateur de mes parents » sans erreur d’appartenance ?",
+    "options": [
+      "My sister cleans his bedroom and uses the computer of my parents.",
+      "My sister cleans her bedroom and uses my parents’ computer.",
+      "My sister cleans her bedroom and uses my parents’s the computer.",
+      "My sister cleans her bedroom and uses my parent’s computer."
+    ],
+    "answer": 1,
+    "explanation": "L’adjectif possessif s’accorde avec le possesseur féminin (her bedroom), et le génitif d’un pluriel régulier en -s (parents) ne prend qu’une apostrophe sans article devant l’objet possédé."
+  },
+  "a_5e::3": {
+    "expectedHeading": "Capacités, consignes de classe et questions en WH-: can, impératif et syntaxe interrogative",
+    "question": "En classe, quelle réplique respecte les règles de l’impératif, du modal « can » et des questions en WH- ?",
+    "options": [
+      "Doesn’t run in the corridor! She can speak English, and where live you?",
+      "Don’t run in the corridor! She can speaks English, and where do you live?",
+      "No run in the corridor! She cans to speak English, and where you live?",
+      "Don’t run in the corridor! She can speak English, and where do you live?"
+    ],
+    "answer": 3,
+    "explanation": "L’impératif négatif commence par Don’t + base verbale, can reste invariable et sans « to » (can speak), et la question en WH- place l’auxiliaire do avant le sujet (where do you live?)."
+  },
+  "a_5e::4": {
+    "expectedHeading": "Vie scolaire au Royaume-Uni et dialogue résolu: réussir le premier contrôle de 4e",
+    "question": "Pour parler de la vie scolaire au Royaume-Uni sans faux-ami, quelle phrase est correcte ?",
+    "options": [
+      "My homeworks are easy, and I pass a Chemistry test at 9 am because I am good in Science.",
+      "My homework is easy, and I take a Chemistry test at 9 am because I am good at Science.",
+      "My homeworks is easy, and I take a Chemistry test at 9 am because I am good at Science.",
+      "My homework are easy, and I pass a Chemistry test at 9 am because I am good at Science."
+    ],
+    "answer": 1,
+    "explanation": "Homework est indénombrable singulier (is), « passer un contrôle » se traduit par to take a test (to pass = réussir) et « être doué en » se construit avec good at."
+  },
+  "a_5e::5": {
+    "expectedHeading": "Les six pièges francophones à éliminer dès l'évaluation diagnostique",
+    "question": "Lors de la relecture express de 20 secondes, quelle phrase emploie correctement « it’s / its » et « who’s / whose » ?",
+    "options": [
+      "It’s a big school, and its playground is sunny. Who’s that? Whose bag is this?",
+      "Its a big school, and it’s playground is sunny. Whose that? Who’s bag is this?",
+      "It’s a big school, and it’s playground is sunny. Who’s that? Whose bag is this?",
+      "It’s a big school, and its playground is sunny. Whose that? Who’s bag is this?"
+    ],
+    "answer": 0,
+    "explanation": "On met l’apostrophe dans it’s (= it is) et who’s (= who is) uniquement quand on peut développer is ; sinon, on emploie its (possessif) et whose (« à qui »)."
+  },
+  "a_pres::0": {
+    "expectedHeading": "Deux regards sur le présent: habitude permanente ou action saisie sur le vif",
+    "question": "Pour commenter une action en direct (« Chut ! Maya enregistre… ») face à une vérité scientifique (« L’eau bout à 100 °C »), quelle paire est correcte ?",
+    "options": [
+      "Maya records a song right now / Water is boiling at 100 °C",
+      "Maya is recording a song right now / Water boils at 100 °C",
+      "Maya recording a song right now / Water boils at 100 °C",
+      "Maya is record a song right now / Water is boiling at 100 °C"
+    ],
+    "answer": 1,
+    "explanation": "On utilise le Present continuous (is recording) pour une action en cours de déroulement sous nos yeux, et le Present simple (boils) pour une loi physique ou vérité générale."
+  },
+  "a_pres::1": {
+    "expectedHeading": "Morphologie et orthographe: maîtriser le -s, do/does et la terminaison -ing",
+    "question": "Quelle série applique sans faute les règles d’orthographe du -s (he/she), de do/does et de V-ing ?",
+    "options": [
+      "She studys hard, she doesn’t watches TV, and she is swiming.",
+      "She studies hard, she doesn’t watches TV, and she is making a cake.",
+      "She studies hard, she doesn’t watch TV, and she is swimming.",
+      "She studies hard, she don’t watch TV, and she is swiming."
+    ],
+    "answer": 2,
+    "explanation": "Consonne + y devient -ies (studies), doesn’t absorbe le -s donc le verbe revient à sa base (watch), et la syllabe courte CVC de swim double le m final (swimming)."
+  },
+  "a_pres::2": {
+    "expectedHeading": "Adverbes de fréquence et marqueurs temporels: les indices décisifs dans la phrase",
+    "question": "Dans quelle phrase l’adverbe de fréquence est-il bien placé et « never » utilisé correctement ?",
+    "options": [
+      "He plays often tennis, he is always late, and she doesn’t never watch films.",
+      "He often plays tennis, he always is on time, and she never watch horror films.",
+      "He plays often tennis, he always is on time, and she doesn’t never watches films.",
+      "He often plays tennis, he is always on time, and she never watches horror films."
+    ],
+    "answer": 3,
+    "explanation": "L’adverbe de fréquence se place avant le verbe lexical (often plays) mais après be (is always), et never porte déjà la négation avec un verbe affirmatif (never watches)."
+  },
+  "a_pres::3": {
+    "expectedHeading": "Les verbes d'état (stative verbs): pourquoi certains verbes refusent la forme en -ing",
+    "question": "Même avec le marqueur « right now », laquelle de ces phrases respecte la règle des verbes d’état (stative verbs) ?",
+    "options": [
+      "I know the answer right now, and Leo is having a shower at the moment.",
+      "I am knowing the answer right now, and Leo is loving his new skateboard.",
+      "I am understanding the rule right now, and Leo is having a new skateboard.",
+      "I know the answer right now, and Leo is having a new skateboard."
+    ],
+    "answer": 0,
+    "explanation": "Les verbes d’état comme know ou love refusent -ing même avec right now (I know) ; have signifie « posséder » au présent simple, mais prend -ing dans l’activité to have a shower."
+  },
+  "a_pres::4": {
+    "expectedHeading": "Loisirs, routine et étude de cas résolue: justifier ses choix au DST",
+    "question": "Pour parler des loisirs (free time), quelle phrase respecte l’article après « play » et les collocations du cours ?",
+    "options": [
+      "I’m really into skateboarding: I play the football on Saturdays and I play piano.",
+      "I’m really into to skateboard: I play football in the weekend and I play the piano.",
+      "I’m really into skateboarding: I play football at the weekend and I play the piano.",
+      "I’m really into skateboarding: I play the football at the weekend and I play the piano."
+    ],
+    "answer": 2,
+    "explanation": "On emploie to be into + nom ou V-ing, « le week-end » se dit at the weekend, et play exige the devant un instrument (play the piano) mais aucun article devant un sport (play football)."
+  },
+  "a_pres::5": {
+    "expectedHeading": "Les six erreurs classiques des francophones sur les deux présents",
+    "question": "Corrige sans faute l’énoncé fautif suivant : « Look! He playing outside, he don’t likes rain and he is wanting an umbrella. »",
+    "options": [
+      "Look! He playing outside, he doesn’t likes rain and he wants an umbrella.",
+      "Look! He is playing outside, he doesn’t like rain and he is wanting an umbrella.",
+      "Look! He is play outside, he don’t like rain and he wants an umbrella.",
+      "Look! He is playing outside, he doesn’t like rain and he wants an umbrella."
+    ],
+    "answer": 3,
+    "explanation": "V-ing demande l’auxiliaire is (is playing), doesn’t renvoie le verbe à la base verbale (doesn’t like), et want est un verbe d’état incompatible avec la forme en -ing (wants)."
+  },
+  "a_past::0": {
+    "expectedHeading": "Raconter un fait révolu et daté: le Past simple de be et des verbes réguliers",
+    "question": "Parmi ces séries de verbes réguliers au Past simple, laquelle ne contient que des terminaisons -ed prononcées /ɪd/ (une syllabe supplémentaire) ?",
+    "options": [
+      "stopped, booked, watched",
+      "played, stayed, arrived",
+      "visited, decided, needed",
+      "worked, liked, visited"
+    ],
+    "answer": 2,
+    "explanation": "À l’oral, la terminaison -ed ne forme la syllabe /ɪd/ qu’après un radical terminé par les sons /t/ ou /d/ (visited, decided, needed)."
+  },
+  "a_past::1": {
+    "expectedHeading": "Négations, questions au prétérit (did / didn't) et familles de verbes irréguliers",
+    "question": "Complète ce dialogue au Past simple : « Did you ___ (buy) a map? — No, we ___ (not / find) the shop, so we ___ (take) a photo. »",
+    "options": [
+      "bought / didn’t found / took",
+      "buy / didn’t find / took",
+      "buy / didn’t found / taked",
+      "bought / didn’t find / taked"
+    ],
+    "answer": 1,
+    "explanation": "L’auxiliaire did / didn’t aspire toute la marque du passé, donc le verbe revient à sa base (buy, find), tandis qu’à l’affirmative le verbe irrégulier prend son prétérit (take → took)."
+  },
+  "a_past::2": {
+    "expectedHeading": "Mettre en scène un récit: le contraste Past continuous (décor) vs Past simple (événement)",
+    "question": "Dans « While we ___ (walk) in the castle, the lights suddenly ___ (go) out », quelle combinaison respecte le contraste décor / événement ?",
+    "options": [
+      "walked / were going",
+      "was walking / went",
+      "were walk / went",
+      "were walking / went"
+    ],
+    "answer": 3,
+    "explanation": "Après while (action longue de décor), le sujet pluriel we demande le Past continuous were walking, interrompu par l’événement soudain de premier plan au Past simple (go → went)."
+  },
+  "a_past::3": {
+    "expectedHeading": "Exprimer la rupture avec le présent et les souvenirs: used to + BV et lexique Holidays",
+    "question": "Comment traduire « Quand j’étais petit, je n’aimais pas la randonnée, mais je garde de merveilleux souvenirs de nos séjours » ?",
+    "options": [
+      "When I was little, I didn’t use to like hiking, but I have wonderful memories of our stays.",
+      "When I was little, I didn’t used to like hiking, but I have wonderful memories of our stays.",
+      "When I was little, I didn’t use to like hiking, but I have wonderful souvenirs of our stays.",
+      "When I was little, I didn’t use to liking hiking, but I have wonderful memories of our stays."
+    ],
+    "answer": 0,
+    "explanation": "À la négation au passé révolu, didn’t reprend le -d (didn’t use to + base verbale), et un souvenir gravé dans l’esprit se dit a memory (a souvenir = bibelot acheté en voyage)."
+  },
+  "a_past::4": {
+    "expectedHeading": "Récit écossais annoté et exercice type résolu: réussir la narration au passé en DST",
+    "question": "Exercice type DST : « While Mum ___ (book) cheap accommodation, Dad ___ (drop) his camera. » Quelles formes complètent le récit sans erreur ?",
+    "options": [
+      "was booking / dropped",
+      "booked / was dropping",
+      "were booking / droped",
+      "was booking / droped"
+    ],
+    "answer": 0,
+    "explanation": "While introduit l’action d’arrière-plan au Past continuous singulier (Mum was booking), et l’incident bref qui coupe la scène se met au Past simple avec doublement CVC du p final (dropped)."
+  },
+  "a_past::5": {
+    "expectedHeading": "Les six pièges majeurs du récit au passé à déjouer le jour du contrôle",
+    "question": "Repère la seule phrase correcte qui déjoue les six pièges classiques du récit au passé :",
+    "options": [
+      "Did you were tired after the journey two days ago?",
+      "While we was visiting Edinburgh, my sister didn’t went into the castle.",
+      "Were you tired after the journey? Today, I usually travel by train.",
+      "Three days ago, I have visited Glasgow and I bought a memory in a shop."
+    ],
+    "answer": 2,
+    "explanation": "L’auxiliaire be (were) s’inverse seul sans did (Were you tired?), et une habitude actuelle s’exprime avec usually au présent (used to est réservé au passé révolu)."
+  },
+  "a_perf::0": {
+    "expectedHeading": "Comprendre la logique du Present perfect: le pont entre le passé et le présent",
+    "question": "Pour dire « Léo est parti à Sydney (il y est encore) et Aria a écrit un article », quelle phrase respecte « been to / gone to » et la 3e colonne ?",
+    "options": [
+      "Leo has been to Sydney and Aria has wrote an article.",
+      "Leo has gone to Sydney and Aria has written an article.",
+      "Leo has went to Sydney and Aria has written an article.",
+      "Leo has gone to Sydney and Aria have wrote an article."
+    ],
+    "answer": 1,
+    "explanation": "has gone to indique qu’il est parti là-bas et s’y trouve encore (≠ has been to, revenu), et après has il faut le participe passé de 3e colonne (written, jamais le prétérit wrote)."
+  },
+  "a_perf::1": {
+    "expectedHeading": "Bilan présent et expériences de vie: maîtriser ever, never, just, already et yet",
+    "question": "Parmi ces dialogues au Present perfect, lequel respecte la place exacte de « ever », « yet » et « just » ?",
+    "options": [
+      "Have you yet finished? — No, I haven’t finished already, and I haven’t never seen a kiwi.",
+      "Have you seen ever a kiwi? — No, I have yet not seen one, and Aria just has left.",
+      "Have ever you seen a kiwi? — No, I haven’t seen one already, and she has finished yet.",
+      "Have you ever seen a kiwi? — No, I haven’t seen one yet, but Aria has just seen one."
+    ],
+    "answer": 3,
+    "explanation": "ever et just s’insèrent juste avant le participe passé (Have you ever seen…? / has just seen), tandis que yet (« pas encore » en négation) se place toujours en fin de proposition."
+  },
+  "a_perf::2": {
+    "expectedHeading": "Exprimer « depuis » sans tomber dans le calque français: Present perfect avec for et since",
+    "question": "Comment traduire « Notre collège recycle son papier depuis cinq ans, et j’habite ici depuis 2021 » sans tomber dans le calque français ?",
+    "options": [
+      "Our school recycles its paper since five years, and I live here since 2021.",
+      "Our school has recycled its paper since five years, and I have lived here for 2021.",
+      "Our school has recycled its paper for five years, and I have lived here since 2021.",
+      "Our school recycles its paper for five years, and I live here for 2021."
+    ],
+    "answer": 2,
+    "explanation": "Une action commencée dans le passé qui continue aujourd’hui exige le Present perfect (jamais le présent simple) : for accompagne une durée (five years) et since un point de départ précis (2021)."
+  },
+  "a_perf::3": {
+    "expectedHeading": "Le duel décisif des contrôles: Present perfect (lien présent) vs Past simple (passé coupé)",
+    "question": "Pour réussir le duel Past simple vs Present perfect : « When ___ you ___ (see) that film? — I ___ (watch) it two days ago, but I ___ (not / write) my review so far. »",
+    "options": [
+      "have / seen / have watched / didn’t write",
+      "did / see / watched / haven’t written",
+      "did / see / have watched / haven’t written",
+      "have / seen / watched / didn’t write"
+    ],
+    "answer": 1,
+    "explanation": "Les repères de passé révolu (When did…? et two days ago) imposent le Past simple (did… see / watched), alors que so far (« jusqu’à présent ») maintient le lien avec le présent (haven’t written)."
+  },
+  "a_perf::4": {
+    "expectedHeading": "Agir pour la planète en Océanie et copie modèle résolue: réussir l'épreuve de 4e",
+    "question": "Pour rédiger sur l’écologie sans faute grammaticale ni faux-ami, quelle phrase est correcte ?",
+    "options": [
+      "Drought has threatened an endangered species, and pupils haven’t thrown away plastic waste this week.",
+      "Drought threatened a dangerous specie, and pupils didn’t threw away plastic wastes this week.",
+      "Drought has threatened an endangered specie, and pupils haven’t threw away plastic wastes last week.",
+      "Pollution have threatened a dangerous species, and pupils didn’t throw away plastic waste since 2020."
+    ],
+    "answer": 0,
+    "explanation": "« Espèce menacée » se traduit par an endangered species (avec -s même au singulier, jamais dangerous), waste est indénombrable singulier, et this week appelle haven’t + V3 (thrown)."
+  },
+  "a_perf::5": {
+    "expectedHeading": "Les six erreurs fatales sur le Present perfect à éliminer avant le DST",
+    "question": "Comment traduire « Elle vient de quitter la salle, je ne l’ai pas encore vue et je n’ai jamais gaspillé d’énergie » en évitant les erreurs fatales ?",
+    "options": [
+      "She comes to leave the room, I didn’t see her yet and I haven’t never wasted energy.",
+      "She has just left the room, I haven’t saw her yet and I have never wasted energy.",
+      "She comes to leave the room yesterday, I haven’t seen her yet and I haven’t never wasted energy.",
+      "She has just left the room, I haven’t seen her yet and I have never wasted energy."
+    ],
+    "answer": 3,
+    "explanation": "Le gallicisme « venir de » se traduit par has just + V-en (jamais « comes to »), never interdit une deuxième négation (have never), et haven’t exige la 3e colonne (seen, jamais saw)."
+  },
+  "a_comp::0": {
+    "expectedHeading": "Comparer deux éléments: supériorité, infériorité et égalité au marché londonien",
+    "question": "Au marché londonien, quelle phrase compare correctement deux étals sans erreur sur -er / more, than ou as… as ?",
+    "options": [
+      "This stall is more cheaper that the supermarket, and apples are as fresh than pears.",
+      "This stall is bigger than the supermarket, and fruit is as healthy than vegetables.",
+      "This stall is cheaper than the supermarket, and apples are not as expensive as mangoes.",
+      "This stall is more healthy than the supermarket, and crisps are less cheap that fruit."
+    ],
+    "answer": 2,
+    "explanation": "Un adjectif court (cheap) forme son comparatif en -er + than (jamais more + -er ni that), et l’égalité ou sa négation encadre toujours l’adjectif par as … as (not as expensive as)."
+  },
+  "a_comp::1": {
+    "expectedHeading": "Désigner le numéro un: superlatifs réguliers, formes irrégulières et prépositions in vs of",
+    "question": "Pour désigner « la meilleure boulangerie de Londres » et « le pire snack du magasin », quelle formulation est exacte ?",
+    "options": [
+      "the goodest bakery of London / the baddest snack in the shop",
+      "the best bakery of London / the worst snack of the shop",
+      "the better bakery in London / the most bad snack in the shop",
+      "the best bakery in London / the worst snack in the shop"
+    ],
+    "answer": 3,
+    "explanation": "good et bad ont des superlatifs irréguliers (the best, the worst), et devant un lieu ou groupe singulier (London, the shop), « du / de » après un superlatif se traduit par in (jamais of)."
+  },
+  "a_comp::2": {
+    "expectedHeading": "Exprimer la règle, la liberté et le conseil: le système des modaux en 4e",
+    "question": "Traduis le règlement : « C’est gratuit le dimanche : tu n’es pas obligé de payer, tu ne dois pas toucher les tableaux, et tu devrais prendre un plan. »",
+    "options": [
+      "You mustn’t pay, you don’t have to touch the paintings, and you should to take a map.",
+      "You don’t have to pay, you mustn’t touch the paintings, and you should take a map.",
+      "You haven’t to pay, you mustn’t to touch the paintings, and you shoulds take a map.",
+      "You mustn’t pay, you mustn’t touch the paintings, and you should take a map."
+    ],
+    "answer": 1,
+    "explanation": "don’t have to exprime l’absence d’obligation (« tu n’es pas obligé de »), mustn’t marque l’interdiction formelle, et les modaux purs comme mustn’t et should sont invariables sans « to »."
+  },
+  "a_comp::3": {
+    "expectedHeading": "Faire ses achats et parler de sa santé: lexique Food, Shopping, Prices et Well-being",
+    "question": "Dans un commerce britannique, quelle phrase emploie sans faux-ami le lexique des achats, des prix et des ressentis ?",
+    "options": [
+      "How much is this bag of crisps? Here is your change and your receipt; I’m not bored today.",
+      "How many is this bag of chips? Keep the changes and my ticket, I am boring today.",
+      "How much are this bag of crisps? Keep the change and the recipe, I feel boring.",
+      "How much is this bag of chips? Here are your changes and your receipt, I am bored today."
+    ],
+    "answer": 0,
+    "explanation": "On demande un prix au singulier avec How much is…?, les chips en sachet sont crisps (UK), le ticket est a receipt (p muet), change est indénombrable et bored décrit le ressenti d’une personne."
+  },
+  "a_comp::4": {
+    "expectedHeading": "Dialogue au Borough Market et exercices types résolus: réussir le DST de 4e",
+    "question": "Sujet type DST : « Fresh strawberries are ___ (healthy) than salty crisps: you ___ (not / have to) buy snacks, and this is ___ (good) stall ___ the market. »",
+    "options": [
+      "more healthy / mustn’t / the better / of",
+      "more healthier / don’t have to / the best / of",
+      "healthier / mustn’t / the best / in",
+      "healthier / don’t have to / the best / in"
+    ],
+    "answer": 3,
+    "explanation": "healthy (2 syllabes en -y) donne healthier, l’absence d’obligation se traduit par don’t have to (≠ mustn’t interdit), et le superlatif irrégulier the best exige in devant le lieu singulier the market."
+  },
+  "a_comp::5": {
+    "expectedHeading": "Les six pièges francophones majeurs sur les comparatifs et les modaux",
+    "question": "Quelle réécriture corrige sans faute l’énoncé : « She is as tall than her brother, she is boring today, and she should to rest » ?",
+    "options": [
+      "She is as tall that her brother, she is bored today, and she should to rest.",
+      "She is as tall as her brother, she is bored today, and she should rest.",
+      "She is as tall as her brother, she is boring today, and she shoulds rest.",
+      "She is so tall than her brother, she is bored today, and she should rest."
+    ],
+    "answer": 1,
+    "explanation": "L’égalité utilise as … as (jamais than), le ressenti d’une personne se dit bored (boring = ennuyeux), et le modal should reste invariable et suivi directement de la base verbale sans to."
+  },
+  "a_kill_rumours_202611::0": {
+    "expectedHeading": "Kill the rumours: comprendre le contexte",
+    "question": "Dans le cadrage de « Kill the rumours », quelle attitude adopter face au harcèlement scolaire et que signifie l’abréviation « s/o » ?",
+    "options": [
+      "Relayer les messages pour prévenir la classe et affronter seul le groupe ; s/o = quelque chose.",
+      "Ne pas relayer les messages, garder les éléments utiles et alerter un adulte de confiance ; s/o = someone.",
+      "Considérer la victime en partie responsable et effacer les preuves ; s/o = someone.",
+      "Répondre par les insultes étudiées dans la fiche ; s/o = something."
+    ],
+    "answer": 1,
+    "explanation": "Une victime n’est jamais responsable : il ne faut pas relayer les messages, il faut conserver les preuves utiles et demander l’aide d’un adulte de confiance (et s/o abrège someone, « quelqu’un »)."
+  },
+  "a_kill_rumours_202611::1": {
+    "expectedHeading": "Adjectif",
+    "question": "Quel choix respecte la règle de grammaire des adjectifs anglais (place et accord) ainsi que leur sens dans le tableau du chapitre ?",
+    "options": [
+      "Des commentaires malveillants = comments means ; un adulte fiable = an adult reliable.",
+      "Des commentaires malveillants = means comments ; bouleversé = dumb ; fiable = susceptible to.",
+      "Un adulte fiable = a reliable adult ; des mots méchants = words mean ; sans valeur = contagious.",
+      "Des commentaires malveillants = mean comments (sans -s) ; bouleversé = devastated ; digne de confiance = reliable."
+    ],
+    "answer": 3,
+    "explanation": "En anglais, l’adjectif se place avant le nom et reste toujours invariable (mean comments, jamais de -s), devastated signifie « bouleversé » et reliable « fiable / digne de confiance »."
+  },
+  "a_kill_rumours_202611::2": {
+    "expectedHeading": "Nom",
+    "question": "Dans la liste des noms du chapitre, comment nommer respectivement « un témoin non directement impliqué », « un harceleur » et « des conséquences indirectes » ?",
+    "options": [
+      "a bystander / a bully / side effects",
+      "a thief / a bystander / scars",
+      "a bully / a loser / a scar",
+      "a bystander / a thief / losers"
+    ],
+    "answer": 0,
+    "explanation": "Un témoin extérieur à l’incident est a bystander, la personne qui intimide volontairement est a bully, et les conséquences indirectes (comme les troubles du sommeil) se disent side effects."
+  },
+  "a_kill_rumours_202611::3": {
+    "expectedHeading": "Verbe",
+    "question": "Parmi les verbes de cette fiche, lequel signifie « répandre / propager une histoire », lequel signifie « menacer » et lequel signifie « remarquer » ?",
+    "options": [
+      "check / deserve / trust",
+      "share / infiltrate / promote",
+      "spread / threaten / notice",
+      "ruin / harass / suffer"
+    ],
+    "answer": 2,
+    "explanation": "Dans la liste des verbes, spread signifie « répandre / diffuser », threaten signifie « menacer » et notice veut dire « remarquer »."
+  },
+  "a_kill_rumours_202611::4": {
+    "expectedHeading": "Phrasal Verb",
+    "question": "Quel phrasal verb signifie « défendre, soutenir quelqu’un », et lequel signifie « prendre la parole, oser parler » ?",
+    "options": [
+      "give up (défendre) et watch out (oser parler)",
+      "stand up for (défendre) et speak up (oser parler)",
+      "speak up (défendre) et give up (oser parler)",
+      "watch out (défendre) et stand up for (renoncer)"
+    ],
+    "answer": 1,
+    "explanation": "La particule transforme le sens du verbe : to stand up for someone signifie « défendre / soutenir quelqu’un » et to speak up signifie « prendre la parole / oser parler » (≠ give up, abandonner)."
+  },
+  "a_kill_rumours_202611::5": {
+    "expectedHeading": "Expression",
+    "question": "Pour traduire « interpeller quelqu’un sur ses actes », « prendre position » et « s’en sortir après une épreuve difficile », quelles expressions choisir ?",
+    "options": [
+      "take part in / stoop that low / make it",
+      "make it / take a stand / stoop that low",
+      "call someone out / take a stand / make it",
+      "call someone out / take part in / stoop that low"
+    ],
+    "answer": 2,
+    "explanation": "call someone out signifie « interpeller / dénoncer quelqu’un », take a stand veut dire « prendre position » et make it signifie « s’en sortir » (≠ take part in, participer à)."
+  },
+  "a_kill_rumours_202611::6": {
+    "expectedHeading": "Nuances et faux amis à retenir",
+    "question": "Quelle analyse respecte les nuances et faux-amis étudiés (mad, susceptible to, call someone out, bully vs harass) ?",
+    "options": [
+      "Susceptible signifie « qui se vexe facilement », et on dit toujours « called out him ».",
+      "Mad signifie « fou », et bully est le verbe conjugué pour dire « harceler ».",
+      "Make it signifie « fabriquer », et watch out! signifie « regarder dehors ».",
+      "Susceptible to signifie « vulnérable à », mad signifie « en colère » et l’objet se place entre call et out (called the bully out)."
+    ],
+    "answer": 3,
+    "explanation": "Dans ce chapitre, susceptible to veut dire « vulnérable à », mad signifie « en colère », bully est un nom (le verbe est harass) et le complément se place au cœur de call … out (called him out)."
+  },
+  "a_kill_rumours_202611::7": {
+    "expectedHeading": "Past simple: formation et emplois",
+    "question": "Au Past simple, quelle phrase conjugue sans faute « spread », la négation de « notice » et l’auxiliaire « be » ?",
+    "options": [
+      "The rumour spread fast, they didn’t notice it, and she was upset.",
+      "The rumour spreaded fast, they didn’t noticed it, and she was upset.",
+      "The rumour spread fast, they didn’t notice it, and she were upset.",
+      "The rumour spreaded fast, they didn’t notice it, and did she was upset?"
+    ],
+    "answer": 0,
+    "explanation": "spread est irrégulier et invariable au prétérit (spread, jamais spreaded), didn’t impose la base verbale (notice), et be à la 3e personne du singulier vaut was."
+  },
+  "a_kill_rumours_202611::8": {
+    "expectedHeading": "Past continuous: formation et emplois",
+    "question": "Pour décrire une action en cours à 10 heures (Past continuous) tout en respectant les verbes d’état (trust, deserve), quelle phrase est correcte ?",
+    "options": [
+      "At ten o’clock, they were shareing a computer, two boys were harassing Sam, and she was trusting him.",
+      "At ten o’clock, they were sharing a computer, two boys were harassing Sam, and she trusted him.",
+      "At ten o’clock, they was sharing a computer, two boys were harassing Sam, and nobody was deserving that.",
+      "At ten o’clock, they were sharing a computer, two boys were harassing Sam, and nobody was deserving that."
+    ],
+    "answer": 1,
+    "explanation": "Au Past continuous, share perd son -e final devant -ing (sharing) avec were pour they, tandis que les verbes d’état comme trust et deserve restent au Past simple (trusted)."
+  },
+  "a_kill_rumours_202611::9": {
+    "expectedHeading": "Choisir entre les deux temps: comprendre, pas appliquer un automatisme",
+    "question": "Pourquoi ne faut-il pas appliquer un automatisme mécanique avec « when » et « while » pour choisir entre Past simple et Past continuous ?",
+    "options": [
+      "Parce que when impose toujours le Past continuous et while impose toujours le Past simple.",
+      "Parce que deux actions simultanées dans le passé se mettent obligatoirement au Past simple.",
+      "Parce qu’il faut observer le sens : action en cours à cet instant (was/were + V-ing, y compris simultanées) ou événement accompli (Past simple).",
+      "Parce qu’on n’emploie le Past continuous qu’avec les verbes réguliers."
+    ],
+    "answer": 2,
+    "explanation": "When et while ne décident pas du temps à ta place : when peut introduire une action en cours, et il faut toujours se demander si l’action est en déroulement ou présentée comme accomplie."
+  },
+  "a_kill_rumours_202611::10": {
+    "expectedHeading": "Les verbes et expressions de la liste au passé",
+    "question": "Dans la conjugaison des verbes et expressions du chapitre, quelle série associe correctement Past simple et forme en -ing pour « stand up for », « speak up » et « take part in » ?",
+    "options": [
+      "stood up for (standing up for) / spoke up (speaking up) / took part in (taking part in)",
+      "standed up for (standing up for) / spoked up (speaking up) / took part in (takeing part in)",
+      "stood up for (standing up for) / spoke up (speaking up) / took part in (takeing part in)",
+      "stood up for (standing up for) / spoke up (speaked up) / tooked part in (taking part in)"
+    ],
+    "answer": 0,
+    "explanation": "Ces trois verbes irréguliers forment stood up for, spoke up et took part in au Past simple, et take perd son -e muet devant -ing (taking part in)."
+  },
+  "a_kill_rumours_202611::11": {
+    "expectedHeading": "Méthode pour les textes à trous",
+    "question": "Lors d’un texte à trous de DST (sans banque de mots ni infinitif entre parenthèses), quelle démarche méthodologique est attendue ?",
+    "options": [
+      "Compléter chaque trou mot à mot sans lire la suite, puis choisir le temps au hasard.",
+      "Écrire uniquement le verbe sans sa particule pour limiter les risques d’erreur.",
+      "Utiliser les indices entre parenthèses et la traduction donnée en bas du sujet.",
+      "Lire tout le récit, repérer la catégorie (nom, adjectif, verbe, expression), accorder temps/sujet et écrire l’expression complète avec ses particules."
+    ],
+    "answer": 3,
+    "explanation": "En DST il n’y a ni banque de mots ni infinitif indiqué : il faut d’abord comprendre tout le récit, identifier la catégorie attendue, choisir le temps/accord du verbe et noter l’expression entière (ex. stood up for)."
+  },
+  "a4_fut_rel::0": {
+    "expectedHeading": "Parler de l'avenir avec précision: l'échelle will, be going to et present continuous",
+    "question": "Complète ces trois situations futures : « 1) Look at those black clouds! It ___ rain. 2) Wait, I ___ carry your bag! 3) I ___ the coach tomorrow at 5 pm (à l’agenda). »",
+    "options": [
+      "will / am going to / see",
+      "is going to / am going to / will see",
+      "is going to / ’ll (will) / ’m seeing",
+      "is seeing / ’ll / am going to see"
+    ],
+    "answer": 2,
+    "explanation": "Un indice visible (black clouds) déclenche be going to, une décision spontanée prise en parlant utilise will (’ll), et un rendez-vous fixé à l’agenda emploie le Present continuous (’m seeing)."
+  },
+  "a4_fut_rel::1": {
+    "expectedHeading": "La règle d'or des subordonnées temporelles futures: zéro will après when et as soon as",
+    "question": "Comment traduire sans double futur la phrase « Elle t’enverra un message dès qu’elle finira son projet » ?",
+    "options": [
+      "She will text you as soon as she will finish her project.",
+      "She texts you as soon as she will finish her project.",
+      "She will text you as soon as she finish her project.",
+      "She will text you as soon as she finishes her project."
+    ],
+    "answer": 3,
+    "explanation": "Après as soon as (comme après when, before ou until), will est interdit : on conjugue la principale au futur (will text) et la subordonnée de temps au Present simple avec -es (finishes)."
+  },
+  "a4_fut_rel::2": {
+    "expectedHeading": "Relier et enrichir ses phrases: les pronoms relatifs who, which, that, where, whose et l'omission",
+    "question": "Choisis le bon pronom relatif : « 1) That’s the café ___ serves the best hot chocolate. 2) I know a girl ___ mother is a pilot. »",
+    "options": [
+      "1) which (ou that) / 2) whose",
+      "1) where / 2) who her",
+      "1) where / 2) whose her",
+      "1) who / 2) which"
+    ],
+    "answer": 0,
+    "explanation": "Dans (1), le relatif est suivi directement du verbe serves sans sujet (le lieu est sujet → which/that, pas where) ; dans (2), whose exprime la possession et remplace déjà her (whose mother)."
+  },
+  "a4_fut_rel::3": {
+    "expectedHeading": "Initiation à la voix passive: mettre l'invention ou l'œuvre au premier plan",
+    "question": "Pour mettre l’invention ou l’œuvre au premier plan à la voix passive, quelle phrase respecte parfaitement la formule BE + V3 (+ by)?",
+    "options": [
+      "The Eiffel Tower was build in 1889 by people, and smartphones are sell every year.",
+      "Frankenstein was wrote from Mary Shelley, and English is speak worldwide.",
+      "The first telephone was invented by Bell, and millions of smartphones are sold every year.",
+      "Frankenstein was written by Mary Shelley, and smartphones are selling by someone every year."
+    ],
+    "answer": 2,
+    "explanation": "La voix passive associe BE conjugué au temps voulu et le participe passé de 3e colonne (was invented, are sold), avec by devant un agent précis (jamais from, et jamais by someone)."
+  },
+  "a4_fut_rel::4": {
+    "expectedHeading": "Technologies, métiers d'avenir, faux-amis et copie modèle résolue pour le DST",
+    "question": "Pour déjouer les faux-amis des technologies et métiers d’avenir, quelle phrase traduit fidèlement son sens français ?",
+    "options": [
+      "Currently, I attend a bookshop (= Actuellement, j’attends devant une bibliothèque).",
+      "Actually, she works in a library (= En fait, elle travaille dans une bibliothèque, et non une librairie).",
+      "Eventually, I will wait for the meeting (= Éventuellement, j’assisterai à la réunion).",
+      "She is reading many fake newses (= Elle lit beaucoup de fausses nouvelles)."
+    ],
+    "answer": 1,
+    "explanation": "Actually signifie « en fait / en réalité » (≠ currently, actuellement), a library est une bibliothèque (≠ bookshop), to attend veut dire « assister à » et fake news est indénombrable."
+  },
+  "a4_fut_rel::5": {
+    "expectedHeading": "Les six erreurs classiques de fin de 4e à verrouiller avant la 3e",
+    "question": "Repère la seule phrase qui verrouille tous les pièges classiques de fin de 4e avant la 3e :",
+    "options": [
+      "Currently, the scientist who created this search engine works in Dublin, and the article was written by an engineer whose sister lives there.",
+      "Actually (= en ce moment), the scientist which created this search engine works in Dublin.",
+      "I’ll call you when I will arrive at the café where serves the best hot chocolate.",
+      "The article was wrote from a girl whose her sister works in Dublin."
+    ],
+    "answer": 0,
+    "explanation": "On emploie currently pour « actuellement », who pour un humain, whose sans redoubler par her, which devant un verbe sans sujet, zéro will après when et be + V3 + by au passif (was written by)."
+  }
+}

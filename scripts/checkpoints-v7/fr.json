@@ -1,0 +1,732 @@
+{
+  "f_5e::0": {
+    "expectedHeading": "Architecture de la phrase: phrase verbale, non verbale, types et formes",
+    "question": "Selon le classement officiel rappelé dans cette étape, comment analyse-t-on la phrase « Écoute ce bruit ! » ?",
+    "options": [
+      "Type exclamatif et forme impérative",
+      "Type impératif et forme exclamative",
+      "Type déclaratif et forme exclamative",
+      "Phrase non verbale de type exclamatif"
+    ],
+    "answer": 1,
+    "explanation": "Toute phrase possède un seul type (ici impératif, avec un verbe à l’impératif sans sujet exprimé), combinable avec la forme exclamative marquée par le point d’exclamation."
+  },
+  "f_5e::1": {
+    "expectedHeading": "Le groupe nominal et ses trois expansions: enrichir un portrait ou un décor",
+    "question": "Dans le groupe nominal « une maison de pierre qui domine la vallée », quelle est la fonction précise du groupe « de pierre » ?",
+    "options": [
+      "Complément du nom « maison »",
+      "Groupe prépositionnel",
+      "Épithète liée du nom « maison »",
+      "Complément de l’antécédent « maison »"
+    ],
+    "answer": 0,
+    "explanation": "« Groupe prépositionnel » est sa nature (classe grammaticale), tandis que sa fonction dans le groupe nominal est complément du nom « maison », introduit par la préposition « de »."
+  },
+  "f_5e::2": {
+    "expectedHeading": "La chaîne des accords: groupe nominal et sujet-verbe à pièges",
+    "question": "Dans « Le cri des mouettes les … dès l’aube » (verbe « réveiller » au présent), quelle forme verbale déjoue les groupes « écrans » ?",
+    "options": [
+      "« réveillent », accordé avec le pronom « les »",
+      "« réveillent », accordé avec « des mouettes »",
+      "« réveille », accordé avec le noyau « Le cri »"
+    ],
+    "answer": 2,
+    "explanation": "Ni le complément du nom « des mouettes » ni le pronom personnel COD « les » ne commandent l’accord : c’est le noyau du sujet « Le cri » (3e pers. sg.) qui impose « réveille »."
+  },
+  "f_5e::3": {
+    "expectedHeading": "Les temps du récit au passé: imparfait d’arrière-plan et passé simple de premier plan",
+    "question": "Dans « Les guetteurs observaient la plaine quand une flèche siffla », quelle valeur narrative justifie le passé simple « siffla » ?",
+    "options": [
+      "Une action répétée par habitude dans le passé",
+      "Une description durable qui sert de toile de fond",
+      "Une action inachevée qui encadre toute la scène",
+      "Une action soudaine et bornée de premier plan (rupture)"
+    ],
+    "answer": 3,
+    "explanation": "Le passé simple « siffla » marque un événement bref et soudain de premier plan (rupture), qui contraste avec l’imparfait d’arrière-plan « observaient »."
+  },
+  "f_5e::4": {
+    "expectedHeading": "Héritage littéraire de 5e: de la quête chevaleresque au récit de 4e",
+    "question": "Dans la réécriture corrigée « Les gardiens de la forêt défendent leur fontaine », pourquoi écrit-on « défendent » au pluriel mais « leur » au singulier ?",
+    "options": [
+      "Car « la forêt » est au singulier et commande le possessif « leur »",
+      "Car le noyau « Les gardiens » impose « défendent » et il n’y a qu’une fontaine",
+      "Car devant un nom féminin, le déterminant « leur » reste invariable",
+      "Car « leur » est ici un pronom personnel COI placé devant le verbe"
+    ],
+    "answer": 1,
+    "explanation": "Le noyau du sujet « Les gardiens » (pluriel) commande « défendent » malgré l’écran « de la forêt », tandis que le nom unique « fontaine » impose le déterminant possessif singulier « leur »."
+  },
+  "f_5e::5": {
+    "expectedHeading": "Méthode de vérification et pièges classiques au contrôle",
+    "question": "Quel test de vérification empêche l’erreur d’écrire « nous bondions » à la place de la forme correcte de « bondir » à l’imparfait ?",
+    "options": [
+      "Remplacer par « vendre » pour vérifier la terminaison : « nous vendions »",
+      "Ajouter un accent circonflexe sur le « i » : « nous bondîons »",
+      "Tester le participe présent en « -issant » pour garder « -iss- » : « nous bondissions »"
+    ],
+    "answer": 2,
+    "explanation": "Les verbes du 2e groupe possèdent le suffixe « -iss- » au participe présent (« bondissant ») et le conservent à l’imparfait (« nous bondissions »), sinon la forme est fautive."
+  },
+  "f_recit::0": {
+    "expectedHeading": "Architecture et rythme de la nouvelle: la concentration dramatique",
+    "question": "Dans une nouvelle, quel procédé de rythme narratif consiste à condenser plusieurs années d’événements en une ou deux phrases ?",
+    "options": [
+      "L’ellipse",
+      "La scène",
+      "L’analepse",
+      "Le sommaire"
+    ],
+    "answer": 3,
+    "explanation": "Le sommaire résume une longue durée en quelques phrases (comme les dix ans de misère dans La Parure), alors que l’ellipse passe complètement une période sous silence."
+  },
+  "f_recit::1": {
+    "expectedHeading": "Voix narrative et focalisations: qui raconte et qui perçoit?",
+    "question": "Un récit écrit à la 3e personne (« il ») ne donne accès qu’aux perceptions, pensées et doutes d’un seul personnage. Quel est son point de vue ?",
+    "options": [
+      "Focalisation interne",
+      "Focalisation externe",
+      "Focalisation zéro (omnisciente)",
+      "Aucune, car « il » interdit l’accès aux pensées"
+    ],
+    "answer": 0,
+    "explanation": "La focalisation est indépendante de la personne grammaticale : dès que la scène est filtrée par la conscience d’un seul personnage, même en « il », elle est interne."
+  },
+  "f_recit::2": {
+    "expectedHeading": "La nouvelle réaliste au XIXe siècle: peindre le vrai sans idéalisme",
+    "question": "Dans une nouvelle réaliste comme « La Parure », à quoi servent les « effets de réel » (noms de rues parisiennes, sommes exactes, métiers) ?",
+    "options": [
+      "À dépayser le lecteur dans un univers légendaire hors du temps",
+      "À créer l’illusion du réel en ancrant le récit dans la société contemporaine",
+      "À idéaliser les héros pour qu’ils ressemblent à des chevaliers médiévaux"
+    ],
+    "answer": 1,
+    "explanation": "Les détails précis et vérifiables (lieux, sommes d’argent exactes, métiers modestes) produisent l’illusion du réel et ancrent la fiction dans la vérité sociale du XIXe siècle."
+  },
+  "f_recit::3": {
+    "expectedHeading": "Le registre fantastique: l’intrusion de l’étrange et l’hésitation",
+    "question": "Qu’est-ce qui distingue fondamentalement le registre fantastique du merveilleux et du récit étrange ou policier ?",
+    "options": [
+      "Un univers féerique où la magie est acceptée d’emblée sans surprise",
+      "Une énigme policière qui reçoit une explication logique certaine à la fin",
+      "L’hésitation persistante entre cause rationnelle et surnaturelle dans un cadre réel",
+      "L’absence totale de narrateur à la 1re personne et de modalisateurs"
+    ],
+    "answer": 2,
+    "explanation": "Le fantastique naît de l’irruption d’un phénomène inexplicable dans un cadre quotidien réaliste, maintenant le doute entre explication rationnelle (folie, rêve) et surnaturel jusqu’à une fin ouverte."
+  },
+  "f_recit::4": {
+    "expectedHeading": "Trois chefs-d’œuvre du fantastique: Gautier, Mérimée et Maupassant",
+    "question": "Dans l’extrait du 5 juillet du « Horla » de Maupassant, comment la forme du journal intime renforce-t-elle l’effet fantastique ?",
+    "options": [
+      "Elle enferme le lecteur dans la conscience troublée du narrateur, qui doute de sa raison",
+      "Elle apporte le rapport neutre d’un médecin prouvant l’existence d’un monstre",
+      "Elle permet de résumer dix ans de vie quotidienne sans montrer d’émotions"
+    ],
+    "answer": 0,
+    "explanation": "Le journal intime place le lecteur au cœur de la subjectivité du narrateur, seul face à la carafe vide et aux questions anxieuses sur son propre égarement mental."
+  },
+  "f_recit::5": {
+    "expectedHeading": "Sujet type résolu pas-à-pas: analyse littéraire et écrit d’imagination",
+    "question": "Selon le canevas d’un sujet d’imagination fantastique, comment doit s’achever le récit pour rester fidèle au genre ?",
+    "options": [
+      "Par l’apparition explicite d’un monstre qui attaque le personnage",
+      "Par une explication scientifique certaine qui élucide le mystère",
+      "Par un dénouement féerique récompensant moralement le héros",
+      "Par une fin ouverte laissant un indice troublant sans tout expliquer"
+    ],
+    "answer": 3,
+    "explanation": "Exhiber un monstre ou fournir une preuve rationnelle définitive détruirait l’hésitation : il faut une fin ouverte avec un indice ambigu qui entretient le doute du lecteur."
+  },
+  "f_recit::6": {
+    "expectedHeading": "Pièges classiques au contrôle de lecture et de rédaction",
+    "question": "Dans une copie d’analyse sur « Le Horla », quelle formulation évite le piège classique de confusion entre auteur et narrateur ?",
+    "options": [
+      "« Maupassant ferme sa porte à clef et voit sa carafe vide. »",
+      "« Le narrateur constate avec stupeur que sa carafe d’eau est vide. »",
+      "« L’écrivain note dans son journal réel qu’un esprit boit son eau. »"
+    ],
+    "answer": 1,
+    "explanation": "Il ne faut jamais attribuer à l’auteur réel (Maupassant) les actes d’un personnage fictif : on distingue l’écrivain de la voix fictive qui raconte (le narrateur)."
+  },
+  "f_gram::0": {
+    "expectedHeading": "La distinction fondamentale: classe grammaticale (nature) et fonction",
+    "question": "Dans « Ce vieux manuscrit fascine l’historien » puis « L’historien étudie ce vieux manuscrit », que peut-on dire de « ce vieux manuscrit » ?",
+    "options": [
+      "Sa nature (groupe nominal) reste identique, seule sa fonction change (sujet puis COD)",
+      "Sa nature change d’une phrase à l’autre : sujet d’abord, puis COD ensuite",
+      "Sa fonction reste identique dans les deux phrases, seule sa nature varie",
+      "Nature et fonction sont deux synonymes qui désignent le sens du mot"
+    ],
+    "answer": 0,
+    "explanation": "La classe grammaticale (nature : groupe nominal) est permanente comme une carte d’identité, alors que la fonction (sujet, puis COD) change selon le rôle joué dans la phrase."
+  },
+  "f_gram::1": {
+    "expectedHeading": "Les dix classes grammaticales: cinq variables et cinq invariables",
+    "question": "Quelle est la classe grammaticale exacte du mot « leur » dans « Le professeur leur rend les copies » ?",
+    "options": [
+      "Déterminant possessif (variable)",
+      "Adverbe de manière (invariable)",
+      "Pronom personnel (invariable ici, placé devant le verbe)",
+      "Conjonction de coordination (invariable)"
+    ],
+    "answer": 2,
+    "explanation": "Placé devant le verbe « rend », « leur » remplace « aux élèves » : c’est un pronom personnel toujours invariable (sans « -s »), contrairement au déterminant placé devant un nom."
+  },
+  "f_gram::2": {
+    "expectedHeading": "Les quatre manipulations syntaxiques du grammairien",
+    "question": "Dans « Pendant la pause, il téléphone à son cousin », quelles manipulations prouvent que « à son cousin » est un COI et non un complément circonstanciel ?",
+    "options": [
+      "Il se déplace librement en tête de phrase et s’efface sans altérer la construction",
+      "Il s’encadre par « C’est … qui » et commande l’accord du verbe",
+      "Il se pronominalise par « le » devant le verbe (« il le téléphone »)",
+      "Il se pronominalise par « lui » (« il lui téléphone ») et ne se déplace pas librement"
+    ],
+    "answer": 3,
+    "explanation": "Un COI construit avec « à » se remplace par un pronom comme « lui », « leur » ou « y » et reste attaché au verbe, tandis qu’un complément circonstanciel est librement mobile et supprimable."
+  },
+  "f_gram::3": {
+    "expectedHeading": "Les fonctions autour du verbe et à l’intérieur du groupe nominal",
+    "question": "Dans la phrase « L’élève confie son projet à sa professeure », quelle est la fonction du groupe « à sa professeure » ?",
+    "options": [
+      "Complément d’objet direct (COD)",
+      "Complément d’objet second (COS)",
+      "Attribut du sujet",
+      "Complément du nom « projet »"
+    ],
+    "answer": 1,
+    "explanation": "Le verbe « confier » possède déjà un COD (« son projet ») : le groupe « à sa professeure », relié au verbe par la préposition « à », est un complément d’objet second (COS)."
+  },
+  "f_gram::4": {
+    "expectedHeading": "Les compléments circonstanciels et l’analyse des propositions",
+    "question": "Combien de propositions contient la phrase « Avant de partir, il vérifie son sac, ferme la porte et descend l’escalier pour rejoindre ses amis » ?",
+    "options": [
+      "5 propositions, une par verbe (infinitifs compris)",
+      "4 propositions, en incluant le groupe « Avant de partir »",
+      "3 propositions, car seuls trois verbes sont conjugués à un mode personnel",
+      "1 seule proposition, car le sujet « il » n’est écrit qu’une fois"
+    ],
+    "answer": 2,
+    "explanation": "Une phrase compte autant de propositions que de verbes conjugués à un mode personnel (« vérifie », « ferme », « descend ») : les infinitifs « partir » et « rejoindre » ne forment pas de proposition."
+  },
+  "f_gram::5": {
+    "expectedHeading": "Exemple type résolu sur un extrait des Misérables de Victor Hugo",
+    "question": "Dans l’extrait analysé des « Misérables » (« elle demeurait immobile »), quelles sont la nature et la fonction exactes du mot « immobile » ?",
+    "options": [
+      "Nom commun, COD du verbe « demeurait »",
+      "Adverbe de manière, complément circonstanciel",
+      "Adjectif qualificatif, épithète liée de « elle »",
+      "Adjectif qualificatif, attribut du sujet « elle »"
+    ],
+    "answer": 3,
+    "explanation": "Le verbe « demeurait » est un verbe d’état : l’adjectif qualificatif « immobile » exprime une caractéristique du sujet « elle » par son intermédiaire, il est donc attribut du sujet."
+  },
+  "f_gram::6": {
+    "expectedHeading": "Pièges classiques au contrôle de grammaire",
+    "question": "Quel piège classique faut-il déjouer pour analyser « brillante avocate » dans la phrase « Elle deviendra brillante avocate » ?",
+    "options": [
+      "Le prendre pour un COD, alors que « devenir » introduit un attribut du sujet",
+      "Le prendre pour un COI, alors qu’il n’y a aucune préposition devant le nom",
+      "Le prendre pour un complément circonstanciel de temps non déplaçable"
+    ],
+    "answer": 0,
+    "explanation": "Après un verbe d’état comme « devenir », « rester » ou « sembler », le groupe désigne le sujet lui-même (sans mise au passif possible) : c’est un attribut du sujet, jamais un COD."
+  },
+  "f_conj::0": {
+    "expectedHeading": "Le système verbal français: modes personnels, impersonnels et temps composés",
+    "question": "Selon la règle des paires temporelles, à quel temps simple correspond le « passé antérieur » et quelle valeur exprime-t-il ?",
+    "options": [
+      "À l’imparfait, pour décrire une action durable en cours",
+      "Au passé simple, pour exprimer l’antériorité ou l’accompli",
+      "Au présent, pour présenter un fait habituel et répétitif",
+      "Au futur simple, pour exprimer une demande atténuée"
+    ],
+    "answer": 1,
+    "explanation": "Chaque temps composé associe l’auxiliaire au temps simple correspondant et le participe passé : le passé antérieur (auxiliaire au passé simple) marque l’antériorité par rapport au passé simple."
+  },
+  "f_conj::1": {
+    "expectedHeading": "Morphologie complète du passé simple: les quatre séries vocaliques",
+    "question": "Parmi ces phrases au passé simple à la 3e personne du singulier, laquelle respecte exactement les quatre séries vocaliques ?",
+    "options": [
+      "« Il allat vite prévenir le guetteur. »",
+      "« Elle mourit seule avant l’aube. »",
+      "« Il vécut longtemps et retint sa leçon. »",
+      "« Il prenit sa cape et sortit aussitôt. »"
+    ],
+    "answer": 2,
+    "explanation": "« Vivre » suit la série en -u (« il vécut ») et « retenir » la série en -in (« il retint »). À l’inverse, « aller » fait « il alla » (sans -t), « mourir » fait « elle mourut » et « prendre » fait « il prit »."
+  },
+  "f_conj::2": {
+    "expectedHeading": "L’orchestration des quatre temps dans un récit au passé",
+    "question": "Dans la phrase « Il comprit soudain que l’orage éclaterait avant la nuit », quelle valeur possède le conditionnel « éclaterait » ?",
+    "options": [
+      "Un futur dans le passé envisagé depuis « comprit »",
+      "Une action antérieure déjà achevée avant « comprit »",
+      "Un décor durable servant d’arrière-plan à la scène",
+      "Un ordre atténué adressé directement au lecteur"
+    ],
+    "answer": 0,
+    "explanation": "Subordonné à un verbe au passé (« comprit »), « éclaterait » exprime une action postérieure vue depuis ce moment passé (au présent : « Il comprend que l’orage éclatera ») : c’est le futur dans le passé."
+  },
+  "f_conj::3": {
+    "expectedHeading": "Futur simple, conditionnel présent et subjonctif présent: radicaux et emplois",
+    "question": "Comment compléter correctement : « Demain, c’est promis, je … tôt, et si tu avais besoin d’aide, je … te soutenir » (verbes « venir » puis « pouvoir ») ?",
+    "options": [
+      "viendrais … pourrais",
+      "viendrai … pourrai",
+      "viendrais … pourrai",
+      "viendrai … pourrais"
+    ],
+    "answer": 3,
+    "explanation": "La promesse exprime une certitude au futur simple (« je viendrai », comme « nous viendrons »), tandis que le système hypothétique « si + imparfait » exige le conditionnel présent (« je pourrais », comme « nous pourrions »)."
+  },
+  "f_conj::4": {
+    "expectedHeading": "L’accord du participe passé et le test des consonnes muettes",
+    "question": "Comment accorder correctement les participes passés dans : « Les décisions qu’il a … (prendre) après avoir … (écouter) les témoins » ?",
+    "options": [
+      "pris … écoutés",
+      "prises … écouté",
+      "pris … écouté",
+      "prises … écoutés"
+    ],
+    "answer": 1,
+    "explanation": "Avec « avoir », « prises » s’accorde au féminin pluriel avec le COD « qu’ » (= « les décisions ») placé avant le verbe (et prend un -s comme « prise »), alors que « écouté » reste invariable car son COD « les témoins » est après."
+  },
+  "f_conj::5": {
+    "expectedHeading": "Exercices types résolus pas-à-pas: réécriture et justification des temps",
+    "question": "Dans la réécriture corrigée « Les voyageuses prirent la lettre qu’elles avaient glissée dans leur poche », pourquoi « glissée » ne prend-il pas de « -s » ?",
+    "options": [
+      "Car le participe passé avec « avoir » est toujours invariable",
+      "Car le plus-que-parfait interdit tout accord au pluriel",
+      "Car il s’accorde avec le COD « la lettre » (féminin singulier), jamais avec « elles »",
+      "Car il s’accorde avec « leur poche » placé juste après le verbe"
+    ],
+    "answer": 2,
+    "explanation": "Avec l’auxiliaire « avoir », le participe passé « glissée » s’accorde uniquement avec le COD « qu’ » (« la lettre », féminin singulier) placé devant lui, et jamais avec le sujet pluriel « elles »."
+  },
+  "f_conj::6": {
+    "expectedHeading": "Pièges classiques en dictée et en réécriture",
+    "question": "Laquelle de ces phrases évite toutes les fautes classiques de dictée et de réécriture ?",
+    "options": [
+      "« Je leur ai parlé dès qu’il arriva, puis il prit son sac. »",
+      "« Je leur ai parlés dès qu’il arriva, puis il prit son sac. »",
+      "« Si j’aurais su, je lui aurais tout raconté. »",
+      "« Il a prit son sac et il allat vite vers la gare. »"
+    ],
+    "answer": 0,
+    "explanation": "Dans « Je leur ai parlé », « leur » est COI (donc « parlé » reste invariable) ; au passé simple, le 1er groupe ne prend jamais de « -t » (« il arriva ») et « prendre » fait « il prit » (à distinguer du participe « a pris »)."
+  },
+  "f_poe::0": {
+    "expectedHeading": "La musique du vers: décompte des syllabes, mètres, rimes et sonnet",
+    "question": "En appliquant la règle du « e » caduc, combien de syllabes prononcées compte ce vers et quel est son mètre : « Sous l’arbre du jardin, l’onde coule et murmure » ?",
+    "options": [
+      "10 syllabes : c’est un décasyllabe",
+      "12 syllabes : c’est un alexandrin",
+      "14 syllabes : un vers libre sans mètre fixe",
+      "8 syllabes : c’est un octosyllabe"
+    ],
+    "answer": 1,
+    "explanation": "On compte les « e » devant consonne (« arbre du », « onde coule »), on élide « coule » devant la voyelle « et », et on ignore le « e » final de « murmure » : on obtient 12 syllabes, soit un alexandrin."
+  },
+  "f_poe::1": {
+    "expectedHeading": "Dire l’amour et le monde: le registre lyrique du XVIe au XXe siècle",
+    "question": "Quel trait définit précisément le registre lyrique étudié du XVIe au XXe siècle ?",
+    "options": [
+      "L’expression musicale des sentiments intimes d’un « je » (amour, deuil, fuite du temps) à portée universelle",
+      "L’obligation d’utiliser uniquement des alexandrins réguliers à rimes suivies",
+      "Le récit neutre d’événements historiques datés sans aucune émotion personnelle",
+      "L’hésitation angoissante face à un phénomène surnaturel dans une maison réaliste"
+    ],
+    "answer": 0,
+    "explanation": "Issu du mythe d’Orphée et de sa lyre, le lyrisme exprime par la musique du vers (régulier ou libre au XXe siècle) des émotions intimes qui rejoignent l’expérience humaine universelle."
+  },
+  "f_poe::2": {
+    "expectedHeading": "Les douze figures de style incontournables en quatrième",
+    "question": "Quelle figure de style reconnaît-on dans « un silence assourdissant » (ou « cette obscure clarté »), où deux contraires sont soudés dans le même groupe nominal ?",
+    "options": [
+      "Une antithèse",
+      "Une litote",
+      "Un euphémisme",
+      "Un oxymore"
+    ],
+    "answer": 3,
+    "explanation": "Lorsque deux termes de sens opposé sont directement soudés dans un même groupe syntaxique (« obscure clarté », « silence assourdissant »), il s’agit d’un oxymore (dans l’antithèse, les contraires restent séparés)."
+  },
+  "f_poe::3": {
+    "expectedHeading": "Le texte théâtral et le ressort de la double énonciation",
+    "question": "Au théâtre, comment nomme-t-on une parole qu’un personnage adresse au public, censée ne pas être entendue des autres personnages présents sur scène ?",
+    "options": [
+      "Une didascalie",
+      "Un monologue",
+      "Un aparté",
+      "Une stichomythie"
+    ],
+    "answer": 2,
+    "explanation": "L’aparté exploite la double énonciation théâtrale : un personnage parle à part devant d’autres comédiens sur scène, mais son propos vise directement le public dans la salle."
+  },
+  "f_poe::4": {
+    "expectedHeading": "Grands dramaturges au programme: Corneille, Molière et Rostand",
+    "question": "Dans « Le Malade imaginaire » de Molière, lorsque Toinette se déguise en médecin pour duper Argan qui ne la reconnaît pas, quel ressort comique domine ?",
+    "options": [
+      "Le comique de situation, fondé sur la ruse et le déguisement",
+      "Le dilemme cornélien opposant l’amour et le devoir familial",
+      "Le lyrisme héroïque d’une tirade amoureuse sous un balcon",
+      "L’ironie tragique d’un monologue délibératif en stances"
+    ],
+    "answer": 0,
+    "explanation": "Les quiproquos et les ruses comme le déguisement de Toinette relèvent du comique de situation, que Molière associe dans ses comédies aux comiques de gestes, de mots et de caractère."
+  },
+  "f_poe::5": {
+    "expectedHeading": "Méthode résolue pas-à-pas: commenter un procédé poétique ou théâtral",
+    "question": "Selon la méthode C-N-I attendue au DST et au Brevet, quelles sont les trois étapes obligatoires pour commenter un procédé ?",
+    "options": [
+      "Copier la réplique, Noter la rime, puis Indiquer le mètre",
+      "Citer le texte exact, Nommer le procédé précis, puis Interpréter son effet",
+      "Classer le genre, Narrer l’intrigue, puis Identifier la date"
+    ],
+    "answer": 1,
+    "explanation": "La méthode C-N-I évite les remarques incomplètes : on cite l’extrait exact entre guillemets, on nomme précisément l’outil employé (métaphore, didascalie…) et on interprète l’effet produit."
+  },
+  "f_poe::6": {
+    "expectedHeading": "Pièges classiques au contrôle de poésie et de théâtre",
+    "question": "Comment distinguer à coup sûr une « tirade » d’un « monologue » dans une scène de théâtre ?",
+    "options": [
+      "Dans une tirade, le personnage est seul ; dans un monologue, il s’adresse à un rival",
+      "La tirade est dite à voix basse pour le public ; le monologue est dit à voix haute",
+      "Dans une tirade, d’autres personnages l’écoutent ; dans un monologue, il est seul en scène"
+    ],
+    "answer": 2,
+    "explanation": "Tirade et monologue sont deux longues prises de parole, mais le monologue suppose un personnage seul sur scène, alors que la tirade s’adresse à des interlocuteurs présents."
+  },
+  "f_info::0": {
+    "expectedHeading": "De la gazette aux réseaux sociaux: liberté et responsabilité d’informer",
+    "question": "Que garantit et que limite la loi française du 29 juillet 1881 sur la liberté de la presse ?",
+    "options": [
+      "Elle autorise tout propos sans limite, même les injures publiques",
+      "Elle impose une censure préalable de l’État avant chaque parution",
+      "Elle garantit la liberté de publier tout en punissant la diffamation, l’injure et l’incitation à la haine",
+      "Elle oblige tout citoyen sur les réseaux sociaux à publier via l’AFP"
+    ],
+    "answer": 2,
+    "explanation": "La loi du 29 juillet 1881 consacre la liberté de la presse en France tout en l’encadrant par la responsabilité juridique : diffamation, injure et incitation à la haine restent punies."
+  },
+  "f_info::1": {
+    "expectedHeading": "Les genres journalistiques: informer ou commenter l’actualité?",
+    "question": "Parmi ces genres journalistiques, lequel vise à commenter l’actualité (texte d’opinion) et non à informer de façon purement factuelle ?",
+    "options": [
+      "L’éditorial, qui expose la position officielle de la rédaction",
+      "La dépêche d’agence (AFP ou Reuters)",
+      "La brève factuelle sans titre",
+      "Le reportage de terrain relatant des faits observés"
+    ],
+    "answer": 0,
+    "explanation": "À la différence de la dépêche, de la brève et du reportage (qui visent à rapporter des faits vérifiés), l’éditorial engage la ligne et le point de vue argumenté de la rédaction."
+  },
+  "f_info::2": {
+    "expectedHeading": "Architecture de la Une, titraille et règle des 5 W",
+    "question": "Dans un article de presse, quel rôle jouent le « chapeau » (ou chapô) et la méthode de la pyramide inversée ?",
+    "options": [
+      "Placer les faits les plus importants à la toute fin pour créer du suspense",
+      "Résumer d’emblée l’essentiel de l’événement (les 5 W) dès le début de l’article",
+      "Afficher uniquement le nom du journal, le logo, la date et le prix en haut de la Une",
+      "Séparer le bas du corps d’article en colonnes à l’aide de petits intertitres"
+    ],
+    "answer": 1,
+    "explanation": "Le chapeau (en gras sous le titre) applique la pyramide inversée et la règle des 5 W (Qui, Quoi, Où, Quand, Pourquoi) pour livrer immédiatement l’essentiel avant les détails secondaires."
+  },
+  "f_info::3": {
+    "expectedHeading": "Angle journalistique, objectivité et indices de subjectivité",
+    "question": "Dans un article de presse, que traduit l’emploi du conditionnel journalistique dans « Trois œuvres auraient été dérobées cette nuit » ?",
+    "options": [
+      "Que le journaliste souhaite que le vol ait réellement eu lieu",
+      "Que le journaliste exprime une opinion personnelle admirative",
+      "Que le fait est déjà définitivement prouvé par un jugement officiel",
+      "Que l’information n’est pas encore formellement confirmée (prudence déontologique)"
+    ],
+    "answer": 3,
+    "explanation": "Le conditionnel journalistique (« aurait ») ne révèle ni un souhait ni un jugement de valeur : il marque la prudence professionnelle face à une information en attente de confirmation."
+  },
+  "f_info::4": {
+    "expectedHeading": "Rumeurs, infox, images détournées et protocole de vérification",
+    "question": "Pourquoi une photographie parfaitement authentique (sans aucun trucage numérique) peut-elle tout de même servir à fabriquer une infox ?",
+    "options": [
+      "Parce que toute photo compressée en ligne devient un trucage numérique",
+      "Parce qu’une photo sans légende relève automatiquement du dessin satirique",
+      "Parce qu’elle peut être sortie de son contexte (autre date, autre lieu ou légende fausse)",
+      "Parce que la viralité suffit à prouver que l’événement est récent"
+    ],
+    "answer": 2,
+    "explanation": "La désinformation par l’image utilise souvent une vraie photo prise lors d’un autre événement ou d’un autre pays, détournée par un recadrage ou une légende mensongère : la recherche inversée permet de le vérifier."
+  },
+  "f_info::5": {
+    "expectedHeading": "Sujet guidé type DST: comparer le traitement médiatique d’un même fait",
+    "question": "Dans le corpus comparé de cette étape, quels indices montrent que le Titre B (« Portables confisqués… : hélas, un gadget autoritaire qui ne réglera rien ! ») relève de l’opinion polémique ?",
+    "options": [
+      "Le modalisateur « hélas », le lexique péjoratif (« gadget autoritaire ») et la forme exclamative",
+      "La phrase verbale déclarative au présent et le chiffre précis de « 180 établissements »",
+      "L’emploi du conditionnel journalistique et d’une dépêche d’agence neutre"
+    ],
+    "answer": 0,
+    "explanation": "À l’opposé du Titre A neutre et chiffré, le Titre B cumule phrase nominale exclamative, modalisateur de regret (« hélas »), vocabulaire péjoratif et négation catégorique (« ne… rien ») pour discréditer la mesure."
+  },
+  "f_info::6": {
+    "expectedHeading": "Pièges classiques au contrôle et réflexes de relecture",
+    "question": "En contrôle de 4e, quelle réponse est jugée rigoureuse pour prouver qu’un article de presse est subjectif ?",
+    "options": [
+      "« L’article a reçu des milliers de partages et de vues, donc il manque de neutralité. »",
+      "« L’article est subjectif car l’auteur emploie le modalisateur « hélas » et l’adjectif péjoratif « désastreux ». »",
+      "« Le journaliste utilise le conditionnel (« serait »), ce qui prouve son avis personnel. »",
+      "« Le texte est forcément subjectif parce qu’il comporte une manchette et des intertitres. »"
+    ],
+    "answer": 1,
+    "explanation": "Affirmer qu’un texte est subjectif ne suffit jamais : il faut citer les preuves grammaticales ou lexicales exactes (modalisateur comme « hélas », adjectif mélioratif ou péjoratif) qui trahissent le jugement."
+  },
+  "f_paragraphe_argumente_202611::0": {
+    "expectedHeading": "À quoi sert un paragraphe argumenté?",
+    "question": "Quelle est la fonction principale d’un paragraphe argumenté au collège ?",
+    "options": [
+      "Résumer chronologiquement tout le texte étudié",
+      "Répondre précisément à une question par un raisonnement et des preuves",
+      "Réciter la biographie de l’auteur sans mentionner l’œuvre",
+      "Donner son avis personnel sans s’appuyer sur des éléments du texte"
+    ],
+    "answer": 1,
+    "explanation": "Un paragraphe argumenté ne se contente pas de raconter le texte ni de livrer une opinion gratuite : il répond exactement à la question en justifiant une idée par un raisonnement et au moins deux preuves du texte."
+  },
+  "f_paragraphe_argumente_202611::1": {
+    "expectedHeading": "Les quatre éléments à distinguer",
+    "question": "Parmi les quatre briques d’un paragraphe argumenté, laquelle établit le lien expliqué entre la preuve tirée du texte et l’idée défendue ?",
+    "options": [
+      "L’analyse",
+      "La thèse",
+      "La preuve brute",
+      "L’argument général"
+    ],
+    "answer": 0,
+    "explanation": "La thèse formule la réponse, l’argument donne une raison générale, la preuve fournit un fait ou une citation vérifiable, et l’analyse explique ce que cette preuve démontre."
+  },
+  "f_paragraphe_argumente_202611::2": {
+    "expectedHeading": "Lire la consigne: les bons réflexes",
+    "question": "Face à une consigne contenant l’expression « Dans quelle mesure… » ou un mot absolu comme « toujours », quel réflexe faut-il adopter avant d’écrire ?",
+    "options": [
+      "Réciter l’ensemble du cours sans tenir compte du verbe de consigne",
+      "Répondre uniquement par « oui » ou « non » en ignorant ces termes",
+      "Repérer ces limites pour construire une réponse précise et nuancée"
+    ],
+    "answer": 2,
+    "explanation": "Des mots comme « toujours », « seulement » ou « dans quelle mesure » délimitent exactement le problème posé : les souligner évite le hors-sujet et oriente vers une démonstration nuancée."
+  },
+  "f_paragraphe_argumente_202611::3": {
+    "expectedHeading": "Lire le texte pour trouver des preuves",
+    "question": "Pour sélectionner et exploiter une preuve efficace dans le texte, quelle règle de méthode est exacte ?",
+    "options": [
+      "Il faut nommer des figures de style même si l’on ne sait pas expliquer leur rôle",
+      "Une longue citation recopiée sans commentaire suffit à valider l’argument",
+      "Il est préférable d’inventer une intention probable du personnage hors du texte",
+      "On peut choisir une courte citation ou une action précise, à condition d’expliquer ce qu’elle montre"
+    ],
+    "answer": 3,
+    "explanation": "Une preuve (courte citation exacte, geste précis ou opposition) ne démontre rien seule : il faut toujours se demander « Qu’est-ce que cela montre ? » et ne rien inventer hors du texte."
+  },
+  "f_paragraphe_argumente_202611::4": {
+    "expectedHeading": "Préparer un brouillon utile en quelques minutes",
+    "question": "Lorsqu’on prépare son brouillon en trois colonnes (idée / preuve / explication), quelle stratégie le rend vraiment efficace ?",
+    "options": [
+      "Choisir deux ensembles distincts et solides en notes brèves avec un ordre logique",
+      "Rédiger entièrement toutes les phrases au propre directement dans le tableau",
+      "Multiplier quatre ou cinq idées vagues pour montrer l’étendue de sa réflexion",
+      "Répéter le même argument sous deux formulations proches pour gagner de la place"
+    ],
+    "answer": 0,
+    "explanation": "Le brouillon n’est pas la copie rédigée : noter en mots-clés deux arguments vraiment distincts, appuyés sur des preuves précises et classés logiquement, assure une rédaction claire en quelques minutes."
+  },
+  "f_paragraphe_argumente_202611::5": {
+    "expectedHeading": "Construire le paragraphe: réponse, preuve, explication, bilan",
+    "question": "Que faut-il respecter impérativement dans le bilan final et la mise en forme d’un paragraphe argumenté unique ?",
+    "options": [
+      "Ajouter une nouvelle idée inédite dans la toute dernière phrase",
+      "Reformuler ce qui est démontré sans nouvel argument, en un seul bloc continu",
+      "Séparer le paragraphe en trois parties avec titres et sous-titres"
+    ],
+    "answer": 1,
+    "explanation": "Le bilan reformule l’acquis de la démonstration sans introduire d’argument nouveau non prouvé, et la consigne « un seul paragraphe » interdit de le transformer en dissertation à titres."
+  },
+  "f_paragraphe_argumente_202611::6": {
+    "expectedHeading": "Utiliser les connecteurs à bon escient",
+    "question": "Dans un paragraphe argumenté, quel connecteur logique introduit l’explication (la cause) qui justifie l’affirmation précédente ?",
+    "options": [
+      "« Par conséquent »",
+      "« Cependant »",
+      "« Ainsi »",
+      "« En effet »"
+    ],
+    "answer": 3,
+    "explanation": "« En effet », « car » et « parce que » expliquent la cause de l’idée précédente, tandis que « ainsi » et « par conséquent » marquent une conséquence et « cependant » une nuance ou opposition."
+  },
+  "f_paragraphe_argumente_202611::7": {
+    "expectedHeading": "Citer sans recopier: mode d’emploi",
+    "question": "Quelle règle d’usage des guillemets et des références faut-il respecter quand on cite ou reformule un texte ?",
+    "options": [
+      "Écrire « au vers 2 » suffit comme preuve sans reprendre ni analyser le passage",
+      "Mettre des guillemets même lorsque l’on reformule l’idée avec ses propres mots",
+      "Réserver les guillemets aux mots exacts du texte (avec […] si l’on coupe)",
+      "Laisser toujours la citation isolée hors de sa phrase sans jamais l’intégrer"
+    ],
+    "answer": 2,
+    "explanation": "Une citation entre guillemets doit être exacte (toute coupure étant signalée par […]) et intégrée à la phrase ; si l’on reformule, on retire les guillemets, et un simple numéro de vers ne remplace pas une preuve."
+  },
+  "f_paragraphe_argumente_202611::8": {
+    "expectedHeading": "Passer du résumé à l’analyse: avant / après",
+    "question": "Comment passer d’un simple résumé chronologique à une véritable analyse dans « Le Lion et le Rat » ?",
+    "options": [
+      "Supprimer tous les événements du récit pour rester dans des généralités abstraites",
+      "Conserver les événements précis du texte, mais les faire servir à prouver une idée",
+      "Raconter toute la fable étape par étape en ajoutant plus de verbes d’action"
+    ],
+    "answer": 1,
+    "explanation": "Analyser ne consiste pas à effacer le récit : on garde les actions précises du texte (le lion épargne le rat puis est sauvé par lui), mais en montrant explicitement quelle idée ce renversement prouve."
+  },
+  "f_paragraphe_argumente_202611::9": {
+    "expectedHeading": "Un exemple entièrement commenté",
+    "question": "Dans l’exemple entièrement commenté sur « Le Lion et le Rat », qu’est-ce qui rend l’évocation des « rugissements » convaincante ?",
+    "options": [
+      "Le fait que cette preuve soit aussitôt interprétée pour montrer les limites de la force",
+      "Le fait que le paragraphe raconte longuement la capture du lion du début à la fin",
+      "Le fait que le mot « rugissements » remplace la phrase de réponse initiale",
+      "Le fait que la dernière phrase ouvre sur une nouvelle fable sans conclure"
+    ],
+    "answer": 0,
+    "explanation": "Entre une première phrase qui répond directement et un bilan final, l’exemple réussi cite un élément précis (« rugissements ») puis l’analyse aussitôt (« Cette impuissance révèle qu’une qualité utile… »)."
+  },
+  "f_paragraphe_argumente_202611::10": {
+    "expectedHeading": "Les erreurs fréquentes et leur correction",
+    "question": "Selon le tableau des erreurs fréquentes, quel réflexe évite de prendre une morale ironique au pied de la lettre ?",
+    "options": [
+      "Recopier la morale deux fois de suite entre guillemets en bilan",
+      "Supposer que chaque parole d’un personnage exprime l’avis de l’auteur",
+      "Remplacer l’analyse par la formule « ça prouve que l’auteur a raison »",
+      "Comparer la formule de la morale avec ce que montre le dénouement"
+    ],
+    "answer": 3,
+    "explanation": "Une morale ou sentence finale peut être ironique et inverser le sens de la critique : la confronter au dénouement réel du récit évite le contresens."
+  },
+  "f_paragraphe_argumente_202611::11": {
+    "expectedHeading": "Gérer son temps et relire efficacement",
+    "question": "À quoi sert le « dernier test » conseillé en fin de relecture (« si je supprime le texte de départ… ») ?",
+    "options": [
+      "À vérifier qu’aucune citation entre guillemets n’apparaît dans sa copie",
+      "À compter si le devoir comporte exactement trois parties bien séparées",
+      "À vérifier que les références restent assez précises sans le texte sous les yeux"
+    ],
+    "answer": 2,
+    "explanation": "Si la démonstration devient floue dès qu’on cache le texte d’origine, c’est que les exemples sont trop vagues : ce test contrôle la précision et l’autonomie de la copie lors des trois passages de relecture."
+  },
+  "f_paragraphe_argumente_202611::12": {
+    "expectedHeading": "Barème et utilisation des corrigés",
+    "question": "D’après le barème sur 20 et le fonctionnement des corrigés, qu’est-ce qui rapporte le plus de points et comment la copie est-elle évaluée ?",
+    "options": [
+      "Le nombre exact de mots, noté automatiquement par comparaison stricte à un modèle unique",
+      "Les arguments développés (5 pts) et l’analyse de preuves précises (5 pts), plusieurs réponses cohérentes étant valables",
+      "La simple récitation du cours de grammaire (10 pts), vérifiée mot à mot par ordinateur",
+      "Uniquement la présentation et l’orthographe (15 pts), indépendamment du sujet posé"
+    ],
+    "answer": 1,
+    "explanation": "Arguments développés (5 pts) et preuves précises analysées (5 pts) représentent la moitié du barème ; il n’existe pas un corrigé unique figé, mais une grille permettant l’autoévaluation ou l’évaluation adulte."
+  },
+  "f4_phrase::0": {
+    "expectedHeading": "De la phrase simple à la phrase complexe: trois modes d’enchaînement",
+    "question": "Comment sont reliées les deux propositions dans la phrase « Les volets claquent : la tempête se lève » ?",
+    "options": [
+      "Par subordination, car les deux-points jouent le rôle d’un pronom relatif",
+      "Par coordination, car les deux-points remplacent la conjonction « mais »",
+      "Par juxtaposition via les deux-points, qui expriment ici une cause implicite",
+      "Il s’agit d’une phrase simple contenant une seule proposition indépendante"
+    ],
+    "answer": 2,
+    "explanation": "La phrase compte deux verbes conjugués (« claquent », « se lève ») séparés par une ponctuation faible (les deux-points) sans mot-lien : c’est une juxtaposition exprimant ici une cause ou explication implicite."
+  },
+  "f4_phrase::1": {
+    "expectedHeading": "Subordonnées relatives et subordonnées complétives: le test décisif",
+    "question": "Dans « Le commissaire ignore où le témoin se cache », quelles sont la nature et la fonction de la proposition « où le témoin se cache » ?",
+    "options": [
+      "Subordonnée relative, complément de l’antécédent",
+      "Subordonnée conjonctive circonstancielle, CC de lieu",
+      "Proposition indépendante coordonnée au verbe « ignore »",
+      "Subordonnée interrogative indirecte (complétive), COD de « ignore »"
+    ],
+    "answer": 3,
+    "explanation": "Placée juste après le verbe d’ignorance « ignore » (sans nom antécédent devant « où »), cette proposition essentielle est une subordonnée interrogative indirecte exerçant la fonction COD de « ignore »."
+  },
+  "f4_phrase::2": {
+    "expectedHeading": "Les subordonnées conjonctives circonstancielles et le choix du mode",
+    "question": "Laquelle de ces phrases contient une subordonnée circonstancielle de concession exigeant obligatoirement le mode subjonctif ?",
+    "options": [
+      "« Parce qu’il est tard, la bibliothèque ferme ses portes. »",
+      "« Bien qu’il soit tard, ils achèvent leur révision. »",
+      "« Tandis qu’il travaille, ses amis se reposent. »",
+      "« Il a tant révisé qu’il a réussi sans peine. »"
+    ],
+    "answer": 1,
+    "explanation": "Les conjonctions de concession « bien que » et « quoique » imposent le subjonctif (« soit »), contrairement à la cause (« parce que »), l’opposition (« tandis que ») ou la conséquence (« tant… que ») qui prennent l’indicatif."
+  },
+  "f4_phrase::3": {
+    "expectedHeading": "Voix active et voix passive: concordance des temps et complément d’agent",
+    "question": "Quelle est la transposition exacte à la voix passive de la phrase active au plus-que-parfait : « Un célèbre artisan avait sculpté ces statues » ?",
+    "options": [
+      "« Ces statues ont été sculptées par un célèbre artisan. »",
+      "« Ces statues étaient sculptées par un célèbre artisan. »",
+      "« Ces statues avaient été sculptées par un célèbre artisan. »",
+      "« Ces statues avaient été sculpté par un célèbre artisan. »"
+    ],
+    "answer": 2,
+    "explanation": "À la voix passive, l’auxiliaire « être » se conjugue exactement au même temps que le verbe actif (ici le plus-que-parfait : « avaient été ») et le participe passé s’accorde avec le nouveau sujet féminin pluriel (« sculptées »)."
+  },
+  "f4_phrase::4": {
+    "expectedHeading": "Les quatre formes du discours rapporté: direct, indirect, indirect libre et narrativisé",
+    "question": "À quels indices reconnaît-on le « discours indirect libre » dans « Paul hésita devant la porte. Allait-il vraiment oser entrer ? Il ne le supporterait pas ! » ?",
+    "options": [
+      "La 3e personne et les temps du récit sans guillemets ni « que », mêlés aux marques « ? » et « ! »",
+      "La présence obligatoire de guillemets ouvrant des paroles prononcées au présent",
+      "L’intégration des pensées dans une subordonnée complétive après « il se demanda si »",
+      "Un simple résumé narratif de la scène sans aucune exclamation ni interrogation"
+    ],
+    "answer": 0,
+    "explanation": "Le discours indirect libre fusionne narration et pensée intime : il emploie la 3e personne et l’imparfait/conditionnel sans guillemets ni mot subordonnant, mais conserve la ponctuation expressive (« ? », « ! »)."
+  },
+  "f4_phrase::5": {
+    "expectedHeading": "Sujet guidé type DST et Brevet: analyse logique et réécritures croisées",
+    "question": "En réécriture au discours indirect avec un verbe introducteur au passé, comment transpose-t-on : « Il demanda : « Avez-vous fini hier ? Partez vite ! » » ?",
+    "options": [
+      "« Il demanda si avions-nous fini hier et ordonna de partir vite ! »",
+      "« Il demanda si nous avions fini la veille et nous ordonna de partir vite. »",
+      "« Il demanda que nous avions fini la veille et nous ordonna de partir vite. »",
+      "« Il demanda si nous avons fini la veille et nous ordonna de partir vite ? »"
+    ],
+    "answer": 1,
+    "explanation": "On supprime guillemets et points ?/!, l’interrogation totale devient « si » + ordre sujet-verbe, le passé composé passe au plus-que-parfait, « hier » devient « la veille » et l’impératif devient « de + infinitif »."
+  },
+  "f4_phrase::6": {
+    "expectedHeading": "Pièges classiques au contrôle de quatrième",
+    "question": "Pourquoi la phrase « Les alpinistes sont revenus avant l’orage » n’est-elle PAS à la voix passive malgré l’auxiliaire « être » ?",
+    "options": [
+      "Parce que le sujet « Les alpinistes » est un nom humain au pluriel",
+      "Parce que la phrase contient un complément circonstanciel de temps",
+      "Parce que la voix passive interdit l’auxiliaire « être » au présent",
+      "Parce que « revenir » est intransitif : c’est un passé composé à la voix active"
+    ],
+    "answer": 3,
+    "explanation": "Un verbe intransitif comme « partir », « arriver » ou « revenir » n’a pas de COD et ne peut pas passer au passif : ici les alpinistes accomplissent eux-mêmes l’action au passé composé actif."
+  },
+  "f4_phrase::7": {
+    "expectedHeading": "Méthode d’analyse rigoureuse : relative vs conjonctive complétive (le piège du « que »)",
+    "question": "Dans « L’élève comprend que cette règle est simple », la proposition « que cette règle est simple » est :",
+    "options": [
+      "Une subordonnée conjonctive complétive (COD de « comprend »)",
+      "Une subordonnée relative (complément de l’antécédent)",
+      "Une proposition indépendante coordonnée"
+    ],
+    "answer": 0,
+    "explanation": "« que » suit le verbe « comprend » et introduit son COD : c’est une subordonnée conjonctive complétive."
+  }
+}

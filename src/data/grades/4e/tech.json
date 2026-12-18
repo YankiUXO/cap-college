@@ -97,11 +97,33 @@
                 "bh": 56
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans le Cahier des Charges Fonctionnel (CdCF) d’une station météo de cour, quelle paire respecte la forme attendue d’une fonction de service et d’une fonction contrainte ?",
+            "options": [
+              "« Double paroi inox » (fonction) et « Belle couleur bleue » (contrainte chiffrée)",
+              "« Protéger les sondes » (verbe à l’infinitif) et « Masse ≤ 800 g » (niveau chiffré)",
+              "« Vis démontables » (fonction d’usage) et « Besoin utilisateur » (fonction d’estime)",
+              "« Capteur thermique » (Quoi ?) et « Persiennes à 45° » (critère avec tolérance)"
+            ],
+            "answer": 1,
+            "explanation": "En analyse fonctionnelle, une fonction de service (Quoi ?) s’exprime par un verbe à l’infinitif, une fonction contrainte associe critère mesurable et niveau chiffré, et un composant est une solution technique."
           }
         },
         {
           "heading": "2. Classification et origine des grandes familles de matériaux",
-          "html": "<p>Chaque pièce d’un objet technique emploie un matériau choisi parmi les familles normalisées selon son origine et ses propriétés:</p><table class=\"t\"><thead><tr><th>Famille</th><th>Origine et exemples</th><th>Propriétés clés</th></tr></thead><tbody><tr><td><b>Métaux et alliages</b></td><td>Minerais rocheux (bauxite → alu, fer); acier (fer + carbone), inox, cuivre, laiton.</td><td><b>Seule famille usuelle conductrice de l’électricité</b> et de la chaleur; tenaces, recyclables.</td></tr><tr><td><b>Plastiques (organiques synthétiques)</b></td><td>Fabriqués surtout à partir du <b>pétrole</b> (PET, PVC, ABS, PMMA) ou d’amidon (PLA biosourcé).</td><td>Légers, <b>isolants électriques et thermiques</b>, moulables/imprimables, sensibles à la chaleur.</td></tr><tr><td><b>Bois et fibres (organiques naturels)</b></td><td>Origine végétale ou animale renouvelable (pin, chêne, carton, liège, coton).</td><td>Isolants, renouvelables en forêt gérée, sensibles à l’humidité.</td></tr><tr><td><b>Céramiques et verres (minéraux)</b></td><td>Cuisson de sable siliceux ou d’argiles (verre, porcelaine, brique, béton seul).</td><td>Durs, réfractaires et isolants, mais <b>fragiles</b> aux chocs et lourds.</td></tr><tr><td><b>Composites</b></td><td><b>Matrice</b> liante + <b>renfort</b> fibreux: <b>fibre de carbone + résine époxy</b>, béton armé.</td><td>Très rigides et légers (drone, vélo de course), mais recyclage complexe.</td></tr></tbody></table>"
+          "html": "<p>Chaque pièce d’un objet technique emploie un matériau choisi parmi les familles normalisées selon son origine et ses propriétés:</p><table class=\"t\"><thead><tr><th>Famille</th><th>Origine et exemples</th><th>Propriétés clés</th></tr></thead><tbody><tr><td><b>Métaux et alliages</b></td><td>Minerais rocheux (bauxite → alu, fer); acier (fer + carbone), inox, cuivre, laiton.</td><td><b>Seule famille usuelle conductrice de l’électricité</b> et de la chaleur; tenaces, recyclables.</td></tr><tr><td><b>Plastiques (organiques synthétiques)</b></td><td>Fabriqués surtout à partir du <b>pétrole</b> (PET, PVC, ABS, PMMA) ou d’amidon (PLA biosourcé).</td><td>Légers, <b>isolants électriques et thermiques</b>, moulables/imprimables, sensibles à la chaleur.</td></tr><tr><td><b>Bois et fibres (organiques naturels)</b></td><td>Origine végétale ou animale renouvelable (pin, chêne, carton, liège, coton).</td><td>Isolants, renouvelables en forêt gérée, sensibles à l’humidité.</td></tr><tr><td><b>Céramiques et verres (minéraux)</b></td><td>Cuisson de sable siliceux ou d’argiles (verre, porcelaine, brique, béton seul).</td><td>Durs, réfractaires et isolants, mais <b>fragiles</b> aux chocs et lourds.</td></tr><tr><td><b>Composites</b></td><td><b>Matrice</b> liante + <b>renfort</b> fibreux: <b>fibre de carbone + résine époxy</b>, béton armé.</td><td>Très rigides et légers (drone, vélo de course), mais recyclage complexe.</td></tr></tbody></table>",
+          "checkpoint": {
+            "question": "Le châssis d’un drone associe des fibres de carbone liées par une résine époxy pour obtenir légèreté et grande rigidité. À quelle famille appartient ce matériau ?",
+            "options": [
+              "Aux métaux et alliages (comme l’aluminium ou l’acier)",
+              "Aux plastiques organiques synthétiques simples (comme le PVC)",
+              "Aux céramiques et verres d’origine minérale",
+              "Aux matériaux composites (matrice liante + renfort fibreux)"
+            ],
+            "answer": 3,
+            "explanation": "La fibre de carbone + résine époxy est un matériau composite associant une matrice liante et un renfort fibreux : très rigide et léger, mais au recyclage complexe."
+          }
         },
         {
           "heading": "3. Propriétés physico-mécaniques et compromis multicritère",
@@ -136,19 +158,61 @@
                 "t": "Masse volumique comparée de cinq matériaux usuels"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Pour concevoir un câble électrique domestique sûr, pourquoi associe-t-on une âme en cuivre et une gaine en PVC ?",
+            "options": [
+              "Le cuivre conduit bien le courant et le PVC sert d’isolant électrique souple",
+              "Le cuivre isole de la chaleur et le PVC conduit mieux le courant sans rouiller",
+              "Le PVC a une masse volumique plus grande que le cuivre (8,9 g/cm³)"
+            ],
+            "answer": 0,
+            "explanation": "Le choix des matériaux résulte d’un compromis multicritère : le cuivre (métal) assure l’excellente conductivité électrique, et le PVC (plastique) forme une gaine isolante souple."
           }
         },
         {
           "heading": "4. Analyse du Cycle de Vie (ACV), recyclage et éco-conception",
-          "html": "<p>L’<b>Analyse du Cycle de Vie (ACV)</b> évalue les impacts écologiques d’un produit sur <b>5 étapes</b>: <b>1. Extraction</b> des matières premières, <b>2. Fabrication</b>, <b>3. Transport</b> et distribution, <b>4. Utilisation</b>, et <b>5. Fin de vie</b> (réemploi, recyclage, valorisation).</p><p>L’<b>aluminium</b> et le verre peuvent être <b>recyclés de très nombreuses fois</b> par refonte sans perte de propriétés (recycler l’aluminium économise environ <b>95 % d’énergie</b> par rapport à l’extraction de la bauxite). En revanche, les composites carbone-époxy thermodurcissables ne se refondent pas. L’<b>éco-conception</b> privilégie donc peu de matériaux distincts et des assemblages par <b>vis ou clips démontables</b> plutôt que par colle.</p>"
+          "html": "<p>L’<b>Analyse du Cycle de Vie (ACV)</b> évalue les impacts écologiques d’un produit sur <b>5 étapes</b>: <b>1. Extraction</b> des matières premières, <b>2. Fabrication</b>, <b>3. Transport</b> et distribution, <b>4. Utilisation</b>, et <b>5. Fin de vie</b> (réemploi, recyclage, valorisation).</p><p>L’<b>aluminium</b> et le verre peuvent être <b>recyclés de très nombreuses fois</b> par refonte sans perte de propriétés (recycler l’aluminium économise environ <b>95 % d’énergie</b> par rapport à l’extraction de la bauxite). En revanche, les composites carbone-époxy thermodurcissables ne se refondent pas. L’<b>éco-conception</b> privilégie donc peu de matériaux distincts et des assemblages par <b>vis ou clips démontables</b> plutôt que par colle.</p>",
+          "checkpoint": {
+            "question": "Dans une démarche d’éco-conception basée sur l’Analyse du Cycle de Vie (ACV), quelle pratique facilite le recyclage en fin de vie ?",
+            "options": [
+              "Multiplier les matériaux différents collés ensemble définitivement",
+              "Utiliser des composites carbone-époxy thermodurcissables faciles à refondre",
+              "Limiter le nombre de matériaux et privilégier vis ou clips démontables",
+              "Extraire toujours plus de bauxite neuve plutôt que refondre l’aluminium"
+            ],
+            "answer": 2,
+            "explanation": "L’éco-conception optimise les 5 étapes de l’ACV en employant peu de matériaux distincts (comme l’aluminium recyclable par refonte avec 95 % d’énergie économisée) et des assemblages démontables."
+          }
         },
         {
           "heading": "5. Du croquis à la modélisation CAO 3D et au prototypage rapide",
-          "html": "<p>On représente un objet par un <b>croquis</b> à main levée (idée rapide), un <b>schéma</b> normalisé (principe fonctionnel), puis un <b>dessin technique</b> en vues projetées coté en <b>millimètres (<code>mm</code>)</b> selon une <b>échelle</b> (<code>Cote dessinée ÷ Cote réelle</code>: <code>1:2</code> divise par 2 sur le papier).</p><p>Un logiciel de <b>CAO (Conception Assistée par Ordinateur)</b> permet de <b>modéliser une pièce en 3D</b> (esquisse cotée, extrusion, perçage), de vérifier le <b>jeu fonctionnel</b> (<code>0,2</code> à <code>0,4 mm</code>) et de <b>simuler</b> sa tenue mécanique. On exporte ensuite un maillage <b><code>.stl</code></b> vers une <b>imprimante 3D</b> (ou un fichier <b><code>.svg/.dxf</code></b> en découpe laser) pour fabriquer le <b>prototype</b> d’essai.</p>"
+          "html": "<p>On représente un objet par un <b>croquis</b> à main levée (idée rapide), un <b>schéma</b> normalisé (principe fonctionnel), puis un <b>dessin technique</b> en vues projetées coté en <b>millimètres (<code>mm</code>)</b> selon une <b>échelle</b> (<code>Cote dessinée ÷ Cote réelle</code>: <code>1:2</code> divise par 2 sur le papier).</p><p>Un logiciel de <b>CAO (Conception Assistée par Ordinateur)</b> permet de <b>modéliser une pièce en 3D</b> (esquisse cotée, extrusion, perçage), de vérifier le <b>jeu fonctionnel</b> (<code>0,2</code> à <code>0,4 mm</code>) et de <b>simuler</b> sa tenue mécanique. On exporte ensuite un maillage <b><code>.stl</code></b> vers une <b>imprimante 3D</b> (ou un fichier <b><code>.svg/.dxf</code></b> en découpe laser) pour fabriquer le <b>prototype</b> d’essai.</p>",
+          "checkpoint": {
+            "question": "En CAO 3D, après vérification du jeu fonctionnel d’une pièce cotée, quel format exporte-t-on vers une imprimante 3D et en quelle unité sont les cotes ?",
+            "options": [
+              "Un fichier .svg avec des cotes exprimées en centimètres (cm)",
+              "Un maillage .stl avec des cotes exprimées en millimètres (mm)",
+              "Un fichier .dxf pour l’imprimante 3D avec des cotes en mètres (m)",
+              "Un croquis à main levée avec un jeu fonctionnel de 40 cm"
+            ],
+            "answer": 1,
+            "explanation": "Sur un dessin technique et en CAO, toutes les cotes s’expriment en millimètres (mm) ; on exporte un maillage .stl vers l’imprimante 3D (tandis que .svg/.dxf servent à la découpe laser)."
+          }
         },
         {
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
-          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Mât et abri de la station météo):</b><br><i>Données:</i> CdCF: <code>FP1</code> « Protéger les sondes de la pluie en laissant circuler l’air »; <code>FC1</code> masse du mât (<code>V = 250 cm³</code>) <code>≤ 800 g</code>; <code>FC2</code> résister à la pluie/UV et être recyclable. Matériaux: acier nu (<code>7,8 g/cm³</code>), PVC non traité UV (<code>1,4 g/cm³</code>), aluminium recyclé (<code>2,7 g/cm³</code>). Platine de <code>160 mm</code> dessinée à l’échelle <code>1:2</code>.<br><b>1. Fonction vs solution:</b> <code>FP1</code> (verbe à l’infinitif) est une <b>fonction de service</b>; les <i>persiennes à 45°</i> sont la <b>solution technique</b>.<br><b>2. Choix du matériau:</b> Par <code>m = ρ × V</code>, l’acier pèse <code>7,8 × 250 = 1 950 g &gt; 800 g</code> et rouille (rejeté). Le PVC pèse <code>350 g</code> mais casse sous les UV (<code>FC2</code> non validée). L’aluminium pèse <code>2,7 × 250 = 675 g ≤ 800 g</code>, résiste à l’oxydation et se recycle: <b>on retient l’aluminium</b>.<br><b>3. Plan et CAO:</b> À l’échelle <code>1:2</code>, on trace <code>160 ÷ 2 = 80 mm</code> en inscrivant la cote réelle <code>160</code>, et on exporte les persiennes en <b><code>.stl</code></b> depuis la <b>CAO 3D</b>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Formulation:</b> Une fonction commence toujours par un <b>verbe à l’infinitif</b>; un composant ou matériau est une solution technique.</li><li><b>Familles:</b> Les plastiques courants sont des matériaux organiques synthétiques issus surtout du <b>pétrole</b>; la <b>fibre de carbone</b> (fibres + résine) est un <b>composite</b> et non un métal.</li><li><b>Cotation:</b> En dessin technique et CAO, les dimensions s’expriment en <b>millimètres (<code>mm</code>)</b> et indiquent toujours la taille réelle.</li></ul></div>"
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Mât et abri de la station météo):</b><br><i>Données:</i> CdCF: <code>FP1</code> « Protéger les sondes de la pluie en laissant circuler l’air »; <code>FC1</code> masse du mât (<code>V = 250 cm³</code>) <code>≤ 800 g</code>; <code>FC2</code> résister à la pluie/UV et être recyclable. Matériaux: acier nu (<code>7,8 g/cm³</code>), PVC non traité UV (<code>1,4 g/cm³</code>), aluminium recyclé (<code>2,7 g/cm³</code>). Platine de <code>160 mm</code> dessinée à l’échelle <code>1:2</code>.<br><b>1. Fonction vs solution:</b> <code>FP1</code> (verbe à l’infinitif) est une <b>fonction de service</b>; les <i>persiennes à 45°</i> sont la <b>solution technique</b>.<br><b>2. Choix du matériau:</b> Par <code>m = ρ × V</code>, l’acier pèse <code>7,8 × 250 = 1 950 g &gt; 800 g</code> et rouille (rejeté). Le PVC pèse <code>350 g</code> mais casse sous les UV (<code>FC2</code> non validée). L’aluminium pèse <code>2,7 × 250 = 675 g ≤ 800 g</code>, résiste à l’oxydation et se recycle: <b>on retient l’aluminium</b>.<br><b>3. Plan et CAO:</b> À l’échelle <code>1:2</code>, on trace <code>160 ÷ 2 = 80 mm</code> en inscrivant la cote réelle <code>160</code>, et on exporte les persiennes en <b><code>.stl</code></b> depuis la <b>CAO 3D</b>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Formulation:</b> Une fonction commence toujours par un <b>verbe à l’infinitif</b>; un composant ou matériau est une solution technique.</li><li><b>Familles:</b> Les plastiques courants sont des matériaux organiques synthétiques issus surtout du <b>pétrole</b>; la <b>fibre de carbone</b> (fibres + résine) est un <b>composite</b> et non un métal.</li><li><b>Cotation:</b> En dessin technique et CAO, les dimensions s’expriment en <b>millimètres (<code>mm</code>)</b> et indiquent toujours la taille réelle.</li></ul></div>",
+          "checkpoint": {
+            "question": "Dans l’exemple DST du mât météo (V = 250 cm³, masse ≤ 800 g, résistance pluie/UV), pourquoi retient-on l’aluminium (2,7 g/cm³) plutôt que l’acier nu (7,8 g/cm³) ou le PVC ?",
+            "options": [
+              "L’acier pèse 250 ÷ 7,8 g (trop léger) et le PVC est un métal qui rouille vite",
+              "L’aluminium est un composite plus lourd dont la cote CAO se divise par deux",
+              "L’acier pèse 1 950 g (et rouille), le PVC casse aux UV, l’aluminium pèse 675 g"
+            ],
+            "answer": 2,
+            "explanation": "Par m = ρ × V, l’acier atteint 1 950 g (> 800 g) et s’oxyde, le PVC ne résiste pas aux UV (FC2 non validée), tandis que l’aluminium (675 g ≤ 800 g) résiste à l’oxydation et se recycle."
+          }
         }
       ],
       "keys": [
@@ -524,6 +588,17 @@
                 "cap": "Chaîne d’information & Chaîne d’énergie normalisées"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Dans l’architecture d’un portail coulissant motorisé, quelle est la « matière d’œuvre » et quel bloc assure le couplage entre les deux chaînes ?",
+            "options": [
+              "La batterie 230 V ; la chaîne d’énergie envoie ses ordres au bloc Traiter",
+              "Le microcontrôleur ; les blocs Alimenter et Transmettre précèdent Acquérir",
+              "L’air ambiant ; les deux chaînes fonctionnent indépendamment sans ordre",
+              "Le portail (fermé → ouvert) ; Traiter/Communiquer envoie les ordres à Distribuer"
+            ],
+            "answer": 3,
+            "explanation": "La matière d’œuvre est l’élément extérieur modifié par le système (le portail passant de fermé à ouvert) ; le couplage se fait par les ordres envoyés du bloc Traiter/Communiquer vers Distribuer."
           }
         },
         {
@@ -617,15 +692,48 @@
                 "bh": 56
               }
             ]
+          },
+          "checkpoint": {
+            "question": "La cellule photoélectrique d’un portail renvoie « 1 » en présence d’un obstacle et « 0 » sinon. À quel bloc appartient-elle et quelle est la nature du signal ?",
+            "options": [
+              "Bloc Acquérir ; information logique Tout Ou Rien (TOR : 0 ou 1)",
+              "Bloc Convertir ; information analogique continue en lux",
+              "Bloc Communiquer ; information numérique codée en mots binaires",
+              "Bloc Traiter ; signal électrique de forte puissance"
+            ],
+            "answer": 0,
+            "explanation": "La cellule photoélectrique est un capteur du bloc Acquérir ; comme elle ne fournit que deux états (0 ou 1), elle délivre une information logique TOR (Tout Ou Rien)."
           }
         },
         {
           "heading": "3. La chaîne d’énergie: Alimenter, Distribuer, Convertir, Transmettre",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour faire bouger un portail, l’énergie suit 4 étapes dans un ordre immuable : on la prend (Alimenter), on ouvre le robinet sur ordre du cerveau (Distribuer), on la transforme en mouvement (Convertir), puis on l’adapte mécaniquement jusqu’au vantail (Transmettre).</p>\n<p>La chaîne d’énergie achemine et transforme la puissance nécessaire à l’action finale selon quatre fonctions successives où <b>Distribuer précède toujours Convertir</b>: <b>Alimenter</b> fournit l’énergie (secteur <code>230 V</code>, <b>batterie</b> d’un vélo électrique ou d’un robot, panneau photovoltaïque); <b>Distribuer</b> laisse passer ou coupe cette forte puissance sur ordre du microcontrôleur grâce à un <b>préactionneur</b> (relais, contacteur, variateur, transistor); <b>Convertir</b> change la nature de l’énergie via un <b>actionneur</b>; <b>Transmettre</b> adapte le mouvement mécanique jusqu’à la charge:</p><table class=\"t\"><thead><tr><th>Constituant technique</th><th>Bloc fonctionnel</th><th>Rôle précis ou conversion réalisée</th></tr></thead><tbody><tr><td><b>Thermistance / Cellule photoélectrique</b></td><td><b>Acquérir</b> (info)</td><td>Capteurs: transforment température ou coupure de faisceau en signal électrique.</td></tr><tr><td><b>Voyant LED d’état / Buzzer de four</b></td><td><b>Communiquer</b> (info)</td><td>Restituent une alerte lumineuse ou sonore à l’usager.</td></tr><tr><td><b>Batterie Li-ion / Réseau 230 V</b></td><td><b>Alimenter</b> (énergie)</td><td>Stocke ou fournit l’énergie électrique d’entrée.</td></tr><tr><td><b>Relais / Contacteur / Variateur</b></td><td><b>Distribuer</b> (énergie)</td><td>Préactionneur commandé par la carte programmable pour aiguiller la puissance.</td></tr><tr><td><b>Moteur électrique / Résistance</b></td><td><b>Convertir</b> (énergie)</td><td>Actionneurs: électrique → mécanique (roues, store) ou électrique → thermique.</td></tr><tr><td><b>Engrenages / Pignon-crémaillère</b></td><td><b>Transmettre</b> (énergie)</td><td>Adaptent la vitesse de rotation ou transforment la rotation en translation.</td></tr></tbody></table>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais toute cette énergie a un coût et des pertes par chaleur : voyons comment calculer la puissance et le rendement au DST.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pour faire bouger un portail, l’énergie suit 4 étapes dans un ordre immuable : on la prend (Alimenter), on ouvre le robinet sur ordre du cerveau (Distribuer), on la transforme en mouvement (Convertir), puis on l’adapte mécaniquement jusqu’au vantail (Transmettre).</p>\n<p>La chaîne d’énergie achemine et transforme la puissance nécessaire à l’action finale selon quatre fonctions successives où <b>Distribuer précède toujours Convertir</b>: <b>Alimenter</b> fournit l’énergie (secteur <code>230 V</code>, <b>batterie</b> d’un vélo électrique ou d’un robot, panneau photovoltaïque); <b>Distribuer</b> laisse passer ou coupe cette forte puissance sur ordre du microcontrôleur grâce à un <b>préactionneur</b> (relais, contacteur, variateur, transistor); <b>Convertir</b> change la nature de l’énergie via un <b>actionneur</b>; <b>Transmettre</b> adapte le mouvement mécanique jusqu’à la charge:</p><table class=\"t\"><thead><tr><th>Constituant technique</th><th>Bloc fonctionnel</th><th>Rôle précis ou conversion réalisée</th></tr></thead><tbody><tr><td><b>Thermistance / Cellule photoélectrique</b></td><td><b>Acquérir</b> (info)</td><td>Capteurs: transforment température ou coupure de faisceau en signal électrique.</td></tr><tr><td><b>Voyant LED d’état / Buzzer de four</b></td><td><b>Communiquer</b> (info)</td><td>Restituent une alerte lumineuse ou sonore à l’usager.</td></tr><tr><td><b>Batterie Li-ion / Réseau 230 V</b></td><td><b>Alimenter</b> (énergie)</td><td>Stocke ou fournit l’énergie électrique d’entrée.</td></tr><tr><td><b>Relais / Contacteur / Variateur</b></td><td><b>Distribuer</b> (énergie)</td><td>Préactionneur commandé par la carte programmable pour aiguiller la puissance.</td></tr><tr><td><b>Moteur électrique / Résistance</b></td><td><b>Convertir</b> (énergie)</td><td>Actionneurs: électrique → mécanique (roues, store) ou électrique → thermique.</td></tr><tr><td><b>Engrenages / Pignon-crémaillère</b></td><td><b>Transmettre</b> (énergie)</td><td>Adaptent la vitesse de rotation ou transforment la rotation en translation.</td></tr></tbody></table>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais toute cette énergie a un coût et des pertes par chaleur : voyons comment calculer la puissance et le rendement au DST.</p>",
+          "checkpoint": {
+            "question": "Dans l’ordre immuable de la chaîne d’énergie (Alimenter → Distribuer → Convertir → Transmettre), quel composant assure le bloc « Distribuer » avant le moteur ?",
+            "options": [
+              "Un pignon-crémaillère ou un réducteur à engrenages",
+              "Un relais, un contacteur ou un variateur (préactionneur)",
+              "Une batterie Li-ion ou la prise du secteur 230 V",
+              "Une photorésistance LDR ou une thermistance"
+            ],
+            "answer": 1,
+            "explanation": "Le bloc Distribuer précède toujours Convertir : c’est un préactionneur (relais, contacteur, variateur ou transistor) qui aiguille la forte puissance sur ordre de la carte programmable."
+          }
         },
         {
           "heading": "4. Bilan énergétique, puissance électrique et rendement",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi un moteur chauffe-t-il quand il fonctionne ? Parce qu’une partie de l’énergie électrique se perd en chaleur (effet Joule) : le rendement mesure la part réellement utile.</p>\n<p>Dans la chaîne d’énergie, un actionneur électrique alimenté sous une tension <code>U</code> (en volts <code>V</code>) et traversé par un courant <code>I</code> (en ampères <code>A</code>) appelle une puissance électrique <code>P = U × I</code> (en watts <code>W</code>) et consomme pendant une durée <code>t</code> l’énergie <code>E = P × t</code> (en wattheures <code>Wh</code> ou joules <code>J</code>).</p><p>Aucune conversion ni transmission n’est parfaite: l’échauffement des bobinages par effet Joule et les frottements mécaniques des engrenages dissipent une partie de l’énergie sous forme de <b>pertes thermiques (chaleur)</b>. On caractérise l’efficacité globale par le <b>rendement énergétique</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub> = E<sub>utile</sub> ÷ E<sub>absorbée</sub></code> (nombre sans unité compris entre <code>0</code> et <code>1</code>, soit <code>0 %</code> à <code>100 %</code>, avec <code>P<sub>absorbée</sub> = P<sub>utile</sub> + P<sub>perdue</sub></code>).</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Enfin, un automatisme puissant doit protéger ses utilisateurs et la planète : place au Cahier des Charges et à l’éco-conception.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Pourquoi un moteur chauffe-t-il quand il fonctionne ? Parce qu’une partie de l’énergie électrique se perd en chaleur (effet Joule) : le rendement mesure la part réellement utile.</p>\n<p>Dans la chaîne d’énergie, un actionneur électrique alimenté sous une tension <code>U</code> (en volts <code>V</code>) et traversé par un courant <code>I</code> (en ampères <code>A</code>) appelle une puissance électrique <code>P = U × I</code> (en watts <code>W</code>) et consomme pendant une durée <code>t</code> l’énergie <code>E = P × t</code> (en wattheures <code>Wh</code> ou joules <code>J</code>).</p><p>Aucune conversion ni transmission n’est parfaite: l’échauffement des bobinages par effet Joule et les frottements mécaniques des engrenages dissipent une partie de l’énergie sous forme de <b>pertes thermiques (chaleur)</b>. On caractérise l’efficacité globale par le <b>rendement énergétique</b> <code>η = P<sub>utile</sub> ÷ P<sub>absorbée</sub> = E<sub>utile</sub> ÷ E<sub>absorbée</sub></code> (nombre sans unité compris entre <code>0</code> et <code>1</code>, soit <code>0 %</code> à <code>100 %</code>, avec <code>P<sub>absorbée</sub> = P<sub>utile</sub> + P<sub>perdue</sub></code>).</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Enfin, un automatisme puissant doit protéger ses utilisateurs et la planète : place au Cahier des Charges et à l’éco-conception.</p>",
+          "checkpoint": {
+            "question": "Un moteur appelle une puissance électrique absorbée P_absorbée = 200 W et fournit une puissance mécanique utile P_utile = 150 W. Quel est son rendement η ?",
+            "options": [
+              "η = 1,33 (133 %) et les 50 W sont stockés dans le moteur",
+              "η = 0,25 (25 %) et les 50 W correspondent à l’énergie utile",
+              "η = 0,75 (75 %) et les 50 W sont dissipés en pertes thermiques",
+              "η = 0,75 W et les 50 W disparaissent sans dégagement de chaleur"
+            ],
+            "answer": 2,
+            "explanation": "Le rendement énergétique (sans unité) vaut η = P_utile ÷ P_absorbée = 150 ÷ 200 = 0,75 (75 %) ; les 50 W manquants sont dissipés en chaleur (effet Joule et frottements)."
+          }
         },
         {
           "heading": "5. Cahier des charges de sécurité, cycle de vie et éco-conception",
@@ -645,11 +753,31 @@
                 "center": "Cycle de vie (ACV)"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "En plein soleil, des rafales dépassent 45 km/h sur le store banne automatique. Que prescrit le CdCF de sécurité et où recycle-t-on ses cartes électroniques ?",
+            "options": [
+              "Repli automatique (sécurité prioritaire) et tri final en filière DEEE",
+              "Maintien ouvert au soleil et jet des cartes dans le bac à verre",
+              "Mise en veille de l’anémomètre ≤ 0,5 W et ordures ménagères"
+            ],
+            "answer": 0,
+            "explanation": "Dans le CdCF, la sécurité prime toujours sur le confort (repli dès 45 km/h) ; lors de la fin de vie du cycle de vie (ACV), moteurs, batteries et cartes électroniques rejoignent la filière spécialisée DEEE."
           }
         },
         {
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
-          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Store banne bioclimatique de la salle B12):</b><br><i>Données:</i> Le store se déroule au soleil (capteur LDR), se replie si le vent souffle fort (anémomètre) et s’arrête sur ses contacts de fin de course. Une carte à microcontrôleur allume une LED verte en façade et pilote un relais 230 V alimentant un moteur tubulaire (<code>230 V</code>, <code>0,5 A</code>, puissance mécanique utile <code>92 W</code>) accouplé à un réducteur à engrenages.<br><b>1. Classement fonctionnel:</b> <i>Acquérir</i> = capteur LDR (signal analogique), anémomètre et fins de course (signal logique TOR); <i>Traiter</i> = carte à microcontrôleur; <i>Communiquer</i> = LED verte de signalement + fil d’ordre; <i>Alimenter</i> = secteur <code>230 V</code>; <i>Distribuer</i> = relais; <i>Convertir</i> = moteur tubulaire (électrique → mécanique); <i>Transmettre</i> = réducteur à engrenages + tube d’enroulement.<br><b>2. Calcul de puissance et rendement:</b> Puissance absorbée <code>P<sub>abs</sub> = U × I = 230 × 0,5 = 115 W</code>. Rendement <code>η = 92 ÷ 115 = 0,80</code> soit <b>80 %</b>; les <code>115 − 92 = 23 W</code> manquants sont dissipés en chaleur.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Capteur vs Actionneur:</b> Une <b>thermistance</b>, une <b>LDR</b>, un détecteur <b>PIR</b> ou une <b>cellule photoélectrique</b> mesurent sans agir: ce sont des <b>capteurs</b> (<i>Acquérir</i>), jamais des actionneurs!</li><li><b>Voyant LED et bip sonore:</b> Une LED témoin ou le bip d’un micro-ondes informe l’humain → bloc <b>Communiquer</b> (contrairement au moteur des roues d’un robot qui va dans <b>Convertir</b>).</li><li><b>Ordre de la chaîne d’énergie:</b> Ne jamais oublier le bloc <b>Distribuer</b> (relais, variateur) juste avant <b>Convertir</b>: la carte programmable (5 V) ne peut pas alimenter directement un moteur de puissance.</li></ul></div>"
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Store banne bioclimatique de la salle B12):</b><br><i>Données:</i> Le store se déroule au soleil (capteur LDR), se replie si le vent souffle fort (anémomètre) et s’arrête sur ses contacts de fin de course. Une carte à microcontrôleur allume une LED verte en façade et pilote un relais 230 V alimentant un moteur tubulaire (<code>230 V</code>, <code>0,5 A</code>, puissance mécanique utile <code>92 W</code>) accouplé à un réducteur à engrenages.<br><b>1. Classement fonctionnel:</b> <i>Acquérir</i> = capteur LDR (signal analogique), anémomètre et fins de course (signal logique TOR); <i>Traiter</i> = carte à microcontrôleur; <i>Communiquer</i> = LED verte de signalement + fil d’ordre; <i>Alimenter</i> = secteur <code>230 V</code>; <i>Distribuer</i> = relais; <i>Convertir</i> = moteur tubulaire (électrique → mécanique); <i>Transmettre</i> = réducteur à engrenages + tube d’enroulement.<br><b>2. Calcul de puissance et rendement:</b> Puissance absorbée <code>P<sub>abs</sub> = U × I = 230 × 0,5 = 115 W</code>. Rendement <code>η = 92 ÷ 115 = 0,80</code> soit <b>80 %</b>; les <code>115 − 92 = 23 W</code> manquants sont dissipés en chaleur.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Capteur vs Actionneur:</b> Une <b>thermistance</b>, une <b>LDR</b>, un détecteur <b>PIR</b> ou une <b>cellule photoélectrique</b> mesurent sans agir: ce sont des <b>capteurs</b> (<i>Acquérir</i>), jamais des actionneurs!</li><li><b>Voyant LED et bip sonore:</b> Une LED témoin ou le bip d’un micro-ondes informe l’humain → bloc <b>Communiquer</b> (contrairement au moteur des roues d’un robot qui va dans <b>Convertir</b>).</li><li><b>Ordre de la chaîne d’énergie:</b> Ne jamais oublier le bloc <b>Distribuer</b> (relais, variateur) juste avant <b>Convertir</b>: la carte programmable (5 V) ne peut pas alimenter directement un moteur de puissance.</li></ul></div>",
+          "checkpoint": {
+            "question": "Au DST sur le store banne, pourquoi classe-t-on la LED verte dans « Communiquer » et le capteur LDR dans « Acquérir » (jamais dans « Convertir ») ?",
+            "options": [
+              "La LED et la LDR sont des préactionneurs alimentés sur le secteur 230 V",
+              "La LED avertit l’usager et la LDR mesure sans agir (seul le moteur convertit)",
+              "La carte programmable 5 V alimente directement le moteur sans utiliser de relais"
+            ],
+            "answer": 1,
+            "explanation": "Piège classique du DST : une LDR mesure sans agir (Acquérir), une LED témoin ou un buzzer informe l’humain (Communiquer), tandis que seul l’actionneur (moteur) transforme la puissance dans Convertir."
+          }
         }
       ],
       "keys": [
@@ -1836,7 +1964,17 @@
       "lesson": [
         {
           "heading": "1. Pourquoi une machine ne « devine » rien : de l’algorithme à l’organigramme",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si tu dis à un ami « ouvre la fenêtre s’il fait trop chaud », il comprend tout seul. Un microcontrôleur ou un robot, lui, ne comprend rien d’implicite : il faut lui donner un seuil chiffré exact (ex. T > 25 °C) et l’ordre précis de chaque action.</p>\n<p>Un <b>algorithme</b> est une suite finie, ordonnée et sans ambiguïté d’instructions qui résout un problème (comme une recette ultra-précise). On le représente visuellement par un <b>algorigramme (organigramme)</b> : ovales pour <i>Début / Fin</i>, rectangles pour les <i>actions</i>, et <b>losanges</b> pour les <i>tests (Oui / Non)</i>.</p>\n<p>Pour que la machine l’exécute, on traduit cet algorithme en <b>programme</b> (par blocs dans Scratch/MakeCode ou en texte). Un programme moderne est souvent <b>événementiel</b> : il attend un déclencheur (clic sur le drapeau vert, appui sur un bouton, mesure d’un capteur) avant de lancer sa séquence.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais pour compter un score, retenir une température ou calculer un nombre d’arrosages, le programme a besoin d’une mémoire : c’est le rôle des variables.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Si tu dis à un ami « ouvre la fenêtre s’il fait trop chaud », il comprend tout seul. Un microcontrôleur ou un robot, lui, ne comprend rien d’implicite : il faut lui donner un seuil chiffré exact (ex. T > 25 °C) et l’ordre précis de chaque action.</p>\n<p>Un <b>algorithme</b> est une suite finie, ordonnée et sans ambiguïté d’instructions qui résout un problème (comme une recette ultra-précise). On le représente visuellement par un <b>algorigramme (organigramme)</b> : ovales pour <i>Début / Fin</i>, rectangles pour les <i>actions</i>, et <b>losanges</b> pour les <i>tests (Oui / Non)</i>.</p>\n<p>Pour que la machine l’exécute, on traduit cet algorithme en <b>programme</b> (par blocs dans Scratch/MakeCode ou en texte). Un programme moderne est souvent <b>événementiel</b> : il attend un déclencheur (clic sur le drapeau vert, appui sur un bouton, mesure d’un capteur) avant de lancer sa séquence.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Mais pour compter un score, retenir une température ou calculer un nombre d’arrosages, le programme a besoin d’une mémoire : c’est le rôle des variables.</p>",
+          "checkpoint": {
+            "question": "Dans un algorigramme (organigramme) représentant un algorithme, quelle forme géométrique normalisée utilise-t-on pour un test conditionnel (Oui / Non) ?",
+            "options": [
+              "Un ovale, identique aux blocs Début et Fin",
+              "Un rectangle, utilisé aussi bien pour les actions que pour les tests",
+              "Un losange (les rectangles désignant les actions et les ovales Début/Fin)"
+            ],
+            "answer": 2,
+            "explanation": "Un algorigramme normalisé emploie les ovales pour Début et Fin, les rectangles pour les actions et les losanges pour les tests (embranchements Oui / Non)."
+          }
         },
         {
           "heading": "2. La variable (boîte mémoire) et la table de trace pas à pas",
@@ -1844,6 +1982,17 @@
           "widget": {
             "id": "labo_scratch",
             "preset": "compteur"
+          },
+          "checkpoint": {
+            "question": "La variable score vaut 6 au départ. On exécute : 1) ajouter 4 à score ; 2) mettre score à 2 ; 3) ajouter 3 à score. Que vaut score à la fin de la table de trace ?",
+            "options": [
+              "15 (somme de toutes les valeurs rencontrées)",
+              "13 (mettre score à 2 ajoute 2 aux 10 précédents)",
+              "9 (car l’ordre des instructions ne change rien)",
+              "5 (mettre score à 2 écrase 10 avant l’ajout de 3)"
+            ],
+            "answer": 3,
+            "explanation": "Une variable ne contient qu’une seule valeur à la fois : 6 + 4 = 10, puis « mettre score à 2 » écrase 10 par 2, et enfin « ajouter 3 à score » donne 2 + 3 = 5."
           }
         },
         {
@@ -1934,11 +2083,33 @@
           "widget": {
             "id": "labo_synoptique",
             "scenario": "eclairage"
+          },
+          "checkpoint": {
+            "question": "Une serre exécute : Si (T ≥ 26 °C ET NON Pluie) Alors [Ouvrir lucarne] Sinon [Fermer lucarne]. Avec T = 29 °C et Pluie = VRAI, quelle action s’exécute ?",
+            "options": [
+              "Fermer lucarne (branche Sinon), car NON Pluie est FAUX avec l’opérateur ET",
+              "Ouvrir lucarne (branche Alors), car T ≥ 26 °C est VRAI",
+              "Ouvrir puis fermer lucarne, car les deux branches s’exécutent à la suite",
+              "Ouvrir lucarne, car NON inverse tout le résultat de l’expression ET"
+            ],
+            "answer": 0,
+            "explanation": "L’opérateur ET n’est vrai que si toutes les conditions sont vraies à la fois : comme Pluie vaut VRAI, NON Pluie vaut FAUX, donc (VRAI ET FAUX) = FAUX et seule la branche Sinon s’exécute."
           }
         },
         {
           "heading": "4. Répéter sans se tromper : les trois familles de boucles",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un programmeur paresseux (au bon sens du terme !) n’écrit jamais 8 fois « avancer puis tourner ». Il choisit la bonne boucle selon qu’il connaît ou non à l’avance le nombre de tours.</p>\n<p>Il existe exactement <b>3 boucles</b> à savoir distinguer en 4e :<br>1. <b>Boucle bornée</b> (<code>répéter N fois</code>) : on connaît le nombre exact de répétitions à l’avance (ex. 6 côtés pour un hexagone).<br>2. <b>Boucle conditionnelle</b> (<code>répéter jusqu’à ce que &lt;condition&gt;</code>) : on répète tant que l’objectif n’est pas atteint (ex. arroser jusqu’à humidité ≥ 60 %).<br>3. <b>Boucle infinie</b> (<code>répéter indéfiniment</code>) : indispensable pour un automatisme qui surveille en permanence ses capteurs (portail, alarme, serre).</p>\n<div class=\"warn\"><b>Piège des boucles imbriquées :</b> si une boucle <code>répéter 4 fois</code> contient une boucle <code>répéter 3 fois</code>, l’instruction intérieure s’exécute <b>4 × 3 = 12 fois</b> (on multiplie, on n’additionne jamais !).</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Appliquons tout cela au grand classique du brevet et des contrôles de 4e : faire tracer des polygones réguliers à un lutin Scratch !</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un programmeur paresseux (au bon sens du terme !) n’écrit jamais 8 fois « avancer puis tourner ». Il choisit la bonne boucle selon qu’il connaît ou non à l’avance le nombre de tours.</p>\n<p>Il existe exactement <b>3 boucles</b> à savoir distinguer en 4e :<br>1. <b>Boucle bornée</b> (<code>répéter N fois</code>) : on connaît le nombre exact de répétitions à l’avance (ex. 6 côtés pour un hexagone).<br>2. <b>Boucle conditionnelle</b> (<code>répéter jusqu’à ce que &lt;condition&gt;</code>) : on répète tant que l’objectif n’est pas atteint (ex. arroser jusqu’à humidité ≥ 60 %).<br>3. <b>Boucle infinie</b> (<code>répéter indéfiniment</code>) : indispensable pour un automatisme qui surveille en permanence ses capteurs (portail, alarme, serre).</p>\n<div class=\"warn\"><b>Piège des boucles imbriquées :</b> si une boucle <code>répéter 4 fois</code> contient une boucle <code>répéter 3 fois</code>, l’instruction intérieure s’exécute <b>4 × 3 = 12 fois</b> (on multiplie, on n’additionne jamais !).</div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Appliquons tout cela au grand classique du brevet et des contrôles de 4e : faire tracer des polygones réguliers à un lutin Scratch !</p>",
+          "checkpoint": {
+            "question": "Un programme doit arroser jusqu’à ce que l’humidité atteigne au moins 60 %, puis surveiller les capteurs en permanence. Quelles boucles employer ?",
+            "options": [
+              "Une boucle bornée « répéter 60 fois » puis une autre boucle bornée",
+              "Une boucle conditionnelle (répéter jusqu’à) puis une boucle infinie",
+              "Une boucle infinie pour l’arrosage et un test simple sans boucle ensuite",
+              "Deux boucles bornées imbriquées dont on additionne les nombres de tours"
+            ],
+            "answer": 1,
+            "explanation": "On utilise une boucle conditionnelle (répéter jusqu’à ce que humidité ≥ 60 %) quand l’arrêt dépend d’une condition, et une boucle infinie (répéter indéfiniment) pour une surveillance continue."
+          }
         },
         {
           "heading": "5. Tracés géométriques en Scratch : pourquoi on tourne toujours de 360° ÷ N",
@@ -1957,11 +2128,32 @@
                 "h": 92
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Après initialisation et pose du stylo en Scratch, de quel angle tourner dans « répéter 5 fois » pour tracer un pentagone régulier (5 côtés) ?",
+            "options": [
+              "108° (l’angle intérieur géométrique d’un pentagone)",
+              "60° (comme pour tous les polygones réguliers en Scratch)",
+              "72° (l’angle extérieur obtenu par 360° ÷ 5)",
+              "5° (correspondant au nombre de côtés du polygone)"
+            ],
+            "answer": 2,
+            "explanation": "Le lutin tourne toujours de l’angle extérieur pour boucler un tour complet de 360° en N virages : Angle de rotation Scratch = 360° ÷ N = 360° ÷ 5 = 72°."
           }
         },
         {
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
-          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Serre connectée et frise Scratch):</b><br><i>Partie A:</i> La serre part avec <code>arrosages = 0</code> et exécute pour <code>T = 28 °C</code>, <code>Pluie = 1</code>: <code>Si (T &gt; 25 ET NON Pluie) Alors [ Ouvrir; ajouter 1 à arrosages ] Sinon [ Fermer ]</code>.<br><b>Résolution A:</b> Ici <code>T &gt; 25</code> est Vrai (<code>28 &gt; 25</code>), mais comme <code>Pluie = 1</code>, <code>NON Pluie</code> est Faux. Avec l’opérateur <b><code>ET</code></b>, Vrai ET Faux donne <b>Faux</b>: le programme exécute la branche <b><code>Sinon</code></b> (fermer la lucarne) et <code>arrosages</code> reste égal à <code>0</code>.<br><i>Partie B:</i> On exécute <code>répéter 4 fois: [ répéter 6 fois: [ avancer de 30 pas; tourner de 60 degrés ]; avancer de 50 pas ]</code>.<br><b>Résolution B:</b> La boucle interne répète 6 fois une rotation de <code>60°</code> (<code>6 × 60° = 360°</code>): elle trace un <b>hexagone régulier</b> de périmètre <code>6 × 30 = 180 pas</code>. Les deux boucles imbriquées tracent au total <code>4 × 6 = 24</code> côtés d’hexagone pour former une frise de 4 motifs.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Triangle équilatéral en Scratch:</b> Ne répondez <b>jamais <code>60°</code></b>! Le lutin tourne de l’angle extérieur <code>360° ÷ 3 = 120°</code> pour fermer le triangle.</li><li><b>Boucles imbriquées et doublements:</b> On <b>multiplie</b> les nombres de tours (<code>4 × 3 = 12</code>, pas <code>7</code>); tripler <code>x ← x × 2</code> depuis <code>2</code> donne <code>2 → 4 → 8 → 16</code>.</li><li><b>Affectation vs ajout:</b> <code>mettre x à 5</code> écrase <code>x</code> par <code>5</code>, alors que <code>ajouter 5 à x</code> additionne <code>5</code> à la valeur existante.</li></ul></div>"
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Serre connectée et frise Scratch):</b><br><i>Partie A:</i> La serre part avec <code>arrosages = 0</code> et exécute pour <code>T = 28 °C</code>, <code>Pluie = 1</code>: <code>Si (T &gt; 25 ET NON Pluie) Alors [ Ouvrir; ajouter 1 à arrosages ] Sinon [ Fermer ]</code>.<br><b>Résolution A:</b> Ici <code>T &gt; 25</code> est Vrai (<code>28 &gt; 25</code>), mais comme <code>Pluie = 1</code>, <code>NON Pluie</code> est Faux. Avec l’opérateur <b><code>ET</code></b>, Vrai ET Faux donne <b>Faux</b>: le programme exécute la branche <b><code>Sinon</code></b> (fermer la lucarne) et <code>arrosages</code> reste égal à <code>0</code>.<br><i>Partie B:</i> On exécute <code>répéter 4 fois: [ répéter 6 fois: [ avancer de 30 pas; tourner de 60 degrés ]; avancer de 50 pas ]</code>.<br><b>Résolution B:</b> La boucle interne répète 6 fois une rotation de <code>60°</code> (<code>6 × 60° = 360°</code>): elle trace un <b>hexagone régulier</b> de périmètre <code>6 × 30 = 180 pas</code>. Les deux boucles imbriquées tracent au total <code>4 × 6 = 24</code> côtés d’hexagone pour former une frise de 4 motifs.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Triangle équilatéral en Scratch:</b> Ne répondez <b>jamais <code>60°</code></b>! Le lutin tourne de l’angle extérieur <code>360° ÷ 3 = 120°</code> pour fermer le triangle.</li><li><b>Boucles imbriquées et doublements:</b> On <b>multiplie</b> les nombres de tours (<code>4 × 3 = 12</code>, pas <code>7</code>); tripler <code>x ← x × 2</code> depuis <code>2</code> donne <code>2 → 4 → 8 → 16</code>.</li><li><b>Affectation vs ajout:</b> <code>mettre x à 5</code> écrase <code>x</code> par <code>5</code>, alors que <code>ajouter 5 à x</code> additionne <code>5</code> à la valeur existante.</li></ul></div>",
+          "checkpoint": {
+            "question": "Au DST Scratch, on exécute : répéter 3 fois [ répéter 4 fois [ avancer de 25 pas ; tourner de 90° ] ; avancer de 60 pas ]. Quel motif et combien de côtés au total ?",
+            "options": [
+              "Un carré de périmètre 100 pas (4 × 25) et 3 × 4 = 12 côtés au total",
+              "Un triangle de périmètre 75 pas et 3 + 4 = 7 côtés au total",
+              "Un hexagone de périmètre 100 pas et 4 côtés tracés au total"
+            ],
+            "answer": 0,
+            "explanation": "La boucle interne répète 4 fois un virage de 90° (4 × 90° = 360°) et trace un carré de périmètre 4 × 25 = 100 pas ; avec deux boucles imbriquées, on multiplie les répétitions : 3 × 4 = 12 côtés."
+          }
         }
       ],
       "keys": [
@@ -3281,6 +3473,17 @@
                 "cap": "Architecture réseau: LAN, Switch, Routeur, DNS et Serveur HTTPS"
               }
             ]
+          },
+          "checkpoint": {
+            "question": "En salle de Technologie, quel équipement relie les postes et l’imprimante dans le même réseau local (LAN), et lequel donne accès à Internet (WAN) ?",
+            "options": [
+              "Le routeur relie les postes du LAN et le switch choisit la route sur Internet",
+              "Le switch relie les machines du LAN et le routeur relie le LAN à Internet",
+              "La borne Wi-Fi relie le LAN à Internet et l’imprimante remplace le switch",
+              "Chaque poste se connecte directement aux serveurs Web mondiaux sans switch"
+            ],
+            "answer": 1,
+            "explanation": "Dans l’architecture réseau, le switch (commutateur) trie les messages dans un même réseau local (LAN), tandis que le routeur (ou la box) fait passerelle entre le LAN et Internet (WAN)."
           }
         },
         {
@@ -3288,6 +3491,17 @@
           "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Un câble Ethernet, une puce mémoire ou une fibre optique ne comprennent ni les lettres, ni les sons, ni les couleurs : chaque micro-transistor ne sait faire que comme un minuscule <b>interrupteur</b> — soit le courant/la lumière est coupé (<code>0</code> = OFF), soit il passe (<code>1</code> = ON). Tout ton téléphone repose sur ces milliards de <code>0</code> et de <code>1</code> ultra-rapides.</p>\n<p><b>Étape A — Pourquoi tout coder avec des 0 et des 1 ? (Bit, texte, pixel, son) :</b><br>L’unité élémentaire d’information est le <b>bit</b> (<i>binary digit</i> : <code>0</code> ou <code>1</code>). Comme un seul interrupteur ne donne que 2 choix, l’informatique regroupe les bits par paquets de <b>8 bits</b> appelés <b>1 octet</b> (2⁸ = <b>256 combinaisons possibles</b>, de <b>0</b> à <b>255</b>) :<br>• <b>Texte (code ASCII / UTF-8) :</b> chaque caractère a un numéro d’octet — par exemple la lettre majuscule <code>'A'</code> porte le code <b>65</b> (<code>01000001</code>) et <code>'a'</code> le code <b>97</b>.<br>• <b>Image numérique :</b> chaque point de ton écran (<b>pixel</b>) mélange 3 octets — 1 pour le <b>Rouge</b> (0–255), 1 pour le <b>Vert</b> (0–255) et 1 pour le <b>Bleu</b> (0–255), soit plus de 16 millions de couleurs !<br>• <b>Son &amp; vidéo :</b> l’amplitude sonore est mesurée puis enregistrée sous forme de nombres binaires.</p>\n<p><b>Étape B — Comparer la Base 10 (humains) et la Base 2 (ordinateurs) :</b><br>En <b>base 10</b>, chaque colonne vers la gauche vaut <b>10 fois plus</b> (unités × 1, dizaines × 10, centaines × 100). En <b>binaire (base 2)</b>, chaque colonne vers la gauche vaut <b>2 fois plus</b> : <b>128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</b>. Pour convertir un octet en décimal, on additionne simplement les poids des colonnes allumées à <code>1</code> :</p>\n<table class=\"t\">\n  <thead>\n    <tr>\n      <th>Poids en Base 2</th>\n      <th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th>\n      <th>Valeur &amp; sens concret</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Exemple 1 : <code>00101010</code></b></td>\n      <td>0</td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td>\n      <td>32 + 8 + 2 = <b>42</b></td>\n    </tr>\n    <tr>\n      <td><b>Exemple 2 : <code>01000001</code></b></td>\n      <td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td>\n      <td>64 + 1 = <b>65</b> → lettre <code>'A'</code> en <b>ASCII</b></td>\n    </tr>\n    <tr>\n      <td><b>Exemple 3 : <code>11000000</code></b></td>\n      <td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>\n      <td>128 + 64 = <b>192</b> → 1<sup>er</sup> octet IPv4 de ta box</td>\n    </tr>\n  </tbody>\n</table>\n<p><i>Méthode dans l’autre sens (décimal → binaire) :</i> pour coder <b>192</b>, on prend le plus grand poids ≤ 192 : on allume <b>128</b> (reste 64), puis on allume <b>64</b> (reste 0), et tous les autres bits restent à <code>0</code> → <code>11000000</code>.</p>\n<p><b>Étape C — Ordres de grandeur des capacités de stockage (octets) :</b></p>\n<table class=\"t\">\n  <thead>\n    <tr><th>Unité</th><th>Équivalence exacte (système international)</th><th>Exemple du quotidien (13 ans)</th></tr>\n  </thead>\n  <tbody>\n    <tr><td><b>1 bit (b)</b></td><td>0 ou 1 (un choix oui/non)</td><td>État d’un interrupteur logique</td></tr>\n    <tr><td><b>1 octet (o)</b></td><td><b>8 bits</b> (valeurs de 0 à 255)</td><td>1 caractère simple (<code>'A'</code>)</td></tr>\n    <tr><td><b>1 kilo-octet (Ko)</b></td><td>1 000 octets (10³ o)</td><td>1 court message texte (≈ 2 Ko)</td></tr>\n    <tr><td><b>1 méga-octet (Mo)</b></td><td>1 000 Ko = 10⁶ octets</td><td>1 photo smartphone (≈ 3 Mo) ou 1 MP3</td></tr>\n    <tr><td><b>1 giga-octet (Go)</b></td><td>1 000 Mo = 10⁹ octets</td><td>1 film HD en streaming (≈ 3 Go)</td></tr>\n  </tbody>\n</table>\n<p><b>Étape D — Adresse IPv4 et le piège classique du débit (<code>Mbit/s</code> vs <code>Mo/s</code>) :</b><br>• Une <b>adresse IPv4</b> (ex. <code>192.168.1.10</code>) aligne <b>4 octets</b> (= 32 bits) séparés par des points. Chaque nombre étant codé sur 1 octet, il est obligatoirement compris entre <b>0</b> (<code>00000000</code>) et <b>255</b> (<code>11111111</code>) : une adresse comme <code>192.168.1.300</code> est impossible ! Les 3 premiers octets (<code>192.168.1</code>) désignent la rue (le réseau local) et le dernier (<code>10</code>) le numéro de maison (la machine).<br>• <b>Attention au piège d’unité :</b> la taille d’un fichier se mesure en <b>octets</b> (<b>Mo</b>), alors que les fournisseurs Internet annoncent les débits en <b>bits par seconde</b> (<b>Mbit/s</b>, 8 fois plus petits). Avec une ligne à <b>80 Mbit/s</b>, tu télécharges au maximum à <b>80 ÷ 8 = 10 Mo/s</b> !</p>\n<div class=\"formula\"><b>1 octet = 8 bits</b> (0 à 255) &nbsp;|&nbsp; <b>Débit (Mo/s) = Débit (Mbit/s) ÷ 8</b> &nbsp;|&nbsp; <b>Durée t (s) = Taille (Mo) × 8 ÷ Débit (Mbit/s)</b></div>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Maintenant que tu sais comment toute donnée devient des suites d’octets adressées en IPv4, comment ton navigateur retrouve-t-il un site comme « wikipedia.org » à l’autre bout de la planète ?</p>",
           "widget": {
             "id": "labo_binaire"
+          },
+          "checkpoint": {
+            "question": "Parmi ces adresses IPv4 (4 octets), laquelle est impossible, et quel débit maximal en Mo/s équivaut à 80 Mbit/s ?",
+            "options": [
+              "192.168.1.255 est impossible ; débit = 80 Mo/s (sans ÷ 8)",
+              "192.168.1.10 est impossible ; débit = 640 Mo/s (80 × 8)",
+              "192.168.1.0 est impossible ; débit = 256 Mo/s (2⁸)",
+              "192.168.1.300 est impossible ; débit = 10 Mo/s (80 ÷ 8)"
+            ],
+            "answer": 3,
+            "explanation": "Chaque octet d’une IPv4 (8 bits) va de 0 à 255 (2⁸ = 256 valeurs), donc 300 est impossible. Comme 1 octet = 8 bits, 80 Mbit/s correspond à 80 ÷ 8 = 10 Mo/s."
           }
         },
         {
@@ -3307,19 +3521,62 @@
                 "h": 92
               }
             ]
+          },
+          "checkpoint": {
+            "question": "Lorsque tu saisis une URL dans ton navigateur (le client), à quoi sert le serveur DNS et quel est le rôle du protocole HTTPS ?",
+            "options": [
+              "Le DNS traduit le nom de domaine en adresse IP et HTTPS chiffre les échanges",
+              "Le DNS chiffre le mot de passe et HTTPS remplace l’annuaire des adresses IP",
+              "Le DNS stocke les câbles de fibre optique et HTTPS héberge les pages HTML",
+              "Le DNS désigne le World Wide Web et HTTPS accélère le routage physique"
+            ],
+            "answer": 0,
+            "explanation": "Le serveur DNS joue le rôle d’annuaire d’Internet (nom de domaine → adresse IP), tandis que HTTPS chiffre les échanges entre ton navigateur (client) et le serveur."
           }
         },
         {
           "heading": "4. Cybersécurité : protéger ses comptes et son identité numérique",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Même avec une porte blindée (HTTPS), si quelqu’un devine ta clé (« azerty123 ») ou te fait ouvrir la porte par ruse (faux e-mail de banque ou de livraison), il entre instantanément.</p>\n<p>Un <b>mot de passe robuste</b> comporte au moins <b>12 caractères</b> mêlant majuscules, minuscules, chiffres et symboles, et doit être <b>unique par site</b> (si un site est piraté, tes autres comptes restent protégés). La <b>double authentification (2FA)</b> ajoute une seconde preuve (code temporaire sur téléphone) indispensable.</p>\n<p>Méfie-toi de l’<b>hameçonnage (phishing)</b> : un message urgent qui te pousse à cliquer sur un lien piégé. Réflexe systématique : vérifier le <b>nom de domaine exact</b> dans la barre d’adresse et ne jamais transmettre de code personnel. Enfin, tout ce que tu publies (photos, commentaires, géolocalisation) forme ton <b>identité numérique</b>, durable et encadrée par le <b>RGPD</b>.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Dernier mythe à démonter avant le contrôle : quand tu sauvegardes tes photos « dans le cloud », où sont-elles stockées physiquement ?</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Même avec une porte blindée (HTTPS), si quelqu’un devine ta clé (« azerty123 ») ou te fait ouvrir la porte par ruse (faux e-mail de banque ou de livraison), il entre instantanément.</p>\n<p>Un <b>mot de passe robuste</b> comporte au moins <b>12 caractères</b> mêlant majuscules, minuscules, chiffres et symboles, et doit être <b>unique par site</b> (si un site est piraté, tes autres comptes restent protégés). La <b>double authentification (2FA)</b> ajoute une seconde preuve (code temporaire sur téléphone) indispensable.</p>\n<p>Méfie-toi de l’<b>hameçonnage (phishing)</b> : un message urgent qui te pousse à cliquer sur un lien piégé. Réflexe systématique : vérifier le <b>nom de domaine exact</b> dans la barre d’adresse et ne jamais transmettre de code personnel. Enfin, tout ce que tu publies (photos, commentaires, géolocalisation) forme ton <b>identité numérique</b>, durable et encadrée par le <b>RGPD</b>.</p>\n<p class=\"cap-step-transition\"><strong>🔗 Vers la suite :</strong> Dernier mythe à démonter avant le contrôle : quand tu sauvegardes tes photos « dans le cloud », où sont-elles stockées physiquement ?</p>",
+          "checkpoint": {
+            "question": "Tu reçois un message urgent te demandant de cliquer sur un lien pour éviter le blocage d’un compte et d’envoyer ton code reçu par téléphone (2FA). Que faire ?",
+            "options": [
+              "Cliquer sur le lien puis saisir le même mot de passe que tes autres sites",
+              "Envoyer uniquement le code temporaire 2FA pour confirmer ton identité",
+              "Se méfier du phishing : ne pas cliquer ni donner de code et vérifier le domaine",
+              "Répondre au message avec un mot de passe robuste de 12 caractères"
+            ],
+            "answer": 2,
+            "explanation": "C’est un piège d’hameçonnage (phishing) : il ne faut jamais cliquer sur un lien suspect ni communiquer un code 2FA, et toujours vérifier le nom de domaine exact directement."
+          }
         },
         {
           "heading": "5. Le « cloud » est bien réel : data centers et sobriété numérique",
-          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Le mot « cloud » (nuage) donne l’impression que le numérique est immatériel et gratuit pour la planète. En réalité, chaque vidéo en streaming fait chauffer des bâtiments entiers remplis de serveurs !</p>\n<p>Tes fichiers « dans le cloud » sont stockés physiquement sur des milliers de disques durs réunis dans des <b>data centers</b> (centres de données) qui fonctionnent 24 h/24 et consomment beaucoup d’électricité pour le calcul et la climatisation.</p>\n<p>Adopter la <b>sobriété numérique</b>, c’est agir concrètement : conserver ses appareils plus longtemps (la fabrication représente l’essentiel de l’empreinte carbone d’un smartphone), privilégier le <b>Wi-Fi</b> à la 4G/5G, adapter la qualité vidéo à la taille de l’écran, et trier régulièrement ses pièces jointes et sauvegardes inutiles.</p>"
+          "html": "<p class=\"cap-step-intuition\"><strong>💡 Pour démarrer :</strong> Le mot « cloud » (nuage) donne l’impression que le numérique est immatériel et gratuit pour la planète. En réalité, chaque vidéo en streaming fait chauffer des bâtiments entiers remplis de serveurs !</p>\n<p>Tes fichiers « dans le cloud » sont stockés physiquement sur des milliers de disques durs réunis dans des <b>data centers</b> (centres de données) qui fonctionnent 24 h/24 et consomment beaucoup d’électricité pour le calcul et la climatisation.</p>\n<p>Adopter la <b>sobriété numérique</b>, c’est agir concrètement : conserver ses appareils plus longtemps (la fabrication représente l’essentiel de l’empreinte carbone d’un smartphone), privilégier le <b>Wi-Fi</b> à la 4G/5G, adapter la qualité vidéo à la taille de l’écran, et trier régulièrement ses pièces jointes et sauvegardes inutiles.</p>",
+          "checkpoint": {
+            "question": "Pourquoi stocker ses photos « dans le cloud » a-t-il un coût écologique réel, et quel geste de sobriété numérique est prioritaire ?",
+            "options": [
+              "Le cloud est immatériel sans serveur ; préférer la 4G/5G plutôt que le Wi-Fi",
+              "Les données tournent sur des data centers 24 h/24 ; garder ses appareils plus longtemps",
+              "Le cloud consomme uniquement à l’extinction ; changer de téléphone chaque année"
+            ],
+            "answer": 1,
+            "explanation": "Le « cloud » repose sur des data centers physiques très énergivores (calcul et climatisation 24 h/24) ; la sobriété numérique consiste notamment à conserver ses appareils plus longtemps, préférer le Wi-Fi et trier ses fichiers."
+          }
         },
         {
           "heading": "6. Exemple résolu type DST et pièges classiques à éviter",
-          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Réseau de la salle de Technologie):</b><br><i>Données:</i> Le poste P1 a l’IP <code>192.168.1.10</code> et le routeur <code>192.168.1.254</code>. On connecte une imprimante réseau et P1 télécharge sur <code>https://sciences-college.fr</code> une vidéo de TP de <code>25 Mo</code> à un débit stable de <code>20 Mbit/s</code>.<br><b>1. Choix de l’IP et conversion binaire:</b> On rejette <code>192.168.1.10</code> (déjà prise: conflit d’IP) et <code>192.168.1.280</code> (invalide car <code>280 &gt; 255</code>). On choisit <code>192.168.1.45</code>; en binaire sur 8 bits, <code>45 = 32 + 8 + 4 + 1 = 00101101</code><sub>2</sub>.<br><b>2. Protocoles mobilisés:</b> Le navigateur (<b>client</b>) passe par le <b>switch</b> puis le <b>routeur</b>, interroge le serveur <b>DNS</b> qui traduit <code>sciences-college.fr</code> en IP, et reçoit la ressource via un tunnel chiffré <b>HTTPS</b>.<br><b>3. Durée de téléchargement:</b> Taille en mégabits = <code>25 × 8 = 200 Mbit</code>; durée <code>t = 200 ÷ 20 = 10 s</code>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Switch vs Routeur:</b> Le <b>switch</b> relie les machines d’un <b>même LAN</b>; le <b>routeur (box)</b> relie le LAN à <b>Internet</b>.</li><li><b>Cadenas HTTPS:</b> Il prouve que l’échange est <b>chiffré</b>, mais ne garantit pas l’honnêteté du site (un faux site de <i>phishing</i> peut afficher HTTPS: vérifiez toujours le nom de domaine!).</li><li><b>Calcul de transfert:</b> N’oubliez jamais de multiplier les <code>Mo</code> par <b><code>8</code></b> (<code>1 octet = 8 bits</code>) avant de diviser par des <code>Mbit/s</code>.</li></ul></div>"
+          "html": "<div class=\"ok\"><b>Exemple résolu — Rédaction attendue au DST (Réseau de la salle de Technologie):</b><br><i>Données:</i> Le poste P1 a l’IP <code>192.168.1.10</code> et le routeur <code>192.168.1.254</code>. On connecte une imprimante réseau et P1 télécharge sur <code>https://sciences-college.fr</code> une vidéo de TP de <code>25 Mo</code> à un débit stable de <code>20 Mbit/s</code>.<br><b>1. Choix de l’IP et conversion binaire:</b> On rejette <code>192.168.1.10</code> (déjà prise: conflit d’IP) et <code>192.168.1.280</code> (invalide car <code>280 &gt; 255</code>). On choisit <code>192.168.1.45</code>; en binaire sur 8 bits, <code>45 = 32 + 8 + 4 + 1 = 00101101</code><sub>2</sub>.<br><b>2. Protocoles mobilisés:</b> Le navigateur (<b>client</b>) passe par le <b>switch</b> puis le <b>routeur</b>, interroge le serveur <b>DNS</b> qui traduit <code>sciences-college.fr</code> en IP, et reçoit la ressource via un tunnel chiffré <b>HTTPS</b>.<br><b>3. Durée de téléchargement:</b> Taille en mégabits = <code>25 × 8 = 200 Mbit</code>; durée <code>t = 200 ÷ 20 = 10 s</code>.</div><div class=\"warn\"><b>Méthode &amp; Pièges classiques au DST:</b><ul><li><b>Switch vs Routeur:</b> Le <b>switch</b> relie les machines d’un <b>même LAN</b>; le <b>routeur (box)</b> relie le LAN à <b>Internet</b>.</li><li><b>Cadenas HTTPS:</b> Il prouve que l’échange est <b>chiffré</b>, mais ne garantit pas l’honnêteté du site (un faux site de <i>phishing</i> peut afficher HTTPS: vérifiez toujours le nom de domaine!).</li><li><b>Calcul de transfert:</b> N’oubliez jamais de multiplier les <code>Mo</code> par <b><code>8</code></b> (<code>1 octet = 8 bits</code>) avant de diviser par des <code>Mbit/s</code>.</li></ul></div>",
+          "checkpoint": {
+            "question": "Au DST, on télécharge un fichier de 30 Mo à 40 Mbit/s sur un site affichant un cadenas HTTPS. Quelle durée obtient-on et quelle limite du cadenas rappeler ?",
+            "options": [
+              "t = 6 s (30 × 8 ÷ 40) ; HTTPS chiffre l’échange mais ne garantit pas l’honnêteté du site",
+              "t = 0,75 s (30 ÷ 40) ; le cadenas garantit que le site est honnête et sans phishing",
+              "t = 240 s (30 × 8) ; le cadenas prouve que le paquet reste dans le réseau local LAN",
+              "t = 6 s (30 × 8 ÷ 40) ; le cadenas rend inutile la vérification du nom de domaine"
+            ],
+            "answer": 0,
+            "explanation": "On convertit les Mo en mégabits : 30 × 8 = 240 Mbit, donc t = 240 ÷ 40 = 6 s. Piège classique au DST : un faux site de phishing peut afficher un cadenas HTTPS (chiffrement seul), il faut toujours vérifier le nom de domaine !"
+          }
         }
       ],
       "keys": [

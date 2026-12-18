@@ -1,0 +1,519 @@
+{
+  "m_5e::0": {
+    "expectedHeading": "Arithmétique: divisibilité, nombres premiers et lots identiques",
+    "question": "Un fleuriste veut répartir 18 roses et 30 tulipes en bouquets identiques (sans reste). Quel est le nombre maximal de bouquets ?",
+    "options": [
+      "3 bouquets",
+      "6 bouquets",
+      "15 bouquets"
+    ],
+    "answer": 1,
+    "explanation": "En décomposant en facteurs premiers, 18 = 2 × 3² et 30 = 2 × 3 × 5 : le plus grand diviseur commun vaut 2 × 3 = 6 bouquets (contenant chacun 3 roses et 5 tulipes)."
+  },
+  "m_5e::1": {
+    "expectedHeading": "Fractions: quotients égaux, simplification et comparaison",
+    "question": "Pour comparer 4/7 et 4/9 sans les mettre au même dénominateur, quelle affirmation est exacte ?",
+    "options": [
+      "4/9 > 4/7 car 9 est plus grand que 7",
+      "4/7 = 4/9 car elles ont le même numérateur 4",
+      "4/7 > 4/9 car à numérateur positif égal, la plus grande a le plus petit dénominateur"
+    ],
+    "answer": 2,
+    "explanation": "Pour deux fractions positives de même numérateur, plus le dénominateur est petit, plus chaque part est grande : 4/7 est donc supérieur à 4/9."
+  },
+  "m_5e::2": {
+    "expectedHeading": "Premiers réflexes de 4e: relatifs et proportionnalité",
+    "question": "Un livreur facture 5 km pour 11 € et 10 km pour 17 €. Ce tarif est-il proportionnel à la distance ?",
+    "options": [
+      "Non, car les quotients 11 ÷ 5 = 2,2 et 17 ÷ 10 = 1,7 ne sont pas égaux",
+      "Oui, car on ajoute 6 € chaque fois qu’on ajoute 5 km",
+      "Oui, car le prix augmente en même temps que la distance"
+    ],
+    "answer": 0,
+    "explanation": "Deux grandeurs sont proportionnelles seulement si tous les quotients y ÷ x sont égaux : ici 2,2 ≠ 1,7, il n’y a donc pas de coefficient de proportionnalité."
+  },
+  "m_5e::3": {
+    "expectedHeading": "Angles du triangle et parallélisme",
+    "question": "Deux droites (d₁) et (d₂) coupées par une sécante forment deux angles alternes-internes de même mesure (58°). Quelle propriété prouve que (d₁) // (d₂) ?",
+    "options": [
+      "La propriété réciproque : des angles alternes-internes égaux prouvent le parallélisme",
+      "La propriété directe, qui part de droites déjà parallèles",
+      "La somme des angles d’un triangle égale à 180°"
+    ],
+    "answer": 0,
+    "explanation": "Pour prouver que deux droites sont parallèles à partir d’angles alternes-internes égaux, on utilise la propriété réciproque (la propriété directe sert à calculer un angle quand on sait déjà que les droites sont parallèles)."
+  },
+  "m_5e::4": {
+    "expectedHeading": "Symétrie centrale et parallélogramme",
+    "question": "Dans un parallélogramme ABCD, l’angle Â mesure 70°. Combien mesure l’angle consécutif B̂ ?",
+    "options": [
+      "70°",
+      "20°",
+      "110°"
+    ],
+    "answer": 2,
+    "explanation": "Dans un parallélogramme, deux angles consécutifs (comme Â et B̂) sont supplémentaires : leur somme vaut 180°, donc B̂ = 180° − 70° = 110° (tandis que l’angle opposé Ĉ vaut 70°)."
+  },
+  "m_5e::5": {
+    "expectedHeading": "Périmètres, aires, volumes et conversions",
+    "question": "Quelle est la conversion exacte d’une aire de 1,5 m² en centimètres carrés (cm²) ?",
+    "options": [
+      "15 000 cm²",
+      "150 cm²",
+      "1 500 000 cm²"
+    ],
+    "answer": 0,
+    "explanation": "Pour convertir des aires, on compte 2 chiffres par unité : 1 m² = 100 dm² = 10 000 cm², donc 1,5 m² = 1,5 × 10 000 = 15 000 cm²."
+  },
+  "m_rel::0": {
+    "expectedHeading": "Relatifs: repérage, comparaison, addition et soustraction",
+    "question": "En transformant d’abord la soustraction en addition de l’opposé, que vaut −6 − (−9) + (−4) ?",
+    "options": [
+      "−19",
+      "−1",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "Soustraire un relatif revient à ajouter son opposé : −6 − (−9) + (−4) = −6 + 9 + (−4) = 3 + (−4) = −1."
+  },
+  "m_rel::1": {
+    "expectedHeading": "Multiplication et division: la règle des signes",
+    "question": "D’après la règle des signes, que vaut le produit P = (−2) × (+3) × (−4) × (−5) ?",
+    "options": [
+      "+120",
+      "−8",
+      "−120"
+    ],
+    "answer": 2,
+    "explanation": "Ce produit contient 3 facteurs négatifs (nombre impair), donc le résultat est négatif : −(2 × 3 × 4 × 5) = −120."
+  },
+  "m_rel::2": {
+    "expectedHeading": "Enchaînements d’opérations et priorités",
+    "question": "En respectant les priorités opératoires, que vaut 10 − 4 × (3 − 5) ?",
+    "options": [
+      "18",
+      "−12",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "On calcule d’abord la parenthèse (3 − 5 = −2), puis la multiplication prioritaire (4 × (−2) = −8), et enfin 10 − (−8) = 10 + 8 = 18."
+  },
+  "m_rel::3": {
+    "expectedHeading": "Démonstration de la règle des signes, cas particuliers et rédaction DST",
+    "question": "D’après le piège des carrés et la règle des signes, que vaut −3² + (−3)² ?",
+    "options": [
+      "18",
+      "0",
+      "−18"
+    ],
+    "answer": 1,
+    "explanation": "Sans parenthèses, −3² désigne l’opposé de 3², soit −9 ; avec parenthèses, la règle des signes donne (−3)² = (−3) × (−3) = +9, d’où −9 + 9 = 0."
+  },
+  "m_frac::0": {
+    "expectedHeading": "Additionner, soustraire et multiplier des fractions",
+    "question": "Que vaut la somme −2/3 + 5/6 ?",
+    "options": [
+      "3/9",
+      "−1/6",
+      "1/6"
+    ],
+    "answer": 2,
+    "explanation": "On écrit les fractions avec le même dénominateur positif (6) puis on additionne les numérateurs : −2/3 + 5/6 = −4/6 + 5/6 = 1/6."
+  },
+  "m_frac::1": {
+    "expectedHeading": "Inverse d’un nombre et division de fractions",
+    "question": "En respectant la priorité de la division et la règle de l’inverse, que vaut 1 − 2/3 ÷ 4/3 ?",
+    "options": [
+      "1/4",
+      "1/2",
+      "1/9"
+    ],
+    "answer": 1,
+    "explanation": "La division est prioritaire et diviser revient à multiplier par l’inverse du diviseur : 2/3 ÷ 4/3 = 2/3 × 3/4 = 1/2, donc 1 − 1/2 = 1/2."
+  },
+  "m_frac::2": {
+    "expectedHeading": "Dans la vraie vie: écarts, soldes et parts",
+    "question": "Dans un collège, 3/5 des élèves sont demi-pensionnaires, et 1/3 des demi-pensionnaires font de la natation. Quelle fraction de tous les élèves fait de la natation ?",
+    "options": [
+      "14/15",
+      "1/3",
+      "1/5"
+    ],
+    "answer": 2,
+    "explanation": "Prendre une fraction d’une quantité revient à multiplier : (1/3) × (3/5) = 3/15 = 1/5 de l’ensemble des élèves."
+  },
+  "m_frac::3": {
+    "expectedHeading": "Simplification irréductible, signe négatif et rédaction au contrôle",
+    "question": "Quelle est la forme irréductible et le bon signe du produit (−6/35) × (−14/9) ?",
+    "options": [
+      "4/15",
+      "−4/15",
+      "4/45"
+    ],
+    "answer": 0,
+    "explanation": "Deux signes « − » donnent un produit positif ; en simplifiant par 3 et par 7 avant de multiplier, (2 × 3 × 2 × 7)/(5 × 7 × 3 × 3) donne la fraction irréductible 4/15."
+  },
+  "m_pow::0": {
+    "expectedHeading": "Puissances d’exposant positif, nul ou négatif",
+    "question": "Quelle est l’écriture fractionnaire exacte de 5⁻² ?",
+    "options": [
+      "−25",
+      "−10",
+      "1/25"
+    ],
+    "answer": 2,
+    "explanation": "Une puissance d’exposant négatif est l’inverse de la puissance positive (pas un nombre négatif) : 5⁻² = 1 / 5² = 1/25."
+  },
+  "m_pow::1": {
+    "expectedHeading": "Signe d’une puissance et rôle des parenthèses",
+    "question": "Que valent respectivement −4² et (−4)² ?",
+    "options": [
+      "−16 et +16",
+      "+16 et +16",
+      "−8 et +8"
+    ],
+    "answer": 0,
+    "explanation": "Sans parenthèses, −4² = −(4 × 4) = −16 ; avec parenthèses, l’exposant pair donne (−4)² = (−4) × (−4) = +16."
+  },
+  "m_pow::2": {
+    "expectedHeading": "Puissances de 10 et règles de calcul",
+    "question": "Sous la forme d’une seule puissance de 10, que vaut (10⁴ × 10⁻²) ÷ 10⁻³ ?",
+    "options": [
+      "10⁻¹",
+      "10⁵",
+      "10⁻⁵"
+    ],
+    "answer": 1,
+    "explanation": "On additionne les exposants du produit (4 + (−2) = 2), puis on soustrait celui du dénominateur : 10² ÷ 10⁻³ = 10²⁻⁽⁻³⁾ = 10⁵."
+  },
+  "m_pow::3": {
+    "expectedHeading": "Notation scientifique",
+    "question": "Quelle est la notation scientifique correcte de 420 × 10⁻⁶ ?",
+    "options": [
+      "4,2 × 10⁻⁸",
+      "42 × 10⁻⁵",
+      "4,2 × 10⁻⁴"
+    ],
+    "answer": 2,
+    "explanation": "En notation scientifique a × 10ⁿ, la partie décimale a vérifie 1 ≤ a et a inférieur à 10 : comme 420 = 4,2 × 10², on obtient 4,2 × 10² × 10⁻⁶ = 4,2 × 10⁻⁴."
+  },
+  "m_pow::4": {
+    "expectedHeading": "Préfixes, comparaison et ordres de grandeur",
+    "question": "Combien de fichiers de 4 Mo (4 × 10⁶ octets) peut-on stocker sur une clé de 1 Go (10⁹ octets) ?",
+    "options": [
+      "250",
+      "25",
+      "2 500"
+    ],
+    "answer": 0,
+    "explanation": "En remplaçant les préfixes par leurs puissances de 10 : (1 × 10⁹) ÷ (4 × 10⁶) = 0,25 × 10³ = 250 fichiers."
+  },
+  "m_pow::5": {
+    "expectedHeading": "Dans la vraie vie: de l’infiniment petit à la croissance rapide",
+    "question": "Une bactérie se divise en 2 toutes les 30 minutes. En partant d’une seule bactérie, combien y en aura-t-il au bout de 3 heures ?",
+    "options": [
+      "12 bactéries",
+      "64 bactéries",
+      "32 bactéries"
+    ],
+    "answer": 1,
+    "explanation": "En 3 heures (180 min), il se produit 180 ÷ 30 = 6 divisions successives qui doublent l’effectif : on obtient 2⁶ = 64 bactéries (et non 2 × 6 = 12)."
+  },
+  "m_pow::6": {
+    "expectedHeading": "Démonstration des règles de puissances, exposants négatifs et notation scientifique",
+    "question": "Parmi ces égalités sur les puissances de 10 et les exposants négatifs, laquelle est exacte ?",
+    "options": [
+      "10⁰ + 10⁻² = 1,01",
+      "10⁻³ = −0,001",
+      "10³ + 10² = 10⁵"
+    ],
+    "answer": 0,
+    "explanation": "Pour tout nombre non nul, 10⁰ = 1 et 10⁻² = 1/100 = 0,01 (positif !), donc 10⁰ + 10⁻² = 1,01 ; en revanche il n’existe aucune règle d’addition des exposants pour 10³ + 10² = 1 100."
+  },
+  "m_lit::0": {
+    "expectedHeading": "Expressions littérales: écrire, substituer, tester",
+    "question": "Que vaut l’expression E = x² − 4x + 3 lorsque l’on substitue x = −2 ?",
+    "options": [
+      "7",
+      "−1",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "En remettant les signes × et des parenthèses autour du nombre négatif : E = (−2)² − 4 × (−2) + 3 = 4 + 8 + 3 = 15."
+  },
+  "m_lit::1": {
+    "expectedHeading": "Réduire et supprimer des parenthèses",
+    "question": "Quelle est la forme réduite de l’expression B = 7x − (3x − 5) + x² ?",
+    "options": [
+      "x² + 4x − 5",
+      "x² + 4x + 5",
+      "5x² + 5"
+    ],
+    "answer": 1,
+    "explanation": "Des parenthèses précédées d’un signe « − » se suppriment en changeant chaque signe à l’intérieur : 7x − 3x + 5 + x² = x² + 4x + 5 (on ne mélange pas les x² et les x)."
+  },
+  "m_lit::2": {
+    "expectedHeading": "Développer et factoriser: la distributivité",
+    "question": "Par double distributivité, quelle est la forme développée et réduite de (x + 4)(x + 4) ?",
+    "options": [
+      "x² + 8x + 16",
+      "x² + 16",
+      "x² + 4x + 16"
+    ],
+    "answer": 0,
+    "explanation": "On multiplie chaque terme de la première parenthèse par chaque terme de la seconde (4 produits) : x² + 4x + 4x + 16 = x² + 8x + 16."
+  },
+  "m_lit::3": {
+    "expectedHeading": "Démontrer avec le calcul littéral",
+    "question": "Un élève affirme : « Pour tout nombre x, (x + 1)² = x² + 1 ». Comment prouver rigoureusement que cette affirmation est fausse ?",
+    "options": [
+      "En vérifiant l’égalité pour x = 0, puis en généralisant",
+      "En donnant un seul contre-exemple, par exemple x = 2 : (2 + 1)² = 9 mais 2² + 1 = 5",
+      "En testant 5 autres nombres positifs"
+    ],
+    "answer": 1,
+    "explanation": "Des exemples qui fonctionnent (comme x = 0) ne prouvent jamais une propriété générale, mais un seul contre-exemple suffit à montrer qu’une affirmation est fausse."
+  },
+  "m_lit::4": {
+    "expectedHeading": "Preuves algébriques, double distributivité et pièges de signes",
+    "question": "Quelle est la forme développée et réduite de 5 − 2(x − 3) ?",
+    "options": [
+      "11 − 2x",
+      "−1 − 2x",
+      "3x − 9"
+    ],
+    "answer": 0,
+    "explanation": "Attention au signe « − » devant 2 : −2 × x = −2x et −2 × (−3) = +6, donc 5 − 2x + 6 = 11 − 2x."
+  },
+  "m_eq::0": {
+    "expectedHeading": "Résoudre une équation du premier degré",
+    "question": "Quelle est la solution de l’équation 6x − 4 = 2x + 12 ?",
+    "options": [
+      "x = 2",
+      "x = 4",
+      "x = 1"
+    ],
+    "answer": 1,
+    "explanation": "On applique les mêmes opérations aux deux membres : en retirant 2x puis en ajoutant 4, on obtient 4x = 16, soit x = 4 (vérification : 6 × 4 − 4 = 20 et 2 × 4 + 12 = 20)."
+  },
+  "m_eq::1": {
+    "expectedHeading": "Mettre un problème en équation",
+    "question": "Un club de sport propose un abonnement à 24 € puis 3 € la séance, ou le tarif à l’unité à 7 € la séance. Quelle équation permet de trouver le nombre x de séances où les deux tarifs sont égaux ?",
+    "options": [
+      "24x + 3 = 7x",
+      "24 + 3 = 7x",
+      "24 + 3x = 7x"
+    ],
+    "answer": 2,
+    "explanation": "Avec x le nombre de séances, l’abonnement coûte 24 + 3x euros et le tarif à l’unité 7x euros : l’égalité des prix s’écrit donc 24 + 3x = 7x."
+  },
+  "m_eq::2": {
+    "expectedHeading": "Cas particuliers (solution fractionnaire, équation sans solution) et vérification",
+    "question": "Parmi ces trois équations, laquelle n’admet AUCUNE solution ?",
+    "options": [
+      "3x = 7",
+      "0x = 5",
+      "4x = 0"
+    ],
+    "answer": 1,
+    "explanation": "L’équation 0x = 5 n’a aucune solution car 0 × x vaut toujours 0 et jamais 5. En revanche, 3x = 7 admet la solution fractionnaire exacte x = 7/3, et 4x = 0 admet x = 0."
+  },
+  "m_pyth::0": {
+    "expectedHeading": "Triangle rectangle, hypoténuse et théorème de Pythagore",
+    "question": "Le triangle EFG est rectangle en F. Quelle égalité du théorème de Pythagore est exacte ?",
+    "options": [
+      "EG² = EF² + FG²",
+      "EF² = EG² + FG²",
+      "FG² = EF² + EG²"
+    ],
+    "answer": 0,
+    "explanation": "Comme le triangle EFG est rectangle en F, son hypoténuse est le côté opposé à F, soit [EG] : le théorème de Pythagore donne EG² = EF² + FG²."
+  },
+  "m_pyth::1": {
+    "expectedHeading": "Carrés parfaits et racine carrée: valeur exacte et encadrement",
+    "question": "Sans calculatrice, entre quels deux entiers consécutifs est compris √75 ?",
+    "options": [
+      "Entre 7 et 8",
+      "Entre 37 et 38",
+      "Entre 8 et 9"
+    ],
+    "answer": 2,
+    "explanation": "On encadre 75 entre deux carrés parfaits consécutifs : 8² = 64 et 9² = 81, donc √75 est compris entre 8 et 9 (on ne divise jamais par 2)."
+  },
+  "m_pyth::2": {
+    "expectedHeading": "Calculer l’hypoténuse: rédaction officielle au DST",
+    "question": "Dans un triangle ABC rectangle en A, on donne AB = 5 cm et AC = 12 cm. Quelle est la longueur de l’hypoténuse [BC] ?",
+    "options": [
+      "13 cm",
+      "169 cm",
+      "17 cm"
+    ],
+    "answer": 0,
+    "explanation": "D’après le théorème de Pythagore, BC² = 5² + 12² = 25 + 144 = 169 ; comme BC est une longueur positive, on prend la racine carrée : BC = √169 = 13 cm."
+  },
+  "m_pyth::3": {
+    "expectedHeading": "Calculer un côté de l’angle droit: isoler par soustraction",
+    "question": "Un triangle IJK est rectangle en I, avec pour hypoténuse JK = 10 cm et un côté IJ = 6 cm. Que vaut le côté IK ?",
+    "options": [
+      "√136 ≈ 11,7 cm",
+      "8 cm",
+      "64 cm"
+    ],
+    "answer": 1,
+    "explanation": "Comme on connaît déjà l’hypoténuse [JK], on isole IK par soustraction : IK² = 10² − 6² = 100 − 36 = 64, donc IK = √64 = 8 cm."
+  },
+  "m_pyth::4": {
+    "expectedHeading": "Prouver qu’un triangle est ou n’est pas rectangle: réciproque et contraposée",
+    "question": "Dans un triangle MNP, les côtés mesurent MN = 9 cm, NP = 12 cm et MP = 16 cm. Que peut-on conclure correctement ?",
+    "options": [
+      "MNP n’est pas rectangle, d’après la réciproque du théorème de Pythagore",
+      "MNP est rectangle en N, car 9 + 12 est supérieur à 16",
+      "MNP n’est pas rectangle, d’après la contraposée du théorème de Pythagore"
+    ],
+    "answer": 2,
+    "explanation": "D’une part MP² = 16² = 256 et d’autre part MN² + NP² = 9² + 12² = 225 : comme 256 ≠ 225, l’égalité est fausse et la contraposée prouve que MNP n’est pas rectangle."
+  },
+  "m_pyth::5": {
+    "expectedHeading": "Applications concrètes et check-list anti-pièges au contrôle",
+    "question": "Un randonneur marche 6 km plein Est puis 8 km plein Nord (deux directions perpendiculaires). Quelle distance « à vol d’oiseau » le sépare du point de départ ?",
+    "options": [
+      "10 km",
+      "14 km",
+      "100 km"
+    ],
+    "answer": 0,
+    "explanation": "Les directions Est et Nord étant perpendiculaires, la distance directe est l’hypoténuse : √(6² + 8²) = √100 = 10 km (triplet pythagoricien 6-8-10)."
+  },
+  "m_pyth::6": {
+    "expectedHeading": "Rigueur de rédaction DST : Théorème direct vs Réciproque vs Contraposée",
+    "question": "Avant de prouver qu’un triangle est rectangle avec la réciproque, quelle est l’erreur à ne JAMAIS faire ?",
+    "options": [
+      "Identifier d’abord le plus long côté du triangle",
+      "Préciser en quel sommet le triangle est rectangle",
+      "Écrire BC² = AB² + AC² dès la première ligne avant d’avoir calculé séparément"
+    ],
+    "answer": 2,
+    "explanation": "On ne doit jamais supposer l’égalité vraie au départ : on calcule toujours séparément « D’une part » et « D’autre part » avant de conclure."
+  },
+  "m_prop::0": {
+    "expectedHeading": "Reconnaître la proportionnalité, graphiques et produit en croix",
+    "question": "Sur un graphique, quelle représentation correspond obligatoirement à une situation de proportionnalité ?",
+    "options": [
+      "Toute droite croissante, même si elle ne passe pas par O(0 ; 0)",
+      "Une droite qui passe par l’origine O(0 ; 0) du repère",
+      "N’importe quelle courbe passant par l’origine O(0 ; 0)"
+    ],
+    "answer": 1,
+    "explanation": "Une situation est proportionnelle si et seulement si les points du graphique sont alignés sur une droite passant par l’origine O(0 ; 0)."
+  },
+  "m_prop::1": {
+    "expectedHeading": "Pourcentages, coefficients multiplicateurs et évolutions successives",
+    "question": "Un article coûtant 50 € augmente de 10 %, puis baisse de 10 %. Quel est son prix final ?",
+    "options": [
+      "50 €",
+      "45 €",
+      "49,50 €"
+    ],
+    "answer": 2,
+    "explanation": "Les pourcentages successifs ne s’additionnent pas : après +10 %, le prix vaut 50 × 1,10 = 55 €, puis la baisse de 10 % donne 55 × 0,90 = 49,50 €."
+  },
+  "m_prop::2": {
+    "expectedHeading": "Applications du quotidien et check-list anti-pièges au contrôle",
+    "question": "Un cycliste parcourt 30 km en 1 h 15 min. Quelle durée décimale doit-on utiliser dans v = d ÷ t, et quelle est sa vitesse moyenne ?",
+    "options": [
+      "1,25 h, soit 24 km/h",
+      "1,15 h, soit environ 26,1 km/h",
+      "1,5 h, soit 20 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Comme 15 min = 15/60 h = 0,25 h, 1 h 15 min vaut 1,25 h (et jamais 1,15 h) : la vitesse moyenne vaut donc 30 ÷ 1,25 = 24 km/h."
+  },
+  "m_stat::0": {
+    "expectedHeading": "Séries statistiques: vocabulaire, effectifs et fréquences",
+    "question": "Dans un groupe de 20 élèves, 7 font du football, 5 du basket, 3 du tennis et les autres ne font aucun sport en club. Quelle est la fréquence en pourcentage des élèves sans sport en club ?",
+    "options": [
+      "5 %",
+      "25 %",
+      "75 %"
+    ],
+    "answer": 1,
+    "explanation": "L’effectif concerné vaut 20 − (7 + 5 + 3) = 5 élèves sur l’effectif total N = 20, soit une fréquence de 5 ÷ 20 = 0,25 = 25 %."
+  },
+  "m_stat::1": {
+    "expectedHeading": "Moyenne simple, moyenne pondérée et classes d’intervalles",
+    "question": "Lors d’un devoir, 4 élèves ont obtenu 10/20 et 6 élèves ont obtenu 15/20. Quelle est la moyenne pondérée du groupe ?",
+    "options": [
+      "12,5",
+      "12",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "On multiplie chaque note par son effectif puis on divise par l’effectif total N = 4 + 6 = 10 : (4 × 10 + 6 × 15) ÷ 10 = 130 ÷ 10 = 13."
+  },
+  "m_stat::2": {
+    "expectedHeading": "Médiane (effectif impair ou pair) et effectifs cumulés",
+    "question": "Quelle est la médiane de la série de notes : 14 ; 7 ; 11 ; 18 ; 9 ; 13 ?",
+    "options": [
+      "12",
+      "14,5",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "On trie d’abord par ordre croissant (7 ; 9 ; 11 ; 13 ; 14 ; 18). Comme N = 6 est pair, la médiane est la demi-somme des 3e et 4e valeurs : (11 + 13) ÷ 2 = 12."
+  },
+  "m_stat::3": {
+    "expectedHeading": "Étendue, dispersion et esprit critique (moyenne contre médiane)",
+    "question": "Les températures relevées sur 5 matins d’hiver sont : −3 °C ; 4 °C ; −6 °C ; 2 °C ; 7 °C. Quelle est l’étendue de cette série ?",
+    "options": [
+      "1 °C",
+      "13 °C",
+      "10 °C"
+    ],
+    "answer": 1,
+    "explanation": "L’étendue est la différence entre la plus grande et la plus petite valeur : x_max − x_min = 7 − (−6) = 7 + 6 = 13 °C."
+  },
+  "m_stat::4": {
+    "expectedHeading": "Interpréter les chiffres dans la vie réelle et pièges au DST",
+    "question": "Dans les prévisions météo, que signifie correctement « 40 % de risque de pluie demain » ?",
+    "options": [
+      "Il va pleuvoir sans arrêt pendant 40 % de la journée",
+      "Par conditions météo analogues, il pleut environ 4 fois sur 10",
+      "Il tombera 40 % de la pluie du mois en une journée"
+    ],
+    "answer": 1,
+    "explanation": "Ce pourcentage exprime une probabilité : par situation météorologique analogue, il pleut environ 40 fois sur 100 (et non pendant 40 % de la durée de la journée)."
+  },
+  "m_proba::0": {
+    "expectedHeading": "Expériences aléatoires, événements et échelle des probabilités",
+    "question": "Si la probabilité d’un événement A vaut P(A) = 0,24, que vaut la probabilité de l’événement contraire « non A » ?",
+    "options": [
+      "−0,24",
+      "1,24",
+      "0,76"
+    ],
+    "answer": 2,
+    "explanation": "Toute probabilité est comprise entre 0 et 1, et la probabilité de l’événement contraire vaut P(non A) = 1 − P(A) = 1 − 0,24 = 0,76."
+  },
+  "m_proba::1": {
+    "expectedHeading": "Calculer en équiprobabilité et stabilisation des fréquences",
+    "question": "Dans un jeu classique de 32 cartes bien battu (4 couleurs de 8 cartes chacune), quelle est la probabilité irréductible de tirer un cœur ?",
+    "options": [
+      "1/4",
+      "1/8",
+      "1/32"
+    ],
+    "answer": 0,
+    "explanation": "En situation d’équiprobabilité, on compte 8 cœurs sur 32 cartes possibles : P(cœur) = 8 / 32 = 1 / 4."
+  },
+  "m_proba::2": {
+    "expectedHeading": "Arbre de probabilités, événement contraire et pièges au contrôle",
+    "question": "Avec une pièce équilibrée, on vient d’obtenir 4 fois « Pile » de suite. Quelle est la probabilité d’obtenir « Face » au 5e lancer ?",
+    "options": [
+      "Supérieure à 1/2, pour compenser les 4 Pile précédents",
+      "Égale à 1/2, car une pièce équilibrée n’a pas de mémoire",
+      "Inférieure à 1/2, car Pile sort plus souvent"
+    ],
+    "answer": 1,
+    "explanation": "Les lancers successifs sont indépendants et une pièce équilibrée n’a pas de mémoire : au 5e lancer, la probabilité d’obtenir Face reste exactement 1/2."
+  }
+}

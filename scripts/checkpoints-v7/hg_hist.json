@@ -1,0 +1,803 @@
+{
+  "h_5e::0": {
+    "expectedHeading": "L’Occident féodal (XIᵉ-XVᵉ siècle)",
+    "question": "Dans la seigneurie médiévale (XIᵉ-XVᵉ siècle), que paient les paysans pour l’utilisation obligatoire du moulin, du four ou du pressoir du seigneur ?",
+    "options": [
+      "Le cens",
+      "Les banalités",
+      "La dîme",
+      "Le fief"
+    ],
+    "answer": 1,
+    "explanation": "Les banalités rémunèrent l’usage obligatoire des équipements seigneuriaux, tandis que le cens est le loyer annuel des tenures, la dîme revient à l’Église et le fief lie un vassal à son suzerain."
+  },
+  "h_5e::1": {
+    "expectedHeading": "Chrétientés et islam autour de la Méditerranée",
+    "question": "Comment évoluent les contacts entre Occident chrétien, Empire byzantin et monde musulman autour de la Méditerranée médiévale ?",
+    "options": [
+      "Ils se réduisent uniquement à des guerres religieuses comme les croisades et la Reconquista.",
+      "Ils unissent ces trois espaces dans un seul État dirigé conjointement par le pape et le calife.",
+      "Ils alternent conflits militaires et intenses échanges marchands et savants (Venise, Tolède, Palerme)."
+    ],
+    "answer": 2,
+    "explanation": "À côté des affrontements (première croisade en 1095, Reconquista achevée en 1492), les ports italiens commercent avec l’Orient et des foyers comme Tolède ou Palerme transmettent savoirs grecs et arabes."
+  },
+  "h_5e::2": {
+    "expectedHeading": "Renaissance, humanisme et réformes (XVIᵉ siècle)",
+    "question": "Quelle innovation technique accélère la circulation des idées humanistes et des textes de la Réforme dès le milieu du XVᵉ siècle ?",
+    "options": [
+      "La mise au point de l’imprimerie à caractères mobiles par Johannes Gutenberg vers 1450.",
+      "L’invention de la perspective géométrique dans les ateliers des peintres italiens.",
+      "La signature de l’édit de Nantes par le roi Henri IV en 1598.",
+      "La fermeture des foyers artistiques de Florence et de Rome au profit de l’art gothique."
+    ],
+    "answer": 0,
+    "explanation": "L’imprimerie de Gutenberg (Mayence, vers 1450) démultiplie les livres et favorise la diffusion des auteurs humanistes (Érasme, Rabelais) comme des traductions de la Bible par les réformateurs."
+  },
+  "h_5e::3": {
+    "expectedHeading": "Grandes découvertes et première mondialisation",
+    "question": "Pourquoi les puissances européennes organisent-elles la traite négrière atlantique vers les Amériques dès le XVIᵉ siècle ?",
+    "options": [
+      "Pour contourner l’Empire ottoman en ouvrant une route maritime directe vers les épices des Indes.",
+      "Pour remplacer la main-d’œuvre amérindienne décimée par les épidémies et le travail forcé dans les mines et plantations.",
+      "Pour peupler les ports européens de Méditerranée affaiblis par la prise de Constantinople en 1453."
+    ],
+    "answer": 1,
+    "explanation": "Face à l’effondrement démographique des Amérindiens (variole, rougeole, violences), les Européens déportent des esclaves africains vers les colonies, déplaçant le cœur économique vers les ports atlantiques."
+  },
+  "h_5e::4": {
+    "expectedHeading": "Du prince de la Renaissance au roi absolu",
+    "question": "Dans le portrait officiel de Louis XIV par Hyacinthe Rigaud (1701), que traduisent les regalia réunis autour du roi ?",
+    "options": [
+      "La séparation des trois pouvoirs déjà réclamée par les philosophes à la cour de Versailles.",
+      "Le morcellement féodal du royaume entre seigneurs autonomes liés par l’hommage.",
+      "La concentration de tous les pouvoirs aux mains d’un roi absolu de droit divin."
+    ],
+    "answer": 2,
+    "explanation": "L’épée de Charlemagne, le sceptre, la main de justice et la couronne illustrent une monarchie absolue sans séparation des pouvoirs ni liberté religieuse, modèle que contesteront les Lumières."
+  },
+  "h_5e::5": {
+    "expectedHeading": "Fiche personnage — Louis XIV (1638-1715)",
+    "question": "Quelle double décision religieuse et coloniale marquante est prise sous le règne personnel de Louis XIV en 1685 ?",
+    "options": [
+      "La signature de l’édit de Nantes accordant la liberté de culte aux protestants.",
+      "L’ordonnance imposant le français à la place du latin dans les tribunaux.",
+      "La réunion des États généraux pour rembourser les dettes militaires du royaume.",
+      "La révocation de l’édit de Nantes et la promulgation du Code noir dans les colonies."
+    ],
+    "answer": 3,
+    "explanation": "Monarque absolu de droit divin gouvernant seul dès 1661, le « Roi-Soleil » révoque l’édit de Nantes et publie le Code noir en 1685, laissant aussi un royaume endetté par ses guerres."
+  },
+  "h_5e::6": {
+    "expectedHeading": "Fiche personnage — Henri IV (1553-1610)",
+    "question": "Comment Henri IV parvient-il à rétablir la paix civile après plus de trente ans de guerres de Religion en France ?",
+    "options": [
+      "Il se convertit au catholicisme et signe l’édit de Nantes (1598), accordant une liberté de culte limitée aux protestants.",
+      "Il chasse tous les protestants du royaume dès 1589 afin d’imposer une seule religion.",
+      "Il conserve sa foi protestante et interdit le culte catholique dans l’ensemble des provinces."
+    ],
+    "answer": 0,
+    "explanation": "D’abord protestant, Henri IV se convertit au catholicisme pour apaiser le royaume et promulgue l’édit de Nantes (1598), offrant une liberté de culte encadrée aux protestants avant son assassinat en 1610."
+  },
+  "h_5e::7": {
+    "expectedHeading": "Fiche personnage — Martin Luther (1483-1546)",
+    "question": "Par quels deux actes majeurs le moine allemand Martin Luther lance-t-il la Réforme protestante à partir de 1517 ?",
+    "options": [
+      "Il soutient la vente des indulgences et réserve la lecture de la Bible aux seuls moines en latin.",
+      "Il obtient l’approbation du pape pour unifier durablement toute la chrétienté occidentale.",
+      "Il publie 95 thèses contre les indulgences (1517) et traduit la Bible en allemand pour les fidèles."
+    ],
+    "answer": 2,
+    "explanation": "En dénonçant le trafic des indulgences dans ses 95 thèses (1517) et en traduisant la Bible en langue allemande, Martin Luther fonde le protestantisme et divise la chrétienté occidentale."
+  },
+  "h_5e::8": {
+    "expectedHeading": "Fiche personnage — Christophe Colomb (1451-1506)",
+    "question": "Quel objectif poursuit Christophe Colomb lorsqu’il navigue vers l’ouest pour les rois d’Espagne en 1492 ?",
+    "options": [
+      "Contourner la pointe sud de l’Afrique afin d’établir des comptoirs en Inde pour le Portugal.",
+      "Réaliser le premier tour complet du monde en traversant l’océan Pacifique.",
+      "Atteindre les Indes par l’Atlantique, ce qui le conduit aux Antilles et en Amérique centrale."
+    ],
+    "answer": 2,
+    "explanation": "Navigateur génois financé par l’Espagne, Christophe Colomb accoste en Amérique en 1492 en croyant atteindre les Indes ; ses quatre voyages ouvrent la conquête et la colonisation européennes du continent."
+  },
+  "h_xviii::0": {
+    "expectedHeading": "Pour bien comprendre: la France et l’Europe vers 1750",
+    "question": "Dans la société française d’ordres vers 1750, quelle inégalité oppose le tiers état au clergé et à la noblesse ?",
+    "options": [
+      "Majoritaire à plus de 97 %, le tiers état supporte les impôts sans détenir de pouvoir politique face aux ordres privilégiés.",
+      "Représentant moins de 2 % du royaume, le tiers état bénéficie de privilèges fiscaux refusés à la noblesse.",
+      "Composée uniquement de paysans pauvres, la bourgeoisie du tiers état dirige déjà les ministères de Louis XV."
+    ],
+    "answer": 0,
+    "explanation": "Alors que clergé et noblesse (moins de 2 % des habitants) conservent leurs privilèges fiscaux, le tiers état (paysans, artisans et une bourgeoisie qui s’enrichit) reste exclu du pouvoir politique."
+  },
+  "h_xviii::1": {
+    "expectedHeading": "Bourgeoisies marchandes, négoces et traites",
+    "question": "Quelle différence distingue le commerce en droiture du commerce triangulaire au XVIIIᵉ siècle ?",
+    "options": [
+      "Le commerce en droiture concerne uniquement les ports anglais, alors que le commerce triangulaire est réservé au port de Nantes.",
+      "Le commerce en droiture effectue un aller-retour direct Europe–Antilles, tandis que le commerce triangulaire passe par l’Afrique pour déporter des captifs.",
+      "Le commerce en droiture transporte les captifs du passage du Milieu, tandis que le triangulaire échange uniquement du coton."
+    ],
+    "answer": 1,
+    "explanation": "Dans le commerce en droiture, les navires relient directement ports européens et Antilles ; dans le commerce triangulaire, ils échangent pacotille, armes et tissus en Afrique contre des captifs vendus aux Amériques."
+  },
+  "h_xviii::2": {
+    "expectedHeading": "Zoom: Saint-Domingue, la « perle des Antilles »",
+    "question": "À quoi aboutit la révolte des esclaves commencée en 1791 dans la riche colonie de Saint-Domingue ?",
+    "options": [
+      "Au maintien de l’esclavage sous le contrôle des planteurs jusqu’au XXᵉ siècle.",
+      "À l’arrêt définitif de toute production agricole avant l’intervention de Toussaint Louverture.",
+      "À l’abolition de l’esclavage dans la colonie (1793), puis à l’indépendance d’Haïti en 1804."
+    ],
+    "answer": 2,
+    "explanation": "Menée notamment par Toussaint Louverture parmi quelque 500 000 esclaves soumis au Code noir, cette révolution conduit à l’abolition de 1793 puis à la naissance d’Haïti (1804), première république fondée par d’anciens esclaves."
+  },
+  "h_xviii::3": {
+    "expectedHeading": "L’Europe des Lumières",
+    "question": "En quoi l’attitude des « despotes éclairés » (Frédéric II de Prusse, Catherine II de Russie) reste-t-elle paradoxale face aux Lumières ?",
+    "options": [
+      "Ils dialoguent avec les philosophes et modernisent leur administration tout en conservant un pouvoir absolu.",
+      "Ils appliquent strictement la souveraineté du peuple théorisée par Jean-Jacques Rousseau.",
+      "Ils renoncent à la monarchie héréditaire pour fonder des républiques parlementaires.",
+      "Ils interdisent l’observation scientifique et font fermer tous les salons littéraires."
+    ],
+    "answer": 0,
+    "explanation": "Inspirés par certaines idées de progrès des Lumières pour réformer leurs États, les despotes éclairés d’Europe centrale et orientale refusent pourtant de partager leur autorité absolue."
+  },
+  "h_xviii::4": {
+    "expectedHeading": "La révolution américaine",
+    "question": "Bien qu’elle applique la séparation des pouvoirs des Lumières, quelle limite majeure comporte la Constitution américaine de 1787 ?",
+    "options": [
+      "Elle confie le pouvoir législatif et l’exécutif à un monarque héréditaire.",
+      "Elle maintient un droit de vote censitaire et exclut les femmes, les Amérindiens et les esclaves noirs.",
+      "Elle supprime l’indépendance de la Cour suprême et du Congrès fédéral.",
+      "Elle oblige les 13 colonies à rester soumises aux taxes votées par le Parlement de Londres."
+    ],
+    "answer": 1,
+    "explanation": "Après la Déclaration d’indépendance (1776) et la victoire de Yorktown (1781), la Constitution de 1787 crée une république fédérale inspirée de Montesquieu, mais réserve le vote selon la richesse et exclut femmes, Amérindiens et esclaves."
+  },
+  "h_xviii::5": {
+    "expectedHeading": "Fiche personnage — Montesquieu (1689-1755)",
+    "question": "Quelle thèse politique centrale Montesquieu expose-t-il dans De l’esprit des lois (1748) ?",
+    "options": [
+      "La réunion des trois pouvoirs entre les mains d’un monarque assure l’efficacité de la justice.",
+      "La loi tire sa seule légitimité de la volonté générale exprimée directement par le peuple.",
+      "La séparation des pouvoirs législatif, exécutif et judiciaire est indispensable pour éviter la tyrannie.",
+      "La liberté consiste à maintenir l’esclavage colonial pour soutenir les magistrats bordelais."
+    ],
+    "answer": 2,
+    "explanation": "Magistrat bordelais et auteur des Lettres persanes, Montesquieu montre qu’un État libre doit séparer qui fait la loi, qui gouverne et qui juge, inspirant la Constitution américaine (1787) et la DDHC (article 16)."
+  },
+  "h_xviii::6": {
+    "expectedHeading": "Fiche personnage — Voltaire (1694-1778)",
+    "question": "À travers l’affaire Jean Calas et son Traité sur la tolérance (1763), quel combat mène principalement Voltaire ?",
+    "options": [
+      "Il défend la tolérance religieuse et la liberté d’expression contre le fanatisme et l’injustice.",
+      "Il réclame la suppression des libertés anglaises qu’il juge contraires à la monarchie absolue.",
+      "Il dirige la rédaction de l’Encyclopédie en 28 volumes avec le mathématicien d’Alembert."
+    ],
+    "answer": 0,
+    "explanation": "Emprisonné à la Bastille puis exilé en Angleterre, l’auteur de Candide réhabilite la mémoire du protestant Jean Calas injustement exécuté et incarne le combat pour la liberté d’expression."
+  },
+  "h_xviii::7": {
+    "expectedHeading": "Fiche personnage — Jean-Jacques Rousseau (1712-1778)",
+    "question": "Dans Du contrat social (1762), sur quel principe Jean-Jacques Rousseau fonde-t-il la légitimité de la loi ?",
+    "options": [
+      "Sur l’équilibre entre un roi de droit divin et des parlements nobles.",
+      "Sur la souveraineté du peuple et l’expression de la « volonté générale ».",
+      "Sur l’autorité d’un despote éclairé conseillé par une académie savante."
+    ],
+    "answer": 1,
+    "explanation": "Né à Genève, Rousseau affirme dans Du contrat social que le pouvoir appartient au peuple et que la loi exprime la volonté générale, inspirant directement la souveraineté nationale en 1789."
+  },
+  "h_xviii::8": {
+    "expectedHeading": "Fiche personnage — Denis Diderot (1713-1784)",
+    "question": "Quel projet inédit Denis Diderot mène-t-il à bien en dirigeant l’Encyclopédie (1751–1772) avec d’Alembert ?",
+    "options": [
+      "Publier un traité officiel financé par la censure royale à Vincennes.",
+      "Rédiger uniquement des contes philosophiques critiquant le parlementarisme anglais.",
+      "Rassembler et diffuser tous les savoirs (sciences, philosophie, arts et métiers) pour éclairer par la raison."
+    ],
+    "answer": 2,
+    "explanation": "En 17 volumes de textes et 11 de planches réalisés avec plus de 150 auteurs malgré les interdictions, l’Encyclopédie valorise aussi les techniques artisanales pour diffuser les lumières de la raison."
+  },
+  "h_xviii::9": {
+    "expectedHeading": "Fiche personnage — Toussaint Louverture (1743-1803)",
+    "question": "Quel rôle historique Toussaint Louverture joue-t-il à Saint-Domingue à la fin du XVIIIᵉ siècle ?",
+    "options": [
+      "Ancien esclave affranchi, il prend la tête de l’insurrection des esclaves après 1791 et devient gouverneur de l’île.",
+      "Représentant des planteurs, il réclame le maintien du Code noir devant l’assemblée de la colonie.",
+      "Général envoyé par Bonaparte, il rétablit l’esclavage avant de proclamer l’indépendance en 1804."
+    ],
+    "answer": 0,
+    "explanation": "Figure majeure de la lutte contre l’esclavage, Toussaint Louverture dirige les insurgés de Saint-Domingue ; arrêté sur ordre de Bonaparte et mort au fort de Joux (1803), il ouvre la voie à l’indépendance d’Haïti (1804)."
+  },
+  "h_xviii::10": {
+    "expectedHeading": "Fiche personnage — George Washington (1732-1799)",
+    "question": "Par quelles fonctions successives George Washington devient-il le « Père de la nation » américaine ?",
+    "options": [
+      "Rédacteur principal de la Déclaration d’indépendance de 1776, puis ambassadeur à Versailles.",
+      "Commandant victorieux à Yorktown (1781) avec l’aide française, puis premier président des États-Unis (1789–1797).",
+      "Général envoyé par Londres en Virginie, puis troisième président des États-Unis au XIXᵉ siècle."
+    ],
+    "answer": 1,
+    "explanation": "Planteur et militaire de Virginie, George Washington mène l’armée des colons jusqu’à Yorktown (avec La Fayette et Rochambeau) avant d’exercer la première présidence des États-Unis."
+  },
+  "h_xviii::11": {
+    "expectedHeading": "Fiche personnage — Thomas Jefferson (1743-1826)",
+    "question": "Quelle contradiction historique souligne la fiche de Thomas Jefferson, auteur principal de la Déclaration d’indépendance (4 juillet 1776) ?",
+    "options": [
+      "Il combat dans l’armée britannique contre les insurgés de Virginie avant de devenir président.",
+      "Il refuse d’inscrire les droits à la vie et à la liberté dans le texte adopté à Philadelphie.",
+      "Il affirme que « tous les hommes sont créés égaux » tout en possédant lui-même des esclaves."
+    ],
+    "answer": 2,
+    "explanation": "Futur troisième président des États-Unis, Thomas Jefferson inscrit les principes des Lumières dans la Déclaration du 4 juillet 1776, tout en restant prisonnier des contradictions esclavagistes de son temps."
+  },
+  "h_xviii::12": {
+    "expectedHeading": "Méthode DST — Analyser un texte des Lumières et éviter les confusions",
+    "question": "Lors d’un devoir sur l’Europe des Lumières, quelle erreur politique classique faut-il éviter à propos des philosophes ?",
+    "options": [
+      "Préciser que De l’esprit des lois (1748) est imprimé anonymement à Genève pour échapper à la censure.",
+      "Distinguer le commerce en droiture (aller-retour direct) du commerce triangulaire qui passe par l’Afrique.",
+      "Rappeler que l’aide française à l’indépendance américaine aggrave la dette de Louis XVI avant 1789.",
+      "Affirmer que tous les philosophes veulent une république, alors que Montesquieu et Voltaire admirent la monarchie parlementaire britannique."
+    ],
+    "answer": 3,
+    "explanation": "Contrairement à Rousseau qui défend la souveraineté directe du peuple, Montesquieu et Voltaire prennent surtout pour modèle la monarchie parlementaire anglaise limitée par la séparation des pouvoirs."
+  },
+  "h_rev::0": {
+    "expectedHeading": "Pour bien comprendre: pourquoi la Révolution éclate-t-elle?",
+    "question": "Lors des États généraux de mai 1789, pourquoi le tiers état rejette-t-il le vote par ordre ?",
+    "options": [
+      "Parce que le vote par ordre accorde une voix à chaque ordre, donnant 2 contre 1 aux ordres privilégiés.",
+      "Parce que le tiers état compte deux fois moins de députés que la noblesse et le clergé.",
+      "Parce que les cahiers de doléances interdisent toute réforme fiscale en période de mauvaise récolte.",
+      "Parce que l’abbé Sieyès souhaite maintenir la suprématie politique des ordres privilégiés."
+    ],
+    "answer": 0,
+    "explanation": "Même si le tiers état dispose d’autant de députés que le clergé et la noblesse réunis, le vote par ordre assure systématiquement la majorité (2 voix contre 1) aux privilégiés qui refusent de nouveaux impôts."
+  },
+  "h_rev::1": {
+    "expectedHeading": "Les grandes étapes de la Révolution",
+    "question": "Selon le tableau chronologique de 1789 à 1815, quelle succession des grands régimes est exacte ?",
+    "options": [
+      "Première République (1789–1792), Monarchie constitutionnelle (1792–1799), Consulat et Premier Empire (1799–1815).",
+      "Monarchie constitutionnelle (1789–1792), Première République (Convention et Directoire, 1792–1799), Consulat et Premier Empire (1799–1815).",
+      "Monarchie constitutionnelle (1789–1795), Consulat (1795–1804), République de la Convention (1804–1815)."
+    ],
+    "answer": 1,
+    "explanation": "La monarchie constitutionnelle dure de 1789 à 1792, suivie par la Première République (Convention de 1792–1794 puis Directoire de 1795–1799), avant le Consulat et le Premier Empire avec Napoléon (1799–1815)."
+  },
+  "h_rev::2": {
+    "expectedHeading": "1789: la fin de l’Ancien Régime",
+    "question": "Quel texte de l’été 1789 met fin à la monarchie absolue de droit divin en affirmant que la souveraineté réside dans la Nation ?",
+    "options": [
+      "Le serment du Jeu de paume prêté à Versailles le 20 juin 1789.",
+      "L’article 3 de la Déclaration des droits de l’homme et du citoyen (26 août 1789).",
+      "La prise de la forteresse royale de la Bastille le 14 juillet 1789.",
+      "L’ouverture des États généraux réunis le 5 mai 1789."
+    ],
+    "answer": 1,
+    "explanation": "Après la fin des privilèges dans la nuit du 4 août, l’article 1ᵉʳ de la DDHC abolit la société d’ordres et son article 3 place « le principe de toute souveraineté […] essentiellement dans la Nation »."
+  },
+  "h_rev::3": {
+    "expectedHeading": "De la monarchie constitutionnelle à la République",
+    "question": "Comment évolue le droit de vote entre la Constitution de septembre 1791 et l’élection de la Convention en septembre 1792 ?",
+    "options": [
+      "On passe du suffrage censitaire (hommes payant un impôt direct) au suffrage universel masculin après le 10 août 1792.",
+      "Les femmes obtiennent le droit de vote dès 1791 grâce au texte d’Olympe de Gouges avant de le perdre en 1792.",
+      "Le suffrage universel masculin de 1791 est restreint aux seuls citoyens actifs riches après la bataille de Valmy."
+    ],
+    "answer": 0,
+    "explanation": "La Constitution de 1791 réserve le vote aux citoyens « actifs » ; après le renversement de Louis XVI (10 août 1792), la Convention est élue au suffrage universel masculin et proclame la République le 21 septembre 1792."
+  },
+  "h_rev::4": {
+    "expectedHeading": "Napoléon Bonaparte: du Consulat à l’Empire européen",
+    "question": "Pourquoi le bilan de Napoléon Bonaparte sous le Consulat et l’Empire est-il à la fois structurant et autoritaire ?",
+    "options": [
+      "Il rétablit les privilèges féodaux en France tout en instaurant des élections législatives sans censure.",
+      "Il crée préfets, lycées et Code civil (égalité masculine), mais supprime les libertés politiques et rétablit l’esclavage (1802).",
+      "Il accorde à la femme mariée une totale autonomie juridique et abolit définitivement l’esclavage en 1802."
+    ],
+    "answer": 1,
+    "explanation": "Les « masses de granit » (préfets, Banque de France, Code civil de 1804) stabilisent l’État et l’égalité civile masculine, mais le régime encadre la presse par la censure, place l’épouse sous tutelle et restaure l’esclavage."
+  },
+  "h_rev::5": {
+    "expectedHeading": "Fiche personnage — Louis XVI (1754-1793)",
+    "question": "Quelle rupture politique entraîne la fuite de Louis XVI arrêtée à Varennes en juin 1791 ?",
+    "options": [
+      "Il obtient le soutien immédiat des députés pour rétablir son pouvoir absolu sans Constitution.",
+      "Il abdique pacifiquement à Versailles afin d’éviter toute guerre contre l’Autriche en 1792.",
+      "Il perd la confiance du peuple, préparant sa déchéance le 10 août 1792 puis son exécution."
+    ],
+    "answer": 2,
+    "explanation": "Devenu roi constitutionnel en 1791, Louis XVI tente de fuir à l’étranger ; arrêté à Varennes, il est ensuite renversé le 10 août 1792, jugé par la Convention et guillotiné le 21 janvier 1793."
+  },
+  "h_rev::6": {
+    "expectedHeading": "Fiche personnage — Emmanuel-Joseph Sieyès (1748-1836)",
+    "question": "Quelle thèse politique l’abbé Sieyès défend-il en janvier 1789 dans sa brochure Qu’est-ce que le tiers état ? ?",
+    "options": [
+      "Le tiers état représente la nation entière et est légitime pour se proclamer Assemblée nationale.",
+      "Seul le clergé doit représenter la nation lors des débats sur l’impôt à Versailles.",
+      "Les trois ordres doivent voter séparément afin de conserver l’égalité à deux voix contre une."
+    ],
+    "answer": 0,
+    "explanation": "Bien que membre du clergé, Sieyès siège comme député du tiers état et formule l’argument central de 1789 (« Qu’est-ce que le tiers état ? Tout »), avant d’aider Bonaparte en 1799."
+  },
+  "h_rev::7": {
+    "expectedHeading": "Fiche personnage — La Fayette (1757-1834)",
+    "question": "Pourquoi le marquis de La Fayette choisit-il d’émigrer en 1792 après avoir commandé la Garde nationale ?",
+    "options": [
+      "Partisan de la Terreur montagnarde, il part négocier l’alliance du Comité de salut public à l’étranger.",
+      "Défenseur d’une monarchie constitutionnelle limitée, il rejette la radicalisation qui renverse le roi.",
+      "Opposé à toute déclaration des droits dès 1789, il refusait le modèle de la révolution américaine."
+    ],
+    "answer": 1,
+    "explanation": "Héros de l’indépendance américaine et auteur d’un projet de déclaration des droits en 1789, La Fayette incarne une monarchie limitée par une Constitution et quitte la France lors de la chute du trône."
+  },
+  "h_rev::8": {
+    "expectedHeading": "Fiche personnage — Olympe de Gouges (1748-1793)",
+    "question": "Quel oubli de la DDHC de 1789 Olympe de Gouges dénonce-t-elle dans sa Déclaration de 1791 ?",
+    "options": [
+      "L’absence de garantie du droit de propriété pour les députés du tiers état.",
+      "L’oubli des droits du roi absolu dans la Constitution adoptée en septembre 1791.",
+      "L’exclusion des femmes de l’égalité civique et politique (ainsi que la persistance de l’esclavage)."
+    ],
+    "answer": 2,
+    "explanation": "Pionnière des droits des femmes, autrice de la Déclaration des droits de la femme et de la citoyenne (1791) et critique de l’esclavage, Olympe de Gouges s’oppose aux Montagnards et est guillotinée en 1793."
+  },
+  "h_rev::9": {
+    "expectedHeading": "Fiche personnage — Maximilien de Robespierre (1758-1794)",
+    "question": "Quel contraste marque le parcours politique de Maximilien de Robespierre entre 1791 et 1793–1794 ?",
+    "options": [
+      "Opposé à la peine de mort en 1791 et favorable au suffrage universel, il organise ensuite la Terreur au Comité de salut public.",
+      "Chef des royalistes vendéens en 1791, il rejoint ensuite Napoléon Bonaparte lors du coup d’État de 1799.",
+      "Partisan du suffrage censitaire en 1791, il devient ministre de Louis XVI jusqu’au 9 thermidor."
+    ],
+    "answer": 0,
+    "explanation": "Avocat d’Arras surnommé « l’Incorruptible », Robespierre incarne les mesures d’exception de la Terreur pour sauver la République menacée par la guerre, avant d’être renversé et guillotiné en juillet 1794."
+  },
+  "h_rev::10": {
+    "expectedHeading": "Fiche personnage — Georges Danton (1759-1794)",
+    "question": "Pourquoi Georges Danton est-il accusé par Robespierre puis guillotiné en avril 1794 ?",
+    "options": [
+      "Parce qu’il refuse de défendre la France lors de l’invasion étrangère de 1792.",
+      "Parce qu’après avoir mobilisé le pays face à l’invasion en 1792, il réclame la fin de la Terreur.",
+      "Parce qu’il dirige l’insurrection de la Vendée contre l’Assemblée élue au suffrage universel."
+    ],
+    "answer": 1,
+    "explanation": "Ministre de la Justice en 1792 célèbre pour son appel à « l’audace », Danton paie de sa vie sa demande d’arrêter la Terreur, illustrant comment la Révolution « dévore ses propres enfants »."
+  },
+  "h_rev::11": {
+    "expectedHeading": "Fiche personnage — Napoléon Bonaparte (1769-1821)",
+    "question": "Parmi ces couples d’événements, lequel encadre le Consulat et le Premier Empire de Napoléon Bonaparte ?",
+    "options": [
+      "La prise des Tuileries (1792) et la chute du 9 thermidor (1794).",
+      "La victoire de Valmy (1792) et le traité de Paris (1783).",
+      "Le coup d’État du 18 brumaire (1799) et la défaite finale à Waterloo (1815).",
+      "L’exécution de Louis XVI (1793) et la bataille de la Bastille (1789)."
+    ],
+    "answer": 2,
+    "explanation": "Général illustré en Italie et en Égypte, Bonaparte devient Premier consul au 18 brumaire (1799) puis empereur (1804–1815) ; vaincu à Waterloo en 1815, il meurt en exil à Sainte-Hélène."
+  },
+  "h_rev::12": {
+    "expectedHeading": "Méthode DST — Expliquer la DDHC (26 août 1789) et maîtriser les régimes",
+    "question": "Quel piège chronologique faut-il absolument éviter lorsqu’on présente la DDHC du 26 août 1789 au DST ?",
+    "options": [
+      "Expliquer que l’article 1ᵉʳ abolit la société d’ordres et les privilèges de naissance.",
+      "Préciser que le suffrage censitaire de 1791 précède le suffrage universel masculin de septembre 1792.",
+      "Nuancer que les femmes et les esclaves coloniaux restent exclus de l’égalité politique en 1789–1791.",
+      "Écrire que la France est déjà une République en 1789, alors qu’elle reste une monarchie jusqu’en 1792."
+    ],
+    "answer": 3,
+    "explanation": "De 1789 à août-septembre 1792, la France demeure une monarchie constitutionnelle avec Louis XVI pour roi ; la Première République n’est proclamée que le 21 septembre 1792."
+  },
+  "h_ind::0": {
+    "expectedHeading": "Pour bien comprendre: pourquoi le Royaume-Uni d’abord?",
+    "question": "Quel ensemble d’atouts explique que la révolution industrielle débute au Royaume-Uni avant la France et l’Allemagne ?",
+    "options": [
+      "Des réserves de charbon et de fer accessibles, des capitaux coloniaux, des innovations (vapeur, textile) et de la main-d’œuvre.",
+      "L’absence de tout empire colonial et le maintien d’une agriculture immobile sans exode vers les villes.",
+      "La construction prioritaire de grands magasins et de chemins de fer dès le Second Empire (1852–1870)."
+    ],
+    "answer": 0,
+    "explanation": "Le Royaume-Uni réunit ressources minières, capitaux prêts à investir, innovations techniques (machine à vapeur améliorée par Watt) et débouchés coloniaux, tandis que la France accélère surtout sous le Second Empire."
+  },
+  "h_ind::1": {
+    "expectedHeading": "La vie des ouvriers au XIXᵉ siècle",
+    "question": "Quelles deux lois françaises marquent en 1864 puis en 1884 la reconnaissance des droits collectifs des ouvriers ?",
+    "options": [
+      "L’interdiction du travail avant 13 ans (1864), puis la journée de 8 heures (1884).",
+      "La reconnaissance du droit de grève (loi Ollivier, 1864), puis la liberté syndicale (loi Waldeck-Rousseau, 1884).",
+      "La responsabilité patronale sur les accidents du travail (1864), puis le repos hebdomadaire (1884)."
+    ],
+    "answer": 1,
+    "explanation": "Face aux journées de 12 à 15 heures, au travail des enfants (limité dès 1841) et aux accidents, la suppression du délit de coalition (1864) et la liberté syndicale (1884, puis la CGT en 1895) renforcent l’action ouvrière."
+  },
+  "h_ind::2": {
+    "expectedHeading": "Une révolution des techniques et du capitalisme",
+    "question": "Comment les deux vagues de l’industrialisation se distinguent-elles par leurs énergies et secteurs moteurs ?",
+    "options": [
+      "La première repose sur l’électricité et l’acier ; la seconde (dès 1880) revient au charbon et au coton.",
+      "Les deux vagues n’utilisent que l’énergie hydraulique des moulins sans recourir aux banques ni à la Bourse.",
+      "La première repose sur le charbon, la vapeur, le textile et le rail ; la seconde (dès 1880) sur l’électricité, le pétrole, l’acier et la chimie.",
+      "La première développe le moteur à explosion et l’automobile ; la seconde invente la machine à vapeur de Watt."
+    ],
+    "answer": 2,
+    "explanation": "Après la vapeur (Watt, 1769) et le chemin de fer (Stephenson, 1830), la seconde industrialisation (années 1880) mobilise électricité et pétrole, financés par les banques de dépôt et les sociétés anonymes cotées en Bourse."
+  },
+  "h_ind::3": {
+    "expectedHeading": "Une nouvelle société urbaine et polarisée",
+    "question": "Quelle opposition sociale structure les villes industrielles et « pays noirs » du XIXᵉ siècle ?",
+    "options": [
+      "La grande bourgeoisie détentrice des capitaux face au prolétariat ouvrier qui ne possède que sa force de travail.",
+      "Les seigneurs percevant des banalités rurales face aux paysans restés majoritaires dans les usines.",
+      "Les classes moyennes de fonctionnaires opposées à toute modernisation urbaine de Paris ou du Creusot."
+    ],
+    "answer": 0,
+    "explanation": "L’exode rural nourrit les bassins houillers et villes-usines (comme Le Creusot des Schneider), polarisant la société entre bourgeoisie industrielle et prolétariat ouvrier organisé en mutuelles et syndicats."
+  },
+  "h_ind::4": {
+    "expectedHeading": "Des réponses idéologiques face à la « question sociale »",
+    "question": "En quoi le catholicisme social de Léon XIII (Rerum novarum, 1891) se distingue-t-il à la fois du libéralisme et du marxisme ?",
+    "options": [
+      "Il appelle le prolétariat à la lutte des classes pour abolir la propriété privée des usines.",
+      "Il refuse que quiconque réglemente le temps de travail ou les salaires face à la loi de l’offre et de la demande.",
+      "Il rejette la lutte des classes socialiste mais condamne l’exploitation ouvrière en réclamant un juste salaire."
+    ],
+    "answer": 2,
+    "explanation": "Entre un libéralisme hostile à l’intervention de l’État (parfois nuancé par le paternalisme) et le socialisme issu de Marx et Engels (1848), l’encyclique de 1891 défend la dignité ouvrière, le repos dominical et les syndicats chrétiens."
+  },
+  "h_ind::5": {
+    "expectedHeading": "Fiche personnage — James Watt (1736-1819)",
+    "question": "Pourquoi le brevet déposé par l’ingénieur écossais James Watt en 1769 transforme-t-il la production ?",
+    "options": [
+      "Sa locomotive électrique permet de relier les mines aux grandes villes sans utiliser de charbon.",
+      "Son moteur à explosion fonctionnant au pétrole équipe les premières automobiles britanniques.",
+      "Sa machine à vapeur perfectionnée consomme moins de charbon et entraîne les machines des usines."
+    ],
+    "answer": 2,
+    "explanation": "En améliorant fortement le rendement de la machine à vapeur dès 1769, James Watt (dont le nom désigne l’unité de puissance W) fournit la force motrice essentielle de la première industrialisation."
+  },
+  "h_ind::6": {
+    "expectedHeading": "Fiche personnage — George Stephenson (1781-1848)",
+    "question": "Quelle double réalisation vaut à l’ingénieur anglais George Stephenson le surnom de « père du chemin de fer » ?",
+    "options": [
+      "La locomotive à vapeur Rocket (1829) et la première ligne moderne de voyageurs Liverpool–Manchester (1830).",
+      "La construction du viaduc de Garabit et de la tour Eiffel pour l’Exposition universelle.",
+      "L’invention de la machine à vapeur fixe de 1769 et des navires à moteur diesel."
+    ],
+    "answer": 0,
+    "explanation": "Fils de mineur devenu ingénieur, George Stephenson démontre l’efficacité de la vapeur sur rails avec la Rocket (1829) et la ligne Liverpool–Manchester (1830), bouleversant transports et industrie."
+  },
+  "h_ind::7": {
+    "expectedHeading": "Fiche personnage — Eugène Schneider (1805-1875)",
+    "question": "En quoi consiste le paternalisme pratiqué par Eugène Schneider dans sa ville-usine du Creusot ?",
+    "options": [
+      "Laisser les syndicats gérer librement les salaires et les horaires dans ses ateliers sidérurgiques.",
+      "Fournir logements, écoles et hôpital aux ouvriers en échange d’un contrôle étroit sur leur vie.",
+      "Refuser toute construction sociale afin d’appliquer la concurrence pure sans intervention patronale."
+    ],
+    "answer": 1,
+    "explanation": "À la tête des forges du Creusot (locomotives, rails, canons) et homme politique sous le Second Empire, Eugène Schneider offre des services sociaux à ses ouvriers tout en encadrant strictement leur quotidien."
+  },
+  "h_ind::8": {
+    "expectedHeading": "Fiche personnage — Karl Marx (1818-1883)",
+    "question": "Quelle analyse du capitalisme Karl Marx formule-t-il dans le Manifeste du parti communiste (1848) et Le Capital (1867) ?",
+    "options": [
+      "La libre concurrence supprime spontanément les inégalités entre patrons et ouvriers.",
+      "Les ouvriers doivent s’en remettre au paternalisme industriel pour améliorer leurs conditions.",
+      "La doctrine sociale de l’Église suffit à garantir un salaire juste sans réforme politique.",
+      "La bourgeoisie exploite le prolétariat, appelé à mener la lutte des classes pour abolir le capitalisme."
+    ],
+    "answer": 3,
+    "explanation": "Philosophe et économiste allemand exilé à Londres, Karl Marx (avec Friedrich Engels) appelle les « prolétaires de tous les pays » à s’unir dans la lutte des classes, influençant durablement les mouvements socialistes."
+  },
+  "h_ind::9": {
+    "expectedHeading": "Fiche personnage — Gustave Eiffel (1832-1923)",
+    "question": "Que symbolisent les ouvrages de l’ingénieur français Gustave Eiffel à la fin du XIXᵉ siècle (viaduc de Garabit, tour Eiffel en 1889) ?",
+    "options": [
+      "La maîtrise technique et la puissance des constructions métalliques en fer et en acier.",
+      "Le déclin de la sidérurgie face au retour des ponts en bois et en pierre de taille.",
+      "Les débuts de l’industrie cotonnière au Royaume-Uni avant 1800."
+    ],
+    "answer": 0,
+    "explanation": "Spécialiste des structures métalliques (dont l’armature de la statue de la Liberté), Gustave Eiffel érige pour l’Exposition universelle de 1889 la plus haute tour du monde, vitrine de l’âge du fer et de l’acier."
+  },
+  "h_ind::10": {
+    "expectedHeading": "Fiche personnage — Léon XIII (1810-1903)",
+    "question": "Pourquoi l’encyclique Rerum novarum du pape Léon XIII (1891) est-elle un repère majeur face à la « question sociale » ?",
+    "options": [
+      "Elle approuve la révolution communiste afin d’abolir la propriété privée des usines.",
+      "Elle fonde la doctrine sociale catholique en condamnant à la fois la misère ouvrière et le socialisme.",
+      "Elle défend le maintien du travail des enfants dès 8 ans dans les mines européennes."
+    ],
+    "answer": 1,
+    "explanation": "En demandant un juste salaire et le respect des travailleurs tout en rejetant le socialisme, Léon XIII montre que l’Église catholique prend position sur les conséquences sociales de l’industrialisation."
+  },
+  "h_ind::11": {
+    "expectedHeading": "Méthode DST — Rédiger un développement construit sur l’industrialisation",
+    "question": "Dans un développement construit sur l’industrialisation au XIXᵉ siècle, quelles deux migrations ne faut-il pas confondre ?",
+    "options": [
+      "La migration des ingénieurs anglais vers Le Creusot et les voyages des philosophes européens.",
+      "La première vague d’industrialisation au charbon et la seconde vague fondée sur le pétrole.",
+      "L’exode rural (départ des campagnes vers les villes) et l’émigration européenne (départ outre-Atlantique)."
+    ],
+    "answer": 2,
+    "explanation": "Au DST, il faut distinguer l’exode rural interne (paysans gagnant les villes industrielles) de l’émigration européenne vers les Amériques (États-Unis, Brésil, Argentine), tout en séparant les énergies des deux vagues."
+  },
+  "h_col::0": {
+    "expectedHeading": "Pour bien comprendre: deux empires mondiaux",
+    "question": "Dans l’empire colonial français avant 1914, qu’est-ce qui caractérise un protectorat (Tunisie, Maroc) par rapport à une colonie (AOF, Madagascar) ?",
+    "options": [
+      "Le souverain local reste en place mais la métropole exerce le contrôle, au lieu d’une administration directe.",
+      "Le territoire devient un ensemble de départements français intégrés comme l’Algérie dès 1848.",
+      "Le territoire appartient au Royaume-Uni avant d’être rattaché à l’Inde et à l’Australie.",
+      "La métropole renonce à tout contrôle militaire et laisse une pleine souveraineté au territoire."
+    ],
+    "answer": 0,
+    "explanation": "Alors que les colonies sont administrées directement et l’Algérie organisée en départements (1848), le protectorat maintient formellement le souverain local sous tutelle française (Tunisie 1881, Maroc 1912)."
+  },
+  "h_col::1": {
+    "expectedHeading": "Pourquoi coloniser? Rivalités européennes et conférence de Berlin",
+    "question": "Que décident les quatorze puissances réunies à la conférence de Berlin par Bismarck (1884–1885) ?",
+    "options": [
+      "Elles accordent l’indépendance immédiate aux royaumes africains représentés lors des négociations.",
+      "Elles fixent entre Européens, sans aucun représentant africain, les règles du partage et d’occupation de l’Afrique.",
+      "Elles règlent définitivement la crise de Fachoda en cédant l’ensemble du Soudan à l’Allemagne."
+    ],
+    "answer": 1,
+    "explanation": "Motivée par les matières premières, le prestige (après 1871) et une prétendue « mission civilisatrice », la conférence de Berlin encadre le partage de l’Afrique (navigation sur le Congo/Niger, occupation effective), sans éviter des tensions comme Fachoda (1898)."
+  },
+  "h_col::2": {
+    "expectedHeading": "Les sociétés coloniales: abolition de 1848, résistances et indigénat",
+    "question": "Quel statut juridique impose le Code de l’indigénat (instauré en Algérie en 1881 puis étendu à l’empire) aux populations colonisées ?",
+    "options": [
+      "Celui de sujets privés de citoyenneté, soumis à une justice d’exception sans procès contradictoire et au travail forcé.",
+      "Celui de citoyens français disposant du droit de vote et de libertés publiques égales aux colons.",
+      "Celui de travailleurs libres protégés contre tout impôt de capitation et toute corvée.",
+      "Celui d’administrateurs locaux chargés d’appliquer les lois républicaines dans chaque colonie."
+    ],
+    "answer": 0,
+    "explanation": "Même après l’abolition définitive de l’esclavage en 1848 et malgré de longues résistances (Abd el-Kader, Samory Touré, Ranavalona III), le Code de l’indigénat prive les colonisés de droits civiques et impose sanctions arbitraires et corvées."
+  },
+  "h_col::3": {
+    "expectedHeading": "Débats en métropole et propagande impériale",
+    "question": "Comment le « parti colonial » diffuse-t-il l’adhésion à l’empire auprès des Français malgré les débats politiques des années 1880 ?",
+    "options": [
+      "Par une propagande active via les manuels scolaires (cartes roses), les affiches commerciales et les expositions coloniales.",
+      "En obtenant dès juillet 1885 le soutien enthousiaste de Georges Clemenceau et des socialistes.",
+      "En interdisant toute évocation des colonies à l’école publique pour éviter les polémiques parlementaires."
+    ],
+    "answer": 0,
+    "explanation": "Tandis que Clemenceau puis Jean Jaurès dénoncent les violences coloniales face à Jules Ferry, manuels scolaires, publicités et expositions coloniales ancrent l’imaginaire impérial dans la société métropolitaine."
+  },
+  "h_col::4": {
+    "expectedHeading": "Fiche personnage — Victor Schœlcher (1804-1893)",
+    "question": "Quelle décision historique majeure est attachée à l’action de Victor Schœlcher en 1848 ?",
+    "options": [
+      "L’adoption du Code de l’indigénat en Algérie pour encadrer les travailleurs coloniaux.",
+      "Le décret du 27 avril 1848 abolissant définitivement l’esclavage dans les colonies françaises.",
+      "La signature du traité établissant le protectorat français en Tunisie."
+    ],
+    "answer": 1,
+    "explanation": "Journaliste républicain nommé sous-secrétaire d’État aux colonies sous la IIᵉ République, Victor Schœlcher fait abolir l’esclavage le 27 avril 1848, libérant environ 250 000 personnes."
+  },
+  "h_col::5": {
+    "expectedHeading": "Fiche personnage — Abd el-Kader (1808-1883)",
+    "question": "Pourquoi l’émir Abd el-Kader incarne-t-il à la fois la résistance algérienne et la tolérance ?",
+    "options": [
+      "Il signe la soumission de l’Algérie dès 1830 avant de devenir administrateur colonial à Paris.",
+      "Il fonde l’empire du Wassoulou en Afrique de l’Ouest et résiste jusqu’en 1898.",
+      "Il combat la conquête française près de 15 ans (jusqu’en 1847), puis protège des chrétiens à Damas lors des massacres de 1860."
+    ],
+    "answer": 2,
+    "explanation": "Chef religieux et militaire organisant un État et une armée face aux troupes françaises pendant près de quinze ans, Abd el-Kader est exilé à Damas après 1847 où il sauve de nombreux chrétiens en 1860."
+  },
+  "h_col::6": {
+    "expectedHeading": "Fiche personnage — Samory Touré (vers 1830-1900)",
+    "question": "Comment et où s’illustre Samory Touré face à l’avancée coloniale française ?",
+    "options": [
+      "En Afrique de l’Ouest, où il fonde l’empire du Wassoulou et résiste près de vingt ans jusqu’à sa capture en 1898.",
+      "En Algérie, où il dirige la lutte armée contre la France jusqu’à sa reddition en 1847.",
+      "À Madagascar, où il négocie pacifiquement l’installation d’un protectorat français en 1895."
+    ],
+    "answer": 0,
+    "explanation": "Chef malinké fondateur de l’empire du Wassoulou, Samory Touré oppose près de vingt ans de résistance militaire à la conquête française avant sa capture en 1898 et sa mort en exil au Gabon (1900)."
+  },
+  "h_col::7": {
+    "expectedHeading": "Fiche personnage — Jules Ferry (1832-1893)",
+    "question": "Quels arguments Jules Ferry avance-t-il dans son discours de 1885 pour défendre l’expansion coloniale ?",
+    "options": [
+      "Le refus des conquêtes au Tonkin et en Tunisie afin de réserver le budget aux écoles.",
+      "Des raisons économiques (débouchés), politiques et le prétendu « devoir de civiliser les races inférieures ».",
+      "L’égalité universelle des droits de l’homme empêchant toute tutelle sur les peuples colonisés.",
+      "La nécessité d’accorder immédiatement la citoyenneté et le vote aux habitants de l’empire."
+    ],
+    "answer": 1,
+    "explanation": "Promoteur des lois scolaires de 1881–1882, Jules Ferry illustre la contradiction de certains républicains qui soutiennent la conquête coloniale au nom d’intérêts économiques, stratégiques et de préjugés raciaux."
+  },
+  "h_col::8": {
+    "expectedHeading": "Fiche personnage — Georges Clemenceau (1841-1929)",
+    "question": "Au nom de quels principes Georges Clemenceau s’oppose-t-il à Jules Ferry lors du débat de 1885 ?",
+    "options": [
+      "Il veut laisser la colonisation à l’Allemagne afin de limiter les dépenses de la marine.",
+      "Il approuve les conquêtes coloniales mais demande un contrôle plus strict du Code de l’indigénat.",
+      "Il réfute l’idée de « races supérieures », dénonce les violences de conquête et défend les droits de l’homme."
+    ],
+    "answer": 2,
+    "explanation": "Député radical (et plus tard dreyfusard publiant « J’accuse…! » dans L’Aurore), Georges Clemenceau incarne la critique républicaine de la colonisation au nom de l’égalité humaine."
+  },
+  "h_col::9": {
+    "expectedHeading": "Étude de documents au DST — Confronter Jules Ferry et Georges Clemenceau (juillet 1885)",
+    "question": "Dans l’étude de documents confrontant Ferry et Clemenceau (juillet 1885), quelle méthode faut-il appliquer au DST ?",
+    "options": [
+      "Croiser leurs arguments thème par thème avec des connecteurs d’opposition et garder « mission civilisatrice » entre guillemets.",
+      "Résumer intégralement le discours de Ferry puis celui de Clemenceau dans deux paragraphes séparés sans comparaison.",
+      "Présenter la mission civilisatrice sans guillemets comme un objectif humanitaire confirmé par le cours."
+    ],
+    "answer": 0,
+    "explanation": "Confronter deux textes exige de les faire dialoguer sur chaque thème (économie, idéologie/droits, géopolitique) tout en montrant, grâce aux connaissances (indigénat, travail forcé), que la « mission civilisatrice » sert de prétexte."
+  },
+  "h_rep::0": {
+    "expectedHeading": "Pour bien comprendre: une République fragile qui s’enracine",
+    "question": "Pourquoi la IIIᵉ République paraît-elle très fragile entre sa proclamation en 1870 et 1875 ?",
+    "options": [
+      "L’Empire allemand maintient Napoléon III sur le trône malgré sa capture à Sedan.",
+      "L’Assemblée élue en 1871 est majoritairement monarchiste et les lois constitutionnelles de 1875 passent à une voix.",
+      "La Chambre des députés est élue par les femmes tandis que le Sénat reste nommé par l’empereur."
+    ],
+    "answer": 1,
+    "explanation": "Née dans la défaite face à la Prusse (perte de l’Alsace et d’une partie de la Lorraine), la République doit composer avec une majorité monarchiste en 1871 avant la conquête républicaine des institutions (1876–1879)."
+  },
+  "h_rep::1": {
+    "expectedHeading": "La Commune de Paris (18 mars – 28 mai 1871)",
+    "question": "Pour quelles raisons le peuple de Paris proclame-t-il la Commune au printemps 1871 ?",
+    "options": [
+      "Il soutient la politique conservatrice d’Adolphe Thiers face aux réformes sociales réclamées en province.",
+      "Il souhaite restaurer le pouvoir impérial après la fin du siège prussien.",
+      "Il refuse la paix avec la Prusse et l’Assemblée monarchiste, réclamant laïcité et mesures sociales."
+    ],
+    "answer": 2,
+    "explanation": "Éprouvés par le siège de Paris, les communards instaurent un gouvernement révolutionnaire (écoles laïques, droits des ouvriers, engagement de femmes comme Louise Michel), finalement écrasé par Thiers lors de la Semaine sanglante."
+  },
+  "h_rep::2": {
+    "expectedHeading": "Un régime qui s’installe et crée une culture républicaine",
+    "question": "Comment les républicains enracinent-ils une culture politique commune dans tout le pays à partir de 1879 ?",
+    "options": [
+      "Par des symboles partagés (La Marseillaise, 14 juillet, Marianne en mairie) et l’école publique gratuite, laïque et obligatoire (1881–1882).",
+      "Par la nomination des maires par le gouvernement en 1884 et l’enseignement religieux obligatoire.",
+      "Par l’abolition du service militaire universel et le remplacement de la devise républicaine."
+    ],
+    "answer": 0,
+    "explanation": "Avec La Marseillaise (1879), le 14 juillet (1880), les maires élus (1884) et les instituteurs de Jules Ferry surnommés les « hussards noirs », la IIIᵉ République gagne les campagnes et forge la nation civique."
+  },
+  "h_rep::3": {
+    "expectedHeading": "Les grandes lois républicaines",
+    "question": "Quel ensemble de libertés fondamentales les grandes lois républicaines votées entre 1881 et 1901 garantissent-elles ?",
+    "options": [
+      "Le retour de la censure sur les journaux en 1881 et l’interdiction des syndicats ouvriers en 1884.",
+      "Les libertés de réunion et de la presse (1881), l’école Ferry (1881–1882), la liberté syndicale (1884) et d’association (1901).",
+      "L’abaissement de la scolarité obligatoire à 8 ans et l’interdiction des associations politiques en 1901.",
+      "Le vote des femmes dès 1882 et la fin de la séparation des pouvoirs en 1901."
+    ],
+    "answer": 1,
+    "explanation": "L’enchaînement des lois de 1881–1882 (presse, réunion, école), 1884 (syndicats), 1901 (associations) et 1905 (laïcité) fait de l’instruction civique et des libertés publiques le socle de la IIIᵉ République."
+  },
+  "h_rep::4": {
+    "expectedHeading": "Crises surmontées, laïcité de 1905 et limites démocratiques",
+    "question": "Malgré le triomphe républicain et la loi de 1905, quelles deux limites majeures persistent dans la démocratie sous la IIIᵉ République ?",
+    "options": [
+      "L’interdiction de la liberté de conscience dans l’article 1ᵉʳ et le maintien du Concordat de 1801.",
+      "Le rétablissement du suffrage censitaire pour les hommes et la suppression de la Chambre des députés.",
+      "L’exclusion des femmes du droit de vote (jusqu’en 1944) et le refus de citoyenneté aux colonisés (Code de l’indigénat).",
+      "Le refus d’appliquer la loi de séparation des Églises et de l’État en dehors de Paris."
+    ],
+    "answer": 2,
+    "explanation": "Si l’affaire Dreyfus renforce la République et mène à la loi de séparation de 1905 (neutralité de l’État et liberté de culte), ni les femmes (campagnes d’Hubertine Auclert) ni les sujets coloniaux ne votent."
+  },
+  "h_rep::5": {
+    "expectedHeading": "Fiche personnage — Léon Gambetta (1838-1882)",
+    "question": "Par quel acte fondateur Léon Gambetta s’impose-t-il comme l’un des pères de la IIIᵉ République ?",
+    "options": [
+      "Il signe le traité de paix avec l’Allemagne en 1871 puis dirige la répression de la Commune.",
+      "Il rapporte la loi de séparation des Églises et de l’État devant les députés en 1905.",
+      "Il fonde le journal L’Humanité en 1904 et unifie les courants socialistes.",
+      "Il proclame la République le 4 septembre 1870 à Paris avant de quitter la ville assiégée en ballon pour organiser la résistance."
+    ],
+    "answer": 3,
+    "explanation": "Avocat et député républicain, Léon Gambetta proclame la République à l’Hôtel de Ville de Paris dès le 4 septembre 1870 et dirige le camp républicain durant la décennie décisive des années 1870."
+  },
+  "h_rep::6": {
+    "expectedHeading": "Fiche personnage — Adolphe Thiers (1797-1877)",
+    "question": "Que montre l’action d’Adolphe Thiers, président de la République de 1871 à 1873, sur les débuts du régime ?",
+    "options": [
+      "La IIIᵉ République est d’abord installée par des modérés et conservateurs qui écrasent la Commune.",
+      "Les communards parisiens imposent immédiatement un président socialiste dès 1871.",
+      "Thiers refuse de signer la paix avec l’Allemagne et quitte Paris en ballon pour continuer la guerre."
+    ],
+    "answer": 0,
+    "explanation": "Conservateur pragmatique, Adolphe Thiers signe la paix avec l’Allemagne, fait réprimer la Commune (Semaine sanglante) et se rallie à une « République conservatrice »."
+  },
+  "h_rep::7": {
+    "expectedHeading": "Fiche personnage — Louise Michel (1830-1905)",
+    "question": "Que symbolise le parcours de l’institutrice Louise Michel pendant et après la Commune de Paris ?",
+    "options": [
+      "Le ralliement des femmes conservatrices au gouvernement d’Adolphe Thiers en 1871.",
+      "L’engagement politique des femmes sur les barricades en 1871, puis dans les luttes anarchiste et féministe.",
+      "L’obtention immédiate du droit de vote des femmes en Nouvelle-Calédonie après 1871."
+    ],
+    "answer": 1,
+    "explanation": "Héroïne de la Commune sur les barricades, Louise Michel est déportée en Nouvelle-Calédonie où elle enseigne aux Kanaks, avant de reprendre son militantisme anarchiste et féministe à son retour."
+  },
+  "h_rep::8": {
+    "expectedHeading": "Fiche personnage — Alfred Dreyfus (1859-1935)",
+    "question": "Quelle erreur judiciaire frappe le capitaine Alfred Dreyfus entre 1894 et sa réhabilitation en 1906 ?",
+    "options": [
+      "Officier acquitté dès 1894 mais contraint à l’exil volontaire en Angleterre pour diffamation.",
+      "Général nationaliste condamné en 1889 pour avoir mené un mouvement antiparlementaire contre le régime.",
+      "Officier juif alsacien accusé à tort d’espionnage sur fond d’antisémitisme et déporté à l’île du Diable.",
+      "Journaliste condamné pour avoir signé une lettre ouverte au président dans le quotidien L’Aurore."
+    ],
+    "answer": 2,
+    "explanation": "Condamné injustement en 1894 malgré la culpabilité d’Esterhazy, Alfred Dreyfus est gracié en 1899 puis réhabilité en 1906, après un affrontement majeur entre dreyfusards (justice, vérité) et antidreyfusards (nationalisme)."
+  },
+  "h_rep::9": {
+    "expectedHeading": "Fiche personnage — Émile Zola (1840-1902)",
+    "question": "Quel rôle inédit Émile Zola invente-t-il en publiant « J’accuse…! » dans L’Aurore le 13 janvier 1898 ?",
+    "options": [
+      "Celui du romancier qui s’abstient de toute prise de position face aux affaires judiciaires.",
+      "Celui du ministre républicain chargé de rédiger la loi de séparation des Églises et de l’État.",
+      "Celui de l’intellectuel qui s’engage publiquement pour la justice et la vérité dans le débat politique."
+    ],
+    "answer": 2,
+    "explanation": "Déjà célèbre pour Germinal et L’Assommoir, Émile Zola adresse au président une lettre ouverte en défense de Dreyfus ; condamné pour diffamation et contraint à l’exil en Angleterre, il crée la figure de l’intellectuel engagé."
+  },
+  "h_rep::10": {
+    "expectedHeading": "Fiche personnage — Jean Jaurès (1859-1914)",
+    "question": "Quels engagements marquent la carrière politique de Jean Jaurès jusqu’à son assassinat le 31 juillet 1914 ?",
+    "options": [
+      "La répression des mineurs de Carmaux et le refus de l’unification des socialistes.",
+      "La défense des mineurs et de Dreyfus, la fondation de L’Humanité (1904), l’unification de la SFIO (1905) et le pacifisme.",
+      "La direction du camp antidreyfusard au Parlement et l’opposition à la justice sociale."
+    ],
+    "answer": 1,
+    "explanation": "Professeur de philosophie et député socialiste, Jean Jaurès incarne l’alliance de la République, de la justice sociale et de la paix, jusqu’à son assassinat à la veille de la guerre en 1914."
+  },
+  "h_rep::11": {
+    "expectedHeading": "Fiche personnage — Aristide Briand (1862-1932)",
+    "question": "Quelle conception de la laïcité Aristide Briand défend-il en rapportant la loi de séparation de 1905 ?",
+    "options": [
+      "Une politique antireligieuse visant à fermer tous les lieux de culte sur le territoire.",
+      "Le maintien du financement public accordé aux ministres des cultes depuis le Concordat.",
+      "La liberté de conscience et de culte, tout en supprimant reconnaissance et financement publics."
+    ],
+    "answer": 2,
+    "explanation": "Rapporteur de la loi de 1905, Aristide Briand pose le cadre encore actuel de la laïcité française : neutralité financière et politique de l’État, associée au libre exercice des cultes."
+  },
+  "h_rep::12": {
+    "expectedHeading": "Fiche personnage — Hubertine Auclert (1848-1914)",
+    "question": "Que dénonce la féministe Hubertine Auclert avec son mot d’ordre « pas de vote, pas d’impôt » ?",
+    "options": [
+      "L’exclusion persistante des femmes du droit de vote sous la IIIᵉ République (obtenu seulement en 1944).",
+      "L’obligation faite aux femmes de voter dès 1884 malgré l’absence d’impôts directs.",
+      "La suppression des écoles publiques de filles créées par les lois scolaires de Jules Ferry."
+    ],
+    "answer": 0,
+    "explanation": "Pionnière du suffrage féminin refusant de payer ses impôts faute de droits politiques, Hubertine Auclert met en lumière la grande limite démocratique de la IIIᵉ République : l’exclusion des femmes jusqu’en 1944."
+  },
+  "h_rep::13": {
+    "expectedHeading": "Méthode DST — Étudier « J’accuse…! » (1898) et la loi de laïcité de 1905",
+    "question": "Au DST sur la IIIᵉ République, quelles deux erreurs classiques de rédaction faut-il impérativement éviter ?",
+    "options": [
+      "Présenter « J’accuse…! » comme une lettre ouverte publiée par Émile Zola dans L’Aurore en 1898.",
+      "Prétendre que la laïcité de 1905 interdit les religions et écrire « suffrage universel » tout court au lieu de « masculin ».",
+      "Relier l’union de « Défense républicaine » à la réhabilitation de Dreyfus (1906) et aux lois de 1901 et 1905."
+    ],
+    "answer": 1,
+    "explanation": "Sous la IIIᵉ République, seuls les hommes de 21 ans et plus votent (« suffrage universel masculin »), et la loi du 9 décembre 1905 garantit la liberté de conscience et de culte tout en assurant la neutralité de l’État."
+  }
+}
